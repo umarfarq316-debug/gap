@@ -29,6 +29,7 @@ function toArray(arrayList) {
 function modifyGETResponse(doc) {
     try {
         if (doc && doc.categorySuggestions && doc.categorySuggestions.categories) {
+            var allowedCategories = ["5643", "5063", "84528", "84567"];
             // Convert categories ArrayList to a native array
             var categoriesArray = toArray(doc.categorySuggestions.categories);
         
@@ -61,9 +62,13 @@ function modifyGETResponse(doc) {
 
             }).filter(function (category) {
                 return category !== null;
-            });        
-            // Replace the original categories with the enriched version
-            doc.categorySuggestions.categories = enrichedCategories;
+            });
+            doc.categorySuggestions.categories = enrichedCategories.filter(function (cat) {
+                return (
+                    allowedCategories.includes(cat.c_parent_category_Id) ||
+                    allowedCategories.includes(cat.c_grand_parent_category_Id)
+                );
+            });
         }
 
         if (doc && doc.productSuggestions && doc.productSuggestions.products) {
