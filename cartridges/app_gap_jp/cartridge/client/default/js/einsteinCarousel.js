@@ -108,7 +108,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             speed: 800,
                             initialSlide: (noOfTilesxs === 2.5) ? 0.5 : 0,
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
-                            slidesToScroll: noOfTilesxs ? noOfTilesxs : 2.5,
+                            slidesToScroll: (noOfTilesxs === 2.5) ? 2 : noOfTilesxs,
                             responsive: [
                                 {
                                     breakpoint: breakpointUtil.breakpoints.lg,
