@@ -1348,6 +1348,35 @@
       }
  }
 
+.cart-page {
+    .totals .order-total-summary .continue-checkout-btn {
+        @include media-breakpoint-down(sm) {
+            padding: 8px 16px !important;
+        }
+    }
+
+    .free-shippping .slider {
+        border: 1px solid #C5C7D0;
+        background-color: #F5F6F8;
+    }
+}
+
+.sticky-total .tax-text {
+    color: #2B2B2B;
+}
+
+.sticky-footer .total-main {
+    @include media-breakpoint-down(sm) {
+        padding: 0 8px;
+    }
+}
+
+.cart-page ~ .sticky-footer {
+    @include media-breakpoint-down(sm) {
+        padding: 8px 16px 16px 16px;
+    }
+}
+
 .free-shippping {
     .slider {
         width: 100%;
