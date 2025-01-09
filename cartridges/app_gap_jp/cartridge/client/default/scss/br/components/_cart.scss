@@ -306,3 +306,38 @@ span.svg-icon.icon.svg-wrapper.svg-bg-icon-box.svg-icon-text {
 .sticky-footer .total-main .total-text {
     color: #231F20 !important;
 }
+
+.sticky-footer .sticky-promo-code {
+    color: #555555 !important;
+}
+
+.sticky-footer .total-main .grand-total {
+    color: #231F20;
+}
+
+.text-dot {
+    font-size: 1.6rem !important;
+    line-height: 2.2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0 !important;
+    margin-left: 4px !important;
+    color: #231F20 !important;
+}
+
+.sticky-footer .proceed-checkout .btn {
+    @include media-breakpoint-down(sm) {
+        line-height: 28px;
+    }
+}
+
+.cart-page .totals .order-total-summary .continue-checkout-btn img {
+    @include media-breakpoint-up(lg) {
+        margin-top: 1px !important;
+    }
+}
+
+.cart-page .totals .order-total-summary .continue-checkout-btn {
+    @include media-breakpoint-up(lg) {
+        line-height: 12px;
+    }
+}

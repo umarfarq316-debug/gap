@@ -101,7 +101,10 @@
                                 <isprint value="${Resource.msg("cart.total.text.new", "cart", null)}"/>
                             </strong>
                             <span class="tax-text" style="padding-left: 3px;">
-                                <isprint value="${Resource.msg("cart.total.tax", "cart", null)}"/>
+                                <isprint value="${Resource.msg("cart.total.taxnew", "cart", null)}"/>
+                            </span>
+                            <span class="tax-text text-dot">
+                                :
                             </span>
                             <span class="text-right grand-total">
                                 <isif condition="${pdict.totals && pdict.totals.grandTotal}">
