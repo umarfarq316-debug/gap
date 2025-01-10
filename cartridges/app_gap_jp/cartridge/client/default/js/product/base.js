@@ -1112,6 +1112,14 @@ module.exports = {
                 } 
             }
         });
+
+        if ($(window).width() > 768) { 
+            $('#showMobileCart').empty(); // Clear the content for desktop
+        }
+
+        if ($(window).width() < 769) { 
+            $('#showDesktopCart').empty(); // Clear the content for desktop
+        }
         
         window.addEventListener("load", function () {
             updateDefaultVariationSelection();
