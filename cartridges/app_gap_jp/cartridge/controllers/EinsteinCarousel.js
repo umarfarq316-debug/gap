@@ -25,6 +25,7 @@ server.replace('Load', function (req) {
     var URLUtils = require('dw/web/URLUtils');
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var brand = require("*/cartridge/scripts/helpers/brand");
+    var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
     var components = (JSON.parse(req.querystring.components));
     var recommender = req.querystring.recommender;
 
@@ -44,33 +45,39 @@ server.replace('Load', function (req) {
 
         if (component.model.type === 'product') {
             var product = ProductMgr.getProduct(component.model.id);
-            model.apiProduct = product;
-            model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
-            model.urls = {
-                product: URLUtils.url('Product-Show', 'pid', component.model.id, "mlink", component.mlink).relative().toString(),
-                quickView: URLUtils.url('Product-ShowQuickView', 'pid', component.model.id, "mlink", component.mlink).relative().toString()
-            };
-            model.display = {
-                swatches: component.swatches,
-                ratings: component.displayratings,
-                xs: component.classxs,
-                sm: component.classsm,
-                md: component.classmd,
-                productName: component.productname ? component.productname : false,
-                price : component.price ? component.price : false,
-                marketingFlags : component.marketingflag ? component.marketingflag : false,
-                showQuickView : true
-            };
-
-            if (successfulrenderings === 0) {
-                model.additionalClass = 'active';
+            if (!product) {
+                return false;
+            }
+            var productMaster = (product.master || product.variationGroup) ? product : product.getVariationModel().getMaster();
+            var availabilityStatus = cartHelpers.isProductInStock(productMaster.ID);
+            if (availabilityStatus) {
+                model.apiProduct = product;
+                model.product = newFactory.get({ pid: component.model.id, pview: 'tile' });
+                model.urls = {
+                    product: URLUtils.url('Product-Show', 'pid', component.model.id, "mlink", component.mlink).relative().toString(),
+                    quickView: URLUtils.url('Product-ShowQuickView', 'pid', component.model.id, "mlink", component.mlink).relative().toString()
+                };
+                model.display = {
+                    swatches: component.swatches,
+                    ratings: component.displayratings,
+                    xs: component.classxs,
+                    sm: component.classsm,
+                    md: component.classmd,
+                    productName: component.productname ? component.productname : false,
+                    price : component.price ? component.price : false,
+                    marketingFlags : component.marketingflag ? component.marketingflag : false,
+                    showQuickView : true
+                };
+    
+                if (successfulrenderings === 0) {
+                    model.additionalClass = 'active';
+                }
+                var template = new Template('experience/components/' + component.template);
+                var renderedTemplate = template.render(model);
+                response.writer.print(renderedTemplate.text); // eslint-disable-line no-undef
+                successfulrenderings++;
             }
         }
-
-        var template = new Template('experience/components/' + component.template);
-        var renderedTemplate = template.render(model);
-        response.writer.print(renderedTemplate.text); // eslint-disable-line no-undef
-        successfulrenderings++;
     });
 });
 
