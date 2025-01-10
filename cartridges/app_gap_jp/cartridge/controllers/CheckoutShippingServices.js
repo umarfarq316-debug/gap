@@ -38,7 +38,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var Enums = require("*/cartridge/scripts/helpers/enum");
-
+    
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;

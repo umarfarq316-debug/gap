@@ -9,7 +9,7 @@
     </isif>
     <li class="d-none">
         <isif condition="${!product.readyToOrder}">
-            <div>
+            <div class="d-none">
                 <isprint value="${Resource.msg('info.selectforstock', 'product', 'Select Styles for Availability')}" encoding="off" />
             </div>
         <iselse>

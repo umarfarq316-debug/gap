@@ -25,7 +25,7 @@
                     </isif>
                 </li>
                 <div class="separator">
-                    <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                    <img src="${URLUtils.staticURL('/images/slash-new.svg')}" alt=""/>
                 </div>
             </isloop>
         </ol>

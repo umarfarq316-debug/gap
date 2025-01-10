@@ -9,6 +9,7 @@
                 <isif condition="${pdict.productSearch.isCategorySearch}">
                     <div class="top-category-content d-flex flex-column">
                         <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
+                        <isset name="category_name" value="${pdict.apiProductSearch.category}" scope="page" />
                         <div class="order-1 breadcrumbs-container">
                             <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
                         </div>
@@ -24,7 +25,7 @@
                     <isslot id="anchor-blocks-section" context="category" description="category anchor blocks section" context-object="${pdict.apiProductSearch.category}"  />
                     <isslot id="style-selector-icons" context="category" description="category style selector icons" context-object="${pdict.apiProductSearch.category}"/>
                 </isif>
-                <div class="heghtWidth" style="height: 15px;"></div>
+                <div class="heghtWidth" style="height: 16px;"></div>
                 <div class="tab-content">
                     <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                         <isinclude template="search/pageHeading" />
@@ -54,7 +55,7 @@
                     </div>
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
-                        <div class="search-applied-container d-flex mb-lg-2">
+                        <div class="search-applied-container d-flex mb-lg-3">
                             <isif condition="${pdict.productSearch.productIds.length > 0}">
                                 <div class="applied-filter-chips d-lg-flex align-items-center flex-fill">
                                     <isinclude template="search/appliedFilterChips" />
@@ -243,14 +244,14 @@
                                     <span class="svg-icon icon svg-wrapper svg-icon-search br-plp-search-icon">
                                         <isinlinesvg svg_src="icon-search" svg_width="24" />
                                     </span>
-                                    <div class="search-show-long">
+                                    <div class="search-show-long header-desktop-search-br">
                                         <form role="search"
                                             action="${URLUtils.url('Search-Show')}"
                                             method="get"
                                             name="simpleSearch"
                                         >
                                             <isinlinesvg svg_src="icon-search" svg_width="24" />
-                                            <input class="form-control search-field header-search-input"
+                                            <input class="form-control search-field header-br-search"
                                                 type="search"
                                                 name="q"
                                                 value="${"productSearch" in pdict ? pdict.productSearch.headerSearchValue : ""}"

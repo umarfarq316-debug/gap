@@ -16,7 +16,7 @@
                         aria-label="${Resource.msgf('label.social.facebook', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <i class="svg-icon svg-bg-icon-facebook-blue"></i>
+                        <img src="${URLUtils.staticURL('/images/facebook-new.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                     </a>
                 </li>
             </isif>
@@ -28,7 +28,7 @@
                         aria-label="${Resource.msgf('label.social.twitter', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <i class="svg-icon svg-bg-icon-twitter-blue"></i>
+                       <img src="${URLUtils.staticURL('/images/Icon_X.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                     </a>
                 </li>
             </isif>
@@ -39,7 +39,7 @@
                         aria-label="${Resource.msgf('label.social.line', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <i class="svg-icon svg-icon-line-color"></i>
+                        <img src="${URLUtils.staticURL('/images/Icon_LINE.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                     </a>
                 </li>
             </isif>
@@ -48,7 +48,8 @@
                     title="${Resource.msgf('label.social.link', 'product', null, product.productName)}"
                     aria-label="${Resource.msgf('label.social.link', 'product', null, product.productName)}"
                 >
-                    <i class="svg-icon svg-bg-icon-link"></i>
+                    <i class="svg-icon svg-bg-icon-link d-none"></i>
+                    <img src="${URLUtils.staticURL('/images/link.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                 </a>
                 <input type="hidden" id="shareUrl" value="${URLUtils.https('Product-Show', 'pid', product.id)}" />
             </li>

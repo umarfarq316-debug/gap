@@ -340,7 +340,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         }
     }
 
-    .search-link {
+    .search-link-modal {
         .svg-icon-search {
             @include media-breakpoint-down(lg) {
                 margin-top: rem-calc(3);

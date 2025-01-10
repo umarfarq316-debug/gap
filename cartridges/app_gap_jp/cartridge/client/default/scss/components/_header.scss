@@ -349,7 +349,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     background-color: white !important;
 }
 
-.navbar-header .search-link .modal-dialog {
+.navbar-header .search-link-modal .modal-dialog {
     @include media-breakpoint-down(sm) {
         top: 0;
     }

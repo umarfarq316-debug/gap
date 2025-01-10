@@ -554,13 +554,13 @@ input::placeholder {
 #trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
 }
-.homepage-br .br .search .form-control.search-field.header-search-input::placeholder {
+.homepage-br .br .search .form-control.search-field.header-search-input::placeholder, .homepage-br .br .search .form-control.search-field.header-br-search::placeholder {
     color: white !important;
 }
-.homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder  {
+.homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder, .homepage-br .br .navbar-header:hover .form-control.search-field.header-br-search::placeholder  {
     color: black !important;
 }
-.br .search .form-control.search-field.header-search-input::placeholder {
+.br .search .form-control.search-field.header-search-input::placeholder, .br .search .form-control.search-field.header-br-search::placeholder {
     color: black !important;
 }
 #couponCode ~ label.coupon-code-label {
@@ -668,7 +668,7 @@ input#newPassword:not(:invalid) ~ label {
 .email-card input[type=tel] ~ label {
     color: $gray80 !important;
 }
-.form-control.search-field.header-search-input::placeholder {
+.form-control.search-field.header-search-input::placeholder, .form-control.search-field.header-br-search::placeholder {
     color: #ccc !important;
 }
 .email-card input[type=number] ~ label {

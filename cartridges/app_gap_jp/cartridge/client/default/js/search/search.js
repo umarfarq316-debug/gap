@@ -500,6 +500,12 @@ Object.assign(search, {
             history.scrollRestoration = "manual";
         }
 
+        if ($('.top-category-content .content-asset-slot ~ .breadcrumbs-container .breadcrumbs-title').length > 0 && $('.seoCategoryname').length > 0) {
+            var ab = $('.gapheadertop h1:last-of-type').html().trim().replace(/\s+/g, '');
+            $('.content-asset-slot .breadcrumbs-item').html(ab);
+            $('.content-asset-slot .breadcrumbs-title').html(ab);
+        }
+
         var scrollTop = window.session && window.session.current.get("scrollTop");
         var previousSelectedProductID = window.session && window.session.current.get("selectedProduct");
 
@@ -909,7 +915,16 @@ $(document).ready(function () {
 
     // to remove the second EBB banner if search page has the same content asset 
 
-
-
+    var $stickyElement = $(".search-applied-container");  
+    var stickyTop = $stickyElement.offset().top; 
+    $(window).on('scroll', function () {
+        if($stickyElement.length > 0) {
+            if ($(window).scrollTop() >= stickyTop) {
+                $stickyElement.addClass('scrolled-sticky');  
+            } else {
+                $stickyElement.removeClass('scrolled-sticky');  
+            }
+        }
+    });
 });
 module.exports = search;
