@@ -793,12 +793,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             line-height: 12px !important;
         }
     }
-    .quickview.hidden-sm-down {
-        @include media-breakpoint-up(lg) {
-            bottom: 20px !important;
-            right: 20px !important;
-        }
-    }
 }
 .sdk-btn-cls {
     padding: 0 !important;
@@ -1159,5 +1153,24 @@ header {
 #addToCartSuccess {
     .product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
         display: none;
+    }
+}
+
+.product-tile .image-container .quickview {
+    @include media-breakpoint-down(sm) {
+        bottom: initial;
+        top: 1rem;
+        top: 0 !important;
+        right: 0 !important;
+        padding: 0.8rem;
+        text-align: right;
+        display: block !important;
+    }
+}
+
+.product-tile .image-container .quickview img {
+    @include media-breakpoint-down(sm) {
+        width: 2rem;
+        height: 2rem;
     }
 }
