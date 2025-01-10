@@ -239,6 +239,76 @@ $(document).ready(function () {
     loadRecommendations();
 });
 
+// update tile pricing and marketing flag according to changes in color variation 
+function updateTileData(response, self) {
+    if (response.product && response.product.price) {
+        var salesPrice = response.product.price.sales;
+        var listPrice = response.product.price.list;
+        var $productTile = $(self).closest(".product-tile");
+        var $priceBlock = $productTile.find(".price-block");
+        var $priceValue = $priceBlock.find("span.price-value");
+        var $listValue = $priceBlock.find("span.value");
+        var $nowLabel = $priceBlock.find(".now-label");
+        var $saleText = $priceBlock.find(".sale-text");
+
+        if (response.product.price.promotionPriceAvailable) {
+            if ($nowLabel.length) {
+                $nowLabel.text("今なら");
+            } else {
+                $priceBlock.append("<span class=\"text-color-red now-label\" style=\"float: left; margin-right: 5px;\">今なら</span>");
+            }
+        } else {
+            $nowLabel.text("");
+        }
+
+        if (!listPrice) {
+            $listValue.addClass("d-none");
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).removeClass("text-color-red").parent().removeClass("text-color-red");
+            }
+            $saleText.text("");
+        } else {
+            if (salesPrice) {
+                $priceValue.text(salesPrice.formatted).attr("content", salesPrice.formatted).addClass("text-color-red");
+            }
+            if (response.EnableWasPriceMarkdown) {
+                if ($listValue.length) {
+                    $listValue.removeClass("d-none").text(listPrice.formatted).attr("content", listPrice.formatted);
+                } else {
+                    var $listPriceDiv = $("<span class=\"list-price strike-through\"></span>").append($("<span class=\"value\"></span>").text(listPrice.formatted).attr("content", listPrice.formatted));
+                    $priceBlock.append($listPriceDiv);
+                }
+            }    
+            if (response.product.price.markdownPriceAvailable) {
+                if ($saleText.length) {
+                    $saleText.text("セール");
+                } else {
+                    $priceBlock.append("<span class=\"sale-text\">セール</span>");
+                }
+            } else {
+                $saleText.text("");
+            }
+        
+        }
+    }
+    var marketingFlags = "";
+    if (Array.isArray(response.product.marketingFlags)) {
+        $.each(response.product.marketingFlags.slice(0, 3), function (index, flag) {
+            var flagHTML = "<span class='marketing-flag";
+            if (!response.isGAPBrand) {
+                flagHTML += " flag-no-borders";
+            }
+            flagHTML += "' style='color: " + flag.color + ";";
+            if (response.isGAPBrand && flag.borderColor != "transparent" && flag.borderColor != "none") {
+                flagHTML += " border: 1px solid " + flag.borderColor + ";";
+            }
+            flagHTML += "'>" + flag.value + "</span><br>";
+            marketingFlags=marketingFlags+flagHTML;
+        });
+    }
+    $(self).closest(".product-tile").find(".marketing-flags").html(marketingFlags);
+}
+
 $("body").on("click touchstart", ".plp-swatches-slider a", function (e) {
     e.stopPropagation();
     e.stopImmediatePropagation();
