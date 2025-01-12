@@ -344,29 +344,31 @@ function getOrderPaymentDetails(order) {
                 var payment = order.paymentTransactions[i];
 
                 // payment transactions API Response
-                var paymentsSearchResult = CreditCardHelper.searchOrderPaymentTransactions(payment.id, order.orderNumber);
+                if (!empty(payment.id)) {
+                    var paymentsSearchResult = CreditCardHelper.searchOrderPaymentTransactions(payment.id, order.orderNumber);
 
-                if (!paymentsSearchResult.error) {
-                    var transaction = paymentsSearchResult.paymentTransactions[0];
-                    var expiration = !empty(transaction) && !empty(transaction.cardExpiryDate) ? transaction.cardExpiryDate : null;
+                    if (!paymentsSearchResult.error) {
+                        var transaction = paymentsSearchResult.paymentTransactions[0];
+                        var expiration = !empty(transaction) && !empty(transaction.cardExpiryDate) ? transaction.cardExpiryDate : null;
 
-                    paymentInfo.paymentMethod = transaction.transactionType == "CREDIT_AUTH" ? PaymentInstrument.METHOD_CREDIT_CARD : transaction.transactionType;
-                    paymentInfo.expirationYear = !empty(expiration) ? expiration.substring(0, 4) : "";
-                    paymentInfo.expirationMonth = !empty(expiration) ? expiration.substring(4, 6) : "";
-                    paymentInfo.lastFour = !empty(transaction) && !empty(transaction.last4) ? transaction.last4 : "";
-                    paymentInfo.type = !empty(transaction) && !empty(transaction.cardType) ? transaction.cardType : "";
-                    paymentInfo.cardTypeImage = !empty(paymentInfo.type) ? {
-                        src: URLUtils.staticURL("/images/icons/" + paymentInfo.type.toLowerCase().replace(/\s/g, "") + ".svg"),
-                        alt: paymentInfo.type
-                    } : {
-                        src: "",
-                        alt: ""
-                    };
-                } else {
-                    paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
+                        paymentInfo.paymentMethod = transaction.transactionType == "CREDIT_AUTH" ? PaymentInstrument.METHOD_CREDIT_CARD : transaction.transactionType;
+                        paymentInfo.expirationYear = !empty(expiration) ? expiration.substring(0, 4) : "";
+                        paymentInfo.expirationMonth = !empty(expiration) ? expiration.substring(4, 6) : "";
+                        paymentInfo.lastFour = !empty(transaction) && !empty(transaction.last4) ? transaction.last4 : "";
+                        paymentInfo.type = !empty(transaction) && !empty(transaction.cardType) ? transaction.cardType : "";
+                        paymentInfo.cardTypeImage = !empty(paymentInfo.type) ? {
+                            src: URLUtils.staticURL("/images/icons/" + paymentInfo.type.toLowerCase().replace(/\s/g, "") + ".svg"),
+                            alt: paymentInfo.type
+                        } : {
+                            src: "",
+                            alt: ""
+                        };
+                    } else {
+                        paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
+                    }
+
+                    paymentCards.push(paymentInfo);
                 }
-
-                paymentCards.push(paymentInfo);
             }
         }
     } catch (error) {
@@ -449,6 +451,32 @@ function getOrderDetails(req) {
             } else {
                 var billingAddress = SFCCOrder ? SFCCOrder.getBillingAddress() : {};
                 orderModel.billing.billingAddress.address = populateBillingAddress(billingAddress);
+                var payment_Cards = [];
+                if (empty(paymentDetails)) {
+                    var paymentInstruments = SFCCOrder.paymentInstruments;
+                    if (paymentInstruments.length !== 0) {
+                        for (var i = 0; i < paymentInstruments.length; i++) {
+                            var paymentInfo = {};
+                            var transaction = paymentInstruments[i];
+                            var expiration = !empty(transaction) && !empty(transaction.creditCardExpirationYear) ? transaction.creditCardExpirationYear : null;
+            
+                            paymentInfo.paymentMethod = transaction.paymentMethod;
+                            paymentInfo.expirationYear =  transaction.creditCardExpirationYear;
+                            paymentInfo.expirationMonth = transaction.creditCardExpirationMonth;
+                            paymentInfo.lastFour = transaction.creditCardNumberLastDigits;
+                            paymentInfo.type = transaction.creditCardType;
+                            paymentInfo.cardTypeImage = !empty(transaction.creditCardType) ? {
+                                src: URLUtils.staticURL("/images/icons/" + transaction.creditCardType.toLowerCase().replace(/\s/g, "") + ".svg"),
+                                alt: paymentInfo.type
+                            } : {
+                                src: "",
+                                alt: ""
+                            };
+                            payment_Cards.push(paymentInfo);
+                            orderModel.billing.payment.selectedPaymentInstruments = payment_Cards;
+                        }
+                    }
+                }
             }
         } catch (error) {
             orderModel.billing.billingAddress.address = {};
