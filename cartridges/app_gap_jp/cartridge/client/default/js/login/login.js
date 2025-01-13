@@ -268,8 +268,37 @@ module.exports = {
 
 };
 
-$('#openPopup').hover(function() {
-    $('#popup').fadeIn();
+$(document).ready(function () {
+     
+
+    const iframe = document.getElementsByClassName('js-gap-oauth-form');
+
+    // Ensure iframe exists
+    if (iframe) {
+        // Wait for the iframe to load completely
+        $(iframe).on('load', function () {
+            // Safely access the iframe's content
+            const iframeDocument = iframe.contentDocument;
+
+            if (iframeDocument) {
+                // Ensure the button exists before attaching the event listener
+                const iframeButton = iframeDocument.querySelector('#openPopup');
+                if (iframeButton) {
+                    $(iframeButton).on('hover', function () {
+                        alert("ad")
+                        // Show the popup when button is clicked
+                        $('#popup').fadeIn();
+                    });
+                } else {
+                    console.error('Button #iframe-button not found in iframe');
+                }
+            } else {
+                console.error('Unable to access iframe document');
+            }
+        });
+    } else {
+        console.error('Iframe with id "my-iframe" not found');
+    }
 });
 
 // Close the pop-up when the 'X' is clicked
