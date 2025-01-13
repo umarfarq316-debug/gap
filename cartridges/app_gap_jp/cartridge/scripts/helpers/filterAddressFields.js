@@ -31,6 +31,21 @@ function sanitizeAddressFields(address) {
     return address;
 }
 
+/**
+ * Sanitize billing address fields by removing blocked characters in address1 and address2.
+ * @param {Object} address - The billing address object with fields to sanitize.
+ */
+function sanitizeBillingAddressFields(address) {
+    if (address.address1.value) {
+        address.address1.value = removeBlockedCharacters(address.address1.value); // Remove blocked characters
+    }
+    if (address.address2.value) {
+        address.address2.value = removeBlockedCharacters(address.address2.value); // Remove blocked characters
+    }
+    return address;
+}
+
 module.exports = {
-    sanitizeAddressFields: sanitizeAddressFields
+    sanitizeAddressFields: sanitizeAddressFields,
+    sanitizeBillingAddressFields: sanitizeBillingAddressFields
 };
