@@ -12,11 +12,22 @@ function removeBlockedCharacters(value) {
     if (!value) {
         return value; // Return as is if value is null or undefined
     }
-
-    var blockListRegex = new RegExp(regexString, "g"); // Convert the custom preference to a regex
-    return value.replace(blockListRegex, ""); // Remove all occurrences of blocked characters
+    if (regexString) {
+        var blockListRegex = new RegExp(regexString, "g"); // Convert the custom preference to a regex
+        return value.replace(blockListRegex, ""); // Remove all occurrences of blocked characters
+    }
+    return value;
 }
 
+function sanitizeSaveAddressFields(addressObj) {
+    if (addressObj.addressLine1) {
+        addressObj.addressLine1 = removeBlockedCharacters(addressObj.addressLine1); // Remove blocked characters
+    }
+    if (addressObj.addressLine2) {
+        addressObj.addressLine2 = removeBlockedCharacters(addressObj.addressLine2); // Remove blocked characters
+    }
+    return addressObj;
+}
 /**
  * Sanitize address fields by removing blocked characters in address1 and address2.
  * @param {Object} address - The address object with fields to sanitize.
@@ -46,6 +57,7 @@ function sanitizeBillingAddressFields(address) {
 }
 
 module.exports = {
+    sanitizeSaveAddressFields: sanitizeSaveAddressFields,
     sanitizeAddressFields: sanitizeAddressFields,
     sanitizeBillingAddressFields: sanitizeBillingAddressFields
 };
