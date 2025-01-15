@@ -251,7 +251,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
     address.postal_code = apiAddress.postalCode;
-    address.state_province_code = getStateCode(apiAddress.stateCode);
+    address.state_province_code = "Toincho";//rewrite this for applepay
+    // address.state_province_code = getStateCode(apiAddress.stateCode);//rewrite this for applepay
     address.state_province_name = apiAddress.stateCode;
 
     if (shippingAddress == true) {//these fields are used in fraud validation and order placement services

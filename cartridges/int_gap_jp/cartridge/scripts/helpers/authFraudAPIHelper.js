@@ -158,10 +158,17 @@ module.exports = {
 
         try {
             var accessToken = AuthHelper.getOAuthAccessToken();
+
             if (!accessToken) {
-                Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+                var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+                if (!anonymousAccessToken) {
+                    Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+                } else {
+                    headers.Authorization  =  "Bearer " + anonymousAccessToken;
+                }
             } else {
                 headers.Authorization = "Bearer " + accessToken;
+                Logger.info("access Token: {0}", headers.Authorization);
             }
         } catch (error) {
             Logger.error(error);
@@ -193,7 +200,7 @@ module.exports = {
 
         var payment = {};
         if (session.custom.applePaySession == "yes" && authApplePayInfo) {
-            payments.apple_pay = [authApplePayInfo];
+            payments.apple_pay = authApplePayInfo;
         } else {
             var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
             var server = require("server");
@@ -223,16 +230,28 @@ module.exports = {
         customerObj.phone_number = order.billingAddress.phone;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        if (session.custom.applePaySession == "yes") {
+            customerObj.id = session.custom.externalCustomerId;
+        } else {
+            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        }
         customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
         customerObj.billing_address = [billingAddress];
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
-        var blackboxForm = server.forms.getForm("blackbox");
         var clientInfo = customerObj.client_info = {};
+        if (session.custom.applePaySession == 'yes') {
+            if (session.custom.blackboxdeviceid) {
+                clientInfo.black_box_id = session.custom.blackboxdeviceid;
+            } else {
+                clientInfo.black_box_id = "";
+            }
+        } else {
+            var blackboxForm = server.forms.getForm("blackbox");//breaking
+            clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
+        }
         clientInfo.ip_address = request.getHttpRemoteAddress();
-        clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
         //orderInfo
         fvReqBody.customer_details = customerObj;
 

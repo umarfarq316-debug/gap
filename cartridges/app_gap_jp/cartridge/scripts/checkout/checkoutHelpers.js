@@ -70,7 +70,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo) {
                             "Authorize",
                             orderNumber,
                             paymentInstrument,
-                            paymentProcessor
+                            paymentProcessor,
+                            authApplePayInfo
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -348,7 +349,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        var result = submitOrder(order);
+        result = submitOrder(order);
     }
 
     return result;

@@ -36,6 +36,37 @@ server.get("RemoveAllAnonymousLineItem", function (req, res, next) {
         return next();      
     } 
 });
+server.post('BlackBoxId', function (req, res, next) {
+    var blackboxValue = JSON.parse(req.body); // Fetch blackbox value from request body
+    blackboxValue = blackboxValue.blackboxdeviceid;// Fetch blackbox value from request body
+    if (blackboxValue) {
+        var BasketMgr = require('dw/order/BasketMgr');
+        var currentBasket = BasketMgr.getCurrentBasket();
+        if (currentBasket) {
+            // if (currentBasket.custom.blackboxdeviceid != null) {
+            require('dw/system/Transaction').wrap(function () {
+                currentBasket.custom.blackboxdeviceid = blackboxValue;
+            });
+            // }
+            res.json({
+                success: true,
+                message: 'value found'
+            });
+        } else {
+            res.json({
+                success: true,
+                message: 'currentBasket.custom.blackboxdeviceid attribute doesnt exists in Basket '
+            });
+        }
+    } else {
+        res.json({
+            success: false,
+            message: 'No blackbox value received'
+        });
+    }
+    next();
+});
+
 
 /**
  * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
@@ -85,7 +116,10 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 });
 
 server.prepend("Show", function (req, res, next) {
+    var Resource = require("dw/web/Resource");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
     cartHelper.setShippingMethod();
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
     var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
@@ -100,10 +134,17 @@ server.prepend("Show", function (req, res, next) {
     var viewData = res.getViewData();
     viewData.isAllSaveLater = !empty(anonymousList) ? true : false;
     viewData.isLineItemAvailable = false;
+    var paymentApiAttributes = JSONHelper.parse(preferences.getValue("paymentApiAttributes"));
+    var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? paymentApiAttributes.ACIFraudScript : Resource.msg("checkout.ACIFraud.script", "checkout", null);
+    viewData.ACIFraudScript = ACIFraudScript;
     if (currentBasket && currentBasket.getAllProductLineItems()) {
         viewData.isAllSaveLater = currentBasket.getAllProductLineItems().length == 0 && !empty(anonymousList) ? true : false;
         viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length == 0 ? false : true;
-    }  
+    }
+    // require('dw/system/Transaction').wrap(function () {
+    //     currentBasket.custom.blackboxdeviceid = "asdasd";
+    // });
+    viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
     return next();

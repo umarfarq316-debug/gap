@@ -2,11 +2,29 @@
 
 // API Includes
 const Logger = require("dw/system/Logger");
-const Resource = require("dw/web/Resource");
 
 // Script module includes
 const APIConstants = require("*/cartridge/scripts/APIConstants");
 const GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+
+//write method for tokenData
+function setTokenData(event) {
+    var tokenData = {
+        "token": {
+            "payment_data": {
+                "data": event.payment.token.paymentData.data,
+                "header": {
+                    "ephemeral_public_key": event.payment.token.paymentData.header.ephemeralPublicKey,
+                    "public_key_hash": event.payment.token.paymentData.header.publicKeyHash,
+                    "transaction_id": event.payment.token.paymentData.header.transactionId
+                },
+                "signature": event.payment.token.paymentData.signature,
+                "version": event.payment.token.paymentData.version
+            }
+        }
+    };
+    return tokenData;
+}
 
 /**
  * This method builds the HTTP call to save address service and post the address
@@ -14,28 +32,37 @@ const GapServicesManager = require("*/cartridge/scripts/services/GapServicesMana
  * @param {Object} addressObj - address object to be sent to save address service
  * @returns {Object}
  */
-function getDecryptedPaymentInfo(tokenData, headers) {
+function getDecryptedPaymentInfo(tokenData) {
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
     var AuthHelper = require("*/cartridge/scripts/login/auth");
-    var serviceHelper = require("*/cartridge/scripts/helpers/serviceHelper");
-
-    // Checks the address object and prevents the HTTP call if address fields are empty
-    if (empty(tokenData)) {
-        Logger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
-
-        return { error: true };
-    }
-
+    //POPULATE HEADERS
+    var headers = {};
     try {
-        var externalCustomerID = AuthHelper.getExternalCustomerID();
-        var transactionIdentifier = tokenData.token.payment_data.header.transaction_id;
-        headers = serviceHelper.getapplePayDecryptServiceHeaders(transactionIdentifier, APIConstants.APPLEPAY_DECRYPT_TOKEN_SERVICE);
-
-        if (empty(headers) || empty(externalCustomerID)) {
-            return { error: true };
+        var accessToken = AuthHelper.getOAuthAccessToken();
+        if (!accessToken) {
+            var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+            if (!anonymousAccessToken) {
+                Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+            } else {
+                // headers.Authorization  =  "Bearer " + anonymousAccessToken;
+                headers = {
+                    "Authorization": "Bearer " + anonymousAccessToken,
+                    "Content-Type": APIConstants.CONTENT_TYPE_JSON
+                };
+                applePayLogger.info("Anonymous token: ", anonymousAccessToken);
+            }
+        } else {
+            headers = {
+                "Authorization": "Bearer " + accessToken,
+                "Content-Type": APIConstants.CONTENT_TYPE_JSON
+            };
+            // headers.Authorization = "Bearer " + accessToken;
         }
-
-
+        headers["X-Secure"] = "VaultId";
         // HTTP call to Address service
+        applePayLogger.info("Token Data object: ", JSONHelper.stringify(tokenData));
+        // applePayLogger.info("Token Data stringify: ", JSONHelper.parse(tokenData));
         return GapServicesManager.post(APIConstants.APPLEPAY_DECRYPT_TOKEN_SERVICE)
             .setHeaders(headers)
             .send({ body: tokenData });
@@ -49,5 +76,6 @@ function getDecryptedPaymentInfo(tokenData, headers) {
     }
 }
 module.exports = {
-    getDecryptedPaymentInfo: getDecryptedPaymentInfo
+    getDecryptedPaymentInfo: getDecryptedPaymentInfo,
+    setTokenData: setTokenData
 };

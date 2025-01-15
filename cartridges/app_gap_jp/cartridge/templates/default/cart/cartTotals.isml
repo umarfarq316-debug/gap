@@ -1,8 +1,7 @@
-<iscomment> <head>
-    <script crossorigin 
-      src="https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js"> 
-    </script>
-</head> </iscomment>
+<fieldset>
+    <isinclude template="checkout/billing/blackbox" />
+</fieldset>
+
 <div class="card-body order-total-summary">
     <div class="row">
         <div class="col-6">
@@ -101,4 +100,3 @@
 <div id="apple-pay-button-container"></div>
 <iscomment> <isapplepay class="dw-apple-pay-button btn">Apple Pay</isapplepay> </iscomment>
 <isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black"> apple pay</isapplepay>
-
