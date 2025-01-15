@@ -1,7 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="Site" value="${require('dw/system/Site')}" scope="page" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
-<isset name="enableEBBDynamicCategoryName" value="${category_name.custom.enableEBBDynamicCategoryName}" scope="page" />
+<isset name="enableEBBDynamicCategoryName" value="${category_name ? category_name.custom.enableEBBDynamicCategoryName : ''}" scope="page" />
 
 <isif condition="${!empty(enableEBBDynamicCategoryName) && enableEBBDynamicCategoryName}">
     <span class="seoCategoryname d-none"></span>
