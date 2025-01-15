@@ -31,6 +31,8 @@ module.exports = {
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
+    MARIGOLD_SERVICE: "marigold.auth.https.post",
+    MARIGOLD_OFFERS_SERVICE: "marigold.api.offers.get",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -51,6 +53,10 @@ module.exports = {
     BLUEFIN_TOKEN_READ_ENDPOINT: "/api/tokenization/read",
     STORE_INVENTORY_ENDPOINT: "/catalog_inventory_statuses/v2/store_sku_statuses?market=JP",
     LLSI_SESSION_ENDPOINT: "/revocations/sessions",
+    OAUTH_TOKEN_MARIGOLD_ENDPOINT: "/oauth/token",
+    CREATE_PROFILE_MARIGOLD_ENDPOINT: "/program/api/members",
+    GET_PROFILE_MARIGOLD_ENDPOINT: "/program/api/members/",
+    GET_OFFER_MARIGOLD_ENDPOINT: "/program/api/offers",
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
@@ -82,4 +88,5 @@ module.exports = {
         RECEIVED: 'Received',
         REFUSED: 'Refused'
     },
+    MARIGOLD_CONTENT_TYPE: "application/vnd.stellar-v1+json",
 };

@@ -1,0 +1,101 @@
+<isset name="reward" value="${pdict.couponDetails}" scope="page" />
+<isif condition="${reward && reward.empty}">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+    </div>
+<iselse>
+    <div class="coupon-detail coupon-info-card">
+        <div class="justify-content-center ${!reward.active ? " coupon-expired": "" }" id="">
+            <isif condition="${reward && reward.brandID}">
+                <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
+                <div class="card-header-small align-items-center justify-content-start flex-column other-address-title">
+                    <h4 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
+                        <span class="coupon-name mb-1">
+                            <isprint value="${reward.name}" />
+                        </span>
+                        <span class="brand-icon position-absolute">
+                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                        </span>
+                    </h4>
+                </div>
+            </isif>
+            <div class="card-body email-card p-0">
+                <ul class="coupon-info instrument-info mb-2">
+                    <isif condition="${!!reward.couponCode && !reward.inStore}">
+                        <li class="coupon-info-item">
+                            <isprint value="${Resource.msgf("label.coupons.code", "account" , null, reward.couponCode)}" />
+                        </li>
+                    </isif>
+                    <li class="coupon-info-item">
+                        <isprint value="${reward.type}" />
+                    </li>
+                    <li class="coupon-info-item expiry-date">
+                        <isprint value="${Resource.msgf("label.coupons.validity", "account" , null, reward.expiryDate)}" />
+                    </li>
+                </ul>
+            </div>
+            <isif condition="${!pdict.isCartPage && !reward.online && reward.active}">
+                <isif condition="${!reward.multiCoupon}">
+                    <div class="single-code-msg mb-2">
+                        <isprint value="${Resource.msg("msg.coupon.single.hint", "account" , null)}" encoding="on" />
+                    </div>
+                </isif>
+                <div class="card-body w-100 d-flex flex-column align-items-center justify-content-center mb-2">
+                    <a href="${URLUtils.url("Account-RedeemInStoreCoupons", "rewardId", reward.id)}" class="sqrc-link-btn btn btn-outline-primary w-100"
+                        aria-label="${Resource.msg("label.button.qr.show","account",null)}"
+                        data-coupon-id="${reward.id}"
+                    >
+                        <span class="available">
+                            <isprint value="${Resource.msg("label.button.qr.show","account",null)}" />
+                        </span>
+                        <span class="applied d-none">
+                            <isprint value="${Resource.msg("label.button.qr.applied","account",null)}" />
+                        </span>
+                    </a>
+                    <isif condition="${reward.qrImg}">
+                        <div class="coupon-qrc-img text-center d-none">
+                            <p class="sqrc-help mb-2">
+                                <isprint value="${Resource.msg("msg.sqrc.display.hint","account",null)}" />
+                            </p>
+                            <img src="${reward.qrImg}" alt="${reward.couponCode}">
+                        </div>
+                    <iselse>
+                        <div class="sqrc-error mt-2 d-none">
+                            <isprint value="${Resource.msg("msg.sqrc.error.msg","account",null)}" />
+                        </div>
+                    </isif>
+                </div>
+            </isif>
+        </div>
+        <hr class="line-header-divider" />
+        <div class="coupon-info-card-footer">
+            <div class="coupon-details-header">
+                <isprint value="${Resource.msg('label.coupon.details','account',null)}" encoding="on" />
+            </div>
+            <p class="coupon-content">
+                <isprint value="${reward.content}" encoding="off" />
+                <isprint value="${reward.notes}" encoding="off" />
+            </p>
+            <div class="coupon-banner-img mb-2">
+                <img src="${reward.bannerImg}" alt="${reward.id}">
+            </div>
+            <isif condition="${pdict.isCartPage}">
+                <div class="col-12 apply-reward mb-1">
+                    <a href="${URLUtils.url("Cart-AddCoupon")}"
+                        class="btn btn-outline-primary apply-reward-btn w-100 <isif condition="${reward.applied}">applied</isif> <isif condition="${reward.applicableOnCurrentBasket}">applicable</isif>"
+                        data-code="${reward.couponCode}"
+                        data-brand="${reward.brandID.toLowerCase()}"
+                        >
+                        <isprint value="${Resource.msg('label.button.this.coupon.apply', 'cart', null)}" />
+                    </a>
+                </div>
+            </isif>
+            <span class="coupon-error" role="alert"></span>
+            <isif condition="${!pdict.isCartPage && !reward.inStore && reward.active}">
+                <span class="coupon-redemption-guideline">
+                    <isprint value="${Resource.msg("msg.coupon.redeem.hint", "account" , null)}" encoding="on" />
+                </span>
+            </isif>
+        </div>
+    </div>
+</isif>

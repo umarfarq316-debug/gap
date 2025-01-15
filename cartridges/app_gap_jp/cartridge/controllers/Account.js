@@ -66,6 +66,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var profileHelper = require("*/cartridge/scripts/helpers/profile");
     var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
     var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
 
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
@@ -103,7 +104,22 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         } else if (!isCRMCustomer) {
             CRMProfile = null;
         }
-
+        var MarigoldCouponListModel = new MarigoldCouponsList();
+        var marigoldSortedCoupons = MarigoldCouponListModel.getSortedCouponList();
+        var couponDataSummary = {
+            membersTotalCoupons: 0,
+            memberHasMoreCoupons: false
+        };
+        var  memberHasMoreCoupons = false;
+        var membersTotalCoupons = marigoldSortedCoupons ? marigoldSortedCoupons.length : 0;
+        if (membersTotalCoupons >= 3) {
+            var couponSummary = marigoldSortedCoupons.slice(0, 2);
+            memberHasMoreCoupons = true ;
+        }
+        couponDataSummary.memberHasMoreCoupons = memberHasMoreCoupons;
+        couponDataSummary.couponSummary = couponSummary;
+        couponDataSummary.membersTotalCoupons = membersTotalCoupons;
+        
         var CouponListModel = new CRMCouponsList();
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
 
@@ -163,7 +179,8 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             rewards : rewards,
             membershipWithdrawalUrl : URLUtils.url("Account-Withdrawal").toString(),
             upgradeInfoBanner: brandHelper.getContentId("upgrade-information-banner"),
-            customerCareUrl: URLUtils.url("CustomerService-HelpPage", "fid", "customerServiceContentGap", "cid", cid)
+            customerCareUrl: URLUtils.url("CustomerService-HelpPage", "fid", "customerServiceContentGap", "cid", cid),
+            couponDataSummary: couponDataSummary
         });
     }
 
@@ -280,11 +297,16 @@ server.replace(
                         redirectEvent = "failure";
                     }
 
+                    var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                    var authResponse = marigold.getOAuthMarigoldAPI();
+                    var marigoldAccount = marigold.createMarigoldMember(registrationForm, crmMemberID, authResponse.access_token);
+
                     if (currentCustomer.authenticated && !isCRMCustomer) {
                         var Transaction = require("dw/system/Transaction");
 
                         Transaction.wrap(function () {
                             currentCustomer.profile.custom.isCRMCustomer = !empty(crmAccountRes.message);
+                            currentCustomer.profile.custom.member_id = marigoldAccount ? marigoldAccount.data : marigoldAccount.data.member_id;
                         });
                     }
 
@@ -1009,12 +1031,16 @@ server.get(
         var CRMCouponModel = require("*/cartridge/scripts/helpers/CRMCoupon");
         var coupon = new CRMCouponModel();
 
+        var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCouponDetails");
+        var couponDetails = new marigoldCouponModel();
+
         var model = new HashMap();
+        model.couponDetails = couponDetails.getCoupon(req.querystring.couponID);
         model.coupon = coupon.getCoupon(req.querystring.couponID);
         model.isCartPage = req.querystring.isCart == "true";
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-        var content = new Template("account/components/couponDetail").render(model).text;
+        var content = new Template("account/components/couponDetails").render(model).text;
         res.json({
             markup: content
         });
