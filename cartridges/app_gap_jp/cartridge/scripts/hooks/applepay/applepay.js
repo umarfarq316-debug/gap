@@ -126,10 +126,10 @@ exports.placeOrder = function (order) {
             COHelpers.redeemAppliedCoupons(order);
         }
         // Construct a redirect URL to your custom order confirmation page
-        var redirectUrl = URLUtils.url("Order-Confirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString();
-
-        // Return the redirect result for Apple Pay
+        var redirectUrl = URLUtils.url("Order-Confirm", "orderID", order.orderNo, "orderToken", order.orderToken, "error", false).toString();
+        
         return {
+            status: "success",
             redirectUrl: redirectUrl
         };
 

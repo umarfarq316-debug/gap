@@ -84,19 +84,4 @@
         </a>
     </div>
     <isset name="applePayEnabled" value="${true}" scope="page" />
-<iscomment> <isset name="applePayEnabled" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('cartApplePayEnabled') && session.custom.applepaysession = true}" scope="page" />  </iscomment>
-<div class="checkout-and-applepay">
-    <div class="row">
-        <div class="${applePayEnabled ? 'col-6 col-sm-5': 'col-12' }" id="cart-checkout-button">
-            <a href="${URLUtils.https('CheckoutServices-PlaceOrder')}" class="btn btn-primary btn-block checkout-btn ${pdict.valid.error ? 'disabled' : ''}">
-                ${Resource.msg('button.checkout', 'cart', null)}
-            </a>
-        </div>
-        <isif condition="${applePayEnabled}">
-            <div class="col-6 col-sm-5" id="apple-pay-cart-button"></div>
-        </isif>
-    </div>
-</div>
-<div id="apple-pay-button-container"></div>
-<iscomment> <isapplepay class="dw-apple-pay-button btn">Apple Pay</isapplepay> </iscomment>
-<isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black"> apple pay</isapplepay>
+<isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>

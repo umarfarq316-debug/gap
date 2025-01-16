@@ -171,7 +171,7 @@
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="blackboxdeviceid">
-                <display-name xml:lang="x-default">Applied Coupons ID</display-name>
+                <display-name xml:lang="x-default">Black Box Device Id</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
