@@ -1012,3 +1012,21 @@ button.js-attribute-selector.longTextJS {
         display: none;
     }
 }
+.carousel.einstein-carousel {
+    .sliderpd .slick-dots {
+        @include media-breakpoint-up(md) {
+            bottom: -25px;
+        }
+    }
+    .slick-arrow.slick-next, .slick-arrow.slick-prev {
+        @include media-breakpoint-up(md) {
+            top: calc(38% - 16px);
+        }
+    }
+}
+
+.br-search-carousel.einstein-carousel-category {
+    .carousel-item {
+        padding: 0;
+    }
+}
