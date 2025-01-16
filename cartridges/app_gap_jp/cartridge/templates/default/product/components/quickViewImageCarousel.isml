@@ -1,7 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? " ps-lg-3" : ""}">
-    <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
+    <div id="pdpCarousel-${product.id}" class="quick-view-pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
          
             <div class="product-image-container ${pdict.carouselObjects && pdict.carouselObjects.length == 1 ? 'd-block': ''}">
                 <div class="gap-carousel main-images col-lg-12 ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'col-9 col-lg-12': ''} ">

@@ -322,6 +322,23 @@ server.append(
 
 /**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
+ * @name prepend/Order-Confirm
+ * @function
+ * @memberof Order
+ * @param {serverfunction} - get/post
+ */
+server.prepend("Confirm", function (req, res, next) {
+    if (req.httpMethod === "GET") {
+        res.setStatusCode(302);
+        res.redirect(URLUtils.url("Home-Show"));
+        this.emit("route:Complete", req, res);
+        return;
+    }
+    next();
+});
+
+/**
+ * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm
  * @function
  * @memberof Order

@@ -7409,6 +7409,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="blockedRegex">
+                <display-name xml:lang="x-default">Blocked Regex List</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <!-- Bluefin -->
             <attribute-definition attribute-id="bluefin_api_config">
                 <display-name xml:lang="x-default">Bluefin API Configurations</display-name>
@@ -7769,6 +7776,10 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="RegExp Group">
+                <display-name xml:lang="x-default">Regular Expression Group</display-name>
+                <attribute attribute-id="blockedRegex"/>
             </attribute-group>
             <attribute-group group-id="Store Inventory">
                 <display-name xml:lang="x-default">Store Inventory</display-name>

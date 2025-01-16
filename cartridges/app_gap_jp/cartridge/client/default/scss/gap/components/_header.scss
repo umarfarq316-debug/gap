@@ -130,11 +130,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     .dropdown-menu.show > .dropdown-menu-inner {
         @include media-breakpoint-between(xl, xxl) {
             padding: rem-calc(20 46 20 25);
+            max-height: 580px;
         }
 
         @include media-breakpoint-up(xxxl) {
             max-width: 90vw;
             padding: rem-calc(20 46 20 25);
+            max-height: 580px;
         }
     }
 }

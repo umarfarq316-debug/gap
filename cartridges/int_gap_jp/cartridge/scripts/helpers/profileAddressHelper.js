@@ -10,6 +10,7 @@ const sessionHelper = require("*/cartridge/scripts/helpers/sessionHelper");
 const profileAddressServices = require("*/cartridge/scripts/services/ProfileAddressServices");
 const AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 const arrayUtils = require("*/cartridge/scripts/util/array");
+var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
 
 /**
  * This method get an address of a customer from the GAP service.
@@ -158,6 +159,8 @@ function saveAddress(formType, saveAddressType, customer, addressVerifiedStatus)
     // Address object to send to save address service call
     saveAddressType = saveAddressType || AddressValidatorConfig.ADDRESS_FORM_TYPE.ALL;
     var addressObj = getSaveAddressObj(addressForm, saveAddressType, customer, addressVerifiedStatus);
+    filterAddressFields.sanitizeSaveAddressFields(addressObj);
+
     // Response object from save address service call
     var saveAddressResult = profileAddressServices.saveAddress(addressObj);
 

@@ -108,8 +108,8 @@ function createCRMProfileData(form, edit) {
             "isSubscribeBrfsMailNews": emailSubscription.indexOf("brfnews") != -1
         };
 
-        if (empty(customer.profile) && edit == false) {
-            payload.emailAddress = formObject.customer.email
+        if (edit == false) {
+            payload.emailAddress = formObject.customer.email;
         }
 
         if (customer && !empty(customer.profile)) {

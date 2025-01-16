@@ -924,6 +924,8 @@ button.js-attribute-selector.longTextJS {
 }
 .product-tile .image-container .quickview {
     padding: 4px;
+    bottom: 0;
+    right: 0;
 }
 .product-tile .tile-body .pdp-link {
     padding-top: 8px;
@@ -1002,5 +1004,11 @@ button.js-attribute-selector.longTextJS {
         .recommendations .carousel-inner .glide-slides .glide-slide {
             padding: 0 16px 0 0;
         }
+    }
+}
+
+#addToCartSuccess {
+    .product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
+        display: none;
     }
 }

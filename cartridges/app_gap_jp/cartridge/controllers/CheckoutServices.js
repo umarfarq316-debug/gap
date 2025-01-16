@@ -39,6 +39,7 @@ server.extend(module.superModule);
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
 
     var billingForm = server.forms.getForm("billing");
     var viewData = res.getViewData();
@@ -59,6 +60,9 @@ server.append("SubmitPayment", function (req, res, next) {
         viewData.phone =  { value: phoneNumber };
     }
     
+    if (viewData.address) {
+        filterAddressFields.sanitizeBillingAddressFields(viewData.address);
+    }
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function () {

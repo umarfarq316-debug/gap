@@ -7,7 +7,7 @@
 
     assets.addJs("/js/einsteinCarousel.js");
 </isscript>
-
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="container pd-einsteincarousel carousel-brand-${pdict.brand} ${pdict.maxWidth}" style="height:fit-content;">
     <div class="ctitle d-flex">
         <isif condition="${pdict.textHeadline}">
@@ -26,7 +26,7 @@
             </isif>
         </isif>
     </div>
-    <div class="experience-einstein-carousel 
+    <div class="experience-einstein-carousel ${brandHelper.isGAPBrand() ? '' : 'br-search-carousel'}
         displayProduct-${pdict.hidePrice} 
         displayPrice-${pdict.hidePrice}
         displayMarketing-${pdict.hideMarketingFlag}
