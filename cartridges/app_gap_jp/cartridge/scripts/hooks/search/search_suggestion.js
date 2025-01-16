@@ -70,7 +70,9 @@ function modifyGETResponse(doc) {
                 if (level4Category && 
                     level4Category.custom && 
                     level4Category.custom.showCategorySuggestion && 
-                    level4Category.online) {
+                    level4Category.online &&
+                    (!level4Category.onlineFrom || new Date(level4Category.onlineFrom) <= new Date()) && 
+                    (!level4Category.onlineTo || new Date(level4Category.onlineTo) >= new Date())) {
                     categories.push({
                         id: level4Category.ID,
                         c_name: level4Category.displayName,
