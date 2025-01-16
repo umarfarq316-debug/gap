@@ -212,4 +212,52 @@
     background-repeat: no-repeat;
     background-position: bottom;
     vertical-align: bottom;
+    cursor: pointer;
 }
+
+.consent-accordion {
+    display: none;
+    border: 1px solid #dedede;
+    margin: 8px 0;
+}
+
+.popup-header {
+    padding: 8px 16px;
+    background-color: #F5F6F8;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    color: #2b2b2b; 
+}
+
+.popup-body {
+    padding: 16px;
+    color: #2b2b2b;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5; 
+}
+ 
+
+.consent-checkbox input[type=checkbox] ,
+ .consent-checkbox .form-control[type=checkbox] {
+    accent-color: #002554;
+}
+
+.consent-checkbox input[type=checkbox] ,
+.consent-checkbox .form-control[type=checkbox] {
+    border-color: #fff;
+    height: 1rem;
+    width: 1rem;
+    margin-bottom: 0;
+    margin-top: 10px;
+    vertical-align: bottom;
+}
+
+.br .consent-checkbox   input[type=checkbox],
+.br .consent-checkbox  .form-control[type=checkbox] {
+    accent-color: #231f20;
+}
+
