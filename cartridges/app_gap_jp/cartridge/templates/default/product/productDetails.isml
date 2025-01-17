@@ -305,6 +305,11 @@
                                     </div>
                                 </isloop>
 
+                                <isif condition="${virtusizeEnable}">
+                                    <div class="vs-placeholder-inpage"></div>
+                                    <input type="hidden" class="virtu-size-gender-br" value="${pdict.departmentTags}">
+                                </isif>
+
                                 <!-- Size Chart -->
                                 <isif condition="${product.variationAttributes && product.sizeChartId}">
                                     <div class="size-chart d-none">
