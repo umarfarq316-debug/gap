@@ -1315,3 +1315,9 @@
         }
     }
 }
+
+#quickViewModal {
+    .product-detail .attributes .swatch-circle {
+        border-radius: 0;
+    }
+}

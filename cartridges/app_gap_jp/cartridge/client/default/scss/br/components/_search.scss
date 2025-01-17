@@ -1152,7 +1152,7 @@ header {
 
 #addToCartSuccess {
     .product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
-        display: none;
+        display: none !important;
     }
 }
 
