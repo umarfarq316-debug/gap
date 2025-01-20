@@ -5,6 +5,7 @@
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapCCFraudValidation");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var URLUtils = require("dw/web/URLUtils");
 
 /**
  * Builds Order Lines/product line items object for auth/fraud check API
@@ -234,6 +235,24 @@ module.exports = {
 
         //auditData
         fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
+        fvReqBody.three_ds_secure = {
+            "browser_info": {
+              "accept_header": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
+              "color_depth": "32",
+              "java_enabled": "true",
+              "java_script_enabled": "true",
+              "language": "en-JP",
+              "screen_height": "723",
+              "screen_width": "1536",
+              "time_zone_offset": ""
+            },
+            "origin_url": "https://www.gapinc.com/checkout",
+            "version":"3d2"
+        };
+        fvReqBody.threeDS2RequestData = {
+            "notificationURL": URLUtils.url("CheckoutServices-ThreeDSNotification").toString(),
+        };
 
         return fvReqBody;
     }

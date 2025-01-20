@@ -50,14 +50,14 @@ function handlePayments(req, order, orderNumber) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
-
+        var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
                 var paymentInstrument = paymentInstruments[i];
                 var paymentProcessor = PaymentMgr
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
-                var authorizationResult;
+                
                 if (paymentProcessor === null) {
                     Transaction.begin();
                     paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
@@ -81,8 +81,8 @@ function handlePayments(req, order, orderNumber) {
 
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                        result.error = true;
-                        result.rescode = authorizationResult.rescode;
+                        authorizationResult.error = true;
+                        authorizationResult.rescode = result.rescode;
                         break;
                     }
                 }
@@ -90,7 +90,7 @@ function handlePayments(req, order, orderNumber) {
         }
     }
 
-    return result;
+    return authorizationResult;
 }
 
 /**

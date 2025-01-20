@@ -254,7 +254,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor) {
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: ccAuthFraudResBody.auth_response.three_ds_response.reason_code, resDetails: ccAuthFraudResBody.auth_response.three_ds_response};
 }
 
 /**

@@ -154,6 +154,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var Logger = require("dw/system/Logger");
+    var StringUtils = require("dw/util/StringUtils");
 
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
@@ -297,11 +298,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         req: req,
         res: res
     };
-    var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
-    if (postAuthCustomizations && Object.prototype.hasOwnProperty.call(postAuthCustomizations, "error")) {
-        res.json(postAuthCustomizations);
-        return next();
-    }
 
     if (order.getCustomerEmail() === "undefined") {
         var currentCustomer = session.getCustomer();
@@ -320,6 +316,27 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         return next();
     }
 
+    var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+    if (postAuthCustomizations.isFinal == false) {
+        var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
+        var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+        fingerprintres = JSON.parse(fingerprintres);
+      
+        var dataObj = { 
+            threeDSServerTransID : fingerprintres.acsTransID,
+            threeDSMethodNotificationURL : fingerprintres.acsURL,
+            threeDSMethodUrl: fingerprintres.threeDSNotificationURL
+        };
+
+        var stringifiedDataObject = JSON.stringify(dataObj);
+        var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+        encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+        res.json({
+            encodedJSON: encodedJSON,
+            threeDSMethodNotificationURL: fingerprintres.threeDSMethodNotificationURL
+        });
+        return next();
+    }
     var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", currentBasket, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
     if (fraudDetectionStatus.status === "fail") {
         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
@@ -407,6 +424,21 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
         success: !result.error
     });
 
+    next();
+});
+
+/**
+ * CheckoutServices-ThreeDSNotification : The CheckoutServices-ThreeDSNotification endpoint Handles the fingerprint response
+ * @name Base/CheckoutServices-ThreeDSMethodNotification
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.get('ThreeDSNotification', function (req, res, next) {
+    // Handle the fingerprint response
     next();
 });
 
