@@ -1020,7 +1020,7 @@ button.js-attribute-selector.longTextJS {
     }
     .slick-arrow.slick-next, .slick-arrow.slick-prev {
         @include media-breakpoint-up(md) {
-            top: calc(38% - 16px);
+            top: calc(35% - 16px);
         }
     }
 }
