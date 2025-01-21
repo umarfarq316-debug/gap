@@ -132,6 +132,21 @@ var address = require("../components/address");
             }
         }
 
+        // Collect browser information
+        function getBrowserInfo() {
+            return {
+                accept_header: navigator.userAgent,
+                user_agent: navigator.userAgent,
+                color_depth: screen.colorDepth,
+                java_enabled: true,
+                java_script_enabled: true,
+                language: "en-JP",
+                screen_height: screen.height,
+                screen_width: screen.width,
+                time_zone_offset: new Date().getTimezoneOffset()
+            };
+        }
+        
         var header = $(".order-summary-header");
         var orderReviewStep = $(".ghost-state.order-review-step");
         // var headerHeight = header.outerHeight();
@@ -516,9 +531,11 @@ var address = require("../components/address");
                     
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.spinner().start();
+                    const browserInfo = getBrowserInfo();
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
+                        data: {browserInfo: JSON.stringify(browserInfo)},
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");

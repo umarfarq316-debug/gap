@@ -290,8 +290,13 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });
     }
 
+    var browserInfoObj = {};
+    var httpParameterMap = req.httpParameterMap; // Retrieve the string
+    browserInfoObj.browserInfo = httpParameterMap ? httpParameterMap.browserInfo.value : null;
+    browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
+
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
+    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, browserInfoObj);
 
     // Handle custom processing post authorization
     var options = {
