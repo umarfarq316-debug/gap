@@ -338,7 +338,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
         res.json({
             encodedJSON: encodedJSON,
-            threeDSMethodNotificationURL: fingerprintres.threeDSMethodNotificationURL
+            threeDSMethodNotificationURL: fingerprintres.acsURL
         });
         return next();
     }

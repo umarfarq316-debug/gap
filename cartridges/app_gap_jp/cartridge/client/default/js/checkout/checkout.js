@@ -553,6 +553,9 @@ var address = require("../components/address");
                                     defer.reject(data);
                                 }
                                 $.spinner().stop();
+                            } else if (data.encodedJSON) {
+                                $('#encodedJSON').val(data.encodedJSON);
+                                $("#3dform").submit();
                             } else {
                                 $(".invalid-address-err-message").hide();
                                 var redirect = $("<form>")

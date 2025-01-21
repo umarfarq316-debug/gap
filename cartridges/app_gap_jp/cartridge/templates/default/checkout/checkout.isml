@@ -200,6 +200,11 @@
                     <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
+                    <iscomment> 3DS Iframe </iscomment>
+                    <form method="POST" action="https:\/\/pal-test.adyen.com\/threeds2simulator\/acs\/startMethod.shtml" id="3dform" target="3ds_iframe">
+                        <input type="hidden" name="threeDSMethodData" id="encodedJSON" />
+                    </form>
+                    <iframe name="3ds_iframe" style="display:none;"></iframe>
 
                     <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
