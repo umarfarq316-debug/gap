@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="card-body order-total-summary">
     <div class="row">
         <div class="col-6">
@@ -79,5 +80,19 @@
             <img src="${URLUtils.staticURL('/images/chevron-right.svg')}" style="width: 12px; height: 12px; margin-left: 10px; margin-top: 6px;"/>
         </a>
     </div>
+
+    <hr class="total-item-divider d-block d-md-none mb-1">
+
+    <isif condition="${brandHelper.isGAPBrand()}">
+        <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none ${brandHelper.isGAPBrand() ? 'gapbox' : ''}">
+            <iscontentasset aid="cart-decision-box-gap" />
+        </div>
+    </isif>
+
+    <isif condition="${!brandHelper.isGAPBrand()}">
+        <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none ${brandHelper.isGAPBrand() ? '' : 'gapbox'}">
+            <iscontentasset aid="cart-decision-box-br" />
+        </div>
+    </isif>
 </div>
 
