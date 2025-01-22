@@ -169,7 +169,8 @@ function populateAddress(addressDetails) {
 
     if (address) {
         addressModel.city = address.cityName || "";
-        addressModel.stateCode = address.stateProvinceName || "";
+        // addressModel.stateCode = address.stateProvinceName || "";
+        addressModel.stateCode = "Toincho";
         addressModel.address1 = address.addressLine1 || "";
         addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
