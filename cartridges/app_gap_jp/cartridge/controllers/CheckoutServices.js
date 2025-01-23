@@ -321,27 +321,28 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });  
         return next();
     }
-
-    var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
-    if (postAuthCustomizations.isFinal == false) {
-        var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
-        var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
-        fingerprintres = JSON.parse(fingerprintres);
-      
-        var dataObj = { 
-            threeDSServerTransID : fingerprintres.acsTransID,
-            threeDSMethodNotificationURL : fingerprintres.acsURL,
-            threeDSMethodUrl: fingerprintres.threeDSNotificationURL
-        };
-
-        var stringifiedDataObject = JSON.stringify(dataObj);
-        var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
-        encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-        res.json({
-            encodedJSON: encodedJSON,
-            threeDSMethodNotificationURL: fingerprintres.acsURL
-        });
-        return next();
+    if (!empty(handlePaymentResult) && !empty(handlePaymentResult.resDetails)) {
+        var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+        if (postAuthCustomizations.isFinal == false) {
+            var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
+            var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+            fingerprintres = JSON.parse(fingerprintres);
+          
+            var dataObj = { 
+                threeDSServerTransID : fingerprintres.acsTransID,
+                threeDSMethodNotificationURL : fingerprintres.acsURL,
+                threeDSMethodUrl: fingerprintres.threeDSNotificationURL
+            };
+    
+            var stringifiedDataObject = JSON.stringify(dataObj);
+            var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+            encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+            res.json({
+                encodedJSON: encodedJSON,
+                threeDSMethodNotificationURL: fingerprintres.acsURL
+            });
+            return next();
+        }
     }
     var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", currentBasket, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
     if (fraudDetectionStatus.status === "fail") {

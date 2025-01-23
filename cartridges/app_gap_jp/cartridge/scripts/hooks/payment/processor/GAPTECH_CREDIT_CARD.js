@@ -254,7 +254,13 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: ccAuthFraudResBody.auth_response.three_ds_response.reason_code, resDetails: ccAuthFraudResBody.auth_response.three_ds_response};
+    return { 
+        fieldErrors: fieldErrors,
+        serverErrors: serverErrors, 
+        error: error, 
+        rescode: ('three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null, 
+        resDetails: ('three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null
+    };
 }
 
 /**
