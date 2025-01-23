@@ -292,7 +292,8 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
 
     var browserInfoObj = {};
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
-    browserInfoObj.browserInfo = httpParameterMap ? httpParameterMap.browserInfo.value : null;
+    var browserInfo = httpParameterMap ? httpParameterMap.browserInfo.value : null;
+    browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : "";
     browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
 
     // Handles payment authorization
