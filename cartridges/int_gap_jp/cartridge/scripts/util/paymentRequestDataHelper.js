@@ -191,7 +191,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -202,7 +202,11 @@ function copyAddressToObject(apiAddress, email, emailKey) {
     address.countryCode = apiAddress.countryCode.value;
     address.countyName = getCountryName(apiAddress.countryCode.value);
     address.postalCode = apiAddress.postalCode;
-    address.stateProvinceCode = getStateCode(apiAddress.stateCode);
+    if (session.custom.applePaySession == "yes") {
+        address.stateProvinceCode = getStateCode(prefectureApplePayValue);
+    } else {
+        address.stateProvinceCode = getStateCode(apiAddress.stateCode);
+    }
     address.stateProvinceName = apiAddress.stateCode;
 
     if (email) {//these fields are used in fraud validation and order placement services
@@ -240,7 +244,7 @@ function getStateCode(prefectureName) {
     return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
-function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
+function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectureApplePayValue) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.address_line1 = apiAddress.address1;
@@ -251,8 +255,11 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
     address.postal_code = apiAddress.postalCode;
-    address.state_province_code = "Toincho";//rewrite this for applepay
-    // address.state_province_code = getStateCode(apiAddress.stateCode);//rewrite this for applepay
+    if (session.custom.applePaySession == "yes") {
+        address.state_province_code = getStateCode(prefectureApplePayValue);//rewrite this for applepay
+    } else {
+        address.state_province_code = getStateCode(apiAddress.stateCode);//rewrite this for applepay
+    }
     address.state_province_name = apiAddress.stateCode;
 
     if (shippingAddress == true) {//these fields are used in fraud validation and order placement services

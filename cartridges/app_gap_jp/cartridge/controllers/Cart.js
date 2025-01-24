@@ -43,11 +43,9 @@ server.post('BlackBoxId', function (req, res, next) {
         var BasketMgr = require('dw/order/BasketMgr');
         var currentBasket = BasketMgr.getCurrentBasket();
         if (currentBasket) {
-            // if (currentBasket.custom.blackboxdeviceid != null) {
             require('dw/system/Transaction').wrap(function () {
                 currentBasket.custom.blackboxdeviceid = blackboxValue;
             });
-            // }
             res.json({
                 success: true,
                 message: 'value found'

@@ -35,6 +35,10 @@
         {
             "name": "dw.extensions.applepay.paymentAuthorized.createOrder",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.prepareBasket",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         }
     ]
 }

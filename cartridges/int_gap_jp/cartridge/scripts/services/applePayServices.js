@@ -8,6 +8,11 @@ const APIConstants = require("*/cartridge/scripts/APIConstants");
 const GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 
 //write method for tokenData
+function setPrefectureValueForApplePay(event) {
+    session.custom.billingAddressPrefecture = event.payment.billingContact.locality;
+    session.custom.shippingAddressPrefecture = event.payment.shippingContact.locality;
+}
+
 function setTokenData(event) {
     var tokenData = {
         "token": {
@@ -77,5 +82,6 @@ function getDecryptedPaymentInfo(tokenData) {
 }
 module.exports = {
     getDecryptedPaymentInfo: getDecryptedPaymentInfo,
-    setTokenData: setTokenData
+    setTokenData: setTokenData,
+    setPrefectureValueForApplePay: setPrefectureValueForApplePay
 };
