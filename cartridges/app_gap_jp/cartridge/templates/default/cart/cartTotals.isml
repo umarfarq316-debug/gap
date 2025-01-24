@@ -83,16 +83,14 @@
 
     <hr class="total-item-divider d-block d-md-none mb-1">
 
-    <isif condition="${brandHelper.isGAPBrand()}">
-        <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none ${brandHelper.isGAPBrand() ? 'gapbox' : ''}">
+    
+    <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none gapbox">
+        <isif condition="${brandHelper.isGAPBrand()}">
             <iscontentasset aid="cart-decision-box-gap" />
-        </div>
-    </isif>
-
-    <isif condition="${!brandHelper.isGAPBrand()}">
-        <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none ${brandHelper.isGAPBrand() ? '' : 'gapbox'}">
+        <iselse>
             <iscontentasset aid="cart-decision-box-br" />
-        </div>
-    </isif>
+        </isif>
+    </div>
+
 </div>
 
