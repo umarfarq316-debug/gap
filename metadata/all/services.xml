@@ -93,13 +93,13 @@
     </service-credential>
 
     <service-credential service-credential-id="gaptech.order.history.post.credentials">
-        <url>https://stage.api.gap.com/commerce/orders-lifecycle/olga/olga-aggregation-service/graphql</url>
+        <url>https://stage.api.gap.com/commerce_orders/graphql</url>
         <user-id/>
         <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.order.details.post.credential">
-        <url>https://stage.api.gap.com/commerce/orders-lifecycle/olga/olga-aggregation-service/graphql</url>
+        <url>https://stage.api.gap.com/commerce_orders/graphql</url>
         <user-id/>
         <password/>
     </service-credential>
