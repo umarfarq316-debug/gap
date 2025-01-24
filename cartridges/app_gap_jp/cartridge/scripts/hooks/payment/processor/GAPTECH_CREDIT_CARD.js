@@ -258,8 +258,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
         fieldErrors: fieldErrors,
         serverErrors: serverErrors, 
         error: error, 
-        rescode: ('three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null, 
-        resDetails: ('three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null
+        rescode: ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null, 
+        resDetails: ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null
     };
 }
 

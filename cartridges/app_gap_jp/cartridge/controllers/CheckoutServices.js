@@ -292,12 +292,17 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
 
     var browserInfoObj = {};
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
-    var browserInfo = httpParameterMap ? httpParameterMap.browserInfo.value : null;
-    browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : "";
-    browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
+    var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
+    browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
 
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, browserInfoObj);
+    var handlePaymentResult;
+    if (!empty(browserInfoObj.browserInfo)) {
+        browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, browserInfoObj);
+    } else {
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null);
+    }
 
     // Handle custom processing post authorization
     var options = {
@@ -329,9 +334,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             fingerprintres = JSON.parse(fingerprintres);
           
             var dataObj = { 
-                threeDSServerTransID : fingerprintres.acsTransID,
-                threeDSMethodNotificationURL : fingerprintres.acsURL,
-                threeDSMethodUrl: fingerprintres.threeDSNotificationURL
+                threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                threeDSMethodNotificationURL : fingerprintres.threeDSMethodNotificationURL,
+                threeDSMethodUrl: fingerprintres.threeDSMethodUrl
             };
     
             var stringifiedDataObject = JSON.stringify(dataObj);
@@ -435,7 +440,7 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
 });
 
 /**
- * CheckoutServices-ThreeDSNotification : The CheckoutServices-ThreeDSNotification endpoint Handles the fingerprint response
+ * CheckoutServices-ThreeDSMethodNotification : The CheckoutServices-ThreeDSMethodNotification endpoint Handles the fingerprint response
  * @name Base/CheckoutServices-ThreeDSMethodNotification
  * @function
  * @memberof CheckoutServices
@@ -444,8 +449,30 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - post
  */
-server.get('ThreeDSNotification', function (req, res, next) {
+server.get('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
+    var handleNotify = require('*/cartridge/scripts/handleNotify');
+    var notificationResult = handleNotify.handleFingerprintRes(request.httpParameterMap);
+    if (notificationResult.success) {
+      //render('notify');
+    } else {
+      //render('error');
+    }
+    next();
+});
+
+/**
+ * CheckoutServices-ThreeDSNotification : The CheckoutServices-ThreeDSNotification endpoint Handles the Challenge response
+ * @name Base/CheckoutServices-ThreeDSNotification
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.get('ThreeDSNotification', function (req, res, next) {
+    // Handle the Challenge response
     next();
 });
 

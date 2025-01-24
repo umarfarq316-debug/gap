@@ -134,17 +134,21 @@ var address = require("../components/address");
 
         // Collect browser information
         function getBrowserInfo() {
-            return {
-                accept_header: navigator.userAgent,
-                user_agent: navigator.userAgent,
-                color_depth: screen.colorDepth,
-                java_enabled: true,
-                java_script_enabled: true,
-                language: "en-JP",
-                screen_height: screen.height,
-                screen_width: screen.width,
-                time_zone_offset: new Date().getTimezoneOffset()
-            };
+            try {
+                return {
+                    accept_header: navigator.userAgent,
+                    user_agent: navigator.userAgent,
+                    color_depth: screen.colorDepth,
+                    java_enabled: navigator.javaEnabled(),
+                    java_script_enabled: (typeof window !== "undefined"),
+                    language: "en-JP",
+                    screen_height: screen.height,
+                    screen_width: screen.width,
+                    time_zone_offset: new Date().getTimezoneOffset()
+                };
+            } catch (error) {
+                return null;
+            }
         }
         
         var header = $(".order-summary-header");

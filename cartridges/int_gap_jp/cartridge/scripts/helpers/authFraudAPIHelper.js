@@ -235,14 +235,13 @@ module.exports = {
 
         //auditData
         fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
-        fvReqBody.three_ds_secure = {
-            "browser_info": browserInfoObj.browserInfo,
-            "origin_url": browserInfoObj.origin_url,
-            "version":"3d2"
-        };
-        fvReqBody.threeDS2RequestData = {
-            "notificationURL": URLUtils.url("CheckoutServices-ThreeDSNotification").toString(),
-        };
+        if (!empty(browserInfoObj.browserInfo)) {
+            fvReqBody.three_ds_secure = {
+                "browser_info": browserInfoObj.browserInfo,
+                "origin_url": browserInfoObj.origin_url,
+                "version":"3d2"
+            };
+        }
 
         return fvReqBody;
     }
