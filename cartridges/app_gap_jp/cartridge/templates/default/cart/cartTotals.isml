@@ -84,4 +84,7 @@
         </a>
     </div>
     <isset name="applePayEnabled" value="${true}" scope="page" />
-<isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black"></isapplepay>
+    <div class="apple-pay-section mt-1" >
+        <isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+    </div>
+</div>
