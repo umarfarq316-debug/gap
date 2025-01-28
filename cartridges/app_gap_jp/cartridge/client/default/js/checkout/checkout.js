@@ -132,6 +132,10 @@ var address = require("../components/address");
             }
         }
 
+        function openPopup() {
+            $('#popupDiv').removeClass('d-none').show(); // Show the popup
+        }
+
         // Collect browser information
         function getBrowserInfo() {
             try {
@@ -558,8 +562,16 @@ var address = require("../components/address");
                                 }
                                 $.spinner().stop();
                             } else if (data.encodedJSON) {
-                                $('#encodedJSON').val(data.encodedJSON);
-                                $("#3dform").submit();
+                                const encodedJSON = data.encodedJSON;
+                                if (data.rescode == "IdentifyShopper") {
+                                    $('#encodedJSON').val(encodedJSON);
+                                     $('#identifyform').submit();
+                                } else if (data.rescode == "ChallengeShopper") {
+                                    $('#challengeencodedJSON').val(encodedJSON);
+                                    openPopup();
+                                    $('#3dform').submit();
+                                }
+                                $.spinner().stop();
                             } else {
                                 $(".invalid-address-err-message").hide();
                                 var redirect = $("<form>")

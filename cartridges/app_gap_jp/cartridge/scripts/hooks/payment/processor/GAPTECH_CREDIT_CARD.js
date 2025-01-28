@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfoObj, fingerprintres) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -224,7 +224,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
-        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, browserInfoObj);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, browserInfoObj, fingerprintres);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
 
@@ -254,12 +254,14 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
+    var rescode = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null;
+    var resDetails = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null
     return { 
         fieldErrors: fieldErrors,
         serverErrors: serverErrors, 
         error: error, 
-        rescode: ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null, 
-        resDetails: ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null
+        rescode: rescode, 
+        resDetails: resDetails
     };
 }
 

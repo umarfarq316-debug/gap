@@ -23,7 +23,7 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber, browserInfoObj) {
+function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
@@ -71,7 +71,8 @@ function handlePayments(req, order, orderNumber, browserInfoObj) {
                             orderNumber,
                             paymentInstrument,
                             paymentProcessor,
-                            browserInfoObj
+                            browserInfoObj,
+                            fingerprintres
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(

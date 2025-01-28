@@ -176,7 +176,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, browserInfoObj) {
+    getAuthFraudValidationRequestBody: function (order, browserInfoObj, fingerprintres) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -242,6 +242,11 @@ module.exports = {
                 "version":"3d2"
             };
         }
+        // if (!empty(fingerprintres)) {
+        //     fvReqBody.three_ds_secure = {
+        //         "three_ds_result": fingerprintres
+        //     }
+        // }
 
         return fvReqBody;
     }
