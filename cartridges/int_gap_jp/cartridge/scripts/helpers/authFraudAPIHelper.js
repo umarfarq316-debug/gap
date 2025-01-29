@@ -233,6 +233,11 @@ module.exports = {
         //orderInfo
         fvReqBody.customer_details = customerObj;
 
+        fvReqBody.threeDS2RequestData = {
+            "deviceChannel": "browser",
+            "notificationURL": URLUtils.url("CheckoutServices-ThreeDSMethodNotification").toString()
+        };
+
         //auditData
         fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
         if (!empty(browserInfoObj.browserInfo)) {
@@ -246,6 +251,10 @@ module.exports = {
         //     fvReqBody.three_ds_secure = {
         //         "three_ds_result": fingerprintres
         //     }
+        //      fvReqBody.threeDS2RequestData = {
+        //          "threeDSCompInd": "Y"
+        //      };
+        //      fvReqBody.threeDS2Token = fingerprintres;
         // }
 
         return fvReqBody;
