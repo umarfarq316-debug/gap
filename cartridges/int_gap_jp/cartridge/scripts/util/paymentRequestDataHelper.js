@@ -260,6 +260,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectur
     } else {
         address.state_province_code = getStateCode(apiAddress.stateCode);//rewrite this for applepay
     }
+    //Hard coded for applepay testing
+    address.state_province_code = "Toincho";
     address.state_province_name = apiAddress.stateCode;
 
     if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
