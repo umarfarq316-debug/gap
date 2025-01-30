@@ -271,6 +271,13 @@
                 </div>
             </div>
         </div>
+        <iscomment> 3DS Iframe </iscomment>
+        <div id="popupDiv" class="d-none threedsPopupDiv">
+            <form method="POST" action="" id="3dform" target="3ds_iframe">
+                <input type="hidden" name="creq" id="challengeencodedJSON" />
+            </form>
+            <iframe name="3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>
+        </div>
     </div>
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
     <isset name="pageID" value="" scope="page" />
@@ -297,11 +304,3 @@
         </isif>
     </div>
 </div>
-
-<iscomment> 3DS Iframe </iscomment>
-<div id="popupDiv" class="d-none threedsPopupDiv">
-    <form method="POST" action="" id="3dform" target="3ds_iframe">
-        <input type="hidden" name="creq" id="challengeencodedJSON" />
-    </form>
-</div>
-<iframe name="3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>
