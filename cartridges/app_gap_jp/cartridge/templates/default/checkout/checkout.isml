@@ -200,20 +200,12 @@
                     <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
-                    <div class="identifyshopperiframe"> 
-                        <form method="POST" action="https://pal-test.adyen.com/threeds2simulator/acs/startMethod.shtml" id="identifyform" target="identify_iframe">
+                    <div class="identifyshopperiframe">
+                        <form method="POST" action="" id="identifyform" target="identify_iframe">
                             <input type="hidden" name="threeDSMethodData" id="encodedJSON" />
                         </form>
                         <iframe name="identify_iframe" style="display:none;"></iframe>
                     </div>
-                    <iscomment> 3DS Iframe </iscomment>
-                    <div id="popupDiv" class="d-none" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #fff; padding: 20px; z-index: 1050; width: 80%; max-width: 600px; border-radius: 8px; display: none;">
-                        <form method="POST" action="https://pal-test.adyen.com/threeds2simulator/acs/challenge.shtml" id="3dform" target="3ds_iframe">
-                            <input type="hidden" name="creq" id="challengeencodedJSON" />
-                        </form>
-                        <iframe name="3ds_iframe" width="100%" height="400px" style="border: none;"></iframe>
-                    </div>
-
                     <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
                         >
@@ -305,3 +297,11 @@
         </isif>
     </div>
 </div>
+
+<iscomment> 3DS Iframe </iscomment>
+<div id="popupDiv" class="d-none threedsPopupDiv">
+    <form method="POST" action="" id="3dform" target="3ds_iframe">
+        <input type="hidden" name="creq" id="challengeencodedJSON" />
+    </form>
+</div>
+<iframe name="3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>

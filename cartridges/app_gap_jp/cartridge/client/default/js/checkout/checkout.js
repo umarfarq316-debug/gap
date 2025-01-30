@@ -564,9 +564,11 @@ var address = require("../components/address");
                             } else if (data.encodedJSON) {
                                 const encodedJSON = data.encodedJSON;
                                 if (data.rescode == "IdentifyShopper") {
+                                    $("#identifyform").attr("action", data.actionUrl);
                                     $('#encodedJSON').val(encodedJSON);
                                      $('#identifyform').submit();
                                 } else if (data.rescode == "ChallengeShopper") {
+                                    $("#3dform").attr("action", data.actionUrl);
                                     $('#challengeencodedJSON').val(encodedJSON);
                                     openPopup();
                                     $('#3dform').submit();

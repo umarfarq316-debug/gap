@@ -243,18 +243,9 @@ module.exports = {
             };
             fvReqBody.threeDS2RequestData = {
                 "deviceChannel": "browser",
-                "notificationURL": URLUtils.url("CheckoutServices-ThreeDSMethodNotification").toString()
+                "notificationURL": URLUtils.https("CheckoutServices-ThreeDSMethodNotification").toString()
             };
         }
-        // if (!empty(fingerprintres)) {
-        //     fvReqBody.three_ds_secure = {
-        //         "three_ds_result": fingerprintres
-        //     }
-        //      fvReqBody.threeDS2RequestData = {
-        //          "threeDSCompInd": "Y"
-        //      };
-        //      fvReqBody.threeDS2Token = fingerprintres;
-        // }
 
         return fvReqBody;
     }

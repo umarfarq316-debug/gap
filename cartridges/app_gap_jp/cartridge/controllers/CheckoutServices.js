@@ -353,7 +353,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             res.json({
                 error: false,
                 encodedJSON: encodedJSON,
-                threeDSMethodNotificationURL: fingerprintres.threeDSMethodNotificationURL,
+                actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
                 rescode: postAuthCustomizations.paymentResponse.rescode,
                 threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "orderNo", order.orderNo, "fingerprintres", postAuthRes.token).toString()
             });
@@ -462,14 +462,6 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  */
 server.get('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
-    var handleNotify = require('*/cartridge/scripts/handleNotify');
-    var notificationResult = handleNotify.handleFingerprintRes(request.httpParameterMap);
-    if (notificationResult.success) {
-      //render('notify');
-    } else {
-      //render('error');
-    }
-    next();
 });
 
 /**
@@ -483,15 +475,6 @@ server.get('ThreeDSMethodNotification', function (req, res, next) {
  * @param {serverfunction} - post
  */
 server.get('ThreeDSNotification', server.middleware.https, function (req, res, next) {
-    // var OrderMgr = require("dw/order/OrderMgr");
-    // var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    // Handle the Challenge response
-    // var orderNo = req.querystring.orderNo;
-    // var fingerprintres = req.querystring.fingerprintres
-    // var order = OrderMgr.getOrder(orderNo);
-
-    // // Handles payment authorization
-    // var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, fingerprintres);
     next();
 });
 
