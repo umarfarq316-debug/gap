@@ -61,6 +61,19 @@
                                             ${Resource.msg('link.login.forgotpassword', 'login', null)}
                                         </a>
                                         <isinclude template="account/password/requestPasswordResetModal"/>
+
+                                        <div class="consent-wrap">
+                                            <span class="info "  id="expand_it"> 「ログイン状態の保持」について <span class="svg-icon svg-bg-icon-arrow-black down-arrow"> </span></span>
+                                            <div id="expand_accordion" class="consent-accordion">
+                                                <div class="consent-accordion-content">
+                                                     
+                                                    <div class="popup-body">
+                                                        <p>「ログイン状態を保持する」をチェックしログインすると、次回以降メールアドレスとパスワードを入力せずに、ログインしている状態でご利用いただけます（最長72日間）。解除する場合はログアウトしてください。共用の端末をご利用の際は、個人情報保護のため「ログイン状態を保持する」のチェックを外してください。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -191,17 +204,4 @@
         </div>
     </div>
 
-    <div id="popup" class="popup">
-        <div class="popup-content">
-            <div class="popup-header">
-                <span class="close">&times;</span>
-                <h2>ログイン状態を保持する</h2>
-            </div>
-            <div class="popup-body">
-                <p>「ログイン状態を保持する」をチェックしログインすると、次回以降メールアドレスとパスワードを入力せずに、ログインしている状態でご利用いただけます（最長72日間）。解除する場合はログアウトしてください。共用の端末をご利用の際は、個人情報保護のため「ログイン状態を保持する」のチェックを外してください。
-                </p>
-            </div>
-            
-        </div>
-    </div>
 </isdecorate>
