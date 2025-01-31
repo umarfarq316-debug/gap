@@ -1450,37 +1450,3 @@
         }
     }
 }
-
-.apple-pay-section {
-    border: 1px solid #000;
-    padding: 8px 50px;
-    text-align: center;
-    height: 44px;
-    padding-top: 10px;
-    cursor: pointer;
-}
-
-.enalbeApple {
-    width: 50% !important;
-}
-
-@supports (-webkit-appearance: none) and (stroke-color: transparent) {
-    .dw-apple-pay-cart {
-        border: none !important;
-        margin-top: -10px !important;
-        background-color: white !important;
-        background-image: -webkit-named-image(apple-pay-logo-black) !important;
-    }
-
-    .apple-pay-section {
-        display: block !important;
-    }
-}
-
-.showAppleDevice.enalbeApple {
-    margin-right: 8px !important;
-}
-
-.apple-pay-section {
-    display: none;
-}
