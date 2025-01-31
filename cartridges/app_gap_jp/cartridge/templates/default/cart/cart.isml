@@ -117,11 +117,16 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-12 proceed-checkout">
-                    <a class="btn btn-block btn-primary w-100" href="${URLUtils.https('Checkout-Begin')}">
+                <isset name="applePayEnabled" value="${true}" scope="page" />
+
+                <div class="col-12 proceed-checkout d-flex">
+                    <a class="btn btn-block btn-primary w-100 ${applePayEnabled ? 'showAppleDevice' : ''}" href="${URLUtils.https('Checkout-Begin')}">
                         <isprint value="${Resource.msg("button.checkout.submit", "cart", null)}" />
                         <img src="${URLUtils.staticURL('/images/chevron-right.svg')}" style="width: 12px; height: 12px; margin-left: 10px; margin-top: -3px;"/>
                     </a>
+                    <div class="apple-pay-section w-50" style="display: none;">
+                       <isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+                    </div>
                 </div>
             </div>
 
