@@ -14,4 +14,16 @@
             <span>${Resource.msg('msg.card.type.ending', 'confirmation', null)} ${payment.expirationMonth}/${payment.expirationYear}</span>
         </div>
     </isif>
+    <isif condition="${payment.paymentMethod === 'APPLE_PAY'}">
+        <div>
+            <span>${Resource.msg('msg.payment.type.credit', 'confirmation', null)}
+                ${payment.type}</span>
+        </div>
+        <div>
+            ${payment.maskedCreditCardNumber}
+        </div>
+        <div>
+            <span>${Resource.msg('msg.card.type.ending', 'confirmation', null)} ${payment.expirationMonth}/${payment.expirationYear}</span>
+        </div>
+    </isif>
 </isloop>

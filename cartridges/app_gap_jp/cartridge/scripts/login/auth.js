@@ -464,17 +464,22 @@ module.exports = {
      *
      * @returns {Object} The api response
      */
-    createGuestAccount: function (basket) {
-        var billingAddress = basket.getBillingAddress();
-        var guestInfo = {
-            emailAddress: basket.getCustomerEmail(),
-            firstName: billingAddress.firstName,
-            lastName: billingAddress.lastName,
-            nickname: "",
-            registrationBrand: brandCode,
-            marketCode: marketCode,
-            accountType: Enums.Customer.ACCOUNT_TYPE_GUEST
-        };
+    createGuestAccount: function (basket, applePayGuestInfo) {
+        var guestInfo = {};
+        if (applePayGuestInfo) {
+            guestInfo = applePayGuestInfo;
+        } else {
+            var billingAddress = basket.getBillingAddress();
+            guestInfo = {
+                emailAddress: basket.getCustomerEmail(),
+                firstName: billingAddress.firstName,
+                lastName: billingAddress.lastName,
+                nickname: "",
+                registrationBrand: brandCode,
+                marketCode: marketCode,
+                accountType: Enums.Customer.ACCOUNT_TYPE_GUEST
+            };
+        }
 
         return this.createProfile(guestInfo);
     },
