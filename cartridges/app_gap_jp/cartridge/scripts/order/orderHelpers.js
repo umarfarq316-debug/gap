@@ -157,21 +157,30 @@ function getOrders(currentCustomer, querystring) {
  * @param {Object} addressDetails - object contains the address info
  * @returns {Object} Returns the address model object
  */
-function populateAddress(addressDetails) {
+function populateAddress(addressDetails, prefectureApplePayValue) {
+    var person = addressDetails ? addressDetails.person : {};
+    var address = addressDetails ? addressDetails.address : {};
     var addressModel = {};
-    if (addressDetails) {
-        addressModel.firstName = addressDetails.firstName || "";
-        addressModel.lastName = addressDetails.lastName || "";
-        addressModel.city = addressDetails.city || "";
-        addressModel.stateCode = addressDetails.stateProvinceName || "";
-        addressModel.address1 = addressDetails.addressLine1 || "";
-        addressModel.address2 = addressDetails.addressLine2 || "";
+
+    if (person) {
+        addressModel.firstName = person.firstName || "";
+        addressModel.lastName = person.lastName || "";
+    }
+
+    if (address) {
+        addressModel.city = address.cityName || "";
+        if (session.custom.applePaySession == "yes" || "") {
+            addressModel.stateCode = prefectureApplePayValue;
+        } else {
+            addressModel.stateCode = address.stateProvinceName || "";
+        }
+        addressModel.address1 = address.addressLine1 || "";
+        addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
         addressModel.postalCode = addressDetails.postalCode || "";
         addressModel.country = addressDetails.countryName || "";
     }
 
-    return addressModel;
 }
 
 function populateBillingAddress(billingAddress) {
