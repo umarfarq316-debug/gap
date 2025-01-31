@@ -55,31 +55,31 @@ function prepareOrderModel(orderResponse) {
         responseDate.setTimeZone(Site.timezone);
         order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
-        order.totalItems = orderResponse.itemDetails.length;
-        order.totalOrderValue = getFormattedPrice(orderResponse.totalOrderValue);
+        order.totalItems = orderResponse.lineItems.length;
+        order.totalOrderValue = getFormattedPrice(orderResponse.summaryOfCharges.total);
         order.trackingNumberMap = [];
         var trackingNumber = "";
         order.itemQty = 0;
         var unitStatus = {};
         var itemDetail = {};
 
-        for (var i=0; i < orderResponse.itemDetails.length; i++) {
-            itemDetail = orderResponse.itemDetails[i];
+        if (orderResponse.lineItems) {
+            orderResponse.lineItems.forEach(function(lineItem, i) {
+                for (var j=0; j < lineItem.unitStatuses.length; j++) {
+                    unitStatus = lineItem.unitStatuses[j];
+                    trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber || "" : "";
+                    order.itemQty = order.itemQty + (unitStatus.quantity || 0);
 
-            for (var j=0; j < itemDetail.unitStatuses.length; j++) {
-                unitStatus = itemDetail.unitStatuses[j];
-                trackingNumber = unitStatus.trackingId || "";
-                order.itemQty = order.itemQty + (unitStatus.quantity || 0);
-
-                if (trackingNumber) {
-                    var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
-                    order.trackingNumberMap.push({
-                        trackingNumber: trackingNumber,
-                        link: fullTrackingURL ? fullTrackingURL : trackingURL
-                    });
+                    if (trackingNumber) {
+                        var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+                        var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+                        order.trackingNumberMap.push({
+                            trackingNumber: trackingNumber,
+                            link: fullTrackingURL ? fullTrackingURL : trackingURL
+                        });
+                    }
                 }
-            }
+            });
         }
     } catch (error) {
         Logger.error(error.toString());
@@ -125,7 +125,7 @@ function getOrders(currentCustomer, querystring) {
             };
         }
 
-        var edges = result.data.orderList.edges;
+        var edges = result.data.orders.edges;
         var edge;
 
         for (var i=0; i< edges.length; i++) {
@@ -136,9 +136,9 @@ function getOrders(currentCustomer, querystring) {
             }
         }
 
-        if (result.data && result.data.orderList && result.data.orderList.pageInfo && result.data.orderList.pageInfo.hasNextPage) {
-            nextPageLink = URLUtils.url("Order-Load", "after", result.data.orderList.pageInfo.endCursor).toString();
-            hasNextPage = result.data.orderList.pageInfo.hasNextPage;
+        if (result.data && result.data.orders && result.data.orders.pageInfo && result.data.orders.pageInfo.hasNextPage) {
+            nextPageLink = URLUtils.url("Order-Load", "after", result.data.orders.pageInfo.endCursor).toString();
+            hasNextPage = result.data.orders.pageInfo.hasNextPage;
         }
     } catch (error) {
         Logger.error(error.toString());
@@ -177,11 +177,25 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
         addressModel.address1 = address.addressLine1 || "";
         addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
-        addressModel.postalCode = address.postalCode || "";
-        addressModel.country = address.countryName || "";
+        addressModel.postalCode = addressDetails.postalCode || "";
+        addressModel.country = addressDetails.countryName || "";
     }
 
-    return addressModel;
+}
+
+function populateBillingAddress(billingAddress) {
+    var billingaddressModel = {};
+    if (billingAddress) {
+        billingaddressModel.firstName = billingAddress.firstName || "";
+        billingaddressModel.lastName = billingAddress.lastName || "";
+        billingaddressModel.city = billingAddress.city || "";
+        billingaddressModel.address1 = billingAddress.address1 || "";
+        billingaddressModel.address2 = billingAddress.address2 || "";
+        billingaddressModel.phone = billingAddress && billingAddress.phone ? billingAddress.phone : "";
+        billingaddressModel.postalCode = billingAddress.postalCode || "";
+        billingaddressModel.countryCode = billingAddress.countryCode || "";
+    }
+    return billingaddressModel;
 }
 
 /**
@@ -216,7 +230,7 @@ function getProductAttributeDescription(itemDescription) {
  */
 function getProductImage(productInfo) {
     var ProductMgr = require("dw/catalog/ProductMgr");
-    var product = ProductMgr.getProduct(productInfo.skuNumber);
+    var product = ProductMgr.getProduct(productInfo.sku);
     var imageModel = {"hi-res": []};
 
     if (product) {
@@ -230,7 +244,7 @@ function getProductImage(productInfo) {
 
     //if their is no product found or no image mage found for the product, show default product image that is specific to brand
     if (!product || !imageModel["hi-res"] || imageModel["hi-res"].length == 0) {
-        var productName = getProductAttributeDescription(productInfo.itemDescription);
+        var productName = getProductAttributeDescription(productInfo.styleDescriptions);
         imageModel["hi-res"] = [];
         imageModel["hi-res"][0] = {
             url: URLUtils.staticURL("/images/product/" + (productInfo.skuBrand || "GP") + ".svg"),
@@ -251,9 +265,9 @@ function preparePackages(orderDetails) {
     var packages = [];
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var prefTrackingURL = preferenceHelper.getValue("packageTrackingURL");
-    if (orderDetails.itemDetails && orderDetails.itemDetails.length > 0) {
-        for (var i=0; i < orderDetails.itemDetails.length; i++) {
-            var itemDetail = orderDetails.itemDetails[i];
+    if (orderDetails.lineItems) {
+        orderDetails.lineItems.forEach(function(lineItem, i) {
+            var itemDetail = lineItem;
             var packageObj = {};
             var promotion;
             var item = {};
@@ -263,41 +277,39 @@ function preparePackages(orderDetails) {
             // find if the item is already added in the packages array
             // if yes, then update the quantity and total price
             var itemIndex = collections.findIndex(packages, function (pkg) {
-                return pkg.itemSku == lineProduct.skuNumber;
+                return pkg.itemSku == lineProduct.sku;
             });
 
             if (itemIndex > -1) {
                 var currentPackage = packages[itemIndex];
                 
                 currentPackage.items[0].qty += itemDetail.unitStatuses[0].quantity;
-                var total = Number(lineProduct.pricing.currentPrice) * Number(currentPackage.items[0].qty);
+                var total = Number(itemDetail.linePriceBreakdown.pricing.currentPrice) * Number(currentPackage.items[0].qty);
                 currentPackage.items[0].total = getFormattedPrice(total);
-                currentPackage.items[0].rawPriceValue += lineProduct.pricing.paidPrice;
+                currentPackage.items[0].rawPriceValue += itemDetail.linePriceBreakdown.pricing.paidPrice;
             } else {
                 item.images = getProductImage(lineProduct);
-                item.name = getProductAttributeDescription(lineProduct.itemDescription);
-                item.color = getProductAttributeDescription(lineProduct.itemColorDescription);
-                item.size = getProductAttributeDescription(lineProduct.itemSizeDescription);
+                item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
+                item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
+                item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
                 item.qty = itemDetail.unitStatuses[0].quantity;
-                item.price = getFormattedPrice(lineProduct.pricing.currentPrice);
+                item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
                 item.promotions = [];
-                item.total = getFormattedPrice(lineProduct.pricing.currentPrice * itemDetail.unitStatuses[0].quantity);
-                item.rawPriceValue = lineProduct.pricing.paidPrice;
+                item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * itemDetail.unitStatuses[0].quantity);
+                item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
 
-                for (var j = 0; j < itemDetail.promotions.length; j++) {
-                    promotion = itemDetail.promotions[j];
-
+                lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
                     if (promotion.description) {
                         item.promotions.push(promotion.description);
                     }
-                }
+                });
 
                 packageObj.items.push(item);
                 packageObj.trackingNumberMap = {};
 
                 var unitStatus = itemDetail.unitStatuses[0];
                 packageObj.status = getStatusDescription(unitStatus);
-                var trackingNumber = unitStatus.shipments ? unitStatus.shipments.trackingNumber : "";
+                var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
 
                 if (trackingNumber) {
                     var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
@@ -308,17 +320,17 @@ function preparePackages(orderDetails) {
                     };
                 }
 
-                if (itemDetail.unitStatuses[0].status == "RETURNED") {
+                if (itemDetail.unitStatuses[0].status === "RETURNED") {
                     item.returnQty = itemDetail.unitStatuses[0].quantity;
-                    item.retrnPrice = lineProduct.pricing.paidPrice * item.returnQty;
+                    item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.returnQty;
                     item.returnPrice = getFormattedPrice(item.retrnPrice);
                 }
 
-                packageObj.itemSku = lineProduct.skuNumber;
+                packageObj.itemSku = lineProduct.sku;
 
                 packages.push(packageObj);
             }
-        }
+        });
     }
 
     return packages;
@@ -333,37 +345,39 @@ function getOrderPaymentDetails(order) {
     var paymentCards = [];
 
     try {
-        if (!empty(order.payments) && order.payments.length > 0) {
+        if (!empty(order.paymentTransactions) && order.paymentTransactions.length > 0) {
             var CreditCardHelper = require("*/cartridge/scripts/helpers/CreditCardHelper");
 
-            for (var i = 0; i < order.payments.length; i++) {
+            for (var i = 0; i < order.paymentTransactions.length; i++) {
                 var paymentInfo = {};
-                var payment = order.payments[i];
+                var payment = order.paymentTransactions[i];
 
                 // payment transactions API Response
-                var paymentsSearchResult = CreditCardHelper.searchOrderPaymentTransactions(payment.transactionId, order.orderNumber);
+                if (!empty(payment.id)) {
+                    var paymentsSearchResult = CreditCardHelper.searchOrderPaymentTransactions(payment.id, order.orderNumber);
 
-                if (!paymentsSearchResult.error) {
-                    var transaction = paymentsSearchResult.paymentTransactions[0];
-                    var expiration = !empty(transaction) && !empty(transaction.cardExpiryDate) ? transaction.cardExpiryDate : null;
+                    if (!paymentsSearchResult.error) {
+                        var transaction = paymentsSearchResult.paymentTransactions[0];
+                        var expiration = !empty(transaction) && !empty(transaction.cardExpiryDate) ? transaction.cardExpiryDate : null;
 
-                    paymentInfo.paymentMethod = payment.paymentType == "Credit Card" ? PaymentInstrument.METHOD_CREDIT_CARD : payment.paymentType;
-                    paymentInfo.expirationYear = !empty(expiration) ? expiration.substring(0, 4) : "";
-                    paymentInfo.expirationMonth = !empty(expiration) ? expiration.substring(4, 6) : "";
-                    paymentInfo.lastFour = !empty(transaction) && !empty(transaction.last4) ? transaction.last4 : "";
-                    paymentInfo.type = !empty(transaction) && !empty(transaction.cardType) ? transaction.cardType : "";
-                    paymentInfo.cardTypeImage = !empty(paymentInfo.type) ? {
-                        src: URLUtils.staticURL("/images/icons/" + paymentInfo.type.toLowerCase().replace(/\s/g, "") + ".svg"),
-                        alt: paymentInfo.type
-                    } : {
-                        src: "",
-                        alt: ""
-                    };
-                } else {
-                    paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
+                        paymentInfo.paymentMethod = transaction.transactionType == "CREDIT_AUTH" ? PaymentInstrument.METHOD_CREDIT_CARD : transaction.transactionType;
+                        paymentInfo.expirationYear = !empty(expiration) ? expiration.substring(0, 4) : "";
+                        paymentInfo.expirationMonth = !empty(expiration) ? expiration.substring(4, 6) : "";
+                        paymentInfo.lastFour = !empty(transaction) && !empty(transaction.last4) ? transaction.last4 : "";
+                        paymentInfo.type = !empty(transaction) && !empty(transaction.cardType) ? transaction.cardType : "";
+                        paymentInfo.cardTypeImage = !empty(paymentInfo.type) ? {
+                            src: URLUtils.staticURL("/images/icons/" + paymentInfo.type.toLowerCase().replace(/\s/g, "") + ".svg"),
+                            alt: paymentInfo.type
+                        } : {
+                            src: "",
+                            alt: ""
+                        };
+                    } else {
+                        paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
+                    }
+
+                    paymentCards.push(paymentInfo);
                 }
-
-                paymentCards.push(paymentInfo);
             }
         }
     } catch (error) {
@@ -382,6 +396,7 @@ function getOrderDetails(req) {
     //API includes
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
+    var OrderMgr = require("dw/order/OrderMgr");
     var linkedOrderID = [];
 
     var orderModel = {
@@ -393,7 +408,7 @@ function getOrderDetails(req) {
         var orderDetailsApi = require("*/cartridge/scripts/helpers/orderDetailsApi");
         var result = orderDetailsApi.getOrderDetails(req);
 
-        if (result.error || !result.data.orderDetails) {
+        if (result.error || !result.data.order) {
             var brandHelper = require("*/cartridge/scripts/helpers/brand");
             var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service-links")).toString();
             orderModel.errorMsg = Resource.msgf("error.order.history.api", "account", "", customerServiceLink);
@@ -401,8 +416,20 @@ function getOrderDetails(req) {
             return orderModel;
         }
 
-        var orderDetails = result.data && result.data.orderDetails ? result.data.orderDetails : {};
-
+        var orderDetails = result.data && result.data.order ? result.data.order : {};
+        var shippingModel = {};
+        shippingModel.UUID = "";
+        if (orderDetails.fulfillmentPreferences && orderDetails.fulfillmentPreferences.length > 0) {
+            for (let i = 0; i < orderDetails.fulfillmentPreferences.length; i++) {
+                var shipDetails = orderDetails.fulfillmentPreferences[i];
+                if (shipDetails.shipInfo && shipDetails.shipInfo.addresses && shipDetails.shipInfo.addresses.length > 0) {
+                    for (let j = 0; j < shipDetails.shipInfo.addresses.length; j++) {
+                        var shipAddrDetails = shipDetails.shipInfo.addresses[j];
+                        shippingModel.shippingAddress = populateAddress(shipAddrDetails || {});
+                    }
+                }
+            }
+        }
         orderModel.orderNo = orderDetails.orderNumber || "";
         var detailsDate = new Calendar(new Date(orderDetails.orderDate));
         
@@ -417,50 +444,83 @@ function getOrderDetails(req) {
         detailsDate.setTimeZone(Site.timezone);
         orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
         orderModel.shipping = [];
-        var shippingModel = {};
-        shippingModel.UUID = "";
-        shippingModel.shippingAddress = populateAddress(orderDetails.shippingAddress || {});
 
         //billing
         orderModel.billing = {};
         orderModel.billing.payment = {};
-
-        var payment = orderDetails.payments && orderDetails.payments.length > 0 ? orderDetails.payments[0] : {};
-        orderModel.billing.payment.selectedPaymentInstruments = getOrderPaymentDetails(orderDetails);
         orderModel.billing.billingAddress = {};
-        orderModel.billing.billingAddress.address = populateAddress(payment.billingAddress || {});
+        var paymentDetails = getOrderPaymentDetails(orderDetails);
+        orderModel.billing.payment.selectedPaymentInstruments = paymentDetails;
+        var billingAddress = {};
+        try {
+            var SFCCOrder = OrderMgr.getOrder(orderDetails.orderNumber);
+    
+            if (!SFCCOrder) {
+                orderModel.billing.billingAddress.address = {};
+            } else {
+                var billingAddress = SFCCOrder ? SFCCOrder.getBillingAddress() : {};
+                orderModel.billing.billingAddress.address = populateBillingAddress(billingAddress);
+                var payment_Cards = [];
+                if (empty(paymentDetails)) {
+                    var paymentInstruments = SFCCOrder.paymentInstruments;
+                    if (paymentInstruments.length !== 0) {
+                        for (var i = 0; i < paymentInstruments.length; i++) {
+                            var paymentInfo = {};
+                            var transaction = paymentInstruments[i];
+                            var expiration = !empty(transaction) && !empty(transaction.creditCardExpirationYear) ? transaction.creditCardExpirationYear : null;
+            
+                            paymentInfo.paymentMethod = transaction.paymentMethod;
+                            paymentInfo.expirationYear =  transaction.creditCardExpirationYear;
+                            paymentInfo.expirationMonth = transaction.creditCardExpirationMonth;
+                            paymentInfo.lastFour = transaction.creditCardNumberLastDigits;
+                            paymentInfo.type = transaction.creditCardType;
+                            paymentInfo.cardTypeImage = !empty(transaction.creditCardType) ? {
+                                src: URLUtils.staticURL("/images/icons/" + transaction.creditCardType.toLowerCase().replace(/\s/g, "") + ".svg"),
+                                alt: paymentInfo.type
+                            } : {
+                                src: "",
+                                alt: ""
+                            };
+                            payment_Cards.push(paymentInfo);
+                            orderModel.billing.payment.selectedPaymentInstruments = payment_Cards;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            orderModel.billing.billingAddress.address = {};
+        }
 
         shippingModel.packages = preparePackages(orderDetails);
         orderModel.shipping.push(shippingModel);
         var summaryOfCharges = orderDetails.summaryOfCharges || {};
         var adjustedSubTotal = summaryOfCharges.subTotal;
-        var discount = summaryOfCharges.promotion;
+        var discount = summaryOfCharges.discount ? summaryOfCharges.discount : 0;
         var subTotal = Math.abs(adjustedSubTotal) + Math.abs(discount); // subTotal before adjustment
-        orderModel.qty = summaryOfCharges.chargedQty || "";
+        orderModel.qty = summaryOfCharges.chargedQuantity || "";
         orderModel.itemTotal = getFormattedPrice(subTotal);
         orderModel.totalSavings = getFormattedPrice(discount);
         orderModel.shippingAmount = summaryOfCharges.shippingAndHandling ? getFormattedPrice(summaryOfCharges.shippingAndHandling) : Resource.msg("order.free.shipping", "order", "");
         orderModel.totalAmount = getFormattedPrice(summaryOfCharges.total);
         orderModel.returnURL = Resource.msg("order.return.url", "order", "");
 
-        orderModel.linkedOrders = orderDetails.linkedOrders;
+        orderModel.linkedOrders = orderDetails.associatedOrders ? orderDetails.associatedOrders : "";
 
         var returnDate = [];
         var timeStamp;
-        if (orderDetails.itemDetails.length > 0) {
-            for (let i= 0; i < orderDetails.itemDetails.length; i++) {
-                var unitStatuses = orderDetails.itemDetails[i].unitStatuses;
-                if (unitStatuses[0].status == "RETURNED") {
-                    timeStamp = unitStatuses[0].timeStamp;
-                    var cal = new Calendar(new Date(timeStamp));
-                    var formatCal = StringUtils.formatCalendar(cal, "yyyy/MM/dd");
-                    if (returnDate.indexOf(formatCal) === -1) {
-                        timeStamp ? StringUtils.formatCalendar(cal, "yyyy/MM/dd") : "";
-                        returnDate.push(formatCal);
-                    }
+        orderDetails.lineItems.forEach(function(lineItem) {
+            var unitStatuses = lineItem.unitStatuses;
+            if (unitStatuses && unitStatuses[0] && unitStatuses[0].status == "RETURNED") {
+                timeStamp = unitStatuses[0].timestamp;
+                var cal = new Calendar(new Date(timeStamp));
+                var formatCal = StringUtils.formatCalendar(cal, "yyyy/MM/dd");
+                if (returnDate.indexOf(formatCal) === -1) {
+                    timeStamp ? StringUtils.formatCalendar(cal, "yyyy/MM/dd") : "";
+                    returnDate.push(formatCal);
                 }
             }
-        }  
+        });
+
         var returnItemTotalSum = 0;
         var returnedSubTotal;
         var subTotalAmount;
@@ -468,22 +528,31 @@ function getOrderDetails(req) {
         var taxAmount; 
         var returnedOrderNum = []; 
         var paidPrice; 
-        var returnShippingFee;         
-        for (let z= 0; z < orderDetails.itemDetails.length; z++) {
-            var unitStatuse = orderDetails.itemDetails[z].unitStatuses;
+        var returnShippingFee = 0;         
+        var returingAmount = [];
+        var returnItemsSummaryDetails = orderDetails.returnItemsSummary;
+        returnItemsSummaryDetails ? returnItemsSummaryDetails.amountBreakdown.forEach((amount) => {
+            amount.charges.forEach((charge) => {
+                returnShippingFee = charge.fee; // Replace this line with your specific processing logic
+            });
+        }) : "";
+
+        var orderDetailslineItems = Array.from(orderDetails.lineItems);
+        for (let z= 0; z < orderDetailslineItems.length; z++) {
+            var unitStatuse = orderDetailslineItems[z].unitStatuses;
             if (unitStatuse[0].status == "RETURNED") {
-                paidPrice = orderDetails.itemDetails[z].product.pricing.paidPrice;
+                paidPrice = orderDetailslineItems[z].linePriceBreakdown.pricing.paidPrice;
             }
-            for (let j= 0; j < orderDetails.linkedOrders.length; j++) {
-                var linkedorderNumber = orderDetails.linkedOrders[j].orderNumber;
-                if (unitStatuse[0].status == "RETURNED" && linkedorderNumber == unitStatuse[0].returnOrderId) {
+            for (let j= 0; j < orderDetails.associatedOrders.length; j++) {
+                var linkedorderNumber = orderDetails.associatedOrders[j].orderNumber;
+                if (unitStatuse[0].status == "RETURNED" && linkedorderNumber == unitStatuse[0].returnInfo.Id) {
                     linkedOrderID.push(linkedorderNumber);
                     if (returnedOrderNum.indexOf(orderDetails.orderNumber) == -1) {
                         returnedOrderNum.push(orderDetails.orderNumber);
                     }
                     if (paidPrice) {
                         returnItemTotalSum += paidPrice;
-                        returnShippingFee = Math.abs(orderDetails.returnCharges.returnShippingFee);
+                        returnShippingFee = Math.abs(returnShippingFee);
                         returnedSubTotal = getFormattedPrice(returnItemTotalSum);
                         subTotalAmount = returnItemTotalSum - returnShippingFee;
                         returnedOrderSubTotal = getFormattedPrice(subTotalAmount);
@@ -501,10 +570,10 @@ function getOrderDetails(req) {
             new Calendar(new Date(orderDetails.orderDate)), "yyyy/MM/dd"
         ) : "";
         orderModel.pdfOrderDate = pdfOrderDate;
-        orderModel.returnCharges = orderDetails.returnCharges;
+        orderModel.returnCharges = orderDetails.returnItemsSummary || {};
         orderModel.returnItemTotalSum = getFormattedPrice(returnItemTotalSum);
-        orderModel.itemDetails = orderDetails.itemDetails;
-        orderModel.itemPrice = returingAmount;
+        orderModel.itemDetails = orderDetails.lineItems || [];
+        orderModel.itemPrice = returingAmount || [];
         orderModel.returnedOrderNum = returnedOrderNum;
         orderModel.showReturnCTA = showReturnCTA;
     } catch (error) {
