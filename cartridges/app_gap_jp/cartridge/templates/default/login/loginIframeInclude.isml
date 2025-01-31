@@ -10,7 +10,7 @@
     <span class="text-center">
         <a
             id="password-reset"
-            class="d-inline-block mb-1 mb-lg-2 password-reset"
+            class="d-inline-block mb-1 password-reset"
             title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
             data-bs-toggle="modal"
             href="${URLUtils.url('Account-PasswordResetDialogForm')}"
@@ -20,4 +20,18 @@
         </a>
         <isinclude template="account/password/requestPasswordResetModal"/>
     </span>
+
+    <div class="consent-wrap">
+        <span class="info "  id="expand_it"> 「ログイン状態の保持」について <span class="svg-icon svg-bg-icon-arrow-black down-arrow"> </span></span>
+        <div id="expand_accordion" class="consent-accordion">
+            <div class="consent-accordion-content">
+                    
+                <div class="popup-body">
+                    <p>「ログイン状態を保持する」をチェックしログインすると、次回以降メールアドレスとパスワードを入力せずに、ログインしている状態でご利用いただけます（最長72日間）。解除する場合はログアウトしてください。共用の端末をご利用の際は、個人情報保護のため「ログイン状態を保持する」のチェックを外してください。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>

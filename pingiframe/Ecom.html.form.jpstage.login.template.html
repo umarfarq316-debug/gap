@@ -116,13 +116,16 @@ is not recommended as it may interfere with expected server behavior.
                         #end
                         *#
                     </div>
-                    <div class="consent-checkbox">
-                        <input id="consent_check" checked type="checkbox"/>  
-                        <label for="consent_check">
-                            <span>ログイン状態を保持する</span>
-                        </label>
-                        <span class="info "  id="openPopup"></span>
+                     
+                    #if($showMyDeviceCheckbox)
+                    <div class="ping-checkbox-container stacked consent-checkbox">
+                        <label class="my-computer">
+                            <input id="myDevice" type="checkbox" name="$myDevice" $myDeviceChecked />
+                                                   $templateMessages.getMessage($messageKeyPrefix, "myDeviceTitle")
+                            </label>
+                        
                     </div>
+                    #end
                     <div class="ping-buttons">
                         <input type="hidden" name="$ok" value=""/>
                         <input type="hidden" name="$cancel" value=""/>
