@@ -4,6 +4,7 @@
 var CustomerMgr = require("dw/customer/CustomerMgr");
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("GapTech", "CRMProfile");
+var Bytes = require("dw/util/Bytes");
 
 // Script modules
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
@@ -13,8 +14,8 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var StringUtils = require("dw/util/StringUtils");
 var Mac = require("dw/crypto/Mac");
 var Encoding = require("dw/crypto/Encoding");
-var KeyRef = require('dw/crypto/KeyRef');
-var Signature = require('dw/crypto/Signature');
+var KeyRef = require("dw/crypto/KeyRef");
+var Signature = require("dw/crypto/Signature");
 
 var SEPARATOR = "/";
 var httpHeaders = {
@@ -48,21 +49,38 @@ function getCustomerProfile(memberID, sqrcImg) {
 }
 
 
-function base64urlEncode(data) {
-    var encoded = StringUtils.encodeBase64(data);
-    return encoded.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+function base64urlEncode(input) {
+    return Encoding.toBase64(new Bytes(input, "UTF-8"))
+        .replace(/\+/g, "-")  // Replace '+' with '-'
+        .replace(/\//g, "_")  // Replace '/' with '_'
+        .replace(/=+$/, "");  // Remove trailing '='
 }
 
 function generateJWT(header, payload) {
-    // Encode header and payload
-    var unsignedToken = base64urlEncode(JSON.stringify(header)) + '.' + base64urlEncode(JSON.stringify(payload));
+
+    var headerBase64 = base64urlEncode(JSON.stringify(header));
+    var payloadBase64 = base64urlEncode(JSON.stringify(payload));
+    var unsignedToken = headerBase64 + "." + payloadBase64;
+
+    // Convert to Bytes (required for signing)
+    var unsignedTokenBytes = new Bytes(unsignedToken, "UTF-8");
+
+    // Get the private key stored in SFCC preferences
     var secret = preferences.getValue("dnssConsentKeyAlias");
     var secretKey = new KeyRef(secret);
-    // Create the signature
-    var signature = new Signature();
-    var signatureData = signature.sign(unsignedToken, secretKey, "SHA256withRSA");
-    var jwtToken = unsignedToken + '.' + signatureData;
 
+    // Sign the token using RS256
+    var signature = new Signature();
+    var signedBytes = signature.signBytes(unsignedTokenBytes, secretKey, "SHA256withRSA");
+
+    // Encode signature using Base64 URL encoding
+    var signatureBase64 = Encoding.toBase64(signedBytes)
+        .replace(/\+/g, "-") // Replace '+' with '-'
+        .replace(/\//g, "_") // Replace '/' with '_'
+        .replace(/=+$/, ""); // Remove '=' padding
+
+    // Return the final JWT token
+    var jwtToken = unsignedToken + "." + signatureBase64;
     return jwtToken;
 }
 
