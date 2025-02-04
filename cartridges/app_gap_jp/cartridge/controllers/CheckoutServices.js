@@ -331,11 +331,14 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         if (postAuthCustomizations.isFinal == false) {
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+            Transaction.wrap(function () {
+                order.custom.fingerprinttoken = postAuthRes.token;
+            });
             fingerprintres = JSON.parse(fingerprintres);
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
                 var dataObj = { 
                     threeDSServerTransID : fingerprintres.threeDSServerTransID,
-                    threeDSMethodNotificationURL : fingerprintres.threeDSMethodNotificationURL,
+                    threeDSMethodNotificationURL : "https://bjhh-001.dx.commercecloud.salesforce.com/s/ShopJP/threedsnotification/?orderNo=" + order.orderNo,
                     threeDSMethodUrl: fingerprintres.threeDSMethodUrl
                 };
             } else if (postAuthCustomizations.paymentResponse.rescode == "ChallengeShopper") {
@@ -460,8 +463,21 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - post
  */
-server.get('ThreeDSMethodNotification', function (req, res, next) {
+server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
+    var OrderMgr = require("dw/order/OrderMgr");
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+    var ordernumber = req.querystring.orderNo;
+    var order = OrderMgr.getOrder(ordernumber);
+    var fingerprintres = order.custom.fingerprinttoken;
+    var reqData = JSON.parse(order.custom.threedsreqdata);
+    reqData.three_ds_secure = {
+        "three_ds_result": fingerprintres
+    };
+    var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
+    var ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
+    next();
 });
 
 /**

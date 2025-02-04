@@ -6,6 +6,7 @@
 var Logger = require("dw/system/Logger").getLogger("GapCCFraudValidation");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var URLUtils = require("dw/web/URLUtils");
+var Transaction = require("dw/system/Transaction");
 
 /**
  * Builds Order Lines/product line items object for auth/fraud check API
@@ -239,13 +240,13 @@ module.exports = {
             fvReqBody.three_ds_secure = {
                 "browser_info": browserInfoObj.browserInfo,
                 "origin_url": browserInfoObj.origin_url,
-                "version":"3d2"
-            };
-            fvReqBody.threeDS2RequestData = {
-                "deviceChannel": "browser",
+                "version":"3d2",
                 "notificationURL": URLUtils.https("CheckoutServices-ThreeDSMethodNotification").toString()
             };
         }
+        Transaction.wrap(function () {
+            order.custom.threedsreqdata = JSON.stringify(fvReqBody);
+        });
 
         return fvReqBody;
     }

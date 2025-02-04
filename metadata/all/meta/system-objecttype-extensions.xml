@@ -2558,6 +2558,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="threedsreqdata">
+                <display-name xml:lang="x-default">threedsreqdata</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="fingerprinttoken1">
+                <display-name xml:lang="x-default">fingerprinttoken</display-name>
+                <type>html</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="retryGapTechCustomerNotification">
                 <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
                 <type>boolean</type>
@@ -2585,6 +2597,8 @@
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
                 <attribute attribute-id="isSyntheticOrder"/>
+                <attribute attribute-id="fingerprinttoken"/>
+                <attribute attribute-id="threedsreqdata"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
