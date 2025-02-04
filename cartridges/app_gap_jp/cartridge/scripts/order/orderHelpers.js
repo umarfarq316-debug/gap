@@ -168,7 +168,9 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
     }
 
     if (address) {
-        addressModel.city = address.cityName || "";
+        addressModel.firstName = address.firstName || "";
+        addressModel.lastName = address.lastName || "";
+        addressModel.city = address.city || "";
         if (session.custom.applePaySession == "yes" || "") {
             addressModel.stateCode = prefectureApplePayValue;
         } else {
