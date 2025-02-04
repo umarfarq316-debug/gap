@@ -27,7 +27,7 @@
             </isif>
             <isif condition="${!pdict.isComingFromOrderTrack}">
                 <isinclude template="checkout/shipping/shippingSummary" />
-                <isinclude template="checkout/billing/billingSummary" />
+                <isinclude template="checkout/billing/orderBillingSummary" />
             </isif>
         </div>
     </div>
