@@ -159,7 +159,7 @@ function getOrders(currentCustomer, querystring) {
  */
 function populateAddress(addressDetails, prefectureApplePayValue) {
     var person = addressDetails ? addressDetails.person : {};
-    var address = addressDetails ? addressDetails.address : {};
+    var address = addressDetails ? addressDetails : {};
     var addressModel = {};
 
     if (person) {
@@ -168,7 +168,9 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
     }
 
     if (address) {
-        addressModel.city = address.cityName || "";
+        addressModel.firstName = address.firstName || "";
+        addressModel.lastName = address.lastName || "";
+        addressModel.city = address.city || "";
         if (session.custom.applePaySession == "yes" || "") {
             addressModel.stateCode = prefectureApplePayValue;
         } else {
