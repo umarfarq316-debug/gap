@@ -180,7 +180,7 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
         addressModel.postalCode = addressDetails.postalCode || "";
         addressModel.country = addressDetails.countryName || "";
     }
-
+    return addressModel;
 }
 
 function populateBillingAddress(billingAddress) {
