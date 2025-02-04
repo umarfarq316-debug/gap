@@ -159,7 +159,7 @@ function getOrders(currentCustomer, querystring) {
  */
 function populateAddress(addressDetails, prefectureApplePayValue) {
     var person = addressDetails ? addressDetails.person : {};
-    var address = addressDetails ? addressDetails.address : {};
+    var address = addressDetails ? addressDetails : {};
     var addressModel = {};
 
     if (person) {
