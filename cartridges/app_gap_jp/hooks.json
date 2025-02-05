@@ -39,6 +39,18 @@
         {
             "name": "dw.extensions.applepay.prepareBasket",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.shippingContactSelected",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.shippingMethodSelected",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentMethodSelected",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         }
     ]
 }
