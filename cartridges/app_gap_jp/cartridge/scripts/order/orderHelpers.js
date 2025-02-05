@@ -157,9 +157,9 @@ function getOrders(currentCustomer, querystring) {
  * @param {Object} addressDetails - object contains the address info
  * @returns {Object} Returns the address model object
  */
-function populateAddress(addressDetails) {
+function populateAddress(addressDetails, prefectureApplePayValue) {
     var person = addressDetails ? addressDetails.person : {};
-    var address = addressDetails ? addressDetails.address : {};
+    var address = addressDetails ? addressDetails : {};
     var addressModel = {};
 
     if (person) {
@@ -168,8 +168,14 @@ function populateAddress(addressDetails) {
     }
 
     if (address) {
-        addressModel.city = address.cityName || "";
-        addressModel.stateCode = address.stateProvinceName || "";
+        addressModel.firstName = address.firstName || "";
+        addressModel.lastName = address.lastName || "";
+        addressModel.city = address.city || "";
+        if (session.custom.applePaySession == "yes" || "") {
+            addressModel.stateCode = prefectureApplePayValue;
+        } else {
+            addressModel.stateCode = address.stateProvinceName || "";
+        }
         addressModel.address1 = address.addressLine1 || "";
         addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";

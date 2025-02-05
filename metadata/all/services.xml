@@ -939,4 +939,31 @@
         <credential-id>gaptech.store.inventory.credential</credential-id>
     </service>
 
+    <service-credential service-credential-id="gaptech.applepay.decrypt.credentials">
+        <url>https://stage.api.gap.com/apple_wallet_payments/v2/tokens</url>
+        <user-id>testgap10@gmail.com</user-id>
+        <password encrypted="true" encryption-type="common.export">NyylXdSCoBCvIEJvJcsRlQE78xTAK0ezzW3H9V7IMWNx0hz2TGW5UgBgcN64p8T4</password>
+    </service-credential>
+
+    <service-profile service-profile-id="gaptech.applepay.decrypt.profile">
+        <timeout-millis>3000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="gaptech.applepay.decrypt.token">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>decryptTokenAP</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.applepay.decrypt.profile</profile-id>
+        <credential-id>gaptech.applepay.decrypt.credentials</credential-id>
+    </service>
+
 </services>

@@ -19,6 +19,26 @@
         {
             "name": "dw.ocapi.shop.search_suggestion.modifyGETResponse",
             "script": "./cartridge/scripts/hooks/search/search_suggestion"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.authorizeOrderPayment",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.getRequest",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.placeOrder",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.paymentAuthorized.createOrder",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.prepareBasket",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         }
     ]
 }

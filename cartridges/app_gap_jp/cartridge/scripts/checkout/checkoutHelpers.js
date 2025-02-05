@@ -23,7 +23,7 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres) {
+function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres, authApplePayInfo) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
@@ -72,7 +72,8 @@ function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres)
                             paymentInstrument,
                             paymentProcessor,
                             browserInfoObj,
-                            fingerprintres
+                            fingerprintres,
+                            authApplePayInfo
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -350,7 +351,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        var result = submitOrder(order);
+        result = submitOrder(order);
     }
 
     return result;
