@@ -217,7 +217,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             if (enableDNSSConentObject) {
                 var timestamp = Math.round(new Date().getTime()/1000);
                 // jwt data
-                var header = {"alg": "RS256", "typ": "JWT"};
+                var header = {"kid": "jpn012825", "alg": "RS256", "typ": "JWT"};
                 var payload = {
                     "sub": userID,
                     "name": externalProfile.firstName, 
