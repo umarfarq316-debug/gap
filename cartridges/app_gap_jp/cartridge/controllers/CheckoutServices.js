@@ -338,7 +338,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
                 var dataObj = { 
                     threeDSServerTransID : fingerprintres.threeDSServerTransID,
-                    threeDSMethodNotificationURL : "https://bjhh-001.dx.commercecloud.salesforce.com/s/ShopJP/threedsnotification/?orderNo=" + order.orderNo,
+                    threeDSMethodNotificationURL : preferences.getValue("threeDSMethodNotificationURL") + "?orderNo=" + order.orderNo,
                     threeDSMethodUrl: fingerprintres.threeDSMethodUrl
                 };
             } else if (postAuthCustomizations.paymentResponse.rescode == "ChallengeShopper") {

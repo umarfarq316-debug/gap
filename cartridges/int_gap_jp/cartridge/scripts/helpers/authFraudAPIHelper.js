@@ -241,7 +241,7 @@ module.exports = {
                 "browser_info": browserInfoObj.browserInfo,
                 "origin_url": browserInfoObj.origin_url,
                 "version":"3d2",
-                "notificationURL": URLUtils.https("CheckoutServices-ThreeDSMethodNotification").toString()
+                "notificationURL": URLUtils.https("CheckoutServices-ThreeDSNotification").toString()
             };
         }
         Transaction.wrap(function () {
