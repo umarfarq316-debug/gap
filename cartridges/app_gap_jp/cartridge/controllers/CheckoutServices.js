@@ -332,7 +332,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
             Transaction.wrap(function () {
-                order.custom.fingerprinttoken = postAuthRes.token;
+                order.custom.fingerprinttoken = postAuthRes.payment_data;
             });
             fingerprintres = JSON.parse(fingerprintres);
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
@@ -358,7 +358,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
                 encodedJSON: encodedJSON,
                 actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
                 rescode: postAuthCustomizations.paymentResponse.rescode,
-                threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "orderNo", order.orderNo, "fingerprintres", postAuthRes.token).toString()
+                threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", postAuthRes.token).toString()
             });
             return next();
         }
@@ -467,16 +467,10 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
     var OrderMgr = require("dw/order/OrderMgr");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
-    var fingerprintres = order.custom.fingerprinttoken;
-    var reqData = JSON.parse(order.custom.threedsreqdata);
-    reqData.three_ds_secure = {
-        "three_ds_result": fingerprintres
-    };
-    var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
-    var ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
+
+    var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res);
     next();
 });
 
@@ -490,8 +484,129 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - post
  */
-server.get('ThreeDSNotification', server.middleware.https, function (req, res, next) {
-    next();
+server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
+   
+    var OrderMgr = require("dw/order/OrderMgr");
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+    var Order = require("dw/order/Order");
+    var URLUtils = require("dw/web/URLUtils");
+    var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var reportingUrlsHelper = require('*/cartridge/scripts/reportingUrls');
+    var OrderModel = require('*/cartridge/models/order');
+    var Locale = require('dw/util/Locale');
+    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var Money = require("dw/value/Money");
+    
+    var ordernumber = req.querystring.orderNo;
+    var order = OrderMgr.getOrder(ordernumber);
+
+    var cres = request.httpParameterMap.cres.value;
+    var challengeResult = COHelpers.handle3dsPayment(order, cres);
+
+    if (challengeResult.error) {
+        res.json({
+            error: true,
+            errorMessage: challengeResult.errorMessage
+        });  
+        return next();
+    }
+
+    var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+    if (fraudDetectionStatus.status === "fail") {
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+        // fraud detection failed
+        req.session.privacyCache.set("fraudDetectionStatus", true);
+
+        res.json({
+            error: true,
+            cartError: true,
+            redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+        });
+
+        return next();
+    }
+
+    // Places the order
+    var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+    if (placeOrderResult.error) {
+        res.json({
+            error: true,
+            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+        });
+        return next();
+    }
+
+    // Checks the below conditions and triggers order confirmation Email if all conditions are met
+    // 1. preference orderConfirmationNotificationsEnabled is set to true
+    // 2. Customer Email is present
+    // 3. Order is exported to OMS
+    if (preferences.getValue("orderConfirmationNotificationsEnabled")
+        && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+        COHelpers.sendConfirmationEmail(order);
+    }
+
+    // Reset usingMultiShip after successful Order placement
+    req.session.privacyCache.set("usingMultiShipping", false);
+
+    // CRM coupon redemption
+    if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+        COHelpers.redeemAppliedCoupons(order);
+    }
+
+    var config = {
+        numberOfLineItems: '*'
+    };
+
+    var currentLocale = Locale.getLocale(req.locale.id);
+
+    var orderModel = new OrderModel(
+        order,
+        { config: config, countryCode: currentLocale.country, containerView: 'order' }
+    );
+    var passwordForm;
+
+    var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
+
+    seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
+
+    var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+    var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+    totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
+    var gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(orderModel));
+    var totals = orderModel.totals;
+    var fmOrderData = JSON.stringify(COHelpers.getFMOrderData(orderModel));
+    if (!req.currentCustomer.profile) {
+        passwordForm = server.forms.getForm('newPasswords');
+        passwordForm.clear();
+        res.render('checkout/confirmation/confirmation', {
+            order: orderModel,
+            returningCustomer: false,
+            passwordForm: passwordForm,
+            reportingURLs: reportingURLs,
+            orderUUID: order.getUUID(),
+            totalShippingCost: totalShippingCost,
+            gaiaxOrderData: gaiaxOrderData,
+            totals: totals,
+            fmOrderData: fmOrderData
+        });
+    } else {
+        res.render('checkout/confirmation/confirmation', {
+            order: orderModel,
+            returningCustomer: true,
+            reportingURLs: reportingURLs,
+            orderUUID: order.getUUID(),
+            totalShippingCost: totalShippingCost,
+            gaiaxOrderData: gaiaxOrderData,
+            totals: totals,
+            fmOrderData: fmOrderData
+        });
+    }
+    req.session.raw.custom.orderID = req.querystring.ID;
+    return next();
 });
 
 module.exports = server.exports();

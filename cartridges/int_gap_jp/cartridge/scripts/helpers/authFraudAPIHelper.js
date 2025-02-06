@@ -237,11 +237,12 @@ module.exports = {
         //auditData
         fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
         if (!empty(browserInfoObj) && !empty(browserInfoObj.browserInfo)) {
+            var challengeCallBackUrl =URLUtils.https("CheckoutServices-ThreeDSNotification").toString()+"?orderNo="+order.orderNo;
             fvReqBody.three_ds_secure = {
                 "browser_info": browserInfoObj.browserInfo,
                 "origin_url": browserInfoObj.origin_url,
-                "version":"3d2",
-                "notificationURL": URLUtils.https("CheckoutServices-ThreeDSNotification").toString()
+                "version":"3DS2",
+                "notification_url": challengeCallBackUrl
             };
         }
         Transaction.wrap(function () {
