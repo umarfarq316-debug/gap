@@ -547,6 +547,181 @@ function redeemAppliedCoupons(order) {
     return processedCoupons;
 }
 
+/**
+* handle Identify response
+ * @param {dw.order.Order} order
+ */
+function handleIdentifyResponse(order, req, res) {
+    var StringUtils = require("dw/util/StringUtils");
+    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+    var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+
+    try {
+        var fingerprintres = order.custom.fingerprinttoken;
+        var reqData = JSON.parse(order.custom.threedsreqdata);
+
+        reqData.three_ds_secure = {
+            "payment_data": fingerprintres,
+            "finger_print": "eyJ0aHJlZURTQ29tcEluZCI6ICJZIn0="
+        };
+
+        var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
+        ccAuthFraudResponse = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
+
+        if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
+            error = true;
+            rescode = ccAuthFraudResponse.responseCode;
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+        } else if ("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) {
+            //trigger cancel auth if Auth call throws error or in case of timeout.
+            error = true;
+            rescode = ccAuthFraudResponse.responseCode;
+            if (rescode !== 400) {
+                error = false;
+            }
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+            //let the order get placed. Do not throw error
+        } else if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && ccAuthFraudResponse.auth_response.result && ccAuthFraudResponse.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+        }
+
+        var rescode = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response.reason_code : null;
+        var resDetails = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response : null
+        var paymentResponse = {
+            rescode: rescode
+        }
+        var options = {
+            req: req,
+            res: res
+        };
+        if (!empty(ccAuthFraudResponse) && !empty(ccAuthFraudResponse.auth_response)) {
+            var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", paymentResponse, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+            if (postAuthCustomizations.isFinal == false) {
+                var fingerprintres = StringUtils.decodeBase64(resDetails.token);
+                Transaction.wrap(function () {
+                    order.custom.fingerprinttoken = resDetails.payment_data;
+                });
+                fingerprintres = JSON.parse(fingerprintres);
+                if (rescode == "ChallengeShopper") {
+                    var dataObj = { 
+                        threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                        acsTransID: fingerprintres.acsTransID,
+                        messageVersion: fingerprintres.messageVersion,	
+                        challengeWindowSize : '05',
+                        messageType : 'CReq' 
+                    };
+                }
+                var stringifiedDataObject = JSON.stringify(dataObj);
+                var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+                encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+                return {
+                    error: false,
+                    encodedJSON: encodedJSON,
+                    actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
+                    rescode: rescode,
+                    threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", postAuthRes.token).toString()
+                };
+            } else {
+                return ccAuthFraudResponse;
+            }
+        } else {
+            return ccAuthFraudResponse;
+        }
+
+        var rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;
+        return {
+            error: false,
+            rescode: rescode
+        };
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+}
+
+/**
+* handle 3ds response
+ * @param {dw.order.Order} order
+ */
+function handle3dsPayment(order, cres) {
+    var StringUtils = require("dw/util/StringUtils");
+    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+
+    try {
+        var fingerprintres = order.custom.fingerprinttoken;
+        var reqData = JSON.parse(order.custom.threedsreqdata);
+
+        var decodedcres = StringUtils.decodeBase64(cres);
+        decodedcres = JSON.parse(decodedcres);
+    
+        var threedsObject = {
+            "messageType": decodedcres.messageType,
+            "messageVersion": decodedcres.messageVersion,
+            "threeDSServerTransID": decodedcres.threeDSServerTransID,
+            "acsTransID": decodedcres.acsTransID,
+            "acsUiType": decodedcres.acsUiType,
+            "challengeCompletionInd": decodedcres.challengeCompletionInd,
+            "transStatus": decodedcres.transStatus
+        }
+        var stringifiedDataObject = JSON.stringify(threedsObject);
+        var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+        encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+    
+        reqData.three_ds_secure = {
+            "payment_data": fingerprintres,
+            "three_ds_component_ind": encodedJSON
+        };
+        var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
+        ccAuthFraudResponse = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
+
+        if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
+            error = true;
+            rescode = ccAuthFraudResponse.responseCode;
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+        } else if ("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) {
+            //trigger cancel auth if Auth call throws error or in case of timeout.
+            error = true;
+            rescode = ccAuthFraudResponse.responseCode;
+            if (rescode !== 400) {
+                error = false;
+            }
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+            //let the order get placed. Do not throw error
+        } else if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && ccAuthFraudResponse.auth_response.result && ccAuthFraudResponse.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };  
+        }
+
+        var rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;
+        return {
+            error: false,
+            rescode: rescode
+        };
+    } catch (error) {
+        Logger.error(error.message + " : " + error.stack);
+    }
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -558,5 +733,7 @@ module.exports = Object.assign(module.superModule, {
     sendConfirmationEmail: sendConfirmationEmail,
     redeemAppliedCoupons: redeemAppliedCoupons,
     handlePayments: handlePayments,
-    getFMOrderData: getFMOrderData
+    getFMOrderData: getFMOrderData,
+    handle3dsPayment: handle3dsPayment,
+    handleIdentifyResponse: handleIdentifyResponse
 });
