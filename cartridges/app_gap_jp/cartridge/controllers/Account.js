@@ -1256,13 +1256,17 @@ server.get(
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
 
         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var marigoldProfile = require("*/cartridge/scripts/helpers/marigoldProfile");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var memberID = AuthHelper.getExternalCustomerID();
         var authResponse = marigold.getOAuthMarigoldAPI();
 
         model.CRMProfile = profileHelper.getCRMProfileData(null, true);
-        model.marigoldProfile = marigold.getMemberProfile(authResponse.access_token, model.CRMProfile.membershipNumber);
+        var marigoldProfileRes = marigold.getMemberProfile(authResponse.access_token, memberID);
+        model.mgProfile = ((marigoldProfileRes && marigoldProfileRes.success) ? marigoldProfile.GetMembershipDetail(marigoldProfileRes) : "");
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-        var content = new Template("account/components/membershipDetail").render(model).text;
+        var content = new Template("account/components/marigoldMembershipDetail").render(model).text;
         res.json({
             markup: content,
             membershipID: model.CRMProfile.membershipNumber
