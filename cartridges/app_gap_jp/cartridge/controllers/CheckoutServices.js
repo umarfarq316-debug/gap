@@ -332,7 +332,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
             Transaction.wrap(function () {
-                order.custom.fingerprinttoken = postAuthRes.payment_data;
+                order.custom.payment_data = postAuthRes.payment_data;
             });
             fingerprintres = JSON.parse(fingerprintres);
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
@@ -467,10 +467,19 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
     var OrderMgr = require("dw/order/OrderMgr");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var StringUtils = require("dw/util/StringUtils");
+
+    var threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+    var decodedthreeDSMethodData = StringUtils.decodeBase64(threeDSMethodData);
+    decodedthreeDSMethodData = JSON.parse(decodedthreeDSMethodData);
+
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
 
-    var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res);
+    var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
+    res.render('threedsform', {
+        IdentifyResult: IdentifyResult
+    });
     next();
 });
 

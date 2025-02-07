@@ -551,18 +551,28 @@ function redeemAppliedCoupons(order) {
 * handle Identify response
  * @param {dw.order.Order} order
  */
-function handleIdentifyResponse(order, req, res) {
+function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
     var StringUtils = require("dw/util/StringUtils");
+    var URLUtils = require("dw/web/URLUtils");
     var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 
     try {
-        var fingerprintres = order.custom.fingerprinttoken;
+        var payment_data = order.custom.payment_data;
         var reqData = JSON.parse(order.custom.threedsreqdata);
+        var threeDSCompInd;
+        if (decodedthreeDSMethodData) {
+            threeDSCompInd = {threeDSCompInd: "Y"};
+        } else {
+            threeDSCompInd = {threeDSCompInd: "N"};
+        }
+
+        threeDSCompInd = JSON.stringify(threeDSCompInd);
+        var encodedThreeDSCompInd = StringUtils.encodeBase64(threeDSCompInd);
 
         reqData.three_ds_secure = {
-            "payment_data": fingerprintres,
-            "finger_print": "eyJ0aHJlZURTQ29tcEluZCI6ICJZIn0="
+            "payment_data": payment_data,
+            "finger_print": encodedThreeDSCompInd
         };
 
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
@@ -610,7 +620,7 @@ function handleIdentifyResponse(order, req, res) {
             if (postAuthCustomizations.isFinal == false) {
                 var fingerprintres = StringUtils.decodeBase64(resDetails.token);
                 Transaction.wrap(function () {
-                    order.custom.fingerprinttoken = resDetails.payment_data;
+                    order.custom.payment_data = resDetails.payment_data;
                 });
                 fingerprintres = JSON.parse(fingerprintres);
                 if (rescode == "ChallengeShopper") {
@@ -628,9 +638,9 @@ function handleIdentifyResponse(order, req, res) {
                 return {
                     error: false,
                     encodedJSON: encodedJSON,
-                    actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
+                    actionUrl: fingerprintres.acsURL,
                     rescode: rescode,
-                    threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", postAuthRes.token).toString()
+                    threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", resDetails.token).toString()
                 };
             } else {
                 return ccAuthFraudResponse;
@@ -658,7 +668,7 @@ function handle3dsPayment(order, cres) {
     var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
 
     try {
-        var fingerprintres = order.custom.fingerprinttoken;
+        var fingerprintres = order.custom.payment_data;
         var reqData = JSON.parse(order.custom.threedsreqdata);
 
         var decodedcres = StringUtils.decodeBase64(cres);

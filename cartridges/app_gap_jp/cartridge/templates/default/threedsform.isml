@@ -1,0 +1,10 @@
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/checkout.js");
+</isscript>
+<div id="IdentifypopupDiv" class="d-none threedsIdentifyPopupDiv">
+    <form method="POST" action="${pdict.IdentifyResult.actionUrl}" id="identify3dform" target="identify3ds_iframe">
+        <input type="hidden" name="creq" id="challenge_encodedJSON" value="${pdict.IdentifyResult.encodedJSON}"/>
+    </form>
+    <iframe name="identify3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>
+</div>
