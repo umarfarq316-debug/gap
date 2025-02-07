@@ -1255,7 +1255,11 @@ server.get(
         var contentHelper = require("*/cartridge/scripts/helpers/content");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
 
+        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var authResponse = marigold.getOAuthMarigoldAPI();
+
         model.CRMProfile = profileHelper.getCRMProfileData(null, true);
+        model.marigoldProfile = marigold.getMemberProfile(authResponse.access_token, model.CRMProfile.membershipNumber);
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
         var content = new Template("account/components/membershipDetail").render(model).text;

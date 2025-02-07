@@ -154,7 +154,7 @@ function getMemberProfile(access_token, integration_id) {
         return response.error ? { error: response.error } : response.parseJSON();
 
     } catch (error) {
-        Logger.error("Error during getting coupon : {0}", error.message);
+        Logger.error("Error during getting member profile : {0}", error.message);
 
         return {
             error: true
