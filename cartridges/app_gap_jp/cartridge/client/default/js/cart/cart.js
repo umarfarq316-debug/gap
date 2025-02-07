@@ -1516,4 +1516,9 @@ module.exports = function () {
     });
 
     base.addToCart();
+
+    $(".proceed-checkout").on("click", ".apple-pay-section", function () {
+        $(document).trigger("utag:applePayProceedCheckout");
+    });
+     
 };

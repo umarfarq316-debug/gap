@@ -3,8 +3,57 @@
 //API Includes
 var Logger = require('dw/system/Logger');
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
+var Transaction = require('dw/system/Transaction');
 
 module.exports = {
+    /**
+     * Builds header for Order Details request
+     * @returns {Object} Header object
+     */
+    recalculateApplePayLineItems: function (basket, request) {
+        // var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+        // Transaction.wrap(function () {
+        //     basketCalculationHelpers.calculateTotals(basket);
+        // });
+        var amount, tax, standardShipping;
+        request.forEach(function (lineItem) {
+            if (lineItem.label == "Merchandise") {
+                amount = parseInt(lineItem.amount);
+            } else if (lineItem.label == "Tax") {
+                tax = parseInt(lineItem.amount);
+            } else if (lineItem.label == "Standard Shipping") {
+                lineItem.amount = basket.adjustedShippingTotalNetPrice + basket.adjustedShippingTotalTax;
+
+            }
+        });
+        if (basket.merchandizeTotalPrice - basket.adjustedMerchandizeTotalGrossPrice != 0) {
+            amount = basket.adjustedMerchandizeTotalGrossPrice - tax;
+            request.forEach(function (lineItem) {
+                if (lineItem.label == "Merchandise") {
+                    lineItem.amount = JSON.stringify(amount);
+                }
+            });
+        }
+        return request;
+    },
+    recalculateApplePayTotals: function (basket, totalObj, request) {
+        var amount, tax, standardShipping, total;
+        request.forEach(function (lineItem) {
+            if (lineItem.label == "Merchandise") {
+                amount = parseInt(lineItem.amount);
+            } else if (lineItem.label == "Tax") {
+                tax = parseInt(lineItem.amount);
+            } else if (lineItem.label == "Standard Shipping") {
+                standardShipping = parseInt(lineItem.amount);
+            }
+        });
+        total = amount + tax + standardShipping;
+        if (parseInt(totalObj) != total) {
+            totalObj.amount = JSON.stringify(total);
+        }
+        return totalObj;
+    },
+
     /**
      * Builds header for Order Details request
      * @returns {Object} Header object

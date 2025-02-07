@@ -4,20 +4,36 @@ var Status = require('dw/system/Status');
 var Logger = require('dw/system/Logger');
 var Transaction = require('dw/system/Transaction');
 var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
+var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
+var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
 
 exports.authorizeOrderPayment = function (order) {
     return new Status(Status.OK);
 };
 
+exports.shippingMethodSelected = function (basket, shippingMethod, event, response) {
+    response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
+};
+exports.shippingContactSelected = function (basket, event, response) {
+    response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
+    
+};
+exports.paymentMethodSelected = function (basket, event, response) {
+    response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
+    
+};
+
 exports.createOrder = function (currentBasket, event) {
     var Resource = require("dw/web/Resource");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
     const applePayServices = require("*/cartridge/scripts/services/applePayServices");
     var Status = require("dw/system/Status");
     var error="";
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     //DETOKENIZE THE APPLE
     
@@ -91,7 +107,12 @@ exports.createOrder = function (currentBasket, event) {
     }
 };
 
-exports.getRequest = function (basket) {
+exports.getRequest = function (basket, request) {
     session.custom.applePaySession = 'yes';   // eslint-disable-line
     session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
+    request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
+    request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
+    var applePayHookResult = new ApplePayHookResult(
+        new Status(Status.OK), null);
+    return applePayHookResult;
 };
