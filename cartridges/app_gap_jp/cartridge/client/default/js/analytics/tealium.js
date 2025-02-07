@@ -676,7 +676,7 @@ module.exports = {
         });
     },
 
-    applePayOrderConfirmation: function() {
+    applePayOrderConfirmation: function () {
         $(document).on("utag:applePayOrderConfirmation", function () {
             if (typeof window.utag_data === "undefined") {
                 return;
@@ -686,9 +686,8 @@ module.exports = {
             var viewData = {
                 order_payment_type : utagData.order_payment_type,
             };   
-            
+
             window.utag.view(viewData);
         });
-    }
-    
+    }    
 };
