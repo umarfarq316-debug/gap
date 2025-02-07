@@ -4,6 +4,11 @@ if (!window.jQuery || !window.$) {
     window.jQuery = window.$ = require("jquery");
 }
 
+var paymentType = window.utag_data ? window.utag_data.order_payment_type : "";
+if (paymentType.includes("APPLEPAY")) {
+    $(document).trigger("utag:applePayOrderConfirmation");
+}
+
 require("base/components/spinner");
 
 $(document).ready(function () {
