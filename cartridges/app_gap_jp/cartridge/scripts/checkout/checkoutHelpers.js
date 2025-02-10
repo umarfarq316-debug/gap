@@ -23,7 +23,7 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres, authApplePayInfo) {
+function handlePayments(req, order, orderNumber, browserInfoObj, authApplePayInfo) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
@@ -72,7 +72,6 @@ function handlePayments(req, order, orderNumber, browserInfoObj, fingerprintres,
                             paymentInstrument,
                             paymentProcessor,
                             browserInfoObj,
-                            fingerprintres,
                             authApplePayInfo
                         );
                     } else {
@@ -675,12 +674,6 @@ function handle3dsPayment(order, cres) {
         decodedcres = JSON.parse(decodedcres);
     
         var threedsObject = {
-            "messageType": decodedcres.messageType,
-            "messageVersion": decodedcres.messageVersion,
-            "threeDSServerTransID": decodedcres.threeDSServerTransID,
-            "acsTransID": decodedcres.acsTransID,
-            "acsUiType": decodedcres.acsUiType,
-            "challengeCompletionInd": decodedcres.challengeCompletionInd,
             "transStatus": decodedcres.transStatus
         }
         var stringifiedDataObject = JSON.stringify(threedsObject);
@@ -689,7 +682,7 @@ function handle3dsPayment(order, cres) {
     
         reqData.three_ds_secure = {
             "payment_data": fingerprintres,
-            "three_ds_component_ind": encodedJSON
+            "challenge_result": encodedJSON
         };
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
         ccAuthFraudResponse = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;

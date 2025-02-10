@@ -184,7 +184,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, browserInfoObj, fingerprintres, authApplePayInfo) {
+    getAuthFraudValidationRequestBody: function (order, browserInfoObj, authApplePayInfo) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
