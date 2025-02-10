@@ -38,8 +38,7 @@ exports.createOrder = function (currentBasket, event) {
     //DETOKENIZE THE APPLE
     
     if (session.custom.applePaySession == "yes") {
-        try {
-            applePayServices.setPrefectureValueForApplePay(event);
+        try {           
             //call apple wallet service
             var tokenData = applePayServices.setTokenData(event);
 

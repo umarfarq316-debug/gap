@@ -199,7 +199,7 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        if (session.custom.applePaySession == "yes" && authApplePayInfo) {
+        if (session.custom.applePaySession == "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;
         } else {
             var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
