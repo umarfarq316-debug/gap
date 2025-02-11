@@ -59,12 +59,16 @@ module.exports = {
      */
     populateApplePayInfo: function (decryptedPaymentInfo) {
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
-        var Resource = require('dw/web/Resource');
+        var Resource = require("dw/web/Resource");
+        var Calendar = require("dw/util/Calendar");
+        var StringUtils = require("dw/util/StringUtils");
+        var currentDate = StringUtils.formatCalendar(new Calendar(new Date()), "yyyy-MM-dd");
+        var currentYear = currentDate ? currentDate.substring(0, 2) : Resource.msg("cart.expiry.date", "cart", null);
         var descryptedResponse = JSONHelper.parse(decryptedPaymentInfo.response);
         var applePayInfo ={
             "amount": descryptedResponse.transaction_amount,
             "expiry_month": descryptedResponse.expiry_date.substring(2, 4), // Extract month from expiry date
-            "expiry_year": Resource.msg("cart.expiry.date", "cart", null) + descryptedResponse.expiry_date.substring(0, 2), // Extract year from expiry date
+            "expiry_year": currentYear + descryptedResponse.expiry_date.substring(0, 2), // Extract year from expiry date
             "payer_auth_data": {
                 "auth_data": descryptedResponse.auth_data && descryptedResponse.auth_data.online_payment_cryptogram ? descryptedResponse.auth_data.online_payment_cryptogram : "",
                 "electronic_commerce_indicator": descryptedResponse.auth_data.eci_indicator ? descryptedResponse.auth_data.eci_indicator : "" // Replace "defaultECIValue" with a fallback if null
