@@ -76,7 +76,7 @@
             "productid", (!empty(pdict.product) && !empty(pdict.product.id) ? "" + pdict.product.id : null),
             "pagecgid", !empty(pageCategoryID) ? StringUtils.encodeString(pageCategoryID, StringUtils.ENCODE_TYPE_HTML) : "",
             "orderno", (!empty(pdict.order) ? pdict.order.orderNumber : null),
-            "paymenttype", ((!empty(pdict.order) && !empty(pdict.order.billing) && !empty(pdict.order.billing.payment) && !empty(pdict.order.billing.payment.selectedPaymentInstruments)) ? pdict.order.billing.payment.selectedPaymentInstruments[0].type.toLowerCase() : null),
+            "paymenttype", ((!empty(pdict.order) && !empty(pdict.order.billing) && !empty(pdict.order.billing.payment) && !empty(pdict.order.billing.payment.selectedPaymentInstruments)) ? (pdict.order.billing.payment.selectedPaymentInstruments[0].type ? pdict.order.billing.payment.selectedPaymentInstruments[0].type.toLowerCase() : pdict.order.billing.payment.selectedPaymentInstruments[0].paymentMethod.toLowerCase()) : null),
             "error_message", (pdict.tealiumErrorMessage ? pdict.tealiumErrorMessage : "")
             )}"/>
 </isif>
