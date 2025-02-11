@@ -10,14 +10,17 @@
     <isif condition="${empty(cookieUtil.getCookie("tmxSessionID"))} "> 	
         <script src="${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="Headerscript" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
         <script>
-               function setSessionCookie(name, value, domain) {
-                    const cookieString = name+"="+value+";Path=/;domain="+domain+";Secure";                    
-                    document.cookie = cookieString;
-                }
-                function tmx_profiling_complete(session_id) {
-                    console.log("tmx_profiling_complete called with session_id "+session_id);
-                    setSessionCookie("tmxSessionID", session_id, `${tmxDomain}`)
-                }
+            var tmxDomain = "${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ''}";
+            var sessionID = "${sessionID}";
+
+            if (sessionID) {
+                document.cookie = "tmxSessionID=" + sessionID + "; Path=/; domain=" + tmxDomain + "; Secure";
+                console.log("Cookie set: tmxSessionID =", sessionID, "Domain:", tmxDomain);
+            }
+
+            function tmx_profiling_complete(session_id) {
+                console.log("tmx_profiling_complete called with session_id "+session_id);
+            }
         </script>
     </isif>
 </div>
