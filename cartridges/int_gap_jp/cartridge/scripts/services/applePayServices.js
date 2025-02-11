@@ -40,6 +40,9 @@ function getDecryptedPaymentInfo(tokenData) {
     try {
         var accessToken = AuthHelper.getOAuthAccessToken();
         var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+        var Site = require("dw/system/Site");
+        var gapHostName = Site.current.preferences.custom.gapHostName;
+        var brHostName = Site.current.preferences.custom.brHostName;
         if (!accessToken) {
             var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
             if (!anonymousAccessToken) {
@@ -61,9 +64,9 @@ function getDecryptedPaymentInfo(tokenData) {
         }
         headers["X-Secure"] = "VaultId";
         if (isGAPBrand) {
-            headers["origin"] = "secure-gap.co.jp";
+            headers["origin"] = gapHostName;
         } else {
-            headers["origin"] = "secure-bananarepublic.gap.co.jp";
+            headers["origin"] = brHostName;
         }
         // HTTP call to Address service
         applePayLogger.info("Token Data object: ", JSONHelper.stringify(tokenData));

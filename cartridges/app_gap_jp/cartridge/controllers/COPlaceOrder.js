@@ -67,6 +67,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
             passwordForm.clear();
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
+                applePayCardType : session.custom.applePayCardType,
+                applePayLastFour : session.custom.applePayLastFour,
+                paymentMode : session.custom.paymentMode,
                 returningCustomer: false,
                 passwordForm: passwordForm,
                 orderUUID: order.getUUID()
@@ -74,6 +77,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         } else {
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
+                applePayCardType : session.custom.applePayCardType,
+                applePayLastFour : session.custom.applePayLastFour,
+                paymentMode : session.custom.paymentMode,
                 returningCustomer: true
             });
         }
