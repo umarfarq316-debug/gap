@@ -11,23 +11,22 @@ module.exports = {
      * @returns {Object} Header object
      */
     recalculateApplePayLineItems: function (basket, request) {
-        // var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
-        // Transaction.wrap(function () {
-        //     basketCalculationHelpers.calculateTotals(basket);
-        // });
-        var amount, tax, standardShipping;
+        var amount, tax;
         request.forEach(function (lineItem) {
             if (lineItem.label == "Merchandise") {
                 amount = parseInt(lineItem.amount);
             } else if (lineItem.label == "Tax") {
-                tax = parseInt(lineItem.amount);
+                lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
             } else if (lineItem.label == "Standard Shipping") {
-                lineItem.amount = basket.adjustedShippingTotalNetPrice + basket.adjustedShippingTotalTax;
-
+                if (basket.adjustedShippingTotalPrice.value > 0) {
+                    lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
+                } else {
+                    lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
+                }
             }
         });
         if (basket.merchandizeTotalPrice - basket.adjustedMerchandizeTotalGrossPrice != 0) {
-            amount = basket.adjustedMerchandizeTotalGrossPrice - tax;
+            amount = basket.adjustedMerchandizeTotalGrossPrice - basket.adjustedMerchandizeTotalTax;
             request.forEach(function (lineItem) {
                 if (lineItem.label == "Merchandise") {
                     lineItem.amount = JSON.stringify(amount);
@@ -48,7 +47,7 @@ module.exports = {
             }
         });
         total = amount + tax + standardShipping;
-        if (parseInt(totalObj) != total) {
+        if (parseInt(totalObj.amount) != total) {
             totalObj.amount = JSON.stringify(total);
         }
         return totalObj;
@@ -60,11 +59,12 @@ module.exports = {
      */
     populateApplePayInfo: function (decryptedPaymentInfo) {
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
+        var Resource = require('dw/web/Resource');
         var descryptedResponse = JSONHelper.parse(decryptedPaymentInfo.response);
         var applePayInfo ={
             "amount": descryptedResponse.transaction_amount,
             "expiry_month": descryptedResponse.expiry_date.substring(2, 4), // Extract month from expiry date
-            "expiry_year": "20" + descryptedResponse.expiry_date.substring(0, 2), // Extract year from expiry date
+            "expiry_year": Resource.msg("cart.expiry.date", "cart", null) + descryptedResponse.expiry_date.substring(0, 2), // Extract year from expiry date
             "payer_auth_data": {
                 "auth_data": descryptedResponse.auth_data && descryptedResponse.auth_data.online_payment_cryptogram ? descryptedResponse.auth_data.online_payment_cryptogram : "",
                 "electronic_commerce_indicator": descryptedResponse.auth_data.eci_indicator ? descryptedResponse.auth_data.eci_indicator : "" // Replace "defaultECIValue" with a fallback if null
