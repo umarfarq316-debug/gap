@@ -11,6 +11,24 @@
         assets.addCss("/css/checkout-" + brandID + ".css");
     </isscript>
 
+    <script>
+        // For IdentifyShopper (3DSMethod) flow
+        // NOTE: This redirect of the iframe should have happened within 10 seconds of POST-ing the form to the
+        // threeDSMethodURL otherwise threeDSCompInd should be set to 'N'
+        const data = {
+            type: 'identifyShopper',
+            threeDSCompInd: 'N'
+        };
+        // For ChallengeShopper flow
+        // NOTE: This redirect of the iframe should have happened within 10 minutes of POST-ing the form
+        // to the acsURL otherwise transStatus should be set to 'U'
+        const data = {
+                type: 'challengeShopper',
+                transStatus: 'U'
+            };
+        var origin = https://${request.httpHost};
+        window.parent.postMessage(data, origin);
+    </script>
     <isinclude template="/components/modules" sf-toolkit="off" />
 
     <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
@@ -279,6 +297,8 @@
             <iframe name="3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>
         </div>
     </div>
+    <input type="hidden" name="threedsChallengeUrl" value="" id="threedsChallengeUrl">
+    <input type="hidden" name="threedsIdentifyUrl" value="" id="threedsIdentifyUrl">
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
     <isset name="pageID" value="" scope="page" />
     <isset name="orgID" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.threatMatrixOrgId : ""}" scope="page" />

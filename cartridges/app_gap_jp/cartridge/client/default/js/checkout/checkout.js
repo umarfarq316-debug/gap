@@ -136,6 +136,50 @@ var address = require("../components/address");
             $('#popupDiv').removeClass('d-none').show(); // Show the popup
         }
 
+        window.addEventListener("message", (e) =>
+        {
+            if(e.origin === window.location.origin){
+                const eventData = e.data;
+                // IdentifyShopper (3DSMethod) response
+                if(eventData.hasOwnProperty('threeDSCompInd')){
+                    handleIdentifyShopperResponse(eventData.threeDSCompInd);
+                }
+                // Challenge response
+                if(eventData.hasOwnProperty('transStatus') && eventData.hasOwnProperty('threeDSServerTransID')){
+                    handleChallengeShopperResponse(eventData.transStatus, eventData.threeDSServerTransID);
+                }
+            }
+        });
+
+        function handleChallengeShopperResponse(transStatus, threeDSServerTransID) {
+            var dataObj = JSON.stringify({
+                "transStatus": "N",
+                "cres": threeDSServerTransID
+            });
+            var url = $("#threedsChallengeUrl").val();
+            $.ajax({
+                url: url,
+                type: "post",
+                data: dataObj,
+                success: function (data) {}
+            });
+            return defer;
+        }
+
+        function handleIdentifyShopperResponse(threeDSCompInd) {
+            var dataObj = JSON.stringify({
+                "threeDSCompInd": threeDSCompInd
+            });
+            var url = $("#threedsIdentifyUrl").val();
+            $.ajax({
+                url: url,
+                type: "post",
+                data: dataObj,
+                success: function (data) {}
+            });
+            return defer;
+        }
+
         // Collect browser information
         function getBrowserInfo() {
             try {
@@ -564,10 +608,12 @@ var address = require("../components/address");
                             } else if (data.encodedJSON) {
                                 const encodedJSON = data.encodedJSON;
                                 if (data.rescode == "IdentifyShopper") {
+                                    $('#threedsIdentifyUrl').val(data.threeDSMethodNotificationURL);
                                     $("#identifyform").attr("action", data.actionUrl);
                                     $('#encodedJSON').val(encodedJSON);
                                      $('#identifyform').submit();
                                 } else if (data.rescode == "ChallengeShopper") {
+                                    $('#threedsChallengeUrl').val(data.threedsredirect);
                                     $("#3dform").attr("action", data.actionUrl);
                                     $('#challengeencodedJSON').val(encodedJSON);
                                     openPopup();

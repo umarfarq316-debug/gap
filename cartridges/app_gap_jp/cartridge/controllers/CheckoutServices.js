@@ -358,7 +358,8 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
                 encodedJSON: encodedJSON,
                 actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
                 rescode: postAuthCustomizations.paymentResponse.rescode,
-                threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", postAuthRes.token).toString()
+                threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "cres", encodedJSON, "orderNo", order.orderNo).toString(),
+                threeDSMethodNotificationURL: preferences.getValue("threeDSMethodNotificationURL") + "?orderNo=" + order.orderNo +"&threeDSMethodData=" + encodedJSON
             });
             return next();
         }
