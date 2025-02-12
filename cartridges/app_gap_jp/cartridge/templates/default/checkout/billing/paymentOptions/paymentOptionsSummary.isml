@@ -1,11 +1,19 @@
 <div class="payment-details">
+<isif condition="${pdict.paymentMode === 'APPLE_PAY'}">
+    <div class="credit-card-number me-2">
+        <span class="d-inline-block ${pdict.applePayCardType.toLowerCase()} card-type"></span>
+        <span id="cardNumber">
+            <isprint value="${Resource.msg('payment.card.last.four.digit', 'confirmation', null)}" encoding="on" />
+            <isprint value="${pdict.applePayLastFour}" encoding="on" />
+        </span>
+    </div>
+<iselse/>
     <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
-        <isif condition="${payment.paymentMethod === 'APPLE_PAY'}">
-            <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
-        <iselseif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+        <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
             <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
         <iselseif condition="${!empty(payment.errorMessage)}" >
             <isprint value="${payment.errorMessage}" encoding="off" />
         </isif>
     </isloop>
+</isif>
 </div>

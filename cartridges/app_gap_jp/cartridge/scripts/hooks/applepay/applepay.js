@@ -90,6 +90,14 @@ exports.createOrder = function (currentBasket, event) {
                 error = new Status(Status.ERROR);
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
+            if (handlePaymentResult.error) {
+                error = new Status(Status.ERROR);
+                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
+                applePayLogger.error("Applepay payment processing declined {0}", error);
+                var applePayHookResult = new ApplePayHookResult(error, null);
+                return applePayHookResult;
+            }
+
             ////////////////////////////////////////////
             if (order.getCustomerEmail() === "undefined") {////fetch email and paste here if we can
                 var currentCustomer = session.getCustomer();
