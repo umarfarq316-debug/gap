@@ -508,6 +508,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
     var Locale = require('dw/util/Locale');
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var Money = require("dw/value/Money");
+    var Transaction = require("dw/system/Transaction");
     
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
@@ -516,10 +517,8 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
     var challengeResult = COHelpers.handle3dsPayment(order, cres);
 
     if (challengeResult.error) {
-        res.json({
-            error: true,
-            errorMessage: challengeResult.errorMessage
-        });  
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
         return next();
     }
 
@@ -550,72 +549,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
         return next();
     }
 
-    // Checks the below conditions and triggers order confirmation Email if all conditions are met
-    // 1. preference orderConfirmationNotificationsEnabled is set to true
-    // 2. Customer Email is present
-    // 3. Order is exported to OMS
-    if (preferences.getValue("orderConfirmationNotificationsEnabled")
-        && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
-        COHelpers.sendConfirmationEmail(order);
-    }
-
-    // Reset usingMultiShip after successful Order placement
-    req.session.privacyCache.set("usingMultiShipping", false);
-
-    // CRM coupon redemption
-    if (preferences.getBrandValueFromJson("isCRMEnabled")) {
-        COHelpers.redeemAppliedCoupons(order);
-    }
-
-    var config = {
-        numberOfLineItems: '*'
-    };
-
-    var currentLocale = Locale.getLocale(req.locale.id);
-
-    var orderModel = new OrderModel(
-        order,
-        { config: config, countryCode: currentLocale.country, containerView: 'order' }
-    );
-    var passwordForm;
-
-    var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
-
-    seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
-
-    var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
-    var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
-    totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
-    var gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(orderModel));
-    var totals = orderModel.totals;
-    var fmOrderData = JSON.stringify(COHelpers.getFMOrderData(orderModel));
-    if (!req.currentCustomer.profile) {
-        passwordForm = server.forms.getForm('newPasswords');
-        passwordForm.clear();
-        res.render('checkout/confirmation/confirmation', {
-            order: orderModel,
-            returningCustomer: false,
-            passwordForm: passwordForm,
-            reportingURLs: reportingURLs,
-            orderUUID: order.getUUID(),
-            totalShippingCost: totalShippingCost,
-            gaiaxOrderData: gaiaxOrderData,
-            totals: totals,
-            fmOrderData: fmOrderData
-        });
-    } else {
-        res.render('checkout/confirmation/confirmation', {
-            order: orderModel,
-            returningCustomer: true,
-            reportingURLs: reportingURLs,
-            orderUUID: order.getUUID(),
-            totalShippingCost: totalShippingCost,
-            gaiaxOrderData: gaiaxOrderData,
-            totals: totals,
-            fmOrderData: fmOrderData
-        });
-    }
-    req.session.raw.custom.orderID = req.querystring.ID;
+    res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
     return next();
 });
 

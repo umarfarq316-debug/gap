@@ -136,6 +136,46 @@ var address = require("../components/address");
             $('#popupDiv').removeClass('d-none').show(); // Show the popup
         }
 
+        $(document).ready(function () {
+            // Extract the ACS url that will provide the content for the challenge iframe
+            const acsURL = $("#IdentifyactionUrl").val();
+            const IFRAME_NAME = 'threeDSChallengeIframe';
+            const threedsContainer = $('#identifyPopupDiv');
+
+            const $iframe = $('<iframe>', {
+                name: IFRAME_NAME,
+                height: "400px",
+                style: 'border: none;'
+            });
+            threedsContainer.append($iframe);
+
+            const form = $('<form>', {
+                id: 'cReqForm',
+                action: acsURL,
+                target: IFRAME_NAME,
+                method: 'POST'
+            });
+            
+            const $input = $('<input>', {
+                type: 'hidden',
+                name: 'creq',
+                value: $("#Identifyencodedjson").val()
+            });
+            
+            form.append($input);
+            threedsContainer.append(form);
+
+            setTimeout(function () {
+                var nativeForm = form.get(0);
+                if (nativeForm) {
+                    nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                    threedsContainer.get(0).removeChild(nativeForm);
+                }
+            }, 100);
+            form.removeAttr('target');
+            form.submit();
+        });
+
         window.addEventListener("message", (e) =>
         {
             if(e.origin === window.location.origin){
@@ -608,16 +648,80 @@ var address = require("../components/address");
                             } else if (data.encodedJSON) {
                                 const encodedJSON = data.encodedJSON;
                                 if (data.rescode == "IdentifyShopper") {
-                                    $('#threedsIdentifyUrl').val(data.threeDSMethodNotificationURL);
-                                    $("#identifyform").attr("action", data.actionUrl);
-                                    $('#encodedJSON').val(encodedJSON);
-                                     $('#identifyform').submit();
+                                    const threeDSMethodURL = data.actionUrl;
+                                    const $threedsContainer = $('#threedsContainer');
+                                    const IFRAME_NAME = 'threeDSMethodIframe';
+
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        width: '0',
+                                        height: '0',
+                                        style: 'display: none;'
+                                    });
+
+                                    $threedsContainer.append($iframe);
+
+                                    const $form = $('<form>', {
+                                        id: 'threedsMethodForm',
+                                        action: threeDSMethodURL,
+                                        target: 'threeDSMethodIframe',
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'threeDSMethodData',
+                                        value: data.encodedJSON
+                                    });
+                                    $form.append($input);
+                                    $threedsContainer.append($form);
+
+                                    setTimeout(function () {
+                                        var nativeForm = $form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                                            $threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    $form.removeAttr('target'); 
+                                    $form.submit();
                                 } else if (data.rescode == "ChallengeShopper") {
-                                    $('#threedsChallengeUrl').val(data.threedsredirect);
-                                    $("#3dform").attr("action", data.actionUrl);
-                                    $('#challengeencodedJSON').val(encodedJSON);
-                                    openPopup();
-                                    $('#3dform').submit();
+                                    const acsURL = data.actionUrl;
+                                    const IFRAME_NAME = 'threeDSChallengeIframe';
+                                    const threedsContainer = $('#threedsContainer');
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        height: "400px",
+                                        style: 'border: none;'
+                                    });
+                                    threedsContainer.append($iframe);
+
+                                    const form = $('<form>', {
+                                        id: 'cReqForm',
+                                        action: acsURL,
+                                        target: IFRAME_NAME,
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'creq',
+                                        value: encodedJSON
+                                    });
+                                    form.append($input);
+                                    threedsContainer.append(form);
+ 
+                                    setTimeout(function () {
+                                        var nativeForm = form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target');
+                                            threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    form.removeAttr('target');
+                                    form.submit();
                                 }
                                 $.spinner().stop();
                             } else {

@@ -218,12 +218,7 @@
                     <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
-                    <div class="identifyshopperiframe">
-                        <form method="POST" action="" id="identifyform" target="identify_iframe">
-                            <input type="hidden" name="threeDSMethodData" id="encodedJSON" />
-                        </form>
-                        <iframe name="identify_iframe" style="display:none;"></iframe>
-                    </div>
+                    <div id="threedsContainer"></div>
                     <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
                         >
@@ -288,13 +283,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <iscomment> 3DS Iframe </iscomment>
-        <div id="popupDiv" class="d-none threedsPopupDiv">
-            <form method="POST" action="" id="3dform" target="3ds_iframe">
-                <input type="hidden" name="creq" id="challengeencodedJSON" />
-            </form>
-            <iframe name="3ds_iframe" class="threedsStyle" height="400px" style="border: none;"></iframe>
         </div>
     </div>
     <input type="hidden" name="threedsChallengeUrl" value="" id="threedsChallengeUrl">
