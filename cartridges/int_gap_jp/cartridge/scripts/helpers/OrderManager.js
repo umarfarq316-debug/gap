@@ -723,24 +723,25 @@ OrderManager.prototype = {
 
                 // If Auth call throws error or in case of timeout, send basic details for reauthorization
                 if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
-
-                    var failedAuthCard = {
-                        cardIdentifier: currentPaymentInstrument.creditCardToken,
-                        cardIdentifierFormat: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
-                        cardHolderName: currentPaymentInstrument.creditCardHolder,
-                        expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                        expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                        cardType: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                        displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                        paymentStatus: this.paymentStatus.SOFTDECLINE,
-                        creditCardAuthorization:  [
-                            {
-                                "requestedAmount": paymentTransaction.amount.value
-                            }
-                        ]
-                    };
-
-                    creditcards.push(failedAuthCard);
+                    if (session.custom.applePaySession !== "yes") {
+                        var failedAuthCard = {
+                            cardIdentifier: currentPaymentInstrument.creditCardToken,
+                            cardIdentifierFormat: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                            cardHolderName: currentPaymentInstrument.creditCardHolder,
+                            expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                            expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                            cardType: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                            paymentStatus: this.paymentStatus.SOFTDECLINE,
+                            creditCardAuthorization:  [
+                                {
+                                    "requestedAmount": paymentTransaction.amount.value
+                                }
+                            ]
+                        };
+                        creditcards.push(failedAuthCard);
+                        paymentInfo.creditCards = creditcards;
+                    }
                 } else {
                     var authHeader = paymentGatewayResponse.auth_response;
                     var paymentAuthorization;
