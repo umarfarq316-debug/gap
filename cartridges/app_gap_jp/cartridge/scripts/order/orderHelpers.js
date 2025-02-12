@@ -290,6 +290,17 @@ function preparePackages(orderDetails) {
                 var total = Number(itemDetail.linePriceBreakdown.pricing.currentPrice) * Number(currentPackage.items[0].qty);
                 currentPackage.items[0].total = getFormattedPrice(total);
                 currentPackage.items[0].rawPriceValue += itemDetail.linePriceBreakdown.pricing.paidPrice;
+
+                if (itemDetail.unitStatuses[0].status == "RETURNED") {
+                    if (!currentPackage.items[0].returnQty) {
+                        currentPackage.items[0].returnQty = 0;
+                        currentPackage.items[0].retrnPrice = 0;
+                    }
+                    currentPackage.items[0].returnQty += itemDetail.unitStatuses[0].quantity;
+                    currentPackage.items[0].retrnPrice += itemDetail.linePriceBreakdown.pricing.paidPrice * itemDetail.unitStatuses[0].quantity;
+                    currentPackage.items[0].returnPrice = getFormattedPrice(currentPackage.items[0].retrnPrice);
+                }
+                
             } else {
                 item.images = getProductImage(lineProduct);
                 item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
