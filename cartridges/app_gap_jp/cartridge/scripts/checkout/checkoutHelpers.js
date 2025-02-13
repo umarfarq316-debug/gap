@@ -560,10 +560,10 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         var payment_data = order.custom.payment_data;
         var reqData = JSON.parse(order.custom.threedsreqdata);
         var threeDSCompInd;
-        if (decodedthreeDSMethodData) {
+        if (!empty(decodedthreeDSMethodData) && "threeDSServerTransID" in decodedthreeDSMethodData) {
             threeDSCompInd = {threeDSCompInd: "Y"};
         } else {
-            threeDSCompInd = {threeDSCompInd: "N"};
+            threeDSCompInd = {threeDSCompInd: decodedthreeDSMethodData};
         }
 
         threeDSCompInd = JSON.stringify(threeDSCompInd);
@@ -669,12 +669,8 @@ function handle3dsPayment(order, cres) {
     try {
         var fingerprintres = order.custom.payment_data;
         var reqData = JSON.parse(order.custom.threedsreqdata);
-
-        var decodedcres = StringUtils.decodeBase64(cres);
-        decodedcres = JSON.parse(decodedcres);
-    
         var threedsObject = {
-            "transStatus": decodedcres.transStatus
+            "transStatus": cres
         }
         var stringifiedDataObject = JSON.stringify(threedsObject);
         var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);

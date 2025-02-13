@@ -470,10 +470,14 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var StringUtils = require("dw/util/StringUtils");
 
-    var threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
-    var decodedthreeDSMethodData = StringUtils.decodeBase64(threeDSMethodData);
-    decodedthreeDSMethodData = JSON.parse(decodedthreeDSMethodData);
-
+    var decodedthreeDSMethodData;
+    if (!empty(request.httpParameterMap.threeDSCompInd.value)) {
+        decodedthreeDSMethodData = request.httpParameterMap.threeDSCompInd.value;
+    } else {
+        var threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+        var decodedthreeDSMethodData = StringUtils.decodeBase64(threeDSMethodData);
+        decodedthreeDSMethodData = JSON.parse(decodedthreeDSMethodData);
+    }
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
 
@@ -509,11 +513,20 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var Money = require("dw/value/Money");
     var Transaction = require("dw/system/Transaction");
+    var StringUtils = require("dw/util/StringUtils");
+    var cres;
+    if (!empty(request.httpParameterMap.transStatus.value)) {
+        cres = request.httpParameterMap.transStatus.value;
+    } else {
+        cres = request.httpParameterMap.cres.value;
+        var decodedcres = StringUtils.decodeBase64(cres);
+        decodedcres = JSON.parse(decodedcres);
+        cres = decodedcres.transStatus
+    }
     
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
 
-    var cres = request.httpParameterMap.cres.value;
     var challengeResult = COHelpers.handle3dsPayment(order, cres);
 
     if (challengeResult.error) {
