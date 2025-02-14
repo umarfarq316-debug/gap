@@ -2570,9 +2570,9 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="fingerprinttoken">
-                <display-name xml:lang="x-default">fingerprinttoken</display-name>
-                <type>html</type>
+            <attribute-definition attribute-id="payment_data">
+                <display-name xml:lang="x-default">payment_data</display-name>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
@@ -2603,7 +2603,7 @@
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
                 <attribute attribute-id="isSyntheticOrder"/>
-                <attribute attribute-id="fingerprinttoken"/>
+                <attribute attribute-id="payment_data"/>
                 <attribute attribute-id="threedsreqdata"/>
             </attribute-group>
         </group-definitions>
