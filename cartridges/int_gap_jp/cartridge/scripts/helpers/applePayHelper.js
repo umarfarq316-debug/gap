@@ -7,8 +7,30 @@ var Transaction = require('dw/system/Transaction');
 
 module.exports = {
     /**
-     * Builds header for Order Details request
-     * @returns {Object} Header object
+     * set ShippingMethods request for ApplePay
+     * @returns {Object} ShippingMethod object
+     */
+    setShippingMethods: function (basket, shippingMethods) {
+        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+        
+        // Update shipping amounts
+        shippingMethods.forEach(function (lineItem) {
+            if (lineItem.identifier === "standardShipping" || lineItem.identifier === "standardShippingBR") {
+                lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
+            }
+        });
+    
+        // Return the correct shipping method as an array
+        if (isGAPBrand) {
+            return shippingMethods.filter(method => method.identifier === "standardShipping");
+        } else {
+            return shippingMethods.filter(method => method.identifier === "standardShippingBR");
+        }
+    },
+
+    /**
+     * recalculateApplePayLineItems request for applePay
+     * @returns {Object} request object
      */
     recalculateApplePayLineItems: function (basket, request) {
         var amount, tax;
