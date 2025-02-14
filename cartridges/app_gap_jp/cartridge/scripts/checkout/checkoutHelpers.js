@@ -563,7 +563,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         if (!empty(decodedthreeDSMethodData) && "threeDSServerTransID" in decodedthreeDSMethodData) {
             threeDSCompInd = {threeDSCompInd: "Y"};
         } else {
-            threeDSCompInd = {threeDSCompInd: decodedthreeDSMethodData};
+            threeDSCompInd = decodedthreeDSMethodData;
         }
 
         threeDSCompInd = JSON.stringify(threeDSCompInd);
@@ -576,7 +576,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
 
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
         ccAuthFraudResponse = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
-
+        var error, rescode, resDetails;
         if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
@@ -603,10 +603,11 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
             };  
+        } else if (!empty(ccAuthFraudResponse) && ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response))) {
+            rescode = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response.reason_code : null;
+            resDetails = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response : null;
         }
 
-        var rescode = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response.reason_code : null;
-        var resDetails = ('auth_response' in ccAuthFraudResponse && 'three_ds_response' in ccAuthFraudResponse.auth_response && !empty(ccAuthFraudResponse.auth_response.three_ds_response)) ? ccAuthFraudResponse.auth_response.three_ds_response : null
         var paymentResponse = {
             rescode: rescode
         }
@@ -642,10 +643,16 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
                     threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", resDetails.token).toString()
                 };
             } else {
-                return ccAuthFraudResponse;
+                return {
+                    error: false,
+                    ccAuthFraudResponse: ccAuthFraudResponse
+                }
             }
         } else {
-            return ccAuthFraudResponse;
+            return {
+                error: false,
+                ccAuthFraudResponse: ccAuthFraudResponse
+            }
         }
 
         var rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;

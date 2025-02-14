@@ -8,6 +8,16 @@ var server = require("server");
 
 server.extend(module.superModule);
 
+var OrderMgr = require("dw/order/OrderMgr");
+var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+var Order = require("dw/order/Order");
+var URLUtils = require("dw/web/URLUtils");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+var OrderModel = require('*/cartridge/models/order');
+var Transaction = require("dw/system/Transaction");
+var StringUtils = require("dw/util/StringUtils");
+
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
  * @name Base/CheckoutServices-SubmitPayment
@@ -466,13 +476,10 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  */
 server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
-    var OrderMgr = require("dw/order/OrderMgr");
-    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var StringUtils = require("dw/util/StringUtils");
-
     var decodedthreeDSMethodData;
     if (!empty(request.httpParameterMap.threeDSCompInd.value)) {
         decodedthreeDSMethodData = request.httpParameterMap.threeDSCompInd.value;
+        decodedthreeDSMethodData = {threeDSCompInd: decodedthreeDSMethodData}
     } else {
         var threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
         var decodedthreeDSMethodData = StringUtils.decodeBase64(threeDSMethodData);
@@ -482,9 +489,63 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
     var order = OrderMgr.getOrder(ordernumber);
 
     var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
-    res.render('threedsform', {
-        IdentifyResult: IdentifyResult
-    });
+    if (IdentifyResult.error) {
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
+        return next();
+    }
+
+    var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+    if (fraudDetectionStatus.status === "fail") {
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+        // fraud detection failed
+        req.session.privacyCache.set("fraudDetectionStatus", true);
+
+        res.json({
+            error: true,
+            cartError: true,
+            redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+        });
+
+        return next();
+    }
+
+    if (!empty(IdentifyResult) && ("ccAuthFraudResponse" in IdentifyResult && "result" in IdentifyResult.ccAuthFraudResponse.auth_response) && IdentifyResult.ccAuthFraudResponse.auth_response.result === "SUCCESS") {
+        // Places the order
+        var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+        if (placeOrderResult.error) {
+            res.json({
+                error: true,
+                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            });
+            return next();
+        }
+        // Checks the below conditions and triggers order confirmation Email if all conditions are met
+        // 1. preference orderConfirmationNotificationsEnabled is set to true
+        // 2. Customer Email is present
+        // 3. Order is exported to OMS
+        if (preferences.getValue("orderConfirmationNotificationsEnabled")
+            && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+            COHelpers.sendConfirmationEmail(order);
+        }
+
+        // Reset usingMultiShip after successful Order placement
+        req.session.privacyCache.set("usingMultiShipping", false);
+
+        // CRM coupon redemption
+        if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+            COHelpers.redeemAppliedCoupons(order);
+        }
+        
+        res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+        return next();
+    } else {
+        res.render('threedsform', {
+            IdentifyResult: IdentifyResult
+        });
+    }
     next();
 });
 
@@ -499,21 +560,6 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
  * @param {serverfunction} - post
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
-   
-    var OrderMgr = require("dw/order/OrderMgr");
-    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
-    var Order = require("dw/order/Order");
-    var URLUtils = require("dw/web/URLUtils");
-    var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var reportingUrlsHelper = require('*/cartridge/scripts/reportingUrls');
-    var OrderModel = require('*/cartridge/models/order');
-    var Locale = require('dw/util/Locale');
-    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
-    var Money = require("dw/value/Money");
-    var Transaction = require("dw/system/Transaction");
-    var StringUtils = require("dw/util/StringUtils");
     var cres;
     if (!empty(request.httpParameterMap.transStatus.value)) {
         cres = request.httpParameterMap.transStatus.value;
