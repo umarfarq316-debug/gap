@@ -1521,10 +1521,16 @@
 
 @supports (-webkit-appearance: none) and (stroke-color: transparent) {
     .dw-apple-pay-cart {
-        border: none !important;
-        margin-top: -10px !important;
+        min-width: 100% !important;
+        border-radius: 0 !important;
         background-color: white !important;
         background-image: -webkit-named-image(apple-pay-logo-black) !important;
+    }
+
+    .proceed-checkout {
+        .dw-apple-pay-cart {
+            margin: 0 !important;
+        }
     }
 
     .apple-pay-section {
