@@ -132,6 +132,109 @@ var address = require("../components/address");
             }
         }
 
+        $(document).ready(function () {
+            // Extract the ACS url that will provide the content for the challenge iframe
+            const acsURL = $("#IdentifyactionUrl").val();
+            const IFRAME_NAME = 'threeDSChallengeIframe';
+            const threedsContainer = $('#identifyPopupDiv');
+
+            const $iframe = $('<iframe>', {
+                name: IFRAME_NAME,
+                height: "400px",
+                style: 'border: none;'
+            });
+            threedsContainer.append($iframe);
+
+            const form = $('<form>', {
+                id: 'cReqForm',
+                action: acsURL,
+                target: IFRAME_NAME,
+                method: 'POST'
+            });
+            
+            const $input = $('<input>', {
+                type: 'hidden',
+                name: 'creq',
+                value: $("#Identifyencodedjson").val()
+            });
+            
+            form.append($input);
+            threedsContainer.append(form);
+
+            setTimeout(function () {
+                var nativeForm = form.get(0);
+                if (nativeForm) {
+                    nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                    threedsContainer.get(0).removeChild(nativeForm);
+                }
+            }, 100);
+            form.removeAttr('target');
+            form.submit();
+        });
+
+        window.addEventListener("message", (e) =>
+        {
+            if(e.origin === window.location.origin){
+                const eventData = e.data;
+                // IdentifyShopper (3DSMethod) response
+                if(eventData.hasOwnProperty('threeDSCompInd')){
+                    handleIdentifyShopperResponse(eventData.threeDSCompInd);
+                }
+                // Challenge response
+                if(eventData.hasOwnProperty('transStatus')){
+                    handleChallengeShopperResponse(eventData.transStatus);
+                }
+            }
+        });
+
+        function handleIdentifyShopperResponse(threeDSCompInd) {
+            var dataObj = {
+                "threeDSCompInd": threeDSCompInd
+            };
+            var url = $("#threedsIdentifyUrl").val();
+            $.ajax({
+                url: url,
+                type: "post",
+                data: dataObj,
+                success: function (data) {
+                    $('#responsediv').html(data);
+                }
+            });
+        }
+
+        function handleChallengeShopperResponse(transStatus) {
+            var dataObj = {
+                "transStatus": transStatus
+            };
+            var url = $("#threedsChallengeUrl").val();
+            $.ajax({
+                url: url,
+                type: "post",
+                data: dataObj,
+                success: function () {}
+            });
+            return defer;
+        }
+
+        // Collect browser information
+        function getBrowserInfo() {
+            try {
+                return {
+                    accept_header: navigator.userAgent,
+                    user_agent: navigator.userAgent,
+                    color_depth: screen.colorDepth,
+                    java_enabled: navigator.javaEnabled(),
+                    java_script_enabled: (typeof window !== "undefined"),
+                    language: "en-JP",
+                    screen_height: screen.height,
+                    screen_width: screen.width,
+                    time_zone_offset: new Date().getTimezoneOffset()
+                };
+            } catch (error) {
+                return null;
+            }
+        }
+        
         var header = $(".order-summary-header");
         var orderReviewStep = $(".ghost-state.order-review-step");
         // var headerHeight = header.outerHeight();
@@ -516,9 +619,11 @@ var address = require("../components/address");
                     
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.spinner().start();
+                    const browserInfo = getBrowserInfo();
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
+                        data: {browserInfo: JSON.stringify(browserInfo)},
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
@@ -534,6 +639,109 @@ var address = require("../components/address");
                                     }
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
+                                }
+                                $.spinner().stop();
+                            } else if (data.encodedJSON) {
+                                const encodedJSON = data.encodedJSON;
+                                if (data.rescode == "IdentifyShopper") {
+                                    $('#threedsIdentifyUrl').val(data.threeDSMethodNotificationURL);
+                                    const threeDSMethodURL = data.actionUrl;
+                                    const $threedsContainer = $('#threedsContainer');
+                                    const IFRAME_NAME = 'threeDSMethodIframe';
+
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        width: '0',
+                                        height: '0',
+                                        style: 'display: none;'
+                                    });
+
+                                    $threedsContainer.append($iframe);
+
+                                    const $form = $('<form>', {
+                                        id: 'threedsMethodForm',
+                                        action: threeDSMethodURL,
+                                        target: 'threeDSMethodIframe',
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'threeDSMethodData',
+                                        value: data.encodedJSON
+                                    });
+                                    $form.append($input);
+                                    $threedsContainer.append($form);
+
+                                    setTimeout(function () {
+                                        var nativeForm = $form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                                            $threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    $form.removeAttr('target'); 
+                                    $form.submit();
+
+                                    // For IdentifyShopper (3DSMethod) flow
+                                    // NOTE: This redirect of the iframe should have happened within 10 seconds of POST-ing the form to the
+                                    // threeDSMethodURL otherwise threeDSCompInd should be set to 'N'
+                                    // setTimeout(function () {
+                                    //     const datashopper = {
+                                    //         type: 'identifyShopper',
+                                    //         threeDSCompInd: 'N'
+                                    //     };
+                                    //     window.parent.postMessage(datashopper, window.location.origin);
+                                    // }, 100);
+                                } else if (data.rescode == "ChallengeShopper") {
+                                    $('#threedsChallengeUrl').val(data.threedsredirect);
+                                    const acsURL = data.actionUrl;
+                                    const IFRAME_NAME = 'threeDSChallengeIframe';
+                                    const threedsContainer = $('#threedsContainer');
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        height: "400px",
+                                        style: 'border: none;'
+                                    });
+                                    threedsContainer.append($iframe);
+
+                                    const form = $('<form>', {
+                                        id: 'cReqForm',
+                                        action: acsURL,
+                                        target: IFRAME_NAME,
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'creq',
+                                        value: encodedJSON
+                                    });
+                                    form.append($input);
+                                    threedsContainer.append(form);
+ 
+                                    setTimeout(function () {
+                                        var nativeForm = form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target');
+                                            threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    form.removeAttr('target');
+                                    form.submit();
+
+                                    // For ChallengeShopper flow
+                                    // NOTE: This redirect of the iframe should have happened within 10 minutes of POST-ing the form
+                                    // to the acsURL otherwise transStatus should be set to 'U'
+                                    // setTimeout(function () {
+                                        // const datachallenge = {
+                                        //     type: 'challengeShopper',
+                                        //     transStatus: 'U'
+                                        // };
+                                        // window.parent.postMessage(datachallenge, window.location.origin);
+                                    // }, 100);
                                 }
                                 $.spinner().stop();
                             } else {

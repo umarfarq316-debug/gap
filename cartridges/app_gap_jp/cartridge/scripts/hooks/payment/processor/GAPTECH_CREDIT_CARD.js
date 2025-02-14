@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfoObj, authApplePayInfo) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -224,15 +224,12 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
-        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, browserInfoObj, authApplePayInfo);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
-
+        var rescode, resDetails;
         setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-        if (ccAuthFraudResponse.error && ccAuthFraudResponse.responseCode == 401) {
-            error = true;
-            rescode = ccAuthFraudResponse.responseCode;
-        } else if (ccAuthFraudResBody.error) {
+        if(ccAuthFraudResBody.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
             error = true;
             rescode = ccAuthFraudResBody.responseCode;
@@ -242,6 +239,9 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
+        } else if (!empty(ccAuthFraudResBody) && ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response))) {
+            rescode = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null;
+            resDetails = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null;
         } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
         }
@@ -256,7 +256,13 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
+    return { 
+        fieldErrors: fieldErrors,
+        serverErrors: serverErrors, 
+        error: error, 
+        rescode: rescode, 
+        resDetails: resDetails
+    };
 }
 
 /**
