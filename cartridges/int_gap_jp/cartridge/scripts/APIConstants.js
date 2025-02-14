@@ -25,6 +25,7 @@ module.exports = {
     ORDER_HISTORY_SERVICE: "gaptech.order.history.post",
     ORDER_DETAILS_SERVICE: "gaptech.order.details.post",
     PAYMENT_TRANSACTIONS_SERVICE: "gaptech.payment.transactions.all",
+    APPLEPAY_DECRYPT_TOKEN_SERVICE: "gaptech.applepay.decrypt.token",
     CUSTOMER_NOTIFICATION_SERVICE: "gaptech.customer.notification.all",
     BLUEFIN_PAYMENT_TOKEN_SERVICE: "gaptech.bluefin.token.post",
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",

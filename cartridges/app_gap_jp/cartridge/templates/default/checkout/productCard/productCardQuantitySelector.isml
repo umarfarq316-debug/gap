@@ -1,6 +1,6 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
-    <isset name="preferencemaxOrderQty" value="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}" scope="page" />
+    <isset name="preferencemaxOrderQty" value="${ 10}" scope="page" />
     <isset name="maxQuantity" value="${(!empty(lineItem.minicart_MaximumLimit) && preferences.getValue("enablePurchaseLimit")) ? lineItem.minicart_MaximumLimit : lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
     <select class="form-control quantity custom-select"
@@ -36,7 +36,7 @@
             <input  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${ 10}">
             <button  class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"

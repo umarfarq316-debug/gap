@@ -415,6 +415,15 @@ module.exports = function () {
         }
     });
 
+    var isAndroid = navigator.userAgent.toLowerCase().indexOf("android") !== -1;
+
+    if (isAndroid) {
+        $(".showAppleDevice").removeClass("enalbeApple");
+        // Perform actions specific to Android
+    } else {
+        $(".showAppleDevice").addClass("enalbeApple");
+    }
+
     $("body").on("click", ".remove-product", function (e) {
         e.preventDefault();
 
@@ -1507,4 +1516,8 @@ module.exports = function () {
     });
 
     base.addToCart();
+
+    $(document).on("click", ".apple-pay-section", function () {
+        $(document).trigger("utag:applePayProceedCheckout");
+    });
 };

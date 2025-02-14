@@ -6,6 +6,7 @@
 var Logger = require("dw/system/Logger").getLogger("GapCCPaymentDataHelper");
 var StringUtils = require("dw/util/StringUtils");
 var Calendar = require("dw/util/Calendar");
+var MappingMgr=require("dw/util/MappingMgr");
 
 
 /**
@@ -69,7 +70,7 @@ function getDeviceType() {
 function getAuditData(auditData, order, paymentApiAttributes) {
     auditData.client_app = paymentApiAttributes.clientApp;
     auditData.transaction_originated_client = getDeviceType();
-    auditData.synthetic =  order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;
+    auditData.synthetic = order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;
     auditData.tracking_id = session.sessionID;
 
     return auditData;
@@ -89,7 +90,7 @@ function getExternalCustomerCreationDate(customer) {
         creationDate = new Date();
     }
 
-    return  StringUtils.formatCalendar(new Calendar(creationDate), "yyyy-MM-dd HH:mm:ss");
+    return StringUtils.formatCalendar(new Calendar(creationDate), "yyyy-MM-dd HH:mm:ss");
 }
 
 
@@ -139,7 +140,7 @@ function getExternalCustomerID(customer, order) {
 function getCCPaymentInstrument(order) {
     var PaymentInstrument = require("dw/order/PaymentInstrument");
     var paymentInstruments = order.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD);
-    var ccPaymentInstrument =  paymentInstruments && paymentInstruments.length > 0 ? paymentInstruments[0] : null;
+    var ccPaymentInstrument = paymentInstruments && paymentInstruments.length > 0 ? paymentInstruments[0] : null;
 
     if (!ccPaymentInstrument) {
         Logger.error("Credit card payment instrument not found during payment processing API calls");
@@ -159,7 +160,7 @@ function getGapCreditCardType(PaymentInstrument, requestedCardType) {
     var allPaymentCards = paymentMethod ? paymentMethod.getActivePaymentCards().toArray() : [];
 
     var requestedCard = allPaymentCards.filter(function (paymentCard) {
-        return  requestedCardType == paymentCard.cardType;
+        return requestedCardType == paymentCard.cardType;
     });
 
     return requestedCard.length > 0 ? requestedCard[0].custom.gapTechID : requestedCardType.toUpperCase();
@@ -175,7 +176,7 @@ function getHeaders(header, order, paymentApiAttributes) {
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
     header.market_code = paymentApiAttributes.marketCode;
-    header.brand = isGAPBrand? "GAP": "BR";
+    header.brand = isGAPBrand ? "GAP" : "BR";
     header.channel = PaymentApiConst.CHANNEL;
     header.currency = PaymentApiConst.CURRENCY;
     header.correlation_id = order.getOrderNo();
@@ -191,7 +192,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -201,9 +202,16 @@ function copyAddressToObject(apiAddress, email, emailKey) {
     address.cityName = apiAddress.city;
     address.countryCode = apiAddress.countryCode.value;
     address.countyName = getCountryName(apiAddress.countryCode.value);
-    address.postalCode = apiAddress.postalCode;
-    address.stateProvinceCode = getStateCode(apiAddress.stateCode);
-    address.stateProvinceName = apiAddress.stateCode;
+    address.postalCode = apiAddress.postalCode;   
+
+    if (session.custom.applePaySession == "yes") {
+        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2))
+        address.stateProvinceName  = prefName;
+        address.stateProvinceCode  = getStateCode(prefName);        
+    } else {
+        address.stateProvinceCode = getStateCode(apiAddress.stateCode);
+        address.stateProvinceName = apiAddress.stateCode;
+    } 
 
     if (email) {//these fields are used in fraud validation and order placement services
         // Store email dynamically in defined key or use emailAddress as default
@@ -240,7 +248,7 @@ function getStateCode(prefectureName) {
     return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
-function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
+function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectureApplePayValue) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.address_line1 = apiAddress.address1;
@@ -250,9 +258,16 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     address.city_name = apiAddress.city;
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
-    address.postal_code = apiAddress.postalCode;
-    address.state_province_code = getStateCode(apiAddress.stateCode);
-    address.state_province_name = apiAddress.stateCode;
+    address.postal_code = apiAddress.postalCode;     
+    
+    if (session.custom.applePaySession == "yes") {
+        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2))
+        address.state_province_name = prefName;
+        address.state_province_code = getStateCode(prefName);        
+    } else {
+        address.state_province_code = getStateCode(apiAddress.stateCode);
+        address.state_province_name = apiAddress.stateCode;
+    }   
 
     if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
         // Store email dynamically in defined key or use emailAddress as default
@@ -288,6 +303,21 @@ function getProductBrand(product) {
     return productBrand || "";
 }
 
+/**
+ * Returns Prefecture name corresponding to postcode Prefix
+ * @param {String} postalPrefix
+ * @returns String} Prefecture name
+ */
+function getPrefectureName(postalPrefix) {    
+    const POSTAL_MAPPING_ID = "postalMapping"; 
+    var mappingKey = new dw.util.MappingKey(postalPrefix);   
+    var prefectureName = MappingMgr.getFirst(POSTAL_MAPPING_ID, mappingKey);
+
+    return prefectureName;
+
+
+}
+
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
     getDeviceType: getDeviceType,
@@ -302,5 +332,6 @@ module.exports = {
     getCountryName: getCountryName,
     getExternalCustomerCreationDate: getExternalCustomerCreationDate,
     getProductBrand: getProductBrand,
-    copyAddressToObjectNewAPI: copyAddressToObjectNewAPI
+    copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
+    getPrefectureName: getPrefectureName
 };

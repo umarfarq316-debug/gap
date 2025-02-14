@@ -3,6 +3,11 @@
     by the JS below, provided by iovation
     Used by the fraud check service
 </iscomment>
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/blackBoxCart.js");
+</isscript>
+<isset name="currentBasket" value="${pdict.currentBasket}" scope="page" />
 
 <script language="javascript" src="${pdict.ACIFraudScript}"></script>
 
@@ -21,3 +26,4 @@
 
 <iscomment>form input hidden variable</iscomment>
 <input type="hidden" id="blackboxdeviceid" name="blackboxdeviceid" value=""/>
+<input type="hidden" id="blackBoxUrl" name="blackBoxUrl" value="${require("dw/web/URLUtils").url('Cart-BlackBoxId')}"/>

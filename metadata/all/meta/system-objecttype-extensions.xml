@@ -170,6 +170,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="blackboxdeviceid">
+                <display-name xml:lang="x-default">Black Box Device Id</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Status">
@@ -7394,6 +7400,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="omsShipmentPreferences">
+                <display-name xml:lang="x-default">omsShipmentPreferences</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="OrderTypeList">
                 <display-name xml:lang="x-default">Order History Type List</display-name>
                 <type>string</type>
@@ -7660,6 +7672,7 @@
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
+                <attribute attribute-id="omsShipmentPreferences"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
