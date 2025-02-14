@@ -69,4 +69,15 @@ module.exports = {
     CONTENT_TYPE_TEXT: "text/plain",
     CONTENT_TYPE_HTML: "text/html",
     STORE_CONTENT_TYPE_JSON: "application/vnd.snake+json",
+
+    RESULTCODES: {
+        AUTHORISED: 'ACCEPT',
+        DECLINED: 'Declined',
+        CHALLENGESHOPPER: 'ChallengeShopper',
+        ERROR: 'Error',
+        IDENTIFYSHOPPER: 'IdentifyShopper',
+        PENDING: 'Pending',
+        RECEIVED: 'Received',
+        REFUSED: 'Refused'
+    },
 };

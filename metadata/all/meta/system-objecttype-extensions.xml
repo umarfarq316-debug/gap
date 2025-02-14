@@ -2564,6 +2564,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="threedsreqdata">
+                <display-name xml:lang="x-default">threedsreqdata</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="fingerprinttoken1">
+                <display-name xml:lang="x-default">fingerprinttoken</display-name>
+                <type>html</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="retryGapTechCustomerNotification">
                 <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
                 <type>boolean</type>
@@ -2591,6 +2603,8 @@
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
                 <attribute attribute-id="isSyntheticOrder"/>
+                <attribute attribute-id="fingerprinttoken"/>
+                <attribute attribute-id="threedsreqdata"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -7400,12 +7414,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="omsShipmentPreferences">
-                <display-name xml:lang="x-default">omsShipmentPreferences</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="OrderTypeList">
                 <display-name xml:lang="x-default">Order History Type List</display-name>
                 <type>string</type>
@@ -7556,6 +7564,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="threeDSMethodNotificationURL">
+                <display-name xml:lang="x-default">ThreeDSMethodNotificationURL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="trustKey">
                 <display-name xml:lang="x-default">trustKey - NewRelic</display-name>
                 <type>string</type>
@@ -7672,7 +7687,6 @@
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
-                <attribute attribute-id="omsShipmentPreferences"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
@@ -7735,6 +7749,7 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="threeDSMethodNotificationURL"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>

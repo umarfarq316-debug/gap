@@ -1,0 +1,11 @@
+<isdecorate template="common/layout/checkout">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addJs("/js/checkout.js");
+        assets.addCss("/css/checkout/checkout.css");
+    </isscript>
+    <input type="hidden" name="IdentifyactionUrl" id="IdentifyactionUrl" value="${pdict.IdentifyResult.actionUrl}">
+    <input type="hidden" name="Identifyencodedjson" id="Identifyencodedjson" value="${pdict.IdentifyResult.encodedJSON}">
+    <div id="identifyPopupDiv" class="threedsIdentifyPopupDiv"></div>
+</isdecorate>
+
