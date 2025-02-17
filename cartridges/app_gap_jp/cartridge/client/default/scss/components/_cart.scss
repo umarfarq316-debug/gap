@@ -1534,6 +1534,9 @@
         border-radius: 0 !important;
         background-color: white !important;
         background-image: -webkit-named-image(apple-pay-logo-black) !important;
+        background-repeat: no-repeat;
+        color: transparent;
+        background-position: center;
     }
 
     .proceed-checkout {
@@ -1549,6 +1552,10 @@
     .apple-pay-section {
         display: block !important;
         background-size: 48.3px 20.1px !important;
+    }
+
+    .disableapplepayinchrome {
+        display: block !important;
     }
 }
 
