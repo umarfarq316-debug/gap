@@ -1515,8 +1515,17 @@
     cursor: pointer;
 }
 
+.sticky-footer {
+    .apple-pay-section {
+        @include media-breakpoint-down(sm) {
+            padding: 0px;
+        }
+    }
+}
+
+
 .enalbeApple {
-    width: 50% !important;
+    width: 100% !important;
 }
 
 @supports (-webkit-appearance: none) and (stroke-color: transparent) {
@@ -1531,6 +1540,10 @@
         .dw-apple-pay-cart {
             margin: 0 !important;
         }
+    }
+
+    .enalbeApple {
+        width: 50% !important;
     }
 
     .apple-pay-section {
