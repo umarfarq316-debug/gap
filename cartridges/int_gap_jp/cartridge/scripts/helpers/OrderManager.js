@@ -146,7 +146,7 @@ OrderManager.prototype = {
         orderData.headerPriceInfo = this.getHeaderPriceInfo();
         orderData.shipmentPreference = this.getShipmentPreference();
         orderData.shippingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwShippingAddress, this.customerEmail, "email", session.custom.shippingAddressPrefecture);
-        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail, "email", session.custom.billingAddressPrefecture);
+        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail, "email", session.custom.billingAddressPrefecture, this.dwShippingAddress.phone);
         orderData.payment = this.getPaymentInfo();
 
         return orderData;

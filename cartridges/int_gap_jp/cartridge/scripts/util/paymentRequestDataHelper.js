@@ -192,7 +192,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -205,7 +205,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     address.postalCode = apiAddress.postalCode;   
 
     if (session.custom.applePaySession == "yes") {
-        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2))
+        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
         address.stateProvinceName  = prefName;
         address.stateProvinceCode  = getStateCode(prefName);        
     } else {
@@ -223,7 +223,11 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
 
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
-        address.phoneNumber = apiAddress.phone;
+        if (session.custom.applePaySession == "yes") {
+            address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
+        } else {
+            address.phoneNumber = apiAddress.phone;
+        } 
         address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
     }
 

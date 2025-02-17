@@ -51,6 +51,10 @@
         {
             "name": "dw.extensions.applepay.paymentMethodSelected",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "dw.extensions.applepay.cancel",
+            "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         }
     ]
 }

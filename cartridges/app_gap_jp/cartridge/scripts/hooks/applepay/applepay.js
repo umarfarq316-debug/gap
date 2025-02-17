@@ -15,16 +15,17 @@ exports.authorizeOrderPayment = function (order) {
 exports.shippingMethodSelected = function (basket, shippingMethod, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
+    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.shippingContactSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    
+    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.paymentMethodSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    
+    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 
 exports.createOrder = function (currentBasket, event) {
@@ -119,6 +120,15 @@ exports.getRequest = function (basket, request) {
     session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
+    request.shippingMethods = applePayHelper.setShippingMethods(basket, request.shippingMethods);
+    var applePayHookResult = new ApplePayHookResult(
+        new Status(Status.OK), null);
+    return applePayHookResult;
+};
+
+exports.cancel = function (basket) {
+    session.custom.applePaySession = 'no';   // eslint-disable-line
+    session.custom.externalCustomerId = "";
     var applePayHookResult = new ApplePayHookResult(
         new Status(Status.OK), null);
     return applePayHookResult;
