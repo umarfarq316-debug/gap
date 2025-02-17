@@ -15,17 +15,14 @@ exports.authorizeOrderPayment = function (order) {
 exports.shippingMethodSelected = function (basket, shippingMethod, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.shippingContactSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.paymentMethodSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 
 exports.createOrder = function (currentBasket, event) {
@@ -37,8 +34,8 @@ exports.createOrder = function (currentBasket, event) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     //DETOKENIZE THE APPLE
-    
-    if (session.custom.applePaySession == "yes") {
+    session.custom.applePaySessionReset = "";
+    if (session.custom.applePaySession === "yes") {
         try {           
             //call apple wallet service
             var tokenData = applePayServices.setTokenData(event);
@@ -127,9 +124,5 @@ exports.getRequest = function (basket, request) {
 };
 
 exports.cancel = function (basket) {
-    session.custom.applePaySession = 'no';   // eslint-disable-line
-    session.custom.externalCustomerId = "";
-    var applePayHookResult = new ApplePayHookResult(
-        new Status(Status.OK), null);
-    return applePayHookResult;
+    session.custom.applePaySessionReset = "yes";   // eslint-disable-line
 };
