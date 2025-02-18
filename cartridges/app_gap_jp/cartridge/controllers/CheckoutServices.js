@@ -17,6 +17,7 @@ var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 var OrderModel = require('*/cartridge/models/order');
 var Transaction = require("dw/system/Transaction");
 var StringUtils = require("dw/util/StringUtils");
+var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
@@ -476,14 +477,22 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  */
 server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
-    var decodedthreeDSMethodData;
-    if (!empty(request.httpParameterMap.threeDSCompInd.value)) {
-        decodedthreeDSMethodData = request.httpParameterMap.threeDSCompInd.value;
-        decodedthreeDSMethodData = {threeDSCompInd: decodedthreeDSMethodData}
+    var identifyStartTime = cookieUtils.getCookie("identifyStartTime");
+    var decodedthreeDSMethodData, threeDSMethodData;
+    
+    if (identifyStartTime) {
+        var elapsedTime = Date.now() - parseInt(identifyStartTime.value);
+        
+        // Handle if more than 10 seconds passed
+        if (elapsedTime > 10000) {
+            decodedthreeDSMethodData = { threeDSCompInd: "N" };
+        } else {
+            threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+            decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
+        }
     } else {
-        var threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
-        var decodedthreeDSMethodData = StringUtils.decodeBase64(threeDSMethodData);
-        decodedthreeDSMethodData = JSON.parse(decodedthreeDSMethodData);
+        threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+        decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
     }
     var ordernumber = req.querystring.orderNo;
     var order = OrderMgr.getOrder(ordernumber);
@@ -561,13 +570,23 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
     var cres;
-    if (!empty(request.httpParameterMap.transStatus.value)) {
-        cres = request.httpParameterMap.transStatus.value;
+    var challengeStartTime = cookieUtils.getCookie("challengeStartTime");
+    
+    if (challengeStartTime) {
+        var elapsedTime = Date.now() - parseInt(challengeStartTime.value);   
+        
+        // If more than 10 minutes passed
+        if (elapsedTime > 600000) {
+            cres = "U";
+        } else {
+            var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
+            decodedcres = JSON.parse(decodedcres);
+            cres = decodedcres.transStatus;
+        }
     } else {
-        cres = request.httpParameterMap.cres.value;
-        var decodedcres = StringUtils.decodeBase64(cres);
+        var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
         decodedcres = JSON.parse(decodedcres);
-        cres = decodedcres.transStatus
+        cres = decodedcres.transStatus;
     }
     
     var ordernumber = req.querystring.orderNo;
@@ -577,7 +596,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
 
     if (challengeResult.error) {
         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
+        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', 'error', true).abs().toString());
         return next();
     }
 

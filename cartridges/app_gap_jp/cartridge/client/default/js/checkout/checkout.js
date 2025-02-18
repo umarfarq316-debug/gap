@@ -117,6 +117,16 @@ var address = require("../components/address");
             }
         }
 
+        function setCookie(name, value, minutes) {
+            let expires = "";
+            if (minutes) {
+                const date = new Date();
+                date.setTime(date.getTime() + minutes * 60 * 1000);
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + value + "; path=/" + expires;
+        }
+
         function removeThreatMatrix() {
             $("#threatscript").remove();
             $(".iframe-update").children().remove();
@@ -172,49 +182,6 @@ var address = require("../components/address");
             form.submit();
         });
 
-        window.addEventListener("message", (e) =>
-        {
-            if(e.origin === window.location.origin){
-                const eventData = e.data;
-                // IdentifyShopper (3DSMethod) response
-                if(eventData.hasOwnProperty('threeDSCompInd')){
-                    handleIdentifyShopperResponse(eventData.threeDSCompInd);
-                }
-                // Challenge response
-                if(eventData.hasOwnProperty('transStatus')){
-                    handleChallengeShopperResponse(eventData.transStatus);
-                }
-            }
-        });
-
-        function handleIdentifyShopperResponse(threeDSCompInd) {
-            var dataObj = {
-                "threeDSCompInd": threeDSCompInd
-            };
-            var url = $("#threedsIdentifyUrl").val();
-            $.ajax({
-                url: url,
-                type: "post",
-                data: dataObj,
-                success: function (data) {
-                    $('#responsediv').html(data);
-                }
-            });
-        }
-
-        function handleChallengeShopperResponse(transStatus) {
-            var dataObj = {
-                "transStatus": transStatus
-            };
-            var url = $("#threedsChallengeUrl").val();
-            $.ajax({
-                url: url,
-                type: "post",
-                data: dataObj,
-                success: function () {}
-            });
-            return defer;
-        }
 
         // Collect browser information
         function getBrowserInfo() {
@@ -683,17 +650,7 @@ var address = require("../components/address");
                                     
                                     $form.removeAttr('target'); 
                                     $form.submit();
-
-                                    // For IdentifyShopper (3DSMethod) flow
-                                    // NOTE: This redirect of the iframe should have happened within 10 seconds of POST-ing the form to the
-                                    // threeDSMethodURL otherwise threeDSCompInd should be set to 'N'
-                                    setTimeout(function () {
-                                        const datashopper = {
-                                            type: 'identifyShopper',
-                                            threeDSCompInd: 'N'
-                                        };
-                                        window.parent.postMessage(datashopper, window.location.origin);
-                                    }, 10000);
+                                    setCookie('identifyStartTime', Date.now(), 1);
                                 } else if (data.rescode == "ChallengeShopper") {
                                     $('#threedsChallengeUrl').val(data.threedsredirect);
                                     const acsURL = data.actionUrl;
@@ -731,6 +688,7 @@ var address = require("../components/address");
                                     
                                     form.removeAttr('target');
                                     form.submit();
+                                    setCookie('challengeStartTime', Date.now(), 15);
 
                                 }
                                 $.spinner().stop();
