@@ -16,6 +16,7 @@ var ShippingHelper = require("*/cartridge/scripts/checkout/shippingHelpers");
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 
 /**
  * handles the payment authorization for each payment instrument
@@ -557,6 +558,8 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 
     try {
+        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
+        var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
         var payment_data = order.custom.payment_data;
         var reqData = JSON.parse(order.custom.threedsreqdata);
         var threeDSCompInd;
@@ -643,6 +646,10 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
                     threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "fingerprintres", resDetails.token).toString()
                 };
             } else {
+                fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
+                setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
+                //set fraud status code
+                setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
                 return {
                     error: false,
                     ccAuthFraudResponse: ccAuthFraudResponse
@@ -719,12 +726,77 @@ function handle3dsPayment(order, cres) {
         }
 
         var rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;
+        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
+        var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
+        fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
+        setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
+        //set fraud status code
+        setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
         return {
             error: false,
             rescode: rescode
         };
     } catch (error) {
         Logger.error(error.message + " : " + error.stack);
+    }
+}
+
+/**
+ * Saves transaction id and processor in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {dw.order.PaymentProcessor} paymentProcessor
+ * @param {Object} ccAuthFraudResBody
+ */
+function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID) {
+    try {
+        var transactionID;
+        if (session.custom.applePaySession == "yes") {
+            transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_transaction_guid: "";
+            var last_four = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.last_four: "";
+            var applePayCardType = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.card_type: "";
+            var paymentMode = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_mode: "";
+            session.custom.applePayLastFour = last_four;
+            session.custom.applePayCardType = applePayCardType;
+            session.custom.paymentMode = paymentMode;
+            externalCustomerID = session.custom.externalCustomerId;
+        } else {
+            transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.credit_cards.length > 0 ? ccAuthFraudResBody.auth_response.authorizations.credit_cards[0].payment_transaction_guid: "";
+        }
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = ccAuthFraudResBody ? JSON.stringify(ccAuthFraudResBody) : "";
+
+        Transaction.wrap(function () {
+            paymentTransactions.setTransactionID(transactionID);
+            paymentTransactions.setPaymentProcessor(paymentProcessor);
+            paymentTransactions.custom.ccAuthResponse = authResponseString;
+            order.custom.externalCustomerID = externalCustomerID;
+        });
+
+    } catch (error) {
+        Logger.error(error);
+    }
+}
+
+/**
+ * Saves fraud validation status in in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {String} fraudValidationCode
+ */
+function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var Order = require("dw/order/Order");
+
+    try {
+        Transaction.wrap(function () {
+            paymentInstrument.paymentTransaction.custom.fraudValidationCode = fraudValidationCode;
+            //when fraud validation code is ACCEPT that mean, CC Auth is SUCCESS. Because fraud call is made only when CC Auth is success.
+            //So when Auth is SUCCESS and Fraud validation status is ACCEPT, we set the payment status to paid
+            if (fraudValidationCode && fraudValidationCode == Enums.CC_FRAUD_VALIDATION_CODE.Accept) {
+                order.setPaymentStatus(Order.PAYMENT_STATUS_PAID);
+            }
+        });
+    } catch (error) {
+        Logger.error(error);
     }
 }
 

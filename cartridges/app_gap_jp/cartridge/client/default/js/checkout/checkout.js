@@ -687,13 +687,13 @@ var address = require("../components/address");
                                     // For IdentifyShopper (3DSMethod) flow
                                     // NOTE: This redirect of the iframe should have happened within 10 seconds of POST-ing the form to the
                                     // threeDSMethodURL otherwise threeDSCompInd should be set to 'N'
-                                    // setTimeout(function () {
-                                    //     const datashopper = {
-                                    //         type: 'identifyShopper',
-                                    //         threeDSCompInd: 'N'
-                                    //     };
-                                    //     window.parent.postMessage(datashopper, window.location.origin);
-                                    // }, 100);
+                                    setTimeout(function () {
+                                        const datashopper = {
+                                            type: 'identifyShopper',
+                                            threeDSCompInd: 'N'
+                                        };
+                                        window.parent.postMessage(datashopper, window.location.origin);
+                                    }, 10000);
                                 } else if (data.rescode == "ChallengeShopper") {
                                     $('#threedsChallengeUrl').val(data.threedsredirect);
                                     const acsURL = data.actionUrl;
@@ -732,16 +732,6 @@ var address = require("../components/address");
                                     form.removeAttr('target');
                                     form.submit();
 
-                                    // For ChallengeShopper flow
-                                    // NOTE: This redirect of the iframe should have happened within 10 minutes of POST-ing the form
-                                    // to the acsURL otherwise transStatus should be set to 'U'
-                                    // setTimeout(function () {
-                                        // const datachallenge = {
-                                        //     type: 'challengeShopper',
-                                        //     transStatus: 'U'
-                                        // };
-                                        // window.parent.postMessage(datachallenge, window.location.origin);
-                                    // }, 100);
                                 }
                                 $.spinner().stop();
                             } else {
