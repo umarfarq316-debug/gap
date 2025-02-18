@@ -419,9 +419,11 @@ module.exports = function () {
 
     if (isAndroid) {
         $(".showAppleDevice").removeClass("enalbeApple");
-        // Perform actions specific to Android
+        $(".disableapplepayinchrome").removeClass("d-none");
+        // Perform actions specific to Android 
     } else {
         $(".showAppleDevice").addClass("enalbeApple");
+        $(".disableapplepayinchrome").addClass("d-none");
     }
 
     $("body").on("click", ".remove-product", function (e) {
