@@ -129,7 +129,7 @@ OrderManager.prototype = {
         var orderData = {};
 
         orderData.orderHeader = this.getOrderHeader();
-        if (session.custom.applePaySession == 'yes') {
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
             orderData.customer = {
                 externalCustomerId: session.custom.externalCustomerId
             };
@@ -711,7 +711,7 @@ OrderManager.prototype = {
             // var currentBasket = BasketMgr.createBasketFromOrder(this.dwOrder);
             // var orderrr = this.dwOrder;
             var ccPaymentInstruments;
-            if (session.custom.applePaySession == "yes") {
+            if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                 ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
             } else {
                 ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
@@ -745,7 +745,7 @@ OrderManager.prototype = {
                 } else {
                     var authHeader = paymentGatewayResponse.auth_response;
                     var paymentAuthorization;
-                    if (session.custom.applePaySession == "yes") {
+                    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
@@ -753,7 +753,7 @@ OrderManager.prototype = {
                     var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
                         ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
-                    if (session.custom.applePaySession == "yes") {
+                    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                         var Transaction = {
                             id : transactionGuid,
                             status : paymentAuthorization.details.response_code

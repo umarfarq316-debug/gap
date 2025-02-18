@@ -19,6 +19,7 @@ exports.shippingMethodSelected = function (basket, shippingMethod, event, respon
 exports.shippingContactSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
+    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.paymentMethodSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
@@ -125,4 +126,7 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     session.custom.applePaySessionReset = "yes";   // eslint-disable-line
+    var applePayHookResult = new ApplePayHookResult(
+        new Status(Status.OK), null);
+    return applePayHookResult;
 };
