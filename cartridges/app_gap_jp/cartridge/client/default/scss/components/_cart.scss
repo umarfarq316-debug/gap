@@ -1517,12 +1517,14 @@
 
 .sticky-footer {
     .apple-pay-section {
+        z-index: 999;
+        position: relative;
+
         @include media-breakpoint-down(sm) {
             padding: 0px;
         }
     }
 }
-
 
 .enalbeApple {
     width: 100% !important;
@@ -1565,4 +1567,10 @@
 
 .apple-pay-section {
     display: none;
+}
+
+.cart-page {
+    .embeddedServiceHelpButton {
+        z-index: 1 !important;
+    }
 }
