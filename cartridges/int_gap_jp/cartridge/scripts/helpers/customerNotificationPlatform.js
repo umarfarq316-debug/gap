@@ -206,7 +206,7 @@ function getPayments(paymentInstruments) {
 
             payments.push({
                 Method: cardType,
-                DisplayCardNumber: session.custom.paymentMode == "APPLE_PAY" ? "************" + session.custom.applePayLastFour : paymentInstrument.maskedCreditCardNumber,
+                DisplayCardNumber: session.custom.paymentMode == "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + session.custom.applePayLastFour : paymentInstrument.maskedCreditCardNumber,
                 PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
             });
         });

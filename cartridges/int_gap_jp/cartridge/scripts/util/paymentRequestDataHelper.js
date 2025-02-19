@@ -204,7 +204,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     address.countyName = getCountryName(apiAddress.countryCode.value);
     address.postalCode = apiAddress.postalCode;   
 
-    if (session.custom.applePaySession == "yes") {
+    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
         address.stateProvinceName  = prefName;
         address.stateProvinceCode  = getStateCode(prefName);        
@@ -223,7 +223,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
 
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
-        if (session.custom.applePaySession == "yes") {
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
             address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
         } else {
             address.phoneNumber = apiAddress.phone;
@@ -264,8 +264,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectur
     address.country_name = getCountryName(apiAddress.countryCode.value);
     address.postal_code = apiAddress.postalCode;     
     
-    if (session.custom.applePaySession == "yes") {
-        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2))
+    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
         address.state_province_name = prefName;
         address.state_province_code = getStateCode(prefName);        
     } else {
