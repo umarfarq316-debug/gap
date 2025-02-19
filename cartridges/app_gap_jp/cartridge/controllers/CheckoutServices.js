@@ -596,7 +596,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
 
     if (challengeResult.error) {
         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', 'error', true).abs().toString());
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
         return next();
     }
 
