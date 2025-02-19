@@ -186,6 +186,21 @@ function getHeaders(header, order, paymentApiAttributes) {
 }
 
 /**
+ * Builds header object for payment API request body
+ * @param {String} stateCode
+ * @returns
+ */
+function formatStateCode(stateCode) {
+    // Check if it's already in the correct format
+    if (/^\d{3}-\d{4}$/.test(stateCode)) {
+        return stateCode; // Return as is
+    }
+    
+    // If not, format it correctly
+    return stateCode.replace(/^(\d{3})(\d{4})$/, "$1-$2");
+}
+
+/**
  * Builds address object for payment API request body
  * @param {dw.order.OrderAddress} apiAddress
  * @param {String} email
@@ -202,7 +217,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     address.cityName = apiAddress.city;
     address.countryCode = apiAddress.countryCode.value;
     address.countyName = getCountryName(apiAddress.countryCode.value);
-    address.postalCode = apiAddress.postalCode;   
+    address.postalCode = formatStateCode(apiAddress.postalCode);   
 
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
@@ -252,7 +267,7 @@ function getStateCode(prefectureName) {
     return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
-function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectureApplePayValue) {
+function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.address_line1 = apiAddress.address1;
@@ -262,7 +277,7 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress, prefectur
     address.city_name = apiAddress.city;
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
-    address.postal_code = apiAddress.postalCode;     
+    address.postal_code = formatStateCode(apiAddress.postalCode);     
     
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
