@@ -34,8 +34,7 @@
             title="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
             aria-label="${Resource.msgf('button.quickview', 'common', null, product.productName)}"
         >
-            <span class="fa-stack fa-lg">
-                <i class="fa fa-expand fa-stack-1x"></i>
+            <span>
                 <isif condition="${IsGAPBrand}">
                     <img src="${URLUtils.staticURL('/images/Gap_quickaddtocart.svg')}" class="dark" alt="cart icon" />
                 <iselse>
