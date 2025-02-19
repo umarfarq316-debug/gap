@@ -1012,3 +1012,45 @@ button.js-attribute-selector.longTextJS {
         display: none;
     }
 }
+
+#shopLookModal {
+    .modal-header .btn-close.btn-closed-modal {
+        padding: 0;
+    }
+    .modal-header {
+        padding: 8px 20px !important;
+    }
+    .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 2px;
+        }
+    }
+    .carousel-indicators .slick-slide > div {
+        @include media-breakpoint-down(sm) {
+            display: flex;
+        }
+    }
+    .product-details-block {
+        @include media-breakpoint-down(sm) {
+            padding-top: 0;
+        }
+    }
+    .product-name {
+        @include media-breakpoint-down(sm) {
+            margin-top: 0 !important;
+        }
+    }
+    .color-attribute .swatch-circle.selected {
+        @include media-breakpoint-down(sm) {
+            border: 2px solid #3F546A;
+        }
+    }
+    .shop-Look-Modal-dialog {
+        @include media-breakpoint-down(md) {
+            max-width: 450px;
+        }
+    }
+    .color-attribute .swatch-circle.selected, #shopLookModal .color-attribute .swatch-circle.selected {
+        margin-top: -1px;
+    }
+}
