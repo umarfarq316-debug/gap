@@ -31,17 +31,17 @@
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
                 data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
-                <i class="fa fa-minus">-</i> 
+                <i>-</i> 
             </button>
             <input  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="text" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
+                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="number" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${preferences.getBrandValueFromJson("maxOrderQty").maxOrderQty}">
             <button  class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"  data-uuid="${lineItem.UUID}"
                 data-pid="${lineItem.id}"
                 data-action="${pdict.actionUrls.updateQuantityUrl}"
                 data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
-                <i class="fa fa-plus">+</i> 
+                <i>+</i> 
             </button>
         </div>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div> 
