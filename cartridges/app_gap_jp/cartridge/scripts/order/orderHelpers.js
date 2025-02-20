@@ -466,7 +466,7 @@ function getOrderDetails(req) {
         orderModel.billing.billingAddress = {};
         var paymentDetails = getOrderPaymentDetails(orderDetails);
         orderModel.billing.payment.selectedPaymentInstruments = paymentDetails;
-        orderModel.billing.billingAddress.address = populateBillingAddress(orderDetails.paymentTransactions[0].address);
+        orderModel.billing.billingAddress.address = populateBillingAddress(orderDetails.paymentTransactions ? orderDetails.paymentTransactions[0].address: null);
 
         shippingModel.packages = preparePackages(orderDetails);
         orderModel.shipping.push(shippingModel);
