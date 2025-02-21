@@ -40,13 +40,13 @@ module.exports = {
         // var taxes = basketCalculationHelpers.calculateTaxes(basket);
         // var result = require("~/cartridge/scripts/helpers/VertexTaxHelper.js").calculateTaxes(basket);
         request.forEach(function (lineItem) {
-            if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
+            if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
                 amount = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Tax" || lineItem.label == "税") {
+            } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
-            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "配送料") {
                 lineItem.label = Resource.msg("cart.applepay.standardShipping", "cart", null);
                 if (basket.adjustedShippingTotalPrice.value > 0) {
                     lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
@@ -58,7 +58,7 @@ module.exports = {
         if (basket.merchandizeTotalPrice - basket.adjustedMerchandizeTotalGrossPrice != 0) {
             amount = basket.adjustedMerchandizeTotalGrossPrice - basket.adjustedMerchandizeTotalTax;
             request.forEach(function (lineItem) {
-                if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
+                if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                     lineItem.amount = JSON.stringify(amount);
                 }
             });
@@ -68,11 +68,11 @@ module.exports = {
     recalculateApplePayTotals: function (basket, totalObj, request) {
         var amount, tax, standardShipping, total;
         request.forEach(function (lineItem) {
-            if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
+            if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 amount = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Tax" || lineItem.label == "税") {
+            } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 tax = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "配送料") {
                 standardShipping = parseInt(lineItem.amount);
             }
         });
