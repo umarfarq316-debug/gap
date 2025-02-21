@@ -6,6 +6,11 @@ var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay
 var Transaction = require('dw/system/Transaction');
 var Resource = require("dw/web/Resource");
 
+function extractPrice(text) {
+    let match = text.match(/¥\d+/);
+    return match ? match[0] : null;
+}
+
 module.exports = {
     /**
      * set ShippingMethods request for ApplePay
@@ -17,7 +22,8 @@ module.exports = {
         // Update shipping amounts
         shippingMethods.forEach(function (lineItem) {
             if (lineItem.identifier === "standardShipping" || lineItem.identifier === "standardShippingBR") {
-                lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
+                lineItem.label = Resource.msg("cart.applepay.standardShipping", "cart", null);
+                lineItem.detail = Resource.msg("cart.applepay.2-3.Business.Days", "cart", null) + extractPrice(lineItem.detail);
                 lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
             }
         });
@@ -46,7 +52,7 @@ module.exports = {
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
-            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "配送料") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
                 lineItem.label = Resource.msg("cart.applepay.standardShipping", "cart", null);
                 if (basket.adjustedShippingTotalPrice.value > 0) {
                     lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
@@ -72,7 +78,7 @@ module.exports = {
                 amount = parseInt(lineItem.amount);
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 tax = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "配送料") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
                 standardShipping = parseInt(lineItem.amount);
             }
         });
