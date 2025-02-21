@@ -4,6 +4,7 @@
 var Logger = require('dw/system/Logger');
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var Transaction = require('dw/system/Transaction');
+var Resource = require("dw/web/Resource");
 
 module.exports = {
     /**
@@ -16,6 +17,7 @@ module.exports = {
         // Update shipping amounts
         shippingMethods.forEach(function (lineItem) {
             if (lineItem.identifier === "standardShipping" || lineItem.identifier === "standardShippingBR") {
+                lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
             }
         });
@@ -33,13 +35,19 @@ module.exports = {
      * @returns {Object} request object
      */
     recalculateApplePayLineItems: function (basket, request) {
-        var amount, tax;
+        var amount;
+        // var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+        // var taxes = basketCalculationHelpers.calculateTaxes(basket);
+        // var result = require("~/cartridge/scripts/helpers/VertexTaxHelper.js").calculateTaxes(basket);
         request.forEach(function (lineItem) {
-            if (lineItem.label == "Merchandise") {
+            if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
+                lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
                 amount = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Tax") {
+            } else if (lineItem.label == "Tax" || lineItem.label == "税") {
+                lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
-            } else if (lineItem.label == "Standard Shipping") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
+                lineItem.label = Resource.msg("cart.applepay.standardShipping", "cart", null);
                 if (basket.adjustedShippingTotalPrice.value > 0) {
                     lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
                 } else {
@@ -50,7 +58,7 @@ module.exports = {
         if (basket.merchandizeTotalPrice - basket.adjustedMerchandizeTotalGrossPrice != 0) {
             amount = basket.adjustedMerchandizeTotalGrossPrice - basket.adjustedMerchandizeTotalTax;
             request.forEach(function (lineItem) {
-                if (lineItem.label == "Merchandise") {
+                if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
                     lineItem.amount = JSON.stringify(amount);
                 }
             });
@@ -60,11 +68,11 @@ module.exports = {
     recalculateApplePayTotals: function (basket, totalObj, request) {
         var amount, tax, standardShipping, total;
         request.forEach(function (lineItem) {
-            if (lineItem.label == "Merchandise") {
+            if (lineItem.label == "Merchandise" || lineItem.label == "商品") {
                 amount = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Tax") {
+            } else if (lineItem.label == "Tax" || lineItem.label == "税") {
                 tax = parseInt(lineItem.amount);
-            } else if (lineItem.label == "Standard Shipping") {
+            } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
                 standardShipping = parseInt(lineItem.amount);
             }
         });
@@ -81,7 +89,6 @@ module.exports = {
      */
     populateApplePayInfo: function (decryptedPaymentInfo) {
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
-        var Resource = require("dw/web/Resource");
         var Calendar = require("dw/util/Calendar");
         var StringUtils = require("dw/util/StringUtils");
         var currentDate = StringUtils.formatCalendar(new Calendar(new Date()), "yyyy-MM-dd");
