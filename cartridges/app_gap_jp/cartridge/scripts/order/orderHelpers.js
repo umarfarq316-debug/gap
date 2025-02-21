@@ -196,7 +196,7 @@ function populateBillingAddress(billingAddress) {
         billingaddressModel.phone = billingAddress && billingAddress.phoneNumber ? billingAddress.phoneNumber : "";
         billingaddressModel.postalCode = billingAddress.postalCode || "";
         billingaddressModel.countryCode = billingAddress.countryCode || "";
-        billingaddressModel.stateCode = billingAddress.stateProvinceCode || "";
+        billingaddressModel.stateCode = billingAddress.stateProvinceName || "";
     }
     return billingaddressModel;
 }
