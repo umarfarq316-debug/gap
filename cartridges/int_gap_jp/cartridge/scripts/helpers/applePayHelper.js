@@ -42,13 +42,12 @@ module.exports = {
      */
     recalculateApplePayLineItems: function (basket, request) {
         var amount;
-        // var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
-        // var taxes = basketCalculationHelpers.calculateTaxes(basket);
-        // var result = require("~/cartridge/scripts/helpers/VertexTaxHelper.js").calculateTaxes(basket);
+        var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+        var taxes = basketCalculationHelpers.calculateTaxes(basket);
         request.forEach(function (lineItem) {
             if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
-                amount = parseInt(lineItem.amount);
+                amount = parseInt(basket.adjustedMerchandizeTotalGrossPrice - basket.adjustedMerchandizeTotalTax.value);
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
