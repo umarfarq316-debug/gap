@@ -6,11 +6,6 @@ var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay
 var Transaction = require('dw/system/Transaction');
 var Resource = require("dw/web/Resource");
 
-function extractPrice(text) {
-    let match = text.match(/¥\d+/);
-    return match ? match[0] : null;
-}
-
 module.exports = {
     /**
      * set ShippingMethods request for ApplePay
@@ -23,7 +18,7 @@ module.exports = {
         shippingMethods.forEach(function (lineItem) {
             if (lineItem.identifier === "standardShipping" || lineItem.identifier === "standardShippingBR") {
                 lineItem.label = Resource.msg("cart.applepay.standardShipping", "cart", null);
-                lineItem.detail = Resource.msg("cart.applepay.2-3.Business.Days", "cart", null) + extractPrice(lineItem.detail);
+                lineItem.detail = Resource.msg("cart.applepay.2-3.Business.Days", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedShippingTotalPrice.value);
             }
         });
