@@ -7,6 +7,8 @@ var Logger = require("dw/system/Logger").getLogger("GapCCPaymentDataHelper");
 var StringUtils = require("dw/util/StringUtils");
 var Calendar = require("dw/util/Calendar");
 var MappingMgr=require("dw/util/MappingMgr");
+var addressValidationHelper = require("*/cartridge/scripts/helpers/addressValidationHelper");
+var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
 
 /**
@@ -243,7 +245,9 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
         } else {
             address.phoneNumber = apiAddress.phone;
         } 
-        address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+
+        var addressVerifyObj=this.validateApplePayAddress(address);
+        address.verificationStatus = addressVerifyObj.addressVerifiedStatus;
     }
 
     return address;
@@ -290,7 +294,9 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
 
     if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
         // Store email dynamically in defined key or use emailAddress as default
-        address.verification_status = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+        var addressVerifyObj=this.validateApplePayAddress(address);
+        address.verificationStatus = addressVerifyObj.addressVerifiedStatus;
+        
     }
 
 
@@ -334,6 +340,49 @@ function getPrefectureName(postalPrefix) {
 
     return prefectureName;
 
+}
+
+/**
+ * Validate address on the Apple Pay Order
+ * @param {String} applePayAddress
+ * @returns String} Prefecture name
+ */
+function validateApplePayAddress(applePayAddress) {   
+
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    // response object from AVS service call
+    var validationResult = addressValidationHelper.getValidationResult(applePayAddress);
+    
+    var resultObj = validationResult.error == null ? validationResult.parseJSON() : validationResult;
+    var matchAccuracy = !empty(resultObj) ? resultObj.matchAccuracy : "";
+    
+    // checks for the address match accuracy, and returns the appropriate response
+    switch (matchAccuracy) {
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
+            return this.getAddressChangeResponse(applePayAddress, resultObj);
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.MATCH_FOUND:
+            // exact match
+            return {
+                valid: true,
+                originalAddress: applePayAddress,
+                addressVerifiedStatus:
+                    !empty(resultObj) && !empty(resultObj.normalizedAddress)
+                        ? resultObj.normalizedAddress.verificationStatus
+                        : Enums.AVS_STATUS.NotVerified,
+            };
+        default:
+            return {
+                valid: false,
+                originalAddress: applePayAddress,
+                addressVerifiedStatus:
+                    !empty(resultObj) && !empty(resultObj.normalizedAddress)
+                        ? resultObj.normalizedAddress.verificationStatus
+                        : Enums.AVS_STATUS.NotVerified,
+            };
+    }
 
 }
 
@@ -352,5 +401,6 @@ module.exports = {
     getExternalCustomerCreationDate: getExternalCustomerCreationDate,
     getProductBrand: getProductBrand,
     copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
-    getPrefectureName: getPrefectureName
+    getPrefectureName: getPrefectureName,
+    validateApplePayAddress: validateApplePayAddress
 };
