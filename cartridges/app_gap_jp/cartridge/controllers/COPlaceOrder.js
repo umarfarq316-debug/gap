@@ -20,9 +20,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
     // Places the order
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var URLUtils = require("dw/web/URLUtils");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var Order = require("dw/order/Order");
+    var Money = require("dw/value/Money");
     try {
         var placeOrderResult = COHelpers.placeOrder(order, true);
 
@@ -57,16 +57,19 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         // //     status: "success",
         // //     redirectUrl: redirectUrl
         // // };
-        
         var config = {
             numberOfLineItems: '*'
         };
         var orderModel = new OrderModel(order, { config: config });
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
             passwordForm.clear();
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
+                totals : orderModel.totals,
+                totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
                 applePayCardType : session.custom.applePayCardType,
                 applePayLastFour : session.custom.applePayLastFour,
                 paymentMode : session.custom.paymentMode,
@@ -77,6 +80,8 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         } else {
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
+                totals : orderModel.totals,
+                totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
                 applePayCardType : session.custom.applePayCardType,
                 applePayLastFour : session.custom.applePayLastFour,
                 paymentMode : session.custom.paymentMode,
