@@ -126,7 +126,4 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     session.custom.applePaySessionReset = "yes";   // eslint-disable-line
-    var applePayHookResult = new ApplePayHookResult(
-        new Status(Status.OK), null);
-    return applePayHookResult;
 };
