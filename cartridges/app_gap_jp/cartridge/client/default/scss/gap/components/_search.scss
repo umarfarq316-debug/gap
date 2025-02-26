@@ -1046,6 +1046,9 @@ button.js-attribute-selector.longTextJS {
         }
     }
     .shop-Look-Modal-dialog {
+        @include media-breakpoint-up(lg) {
+            max-width: 898px;
+        }
         @include media-breakpoint-down(md) {
             max-width: 450px;
         }
