@@ -63,10 +63,17 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         var orderModel = new OrderModel(order, { config: config });
         var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
-        var applePayCardType = session.custom.applePayCardType;
-        if (session.custom.applePayCardType.toLowerCase() == "mastercard") {
-            applePayCardType = "master";
-        } 
+        var paymentInstrument = order.paymentInstruments[0];
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = paymentTransactions.custom.ccAuthResponse;
+        var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
+
+        var paymentMode = paymentData.payment_mode;
+        var lastFour = paymentData.last_four;
+        var cardType = paymentData.card_type;
+        if (cardType.toLowerCase() == "mastercard") {
+            cardType = "master";
+        }
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
             passwordForm.clear();
@@ -74,9 +81,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
                 order: orderModel,
                 totals : orderModel.totals,
                 totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
-                applePayCardType : applePayCardType,
-                applePayLastFour : session.custom.applePayLastFour,
-                paymentMode : session.custom.paymentMode,
+                applePayCardType : cardType,
+                applePayLastFour : lastFour,
+                paymentMode : paymentMode,
                 returningCustomer: false,
                 passwordForm: passwordForm,
                 orderUUID: order.getUUID()
