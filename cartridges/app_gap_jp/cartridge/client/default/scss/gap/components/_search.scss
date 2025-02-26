@@ -1056,11 +1056,19 @@ button.js-attribute-selector.longTextJS {
             max-width: 450px;
         }
     }
-    .color-attribute .swatch-circle.selected, #shopLookModal .color-attribute .swatch-circle.selected {
-        margin-top: -1px;
+    .color-attribute .swatch-circle.selected {
+        border: 0;
+    }
+    .color-attribute .swatch-circle.selected img {
+        border: 2px solid #3F546A !important;
+        padding: 2px;
     }
     .swatches__color {
         margin-bottom: 16px !important;
+        padding: 0;
+    }
+    .pdp-color-swatches .color-attribute {
+        margin-right: 12px;
     }
     .attribute {
         margin-top: 0 !important;
@@ -1075,6 +1083,36 @@ button.js-attribute-selector.longTextJS {
     }
     .color-value.swatch-circle.swatch-value.selected.selectable img {
         border: 0;
+    }
+    .product-details-block {
+        @include media-breakpoint-down(md) {
+            margin-top: 8px;
+        }
+    }
+    .carousel-indicators .slick-slide {
+        @include media-breakpoint-down(md) {
+            padding: 0 !important;
+        }
+    }
+    .thumbnail-slider-wrap {
+        @include media-breakpoint-down(md) {
+            margin: 0;
+        }
+    }
+    .shoplook-thumbnail-slider {
+        @include media-breakpoint-down(md) {
+            margin-top: 10px;
+        }
+    }
+    .details-row .col-md-7 {
+        @include media-breakpoint-up(md) {
+            padding-right: 0;
+        }
+    }
+    .details-row .col-md-5 {
+        @include media-breakpoint-up(md) {
+            margin-left: -10px;
+        }
     }
     .add-to-cart {
         height: 40px;
@@ -1096,6 +1134,27 @@ button.js-attribute-selector.longTextJS {
     }
     .marketing-flag {
         margin: 8px 10px 10px 0;
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: 0;
+        }
+    }
+    .swatches-group-items li:first-child {
+        @include media-breakpoint-down(md) {
+            padding-left: 0 !important;
+            border-left: 0 !important;
+            margin-left: -1px;
+        }
+    }
+    .swatches-group-items li:first-child .color-value.swatch-circle.swatch-value.selected.unselectable {
+        @include media-breakpoint-down(md) {
+            left: 1px;
+        }
+    }
+    .gap-carousel.one-style .pdp-main-carousel {
+        @include media-breakpoint-down(md) {
+            padding-right: 0;
+        }
     }
     .simple-quantity {
         margin-top: 0px;
@@ -1103,6 +1162,10 @@ button.js-attribute-selector.longTextJS {
         @include media-breakpoint-up(md) {
             margin-top: 8px;
         }
+    }
+    .color-attribute .swatch-circle {
+        height: 40px;
+        width: 40px;
     }
     .js-attribute-selector.attribute-selector-button.selectable {
         margin-bottom: 8px;
