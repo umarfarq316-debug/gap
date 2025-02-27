@@ -1016,9 +1016,12 @@ button.js-attribute-selector.longTextJS {
 #shopLookModal {
     .modal-header .btn-close.btn-closed-modal {
         padding: 0;
+        min-width: 24px;
+        min-height: 24px;
     }
     .modal-header {
         padding: 8px 20px !important;
+        height: 40px;
     }
     .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
         @include media-breakpoint-down(sm) {
@@ -1046,11 +1049,131 @@ button.js-attribute-selector.longTextJS {
         }
     }
     .shop-Look-Modal-dialog {
+        @include media-breakpoint-up(lg) {
+            max-width: 898px;
+        }
         @include media-breakpoint-down(md) {
             max-width: 450px;
         }
     }
-    .color-attribute .swatch-circle.selected, #shopLookModal .color-attribute .swatch-circle.selected {
-        margin-top: -1px;
+    .color-attribute .swatch-circle.selected {
+        border: 0;
+    }
+    .color-attribute .swatch-circle.selected img {
+        border: 2px solid #3F546A !important;
+        padding: 2px;
+    }
+    .swatches__color {
+        margin-bottom: 16px !important;
+        padding: 0;
+    }
+    .pdp-color-swatches .color-attribute {
+        margin-right: 12px;
+    }
+    .attribute {
+        margin-top: 0 !important;
+    }
+    .selected-color-name {
+        margin-top: 16px !important;
+    }
+    .color-value.swatch-circle.swatch-value.selectable img {
+        border: 4px solid white;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .color-value.swatch-circle.swatch-value.selected.selectable img {
+        border: 0;
+    }
+    .product-details-block {
+        @include media-breakpoint-down(md) {
+            margin-top: 8px;
+        }
+    }
+    .carousel-indicators .slick-slide {
+        @include media-breakpoint-down(md) {
+            padding: 0 !important;
+        }
+    }
+    .thumbnail-slider-wrap {
+        @include media-breakpoint-down(md) {
+            margin: 0;
+        }
+    }
+    .shoplook-thumbnail-slider {
+        @include media-breakpoint-down(md) {
+            margin-top: 10px;
+        }
+    }
+    .details-row .col-md-7 {
+        @include media-breakpoint-up(md) {
+            padding-right: 0;
+        }
+    }
+    .details-row .col-md-5 {
+        @include media-breakpoint-up(md) {
+            margin-left: -10px;
+        }
+    }
+    .add-to-cart {
+        height: 40px;
+        padding: 0;
+
+        @include media-breakpoint-down(md) {
+            height: 48px;
+        }
+    }
+    .add-to-cart-wrap .quantity-select {
+        height: 40px;
+
+        @include media-breakpoint-down(md) {
+            height: 48px;
+        }
+    }
+    .price-value {
+        font-size: 16px !important;
+    }
+    .marketing-flag {
+        margin: 8px 10px 10px 0;
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: 0;
+        }
+    }
+    .swatches-group-items li:first-child {
+        @include media-breakpoint-down(md) {
+            padding-left: 0 !important;
+            border-left: 0 !important;
+            margin-left: -1px;
+        }
+    }
+    .swatches-group-items li:first-child .color-value.swatch-circle.swatch-value.selected.unselectable {
+        @include media-breakpoint-down(md) {
+            left: 1px;
+        }
+    }
+    .gap-carousel.one-style .pdp-main-carousel {
+        @include media-breakpoint-down(md) {
+            padding-right: 0;
+        }
+    }
+    .simple-quantity {
+        margin-top: 0px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 8px;
+        }
+    }
+    .color-attribute .swatch-circle {
+        height: 40px;
+        width: 40px;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable {
+        margin-bottom: 8px;
+    }
+    .slick-slide > div {
+        display: contents;
+    }
+    .carousel-indicators .slick-slide {
+        padding-bottom: 9px;
     }
 }
