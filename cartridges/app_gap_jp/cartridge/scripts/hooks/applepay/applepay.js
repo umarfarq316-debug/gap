@@ -113,6 +113,11 @@ exports.createOrder = function (currentBasket, event) {
     }
 };
 
+exports.prepareBasket  = function (basket, parameters) {
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var taxes = basketCalculationHelpers.calculateTaxes(basket);
+};
+
 exports.getRequest = function (basket, request) {
     session.custom.applePaySession = 'yes';   // eslint-disable-line
     session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
