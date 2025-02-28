@@ -717,7 +717,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         margin-top: 4px;
     }
     .product-detail .prices .price-value {
-        margin-top: 8px;
         display: inline-block;
     }
     .product-detail .attributes {
@@ -1064,8 +1063,11 @@ button.js-attribute-selector.longTextJS {
         padding: 2px;
     }
     .swatches__color {
-        margin-bottom: 16px !important;
+        margin-bottom: 12px !important;
         padding: 0;
+    }
+    .size2-block {
+        margin-top: 8px;
     }
     .pdp-color-swatches .color-attribute {
         margin-right: 12px;
@@ -1074,7 +1076,8 @@ button.js-attribute-selector.longTextJS {
         margin-top: 0 !important;
     }
     .selected-color-name {
-        margin-top: 16px !important;
+        margin-top: 12px !important;
+        margin-bottom: 4px !important;
     }
     .color-value.swatch-circle.swatch-value.selectable img {
         border: 4px solid white;
@@ -1109,13 +1112,13 @@ button.js-attribute-selector.longTextJS {
             padding-right: 0;
         }
     }
-    .details-row .col-md-5 {
+    .js-carousel-init .prod-image.carousel-item img {
         @include media-breakpoint-up(md) {
-            margin-left: -10px;
+            max-width: 365px !important;
         }
     }
     .add-to-cart {
-        height: 40px;
+        height: 48px;
         padding: 0;
 
         @include media-breakpoint-down(md) {
@@ -1123,17 +1126,33 @@ button.js-attribute-selector.longTextJS {
         }
     }
     .add-to-cart-wrap .quantity-select {
-        height: 40px;
+        height: 48px;
 
         @include media-breakpoint-down(md) {
             height: 48px;
         }
     }
+    .product-name {
+        line-height: 32px !important;
+    }
     .price-value {
         font-size: 16px !important;
+        line-height: 22px !important;
+
+        @include media-breakpoint-down(md) {
+            line-height: 22px !important;
+        }
+    }
+    .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 0 !important;
+        }
+    }
+    .pricing-rating-container {
+        margin-top: 8px;
     }
     .marketing-flag {
-        margin: 8px 10px 10px 0;
+        margin: 8px 4px 4px 0 !important;
 
         @include media-breakpoint-down(md) {
             margin-bottom: 0;
@@ -1175,5 +1194,9 @@ button.js-attribute-selector.longTextJS {
     }
     .carousel-indicators .slick-slide {
         padding-bottom: 9px;
+    }
+    .product-detail .attributes {
+        box-shadow: none !important;
+        margin-top: 0px;
     }
 }
