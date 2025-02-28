@@ -32,8 +32,8 @@ module.exports = {
 
         try {
             var orderID = req.querystring.orderID;
-            var profile = req.currentCustomer.profile;
-            var email = profile ? profile.email : "";
+            var profileEmail = req.currentCustomer.profile ? req.currentCustomer.profile.email : "";
+            var email = req.querystring.email ? req.querystring.email : profileEmail;
 
             if (req.form.trackOrderNumber) {
                 orderID = req.form.trackOrderNumber;

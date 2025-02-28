@@ -81,7 +81,7 @@
             </div>
         </div>
         <div class="row view-full-order justify-content-center mt-1 mb-4 mx-0">
-            <a href="${URLUtils.https('Order-Details', 'orderID', order.orderNo)}" class="col-10 col-md-11 no-underline text-uppercase btn btn-outline-primary plus-sign arrow-sign no-radius">
+            <a href="${URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.email)}" class="col-10 col-md-11 no-underline text-uppercase btn btn-outline-primary plus-sign arrow-sign no-radius">
                 <isprint value="${Resource.msgf('label.orderhistory.viewfullorder', 'account', null)}" encoding="on" />
             </a>
         </div>
