@@ -1021,6 +1021,10 @@ button.js-attribute-selector.longTextJS {
     .modal-header {
         padding: 8px 20px !important;
         height: 40px;
+
+        @include media-breakpoint-down(md) {
+            padding: 8px 16px !important;
+        }
     }
     .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
         @include media-breakpoint-down(sm) {
@@ -1063,11 +1067,22 @@ button.js-attribute-selector.longTextJS {
         padding: 2px;
     }
     .swatches__color {
-        margin-bottom: 12px !important;
+        margin-bottom: 16px !important;
         padding: 0;
     }
     .size2-block {
-        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+    .size-block {
+        margin-bottom: 8px;
+    }
+    .js-attribute-selector.unselectable:disabled {
+        margin-bottom: 8px !important;
+    }
+    .cart-and-ipay {
+        @include media-breakpoint-down(md) {
+            padding-top: 0;
+        }
     }
     .pdp-color-swatches .color-attribute {
         margin-right: 12px;
@@ -1076,7 +1091,7 @@ button.js-attribute-selector.longTextJS {
         margin-top: 0 !important;
     }
     .selected-color-name {
-        margin-top: 12px !important;
+        margin-top: 14px !important;
         margin-bottom: 4px !important;
     }
     .color-value.swatch-circle.swatch-value.selectable img {
@@ -1138,6 +1153,8 @@ button.js-attribute-selector.longTextJS {
     .price-value {
         font-size: 16px !important;
         line-height: 22px !important;
+        margin-bottom: 6px;
+        display: block;
 
         @include media-breakpoint-down(md) {
             line-height: 22px !important;
@@ -1152,7 +1169,7 @@ button.js-attribute-selector.longTextJS {
         margin-top: 8px;
     }
     .marketing-flag {
-        margin: 8px 4px 4px 0 !important;
+        margin: 2px 4px 2px 0 !important;
 
         @include media-breakpoint-down(md) {
             margin-bottom: 0;
@@ -1182,7 +1199,7 @@ button.js-attribute-selector.longTextJS {
         margin-top: 0px;
 
         @include media-breakpoint-up(md) {
-            margin-top: 8px;
+            margin-top: 0px;
         }
     }
     .color-attribute .swatch-circle {
@@ -1201,5 +1218,14 @@ button.js-attribute-selector.longTextJS {
     .product-detail .attributes {
         box-shadow: none !important;
         margin-top: 0px;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 991px) { 
+    #shopLookModal .js-carousel-init .prod-image.carousel-item img {
+        max-width: 100% !important;
+    }
+    #shopLookModal .col-md-5.product-details-block {
+        padding-left: 5px !important;
     }
 }
