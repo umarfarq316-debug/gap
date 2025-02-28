@@ -695,12 +695,13 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $("button.add-to-cart").text("COMING SOON");
                     $.spinner().stop();
                 } else {
-                    if(data.shopTheLook) {
+                    if (data.shopTheLook) {
                         if (errorMessages) {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                 $("button.add-to-cart").text("Add to cart");
                             } else {
                                 $("button.add-to-cart").text("カートに追加");
+                                $(".product-details-block button.add-to-cart").removeClass("added-to-cart");
                             }
                             $.spinner().stop();
                         } else {
@@ -1310,7 +1311,7 @@ module.exports = {
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
                                 }
                                 
-                                if($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
+                                if ($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
                                     $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
                                     $(".add-to-cart-modal").trigger("click");
