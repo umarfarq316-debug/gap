@@ -51,6 +51,7 @@ function prepareOrderModel(orderResponse) {
 
     try {
         order.orderNo = orderResponse.orderNumber;
+        order.email = orderResponse.customerDetails.email;
         var responseDate = new Calendar(new Date(orderResponse.orderDate));
         responseDate.setTimeZone(Site.timezone);
         order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
