@@ -224,10 +224,10 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
         address.stateProvinceName  = prefName;
-        address.stateProvinceCode  = getStateCode(prefName);        
+        address.stateProvinceCode  = getStateCode(prefName);       
     } else {
         address.stateProvinceCode = getStateCode(apiAddress.stateCode);
-        address.stateProvinceName = apiAddress.stateCode;
+        address.stateProvinceName = apiAddress.stateCode;    
     } 
 
     if (email) {//these fields are used in fraud validation and order placement services
@@ -245,9 +245,9 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
         } else {
             address.phoneNumber = apiAddress.phone;
         } 
-
-        var addressVerifyObj=this.validateApplePayAddress(address);
-        address.verificationStatus = addressVerifyObj.addressVerifiedStatus;
+        
+        address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+        
     }
 
     return address;
@@ -286,20 +286,26 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(apiAddress.postalCode.substring(0,2));
         address.state_province_name = prefName;
-        address.state_province_code = getStateCode(prefName);        
+        address.state_province_code = getStateCode(prefName);  
     } else {
         address.state_province_code = getStateCode(apiAddress.stateCode);
         address.state_province_name = apiAddress.stateCode;
-    }   
-
-    if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
-        // Store email dynamically in defined key or use emailAddress as default
-        var addressVerifyObj=this.validateApplePayAddress(address);
-        address.verificationStatus = addressVerifyObj.addressVerifiedStatus;
-        
-    }
-
-
+    }  
+    //address verfication call
+    var paymentAddVerObj = {};
+    paymentAddVerObj.addressLine1 = address.address_line1;
+    paymentAddVerObj.addressLine2 = address.address_line2; 
+    paymentAddVerObj.addressLine3 = address.address_line3;
+    paymentAddVerObj.addressLine4 = address.address_line4;
+    paymentAddVerObj.cityName = address.city_name; 
+    paymentAddVerObj.countryCode = address.country_code; 
+    paymentAddVerObj.countyName = address.country_name; 
+    paymentAddVerObj.postalCode = address.postal_code; 
+    paymentAddVerObj.stateProvinceName = address.state_province_name; 
+    paymentAddVerObj.stateProvinceCode = address.state_province_code;           
+    
+    var addressVerifyObj=validateApplePayAddress(paymentAddVerObj);
+    address.verificationStatus = addressVerifyObj.addressVerifiedStatus; 
     return address;
 }
 /**
@@ -361,7 +367,7 @@ function validateApplePayAddress(applePayAddress) {
         case AddressValidatorConfig.AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
         case AddressValidatorConfig.AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
         case AddressValidatorConfig.AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
-            return this.getAddressChangeResponse(applePayAddress, resultObj);
+            return addressValidationHelper.getAddressChangeResponse(applePayAddress, resultObj);
         case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
         case AddressValidatorConfig.AVS_MATCH_ACCURACY.MATCH_FOUND:
             // exact match
