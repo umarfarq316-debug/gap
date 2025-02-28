@@ -1158,6 +1158,9 @@ button.js-attribute-selector.longTextJS {
             margin-bottom: 0;
         }
     }
+    .swatches-group-items {
+        display: flow-root !important;
+    }
     .swatches-group-items li:first-child {
         @include media-breakpoint-down(md) {
             padding-left: 0 !important;
