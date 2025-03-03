@@ -17,7 +17,12 @@ exports.shippingMethodSelected = function (basket, shippingMethod, event, respon
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
 };
 exports.shippingContactSelected = function (basket, event, response) {
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    COHelpers.recalculateBasket(basket);
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var taxes = basketCalculationHelpers.calculateTaxes(basket);
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.lineItems = response.lineItems.filter(item => item.label !== "Discounts");
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
     response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
@@ -114,8 +119,8 @@ exports.createOrder = function (currentBasket, event) {
 };
 
 exports.prepareBasket  = function (basket, parameters) {
-    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
-    var taxes = basketCalculationHelpers.calculateTaxes(basket);
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    COHelpers.recalculateBasket(basket);
 };
 
 exports.getRequest = function (basket, request) {

@@ -42,7 +42,7 @@ module.exports = {
         request.forEach(function (lineItem) {
             if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
-                amount = parseInt(basket.adjustedMerchandizeTotalGrossPrice - basket.adjustedMerchandizeTotalTax.value);
+                amount = parseInt(basket.adjustedMerchandizeTotalGrossPrice.value - basket.adjustedMerchandizeTotalTax.value);
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
