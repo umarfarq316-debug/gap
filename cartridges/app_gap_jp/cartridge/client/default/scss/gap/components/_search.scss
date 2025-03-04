@@ -717,7 +717,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         margin-top: 4px;
     }
     .product-detail .prices .price-value {
-        margin-top: 8px;
         display: inline-block;
     }
     .product-detail .attributes {
@@ -1012,21 +1011,221 @@ button.js-attribute-selector.longTextJS {
         display: none;
     }
 }
-.carousel.einstein-carousel {
-    .sliderpd .slick-dots {
-        @include media-breakpoint-up(md) {
-            bottom: -25px;
+
+#shopLookModal {
+    .modal-header .btn-close.btn-closed-modal {
+        padding: 0;
+        min-width: 24px;
+        min-height: 24px;
+    }
+    .modal-header {
+        padding: 8px 20px !important;
+        height: 40px;
+
+        @include media-breakpoint-down(md) {
+            padding: 8px 16px !important;
         }
     }
-    .slick-arrow.slick-next, .slick-arrow.slick-prev {
-        @include media-breakpoint-up(md) {
-            top: calc(35% - 16px);
+    .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
+        @include media-breakpoint-down(sm) {
+            margin-bottom: 2px;
         }
+    }
+    .carousel-indicators .slick-slide > div {
+        @include media-breakpoint-down(sm) {
+            display: flex;
+        }
+    }
+    .product-details-block {
+        @include media-breakpoint-down(sm) {
+            padding-top: 0;
+        }
+    }
+    .product-name {
+        @include media-breakpoint-down(sm) {
+            margin-top: 0 !important;
+        }
+    }
+    .color-attribute .swatch-circle.selected {
+        @include media-breakpoint-down(sm) {
+            border: 2px solid #3F546A;
+        }
+    }
+    .shop-Look-Modal-dialog {
+        @include media-breakpoint-up(lg) {
+            max-width: 898px;
+        }
+        @include media-breakpoint-down(md) {
+            max-width: 450px;
+        }
+    }
+    .color-attribute .swatch-circle.selected {
+        border: 0;
+    }
+    .color-attribute .swatch-circle.selected img {
+        border: 2px solid #3F546A !important;
+        padding: 2px;
+    }
+    .swatches__color {
+        margin-bottom: 16px !important;
+        padding: 0;
+    }
+    .size2-block {
+        margin-bottom: 8px;
+    }
+    .size-block {
+        margin-bottom: 8px;
+    }
+    .js-attribute-selector.unselectable:disabled {
+        margin-bottom: 8px !important;
+    }
+    .cart-and-ipay {
+        @include media-breakpoint-down(md) {
+            padding-top: 0;
+        }
+    }
+    .pdp-color-swatches .color-attribute {
+        margin-right: 12px;
+    }
+    .attribute {
+        margin-top: 0 !important;
+    }
+    .selected-color-name {
+        margin-top: 14px !important;
+        margin-bottom: 4px !important;
+    }
+    .color-value.swatch-circle.swatch-value.selectable img {
+        border: 4px solid white;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    .color-value.swatch-circle.swatch-value.selected.selectable img {
+        border: 0;
+    }
+    .product-details-block {
+        @include media-breakpoint-down(md) {
+            margin-top: 8px;
+        }
+    }
+    .carousel-indicators .slick-slide {
+        @include media-breakpoint-down(md) {
+            padding: 0 !important;
+        }
+    }
+    .thumbnail-slider-wrap {
+        @include media-breakpoint-down(md) {
+            margin: 0;
+        }
+    }
+    .shoplook-thumbnail-slider {
+        @include media-breakpoint-down(md) {
+            margin-top: 10px;
+        }
+    }
+    .details-row .col-md-7 {
+        @include media-breakpoint-up(md) {
+            padding-right: 0;
+        }
+    }
+    .js-carousel-init .prod-image.carousel-item img {
+        @include media-breakpoint-up(md) {
+            max-width: 365px !important;
+        }
+    }
+    .add-to-cart {
+        height: 48px;
+        padding: 0;
+
+        @include media-breakpoint-down(md) {
+            height: 48px;
+        }
+    }
+    .add-to-cart-wrap .quantity-select {
+        height: 48px;
+
+        @include media-breakpoint-down(md) {
+            height: 48px;
+        }
+    }
+    .product-name {
+        line-height: 32px !important;
+    }
+    .price-value {
+        font-size: 16px !important;
+        line-height: 22px !important;
+        margin-bottom: 6px;
+        display: block;
+
+        @include media-breakpoint-down(md) {
+            line-height: 22px !important;
+        }
+    }
+    .shoplook-mainslider.carousel-inner.pdp-main-carousel.js-carousel-init {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 0 !important;
+        }
+    }
+    .pricing-rating-container {
+        margin-top: 8px;
+    }
+    .marketing-flag {
+        margin: 2px 4px 2px 0 !important;
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: 0;
+        }
+    }
+    .swatches-group-items {
+        display: flow-root !important;
+    }
+    .swatches-group-items li:first-child {
+        @include media-breakpoint-down(md) {
+            padding-left: 0 !important;
+            border-left: 0 !important;
+            margin-left: -1px;
+        }
+    }
+    .swatches-group-items li:first-child .color-value.swatch-circle.swatch-value.selected.unselectable {
+        @include media-breakpoint-down(md) {
+            left: 1px;
+        }
+    }
+    .gap-carousel.one-style .pdp-main-carousel {
+        @include media-breakpoint-down(md) {
+            padding-right: 0;
+        }
+    }
+    .simple-quantity {
+        margin-top: 0px;
+
+        @include media-breakpoint-up(md) {
+            margin-top: 0px;
+        }
+    }
+    .color-attribute .swatch-circle {
+        height: 40px;
+        width: 40px;
+    }
+    .js-attribute-selector.attribute-selector-button.selectable {
+        margin-bottom: 8px;
+    }
+    .slick-slide > div {
+        display: contents;
+    }
+    .carousel-indicators .slick-slide {
+        padding-bottom: 9px;
+    }
+    .product-detail .attributes {
+        box-shadow: none !important;
+        margin-top: 0px;
     }
 }
 
-.br-search-carousel.einstein-carousel-category {
-    .carousel-item {
-        padding: 0;
+@media screen and (min-width: 769px) and (max-width: 991px) { 
+    #shopLookModal .js-carousel-init .prod-image.carousel-item img {
+        max-width: 100% !important;
+    }
+    #shopLookModal .col-md-5.product-details-block {
+        padding-left: 5px !important;
     }
 }
