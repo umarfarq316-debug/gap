@@ -671,7 +671,7 @@
         padding: 0.2rem;
     }
     .marketing-flag {
-        margin: 10px 0;
+        margin: 8px 0;
         font-size: 8px;
         font-size: 10px;
         border: 1px solid gray;
@@ -754,6 +754,33 @@
     .fit-block {
         .attribute {
             margin: 0;
+        }
+    }
+}
+
+#shopLookModal {
+    .size2-block {
+        .attribute {
+            @include media-breakpoint-down(sm) {
+                margin-top: 16px;
+            }
+        }
+    }
+}
+
+#shopLookModal {
+    .variation-attribute-label {
+        margin-bottom: 8px;
+        text-transform: capitalize;
+    }
+}
+
+#shopLookModal {
+    .fit-block {
+        .attribute {
+            @include media-breakpoint-down(sm) {
+                margin-top: 16px;
+            }
         }
     }
 }
@@ -1165,7 +1192,11 @@
 /// styles for shoplook modal pop up
 
 .shop-Look-Modal-dialog {
-    max-width: 56.25em;    
+    max-width: 56.25em;
+
+    @include media-breakpoint-down(sm) {
+        max-width: 450px;
+    }
 }
 
 #shopLookModal {
@@ -1190,7 +1221,8 @@
     .modal-body {
         padding: 20px;
         @include media-breakpoint-down(md) {
-            padding:16px; 
+            padding:16px;
+            padding-bottom: 0;
         }
     }
     .modal-header{
@@ -1210,9 +1242,6 @@
     }
     .swatches__color {
         height: 40px;
-    }
-    .variation-attribute-label::after {
-        content: ":";
     }
     .view-fullDetails-link {
         text-decoration: none;
