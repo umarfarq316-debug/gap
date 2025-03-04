@@ -95,9 +95,15 @@ exports.createOrder = function (currentBasket, event) {
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
             if (handlePaymentResult.error) {
-                error = new Status(Status.ERROR);
-                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
-                applePayLogger.error("Applepay payment processing declined {0}", error);
+                if (handlePaymentResult.errorCode == "APPLEPAY_HARD_DECLINE") {
+                    error = new Status(Status.ERROR, "", Resource.msg("cart.payment.failed", "cart", null));
+                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "PLease Try Again");
+                    applePayLogger.error("ApplePay payment processing failed please try Again.{0}", error);
+                } else {
+                    error = new Status(Status.ERROR);
+                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
+                    applePayLogger.error("ApplePay payment processing declined {0}", error);
+                }
                 var applePayHookResult = new ApplePayHookResult(error, null);
                 return applePayHookResult;
             }

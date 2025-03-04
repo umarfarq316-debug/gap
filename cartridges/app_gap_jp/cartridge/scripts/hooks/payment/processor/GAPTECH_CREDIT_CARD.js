@@ -213,7 +213,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     var fieldErrors = {};
     var error = false;
     var rescode = '';
-
+    var errorCode= '';
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
     var ccAuthFraudResBody;
@@ -248,15 +248,20 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
 
     } catch (e) {
-        error = false;
-        var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
-        Logger.error(messageID, orderNumber, e.message, e.stack);
+        if (session.custom.applePaySession === "yes") {
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
+        } else {
+            error = false;
+            var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
+            Logger.error(messageID, orderNumber, e.message, e.stack);
+        }
     }
 
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode};
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode, errorCode : errorCode};
 }
 
 /**
