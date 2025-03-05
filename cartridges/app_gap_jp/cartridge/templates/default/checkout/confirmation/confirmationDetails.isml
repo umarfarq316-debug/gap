@@ -27,7 +27,6 @@
             </isif>
             <isif condition="${!pdict.isComingFromOrderTrack}">
                 <isinclude template="checkout/shipping/shippingSummary" />
-                <isset name="pageName" value="order-history-page" scope="page" />
                 <isinclude template="checkout/billing/billingSummary" />
             </isif>
         </div>

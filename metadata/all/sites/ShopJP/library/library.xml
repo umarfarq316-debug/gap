@@ -13740,69 +13740,6 @@ will be back soon !!&lt;/h2&gt;&#13;
 &lt;/ul&gt;</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="order_payment_message_br">
-        <display-name xml:lang="x-default">order payment message br</display-name>
-        <description xml:lang="x-default">order payment message br</description>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="col-12 announcement-box"&gt;&#13;
-    &lt;div class="announcement-text"&gt;&#13;
-	&lt;span class="membership-text"&gt;order payment message&lt;/span&gt;&#13;
-	 &#13;
-    &lt;/div&gt;&#13;
-&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
-
-    <content content-id="order_payment_message_gap">
-        <display-name xml:lang="x-default">order payment message gap</display-name>
-        <description xml:lang="x-default">order payment message gap</description>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="col-12 announcement-box"&gt;&#13;
-    &lt;div class="announcement-text"&gt;&#13;
-	&lt;span class="membership-text"&gt;order payment message&lt;/span&gt;&#13;
-	 &#13;
-    &lt;/div&gt;&#13;
-&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
-
-    <content content-id="history_payment_message_br">
-        <display-name xml:lang="x-default">history payment_message_br</display-name>
-        <description xml:lang="x-default">history_payment_message_br</description>
-        <online-flag>false</online-flag>
-        <searchable-flag>false</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="col-12 announcement-box"&gt;&#13;
-    &lt;div class="announcement-text"&gt;&#13;
-	&lt;span class="membership-text"&gt;history payment message&lt;/span&gt;&#13;
-	 &#13;
-    &lt;/div&gt;&#13;
-&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
-
-    <content content-id="history_payment_message_gap">
-        <display-name xml:lang="x-default">history payment message gap</display-name>
-        <online-flag>true</online-flag>
-        <searchable-flag>true</searchable-flag>
-        <page-attributes/>
-        <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="col-12 announcement-box"&gt;&#13;
-    &lt;div class="announcement-text"&gt;&#13;
-	&lt;span class="membership-text"&gt;history payment message&lt;/span&gt;&#13;
-	 &#13;
-    &lt;/div&gt;&#13;
-&lt;/div&gt;</custom-attribute>
-        </custom-attributes>
-    </content>
-    
     <content content-id="crm-account-benefits-gap">
         <display-name xml:lang="x-default">crm integrated account benefits</display-name>
         <online-flag>true</online-flag>
