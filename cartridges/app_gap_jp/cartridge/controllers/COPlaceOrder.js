@@ -90,9 +90,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
                 order: orderModel,
                 totals : orderModel.totals,
                 totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
-                applePayCardType : session.custom.applePayCardType,
-                applePayLastFour : session.custom.applePayLastFour,
-                paymentMode : session.custom.paymentMode,
+                applePayCardType : cardType,
+                applePayLastFour : lastFour,
+                paymentMode : paymentMode,
                 returningCustomer: true
             });
         }
