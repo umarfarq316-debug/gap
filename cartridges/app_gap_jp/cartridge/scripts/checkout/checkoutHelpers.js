@@ -84,6 +84,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         result.error = true;
                         result.rescode = authorizationResult.rescode;
+                        result.errorCode = authorizationResult.errorCode;
                         break;
                     }
                 }

@@ -5,10 +5,7 @@ var server = require('server');
 var OrderMgr = require('dw/order/OrderMgr');
 var OrderModel = require('*/cartridge/models/order');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
-var Transaction = require('dw/system/Transaction');
 var Resource = require('dw/web/Resource');
-var hooksHelper = require('*/cartridge/scripts/helpers/hooks');
-var Logger = require('dw/system/Logger');
 var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
 
 server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
