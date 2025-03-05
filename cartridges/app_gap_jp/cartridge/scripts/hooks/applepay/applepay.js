@@ -72,6 +72,9 @@ exports.createOrder = function (currentBasket, event) {
             } else {
                 applePayHelper.createAnonymousCustomer(currentBasket);
             }
+
+            applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+            
             // Creates a new order.
             var order = COHelpers.createOrder(currentBasket);
             if (!order) {
@@ -80,7 +83,7 @@ exports.createOrder = function (currentBasket, event) {
             }
 
             var req ="";
-            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
+            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);           
             var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo);
             
             // Handle custom processing post authorization
