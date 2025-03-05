@@ -291,21 +291,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
         address.state_province_code = getStateCode(apiAddress.stateCode);
         address.state_province_name = apiAddress.stateCode;
     }  
-    //address verfication call
-    var paymentAddVerObj = {};
-    paymentAddVerObj.addressLine1 = address.address_line1;
-    paymentAddVerObj.addressLine2 = address.address_line2; 
-    paymentAddVerObj.addressLine3 = address.address_line3;
-    paymentAddVerObj.addressLine4 = address.address_line4;
-    paymentAddVerObj.cityName = address.city_name; 
-    paymentAddVerObj.countryCode = address.country_code; 
-    paymentAddVerObj.countyName = address.country_name; 
-    paymentAddVerObj.postalCode = address.postal_code; 
-    paymentAddVerObj.stateProvinceName = address.state_province_name; 
-    paymentAddVerObj.stateProvinceCode = address.state_province_code;           
-    
-    var addressVerifyObj=validateApplePayAddress(paymentAddVerObj);
-    address.verificationStatus = addressVerifyObj.addressVerifiedStatus; 
+   
+    address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
     return address;
 }
 /**
@@ -353,7 +340,7 @@ function getPrefectureName(postalPrefix) {
  * @param {String} applePayAddress
  * @returns String} Prefecture name
  */
-function validateApplePayAddress(applePayAddress) {   
+function validateApplePayAddress(applePayAddress) { 
 
     var Enums = require("*/cartridge/scripts/helpers/enum");
     // response object from AVS service call
@@ -408,5 +395,6 @@ module.exports = {
     getProductBrand: getProductBrand,
     copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
     getPrefectureName: getPrefectureName,
-    validateApplePayAddress: validateApplePayAddress
+    validateApplePayAddress: validateApplePayAddress,
+    formatStateCode:formatStateCode
 };

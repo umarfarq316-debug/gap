@@ -108,6 +108,59 @@ module.exports = {
         return applePayInfo;
     },
 
+     /**
+     * Validate Address for Apple Pay Order
+     * @returns {Object} Header object
+     */
+     validateAndUpdateApplePayAddress: function (currentBasket) {  
+        
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var Enums = require("*/cartridge/scripts/helpers/enum");        
+        var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
+        var shippingAddress = currentBasket.defaultShipment.shippingAddress;              
+        
+        var billingAddressVerifyObj=paymentRequestDataHelper.validateApplePayAddress(this.getApplePayAddressObj(billingAddress)); 
+        if (billingAddressVerifyObj && billingAddress.custom) {
+            Transaction.wrap(function () {
+                billingAddress.custom.verificationStatus = billingAddressVerifyObj.valid;
+            });
+          
+        }    
+        
+        var shippingAddressVerifyObj=paymentRequestDataHelper.validateApplePayAddress(this.getApplePayAddressObj(shippingAddress));        
+        if (shippingAddressVerifyObj && shippingAddressVerifyObj.addressVerifiedStatus) {
+            Transaction.wrap(function () {
+                shippingAddress.custom.verificationStatus = shippingAddressVerifyObj.valid;                
+            });
+          
+        } 
+     },
+
+      /**
+     * Constructs the payload object to send to AVS service call
+     *
+     * @param {Object} addressForm
+     * @returns {Object}
+     */
+    getApplePayAddressObj: function (address) {
+
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var prefName = paymentRequestDataHelper.getPrefectureName(address.postalCode.substring(0,2));                    
+        //address verfication call
+        var paymentAddVerObj = {};
+        paymentAddVerObj.addressLine1 = address.address1 || "";
+        paymentAddVerObj.addressLine2 = address.address2 || "";        
+        paymentAddVerObj.cityName = address.city || ""; 
+        paymentAddVerObj.countryCode = address.countryCode.value || "";        
+        paymentAddVerObj.countyName = paymentRequestDataHelper.getCountryName(address.countryCode.value);
+        paymentAddVerObj.postalCode = paymentRequestDataHelper.formatStateCode(address.postalCode);   
+        paymentAddVerObj.stateProvinceName = prefName; 
+        paymentAddVerObj.stateProvinceCode = paymentRequestDataHelper.getStateCode(prefName);;
+
+        return paymentAddVerObj;
+        
+    },
+
     /**
      * Builds header for Order Details request
      * @returns {Object} Header object

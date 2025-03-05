@@ -200,7 +200,8 @@ module.exports = {
 
         var payment = {};
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
-            payments.apple_pay = authApplePayInfo;
+            payments.apple_pay = authApplePayInfo;     
+
         } else {
             var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
             var server = require("server");
@@ -222,7 +223,7 @@ module.exports = {
         fvReqBody.order_details = getOrderNewAPIInfo({}, order);
 
         var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture);
-        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture);         
         var sessionProfile = session.customer.profile;
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
