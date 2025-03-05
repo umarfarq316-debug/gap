@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <isif condition="${!empty(pdict.order.billing.payment.selectedPaymentInstruments)}">
     <div class="summary-details card-section card-items-billing pt-2">
@@ -5,6 +6,15 @@
             <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
         </span>
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
+    </div>
+</isif>
+<isif condition="${pdict.paymentMode === 'APPLE_PAY'}">
+    <div class="confirm-msg-conent-asset mt-1">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_gap')}" />
+        <iselse>
+            <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_br')}" />
+        </isif>
     </div>
 </isif>
 <iscomment> Billing Address Details </iscomment>
