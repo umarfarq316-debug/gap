@@ -182,7 +182,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -243,8 +243,8 @@ module.exports = {
         //clientInfo
         var clientInfo = customerObj.client_info = {};
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-            if (session.custom.blackboxdeviceid) {
-                clientInfo.black_box_id = session.custom.blackboxdeviceid;
+            if (basket && basket.custom.blackboxdeviceid) {
+                clientInfo.black_box_id = basket.custom.blackboxdeviceid;
             } else {
                 clientInfo.black_box_id = "";
             }
