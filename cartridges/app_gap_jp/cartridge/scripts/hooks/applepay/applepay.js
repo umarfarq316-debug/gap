@@ -84,7 +84,7 @@ exports.createOrder = function (currentBasket, event) {
 
             var req ="";
             var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);           
-            var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo);
+            var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket);
             
             // Handle custom processing post authorization
             var options = {
@@ -134,7 +134,7 @@ exports.prepareBasket  = function (basket, parameters) {
 
 exports.getRequest = function (basket, request) {
     session.custom.applePaySession = 'yes';   // eslint-disable-line
-    session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
+    //session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
     request.shippingMethods = applePayHelper.setShippingMethods(basket, request.shippingMethods);
