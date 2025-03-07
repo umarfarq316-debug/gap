@@ -4,11 +4,10 @@
 var Resource = require("dw/web/Resource");
 var URLUtils = require("dw/web/URLUtils");
 var ContentMgr = require("dw/content/ContentMgr");
-var Logger = require("dw/system/Logger").getLogger("GapTech", "MarigoldProfile");
+var Logger = require("dw/system/Logger").getLogger("Marigold", "MarigoldProfile");
 
 // script modules
 var Enum = require("*/cartridge/scripts/helpers/enum");
-var StringHelpers = require("*/cartridge/scripts/util/stringHelpers");
 
 // Returns the static content for the given content ID
 function getDescriptionContent(cid) {
@@ -24,28 +23,10 @@ function createIconUrl(name) {
     return URLUtils.staticURL("/images/brand/" + name.toLowerCase() + ".svg");
 }
 
-/**
- * Constructs the MARIGOLD profile object for the given member ID
- *
- * @constructor MarigoldProfile
- * @param {String} memberID
- * @param {Boolean} sqrcIMG
- */
-function MarigoldProfile(memberID, sqrcIMG) {
-    var AuthHelper = require("*/cartridge/scripts/login/auth");
-
-    this.empty = true;
-    this.raw = null;
-    this.active = false;
-    this.memberID = memberID || AuthHelper.getExternalCustomerID();
-    this.hasSqrcImg = sqrcIMG;
-
-    this.init();
-}
-
 function GetMembershipDetail(marigoldProfileRes) {
     var memberShip = [];
-    const brandsArray = marigoldProfileRes.data.receive_reward_brands.split(",").map(brand => brand.trim());
+    var receiveRewardBrands = marigoldProfileRes.data.receive_reward_brands;
+    var brandsArray = receiveRewardBrands.includes("Both") ? ["GAP", "BANANA REPUBLIC"] : receiveRewardBrands;
 
     try {
         brandsArray.forEach(function (brand) {
@@ -59,10 +40,10 @@ function GetMembershipDetail(marigoldProfileRes) {
             var currentStage = memberShipBrand.current_tier;
             var description = null;
 
-            if (!empty(currentStage)) {
-                var stageName = currentStage.current_tier;
+            if (!empty(currentStage) && (brandCode !== "GAP")) {
+                var stageName = currentStage;
                 //var annualPurchase = currentStage.current_tier;
-                var nextStage = currentStage.br_annual_purchase_amt_for_next_stage;
+                var nextStage = memberShipBrand.br_annual_purchase_amt_for_next_stage;
 
                 var date = new Date();
                 var currentYear = date.getFullYear();
@@ -74,16 +55,16 @@ function GetMembershipDetail(marigoldProfileRes) {
                 brandMembership.stage = stageName;
                 brandMembership.memberLogo = createIconUrl(brandCode + "-membership-" + stageName);
                 brandMembership.subSectionLabel = Resource.msg("label.membership." + brandCode.toLowerCase() + "." + stageName.toLowerCase(), "account", null);
-                brandMembership.moneyAmount = currentStage.br_annual_purchase_amt;
+                brandMembership.moneyAmount = memberShipBrand.br_annual_purchase_amt;
                 brandMembership.remainingMoneyAmount = nextStage ? nextStage : 0;
-                brandMembership.transactionCount = currentStage.br_annual_purchase_cnt > Enum.Customer.MARIGOLD.TRANSACTION_COUNT_MAX
-                    ? Enum.Customer.MARIGOLD.TRANSACTION_COUNT_MAX : currentStage.br_annual_purchase_cnt;
-                brandMembership.remainingTransactionCount = currentStage ? currentStage.br_annual_purchase_cnt_for_next_stage : 0;
+                brandMembership.transactionCount = memberShipBrand.br_annual_purchase_cnt > Enum.Customer.MARIGOLD.TRANSACTION_COUNT_MAX
+                    ? Enum.Customer.MARIGOLD.TRANSACTION_COUNT_MAX : memberShipBrand.br_annual_purchase_cnt;
+                brandMembership.remainingTransactionCount = memberShipBrand ? memberShipBrand.br_annual_purchase_cnt_for_next_stage : 0;
                 brandMembership.level = 2;
 
                 // Determines the stage of the Current membership tier
                 if (stageName.toLowerCase() != "white") {
-                    if (currentStage.br_annual_purchase_amt == 0 && currentStage.br_annual_purchase_cnt == 0) {
+                    if (memberShipBrand.br_annual_purchase_amt == 0 && memberShipBrand.br_annual_purchase_cnt == 0) {
                         brandMembership.level = 1;
                     } else if (brandMembership.remainingMoneyAmount == 0
                         && brandMembership.remainingTransactionCount == 0) {
@@ -127,7 +108,7 @@ function GetMembershipDetail(marigoldProfileRes) {
         Logger.error("Error in MarigoldProfile.getMembershipDetails: {0}", error);
     }
 
-    this.memberShip = memberShip;
+    return memberShip;
 }
 
 module.exports = { 

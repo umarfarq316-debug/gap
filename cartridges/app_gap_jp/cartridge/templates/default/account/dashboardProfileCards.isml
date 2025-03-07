@@ -7,7 +7,6 @@
 
         <!---Rewards--->
         <isinclude template="account/rewardsCard"/>
-        <isinclude template="account/couponsCard"/>@
 
         <!---Profile--->
         <isinclude template="account/profileCard"/>

@@ -212,7 +212,6 @@ CRMProfile.prototype.getMembershipDetails = function (customerProfile) {
 // Returns the CRM API response for the current logged in customer
 CRMProfile.prototype.getProfileFromAPI = function () {
     var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
-    var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
     var Transaction = require("dw/system/Transaction");
     try {
         // If customer is not logged in, return null/fallback to default value
@@ -234,11 +233,6 @@ CRMProfile.prototype.getProfileFromAPI = function () {
                     customerProfile.custom.isCRMCustomer = false;
                 }
             });
-            var marigoldAuthResponse = marigoldAPI.getOAuthMarigoldAPI();
-            var marigoldapiResponse = marigoldAPI.getMemberProfile(marigoldAuthResponse.access_token, this.memberID);
-            this.apiError = marigoldapiResponse.error ? marigoldapiResponse.error : null;
-            var marigoldProfile = !marigoldapiResponse.error ?marigoldapiResponse.parseJSON() : null;
-            this.rawProfile = marigoldProfile && !marigoldProfile.error && (!marigoldProfile.data) ? marigoldProfile.data : null;
         }
     } catch (error) {
         Logger.error("Error in CRMProfile.get: {0}", error);

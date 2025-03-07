@@ -1,14 +1,14 @@
 "use strict";
 
 /**
- * @module CRMCouponsList
+ * @module marigoldCouponsList
  * @description This module is used to get the list of coupons from CRM
  */
 
 // dw scripts
 var BasketMgr = require("dw/order/BasketMgr");
 var Transaction = require("dw/system/Transaction");
-var Logger = require("dw/system/Logger").getLogger("GapTech", "CRMProfile");
+var Logger = require("dw/system/Logger").getLogger("MarigoldCouponList", "CouponList");
 var Resource = require("dw/web/Resource");
 
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
@@ -18,14 +18,12 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @description This is the constructor for CouponsList
  * @returns {Object} CouponsList
  * @example
- * var CouponsList = require("int_gap_jp/cartridge/scripts/helpers/CRMCouponsList");
+ * var CouponsList = require("int_gap_jp/cartridge/scripts/helpers/marigoldCouponsList");
  * var couponsList = new CouponsList();
- * @alias module:CRMCouponsList
+ * @alias module:marigoldCouponsList
  */
 function MarigoldCouponsList() {
     this.allCoupons = [];
-    // this.expiredCoupons = [];
-    // this.activeCoupons = [];
     this.sortedCouponsList = [];
     this.empty = true;
     this.error = false;
@@ -50,25 +48,47 @@ MarigoldCouponsList.prototype = {
         Logger.error(errorText);
     },
 
-    // Gets the list of coupons from CRM API
+    // Gets the list of coupons from Marigold API
     getAllCoupons: function () {
         try {
             var AuthHelper = require("*/cartridge/scripts/login/auth");
-            var memberID = AuthHelper.getExternalCustomerID();
+            var integration_id = AuthHelper.getExternalCustomerID();
             var couponList = [];
             var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-            var marigoldAuthResponse = marigoldAPI.getOAuthMarigoldAPI();
-            var apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(marigoldAuthResponse.access_token, memberID);
-            //var apiCouponsResult = require("~/cartridge/scripts/helpers/CRMProfileHelper").getCouponsList(memberID);
 
-            if (!apiCouponsObj.error) {
-                // var apiCouponsObj = apiCouponsResult.parseJSON();
+            var marigoldAuthToken = session.privacy.marigoldAuthToken;
+            var ssoToken = session.privacy.ssoToken;
+            var apiCouponsObj = null;
+            
+            // If both tokens are missing, fetch a new token and create an account
+            if (!marigoldAuthToken && !ssoToken) {
+                var authResponse = marigoldAPI.getOAuthMarigoldAPI();
+                
+                if (authResponse && authResponse.access_token) {
+                    var marigoldAccount = marigoldAPI.createMarigoldMemberSSO(null, integration_id, authResponse.access_token);
+                    
+                    if (marigoldAccount && marigoldAccount.data && marigoldAccount.data.access_token) {
+                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(marigoldAccount.data.access_token);
+                    }
+                }
+            } else {
+                apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(ssoToken);
+            
+                if (apiCouponsObj && apiCouponsObj.error && (apiCouponsObj.error.message.name)) {
+                    var newSSOToken = marigoldAPI.refreshSSOToken(apiCouponsObj.error.message.name);
+                    
+                    if (newSSOToken && newSSOToken.access_token) {
+                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(newSSOToken.access_token);
+                    }
+                }
+            }            
+            
+            if (apiCouponsObj && !apiCouponsObj.error) {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
 
                 if (couponList.length > 0) {
-                // var CRMCouponModel = require("*/cartridge/scripts/helpers/CRMCoupon");
                     var eventIdCounts = couponList.reduce(function (counts, coupon) {
-                        var eventId = coupon.offer.extra_json.event_id;
+                        var eventId = coupon.barcode;
                         counts[eventId] = (counts[eventId] || 0) + 1;
                         return counts;
                     }, {});
@@ -95,21 +115,6 @@ MarigoldCouponsList.prototype = {
         }
     },
 
-    // Returns the list of expired coupon codes
-    // getExpiredCoupons: function () {
-    //     return this.expiredCoupons;
-    // },
-
-    // Returns the list of active coupon codes
-    // getActiveCoupons: function () {
-    //     return this.activeCoupons;
-    // },
-
-    // @return {Boolean} true if the coupons list is empty, false otherwise
-    // isEmpty: function () {
-    //     return this.empty;
-    // },
-
     // @return {Array} the coupons list sorted by brand, type, store and expiry date
     getSortedCouponList: function () {
         try {
@@ -127,7 +132,7 @@ MarigoldCouponsList.prototype = {
             var basket = BasketMgr.getCurrentOrNewBasket();
             var appliedCoupons = sortedCouponsList.allCoupons
                 .filter(function (reward) { return reward.applied; })
-                .map(function (reward) { return reward.id; });
+                .map(function (reward) { return reward.offerResponseId; });
 
             Transaction.wrap(function () {
                 basket.custom.appliedCouponIDs = JSONHelper.stringify(appliedCoupons);
@@ -142,7 +147,7 @@ MarigoldCouponsList.prototype = {
     },
 
     // Sorts the coupons list by applying the custom rules
-    // @name CRMCouponsList#sortCoupons
+    // @name marigoldCouponsList#sortCoupons
     // @property {Array} activeCoupons the list of active coupons
     // @property {Array} expiredCoupons the list of expired coupons
     // @property {Object} temp the temporary object used to store the sorted coupons
@@ -241,8 +246,8 @@ MarigoldCouponsList.prototype = {
         try {
             var collection = require("*/cartridge/scripts/util/collections");
             var sortedByDate = collection.arraySort(this.allCoupons, function (a, b) {
-                var aDate = new Date(a.raw.availableEndAt);
-                var bDate = new Date(b.raw.availableEndAt);
+                var aDate = new Date(a.raw.usage_end_date);
+                var bDate = new Date(b.raw.usage_end_date);
 
                 return aDate > bDate;
             });

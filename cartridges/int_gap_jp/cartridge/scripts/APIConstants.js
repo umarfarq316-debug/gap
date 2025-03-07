@@ -54,9 +54,11 @@ module.exports = {
     STORE_INVENTORY_ENDPOINT: "/catalog_inventory_statuses/v2/store_sku_statuses?market=JP",
     LLSI_SESSION_ENDPOINT: "/revocations/sessions",
     OAUTH_TOKEN_MARIGOLD_ENDPOINT: "/oauth/token",
-    CREATE_PROFILE_MARIGOLD_ENDPOINT: "/program/api/members",
-    GET_PROFILE_MARIGOLD_ENDPOINT: "/program/api/members/",
-    GET_OFFER_MARIGOLD_ENDPOINT: "/program/api/offers",
+    MARIGOLD_PROFILE_ENDPOINT: "/program/api/members",
+    MARIGOLD_OFFER_ENDPOINT: "/api/offers/responses",
+    SSO_ENDPOINT: "/program/api/sso",
+    MARIGOLD_UPDATE_PROFILE_ENDPOINT: "/api/profile",
+
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
