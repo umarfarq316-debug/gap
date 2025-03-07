@@ -114,8 +114,7 @@ module.exports = {
      */
      validateAndUpdateApplePayAddress: function (currentBasket) {  
         
-        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var Enums = require("*/cartridge/scripts/helpers/enum");        
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");             
         var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
         var shippingAddress = currentBasket.defaultShipment.shippingAddress;              
         
@@ -139,13 +138,20 @@ module.exports = {
       /**
      * Constructs the payload object to send to AVS service call
      *
-     * @param {Object} addressForm
+     * @param {Object} address 
      * @returns {Object}
      */
     getApplePayAddressObj: function (address) {
 
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var prefName = paymentRequestDataHelper.getPrefectureName(address.postalCode.substring(0,2));                    
+        var formattedStateCode = paymentRequestDataHelper.formatStateCode(address.postalCode);
+        if (formattedStateCode) {
+            Transaction.wrap(function () {
+                address.postalCode = formattedStateCode;                
+            });
+          
+        } 
+        var prefName = paymentRequestDataHelper.getPrefectureName(formattedStateCode.substring(0,2));                    
         //address verfication call
         var paymentAddVerObj = {};
         paymentAddVerObj.addressLine1 = address.address1 || "";
@@ -153,9 +159,9 @@ module.exports = {
         paymentAddVerObj.cityName = address.city || ""; 
         paymentAddVerObj.countryCode = address.countryCode.value || "";        
         paymentAddVerObj.countyName = paymentRequestDataHelper.getCountryName(address.countryCode.value);
-        paymentAddVerObj.postalCode = paymentRequestDataHelper.formatStateCode(address.postalCode);   
+        paymentAddVerObj.postalCode = formattedStateCode;   
         paymentAddVerObj.stateProvinceName = prefName; 
-        paymentAddVerObj.stateProvinceCode = paymentRequestDataHelper.getStateCode(prefName);;
+        paymentAddVerObj.stateProvinceCode = paymentRequestDataHelper.getStateCode(prefName);
 
         return paymentAddVerObj;
         
