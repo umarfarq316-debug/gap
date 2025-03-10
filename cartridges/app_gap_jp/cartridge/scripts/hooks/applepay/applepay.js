@@ -13,6 +13,8 @@ exports.authorizeOrderPayment = function (order) {
 };
 
 exports.shippingMethodSelected = function (basket, shippingMethod, event, response) {
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    cartHelper.setShippingMethod();
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
 };
