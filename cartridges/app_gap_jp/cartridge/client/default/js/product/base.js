@@ -48,6 +48,24 @@ function checkSelectedPDP() {
     }
 }
 
+function checkUnselectableButtons() {
+    $("#shopLookModal .size-block .attributeslengthJS").each(function () {
+        var allButtons = $(this).find("button"); // Get all buttons inside the div
+        var allUnselectable = allButtons.length > 0 && allButtons.filter(":disabled").length === allButtons.length;
+
+        if (allUnselectable) {
+            $(".showerrorbtn").removeClass("d-none");
+            $(".quantity-cart-wrap").addClass("d-none");
+            $(".view-prod-details").addClass("d-none");
+        } else {
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+        }
+    });
+}
+
 /**
  * Retrieves the relevant pid value
  * @return {string} - value to be used when adding product to cart
@@ -727,6 +745,9 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $.spinner().stop();
                 } else {
                     if (data.shopTheLook) {
+                        if ($(".product-quickview").hasClass("js-shoplook-popup")) {
+                            checkUnselectableButtons();
+                        }
                         if (errorMessages) {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                 $("button.add-to-cart").text("Add to cart");

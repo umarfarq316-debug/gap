@@ -7,6 +7,8 @@
     <isset name="isQuickView" value="${true}" scope="page"/>
     <isset name="isProductSet" value="${false}" scope="page" />
     <isset name="loopState" value="${{count: 1}}" scope="page" />
+    <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
+    <isset name="isInStock" value="${cartHelper.isProductInStock(pdict.product.id)}" scope="page" />
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="IsWishlistEnabled" value="${require("*/cartridge/scripts/helpers/preference").isWishlistEnabled()}" scope="page" />
     <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
@@ -20,8 +22,9 @@
                             <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
                                 <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
                                 <isif condition="${loopState.count == 1}">
-                                    <div class="prod-image carousel-item" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
+                                    <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'}" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                        <div class="soldout-plp">SOLD OUT</div>
                                     </div>
                                 </isif>
                             </isloop>
@@ -34,8 +37,10 @@
                                     <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState" >
                                         <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
                                         <div class="prod-image carousel-item <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
+                                        <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'} <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
                                             <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
                                                 <img alt="${productsImages.alt}" src="${productsImages.url}" />
+                                                <div class="soldout-plp">SOLD OUT</div>
                                             </div>
                                         </div>
                                     </isloop>
@@ -47,7 +52,7 @@
             </div>
             <!-- Product Name and Number -->
              <div class="col-md-5 product-details-block">
-                        <div class="full-product-details">
+                        <div class="full-product-details @11@${isInStock}">
                             <div class="product-name-container ${IsGAPBrand ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
@@ -128,6 +133,15 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+
+                                <div class="nonooserrormsg d-none">
+                                    <p>選択したカラーは売り切れました。</p>
+                                </div>
+                                <div class="showerrorbtn d-none">
+                                    <button class="errorbtnOOS">
+                                        カラーを選択してください
+                                    </button>
                                 </div>
                                 <div class="qty_error_msg"></div>
                                 <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
