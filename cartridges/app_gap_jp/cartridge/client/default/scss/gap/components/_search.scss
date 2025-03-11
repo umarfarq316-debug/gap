@@ -1127,9 +1127,9 @@ button.js-attribute-selector.longTextJS {
             padding-right: 0;
         }
     }
-    .js-carousel-init .prod-image.carousel-item img {
-        @include media-breakpoint-up(md) {
-            max-width: 365px !important;
+    .product-details-block{
+        @include media-breakpoint-up(md) { 
+            padding-left: 10px !important;
         }
     }
     .add-to-cart {
@@ -1246,5 +1246,49 @@ button.js-attribute-selector.longTextJS {
 .br-search-carousel.einstein-carousel-category {
     .carousel-item {
         padding: 0;
+    }
+}
+
+#shopLookModal {
+    .soldout-plp {
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        background: rgba(43, 43, 43, .533);
+        color: #fff;
+        display: none;
+        font-weight: 700;
+        height: 100%;
+        justify-content: center;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 100%;
+    }
+    .prod-image.carousel-item.OOS {
+        position: relative;
+        cursor: auto;
+    }
+    .img-wrap {
+        position: relative;
+    }
+    .prod-image.carousel-item.OOS {
+        .soldout-plp {
+            display: flex;
+        }
+    }
+    .errorbtnOOS {
+        width: 100%;
+        height: 45px;
+        margin: 0;
+        background: #002554;
+        padding: 10px;
+        color: white;
+    }
+    .nonooserrormsg {
+        color: #d00000;
+        font-size: 1.4rem;
     }
 }
