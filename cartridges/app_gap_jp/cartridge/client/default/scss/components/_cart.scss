@@ -1538,6 +1538,9 @@
 .enalbeApple {
     width: 100% !important;
 }
+.apple-pay-section {
+    display: none;
+}
 
 @supports (-webkit-appearance: none) and (stroke-color: transparent) {
     .dw-apple-pay-cart {
@@ -1561,7 +1564,7 @@
     }
 
     .apple-pay-section {
-        display: block !important;
+        display: block ;
         background-size: 48.3px 20.1px !important;
     }
 
@@ -1573,11 +1576,6 @@
 .showAppleDevice.enalbeApple {
     margin-right: 8px !important;
 }
-
-.apple-pay-section {
-    display: none;
-}
-
 
 .embeddedServiceHelpButton {
     z-index: 1 !important;
