@@ -388,6 +388,7 @@ function getOrderPaymentDetails(order) {
                             src: "",
                             alt: ""
                         };
+                        paymentInfo.paymentMode = !empty(transaction) && !empty(transaction.paymentWalletProvider) ? transaction.paymentWalletProvider : "";
                     } else {
                         paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
                     }
