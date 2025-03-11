@@ -8,15 +8,17 @@
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
     </div>
 </isif>
-<isif condition="${pdict.paymentMode === 'APPLE_PAY'}">
-    <div class="confirm-msg-conent-asset mt-1">
-        <isif condition="${brandHelper.isGAPBrand()}">
-            <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_gap')}" />
-        <iselse>
-            <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_br')}" />
-        </isif>
-    </div>
-</isif>
+<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+    <isif condition="${payment.paymentMode === 'APPLE_PAY'}">
+        <div class="confirm-msg-conent-asset mt-1">
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_gap')}" />
+            <iselse>
+                <iscontentasset  aid="${brandHelper.getContentId('history_payment_message_br')}" />
+            </isif>
+        </div>
+    </isif>
+</isloop>
 <iscomment> Billing Address Details </iscomment>
 <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
 <isif condition="${address && (!empty(address.firstName) || !empty(address.lastName) || !empty(address.postalCode))}">
