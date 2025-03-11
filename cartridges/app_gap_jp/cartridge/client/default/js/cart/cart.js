@@ -1524,7 +1524,7 @@ module.exports = function () {
     });
 };
 
-$(document).on('ready', function(){
+$(window).on('load', function() {
     if ($("button.dw-apple-pay-button").length > 0) {
         $(".apple-pay-section").show();  // Show button if it exists
     } else {
