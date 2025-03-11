@@ -5,17 +5,21 @@
 <isset name="sessionID" value="${session.sessionID}" scope="page" />
 <isset name="pageID" value="loginpage" scope="page" />
 
-<div class="iframe-update">    
-    <isset name="tmxDomain" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ""}" scope="page" />
-    <isif condition="${empty(cookieUtil.getCookie("tmxSessionID"))} "> 	
+<div class="iframe-update">
+    <isif condition="${empty(cookieUtil.getCookie("tmxSessionID"))} ">
         <script src="${metrixUrlPref}tags.js?org_id=${orgID}&pageid=${pageID}&session_id=${sessionID}" id="Headerscript" data-src="${metrixUrlPref}tags.js?" data-orgid="${orgID}" data-sessionid="${sessionID}"></script>
         <script>
             var tmxDomain = "${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ''}";
+            var cookieExpiryMinutes = "${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieExpiry : ''}";
             var sessionID = "${sessionID}";
 
             if (sessionID) {
-                document.cookie = "tmxSessionID=" + sessionID + "; Path=/; domain=" + tmxDomain + "; Secure";
-                console.log("Cookie set: tmxSessionID =", sessionID, "Domain:", tmxDomain);
+                let formattedSessionID = sessionID.replace(/=*$/, ''); // Remove trailing '='
+                let date = new Date();
+                date.setTime(date.getTime() + (cookieExpiryMinutes * 60 * 1000)); // Set expiry to 30 minutes
+                let expires = "; Expires=" + date.toUTCString();
+
+                document.cookie = "tmxSessionID=" + formattedSessionID + expires + "; Path=/; domain=" + tmxDomain + "; Secure";
             }
 
             function tmx_profiling_complete(session_id) {
