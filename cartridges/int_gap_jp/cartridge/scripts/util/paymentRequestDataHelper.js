@@ -186,32 +186,6 @@ function getHeaders(header, order, paymentApiAttributes) {
     header.transaction_type = "AuthAndFraud";
     return header;
 }
-
-/**
- * Builds header object for payment API request body
- * @param {String} stateCode
- * @returns
- */
-function formatStateCode(stateCode) {
-    
-    //remove the hyphen if present
-    var initialStatecode = stateCode.replace(/-/g, "");
-    initialStatecode = initialStatecode.replace(/ー/g, "");
-    var doubleReg = /[\uFF10-\uFF19]/g;
-    initialStatecode = initialStatecode.replace(doubleReg, function(ch) {
-        return String.fromCharCode(ch.charCodeAt(0) - 65248);
-    });
-    //convert string to number
-    var nonFormatPostCode = parseInt(initialStatecode,10);
-    //convert integer to string to be formatted as required
-    var formatStateCode = nonFormatPostCode.toString();     
-    
-    // If not, format it correctly
-    return formatStateCode.replace(/^(\d{3})(\d{4})$/, "$1-$2");
-    
-
-}
-
 /**
  * Builds address object for payment API request bodynode -v
  * @param {dw.order.OrderAddress} apiAddress
@@ -229,7 +203,8 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     address.cityName = apiAddress.city;
     address.countryCode = apiAddress.countryCode.value;
     address.countyName = getCountryName(apiAddress.countryCode.value);
-    var formattedStateCode = formatStateCode(apiAddress.postalCode); 
+    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+    var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode); 
     address.postalCode = formattedStateCode;   
 
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
@@ -292,7 +267,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     address.city_name = apiAddress.city;
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
-    var formattedStateCode = formatStateCode(apiAddress.postalCode);  
+    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+    var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
     address.postal_code = formattedStateCode;     
     
     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
@@ -407,6 +383,5 @@ module.exports = {
     getProductBrand: getProductBrand,
     copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
     getPrefectureName: getPrefectureName,
-    validateApplePayAddress: validateApplePayAddress,
-    formatStateCode:formatStateCode
+    validateApplePayAddress: validateApplePayAddress
 };

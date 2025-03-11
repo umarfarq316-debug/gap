@@ -143,19 +143,28 @@ module.exports = {
      */
     getApplePayAddressObj: function (address) {
 
-        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var formattedStateCode = paymentRequestDataHelper.formatStateCode(address.postalCode);
+        var formattedStateCode = this.formatStateCode(address.postalCode);
         if (formattedStateCode) {
             Transaction.wrap(function () {
                 address.postalCode = formattedStateCode;                
             });
           
         } 
+        var formattedAddr1 = (address.address1)?this.formatApplePayAddress(address.address1): "";
+        var formattedAddr2 = (address.address2)?this.formatApplePayAddress(address.address2): "";
+        if (formattedAddr1 || formattedAddr2) {
+            Transaction.wrap(function () {
+                address.address1 = formattedAddr1;
+                address.address2 = formattedAddr2;                
+            });
+          
+        } 
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var prefName = paymentRequestDataHelper.getPrefectureName(formattedStateCode.substring(0,2));                    
         //address verfication call
         var paymentAddVerObj = {};
-        paymentAddVerObj.addressLine1 = address.address1 || "";
-        paymentAddVerObj.addressLine2 = address.address2 || "";        
+        paymentAddVerObj.addressLine1 = formattedAddr1;
+        paymentAddVerObj.addressLine2 = formattedAddr2;        
         paymentAddVerObj.cityName = address.city || ""; 
         paymentAddVerObj.countryCode = address.countryCode.value || "";        
         paymentAddVerObj.countyName = paymentRequestDataHelper.getCountryName(address.countryCode.value);
@@ -201,5 +210,52 @@ module.exports = {
         } catch (error) {
             applePayLogger.error("Create anonymous customer failed", error);
         }
+    },
+
+        /**
+     * Format the Apple pay Address for Double Byte numbers
+     * @param {String} stateCode
+     * @returns
+     */
+     formatApplePayAddress: function(appleAddress) {   
+        
+        appleAddress = appleAddress.replace(/ー/g, "-");
+        var doubleReg = /[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g;
+        return appleAddress.replace(doubleReg, function(ch) {
+            var charCode = ch.charCodeAt(0);
+            if (charCode >= 0xFF10 && charCode <= 0xFF19) { // Full-width digits
+              return String.fromCharCode(charCode - 0xFEE0);
+            } else if (charCode >= 0xFF21 && charCode <= 0xFF3A) { // Full-width uppercase letters
+              return String.fromCharCode(charCode - 0xFEE0);
+            } else if (charCode >= 0xFF41 && charCode <= 0xFF5A) { // Full-width lowercase letters
+              return String.fromCharCode(charCode - 0xFEE0);
+            }
+            return ch; // Return the original character if it's not a full-width character
+          });             
+
+    },
+
+    
+
+    /**
+     * Builds header object for payment API request body
+     * @param {String} stateCode
+     * @returns
+     */
+     formatStateCode: function(stateCode) {
+        
+        //remove the hyphen if present
+        var initialStatecode = stateCode.replace(/-/g, "");
+        initialStatecode = initialStatecode.replace(/ー/g, "");
+        initialStatecode = initialStatecode.replace(/－/g, "");
+        var doubleReg = /[\uFF10-\uFF19]/g;
+        var formattedStatecode = initialStatecode.replace(doubleReg, function(ch) {
+            return String.fromCharCode(ch.charCodeAt(0) - 65248);
+        });            
+        
+        // If not, format it correctly
+        return formattedStatecode.replace(/^(\d{3})(\d{4})$/, "$1-$2");        
+
     }
+
 };
