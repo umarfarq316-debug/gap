@@ -42,7 +42,6 @@ exports.createOrder = function (currentBasket, event) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     //DETOKENIZE THE APPLE
-    session.custom.applePaySessionReset = "";
     if (session.custom.applePaySession === "yes") {
         try {           
             //call apple wallet service
@@ -109,6 +108,9 @@ exports.createOrder = function (currentBasket, event) {
                     error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
                     applePayLogger.error("ApplePay payment processing declined {0}", error);
                 }
+                var Transaction = require("dw/system/Transaction");
+                var OrderMgr = require("dw/order/OrderMgr");
+                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                 var applePayHookResult = new ApplePayHookResult(error, null);
                 return applePayHookResult;
             }
@@ -143,8 +145,4 @@ exports.getRequest = function (basket, request) {
     var applePayHookResult = new ApplePayHookResult(
         new Status(Status.OK), null);
     return applePayHookResult;
-};
-
-exports.cancel = function (basket) {
-    session.custom.applePaySessionReset = "yes";   // eslint-disable-line
 };
