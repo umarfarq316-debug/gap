@@ -1522,13 +1522,12 @@ module.exports = function () {
     $(document).on("click", ".apple-pay-section", function () {
         $(document).trigger("utag:applePayProceedCheckout");
     });
-
-    $(document).on('ready', function(){
-        if ($("button.dw-apple-pay-button").length > 0) {
-            $(".apple-pay-section").show();  // Show button if it exists
-        } else {
-            $(".apple-pay-section").hide();
-        }
-    });
-    
 };
+
+$(document).on('ready', function(){
+    if ($("button.dw-apple-pay-button").length > 0) {
+        $(".apple-pay-section").show();  // Show button if it exists
+    } else {
+        $(".apple-pay-section").hide();
+    }
+});
