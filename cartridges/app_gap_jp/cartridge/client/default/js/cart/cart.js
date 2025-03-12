@@ -1535,7 +1535,7 @@ $(window).on('load', function() {
         }
     } else {
         $(".apple-pay-section").hide();
-        $(".disableapplepayinchrome").hide();
+        $(".disableapplepayinchrome").remove();
         $('.sticky-footer .proceed-checkout .showAppleDevice').removeClass("enalbeApple")
     }
 
