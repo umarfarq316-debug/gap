@@ -1541,8 +1541,10 @@ $(window).on('load', function() {
 
     var cookieValue = getCookie("showApplePay"); 
 
-    if($('.enable-applepay').val() == 'true' || cookieValue == "true" ) { 
+    if($('.enable-applepay').text() == 'true' || cookieValue == 'true' ) { 
         $(".apple-pay-section").show(); 
+    } else {
+        $(".apple-pay-section").hide(); 
     }
 
 });
