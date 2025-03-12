@@ -42,6 +42,7 @@ exports.createOrder = function (currentBasket, event) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     //DETOKENIZE THE APPLE
+    session.custom.applePaySessionReset = "";
     if (session.custom.applePaySession === "yes") {
         try {           
             //call apple wallet service
@@ -145,4 +146,8 @@ exports.getRequest = function (basket, request) {
     var applePayHookResult = new ApplePayHookResult(
         new Status(Status.OK), null);
     return applePayHookResult;
+};
+
+exports.cancel = function (basket) {
+    session.custom.applePaySessionReset = "yes";   // eslint-disable-line
 };
