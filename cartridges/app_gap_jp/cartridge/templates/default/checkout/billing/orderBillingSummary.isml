@@ -6,7 +6,7 @@
             <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
         </span>
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
-        <isif condition="${true}">
+        <isif condition="${pdict.paymentMode === 'APPLE_PAY'}">
             <div class="confirm-msg-conent-asset mt-2">
                 <isif condition="${brandHelper.isGAPBrand()}">
                     <iscontentasset  aid="${brandHelper.getContentId('order_payment_message_gap')}" />
