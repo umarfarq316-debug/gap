@@ -1529,5 +1529,22 @@ $(window).on('load', function() {
         $(".apple-pay-section").show();  // Show button if it exists
     } else {
         $(".apple-pay-section").hide();
+        $(".disableapplepayinchrome").hide();
+        $('.sticky-footer .proceed-checkout .showAppleDevice').removeClass("enalbeApple")
     }
+
+    //  this code is for browser cookie showApplePay
+    function getCookie(name) {
+        var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? match[2] : null;
+    }
+
+    var cookieValue = getCookie("showApplePay"); 
+
+    if($('.enable-applepay').val() == 'true' || cookieValue === "true" ) { 
+        $(".apple-pay-section").show(); 
+    } else { 
+        $(".apple-pay-section").hide(); 
+    }
+
 });
