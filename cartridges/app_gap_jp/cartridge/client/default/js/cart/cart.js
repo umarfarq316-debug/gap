@@ -1543,8 +1543,6 @@ $(window).on('load', function() {
 
     if($('.enable-applepay').val() == 'true' || cookieValue == "true" ) { 
         $(".apple-pay-section").show(); 
-    } else { 
-        $(".apple-pay-section").hide(); 
     }
 
 });
