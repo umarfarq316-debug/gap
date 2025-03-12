@@ -220,6 +220,8 @@ module.exports = {
      formatApplePayAddress: function(appleAddress) {   
         
         appleAddress = appleAddress.replace(/ー/g, "-");
+        appleAddress = appleAddress.replace(/－/g, "-");
+        appleAddress = appleAddress.replace(/−/g, "-");
         var doubleReg = /[\uFF10-\uFF19\uFF21-\uFF3A\uFF41-\uFF5A]/g;
         return appleAddress.replace(doubleReg, function(ch) {
             var charCode = ch.charCodeAt(0);
@@ -248,6 +250,7 @@ module.exports = {
         var initialStatecode = stateCode.replace(/-/g, "");
         initialStatecode = initialStatecode.replace(/ー/g, "");
         initialStatecode = initialStatecode.replace(/－/g, "");
+        initialStatecode = initialStatecode.replace(/−/g, "");
         var doubleReg = /[\uFF10-\uFF19]/g;
         var formattedStatecode = initialStatecode.replace(doubleReg, function(ch) {
             return String.fromCharCode(ch.charCodeAt(0) - 65248);
