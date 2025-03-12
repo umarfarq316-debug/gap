@@ -1525,8 +1525,14 @@ module.exports = function () {
 };
 
 $(window).on('load', function() {
+    var cookieValue = getCookie("showApplePay"); 
     if ($("button.dw-apple-pay-button").length > 0) {
         $(".apple-pay-section").show();  // Show button if it exists
+        if($('.enable-applepay').text() == 'true' || cookieValue == 'true' ) { 
+            $(".apple-pay-section").show(); 
+        } else {
+            $(".apple-pay-section").hide(); 
+        }
     } else {
         $(".apple-pay-section").hide();
         $(".disableapplepayinchrome").hide();
@@ -1539,15 +1545,5 @@ $(window).on('load', function() {
         return match ? match[2] : null;
     }
 
-    var cookieValue = getCookie("showApplePay"); 
-    var isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-    if (isMac) {
-        if($('.enable-applepay').text() == 'true' || cookieValue == 'true' ) { 
-            $(".apple-pay-section").show(); 
-        } else {
-            $(".apple-pay-section").hide(); 
-        }
-    }
-    
 
 });
