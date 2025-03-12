@@ -1540,11 +1540,14 @@ $(window).on('load', function() {
     }
 
     var cookieValue = getCookie("showApplePay"); 
-
-    if($('.enable-applepay').text() == 'true' || cookieValue == 'true' ) { 
-        $(".apple-pay-section").show(); 
-    } else {
-        $(".apple-pay-section").hide(); 
+    var isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    if (isMac) {
+        if($('.enable-applepay').text() == 'true' || cookieValue == 'true' ) { 
+            $(".apple-pay-section").show(); 
+        } else {
+            $(".apple-pay-section").hide(); 
+        }
     }
+    
 
 });
