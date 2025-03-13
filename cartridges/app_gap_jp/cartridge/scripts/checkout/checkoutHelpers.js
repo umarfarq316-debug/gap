@@ -28,7 +28,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
     if (addSyntheticHeader) {
-        var user_agent = req.httpHeaders["user-agent"];
+        var user_agent = req.httpHeaders ? req.httpHeaders["user-agent"] : "";
         var user_agent_name = preferences.getValue("user_agent_name");
         Transaction.wrap(function () {
             if (user_agent === user_agent_name) { 
