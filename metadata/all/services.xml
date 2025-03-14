@@ -93,13 +93,13 @@
     </service-credential>
 
     <service-credential service-credential-id="gaptech.order.history.post.credentials">
-        <url>https://stage.api.gap.com/commerce/orders-lifecycle/olga/olga-aggregation-service/graphql</url>
+        <url>https://stage.api.gap.com/commerce_orders/graphql</url>
         <user-id/>
         <password/>
     </service-credential>
 
     <service-credential service-credential-id="gaptech.order.details.post.credential">
-        <url>https://stage.api.gap.com/commerce/orders-lifecycle/olga/olga-aggregation-service/graphql</url>
+        <url>https://stage.api.gap.com/commerce_orders/graphql</url>
         <user-id/>
         <password/>
     </service-credential>
@@ -168,12 +168,6 @@
         <url>https://stage.api.gap.com</url>
         <user-id/>
         <password />
-    </service-credential>
-
-    <service-credential service-credential-id="geptech.llsi.session.credential">
-        <url>https://stage.api.gap.com/llsi_sessions/v1</url>
-        <user-id/>
-        <password/>
     </service-credential>
 
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
@@ -530,16 +524,6 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.store.inventory.https.get.profile">
-        <timeout-millis>5000</timeout-millis>
-        <rate-limit-enabled>false</rate-limit-enabled>
-        <rate-limit-calls>0</rate-limit-calls>
-        <rate-limit-millis>0</rate-limit-millis>
-        <cb-enabled>true</cb-enabled>
-        <cb-calls>10</cb-calls>
-        <cb-millis>20000</cb-millis>
-    </service-profile>
-
-    <service-profile service-profile-id="geptech.llsi.session.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -955,15 +939,31 @@
         <credential-id>gaptech.store.inventory.credential</credential-id>
     </service>
 
-    <service service-id="gaptech.llsi.session.post">
+    <service-credential service-credential-id="gaptech.applepay.decrypt.credentials">
+        <url>https://stage.api.gap.com/apple_wallet_payments/v2/tokens</url>
+        <user-id>testgap10@gmail.com</user-id>
+        <password encrypted="true" encryption-type="common.export">NyylXdSCoBCvIEJvJcsRlQE78xTAK0ezzW3H9V7IMWNx0hz2TGW5UgBgcN64p8T4</password>
+    </service-credential>
+
+    <service-profile service-profile-id="gaptech.applepay.decrypt.profile">
+        <timeout-millis>3000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="gaptech.applepay.decrypt.token">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
-        <log-prefix>geptech-llsi-session</log-prefix>
+        <log-prefix>decryptTokenAP</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>geptech.llsi.session.post.profile</profile-id>
-        <credential-id>geptech.llsi.session.credential</credential-id>
+        <profile-id>gaptech.applepay.decrypt.profile</profile-id>
+        <credential-id>gaptech.applepay.decrypt.credentials</credential-id>
     </service>
 
 </services>
