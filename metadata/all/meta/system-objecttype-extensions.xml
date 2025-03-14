@@ -6319,6 +6319,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="cookieDomain">
+                <display-name xml:lang="x-default">cookie Domain</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>.gap.co.jp</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="countryCode">
                 <display-name xml:lang="x-default">Default Country Code</display-name>
                 <description xml:lang="x-default">Default country code for store searches</description>
@@ -7574,6 +7582,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+             <attribute-definition attribute-id="tmsCookieExpiry">
+                <display-name xml:lang="x-default">Tms Cookie Expiry</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>30</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="trustKey">
                 <display-name xml:lang="x-default">trustKey - NewRelic</display-name>
                 <type>string</type>
@@ -7692,6 +7707,7 @@
                 <attribute attribute-id="mLinkTracking"/>
                 <attribute attribute-id="omsShipmentPreferences"/>
                 <attribute attribute-id="enableApplePay"/>
+                <attribute attribute-id="cookieDomain"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
@@ -7899,6 +7915,7 @@
                 <attribute attribute-id="enableThreatMatrix"/>
                 <attribute attribute-id="threatMatrixOrgId"/>
                 <attribute attribute-id="onlineMertixPrefix"/>
+                <attribute attribute-id="tmsCookieExpiry"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
