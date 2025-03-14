@@ -686,7 +686,7 @@ function buildDataLayer(httpParameterMap) {
             dl.order_gross_merchandise = order.getMerchandizeTotalGrossPrice().value;
 
             if (httpParameterMap.paymenttype) {
-                if (httpParameterMap.paymenttype !== "dw_apple_pay") {
+                if (httpParameterMap.paymenttype.value !== "dw_apple_pay") {
                     dl.order_payment_type = "GapCard:" + httpParameterMap.paymenttype;
                 } else {
                     var BrandHelper = require("*/cartridge/scripts/helpers/brand");
