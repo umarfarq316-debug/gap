@@ -686,9 +686,36 @@ function buildDataLayer(httpParameterMap) {
             dl.order_gross_merchandise = order.getMerchandizeTotalGrossPrice().value;
 
             if (httpParameterMap.paymenttype) {
-                dl.order_payment_type = "GapCard:" + httpParameterMap.paymenttype;
+                if (httpParameterMap.paymenttype !== "dw_apple_pay") {
+                    dl.order_payment_type = "GapCard:" + httpParameterMap.paymenttype;
+                } else {
+                    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+                    var activeBrand = BrandHelper.getActiveBrandId();
+                    var cardType = "Unknown";           
+                    if (order.paymentInstruments && order.paymentInstruments.length > 0 && order.paymentInstruments[0].creditCardType) {
+                        cardType = order.paymentInstruments[0].creditCardType;
+                    }            
+                    var cardTypeMappingPref = preferences.getValue("cardTypeMap");
+                    var cardTypeMapping = {};
+                    if (cardTypeMappingPref) {
+                        try {
+                            cardTypeMapping = JSON.parse(cardTypeMappingPref);
+                        } catch (e) {
+                            cardTypeMapping = {};
+                        }
+                    }
+                    var formattedCardType = cardTypeMapping[cardType] || cardType;
+                    var brand = "";
+                    if (formattedCardType === "MasterCard") {
+                        if (activeBrand === "gap") {
+                            brand = "Gap";
+                        } else {
+                            brand = "Banana Republic";
+                        }
+                    }
+                    dl.order_payment_type = formattedCardType + (brand ? (":" + brand) : "") + ":ApplePay";
+                }
             }
-
             dl.product_markdown_amount = [];
             dl.product_gross_merchandise = [];
             var orderLevelDiscounts = getOrderLevelDiscounts(order);
