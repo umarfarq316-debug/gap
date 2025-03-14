@@ -1533,9 +1533,10 @@ $(window).on('load', function() {
         } else {
             $(".apple-pay-section").hide(); 
         }
+        $(".proceed-checkout").addClass('applePay-rendered');
     } else {
         $(".apple-pay-section").hide();
-        $(".disableapplepayinchrome").remove();
+        $(".disableapplepayinchrome").hide();
         $('.sticky-footer .proceed-checkout .showAppleDevice').removeClass("enalbeApple")
     }
 

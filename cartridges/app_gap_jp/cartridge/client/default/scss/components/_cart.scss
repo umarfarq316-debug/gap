@@ -1571,6 +1571,11 @@
     .disableapplepayinchrome {
         display: block !important;
     }
+    .applePay-rendered {
+        .disableapplepayinchrome {
+            width: 50%;
+        }
+    }
 }
 
 .showAppleDevice.enalbeApple {

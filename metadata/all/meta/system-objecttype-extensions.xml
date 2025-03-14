@@ -7549,6 +7549,17 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="cardTypeMap">
+                <display-name xml:lang="x-default">CardTypeMap</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>{
+                                    "Master": "MasterCard",
+                                    "Amex": "American Express"   
+                                }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="dnssConsentKeyAlias">
                 <display-name xml:lang="x-default">dnssConsentKeyAlias</display-name>
                 <type>string</type>
@@ -7892,6 +7903,10 @@
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
+            </attribute-group>
+            <attribute-group group-id="Card Type Mapping">
+                <display-name xml:lang="x-default">Card Type Mapping</display-name>
+                <attribute attribute-id="cardTypeMap"/>
             </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
