@@ -187,6 +187,8 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     var Logger = require("dw/system/Logger").getLogger("CustomerProfile", "OAuth");
     var oAuthRedirectEndpoints = require("*/cartridge/config/oAuthRenentryRedirectEndpoints");
     var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+    var auth = require("*/cartridge/scripts/login/auth");
+    var LLSILogger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
 
     // script modules
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
@@ -206,6 +208,15 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
     try {
         // final OAuth call, this internally calls the token and profile API to get the access token and customer profile.
         var finalizeOAuthLoginResult = AuthHelper.finalizeOAuthLogin(oauthProvider);
+        var user_Type = JSONHelper.parse(session.privacy.auth);
+        if (user_Type.userType2 && user_Type.userType2 === "challenged" && user_Type.piSriValue) {
+            var piSriValue = user_Type.piSriValue;
+            var revokeResponse = auth.revokeLLSISession(piSriValue);
+            if (revokeResponse.error) {
+                // Log the error
+                LLSILogger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+            }
+        }
         var enableDNSSConentObject = preferenceHelper.getValue("enableDNSSConentObject");
         var ConsentDataObj = {};
         if (finalizeOAuthLoginResult) {
@@ -477,9 +488,33 @@ server.replace("Logout", function (req, res, next) {
     var CustomerMgr = require("dw/customer/CustomerMgr");
     var auth = require("*/cartridge/scripts/login/auth");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var Logger = require("dw/system/Logger").getLogger("LLSISession", "OAuth");
+    var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
+    var Site = require("dw/system/Site");
 
+    var pi_Sri = JSONHelper.parse(session.privacy.auth); 
+    if (!empty(pi_Sri)) {
+        var piSriValue = pi_Sri.piSriValue;
+        var revokeResponse = auth.revokeLLSISession(piSriValue);
+        if (revokeResponse.error) {
+            // Log the error
+            Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+        }
+    } else {
+        Logger.error("pi_Sri missing");
+    }
     //Post request is send to invalidate/expire the access token
     auth.revokeAccessToken();
+    
+    var cookie = cookieUtil.getCookie("tmxSessionID");
+    if (cookie) {
+        var cookieDomain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
+        var path = cookie.path ? cookie.path : "/";
+        var domain = cookie.domain ? cookie.domain : cookieDomain;
+        cookieUtil.deleteCookie(cookie, path, domain);
+    }
+   
     CustomerMgr.logoutCustomer(false);
 
     res.redirect(brandHelper.getBrandSpecificURL("Home-Show"));

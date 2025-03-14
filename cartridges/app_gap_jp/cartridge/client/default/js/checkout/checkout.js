@@ -84,43 +84,7 @@ var address = require("../components/address");
             );
             // Load EFO script(auto address population) based on current checkout step
             address.loadEFOScripts(checkoutStages[currentStage]);
-        }
-
-        function updateThreatMatrix() {
-            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
-            if (isThreatMatrixEnabled == "true") {
-                var url = $("#ifrCurrPageIdbilling").data("src");
-                var currStage = window.location.search;
-                if (currStage.length && currStage.indexOf("stage") >= 0) {
-                    currStage = window.location.search.split("=")[1];
-                }                            
-                url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-                var threatscriptElement = document.createElement("script");
-                threatscriptElement.type = "application/javascript";
-                threatscriptElement.src = url;
-                threatscriptElement.id = "threatscript";
-                document.head.appendChild(threatscriptElement);
-            }
-        }
-
-        function updateThreatMatrixIframe() {
-            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
-            if (isThreatMatrixEnabled == "true") {
-                var url = $("#ifrCurrPageIdbilling").data("src");
-                var currStage = window.location.search;
-                if (currStage.length && currStage.indexOf("stage") >= 0) {
-                    currStage = window.location.search.split("=")[1];
-                }                            
-                url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-                $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
-                $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
-            }
-        }
-
-        function removeThreatMatrix() {
-            $("#threatscript").remove();
-            $(".iframe-update").children().remove();
-        }
+        }        
 
         function addRemoveStickyHeader(currentStage) {
             if (currentStage=="3") {
@@ -330,9 +294,7 @@ var address = require("../components/address");
                                 // re-init the credit card validation handler
                                 billingHelpers.handleCreditCardNumber();
 
-                                toolTip.tooltipFunctionality();
-                                updateThreatMatrix();
-                                updateThreatMatrixIframe();
+                                toolTip.tooltipFunctionality();                                
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -492,8 +454,7 @@ var address = require("../components/address");
 
                                     scrollAnimate();
                                     defer.resolve(data);
-                                }
-                                removeThreatMatrix();
+                                }                               
                             },
                             error: function (err) {
                                 // enable the next:Place Order button here
@@ -661,9 +622,7 @@ var address = require("../components/address");
                 // Handle Edit buttons on shipping and payment summary cards
                 //
                 $(".customer-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("customer");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("customer");                    
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
@@ -718,15 +677,12 @@ var address = require("../components/address");
                                 }
                             }
                         });
-                    }
-                    removeThreatMatrix();
+                    }                    
                     members.gotoStage("shipping");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("payment");                    
                 });
 
                 //
@@ -839,11 +795,7 @@ var address = require("../components/address");
                 if (members.currentStage > 0) {
                     // move state back
                     members.currentStage--;
-                    updateUrl(members.currentStage);
-
-                    if (checkoutStages[members.currentStage] === "shipping") {
-                        removeThreatMatrix();
-                    }
+                    updateUrl(members.currentStage);           
 
                     if (checkoutStages[members.currentStage] === "shipping" && $(".shipping-address-block") && !$(".shipping-address-block").hasClass("d-none")) {
                         $(".js-address-validate").removeClass("d-none");
