@@ -155,6 +155,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var Logger = require("dw/system/Logger");
 
+    session.custom.applePaySession = "no";
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
     if (!currentBasket) {

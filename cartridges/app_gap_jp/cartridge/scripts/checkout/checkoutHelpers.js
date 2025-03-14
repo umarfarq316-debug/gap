@@ -23,12 +23,12 @@ var JSONHelper = require("*/cartridge/scripts/helpers/json");
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber) {
+function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
     if (addSyntheticHeader) {
-        var user_agent = req.httpHeaders["user-agent"];
+        var user_agent = req.httpHeaders ? req.httpHeaders["user-agent"] : "";
         var user_agent_name = preferences.getValue("user_agent_name");
         Transaction.wrap(function () {
             if (user_agent === user_agent_name) { 
@@ -70,7 +70,9 @@ function handlePayments(req, order, orderNumber) {
                             "Authorize",
                             orderNumber,
                             paymentInstrument,
-                            paymentProcessor
+                            paymentProcessor,
+                            authApplePayInfo,
+                            basket
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -83,6 +85,7 @@ function handlePayments(req, order, orderNumber) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         result.error = true;
                         result.rescode = authorizationResult.rescode;
+                        result.errorCode = authorizationResult.errorCode;
                         break;
                     }
                 }
@@ -348,7 +351,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        var result = submitOrder(order);
+        result = submitOrder(order);
     }
 
     return result;
