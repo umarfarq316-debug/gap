@@ -714,7 +714,7 @@ OrderManager.prototype = {
             if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                 ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
             } else {
-                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray() ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
             }
 
             for (var currentPaymentInstrument of ccPaymentInstruments) {
@@ -748,47 +748,57 @@ OrderManager.prototype = {
                     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay ? paymentGatewayResponse.auth_response.authorizations.apple_pay : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     }
                     var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
                         ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                    var Transaction;
                     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-                        var Transaction = {
+                        Transaction = {
                             id : transactionGuid,
                             status : paymentAuthorization.details.response_code
                         };
                         transactions.push(Transaction);
                         paymentInfo.transactions = transactions;
                     } else {
-                        var requestedAmount = paymentTransaction.amount.value;
-                        // payment card/payment instrument details
-                        var creditcard = {
-                            cardIdentifier: paymentAuthorization.payment_identifier,
-                            cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
-                            cardHolderName: currentPaymentInstrument.creditCardHolder,
-                            expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                            expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                            cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                            paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                            creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
-                        };
-    
-                        creditcards.push(creditcard);
-    
-                        if (!empty(transactionGuid)) {
-                            var transaction = {};
-                            transaction.id = transactionGuid;
-                            transaction.status = paymentStatus;
-    
-                            transactions.push(transaction);
-                        }
-                        paymentInfo.creditCards = creditcards;
-            
-                        // paymemnt transactions info
-                        if (transactions.length > 0) {
+                        if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
+                            Transaction = {
+                                id : transactionGuid,
+                                status : paymentAuthorization.details.response_code
+                            };
+                            transactions.push(Transaction);
                             paymentInfo.transactions = transactions;
+                        } else {
+                            var requestedAmount = paymentTransaction.amount.value;
+                            // payment card/payment instrument details
+                            var creditcard = {
+                                cardIdentifier: paymentAuthorization.payment_identifier,
+                                cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
+                                cardHolderName: currentPaymentInstrument.creditCardHolder,
+                                expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                                expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                                cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                                displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                                paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
+                                creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
+                            };
+        
+                            creditcards.push(creditcard);
+        
+                            if (!empty(transactionGuid)) {
+                                var transaction = {};
+                                transaction.id = transactionGuid;
+                                transaction.status = paymentStatus;
+        
+                                transactions.push(transaction);
+                            }
+                            paymentInfo.creditCards = creditcards;
+                
+                            // paymemnt transactions info
+                            if (transactions.length > 0) {
+                                paymentInfo.transactions = transactions;
+                            }
                         }
                     }
                 }
