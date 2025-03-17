@@ -1274,6 +1274,12 @@ button.js-attribute-selector.longTextJS {
     .img-wrap {
         position: relative;
     }
+    .item.OOS {
+        position: relative;
+    }
+    .OOS .soldout-plp {
+        display: flex;
+    }
     .prod-image.carousel-item.OOS {
         .soldout-plp {
             display: flex;
