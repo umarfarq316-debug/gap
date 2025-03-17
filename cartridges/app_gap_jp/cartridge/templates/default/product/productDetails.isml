@@ -413,6 +413,7 @@
                             <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
                         </div>
                     <iselse>
+                        <isslot id="product-content-br" context="global" description="BR Staff Styling (Gaiax)" />
                         <isslot id="product-recommendations-recently-viewed-br" context="global" description="Recently viewed products for BR PDP" context-object="${pdict.product.raw}" />
                         <isinclude template="product/sfccProdRecommendations"/>
                         <div class="sfcc-recom-prods">
