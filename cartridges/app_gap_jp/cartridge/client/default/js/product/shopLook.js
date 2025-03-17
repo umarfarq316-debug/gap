@@ -71,11 +71,13 @@ function checkUnselectableButtons() {
             $(".showerrorbtn").removeClass("d-none");
             $(".quantity-cart-wrap").addClass("d-none");
             $(".view-prod-details").addClass("d-none");
+            $(".js-carousel-init .item").addClass("OOS");
         } else {
             $(".showerrorbtn").addClass("d-none");
             $(".nonooserrormsg").addClass("d-none");
             $(".quantity-cart-wrap").removeClass("d-none");
             $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
         }
     });
 }
@@ -208,6 +210,11 @@ module.exports = {
         $('body').on('click', '.btn-closed-modal', function () {
             $('body').removeClass('removeFstModal');
             $('#shopLookModal').addClass('modal fade');
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
         });
         $('body').on('click', '.continue-shopping', function () {
             $('body').removeClass('removeFstModal');

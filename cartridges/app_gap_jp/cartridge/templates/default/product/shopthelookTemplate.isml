@@ -52,7 +52,7 @@
             </div>
             <!-- Product Name and Number -->
              <div class="col-md-5 product-details-block">
-                        <div class="full-product-details @11@${isInStock}">
+                        <div class="full-product-details instockvalue ${isInStock}">
                             <div class="product-name-container ${IsGAPBrand ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
                                     <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
