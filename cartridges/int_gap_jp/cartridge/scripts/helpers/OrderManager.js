@@ -711,10 +711,11 @@ OrderManager.prototype = {
             // var currentBasket = BasketMgr.createBasketFromOrder(this.dwOrder);
             // var orderrr = this.dwOrder;
             var ccPaymentInstruments;
+            var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
             if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
+                ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray() ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
             }
 
             for (var currentPaymentInstrument of ccPaymentInstruments) {
