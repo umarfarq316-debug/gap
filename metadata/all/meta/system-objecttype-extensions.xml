@@ -7582,6 +7582,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="showMyDeviceCheckbox">
+                <display-name xml:lang="x-default">Show My Device Checkbox</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
              <attribute-definition attribute-id="tmsCookieExpiry">
                 <display-name xml:lang="x-default">Tms Cookie Expiry</display-name>
                 <type>double</type>
@@ -8006,13 +8012,6 @@
                 <localizable-flag>false</localizable-flag>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="showMyDeviceCheckbox">
-                <display-name xml:lang="x-default">Show My Device Checkbox</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>Yes</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="ctaAsLink">
                 <display-name xml:lang="x-default">Display CTA as a link</display-name>
