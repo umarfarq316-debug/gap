@@ -43,6 +43,9 @@ module.exports = {
             if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 lineItem.label = Resource.msg("cart.applepay.merchandise", "cart", null);
                 amount = parseInt(basket.adjustedMerchandizeTotalGrossPrice.value - basket.adjustedMerchandizeTotalTax.value);
+                if (parseInt(lineItem.amount) == 0) {
+                    lineItem.amount = JSON.stringify(amount);
+                }
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
                 lineItem.label = Resource.msg("cart.applepay.tax", "cart", null);
                 lineItem.amount = JSON.stringify(basket.adjustedMerchandizeTotalTax.value);
@@ -66,7 +69,7 @@ module.exports = {
         return request;
     },
     recalculateApplePayTotals: function (basket, totalObj, request) {
-        var amount, tax, standardShipping, total;
+        var amount, tax = 0, standardShipping, total;
         request.forEach(function (lineItem) {
             if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
                 amount = parseInt(lineItem.amount);
