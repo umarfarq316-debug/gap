@@ -141,6 +141,9 @@ server.replace(
 server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent, function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    var showMyDeviceCheckboxEnable = preferences.getValue("showMyDeviceCheckbox");
+    
     var oauthProvider = req.querystring.oauthProvider;
 
     if (!empty(oauthProvider)) {
@@ -149,8 +152,9 @@ server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent
 
         if (result) { // checks if external login iframe url available and renders iframe.
             var activeBrandID = brandHelper.getActiveBrandId() || Resource.msg("global.brand.gap", "common", null);
+            var checkBoxEnable = showMyDeviceCheckboxEnable === true ? "&llsi = on" : "";
 
-            result.location = result.location + "&brand=" + activeBrandID;
+            result.location = result.location + "&brand=" + activeBrandID + checkBoxEnable;
 
             res.redirect(result.location);
 
