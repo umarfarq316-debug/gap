@@ -170,6 +170,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="blackboxdeviceid">
+                <display-name xml:lang="x-default">Black Box Device Id</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Status">
@@ -6415,6 +6421,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="enableApplePay">
+                <display-name xml:lang="x-default">Enable apple pay</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
                 <type>boolean</type>
@@ -7402,6 +7415,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="omsShipmentPreferences">
+                <display-name xml:lang="x-default">omsShipmentPreferences</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="OrderTypeList">
                 <display-name xml:lang="x-default">Order History Type List</display-name>
                 <type>string</type>
@@ -7538,6 +7557,17 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="cardTypeMap">
+                <display-name xml:lang="x-default">CardTypeMap</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>{
+                                    "Master": "MasterCard",
+                                    "Amex": "American Express"   
+                                }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="dnssConsentKeyAlias">
                 <display-name xml:lang="x-default">dnssConsentKeyAlias</display-name>
                 <type>string</type>
@@ -7558,7 +7588,7 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="tmsCookieExpiry">
+             <attribute-definition attribute-id="tmsCookieExpiry">
                 <display-name xml:lang="x-default">Tms Cookie Expiry</display-name>
                 <type>double</type>
                 <mandatory-flag>false</mandatory-flag>
@@ -7681,6 +7711,8 @@
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
+                <attribute attribute-id="omsShipmentPreferences"/>
+                <attribute attribute-id="enableApplePay"/>
                 <attribute attribute-id="cookieDomain"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
@@ -7895,6 +7927,10 @@
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
+            </attribute-group>
+            <attribute-group group-id="Card Type Mapping">
+                <display-name xml:lang="x-default">Card Type Mapping</display-name>
+                <attribute attribute-id="cardTypeMap"/>
             </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
