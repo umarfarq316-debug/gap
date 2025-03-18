@@ -7557,7 +7557,6 @@
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
-                <default-value>Yes</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="tmsCookieExpiry">
                 <display-name xml:lang="x-default">Tms Cookie Expiry</display-name>
