@@ -152,7 +152,7 @@ server.get("OAuthLoginInclude", server.middleware.https, consentTracking.consent
 
         if (result) { // checks if external login iframe url available and renders iframe.
             var activeBrandID = brandHelper.getActiveBrandId() || Resource.msg("global.brand.gap", "common", null);
-            var checkBoxEnable = showMyDeviceCheckboxEnable === true ? "&llsi = on" : "";
+            var checkBoxEnable = showMyDeviceCheckboxEnable === true ? "&llsi=on" : "";
 
             result.location = result.location + "&brand=" + activeBrandID + checkBoxEnable;
 
