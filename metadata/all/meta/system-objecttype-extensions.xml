@@ -6427,6 +6427,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="enable3DSFeature">
+                <display-name xml:lang="x-default">Enable_3DS_Feature</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
                 <type>boolean</type>
@@ -7680,6 +7686,7 @@
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
+                <attribute attribute-id="enable3DSFeature"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
