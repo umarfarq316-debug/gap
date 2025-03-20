@@ -584,6 +584,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
+            Logger.error("auth status for order : " + order.orderNo + " authStatus: " + rescode);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
@@ -592,6 +593,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
+            Logger.error("auth status for order : " + order.orderNo + " authStatus: " + rescode);
             if (rescode !== 400) {
                 error = false;
             }
@@ -603,6 +605,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             };  
             //let the order get placed. Do not throw error
         } else if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && ccAuthFraudResponse.auth_response.result && ccAuthFraudResponse.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            Logger.error("3DS auth status for order : " + order.orderNo + " authStatus: " + ccAuthFraudResponse.auth_response.authorizations.credit_cards[0].status + " threedsStatus: " + ccAuthFraudResponse.auth_response.authorizations.credit_cards[0].details.response_code);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
@@ -648,9 +651,11 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
                 };
             } else {
                 fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-                setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
-                //set fraud status code
-                setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
+                if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && !("three_ds_response" in ccAuthFraudResponse.auth_response)) {
+                    setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
+                    //set fraud status code
+                    setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
+                }
                 return {
                     error: false,
                     ccAuthFraudResponse: ccAuthFraudResponse
@@ -701,6 +706,7 @@ function handle3dsPayment(order, cres) {
         if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
+            Logger.error("auth status for order : " + order.orderNo + " authStatus: " + rescode);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
@@ -709,6 +715,7 @@ function handle3dsPayment(order, cres) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
+            Logger.error("auth status for order : " + order.orderNo + " authStatus: " + rescode);
             if (rescode !== 400) {
                 error = false;
             }
@@ -720,6 +727,7 @@ function handle3dsPayment(order, cres) {
             };  
             //let the order get placed. Do not throw error
         } else if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && ccAuthFraudResponse.auth_response.result && ccAuthFraudResponse.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            Logger.error("3DS auth status for order : " + order.orderNo + " authStatus: " + ccAuthFraudResponse.auth_response.authorizations.credit_cards[0].status + " threedsStatus: " + ccAuthFraudResponse.auth_response.authorizations.credit_cards[0].details.response_code);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)

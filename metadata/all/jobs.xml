@@ -1074,6 +1074,43 @@
         </triggers>
     </job>
 
+        <job job-id="FailOrder">
+        <description>FailOrder</description>
+        <parameters/>
+        <split sequential="false">
+            <contexts template-ref="template_135">
+                <all-storefront-sites/>
+            </contexts>
+            <flow-template template-id="template_135">
+                <step step-id="FailOrder" type="custom.FailOrder" enforce-restart="false">
+                    <description>FailOrder</description>
+                    <parameters>
+                        <parameter name="hours">24</parameter>
+                    </parameters>
+                </step>
+            </flow-template>
+        </split>
+        <rules/>
+        <triggers>
+            <run-recurring enabled="true">
+                <recurrence>
+                    <date-from>2025-02-24Z</date-from>
+                    <start-time>02:34:00.000Z</start-time>
+                    <interval>1d</interval>
+                    <day-of-week>
+                        <weekday>Monday</weekday>
+                        <weekday>Tuesday</weekday>
+                        <weekday>Wednesday</weekday>
+                        <weekday>Thursday</weekday>
+                        <weekday>Friday</weekday>
+                        <weekday>Saturday</weekday>
+                        <weekday>Sunday</weekday>
+                    </day-of-week>
+                </recurrence>
+            </run-recurring>
+        </triggers>
+    </job>
+
     <job job-id="EXPORT_CRM_COUPONS" priority="0">
         <description/>
         <parameters/>

@@ -350,7 +350,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
                 var dataObj = { 
                     threeDSServerTransID : fingerprintres.threeDSServerTransID,
-                    threeDSMethodNotificationURL : preferences.getValue("threeDSMethodNotificationURL") + "?orderNo=" + order.orderNo,
+                    threeDSMethodNotificationURL : preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo,
                     threeDSMethodUrl: fingerprintres.threeDSMethodUrl
                 };
             } else if (postAuthCustomizations.paymentResponse.rescode == "ChallengeShopper") {
@@ -371,7 +371,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
                 actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
                 rescode: postAuthCustomizations.paymentResponse.rescode,
                 threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "cres", encodedJSON, "orderNo", order.orderNo).toString(),
-                threeDSMethodNotificationURL: preferences.getValue("threeDSMethodNotificationURL") + "?orderNo=" + order.orderNo +"&threeDSMethodData=" + encodedJSON
+                threeDSMethodNotificationURL: preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo +"&threeDSMethodData=" + encodedJSON
             });
             return next();
         }
@@ -478,11 +478,11 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  */
 server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
-    var identifyStartTime = cookieUtils.getCookie("identifyStartTime");
+    var identifyStartTime = session.privacy.identifyTimeStamp ? Number(session.privacy.identifyTimeStamp): null;
     var decodedthreeDSMethodData, threeDSMethodData;
     
     if (identifyStartTime) {
-        var elapsedTime = Date.now() - parseInt(identifyStartTime.value);
+        var elapsedTime = Date.now() - identifyStartTime;
         
         // Handle if more than 10 seconds passed
         if (elapsedTime > 10000) {
@@ -560,6 +560,29 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
 });
 
 /**
+ * CheckoutServices-SetCookie : The CheckoutServices-SetCookie endpoint Handles the setting cookie value
+ * @name Base/CheckoutServices-SetCookie
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.get(    
+    "SetCookie",
+    server.middleware.https,
+    function (req, res, next) {
+        if (!empty(req.querystring.identifyTimeStamp)) {
+            req.session.privacyCache.set("identifyTimeStamp", req.querystring.identifyTimeStamp);
+        } else if (!empty(req.querystring.challengeTimeStamp)) {
+            req.session.privacyCache.set("challengeTimeStamp", req.querystring.challengeTimeStamp);
+        } 
+        res.json({success : true});
+        return next();
+    }
+);
+
+/**
  * CheckoutServices-ThreeDSNotification : The CheckoutServices-ThreeDSNotification endpoint Handles the Challenge response
  * @name Base/CheckoutServices-ThreeDSNotification
  * @function
@@ -571,10 +594,10 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
     var cres;
-    var challengeStartTime = cookieUtils.getCookie("challengeStartTime");
+    var challengeStartTime =  session.privacy.challengeTimeStamp ? Number(session.privacy.challengeTimeStamp) : null;
     
     if (challengeStartTime) {
-        var elapsedTime = Date.now() - parseInt(challengeStartTime.value);   
+        var elapsedTime = Date.now() - challengeStartTime;   
         
         // If more than 10 minutes passed
         if (elapsedTime > 600000) {
