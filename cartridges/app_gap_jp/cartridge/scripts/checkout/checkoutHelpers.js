@@ -87,6 +87,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
                         result.error = true;
                         result.rescode = authorizationResult.rescode;
                         result.errorCode = authorizationResult.errorCode;
+                        break;
                     }
                 }
             }
