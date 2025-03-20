@@ -117,15 +117,6 @@ var address = require("../components/address");
             }
         }
 
-        function setCookie(name, value, minutes) {
-            let expires = "";
-            if (minutes) {
-                const date = new Date();
-                date.setTime(date.getTime() + minutes * 60 * 1000);
-                expires = "; expires=" + date.toUTCString();
-            }
-            document.cookie = name + "=" + value + "; path=/" + expires;
-        }
 
         function removeThreatMatrix() {
             $("#threatscript").remove();
@@ -144,42 +135,44 @@ var address = require("../components/address");
 
         $(document).ready(function () {
             // Extract the ACS url that will provide the content for the challenge iframe
-            const acsURL = $("#IdentifyactionUrl").val();
-            const IFRAME_NAME = 'threeDSChallengeIframe';
-            const threedsContainer = $('#identifyPopupDiv');
+            if ($('#IdentifyactionUrl').length > 0) {
+                const acsURL = $("#IdentifyactionUrl").val();
+                const IFRAME_NAME = 'threeDSChallengeIframe';
+                const threedsContainer = $('#identifyPopupDiv');
 
-            const $iframe = $('<iframe>', {
-                name: IFRAME_NAME,
-                height: "400px",
-                style: 'border: none;'
-            });
-            threedsContainer.append($iframe);
+                const $iframe = $('<iframe>', {
+                    name: IFRAME_NAME,
+                    height: "400px",
+                    style: 'border: none;'
+                });
+                threedsContainer.append($iframe);
 
-            const form = $('<form>', {
-                id: 'cReqForm',
-                action: acsURL,
-                target: IFRAME_NAME,
-                method: 'POST'
-            });
-            
-            const $input = $('<input>', {
-                type: 'hidden',
-                name: 'creq',
-                value: $("#Identifyencodedjson").val()
-            });
-            
-            form.append($input);
-            threedsContainer.append(form);
+                const form = $('<form>', {
+                    id: 'cReqForm',
+                    action: acsURL,
+                    target: IFRAME_NAME,
+                    method: 'POST'
+                });
+                
+                const $input = $('<input>', {
+                    type: 'hidden',
+                    name: 'creq',
+                    value: $("#Identifyencodedjson").val()
+                });
+                
+                form.append($input);
+                threedsContainer.append(form);
 
-            setTimeout(function () {
-                var nativeForm = form.get(0);
-                if (nativeForm) {
-                    nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
-                    threedsContainer.get(0).removeChild(nativeForm);
-                }
-            }, 100);
-            form.removeAttr('target');
-            form.submit();
+                setTimeout(function () {
+                    var nativeForm = form.get(0);
+                    if (nativeForm) {
+                        nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                        threedsContainer.get(0).removeChild(nativeForm);
+                    }
+                }, 100);
+                form.removeAttr('target');
+                form.submit();
+            }
         });
 
 
@@ -649,8 +642,21 @@ var address = require("../components/address");
                                     }, 100);
                                     
                                     $form.removeAttr('target'); 
+                                      
+                                    var url = $("#setCookieUrl").val() + "?identifyTimeStamp=" + Date.now();
+                                    $.ajax({
+                                        url: url,
+                                        method: "GET",
+                                        success: function (response) {
+                                            if (response.success) {
+                                                console.log("Server confirmed cookie set:", response.message);
+                                            }
+                                        },
+                                        error: function () {
+                                            console.error("Error setting cookie:");
+                                        }
+                                    });
                                     $form.submit();
-                                    setCookie('identifyStartTime', Date.now(), 1);
                                 } else if (data.rescode == "ChallengeShopper") {
                                     $('#threedsChallengeUrl').val(data.threedsredirect);
                                     const acsURL = data.actionUrl;
@@ -687,8 +693,21 @@ var address = require("../components/address");
                                     }, 100);
                                     
                                     form.removeAttr('target');
+                                    
+                                    var url = $("#setCookieUrl").val() + "?challengeTimeStamp=" + Date.now();
+                                    $.ajax({
+                                        url: url,
+                                        method: "GET",
+                                        success: function (response) {
+                                            if (response.success) {
+                                                console.log("Server confirmed cookie set:", response);
+                                            }
+                                        },
+                                        error: function () {
+                                            console.error("Error setting cookie:");
+                                        }
+                                    });
                                     form.submit();
-                                    setCookie('challengeStartTime', Date.now(), 15);
 
                                 }
                                 $.spinner().stop();

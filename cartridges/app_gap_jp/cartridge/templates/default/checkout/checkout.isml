@@ -269,6 +269,7 @@
     </div>
     <input type="hidden" name="threedsChallengeUrl" value="" id="threedsChallengeUrl">
     <input type="hidden" name="threedsIdentifyUrl" value="" id="threedsIdentifyUrl">
+    <input type="hidden" name="setCookieUrl" value="${URLUtils.url("CheckoutServices-SetCookie")}" id="setCookieUrl">
     <div id="responsediv"></div>
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
     <isset name="pageID" value="" scope="page" />
