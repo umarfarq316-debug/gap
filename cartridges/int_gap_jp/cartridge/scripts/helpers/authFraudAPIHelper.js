@@ -184,7 +184,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, browserInfoObj, authApplePayInfo) {
+    getAuthFraudValidationRequestBody: function (order, browserInfoObj) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -201,30 +201,26 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        if (session.custom.applePaySession == "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
-            payments.apple_pay = authApplePayInfo;
-        } else {
-            var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
-            var server = require("server");
-            var paymentForm = server.forms.getForm("billing");
-    
-            if (paymentInstrument && paymentForm) {
-                payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
-                payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
-                payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
-                payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
-                payment.identifier = paymentInstrument.getCreditCardToken();
-                payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
-            }
-            payments.credit_cards = [payment];
+        var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+        var server = require("server");
+        var paymentForm = server.forms.getForm("billing");
+        
+        if (paymentInstrument && paymentForm) {
+            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
+            payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
+            payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
+            payment.identifier = paymentInstrument.getCreditCardToken();
+            payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
         }
+        payments.credit_cards = [payment];
 
         //orderDetail
         var customerObj = {};
         fvReqBody.order_details = getOrderNewAPIInfo({}, order);
 
-        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture);
-        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture);
+        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true);
         var sessionProfile = session.customer.profile;
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
@@ -232,28 +228,16 @@ module.exports = {
         customerObj.phone_number = order.billingAddress.phone;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (session.custom.applePaySession == "yes") {
-            customerObj.id = session.custom.externalCustomerId;
-        } else {
-            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
-        }
+        customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
         customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
         customerObj.billing_address = [billingAddress];
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
+        var blackboxForm = server.forms.getForm("blackbox");
         var clientInfo = customerObj.client_info = {};
-        if (session.custom.applePaySession == 'yes') {
-            if (session.custom.blackboxdeviceid) {
-                clientInfo.black_box_id = session.custom.blackboxdeviceid;
-            } else {
-                clientInfo.black_box_id = "";
-            }
-        } else {
-            var blackboxForm = server.forms.getForm("blackbox");//breaking
-            clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
-        }
         clientInfo.ip_address = request.getHttpRemoteAddress();
+        clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
         //orderInfo
         fvReqBody.customer_details = customerObj;
 

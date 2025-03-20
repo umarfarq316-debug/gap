@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfoObj, authApplePayInfo) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfoObj) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -224,12 +224,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
-        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, browserInfoObj, authApplePayInfo);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, browserInfoObj);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
         var rescode, resDetails;
-        setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-        if(ccAuthFraudResBody.error) {
+        if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && !("three_ds_response" in ccAuthFraudResBody.auth_response)) {
+            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+            //set fraud status code
+            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        }        
+
+        if (ccAuthFraudResBody.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
             error = true;
             rescode = ccAuthFraudResBody.responseCode;
@@ -253,16 +258,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
         Logger.error(messageID, orderNumber, e.message, e.stack);
     }
 
-    //set fraud status code
-    setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { 
-        fieldErrors: fieldErrors,
-        serverErrors: serverErrors, 
-        error: error, 
-        rescode: rescode, 
-        resDetails: resDetails
-    };
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails };
 }
 
 /**
@@ -273,19 +270,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, browserInfo
  */
 function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID) {
     try {
-        var transactionID;
-        if (session.custom.applePaySession == "yes") {
-            transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_transaction_guid: "";
-            var last_four = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.last_four: "";
-            var applePayCardType = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.card_type: "";
-            var paymentMode = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_mode: "";
-            session.custom.applePayLastFour = last_four;
-            session.custom.applePayCardType = applePayCardType;
-            session.custom.paymentMode = paymentMode;
-            externalCustomerID = session.custom.externalCustomerId;
-        } else {
-            transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.credit_cards.length > 0 ? ccAuthFraudResBody.auth_response.authorizations.credit_cards[0].payment_transaction_guid: "";
-        }
+        var transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.credit_cards.length > 0 ? ccAuthFraudResBody.auth_response.authorizations.credit_cards[0].payment_transaction_guid: "";
         var paymentTransactions = paymentInstrument.paymentTransaction;
         var authResponseString = ccAuthFraudResBody ? JSON.stringify(ccAuthFraudResBody) : "";
 
