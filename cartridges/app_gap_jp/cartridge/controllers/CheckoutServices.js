@@ -311,9 +311,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, browserInfoObj, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, browserInfoObj);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, null);
     }
 
     // Handle custom processing post authorization
