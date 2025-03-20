@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -224,7 +224,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
-        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, basket);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, basket, browserInfoObj);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
         var rescode, resDetails;
@@ -256,7 +256,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     //set fraud status code
     setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode, errorCode : errorCode};
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode : rescode, resDetails: resDetails};
 }
 
 /**

@@ -24,7 +24,7 @@ var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestD
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
+function handlePayments(req, order, orderNumber, authApplePayInfo, basket, browserInfoObj) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
@@ -73,7 +73,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
                             paymentInstrument,
                             paymentProcessor,
                             authApplePayInfo,
-                            basket
+                            basket,
+                            browserInfoObj
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -84,9 +85,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket) {
 
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                        result.error = true;
-                        result.rescode = authorizationResult.rescode;
-                        result.errorCode = authorizationResult.errorCode;
+                        authorizationResult.error = true;
+                        authorizationResult.rescode = result.rescode;
                         break;
                     }
                 }

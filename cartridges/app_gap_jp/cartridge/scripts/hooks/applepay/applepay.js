@@ -76,8 +76,12 @@ exports.createOrder = function (currentBasket, event) {
             }
 
             var req ="";
-            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);           
-            var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket);
+            var browserInfoObj = {};
+            var httpParameterMap = req.httpParameterMap; // Retrieve the string
+            var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
+            browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
+            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
+            var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
             
             // Handle custom processing post authorization
             var options = {
