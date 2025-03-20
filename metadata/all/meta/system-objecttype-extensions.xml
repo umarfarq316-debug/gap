@@ -2564,14 +2564,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="threedsreqdata">
-                <display-name xml:lang="x-default">threedsreqdata</display-name>
+            <attribute-definition attribute-id="threeDSReqData">
+                <display-name xml:lang="x-default">threeDSReqData</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="payment_data">
-                <display-name xml:lang="x-default">payment_data</display-name>
+            <attribute-definition attribute-id="paymentData">
+                <display-name xml:lang="x-default">paymentData</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -2603,8 +2603,8 @@
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
                 <attribute attribute-id="isSyntheticOrder"/>
-                <attribute attribute-id="payment_data"/>
-                <attribute attribute-id="threedsreqdata"/>
+                <attribute attribute-id="paymentData"/>
+                <attribute attribute-id="threeDSReqData"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -7564,13 +7564,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="threeDSMethodNotificationURL">
-                <display-name xml:lang="x-default">ThreeDSMethodNotificationURL</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="trustKey">
                 <display-name xml:lang="x-default">trustKey - NewRelic</display-name>
                 <type>string</type>
@@ -7749,7 +7742,6 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
-                <attribute attribute-id="threeDSMethodNotificationURL"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>

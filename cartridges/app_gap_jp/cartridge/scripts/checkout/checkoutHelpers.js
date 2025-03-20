@@ -560,8 +560,8 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
     try {
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
-        var payment_data = order.custom.payment_data;
-        var reqData = JSON.parse(order.custom.threedsreqdata);
+        var paymentData = order.custom.paymentData;
+        var reqData = JSON.parse(order.custom.threeDSReqData);
         var threeDSCompInd;
         if (!empty(decodedthreeDSMethodData) && "threeDSServerTransID" in decodedthreeDSMethodData) {
             threeDSCompInd = {threeDSCompInd: "Y"};
@@ -573,7 +573,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         var encodedThreeDSCompInd = StringUtils.encodeBase64(threeDSCompInd);
 
         reqData.three_ds_secure = {
-            "payment_data": payment_data,
+            "payment_data": paymentData,
             "finger_print": encodedThreeDSCompInd
         };
 
@@ -623,7 +623,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             if (postAuthCustomizations.isFinal == false) {
                 var fingerprintres = StringUtils.decodeBase64(resDetails.token);
                 Transaction.wrap(function () {
-                    order.custom.payment_data = resDetails.payment_data;
+                    order.custom.paymentData = resDetails.payment_data;
                 });
                 fingerprintres = JSON.parse(fingerprintres);
                 if (rescode == "ChallengeShopper") {
@@ -681,8 +681,8 @@ function handle3dsPayment(order, cres) {
     var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
 
     try {
-        var fingerprintres = order.custom.payment_data;
-        var reqData = JSON.parse(order.custom.threedsreqdata);
+        var fingerprintres = order.custom.paymentData;
+        var reqData = JSON.parse(order.custom.threeDSReqData);
         var threedsObject = {
             "transStatus": cres
         }

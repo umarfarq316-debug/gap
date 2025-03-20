@@ -343,7 +343,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
             Transaction.wrap(function () {
-                order.custom.payment_data = postAuthRes.payment_data;
+                order.custom.paymentData = postAuthRes.payment_data;
             });
             fingerprintres = JSON.parse(fingerprintres);
             if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {

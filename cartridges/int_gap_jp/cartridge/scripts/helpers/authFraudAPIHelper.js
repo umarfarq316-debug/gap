@@ -269,7 +269,7 @@ module.exports = {
             };
         }
         Transaction.wrap(function () {
-            order.custom.threedsreqdata = JSON.stringify(fvReqBody);
+            order.custom.threeDSReqData = JSON.stringify(fvReqBody);
         });
 
         return fvReqBody;
