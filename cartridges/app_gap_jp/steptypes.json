@@ -382,6 +382,37 @@
                         }
                     ]
                 }
+            },
+            {
+                "@type-id": "custom.FailOrder",
+                "description": "Fail the Created Orders",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "module": "app_gap_jp/cartridge/scripts/jobs/failOrder.js",
+                "function": "execute",
+                "transactional": "false",
+                "parameters": {
+                   "parameter": [
+                        {
+                            "@name": "hours",
+                            "description": "hours to filter orders",
+                            "@type": "long",
+                            "@required": "true"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
             }
         ]
     }

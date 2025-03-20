@@ -308,7 +308,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
 
     // Handles payment authorization
     var handlePaymentResult;
-    if (!empty(browserInfoObj.browserInfo)) {
+    if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
         handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, browserInfoObj, null);
     } else {
