@@ -126,10 +126,10 @@ server.prepend("Show", function (req, res, next) {
     if (session.custom.couponLineItemValid === false) {
         session.custom.couponLineItemValid = true;
     }
-    if (currentBasket && currentBasket.couponLineItems.length) {
-        cartHelper.removeInvalidCouponLineItem(currentBasket);
-    }
     var viewData = res.getViewData();
+    if (currentBasket && currentBasket.couponLineItems.length) {
+        cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
+    }
     viewData.isAllSaveLater = !empty(anonymousList) ? true : false;
     viewData.isLineItemAvailable = false;
     var paymentApiAttributes = JSONHelper.parse(preferences.getValue("paymentApiAttributes"));

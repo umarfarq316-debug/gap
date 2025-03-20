@@ -88,4 +88,8 @@ $(document).ready(function() {
         }
     });
 
+    $("#expand_it").on("click", function () {
+        $(".consent-accordion").slideToggle(300);
+    });
+
 });
