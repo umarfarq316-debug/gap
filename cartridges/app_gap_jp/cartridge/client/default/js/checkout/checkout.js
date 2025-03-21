@@ -358,9 +358,7 @@ var address = require("../components/address");
                                 // re-init the credit card validation handler
                                 billingHelpers.handleCreditCardNumber();
 
-                                toolTip.tooltipFunctionality();
-                                updateThreatMatrix();
-                                updateThreatMatrixIframe();
+                                toolTip.tooltipFunctionality();                                
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -520,8 +518,7 @@ var address = require("../components/address");
 
                                     scrollAnimate();
                                     defer.resolve(data);
-                                }
-                                removeThreatMatrix();
+                                }                               
                             },
                             error: function (err) {
                                 // enable the next:Place Order button here
@@ -801,9 +798,7 @@ var address = require("../components/address");
                 // Handle Edit buttons on shipping and payment summary cards
                 //
                 $(".customer-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("customer");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("customer");                    
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
@@ -858,15 +853,12 @@ var address = require("../components/address");
                                 }
                             }
                         });
-                    }
-                    removeThreatMatrix();
+                    }                    
                     members.gotoStage("shipping");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("payment");                    
                 });
 
                 //
@@ -979,11 +971,7 @@ var address = require("../components/address");
                 if (members.currentStage > 0) {
                     // move state back
                     members.currentStage--;
-                    updateUrl(members.currentStage);
-
-                    if (checkoutStages[members.currentStage] === "shipping") {
-                        removeThreatMatrix();
-                    }
+                    updateUrl(members.currentStage);           
 
                     if (checkoutStages[members.currentStage] === "shipping" && $(".shipping-address-block") && !$(".shipping-address-block").hasClass("d-none")) {
                         $(".js-address-validate").removeClass("d-none");

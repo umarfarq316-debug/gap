@@ -229,7 +229,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
             address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
         } else {
-            address.phoneNumber = apiAddress.phone;
+            address.phoneNumber = phone ? phone : apiAddress.phone;
         } 
         
         address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
