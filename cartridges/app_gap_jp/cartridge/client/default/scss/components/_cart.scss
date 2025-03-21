@@ -1569,11 +1569,13 @@
     }
 
     .disableapplepayinchrome {
-        display: block !important;
+        display: block ;
+        width: 50%;
     }
     .applePay-rendered {
         .disableapplepayinchrome , .showAppleDevice.enalbeApple {
             width: 50%!important;
+            display: block !important;
         }
     }
 }
