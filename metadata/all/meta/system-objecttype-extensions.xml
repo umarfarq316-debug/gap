@@ -2564,18 +2564,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="threeDSReqData">
-                <display-name xml:lang="x-default">threeDSReqData</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
-            <attribute-definition attribute-id="paymentData">
-                <display-name xml:lang="x-default">paymentData</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="retryGapTechCustomerNotification">
                 <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
                 <type>boolean</type>
@@ -2603,8 +2591,6 @@
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
                 <attribute attribute-id="isSyntheticOrder"/>
-                <attribute attribute-id="paymentData"/>
-                <attribute attribute-id="threeDSReqData"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6333,6 +6319,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="cookieDomain">
+                <display-name xml:lang="x-default">cookie Domain</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>.gap.co.jp</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="countryCode">
                 <display-name xml:lang="x-default">Default Country Code</display-name>
                 <description xml:lang="x-default">Default country code for store searches</description>
@@ -6429,13 +6423,6 @@
             </attribute-definition>
             <attribute-definition attribute-id="enableApplePay">
                 <display-name xml:lang="x-default">Enable apple pay</display-name>
-                <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <default-value>true</default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="enable3DSFeature">
-                <display-name xml:lang="x-default">Enable_3DS_Feature</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7428,6 +7415,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="omsShipmentPreferences">
+                <display-name xml:lang="x-default">omsShipmentPreferences</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="OrderTypeList">
                 <display-name xml:lang="x-default">Order History Type List</display-name>
                 <type>string</type>
@@ -7564,6 +7557,17 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="cardTypeMap">
+                <display-name xml:lang="x-default">CardTypeMap</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>{
+                                    "Master": "MasterCard",
+                                    "Amex": "American Express"   
+                                }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="dnssConsentKeyAlias">
                 <display-name xml:lang="x-default">dnssConsentKeyAlias</display-name>
                 <type>string</type>
@@ -7577,6 +7581,19 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="showMyDeviceCheckbox">
+                <display-name xml:lang="x-default">Show My Device Checkbox</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+             <attribute-definition attribute-id="tmsCookieExpiry">
+                <display-name xml:lang="x-default">Tms Cookie Expiry</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>30</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="trustKey">
                 <display-name xml:lang="x-default">trustKey - NewRelic</display-name>
@@ -7694,8 +7711,9 @@
                 <attribute attribute-id="enableSliderForColorSwatches"/>
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
+                <attribute attribute-id="omsShipmentPreferences"/>
                 <attribute attribute-id="enableApplePay"/>
-                <attribute attribute-id="enable3DSFeature"/>
+                <attribute attribute-id="cookieDomain"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
@@ -7903,10 +7921,16 @@
                 <attribute attribute-id="enableThreatMatrix"/>
                 <attribute attribute-id="threatMatrixOrgId"/>
                 <attribute attribute-id="onlineMertixPrefix"/>
+                <attribute attribute-id="tmsCookieExpiry"/>
+                <attribute attribute-id="showMyDeviceCheckbox"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
                 <attribute attribute-id="logFileNames"/>
+            </attribute-group>
+            <attribute-group group-id="Card Type Mapping">
+                <display-name xml:lang="x-default">Card Type Mapping</display-name>
+                <attribute attribute-id="cardTypeMap"/>
             </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>

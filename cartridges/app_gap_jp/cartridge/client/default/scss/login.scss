@@ -133,7 +133,7 @@
 
     .gap-oauth-iframe {
         width: 100%;
-        height: rem-calc(205);
+        height: rem-calc(238);
         overflow: hidden;
     }
 
@@ -550,8 +550,47 @@
     font-size: 1.5rem;
 }
 
+#password-reset {
+    padding-top: 16px;
+}
 
-
+.consent-wrap  {
+    padding-top: 16px;
+    .info {
+        text-align: left;
+        display: block;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 24px;
+        span {
+            vertical-align: middle;
+            position: relative;
+            top: -2px;
+            background-size: 48%;
+        }
+        &.expand {
+            span {
+                transform: rotate(180deg);
+            }
+        }
+        
+    }
     
+    .consent-accordion {
+        display: none; 
+        margin: 8px 0 0 0;
+    }
+        
+    .popup-body { 
+        color: #2b2b2b;
+        font-size: 14px; 
+        font-weight: 400;
+        line-height: 24px;
+        text-align: left;
+        p{
+            margin-bottom: 0;
+        }
+    }
+}
 
-    
+

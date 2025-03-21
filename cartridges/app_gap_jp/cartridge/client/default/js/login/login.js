@@ -267,3 +267,8 @@ module.exports = {
     },
 
 };
+
+$("#expand_it").on("click", function () {
+    $(".consent-accordion").slideToggle(300);
+    $(this).toggleClass("expand")
+});
