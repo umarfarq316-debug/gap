@@ -7543,6 +7543,27 @@ The possibilities are endless, not to mention the extensive benefits package, tr
         </folder-links>
     </content>
 
+    <content content-id="login-consent-asset">
+        <display-name xml:lang="x-default">login consent asset</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="consent-wrap"&gt;&#13;
+                                            &lt;span class="info "  id="expand_it"&gt; 「ログイン状態を保持する」について &lt;span class="svg-icon svg-bg-icon-arrow-black down-arrow"&gt; &lt;/span&gt;&lt;/span&gt;&#13;
+                                            &lt;div id="expand_accordion" class="consent-accordion"&gt;&#13;
+                                                &lt;div class="consent-accordion-content"&gt;&#13;
+                                                     &#13;
+                                                    &lt;div class="popup-body"&gt;&#13;
+                                                        &lt;p&gt;「ログイン状態を保持する」をチェックしてログインすると、次回以降のアクセス時もログインしたままの状態が維持されます（最長72日間）。この機能を利用するには、ブラウザのCookieを有効にする必要があります。共有端末では、個人情報保護のためチェックを外してください。ログイン状態を解除する場合は、ログアウトしてください。&#13;
+                                                        &lt;/p&gt;&#13;
+                                                    &lt;/div&gt;&#13;
+                                                &lt;/div&gt;&#13;
+                                            &lt;/div&gt;&#13;
+                                        &lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="managing-account">
         <display-name xml:lang="x-default">Managing Your Account</display-name>
         <display-name xml:lang="fr-FR">Gestion de votre compte</display-name>
