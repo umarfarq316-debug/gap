@@ -18,6 +18,7 @@ var OrderModel = require('*/cartridge/models/order');
 var Transaction = require("dw/system/Transaction");
 var StringUtils = require("dw/util/StringUtils");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
+var Logger = require("dw/system/Logger");
 
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
@@ -164,7 +165,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-    var Logger = require("dw/system/Logger");
     var StringUtils = require("dw/util/StringUtils");
 
     session.custom.applePaySession = "no";
@@ -478,83 +478,85 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
  */
 server.post('ThreeDSMethodNotification', function (req, res, next) {
     // Handle the fingerprint response
-    var identifyStartTime = session.privacy.identifyTimeStamp ? Number(session.privacy.identifyTimeStamp): null;
-    var decodedthreeDSMethodData, threeDSMethodData;
-    
-    if (identifyStartTime) {
-        var elapsedTime = Date.now() - identifyStartTime;
+    try {
+        var identifyStartTime = !empty(session.privacy.identifyTimeStamp) ? Number(session.privacy.identifyTimeStamp) : null;
+        var decodedthreeDSMethodData, threeDSMethodData;
+        if (identifyStartTime) {
+            var elapsedTime = Date.now() - identifyStartTime;
         
-        // Handle if more than 10 seconds passed
-        if (elapsedTime > 10000) {
-            decodedthreeDSMethodData = { threeDSCompInd: "N" };
+            // Handle if more than 10 seconds passed
+            if (elapsedTime > 10000) {
+                decodedthreeDSMethodData = { threeDSCompInd: "N" };
+            } else {
+                threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+                decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
+            }
         } else {
             threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
             decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
         }
-    } else {
-        threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
-        decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
-    }
-    var ordernumber = req.querystring.orderNo;
-    var order = OrderMgr.getOrder(ordernumber);
+        var ordernumber = req.querystring.orderNo;
+        var order = OrderMgr.getOrder(ordernumber);
 
-    var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
-    if (IdentifyResult.error) {
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
-        return next();
-    }
-
-    var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
-    if (fraudDetectionStatus.status === "fail") {
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-
-        // fraud detection failed
-        req.session.privacyCache.set("fraudDetectionStatus", true);
-
-        res.json({
-            error: true,
-            cartError: true,
-            redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
-        });
-
-        return next();
-    }
-
-    if (!empty(IdentifyResult) && ("ccAuthFraudResponse" in IdentifyResult && "result" in IdentifyResult.ccAuthFraudResponse.auth_response) && IdentifyResult.ccAuthFraudResponse.auth_response.result === "SUCCESS") {
-        // Places the order
-        var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
-        if (placeOrderResult.error) {
-            res.json({
-                error: true,
-                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
-            });
+        var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
+        if (IdentifyResult.error) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
             return next();
         }
-        // Checks the below conditions and triggers order confirmation Email if all conditions are met
-        // 1. preference orderConfirmationNotificationsEnabled is set to true
-        // 2. Customer Email is present
-        // 3. Order is exported to OMS
-        if (preferences.getValue("orderConfirmationNotificationsEnabled")
-            && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
-            COHelpers.sendConfirmationEmail(order);
+
+        var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+        if (fraudDetectionStatus.status === "fail") {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+            // fraud detection failed
+            req.session.privacyCache.set("fraudDetectionStatus", true);
+
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+            });
+
+            return next();
         }
 
-        // Reset usingMultiShip after successful Order placement
-        req.session.privacyCache.set("usingMultiShipping", false);
+        if (!empty(IdentifyResult) && ("ccAuthFraudResponse" in IdentifyResult && "result" in IdentifyResult.ccAuthFraudResponse.auth_response) && IdentifyResult.ccAuthFraudResponse.auth_response.result === "SUCCESS") {
+            // Places the order
+            var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+            if (placeOrderResult.error) {
+                res.json({
+                    error: true,
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+                });
+                return next();
+            }
+            // Checks the below conditions and triggers order confirmation Email if all conditions are met
+            if (preferences.getValue("orderConfirmationNotificationsEnabled")
+                && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+                COHelpers.sendConfirmationEmail(order);
+            }
 
-        // CRM coupon redemption
-        if (preferences.getBrandValueFromJson("isCRMEnabled")) {
-            COHelpers.redeemAppliedCoupons(order);
+            // Reset usingMultiShip after successful order placement
+            req.session.privacyCache.set("usingMultiShipping", false);
+
+            // CRM coupon redemption
+            if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+                COHelpers.redeemAppliedCoupons(order);
+            }
+            
+            res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+            return next();
+        } else {
+            res.render('threedsform', {
+                IdentifyResult: IdentifyResult
+            });
         }
-        
-        res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+    } catch (error) {
+        Logger.error("Error in 3DS authentication process: " + error.toString());
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
         return next();
-    } else {
-        res.render('threedsform', {
-            IdentifyResult: IdentifyResult
-        });
     }
     next();
 });
@@ -572,12 +574,16 @@ server.get(
     "SetCookie",
     server.middleware.https,
     function (req, res, next) {
-        if (!empty(req.querystring.identifyTimeStamp)) {
-            req.session.privacyCache.set("identifyTimeStamp", req.querystring.identifyTimeStamp);
-        } else if (!empty(req.querystring.challengeTimeStamp)) {
-            req.session.privacyCache.set("challengeTimeStamp", req.querystring.challengeTimeStamp);
-        } 
-        res.json({success : true});
+        try {
+            if (!empty(req.querystring.identifyTimeStamp)) {
+                req.session.privacyCache.set("identifyTimeStamp", req.querystring.identifyTimeStamp);
+            } else if (!empty(req.querystring.challengeTimeStamp)) {
+                req.session.privacyCache.set("challengeTimeStamp", req.querystring.challengeTimeStamp);
+            }
+            res.json({ success: true });
+        } catch (error) {
+            res.json({ success: false, error: error.message });
+        }
         return next();
     }
 );
@@ -594,65 +600,72 @@ server.get(
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
     var cres;
-    var challengeStartTime =  session.privacy.challengeTimeStamp ? Number(session.privacy.challengeTimeStamp) : null;
+    try {
+        var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : null;
     
-    if (challengeStartTime) {
-        var elapsedTime = Date.now() - challengeStartTime;   
-        
-        // If more than 10 minutes passed
-        if (elapsedTime > 600000) {
-            cres = "U";
+        if (challengeStartTime) {
+            var elapsedTime = Date.now() - challengeStartTime;   
+            
+            // If more than 10 minutes passed
+            if (elapsedTime > 600000) {
+                cres = "U";
+            } else {
+                var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
+                decodedcres = JSON.parse(decodedcres);
+                cres = decodedcres.transStatus;
+            }
         } else {
             var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
             decodedcres = JSON.parse(decodedcres);
             cres = decodedcres.transStatus;
         }
-    } else {
-        var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
-        decodedcres = JSON.parse(decodedcres);
-        cres = decodedcres.transStatus;
-    }
-    
-    var ordernumber = req.querystring.orderNo;
-    var order = OrderMgr.getOrder(ordernumber);
+        
+        var ordernumber = req.querystring.orderNo;
+        var order = OrderMgr.getOrder(ordernumber);
 
-    var challengeResult = COHelpers.handle3dsPayment(order, cres);
+        var challengeResult = COHelpers.handle3dsPayment(order, cres);
 
-    if (challengeResult.error) {
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        if (challengeResult.error) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
+            return next();
+        }
+
+        var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+        if (fraudDetectionStatus.status === "fail") {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+            // fraud detection failed
+            req.session.privacyCache.set("fraudDetectionStatus", true);
+
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+            });
+
+            return next();
+        }
+
+        // Places the order
+        var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+        if (placeOrderResult.error) {
+            res.json({
+                error: true,
+                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            });
+            return next();
+        }
+
+        res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+        return next();
+    } catch (error) {
+        Logger.error("Error in 3DS authentication process: " + error.toString());
         res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
         return next();
     }
-
-    var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
-    if (fraudDetectionStatus.status === "fail") {
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-
-        // fraud detection failed
-        req.session.privacyCache.set("fraudDetectionStatus", true);
-
-        res.json({
-            error: true,
-            cartError: true,
-            redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-            errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
-        });
-
-        return next();
-    }
-
-    // Places the order
-    var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
-    if (placeOrderResult.error) {
-        res.json({
-            error: true,
-            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
-        });
-        return next();
-    }
-
-    res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
-    return next();
+    
 });
 
 module.exports = server.exports();

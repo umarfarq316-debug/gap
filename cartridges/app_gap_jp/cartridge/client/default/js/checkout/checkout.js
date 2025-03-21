@@ -609,7 +609,7 @@ var address = require("../components/address");
                                         method: "GET",
                                         success: function (response) {
                                             if (response.success) {
-                                                console.log("Server confirmed cookie set:", response.message);
+                                                console.log("Server confirmed cookie set:", response);
                                             }
                                         },
                                         error: function () {

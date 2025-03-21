@@ -413,6 +413,9 @@ server.get(
                 fmOrderData: fmOrderData
             });
         }
+        // Clean the session object
+        delete session.privacy.identifyTimeStamp;
+        delete session.privacy.challengeTimeStamp;
         req.session.raw.custom.orderID = req.querystring.ID; // eslint-disable-line no-param-reassign
         return next();
     }
