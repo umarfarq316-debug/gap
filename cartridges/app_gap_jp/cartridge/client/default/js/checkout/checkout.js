@@ -84,7 +84,7 @@ var address = require("../components/address");
             );
             // Load EFO script(auto address population) based on current checkout step
             address.loadEFOScripts(checkoutStages[currentStage]);
-        }
+        }        
 
         function updateThreatMatrix() {
             var isThreatMatrixEnabled = $("#threatMatrixValue").val();
