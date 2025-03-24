@@ -37,6 +37,47 @@
            range-error="error.message.between5and10"
            missing-error="address.zipcode.missing"
            parse-error="error.message.parse.zip"/>
+		   
+		<field
+			formid="firstnameKana"
+			label="label.input.firstnamekana.profile"
+			mandatory="true"
+			max-length="100"
+			missing-error="error.message.required"
+			range-error="error.message.100orless"
+			type="string" />
+
+		<field
+			formid="lastnameKana"
+			label="label.input.lastnamekana.profile"
+			mandatory="true"
+			max-length="100"
+			missing-error="error.message.required"
+			range-error="error.message.100orless"
+			type="string" />
+
+		<field
+			formid="birthdate"
+			label="label.input.birthday"
+			description="customer.birthday.example"
+			type="string"
+			mandatory="true"
+			min-length="10"
+			missing-error="error.message.required"
+			range-error="error.message.between10and14"
+			parse-error="error.message.parse.birthday"
+			regexp="(?:19|20)(?:[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-8])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:29|30))|(?:(?:0[13578]|1[02])-31))|(?:[13579][26]|[02468][048])-02-29)"/>
+
+		<field formid="gender"
+            label="label.input.gender" type="string"
+            mandatory="true" binding="gender" missing-error="error.message.required"
+            value-error="gender.field.invalid">
+			<options>
+				<option value="woman" label="label.input.gender.woman" optionid="2">Female</option>
+				<option value="man" label="label.input.gender.man" optionid="1">Male</option>
+				<option value="the other" label="label.input.gender.other" optionid="3">Other</option>
+			</options>
+		</field>
 	</group>
 
 	<group formid="login">
