@@ -600,9 +600,9 @@ server.get(
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
     var cres;
     try {
-        var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : null;
+        var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : 0;
     
-        if (challengeStartTime) {
+        if (challengeStartTime || challengeStartTime == 0) {
             var elapsedTime = Date.now() - challengeStartTime;   
             
             // If more than 10 minutes passed
