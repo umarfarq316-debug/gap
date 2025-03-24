@@ -6,7 +6,6 @@ var Transaction = require('dw/system/Transaction');
 var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
 var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
 var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
-var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
 
 exports.authorizeOrderPayment = function (order) {
     return new Status(Status.OK);
@@ -32,7 +31,47 @@ exports.paymentMethodSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
 };
-
+exports.placeOrder = function (order) {
+    // Places the order
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var URLUtils = require("dw/web/URLUtils");
+    var error= "";
+    var applePayHookResult;
+    try {
+        var Transaction = require("dw/system/Transaction");
+        var OrderMgr = require("dw/order/OrderMgr");
+        var redirectUrl;
+        // Construct a redirect URL to your custom order confirmation page
+        if (order.custom.applePaySoftDecline == true) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            error = new Status(Status.ERROR);
+            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
+            applePayLogger.error("ApplePay payment processing declined {0}", error);
+            redirectUrl = URLUtils.url('Cart-Show');
+            return ApplePayHookResult(error, redirectUrl);
+        } else {
+            if (placeOrderResult.error) {
+                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                error = new Status(Status.ERROR);
+                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "UNABLE TO PLACE ORDER! TRy AGAIN");
+                applePayLogger.error("ApplePay payment processing declined {0}", error);
+                redirectUrl = URLUtils.url('Cart-Show');
+                return ApplePayHookResult(error, redirectUrl);
+            } else {
+                var success = new Status(Status.OK);
+                var placeOrderResult = COHelpers.placeOrder(order, true);
+                redirectUrl = URLUtils.url("COPlaceOrder-Submit", "order_id", order.orderNo);
+                return ApplePayHookResult(success, redirectUrl);
+            }
+        }
+    } catch (e) {
+        error = new Status(Status.ERROR);
+        error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
+        applePayLogger.error("ApplePay payment processing declined {0}", error);
+        applePayHookResult = new ApplePayHookResult(error, null);
+        return applePayHookResult;
+    }
+};
 exports.createOrder = function (currentBasket, event) {
     var Resource = require("dw/web/Resource");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
@@ -100,20 +139,9 @@ exports.createOrder = function (currentBasket, event) {
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
             if (handlePaymentResult.error) {
-                if (handlePaymentResult.errorCode == "APPLEPAY_HARD_DECLINE") {
-                    error = new Status(Status.ERROR, "", Resource.msg("cart.payment.failed", "cart", null));
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "PLease Try Again");
-                    applePayLogger.error("ApplePay payment processing failed please try Again.{0}", error);
-                } else {
-                    error = new Status(Status.ERROR);
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
-                    applePayLogger.error("ApplePay payment processing declined {0}", error);
-                }
                 var Transaction = require("dw/system/Transaction");
-                var OrderMgr = require("dw/order/OrderMgr");
-                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                var applePayHookResult = new ApplePayHookResult(error, null);
-                return applePayHookResult;
+                Transaction.wrap(function () {order.custom.applePaySoftDecline = true;});
+                return order;
             }
 
             ////////////////////////////////////////////
@@ -132,7 +160,7 @@ exports.createOrder = function (currentBasket, event) {
     }
 };
 
-exports.prepareBasket  = function (basket, parameters) {
+exports.prepareBasket  = function (basket) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     COHelpers.recalculateBasket(basket);
 };

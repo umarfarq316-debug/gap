@@ -2576,6 +2576,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="applePaySoftDecline">
+                <display-name xml:lang="x-default">apple Pay Soft Decline</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="appliedCouponIDs">
                 <display-name xml:lang="x-default">Applied Coupons ID</display-name>
                 <type>text</type>
@@ -2590,6 +2596,7 @@
                 <attribute attribute-id="retryGapTechCustomerNotification"/>
                 <attribute attribute-id="cnpId"/>
                 <attribute attribute-id="retryCouponRedemption"/>
+                <attribute attribute-id="applePaySoftDecline"/>
                 <attribute attribute-id="isSyntheticOrder"/>
             </attribute-group>
         </group-definitions>
