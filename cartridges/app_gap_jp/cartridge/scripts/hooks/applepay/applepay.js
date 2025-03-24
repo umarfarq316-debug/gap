@@ -42,7 +42,7 @@ exports.placeOrder = function (order) {
         var OrderMgr = require("dw/order/OrderMgr");
         var redirectUrl;
         // Construct a redirect URL to your custom order confirmation page
-        if (order.custom.applePaySoftDecline == true) {
+        if (order.custom && order.custom.applePaySoftDecline == true) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             error = new Status(Status.ERROR);
             error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
@@ -50,6 +50,7 @@ exports.placeOrder = function (order) {
             redirectUrl = URLUtils.url('Cart-Show');
             return ApplePayHookResult(error, redirectUrl);
         } else {
+            var placeOrderResult = COHelpers.placeOrder(order, true);
             if (placeOrderResult.error) {
                 Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                 error = new Status(Status.ERROR);
@@ -59,7 +60,6 @@ exports.placeOrder = function (order) {
                 return ApplePayHookResult(error, redirectUrl);
             } else {
                 var success = new Status(Status.OK);
-                var placeOrderResult = COHelpers.placeOrder(order, true);
                 redirectUrl = URLUtils.url("COPlaceOrder-Submit", "order_id", order.orderNo);
                 return ApplePayHookResult(success, redirectUrl);
             }
