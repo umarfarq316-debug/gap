@@ -15,20 +15,11 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         return next(new Error('Order token does not match'));
     }
     // Places the order
-    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var Order = require("dw/order/Order");
     var Money = require("dw/value/Money");
     try {
-        var placeOrderResult = COHelpers.placeOrder(order, true);
-
-        if (placeOrderResult.error) {
-            return ({
-                error: true,
-                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
-            });
-        }
 
         // Checks the below conditions and triggers order confirmation Email if all conditions are met
         // 1. preference orderConfirmationNotificationsEnabled is set to true
