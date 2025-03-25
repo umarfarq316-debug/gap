@@ -21,7 +21,7 @@ function getModalHtmlElement() {
         </button>
     </div>
     <div class="modal-body">
-          <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail">
+          <div class="product-quickview js-shoplook-popup  col product-wrapper product-detail" id="quickViewModal">
                  <div class="row details-row">
                      <!-- Product Images Carousel -->
                      <div class="col-md-7">

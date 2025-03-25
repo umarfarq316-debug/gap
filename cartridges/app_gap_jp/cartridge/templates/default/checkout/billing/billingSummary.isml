@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <div class="summary-details card-section card-items-billing pt-2">
     <span class="summary-section-label payment-info-label card-info-title d-block pb-1">

@@ -5,10 +5,7 @@ var server = require('server');
 var OrderMgr = require('dw/order/OrderMgr');
 var OrderModel = require('*/cartridge/models/order');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
-var Transaction = require('dw/system/Transaction');
 var Resource = require('dw/web/Resource');
-var hooksHelper = require('*/cartridge/scripts/helpers/hooks');
-var Logger = require('dw/system/Logger');
 var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
 
 server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
@@ -20,9 +17,9 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
     // Places the order
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-    var URLUtils = require("dw/web/URLUtils");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var Order = require("dw/order/Order");
+    var Money = require("dw/value/Money");
     try {
         var placeOrderResult = COHelpers.placeOrder(order, true);
 
@@ -57,19 +54,33 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         // //     status: "success",
         // //     redirectUrl: redirectUrl
         // // };
-        
         var config = {
             numberOfLineItems: '*'
         };
         var orderModel = new OrderModel(order, { config: config });
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        var paymentInstrument = order.paymentInstruments[0];
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = paymentTransactions.custom.ccAuthResponse;
+        var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
+
+        var paymentMode = paymentData.payment_mode;
+        var lastFour = paymentData.last_four;
+        var cardType = paymentData.card_type;
+        if (cardType.toLowerCase() == "mastercard") {
+            cardType = "master";
+        }
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
             passwordForm.clear();
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
-                applePayCardType : session.custom.applePayCardType,
-                applePayLastFour : session.custom.applePayLastFour,
-                paymentMode : session.custom.paymentMode,
+                totals : orderModel.totals,
+                totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                applePayCardType : cardType,
+                applePayLastFour : lastFour,
+                paymentMode : paymentMode,
                 returningCustomer: false,
                 passwordForm: passwordForm,
                 orderUUID: order.getUUID()
@@ -77,9 +88,11 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         } else {
             res.render('checkout/confirmation/confirmation', {
                 order: orderModel,
-                applePayCardType : session.custom.applePayCardType,
-                applePayLastFour : session.custom.applePayLastFour,
-                paymentMode : session.custom.paymentMode,
+                totals : orderModel.totals,
+                totalShippingCost : require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                applePayCardType : cardType,
+                applePayLastFour : lastFour,
+                paymentMode : paymentMode,
                 returningCustomer: true
             });
         }

@@ -197,16 +197,23 @@ function getPromoTotal(lineItemCtnr) {
 // Payment card information
 function getPayments(paymentInstruments) {
     var payments = [];
+    var lastFour = "", paymentMode = "";
 
     try {
         paymentInstruments.forEach(function (paymentInstrument) {
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
+            if (session.custom.applePaySession == "yes") {
+                var authResponseString = paymentTransaction.custom.ccAuthResponse;
+                var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
+                lastFour = paymentData.last_four;
+                paymentMode = paymentData.payment_mode;
+            }
             var paymentCard = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
             var cardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
 
             payments.push({
                 Method: cardType,
-                DisplayCardNumber: session.custom.paymentMode == "APPLE_PAY" ? "************" + session.custom.applePayLastFour : paymentInstrument.maskedCreditCardNumber,
+                DisplayCardNumber: paymentMode == "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + lastFour : paymentInstrument.maskedCreditCardNumber,
                 PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
             });
         });

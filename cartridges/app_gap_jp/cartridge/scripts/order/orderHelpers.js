@@ -51,6 +51,7 @@ function prepareOrderModel(orderResponse) {
 
     try {
         order.orderNo = orderResponse.orderNumber;
+        order.email = orderResponse.customerDetails.email;
         var responseDate = new Calendar(new Date(orderResponse.orderDate));
         responseDate.setTimeZone(Site.timezone);
         order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
@@ -171,7 +172,7 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
         addressModel.firstName = address.firstName || "";
         addressModel.lastName = address.lastName || "";
         addressModel.city = address.city || "";
-        if (session.custom.applePaySession == "yes" || "") {
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" || "") {
             addressModel.stateCode = prefectureApplePayValue;
         } else {
             addressModel.stateCode = address.stateProvinceName || "";
@@ -191,12 +192,12 @@ function populateBillingAddress(billingAddress) {
         billingaddressModel.firstName = billingAddress.firstName || "";
         billingaddressModel.lastName = billingAddress.lastName || "";
         billingaddressModel.city = billingAddress.city || "";
-        billingaddressModel.address1 = billingAddress.address1 || "";
-        billingaddressModel.address2 = billingAddress.address2 || "";
-        billingaddressModel.phone = billingAddress && billingAddress.phone ? billingAddress.phone : "";
+        billingaddressModel.address1 = billingAddress.addressLine1 || "";
+        billingaddressModel.address2 = billingAddress.addressLine2 || "";
+        billingaddressModel.phone = billingAddress && billingAddress.phoneNumber ? billingAddress.phoneNumber : "";
         billingaddressModel.postalCode = billingAddress.postalCode || "";
         billingaddressModel.countryCode = billingAddress.countryCode || "";
-        billingaddressModel.stateCode = billingAddress.stateCode || "";
+        billingaddressModel.stateCode = billingAddress.stateProvinceName || "";
     }
     return billingaddressModel;
 }
@@ -365,6 +366,7 @@ function getOrderPaymentDetails(order) {
             for (var i = 0; i < order.paymentTransactions.length; i++) {
                 var paymentInfo = {};
                 var payment = order.paymentTransactions[i];
+                paymentInfo.billingAddress = payment.address;
 
                 // payment transactions API Response
                 if (!empty(payment.id)) {
@@ -386,6 +388,7 @@ function getOrderPaymentDetails(order) {
                             src: "",
                             alt: ""
                         };
+                        paymentInfo.paymentMode = !empty(transaction) && !empty(transaction.paymentWalletProvider) ? transaction.paymentWalletProvider : "";
                     } else {
                         paymentInfo.errorMessage = paymentsSearchResult.errorMessage;
                     }
@@ -465,45 +468,7 @@ function getOrderDetails(req) {
         orderModel.billing.billingAddress = {};
         var paymentDetails = getOrderPaymentDetails(orderDetails);
         orderModel.billing.payment.selectedPaymentInstruments = paymentDetails;
-        var billingAddress = {};
-        try {
-            var SFCCOrder = OrderMgr.getOrder(orderDetails.orderNumber);
-    
-            if (!SFCCOrder) {
-                orderModel.billing.billingAddress.address = {};
-            } else {
-                var billingAddress = SFCCOrder ? SFCCOrder.getBillingAddress() : {};
-                orderModel.billing.billingAddress.address = populateBillingAddress(billingAddress);
-                var payment_Cards = [];
-                if (empty(paymentDetails)) {
-                    var paymentInstruments = SFCCOrder.paymentInstruments;
-                    if (paymentInstruments.length !== 0) {
-                        for (var i = 0; i < paymentInstruments.length; i++) {
-                            var paymentInfo = {};
-                            var transaction = paymentInstruments[i];
-                            var expiration = !empty(transaction) && !empty(transaction.creditCardExpirationYear) ? transaction.creditCardExpirationYear : null;
-            
-                            paymentInfo.paymentMethod = transaction.paymentMethod;
-                            paymentInfo.expirationYear =  transaction.creditCardExpirationYear;
-                            paymentInfo.expirationMonth = transaction.creditCardExpirationMonth;
-                            paymentInfo.lastFour = transaction.creditCardNumberLastDigits;
-                            paymentInfo.type = transaction.creditCardType;
-                            paymentInfo.cardTypeImage = !empty(transaction.creditCardType) ? {
-                                src: URLUtils.staticURL("/images/icons/" + transaction.creditCardType.toLowerCase().replace(/\s/g, "") + ".svg"),
-                                alt: paymentInfo.type
-                            } : {
-                                src: "",
-                                alt: ""
-                            };
-                            payment_Cards.push(paymentInfo);
-                            orderModel.billing.payment.selectedPaymentInstruments = payment_Cards;
-                        }
-                    }
-                }
-            }
-        } catch (error) {
-            orderModel.billing.billingAddress.address = {};
-        }
+        orderModel.billing.billingAddress.address = populateBillingAddress(orderDetails.paymentTransactions ? orderDetails.paymentTransactions[0].address: null);
 
         shippingModel.packages = preparePackages(orderDetails);
         orderModel.shipping.push(shippingModel);

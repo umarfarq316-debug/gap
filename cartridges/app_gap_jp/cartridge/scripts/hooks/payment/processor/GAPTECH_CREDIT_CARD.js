@@ -213,7 +213,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     var fieldErrors = {};
     var error = false;
     var rescode = '';
-
+    var errorCode= '';
     var OrderMgr = require("dw/order/OrderMgr");
     var order = OrderMgr.getOrder(orderNumber);
     var ccAuthFraudResBody;
@@ -249,13 +249,22 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             resDetails = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null;
         } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
+        } else if (session.custom.applePaySession === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
         }
+
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
 
     } catch (e) {
-        error = false;
-        var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
-        Logger.error(messageID, orderNumber, e.message, e.stack);
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
+        } else {
+            error = false;
+            var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
+            Logger.error(messageID, orderNumber, e.message, e.stack);
+        }
     }
 
 
@@ -271,14 +280,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
 function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID) {
     try {
         var transactionID;
-        if (session.custom.applePaySession == "yes") {
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
             transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_transaction_guid: "";
-            var last_four = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.last_four: "";
-            var applePayCardType = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.card_type: "";
-            var paymentMode = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_mode: "";
-            session.custom.applePayLastFour = last_four;
-            session.custom.applePayCardType = applePayCardType;
-            session.custom.paymentMode = paymentMode;
             externalCustomerID = session.custom.externalCustomerId;
         } else {
             transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.credit_cards.length > 0 ? ccAuthFraudResBody.auth_response.authorizations.credit_cards[0].payment_transaction_guid: "";
@@ -290,7 +293,7 @@ function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudR
             paymentTransactions.setTransactionID(transactionID);
             paymentTransactions.setPaymentProcessor(paymentProcessor);
             paymentTransactions.custom.ccAuthResponse = authResponseString;
-            order.custom.externalCustomerID = externalCustomerID;
+            order.custom.externalCustomerID = externalCustomerID ? externalCustomerID : "";
         });
 
     } catch (error) {

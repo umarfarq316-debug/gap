@@ -124,8 +124,8 @@
                         <isprint value="${Resource.msg("button.checkout.submit", "cart", null)}" />
                         <img src="${URLUtils.staticURL('/images/chevron-right.svg')}" style="width: 12px; height: 12px; margin-left: 10px; margin-top: -3px;"/>
                     </a>
-                    <div class="apple-pay-section w-50" style="display: none;">
-                       <isapplepay class="dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+                    <div class="disableapplepayinchrome">
+                       <isapplepay class="apple-pay-section dw-apple-pay-cart dw-apple-pay-logo-black" style="display: none;">apple pay</isapplepay>
                     </div>
                 </div>
             </div>

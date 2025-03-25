@@ -13,18 +13,24 @@ exports.authorizeOrderPayment = function (order) {
 };
 
 exports.shippingMethodSelected = function (basket, shippingMethod, event, response) {
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+    cartHelper.setShippingMethod();
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
 };
 exports.shippingContactSelected = function (basket, event, response) {
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    COHelpers.recalculateBasket(basket);
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var taxes = basketCalculationHelpers.calculateTaxes(basket);
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.lineItems = response.lineItems.filter(item => item.label !== "Discounts");
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    
+    response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.paymentMethodSelected = function (basket, event, response) {
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
-    
 };
 
 exports.createOrder = function (currentBasket, event) {
@@ -36,8 +42,8 @@ exports.createOrder = function (currentBasket, event) {
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     //DETOKENIZE THE APPLE
-    
-    if (session.custom.applePaySession == "yes") {
+    session.custom.applePaySessionReset = "";
+    if (session.custom.applePaySession === "yes") {
         try {           
             //call apple wallet service
             var tokenData = applePayServices.setTokenData(event);
@@ -68,6 +74,9 @@ exports.createOrder = function (currentBasket, event) {
             } else {
                 applePayHelper.createAnonymousCustomer(currentBasket);
             }
+
+            applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+            
             // Creates a new order.
             var order = COHelpers.createOrder(currentBasket);
             if (!order) {
@@ -95,9 +104,18 @@ exports.createOrder = function (currentBasket, event) {
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
             if (handlePaymentResult.error) {
-                error = new Status(Status.ERROR);
-                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
-                applePayLogger.error("Applepay payment processing declined {0}", error);
+                if (handlePaymentResult.errorCode == "APPLEPAY_HARD_DECLINE") {
+                    error = new Status(Status.ERROR, "", Resource.msg("cart.payment.failed", "cart", null));
+                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "PLease Try Again");
+                    applePayLogger.error("ApplePay payment processing failed please try Again.{0}", error);
+                } else {
+                    error = new Status(Status.ERROR);
+                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
+                    applePayLogger.error("ApplePay payment processing declined {0}", error);
+                }
+                var Transaction = require("dw/system/Transaction");
+                var OrderMgr = require("dw/order/OrderMgr");
+                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                 var applePayHookResult = new ApplePayHookResult(error, null);
                 return applePayHookResult;
             }
@@ -118,12 +136,22 @@ exports.createOrder = function (currentBasket, event) {
     }
 };
 
+exports.prepareBasket  = function (basket, parameters) {
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    COHelpers.recalculateBasket(basket);
+};
+
 exports.getRequest = function (basket, request) {
     session.custom.applePaySession = 'yes';   // eslint-disable-line
-    session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
+    //session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
+    request.shippingMethods = applePayHelper.setShippingMethods(basket, request.shippingMethods);
     var applePayHookResult = new ApplePayHookResult(
         new Status(Status.OK), null);
     return applePayHookResult;
+};
+
+exports.cancel = function (basket) {
+    session.custom.applePaySessionReset = "yes";   // eslint-disable-line
 };
