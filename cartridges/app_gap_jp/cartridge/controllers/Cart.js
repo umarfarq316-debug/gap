@@ -451,34 +451,57 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     }
 
     var prod = ProductMgr.getProduct(req.form.pid);
-    var priceModel = prod.priceModel;
-    var listPrice = prodPrice.getListPrice(priceModel);
-    var salePrice = priceModel.price;
-    var tealiumProduct = tealiumHelper.getProductData(req);
-    var productColor = null;
-    for (var i = 0; i < tealiumProduct.variationAttributes.length; i++) {
-        var element = tealiumProduct.variationAttributes[i];
-        if (element.id == "color") {
-            productColor = element.displayValue;
-        }
-    }
-    var formatListPrice = formatMoney(listPrice);
-    var formatSalePrice = formatMoney(salePrice);
-    var prodListPrce = null;
-    if (salePrice < listPrice) {
-        prodListPrce = formatListPrice;
-    } 
+  // var priceModel = prod.priceModel;
+    // var listPrice = prodPrice.getListPrice(priceModel);
+    // var salePrice = priceModel.price;
+    // var tealiumProduct = tealiumHelper.getProductData(req);
+    // var productColor = null;
+    // if (tealiumProduct.variationAttributes && tealiumProduct.variationAttributes.length) {
+    //     // Case when variationAttributes exist directly
+    //     for (var i = 0; i < tealiumProduct.variationAttributes.length; i++) {
+    //         var element = tealiumProduct.variationAttributes[i];
+    //         if (element.id == "color") {
+    //             productColor = element.displayValue;
+    //             break;
+    //         }
+    //     }
+    // } else if (tealiumProduct.individualProducts && tealiumProduct.individualProducts.length) {
+    //     // Case when it's a product set
+    //     for (var j = 0; j < tealiumProduct.individualProducts.length; j++) {
+    //         var individualProduct = tealiumProduct.individualProducts[j];
+    //         if (individualProduct.variationAttributes && individualProduct.variationAttributes.length) {
+    //             for (var k = 0; k < individualProduct.variationAttributes.length; k++) {
+    //                 var element = individualProduct.variationAttributes[k];
+    //                 if (element.id == "color") {
+    //                     productColor = element.displayValue;
+    //                     break;
+    //                 }
+    //             }
+    //         }
+    //         if (productColor) break; // Stop if we found a color
+    //     }
+    // }
+    // var formatListPrice = formatMoney(listPrice);
+    // var formatSalePrice = formatMoney(salePrice);
+    // var prodListPrce = null;
+    // if (salePrice < listPrice) {
+    //     prodListPrce = formatListPrice;
+    // } 
     var viewData = res.getViewData();
-    viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
-    viewData.tealiumProduct = tealiumProduct;
-    viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
-    viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
-    viewData.prodColor = productColor ? productColor : "";
-    viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
-    viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
-    viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
-    viewData.prodListPrice = prodListPrce ? prodListPrce : "";
-    viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
+    // viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
+    // viewData.tealiumProduct = tealiumProduct;
+    // viewData.wishlistMessge = Resource.msg("wishlist.to.cart.add", "cart", null);
+    // viewData.prodName = tealiumProduct.productName ? tealiumProduct.productName : "";
+    // viewData.prodColor = productColor ? productColor : "";
+    // viewData.prodSize = tealiumProduct.sizeWithLengthAttribute ? tealiumProduct.sizeWithLengthAttribute : "";
+    // viewData.prodQty = tealiumProduct.productQty ? tealiumProduct.productQty : "";
+    // //viewData.prodPrice = formatSalePrice ? formatSalePrice : "";
+    // //viewData.prodListPrice = prodListPrce ? prodListPrce : "";
+    // viewData.imageUrl = (tealiumProduct.images["hi-res"] && tealiumProduct.images["hi-res"][0]) 
+    // ? tealiumProduct.images["hi-res"][0].absURL 
+    // : (tealiumProduct.individualProducts.length > 0) 
+    //     ? (tealiumProduct.individualProducts.find(p => p.images && p.images["hi-res"][0]) || { images: { "hi-res": [{ absURL: "" }] } }).images["hi-res"][0].absURL
+    //     : "";
     viewData.totalQuantity = totalQuantity;
 
     var URLUtils = require("dw/web/URLUtils");

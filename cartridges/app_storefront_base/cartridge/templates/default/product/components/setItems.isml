@@ -17,6 +17,7 @@
                         </div>
                     </div>
                 </div>
+                <span class="product-id">${product.id}</span>
 
                 <div class="row">
                     <!-- Product Images Carousel -->

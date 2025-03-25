@@ -44,6 +44,7 @@ function getColorAttrGroupsByPrice(product) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var collections = require("*/cartridge/scripts/util/collections");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var ArrayList = require('dw/util/ArrayList');
 
     var priceGroups = [];
     product = product ? ProductMgr.getProduct(product.id) : null;
@@ -52,30 +53,57 @@ function getColorAttrGroupsByPrice(product) {
         return priceGroups;
     }
 
-    var isSimpleProduct = !product.master && !product.variant && !product.variationGroup;
-    var variationMaster = product.master || isSimpleProduct ? product.getVariationModel() : product.masterProduct.getVariationModel();
-    var variationAttrs = variationMaster.getProductVariationAttributes();
+    var variationAttrs = [];
+    var variationMasters = [];
+
+    if (product.isProductSet()) {
+        var productSetProducts = product.getProductSetProducts();
+        productSetProducts.toArray().forEach(function (setProduct) {
+            var variationModel = setProduct.getVariationModel();
+            var isSimpleProduct = !setProduct.master && !setProduct.variant && !setProduct.variationGroup;
+            var variationMaster = setProduct.master || isSimpleProduct ? setProduct.getVariationModel() : setProduct.masterProduct.getVariationModel();
+
+            if (variationModel) {
+                var attrs = variationModel.getProductVariationAttributes();
+                variationAttrs = variationAttrs.concat(attrs.toArray());
+                variationMasters.push(variationMaster);
+            }
+        });
+
+        // Remove duplicate variation attributes
+        variationAttrs = variationAttrs.filter((attr, index, self) =>
+            index === self.findIndex((t) => t.ID === attr.ID)
+        );
+
+        variationAttrs = new dw.util.ArrayList(variationAttrs);
+        variationMasters = new dw.util.ArrayList(variationMasters);
+    } else {
+        var isSimpleProduct = !product.master && !product.variant && !product.variationGroup;
+        var variationMaster = product.master || isSimpleProduct ? product.getVariationModel() : product.masterProduct.getVariationModel();
+        variationAttrs = new dw.util.ArrayList(variationMaster.getProductVariationAttributes());
+        variationMasters.push(variationMaster);
+    }
 
     // Group the color variants by prices
-    collections.forEach(variationAttrs, function (variationAttr) {
+    collections.forEach(variationAttrs, function (variationAttr, index) {
         if (variationAttr.getAttributeID() !== "color") {
             return;
         }
 
-        var attrValues = variationMaster.getAllValues(variationAttr);
+        var currentVariationMaster = product.isProductSet() ? variationMasters.get(index) : variationMasters[0]; // Default to first master
+        var attrValues = currentVariationMaster.getAllValues(variationAttr);
 
         // Loop through all color variations
         collections.forEach(attrValues, function (attrValue) {
             // exclude OOS variants
-            if (!variationMaster.hasOrderableVariants(variationAttr, attrValue)) {
+            if (!currentVariationMaster.hasOrderableVariants(variationAttr, attrValue)) {
                 return;
             }
 
             var filterMap = new HashMap();
             filterMap.put("color", attrValue.ID);
 
-            // Get the related variants for this color
-            var variants = variationMaster.getVariants(filterMap);
+            var variants = currentVariationMaster.getVariants(filterMap);
 
             if (!empty(variants)) {
                 // Get the first available variant

@@ -89,7 +89,7 @@ server.append("Show", function (req, res, next) {
     viewData.carouselObjects = productHelper.getCarouselObject(req);
     viewData.socialIcons = socialPreferences;
     viewData.storeSearchEnable = storeSearchEnable ? storeSearchEnable.enable : "" ;
-    if (viewData.product && viewData.product.variationAttributes) {
+    if (viewData.product && viewData.product.variationAttributes && viewData.product.productType !== "set") {
         var variationAttributes = viewData.product.variationAttributes;
 
         viewData.colorSwatches = {
@@ -102,7 +102,31 @@ server.append("Show", function (req, res, next) {
                 }
             }) : ""
         };
+    } else {
+        viewData.colorSwatches = {
+            groups: [],
+            selectedColor: ""
+        };
+    
+        if (viewData.product.individualProducts.length > 0) {
+            var allVariationAttributes = [];
+    
+            viewData.colorSwatches.groups = viewData.product.individualProducts.reduce(function (groups, individualProduct) {
+                if (individualProduct.variationAttributes) {
+                    allVariationAttributes = allVariationAttributes.concat(individualProduct.variationAttributes);
+                }
+                return groups.concat(variationUtils.getColorAttrGroupsByPrice(individualProduct));
+            }, []);
+    
+            // Find the selected color across all individual products
+            viewData.colorSwatches.selectedColor = allVariationAttributes.find(function (attr) {
+                return attr.attributeId === "color" && attr.values && attr.values.some(function (value) {
+                    return value.selected;
+                });
+            }) || "";
+        }
     }
+    
 
     var tzaAttributes = {};
     try {
@@ -129,7 +153,7 @@ server.append("Show", function (req, res, next) {
     viewData.tzaAttributes = tzaAttributes;
 
     // Logs the data if the product doesn't have pricebook OR any images to display.
-    if (viewData.product && viewData.product.raw && viewData.product.raw.isMaster() === false) {
+    if (viewData.product && viewData.product.raw && viewData.product.raw.isMaster() === false && viewData.product.productType !== "set") {
         var chkProductImg = productHelper.getAllImages(viewData.product.raw, "hi-res").size();
         var alternateImages = productHelper.getCustomAttribute(viewData.product.raw.getMasterProduct(), "gapIncAlternateImages");
         if (chkProductImg === 0 && !alternateImages) {
@@ -161,14 +185,14 @@ server.append("Show", function (req, res, next) {
         viewData.isComingSoon = comingSoon ? "true" : "false";
     }
 
-    var virtusizeEnable = preferences.getValue("virtusize_enable");
-    if (virtusizeEnable) {
-        var virtuSizeHelper = require("*/cartridge/scripts/helpers/virtuSizeHelper");
-        var virtuSizeObj = virtuSizeHelper.getVirtuSizeObj(req, product);
-        viewData.virtusizeEnable = virtusizeEnable;
-        viewData.virtuSizeObj = JSON.stringify(virtuSizeObj);
-        viewData.departmentTags = custom.gapIncDepartmentTags[0];     
-    }
+    // var virtusizeEnable = preferences.getValue("virtusize_enable");
+    // if (virtusizeEnable) {
+    //     var virtuSizeHelper = require("*/cartridge/scripts/helpers/virtuSizeHelper");
+    //     var virtuSizeObj = virtuSizeHelper.getVirtuSizeObj(req, product);
+    //     viewData.virtusizeEnable = virtusizeEnable;
+    //     viewData.virtuSizeObj = JSON.stringify(virtuSizeObj);
+    //     viewData.departmentTags = custom.gapIncDepartmentTags[0];     
+    // }
 
     res.setViewData(viewData);
     return next();
