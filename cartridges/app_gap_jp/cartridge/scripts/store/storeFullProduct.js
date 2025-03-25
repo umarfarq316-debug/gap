@@ -29,9 +29,11 @@ module.exports = function fullProduct(product, apiProduct, options) {
         attributes: "*",
         endPoint: "Variation"
     });
-    decorators.attributes(product, apiProduct.attributeModel);
+    //3
+    decorators.attributes(product, apiProduct);
     decorators.availability(product, options.quantity, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
     decorators.online(product, apiProduct);
 
     return product;
 };
+c

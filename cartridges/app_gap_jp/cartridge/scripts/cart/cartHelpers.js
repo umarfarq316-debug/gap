@@ -41,6 +41,15 @@ base.isProductInStock = function (productID) {
     }
     return checkStock(ProductMgr.getProduct(productID));
 };
+//2
+base.isProductComing_Soon = function (product) {
+    if (!product) {
+        Logger.error(Resource.msg("ComingSoon.check.missing.productid", "cart", null));
+        return false;
+    }
+    return checkComingSoon(product);
+};
+
 base.isFlipComingSoon = function (productID) {
     var ProductMgr = require("dw/catalog/ProductMgr");
 

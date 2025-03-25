@@ -85,6 +85,30 @@ function toUpperCaseArray(collection) {
     }
 }
 
+/**
+ * Find method for dw.util.Collection subclass instance
+ * @param {dw.util.Collection} collection - Collection subclass instance to find value in
+ * @param {Function} match - Match function
+ * @param {Object} [scope] - Optional execution scope to pass to the match function
+ * @returns {Object|null} Single item from the collection
+ */
+// function find(collection, match, scope) {
+//     var result = null;
+
+//     if (collection) {
+//         var iterator = collection.iterator();
+//         while (iterator.hasNext()) {
+//             var item = iterator.next();
+//             if (scope ? match.call(scope, item) : match(item)) {
+//                 result = item;
+//                 break;
+//             }
+//         }
+//     }
+
+//     return result;
+// }
+
 module.exports = Object.assign((module.superModule || {}), {
     findIndex: findIndex,
     arraySort: arraySort,

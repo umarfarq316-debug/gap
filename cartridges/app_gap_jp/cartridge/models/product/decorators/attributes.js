@@ -11,13 +11,13 @@ var ProductMgr = require("dw/catalog/ProductMgr");
 var Resource = require("dw/web/Resource");
 
 // Helper function to get the product attributes and its values
-function getAttributes(product) {
+function getAttributes(product, apiProduct) {
     var attributes = {};
     var itemDetails = [];
     var size = [];
     var materialsAndCare = [];
-
-    product = ProductMgr.getProduct(product.id);
+    //4
+    product = apiProduct;
     var masterProduct = product && product.isMaster() ? product.ID : product.masterProduct.ID;
 
     var ItemNumber = Resource.msgf("product.id.prefix", "product", null, masterProduct);
@@ -56,9 +56,10 @@ function getAttributes(product) {
     return attributes;
 }
 
-module.exports = function (object) {
+//4
+module.exports = function (object, apiProduct) {
     Object.defineProperty(object, "attributes", {
         enumerable: true,
-        value: getAttributes(object)
+        value: getAttributes(object, apiProduct)
     });
 };
