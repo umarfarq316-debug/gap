@@ -37,6 +37,9 @@
                 }
             }
         }
+        .color-swatches{
+            margin-top: 0;
+        }
     }
 
     .marketing-flags {
@@ -57,6 +60,9 @@
     .image-container {
         .quickview {
             z-index: 1 !important;
+            top: 8px;
+            right: 8px;
+            bottom: initial;
             @include media-breakpoint-down(md) {
                 bottom: initial;
                 top: 1rem;
