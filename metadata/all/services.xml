@@ -313,6 +313,9 @@
         <cb-enabled>false</cb-enabled>
         <cb-calls>0</cb-calls>
         <cb-millis>0</cb-millis>
+        <custom-attributes>
+            <custom-attribute attribute-id="maxRetryCalls">3</custom-attribute>
+        </custom-attributes>
     </service-profile>
 
     <service-profile service-profile-id="gaptech.address.https.post.profile">
