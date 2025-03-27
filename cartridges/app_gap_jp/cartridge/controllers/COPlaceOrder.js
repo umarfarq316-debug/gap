@@ -61,6 +61,8 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         var cardType = paymentData.card_type;
         if (cardType.toLowerCase() == "mastercard") {
             cardType = "master";
+        } else if (cardType.toLowerCase() == "ae") {
+            cardType = "amex";
         }
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
