@@ -577,6 +577,7 @@ server.get(
         try {
             if (!empty(req.querystring.identifyTimeStamp)) {
                 req.session.privacyCache.set("identifyTimeStamp", req.querystring.identifyTimeStamp);
+                req.session.privacyCache.set("challengeTimeStamp", req.querystring.identifyTimeStamp);
             } else if (!empty(req.querystring.challengeTimeStamp)) {
                 req.session.privacyCache.set("challengeTimeStamp", req.querystring.challengeTimeStamp);
             }
@@ -599,29 +600,23 @@ server.get(
  * @param {serverfunction} - post
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
-    var cres;
+    var cres, decodedcres;
     try {
         var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : null;
-    
-        if (challengeStartTime) {
-            var elapsedTime = Date.now() - challengeStartTime;   
-            
-            // If more than 10 minutes passed
-            if (elapsedTime > 600000) {
-                cres = "U";
-            } else {
-                var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
-                decodedcres = JSON.parse(decodedcres);
-                cres = decodedcres.transStatus;
-            }
-        } else {
-            var decodedcres = StringUtils.decodeBase64(request.httpParameterMap.cres.value);
-            decodedcres = JSON.parse(decodedcres);
-            cres = decodedcres.transStatus;
-        }
-        
         var ordernumber = req.querystring.orderNo;
         var order = OrderMgr.getOrder(ordernumber);
+
+        if (empty(session.privacy.auth)) {
+            res.redirect(URLUtils.url("Login-Show"));
+            return next();
+        }
+        
+        if (challengeStartTime && (Date.now() - challengeStartTime) <= 600000) {
+            decodedcres = JSON.parse(StringUtils.decodeBase64(request.httpParameterMap.cres.value));
+            cres = decodedcres.transStatus;
+        } else {
+            cres = "U";
+        }
 
         var challengeResult = COHelpers.handle3dsPayment(order, cres);
 

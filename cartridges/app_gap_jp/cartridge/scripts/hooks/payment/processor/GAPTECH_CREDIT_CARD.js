@@ -228,11 +228,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
         var rescode, resDetails;
-        if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && !("three_ds_response" in ccAuthFraudResBody.auth_response)) {
-            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-            //set fraud status code
-            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        }        
 
         if(ccAuthFraudResBody.error) {
             //trigger cancel auth if Auth call throws error or in case of timeout.
@@ -255,6 +250,11 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
+        if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && !("three_ds_response" in ccAuthFraudResBody.auth_response)) {
+            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+            //set fraud status code
+            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        }  
 
     } catch (e) {
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
