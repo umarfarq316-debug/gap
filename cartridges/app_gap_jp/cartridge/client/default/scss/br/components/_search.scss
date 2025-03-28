@@ -115,8 +115,21 @@
     }
 }
 
+.page[data-action="Search-Show"] {
+    header {
+        .container {
+            @include media-breakpoint-up(xxl) {
+                max-width: 1920px;
+            }
+        }
+    }
+}
+
 .container.search-results {
     max-width: none;
+    @include media-breakpoint-up(xxl) {
+        max-width: 1920px;
+    }
     .product-grid {
         margin: 0;
         padding: 0;
