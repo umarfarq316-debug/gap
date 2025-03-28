@@ -502,6 +502,7 @@ var address = require("../components/address");
                                     //
                                     // Populate the Address Summary
                                     //
+                                    $(".3ds-error-message-text").hide();
                                     $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment"});
 
                                     if (data.renderedPaymentInstruments) {

@@ -194,6 +194,11 @@
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
                         </p>
                     </div>
+                    <isif condition="${pdict.errMsg}">
+                        <div class="alert alert-danger error-message technical-error d-block" role="alert">
+                            <p class="3ds-error-message-text">${pdict.errMsg}</p>
+                        </div>
+                    </isif>
                     <div class="alert alert-danger error-message technical-error" role="alert">
                         <p class="error-message-text"></p>
                     </div>
