@@ -6449,6 +6449,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="3DSTimeoutSetting">
+                <display-name xml:lang="x-default">3DSTimeoutSetting</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
                 <type>boolean</type>
@@ -7729,6 +7735,7 @@
                 <attribute attribute-id="enableApplePay"/>
                 <attribute attribute-id="cookieDomain"/>
                 <attribute attribute-id="enable3DSFeature"/>
+                <attribute attribute-id="3DSTimeoutSetting"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
