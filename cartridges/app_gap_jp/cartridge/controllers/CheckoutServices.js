@@ -501,7 +501,7 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
         var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
         if (IdentifyResult.error) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'placeOrder', "errMsg", true));
             return next();
         }
 
@@ -622,7 +622,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
 
         if (challengeResult.error) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'placeOrder', "errMsg", true));
             return next();
         }
 
