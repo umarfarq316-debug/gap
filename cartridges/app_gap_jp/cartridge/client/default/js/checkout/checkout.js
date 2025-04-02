@@ -352,9 +352,6 @@ var address = require("../components/address");
                                         errorMessage: data.customer.paymentCardListError
                                     });
                                 }
-                                if ($(".coupon-expire-error-message").length) {
-                                    $(".coupon-expire-error-message").hide();
-                                }
                                 // re-init the credit card validation handler
                                 billingHelpers.handleCreditCardNumber();
 
