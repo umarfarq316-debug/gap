@@ -371,6 +371,7 @@ var address = require("../components/address");
                             }
                         });
                     }
+                    $(".3ds-error-message-text").hide();
                     return defer;
                 } else if (stage === "payment") {
                     //
