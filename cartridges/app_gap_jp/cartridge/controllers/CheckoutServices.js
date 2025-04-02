@@ -166,6 +166,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var StringUtils = require("dw/util/StringUtils");
+    var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
 
     session.custom.applePaySession = "no";
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -340,6 +341,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
     if (!empty(handlePaymentResult) && !empty(handlePaymentResult.resDetails)) {
         var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+        ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
         if (postAuthCustomizations.isFinal == false) {
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
@@ -501,7 +503,7 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
         var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
         if (IdentifyResult.error) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'placeOrder', "errMsg", true));
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
             return next();
         }
 
@@ -622,7 +624,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
 
         if (challengeResult.error) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'placeOrder', "errMsg", true));
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
             return next();
         }
 
