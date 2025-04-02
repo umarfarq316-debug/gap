@@ -503,7 +503,7 @@ var address = require("../components/address");
                                     // Populate the Address Summary
                                     //
                                     $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment"});
-
+                                    $(".3ds-error-message-text").hide();
                                     if (data.renderedPaymentInstruments) {
                                         $(".stored-payments").empty().html(
                                             data.renderedPaymentInstruments
