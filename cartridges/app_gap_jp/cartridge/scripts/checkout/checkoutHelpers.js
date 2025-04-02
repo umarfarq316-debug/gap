@@ -625,6 +625,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         };
         if (!empty(ccAuthFraudResponse) && !empty(ccAuthFraudResponse.auth_response)) {
             var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", paymentResponse, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+            ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
             if (postAuthCustomizations.isFinal == false) {
                 var fingerprintres = StringUtils.decodeBase64(resDetails.token);
                 Transaction.wrap(function () {
