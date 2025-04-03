@@ -451,7 +451,8 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     }
 
     var prod = ProductMgr.getProduct(req.form.pid);
-  // var priceModel = prod.priceModel;
+    //Need to handle for Productset
+    // var priceModel = prod.priceModel;
     // var listPrice = prodPrice.getListPrice(priceModel);
     // var salePrice = priceModel.price;
     // var tealiumProduct = tealiumHelper.getProductData(req);

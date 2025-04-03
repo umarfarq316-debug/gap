@@ -1260,7 +1260,8 @@ module.exports = {
                                 $(".qty_error_msg").removeClass("d-none");            
                             } else {
                                 data.favorite = isFavoriteItem;
-                               // handlePostCartAdd(data);
+                                //Need to handle for Productset
+                                // handlePostCartAdd(data);
                                 $("body").trigger("product:afterAddToCart", data);
                                 $.spinner().stop();
                                 miniCartReportingUrl(data.reportingURL);
