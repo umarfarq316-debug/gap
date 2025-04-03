@@ -250,8 +250,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-        if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && "three_ds_response" in ccAuthFraudResBody.auth_response) {} 
-        else {
+        var threeDSResponse = ccAuthFraudResBody && "auth_response" in ccAuthFraudResBody && "three_ds_response" in ccAuthFraudResBody.auth_response;
+        if (!threeDSResponse) {
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
