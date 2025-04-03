@@ -182,7 +182,7 @@ OrderManager.prototype = {
             header.lineOfBusiness = this.orderAttrs.LINE_OF_BUSINESS;
             header.originatingDeviceInteraction = this.orderAttrs.ORIGINATING_DEVICE_INTERACTION;
             header.enteredBy = this.orderAttrs.ORIGINATING_CLIENT_APP;
-            header.fraudValidationStatus = this.dwPaymentInstruments[0]
+            header.fraudValidationStatus = this.dwPaymentInstruments[0] && this.dwPaymentInstruments[0].paymentTransaction && "custom" in this.dwPaymentInstruments[0].paymentTransaction && "fraudValidationCode" in this.dwPaymentInstruments[0].paymentTransaction.custom
                 ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
 
         } catch (error) {
