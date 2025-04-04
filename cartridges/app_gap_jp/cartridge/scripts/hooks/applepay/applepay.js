@@ -9,6 +9,25 @@ var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
 var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
 
 exports.authorizeOrderPayment = function (order) {
+    var errors = [];
+    var applePayHookResult = new ApplePayHookResult();
+
+    var shippingAddress = order.shippingAddress;
+
+    if (shippingAddress) {
+        // Validate the shipping address
+        errors = applePayHelper.validateAddress(shippingAddress);
+
+        // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
+        if (errors.length > 0) {
+            errors.forEach(function (errorMsg) {
+                applePayHookResult.setError(Resource.msg(errorMsg, 'checkout', null));
+            });
+
+            applePayHookResult.setStatus(ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+            return applePayHookResult;
+        }
+    }
     return new Status(Status.OK);
 };
 
