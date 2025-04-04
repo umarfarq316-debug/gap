@@ -22,9 +22,7 @@
                 <isprint value="${Resource.msg('label.mandatory.mark.message', 'checkout', null)}" />
             </div>
         </div>
-        <div class="alert alert-danger error-message payment-error mb-0 pb-0 pt-2" role="alert">
-            <p class="payment-error-message-text  mb-0"></p>
-        </div>
+        
     </div>
     <div class="card-body email-card cc-card">
         <form autocomplete="on" method="POST" action="${URLUtils.url('CheckoutServices-SubmitPayment')}"
