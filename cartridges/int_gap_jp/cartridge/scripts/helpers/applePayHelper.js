@@ -262,6 +262,52 @@ module.exports = {
         // If not, format it correctly
         return formattedStatecode.replace(/^(\d{3})(\d{4})$/, "$1-$2");        
 
-    }
+    },
 
+    validateAddress : function (address) {     
+        var errors = [];
+        
+        // Ensure required fields are provided
+        if (!address || !address.firstName || !address.lastName || !address.postalCode) {
+            errors.push('error.address.missing');
+        }
+        
+        // Check for length restrictions
+        if (address.firstName && address.firstName.length == 0) {
+            errors.push('error.address.street.length');
+        }
+        if (address.lastName && address.lastName.length == 0) {
+            errors.push('error.address.city.length');
+        }
+        if (address.postalCode && address.postalCode.length == 0) {
+            errors.push('error.address.postalcode.length');
+        }
+
+        // Check for the presence of the "〒" symbol in the postal code
+        var invalidSymbolPattern = /〒/;  // Check if the "〒" symbol is present
+        if (invalidSymbolPattern.test(address.postalCode)) {
+            errors.push('error.address.postalcode.specialChar');
+            return errors;  // Error message to update shipping address
+        }
+
+        // Format and validate the postal code and 
+        var formattedStateCode = this.formatStateCode(address.postalCode);
+        if (formattedStateCode) {
+            Transaction.wrap(function () {
+                address.postalCode = formattedStateCode;                
+            });
+        }
+        // (checking for country code "jp") & non-JP
+        var countryCode = address.countryCode.value || "";
+        if (address.countryCode.value == "jp") {
+            countryCode = countryCode.toUpperCase();
+            Transaction.wrap(function () {
+                address.countryCode.value = countryCode;                
+            });
+        } else if (countryCode != "JP") {
+            errors.push('error.invalid.countryCode');
+        }
+        
+        return errors;
+    }
 };
