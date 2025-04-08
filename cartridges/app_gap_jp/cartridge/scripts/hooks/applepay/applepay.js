@@ -3,28 +3,35 @@
 var Status = require('dw/system/Status');
 var Logger = require('dw/system/Logger');
 var Transaction = require('dw/system/Transaction');
-var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
 var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
 var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
 var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
-
+var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
+var URLUtils = require('dw/web/URLUtils');
 exports.authorizeOrderPayment = function (order) {
     var errors = [];
-    var applePayHookResult = new ApplePayHookResult();
-
-    var shippingAddress = order.shippingAddress;
-
+    // var applePayHookResult = new ApplePayHookResult();
+    var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
+    var Status = require('dw/system/Status');
+   
+    var shippingAddress = order.defaultShipment.shippingAddress;
+    
     if (shippingAddress) {
         // Validate the shipping address
         errors = applePayHelper.validateAddress(shippingAddress);
-
+        
         // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
         if (errors.length > 0) {
-            errors.forEach(function (errorMsg) {
-                applePayHookResult.setError(Resource.msg(errorMsg, 'checkout', null));
-            });
-
-            applePayHookResult.setStatus(ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+            for (let i = 0; i < errors.length; i++) {
+                const element = errors[i];
+                applePayLogger.info(element.toString());
+            }
+            var OrderMgr = require("dw/order/OrderMgr");
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            var error = new Status(Status.ERROR);
+            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+            var redirectUrl = URLUtils.url("Cart-Show");
+            var applePayHookResult = new ApplePayHookResult(error, redirectUrl);
             return applePayHookResult;
         }
     }
@@ -132,9 +139,8 @@ exports.createOrder = function (currentBasket, event) {
                     error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
                     applePayLogger.error("ApplePay payment processing declined {0}", error);
                 }
-                var Transaction = require("dw/system/Transaction");
-                var OrderMgr = require("dw/order/OrderMgr");
-                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                // var Transaction = require("dw/system/Transaction");
+                // Transaction.wrap(function () { currentBasket.customerEmail = ""; });
                 var applePayHookResult = new ApplePayHookResult(error, null);
                 return applePayHookResult;
             }
