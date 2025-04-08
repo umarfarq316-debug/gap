@@ -170,7 +170,7 @@ server.replace(
                         orderModel.orderEmail = accountModel.profile.email;
                     });
                 }
-            } else if (currentBasket.customerEmail) {
+            } else if (currentBasket.customerEmail && currentCustomer.anonymous != true) {
                 // Email address has already collected so fast forward to shipping stage
                 currentStage = "shipping";
             }

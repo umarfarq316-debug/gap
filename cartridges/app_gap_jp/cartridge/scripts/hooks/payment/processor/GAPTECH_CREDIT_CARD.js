@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj, order) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -215,7 +215,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     var rescode = '';
     var errorCode= '';
     var OrderMgr = require("dw/order/OrderMgr");
-    var order = OrderMgr.getOrder(orderNumber);
+    // var order = orderExistent;
     var ccAuthFraudResBody;
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
