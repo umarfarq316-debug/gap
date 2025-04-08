@@ -6,7 +6,17 @@
     data-create-shipment-url="${URLUtils.https('Checkout-SetBillingAddress')}"
     >
     <isif condition="${redirected && !empty(billingAddress)}">
-        <option value="manual-entry"
+        <option value="new"
+            data-first-name="" data-last-name=""
+            data-address1="" data-address2=""
+            data-city="" data-state-code=""
+            data-country-code="" data-postal-code=""
+            data-phone=""
+            >
+            ${Resource.msg('msg.new.address', 'checkout', null)}
+        </option>
+        <option value="${pdict.order.shipping && pdict.order.shipping.length > 0 ? pdict.order.shipping[0].UUID : ""}"
+            selected
             data-first-name="${billingAddress.firstName||''}"
             data-last-name="${billingAddress.lastName||''}"
             data-address1="${billingAddress.address1||''}"
