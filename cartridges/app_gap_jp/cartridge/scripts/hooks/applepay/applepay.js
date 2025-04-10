@@ -139,10 +139,13 @@ exports.createOrder = function (currentBasket, event) {
                     error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
                     applePayLogger.error("ApplePay payment processing declined {0}", error);
                 }
-                // var Transaction = require("dw/system/Transaction");
-                // Transaction.wrap(function () { currentBasket.customerEmail = ""; });
-                var applePayHookResult = new ApplePayHookResult(error, null);
-                return applePayHookResult;
+                
+                Transaction.wrap(function () {
+                    currentBasket.customerEmail = "";
+                    currentBasket.defaultShipment.shippingAddress.countryCode = "";
+                    currentBasket.defaultShipment.shippingAddress.postalCode = "";
+                });
+                return ApplePayHookResult(error, null);
             }
 
             ////////////////////////////////////////////
