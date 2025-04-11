@@ -9,30 +9,39 @@ var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalcul
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var URLUtils = require('dw/web/URLUtils');
 exports.authorizeOrderPayment = function (order) {
-    var errors = [];
-    // var applePayHookResult = new ApplePayHookResult();
-    var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
-    var Status = require('dw/system/Status');
-   
-    var shippingAddress = order.defaultShipment.shippingAddress;
+    if (order.status.value == 8) {
+        var OrderMgr = require("dw/order/OrderMgr");
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        var error = new Status(Status.ERROR);
+        error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+        var redirectUrl = URLUtils.url("Cart-Show");
+        var applePayHookResult = new ApplePayHookResult(error, redirectUrl);
+        return applePayHookResult;
+    } else {
+        var errors = [];
+        var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
+        var Status = require('dw/system/Status');
     
-    if (shippingAddress) {
-        // Validate the shipping address
-        errors = applePayHelper.validateAddress(shippingAddress);
+        var shippingAddress = order.defaultShipment.shippingAddress;
         
-        // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
-        if (errors.length > 0) {
-            for (let i = 0; i < errors.length; i++) {
-                const element = errors[i];
-                applePayLogger.info(element.toString());
+        if (shippingAddress) {
+            // Validate the shipping address
+            errors = applePayHelper.validateAddress(shippingAddress);
+            
+            // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
+            if (errors.length > 0) {
+                for (let i = 0; i < errors.length; i++) {
+                    const element = errors[i];
+                    applePayLogger.info(element.toString());
+                }
+                OrderMgr = require("dw/order/OrderMgr");
+                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                error = new Status(Status.ERROR);
+                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+                redirectUrl = URLUtils.url("Cart-Show");
+                applePayHookResult = new ApplePayHookResult(error, redirectUrl);
+                return applePayHookResult;
             }
-            var OrderMgr = require("dw/order/OrderMgr");
-            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            var error = new Status(Status.ERROR);
-            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
-            var redirectUrl = URLUtils.url("Cart-Show");
-            var applePayHookResult = new ApplePayHookResult(error, redirectUrl);
-            return applePayHookResult;
         }
     }
     return new Status(Status.OK);
@@ -47,8 +56,7 @@ exports.shippingMethodSelected = function (basket, shippingMethod, event, respon
 exports.shippingContactSelected = function (basket, event, response) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     COHelpers.recalculateBasket(basket);
-    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
-    var taxes = basketCalculationHelpers.calculateTaxes(basket);
+    basketCalculationHelpers.calculateTaxes(basket);
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.lineItems = response.lineItems.filter(item => item.label !== "Discounts");
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
@@ -130,22 +138,12 @@ exports.createOrder = function (currentBasket, event) {
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
             if (handlePaymentResult.error) {
-                if (handlePaymentResult.errorCode == "APPLEPAY_HARD_DECLINE") {
-                    error = new Status(Status.ERROR, "", Resource.msg("cart.payment.failed", "cart", null));
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "PLease Try Again");
-                    applePayLogger.error("ApplePay payment processing failed please try Again.{0}", error);
-                } else {
-                    error = new Status(Status.ERROR);
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "AUTH PAYMENT DECLINED");
-                    applePayLogger.error("ApplePay payment processing declined {0}", error);
-                }
-                
                 Transaction.wrap(function () {
                     currentBasket.customerEmail = "";
                     currentBasket.defaultShipment.shippingAddress.countryCode = "";
                     currentBasket.defaultShipment.shippingAddress.postalCode = "";
                 });
-                return ApplePayHookResult(error, null);
+                return order;
             }
 
             ////////////////////////////////////////////
@@ -171,7 +169,6 @@ exports.prepareBasket  = function (basket, parameters) {
 
 exports.getRequest = function (basket, request) {
     session.custom.applePaySession = 'yes';   // eslint-disable-line
-    //session.custom.blackboxdeviceid = basket.custom.blackboxdeviceid ? basket.custom.blackboxdeviceid : null;
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
     request.shippingMethods = applePayHelper.setShippingMethods(basket, request.shippingMethods);

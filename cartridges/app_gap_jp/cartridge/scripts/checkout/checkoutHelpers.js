@@ -75,8 +75,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj,
-                            order
+                            browserInfoObj
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -88,8 +87,6 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         authorizationResult.error = true;
-                        authorizationResult.rescode = result.rescode;
-                        authorizationResult.errorCode = result.errorCode;
                         break;
                     }
                 }
