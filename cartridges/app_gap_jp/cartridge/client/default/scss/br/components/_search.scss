@@ -1208,6 +1208,12 @@ header {
     .product-name , .price , .attribute .selected-color-name , .variation-attribute-label {
         color: $black;
     }
+    .modal-header {
+        padding: 8px 20px;
+    }
+    .modal-body {
+        padding-top: 0;
+    }
     .modal-header , .modal-body {
         background-color: $light-gray;
     }
@@ -1233,7 +1239,7 @@ header {
     }
     .js-attribute-selector.unselectable:disabled::after {
         transform: none;
-        height: 2px;
+        height: 1px;
         width: 30px;
         top: 21px;
         left: 0;
@@ -1243,4 +1249,49 @@ header {
     .shoplook-thumbnail-slider.arrows-visible .carousel-indicators::after {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, $light-gray 83.85%);
     }
+    .swatches-group {
+        .pricing-rating-container {
+            display: none;
+        }
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle {
+        width: 32px;
+        height: 32px;
+    } 
+    .pdp-color-swatches .color-attribute , .color-value {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+        border-radius: 0;
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle.color-value {
+        width: 38px;
+        height: 38px;
+    }
+    .swatches-group-items {
+        display: flex
+    }
+    .swatches__color {
+        height: 38px;
+        padding-right: 12px;
+    }
+    .attribute .selected-color-name .selected-color {
+        font-weight: 600;
+    }
+    
+    @include media-breakpoint-up(md) {
+        .carousel-indicators .slick-slide {
+            padding-bottom: 5px;
+        }
+        .details-row .col-md-7 {
+            padding-right: 5px;
+        }
+    }
+    .selected-color-name  {
+        .selected-color {
+            margin-left: 8px;
+        }
+    }
+
 }
