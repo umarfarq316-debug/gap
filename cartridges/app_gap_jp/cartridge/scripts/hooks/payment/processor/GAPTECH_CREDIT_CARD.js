@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj, order) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -215,7 +215,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     var rescode = '';
     var errorCode= '';
     var OrderMgr = require("dw/order/OrderMgr");
-    var order = OrderMgr.getOrder(orderNumber);
+    // var order = orderExistent;
     var ccAuthFraudResBody;
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
@@ -247,6 +247,9 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         } else if (session.custom.applePaySession === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
+        } else if (session.custom.applePaySession === "yes" && ccAuthFraudResponse && ccAuthFraudResponse.response == null) {
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
         }
 
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
@@ -269,7 +272,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     }
 
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails };
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode : errorCode};
 }
 
 /**
