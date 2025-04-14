@@ -1186,7 +1186,10 @@ header {
 
 #shopLookModal {
     .swatches-group-items{
-        margin-top: 6px;
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 16px;
     }
     .product-name {
         font-size: 16px !important;
@@ -1259,18 +1262,16 @@ header {
         height: 32px;
     } 
     .pdp-color-swatches .color-attribute , .color-value {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        
         background-color: transparent;
         border-radius: 0;
     }
     .pdp-color-swatches .color-attribute .swatch-circle.color-value {
         width: 38px;
         height: 38px;
-    }
-    .swatches-group-items {
-        display: flex
+        display: -webkit-box;
+        align-items: center;
+        justify-content: center;
     }
     .swatches__color {
         height: 38px;
@@ -1293,5 +1294,11 @@ header {
             margin-left: 8px;
         }
     }
-
+    .price .starting, .price .range, .price .sales {
+        font-weight: 600;
+    }
+    .marketing-flag {
+        margin-top: 0;
+        padding: 0;
+    }
 }
