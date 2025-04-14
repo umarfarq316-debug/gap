@@ -9,7 +9,7 @@ function postAuthorization(paymentResponse) { // eslint-disable-line no-unused-v
     var acceptedResultCodes = [constants.RESULTCODES.AUTHORISED, constants.RESULTCODES.SOFTDECLINE];
     var presentToShopperResultCodes = [constants.RESULTCODES.IDENTIFYSHOPPER, constants.RESULTCODES.CHALLENGESHOPPER];
     var refusedResultCodes = [constants.RESULTCODES.ERROR, constants.RESULTCODES.REFUSED, constants.RESULTCODES.DECLINED,];
-    var resultCode = paymentResponse.rescode;
+    var resultCode = "rescode" in paymentResponse ? paymentResponse.rescode : null;
     // Check the response object from payment call
     if (acceptedResultCodes.indexOf(resultCode) !== -1) {
         return {
