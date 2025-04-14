@@ -1248,3 +1248,25 @@ button.js-attribute-selector.longTextJS {
         padding: 0;
     }
 }
+
+.PDP-page {
+    @include media-breakpoint-down(sm) {
+        .p-w-r .pr-snippet-stars-reco-inline .pr-snippet-read-and-write span {
+            font-size: 12px !important;
+            color: #404040;
+            padding-right: 0;
+        }
+        .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-read-and-write .pr-snippet-write-review-link.pr-underline {
+            color: #404040 !important;
+            margin-right: 0;
+        }
+        .product-number-rating .ratings {
+            margin-right: 0;
+            padding-right: 0;
+        }
+        .p-w-r .pr-snippet .pr-snippet-stars-png .pr-star-v4-0-filled:last-child {
+            padding-right: 0;
+            margin-right: 0;
+        }
+    }
+}
