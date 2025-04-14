@@ -207,11 +207,14 @@ module.exports = {
                 } else if (!empty(errorJSON) && errorJSON.errorCode == Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
                     session.custom.externalCustomerId = errorJSON.moreInfo;
                 }
+            } else if (httpResponse.error) { 
+                return {error : true};
             } else {
                 session.custom.externalCustomerId = response.externalCustomerId;
             }
         } catch (error) {
-            applePayLogger.error("Create anonymous customer failed", error);
+            applePayLogger.error("Create anonymous customer failed/ externalCustomerId doesn't exist", error);
+            return {error : true};
         }
     },
 

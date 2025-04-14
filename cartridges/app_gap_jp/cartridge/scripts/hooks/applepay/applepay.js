@@ -84,9 +84,10 @@ exports.createOrder = function (currentBasket, event) {
 
             // Checks the address object and prevents the HTTP call if address fields are empty
             if (empty(tokenData)) {
-                Logger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
-
-                return { error: true };
+                applePayLogger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
+                redirectUrl = URLUtils.url("Cart-Show");
+                applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+                return applePayHookResult;
             }
             var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData);
             if (decryptedPaymentInfo.error) {
@@ -95,10 +96,10 @@ exports.createOrder = function (currentBasket, event) {
                     var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
                     var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
                 }
-
-                return {
-                    valid : false,
-                };
+                applePayLogger.error(Resource.msg("decryptedInfo.applePay.not.found", "applepay", null));
+                redirectUrl = URLUtils.url("Cart-Show");
+                applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+                return applePayHookResult;
             }
 
             var authObj = session.privacy.auth ? session.privacy.auth : null;
@@ -106,7 +107,14 @@ exports.createOrder = function (currentBasket, event) {
             if (authObj && authObj.externalCustomerID) {
                 session.custom.externalCustomerId = authObj.externalCustomerID;
             } else {
-                applePayHelper.createAnonymousCustomer(currentBasket);
+                var resultProfile = applePayHelper.createAnonymousCustomer(currentBasket);
+                if (resultProfile.error == true) {
+                    applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
+                    error = new Status(Status.ERROR);
+                    var redirectUrl = URLUtils.url("Cart-Show");
+                    var applePayHookResult = new ApplePayHookResult(error, redirectUrl);
+                    return applePayHookResult;
+                }
             }
 
             applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
@@ -114,8 +122,13 @@ exports.createOrder = function (currentBasket, event) {
             // Creates a new order.
             var order = COHelpers.createOrder(currentBasket);
             if (!order) {
+                applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
                 error = new Status(Status.ERROR);
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, "Unable to create order in CreateOrder applePay Hook");
+                error = new Status(Status.ERROR);
+                redirectUrl = URLUtils.url("Cart-Show");
+                applePayHookResult = new ApplePayHookResult(error, redirectUrl);
+                return applePayHookResult;
             }
 
             var req ="";
@@ -157,7 +170,10 @@ exports.createOrder = function (currentBasket, event) {
             }
             return order;
         } catch (error) {
-            applePayLogger.error("Applepay payment processing handler {0}", error);
+            applePayLogger.error("Applepay createOrder hook processing handler {0}", error);
+            redirectUrl = URLUtils.url("Cart-Show");
+            applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+            return applePayHookResult;
         }
     }
 };
@@ -179,4 +195,5 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     session.custom.applePaySessionReset = "yes";   // eslint-disable-line
+    session.privacy.anonymous_auth = {};
 };
