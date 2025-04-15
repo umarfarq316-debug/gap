@@ -75,8 +75,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj,
-                            order
+                            browserInfoObj
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
