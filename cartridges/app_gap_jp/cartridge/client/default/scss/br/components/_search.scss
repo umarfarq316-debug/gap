@@ -1182,3 +1182,123 @@ header {
     box-shadow: none !important;
     padding: 0 !important;
 }
+
+
+#shopLookModal {
+    .swatches-group-items{
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+    .product-name {
+        font-size: 16px !important;
+        line-height: 24px;
+        margin-bottom: 8px;
+    }
+    .product-detail .attributes {
+        box-shadow: none;
+    }
+    .variation-attribute-label {
+        margin-bottom: 0;
+    }
+    .view-fullDetails-link {
+        font-weight: 600;
+    }
+    .variation-attribute-label::after {
+        content: '';
+    }
+    .product-name , .price , .attribute .selected-color-name , .variation-attribute-label {
+        color: $black;
+    }
+    .modal-header {
+        padding: 8px 20px;
+    }
+    .modal-body {
+        padding-top: 0;
+    }
+    .modal-header , .modal-body {
+        background-color: $light-gray;
+    }
+    .add-to-cart {
+        background-color: $black;
+    }
+    .attribute-selector-button.selectable.selected {
+        background-color: transparent;
+        color: $black !important;
+        border-bottom: 2px solid black !important;
+    }
+    .swatches__color {
+        padding: 0 16px 16px 0;
+    }
+    .js-attribute-selector {
+        border: 0;
+        border-radius: 0;
+        padding: 10px;
+        margin-right: 18px;
+    }
+    .js-attribute-selector.unselectable:disabled {
+        background-color: transparent !important
+    }
+    .js-attribute-selector.unselectable:disabled::after {
+        transform: none;
+        height: 1px;
+        width: 30px;
+        top: 21px;
+        left: 0;
+        right: 0;
+        margin: auto;
+    }
+    .shoplook-thumbnail-slider.arrows-visible .carousel-indicators::after {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, $light-gray 83.85%);
+    }
+    .swatches-group {
+        .pricing-rating-container {
+            display: none;
+        }
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle {
+        width: 32px;
+        height: 32px;
+    } 
+    .pdp-color-swatches .color-attribute , .color-value {
+        
+        background-color: transparent;
+        border-radius: 0;
+    }
+    .pdp-color-swatches .color-attribute .swatch-circle.color-value {
+        width: 38px;
+        height: 38px;
+        display: -webkit-box;
+        align-items: center;
+        justify-content: center;
+    }
+    .swatches__color {
+        height: 38px;
+        padding-right: 12px;
+    }
+    .attribute .selected-color-name .selected-color {
+        font-weight: 600;
+    }
+    
+    @include media-breakpoint-up(md) {
+        .carousel-indicators .slick-slide {
+            padding-bottom: 5px;
+        }
+        .details-row .col-md-7 {
+            padding-right: 5px;
+        }
+    }
+    .selected-color-name  {
+        .selected-color {
+            margin-left: 8px;
+        }
+    }
+    .price .starting, .price .range, .price .sales {
+        font-weight: 600;
+    }
+    .marketing-flag {
+        margin-top: 0;
+        padding: 0;
+    }
+}
