@@ -1212,7 +1212,10 @@ header {
         color: $black;
     }
     .modal-header {
-        padding: 8px 20px;
+            padding: 8px 16px;
+        @include media-breakpoint-up(md) { 
+            padding: 8px 20px;
+        }
     }
     .modal-body {
         padding-top: 0;
@@ -1234,8 +1237,11 @@ header {
     .js-attribute-selector {
         border: 0;
         border-radius: 0;
-        padding: 10px;
+        padding:5px 10px;
         margin-right: 18px;
+    }
+    .product-details-block .marketing-flags {
+        margin-top: 8px;
     }
     .js-attribute-selector.unselectable:disabled {
         background-color: transparent !important
@@ -1300,5 +1306,10 @@ header {
     .marketing-flag {
         margin-top: 0;
         padding: 0;
+    }
+    .product-details-block {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 16px;
+        }
     }
 }
