@@ -1,31 +1,9 @@
-// Helvetica font family
+// GapSans font family
 
 @font-face {
-    font-family: 'Helvetica Neue LT Pro';
-    src: url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff2') format('woff2'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff') format('woff'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.ttf') format('truetype');
+    font-family: 'GapSans-Regular';
+    src: url('../../fonts/gapSans/GapSans-Regular.woff2') format('woff2');
     font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Helvetica Neue LT Pro';
-    src: url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff2') format('woff2'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff') format('woff'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face { 
-    font-family: 'Helvetica Neue LT Pro';
-    src: url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff2') format('woff2'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.woff') format('woff'),
-        url('../../fonts/helvetica/HelveticaNeueLTPro-Md.ttf') format('truetype');
-    font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
