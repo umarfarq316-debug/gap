@@ -269,7 +269,10 @@ module.exports = {
 
     validateAddress : function (address) {     
         var errors = [];
-        
+        //shipping
+        //address1 city prefecture
+        //billing
+        //first name last name without prefecture
         // Ensure required fields are provided
         if (!address || !address.firstName || !address.lastName || !address.postalCode) {
             errors.push('error.address.missing');
