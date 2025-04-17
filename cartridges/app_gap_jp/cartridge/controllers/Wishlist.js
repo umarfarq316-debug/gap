@@ -5,6 +5,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var ProductFactory = require("*/cartridge/scripts/factories/product");
 
 server.extend(module.superModule);
 
@@ -70,6 +71,7 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
 server.append("Show", function (req, res, next) {
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     seoHelper.getSeoPageTitle(req.pageMetaData, "wishlist.show");
+    var ProductMgr = require("dw/catalog/ProductMgr");
 
     var viewData = res.getViewData();
     viewData.breadcrumbs = [];
@@ -86,6 +88,21 @@ server.append("Show", function (req, res, next) {
         url: URLUtils.home().toString()
     });
 
+    var productViewDataArray = [];
+    for (var i = 0; i < viewData.wishlist.items.length; i++) {
+        var wishListItem = viewData.wishlist.items[i];
+        var product = ProductMgr.getProduct(wishListItem.pid); 
+        productViewDataArray.push({
+            product_brand: product.brand,
+            product_category: product.categories && product.categories.length > 0 ? product.categories[0].displayName : "",
+            product_id: product.ID.slice(0, 6),
+            product_gross_retail: product.priceModel.price > 0 ? (product.priceModel.price.value).toString() : product.priceModel.minPrice.value.toString(),
+            product_name: product.name,
+            product_quantity: 1,
+        });
+    }
+    viewData.wishListObj = JSON.stringify(productViewDataArray);
+
     res.setViewData(viewData);
     next();
 });
@@ -101,6 +118,7 @@ server.append("AddProduct", function (req, res, next) {
     var customer = req.currentCustomer.raw; 
     session.custom.addToWhishList = false;
     var pid = req.form.pid  || "";
+    var product = ProductFactory.get({pid: pid});
     if (customer.profile == null) {
         session.custom.addToWhishList = true;
         session.custom.pid = pid;
@@ -112,9 +130,22 @@ server.append("AddProduct", function (req, res, next) {
     } else {
         res.json({
             success: true,
-            message: Resource.msg("wishlist.addto.success", "wishlist", null)
+            message: Resource.msg("wishlist.addto.success", "wishlist", null),
+            product: product
         });
     }
+    next();
+});
+
+server.append("RemoveProduct", function (req, res, next) {
+    var pid = req.httpParameterMap.pid.value  || "";
+    var product = ProductFactory.get({pid: pid});
+
+    res.json({
+        success: true,
+        product: product
+    });
+    
     next();
 });
 

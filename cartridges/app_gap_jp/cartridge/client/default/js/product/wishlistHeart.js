@@ -95,6 +95,7 @@ module.exports = {
                     displayMessageAndChangeIcon(data);
                     updateWishlistIcon(url, pid);
                     addProductToWishlistData(pid);       
+                    $(document).trigger("utag:addtofavorite", data);       
                 },
                 error: function (err) {
                     if (err.responseJSON) {

@@ -39,7 +39,7 @@ output.removeFromWishlist = function () {
                 type: "get",
                 dataType: "json",
                 data: {},
-                success: function () {
+                success: function (data) {
                     var pageNumber = $(".wishlistItemCardsData").data("page-number") - 1;
                     renderNewPageOfItems(pageNumber, false);
                     var className;
@@ -51,6 +51,7 @@ output.removeFromWishlist = function () {
                         updateWishlistIcon(url, className);
                         removeItemFromWishListData(pid);
                     }
+                    $(document).trigger("utag:removefromfavorite", data);
                 },
                 error: function () {
                     $.spinner().stop();
@@ -136,6 +137,18 @@ function removeItemFromWishListData(pid) {
     });
     
     $(".wishlist-items").data("wishlistItems", newWishList);
+}
+
+function viewWishList(wishListObjData) {
+    wishListObjData.forEach(function (item) {
+        $(document).trigger("utag:viewfavorite", item);
+    });
+}
+
+var wishListObj = document.querySelector(".wishListObj");
+if (wishListObj && wishListObj.value) {
+    var viewWishListObj = JSON.parse(wishListObj.value);
+    viewWishList(viewWishListObj);
 }
 
 module.exports = output;
