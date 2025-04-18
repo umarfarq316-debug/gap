@@ -1185,6 +1185,55 @@ header {
 
 
 #shopLookModal {
+    .shop-Look-Modal-dialog {
+        @include media-breakpoint-up(md) {
+            margin-top: 80px;
+        }
+    }
+    .modal-content{
+        border-width: 0;
+    }
+    .shoplook-thumbnail-slider.arrows-visible .carousel-indicators::after {
+        bottom: 0;
+    }
+    .carousel-indicators::after {
+        
+        @include media-breakpoint-down(md) {
+            content: "";
+            width: 24px;
+            position: absolute;
+            height: 100%;
+            right: -1px;
+            top: 0;
+            bottom: initial;
+            background: linear-gradient(270deg, #F6F4EB 12.5%, rgba(246, 244, 235, 0.00) 100%) !important;
+         }
+    }
+    
+    @include media-breakpoint-up(md) {
+        .slick-list {
+            height: 406px !important;
+        }
+        .slick-arrow {
+            top: 94% !important;
+        }
+    }
+    
+    @include media-breakpoint-down(md) {
+        .slick-arrow.slick-next {
+            right: 0;
+            top: 28%;
+            background-image: url(../images/chevron-black.svg);
+        }
+        .slick-arrow.slick-prev {
+            left: inherit;
+            right: 0;
+            top: 52%;
+            background-image: url(../images/chevron-black.svg);
+            transform: rotate(180deg);
+        }
+    }
+    
     .swatches-group-items{
         margin-top: 8px;
         display: flex;
@@ -1225,6 +1274,9 @@ header {
     }
     .add-to-cart {
         background-color: $black;
+        @include media-breakpoint-down(md) {
+           height: 48px;
+        }
     }
     .attribute-selector-button.selectable.selected {
         background-color: transparent;
@@ -1240,8 +1292,13 @@ header {
         padding:5px 10px;
         margin-right: 18px;
     }
+    .btn-close {
+        opacity: 1;
+    }
     .product-details-block .marketing-flags {
-        margin-top: 8px;
+        .marketing-flag{
+            margin-top: 8px;
+        }
     }
     .js-attribute-selector.unselectable:disabled {
         background-color: transparent !important
@@ -1250,7 +1307,7 @@ header {
         transform: none;
         height: 1px;
         width: 30px;
-        top: 21px;
+        top: 18px;
         left: 0;
         right: 0;
         margin: auto;
@@ -1279,6 +1336,9 @@ header {
         align-items: center;
         justify-content: center;
     }
+    img.swatch-circle {
+        border: 1px solid #929292;
+    }
     .swatches__color {
         height: 38px;
         padding-right: 12px;
@@ -1306,10 +1366,42 @@ header {
     .marketing-flag {
         margin-top: 0;
         padding: 0;
+        color: $black !important;
     }
     .product-details-block {
         @include media-breakpoint-down(md) {
             margin-bottom: 16px;
+            margin-top: 16px;
         }
+    }
+    .color-attribute .swatch-circle.selected {
+        border-width: 1.5px;
+    }
+    .add-to-cart-wrap .quantity-select  {
+        color: $black !important;
+        border-radius: 0;
+    }
+    .attribute .selected-color-name {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 4px;
+        }
+    }
+    .thumbnail-slider-wrap {
+        @include media-breakpoint-down(md) {
+            margin-top: 0px;
+        }
+    }
+    .pdp-main-carousel:not(.slick-initialized) {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 10px;
+        }
+    }
+    .shoplook-thumbnail-slider .carousel-item {
+        @include media-breakpoint-down(md) { 
+            display: block !important;
+        }
+    }
+    .view-fullDetails-link {
+        line-height: 23px;
     }
 }
