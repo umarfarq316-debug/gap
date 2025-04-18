@@ -43,7 +43,9 @@ exports.authorizeOrderPayment = function (order) {
                     applePayLogger.error("shippingAddress:" +elementShippingAdd.toString());
                 }
                 OrderMgr = require("dw/order/OrderMgr");
-                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                Transaction.wrap(function () { 
+                    order.billing.payment.selectedPaymentInstruments = {};
+                    OrderMgr.failOrder(order, true); });
                 error = new Status(Status.ERROR);
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
                 redirectUrl = URLUtils.url("Cart-Show");
@@ -62,7 +64,9 @@ exports.authorizeOrderPayment = function (order) {
                     applePayLogger.error("billingAddress:" + elementBillingAdd.toString());
                 }
                 OrderMgr = require("dw/order/OrderMgr");
-                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                Transaction.wrap(function () { 
+                    order.billing.payment.selectedPaymentInstruments = {};
+                    OrderMgr.failOrder(order, true); });
                 error = new Status(Status.ERROR);
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
                 redirectUrl = URLUtils.url("Cart-Show");
