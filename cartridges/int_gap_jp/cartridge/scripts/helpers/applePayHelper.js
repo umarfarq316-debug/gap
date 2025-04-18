@@ -288,9 +288,15 @@ module.exports = {
         if (address.postalCode && address.postalCode.length == 0) {
             errors.push('error.address.postalcode.length');
         }
+        if (address.city && address.city.length == 0) {
+            errors.push('error.address.city.length');
+        }
+        if (address.address1 && address.address1.length == 0) {
+            errors.push('error.address.address1.length');
+        }
 
         // Check for the presence of the "〒" symbol in the postal code
-        var invalidSymbolPattern = /〒/;  // Check if the "〒" symbol is present
+        var invalidSymbolPattern = /〒|^〠/;  // Check if "〒" is present anywhere or "〠" is at the beginning
         if (invalidSymbolPattern.test(address.postalCode)) {
             errors.push('error.address.postalcode.specialChar');
             return errors;  // Error message to update shipping address
