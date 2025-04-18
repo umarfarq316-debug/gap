@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <!-- form for creating and editing return form -->
+    <group formid="yamatoReturn">
+
+        <!-- field for edit credit card number -->
+        <field
+            formid="orderNumber"
+            label="label.yomota.input.ordernumber"
+            type="string"
+            mandatory="false"
+            max-length="10"/>
+
+        <field
+			formid="email"
+			label="label.yamota.input.email"
+			mandatory="true"
+			max-length="50"
+			missing-error="error.message.required"
+			parse-error="error.message.parse.email.profile.form"
+			range-error="error.message.50orless"
+			regexp="^[\w.\+\-]+@[\w.\-]+\.[\w]{2,6}$"
+			value-error="ValueErrorText"
+			type="string"/>
+
+        <field
+			formid="fullname"
+			label="label.yamota.input.fullname"
+			mandatory="true"
+			max-length="30"
+			missing-error="error.message.required"
+			range-error="error.message.50orless"
+			type="string" />
+
+		<field
+			formid="fullnamekatakana"
+			label="label.yamota.input.fullnamekatakana"
+			mandatory="true"
+			max-length="30"
+			missing-error="error.message.required"
+			range-error="error.message.50orless"
+			type="string" />
+
+		<field formid="address" 
+			label="label.yamota.input.address" 
+			type="string" 
+			mandatory="true" 
+			max-length="50"
+           missing-error="address.address1.missing" 
+		   range-error="error.message.100orless"/>
+        
+        <field formid="phone" label="label.yamota.input.phonenumber" description="address.phone.example" type="string" mandatory="true"
+           binding="phone" min-length="10" max-length="20"
+           missing-error="address.phone.missing"
+           range-error="error.message.between10and20"
+           parse-error="error.message.parse.phone"/>
+
+
+        <!-- use fields from return address definition -->
+        <include formid="addressFields" name="address"/>
+
+        <!-- action for actually submitting the return form -->
+        <action formid="save" valid-form="true"/>
+    </group>
+</form>

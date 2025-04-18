@@ -1,0 +1,149 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets");
+        assets.addJs("/js/return.js");
+    </isscript>
+    <div class="containerYomotoForm">
+        <form class="shipping-form" autocomplete="on" novalidate action="${URLUtils.url('Yamota-YamotaConfirm','currentYamotoStage', 'startReturn')}" method="post">
+            <isprint value="${Resource.msg("label.yamota.input.YamotoReturnRequest", "forms", null)}" encoding="on" />
+            <div class="field-group">
+                <legend>
+                    <isprint value="${Resource.msg("label.yomota.input.ordernumber", "forms", null)}" encoding="on" />
+                </legend>
+                <div class="form-group">
+                    <input type="text" class="form-control" <isprint value="${pdict.yamatoReturnForm.yamatoReturn.orderNumber.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}"
+                        placeholder="${pdict.yamatoReturnForm.yamatoReturn.orderNumber.label}">
+                    <label class="form-control-label" for="lastName">
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.orderNumber.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="field-group">
+                    <legend class="mb-1">
+                        <isprint value="${Resource.msg("label.yamota.input.email", "forms", null)}" encoding="on" />
+                    </legend>
+                    <div class="form-group mt-2 <isif condition="${pdict.yamatoReturnForm.yamatoReturn.email.mandatory === true}">required</isif>">
+                        <input type="email" class="form-control" id="email"
+                            <isprint value="${pdict.yamatoReturnForm.yamatoReturn.email.attributes}" encoding="off" />
+                            data-missing-error="${Resource.msg('error.data.email', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            data-pattern-mismatch="${Resource.msg('error.data.email', 'forms', null)}"
+                            data-parse-error="${Resource.msg('error.message.parse.email.profile.form', 'forms', null)}"
+                            placeholder="${pdict.yamatoReturnForm.yamatoReturn.email.label}">
+                        <label class="form-control-label" for="email">
+                            <isprint value="${pdict.yamatoReturnForm.yamatoReturn.email.label}" encoding="htmlcontent" />
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+                <legend class="mb-1">
+                    <isprint value="${Resource.msg("label.yamota.input.fullname", "forms", null)}" encoding="on" />
+                </legend>
+                <div class="form-group <isif condition="${pdict.yamatoReturnForm.yamatoReturn.fullname.mandatory === true}">required</isif>">
+                    <input type="text" class="form-control" id="firstName"
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.fullname.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}"
+                        placeholder="${pdict.yamatoReturnForm.yamatoReturn.fullname.label}">
+                    <label class="form-control-label" for="firstName">
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.fullname.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <legend>
+                    <isprint value="${Resource.msg("label.yamota.input.fullnamekatakana", "forms", null)}" encoding="on" />
+                </legend>
+                <div class="form-group <isif condition="${pdict.yamatoReturnForm.yamatoReturn.fullnamekatakana.mandatory === true}">required</isif>">
+                    <input type="tel" class="form-control addressZipCode registration-postalCode" id="fullnamekatakana"
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.fullnamekatakana.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.30orless', 'forms', null)}"
+                        placeholder="${pdict.yamatoReturnForm.yamatoReturn.fullnamekatakana.label}">
+                    <label class="form-control-label" for="postalCode">
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.fullnamekatakana.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <legend>
+                    <isprint value="${Resource.msg("label.yamota.input.address", "forms", null)}" encoding="on" />
+                </legend>
+                <div class="form-group <isif condition="${pdict.yamatoReturnForm.yamatoReturn.address.mandatory === true}">required</isif>">
+                    <input type="tel" class="form-control addressZipCode registration-postalCode" id="fullnamekatakana"
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.address.attributes}" encoding="off" />
+                        data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}"
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                        placeholder="${pdict.yamatoReturnForm.yamatoReturn.address.label}">
+                    <label class="form-control-label" for="postalCode">
+                        <isprint value="${pdict.yamatoReturnForm.yamatoReturn.address.label}" encoding="htmlcontent" />
+                    </label>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="row">
+                <div class="col-sm-12 full-input">
+                    <legend>
+                        <isprint value="${Resource.msg("label.yamota.input.phonenumber", "forms", null)}" encoding="on" />
+                    </legend>
+                    <div class="form-group
+                            ${pdict.yamatoReturnForm.yamatoReturn.phone.mandatory === true ? "required" : ""}
+                            ${pdict.yamatoReturnForm.yamatoReturn.phone.htmlName}"
+                            >
+                        <input type="text" class="form-control" id="phone"
+                            <isprint value="${pdict.yamatoReturnForm.yamatoReturn.phone.attributes}" encoding="off" />
+                            placeholder="${pdict.yamatoReturnForm.yamatoReturn.phone.label}"
+                            autocomplete="tel"
+                            data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.between10and14', 'forms', null)}"
+                            data-parse-error="${Resource.msg('error.message.parse.phone', 'forms', null)}"
+                            data-custom-error="${Resource.msg('error.message.hyphennotallowed', 'forms', null)}"
+                            data-pattern-mismatch="${Resource.msg('error.message.between10and14','forms',null)}">
+                        <label class="form-control-label" for="phone">
+                            <isprint value="${pdict.yamatoReturnForm.yamatoReturn.phone.label}" encoding="off" />
+                        </label>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">${Resource.msg("label.yamota.input.SubmitButton", "forms", null)}</button>
+        </form>
+    </div>
+
+    <!-- Step 2: -->
+    <isprint value="${Resource.msg("label.yamota.input.yamotoRetrunDetails", "forms", null)}" encoding="on" />
+    <div id="formDataContainer"></div>
+    <div class="containerYomotoConfirm d-none">
+        <isprint value="${Resource.msg("label.yamota.input.ReturnMethod", "forms", null)}" encoding="on" /></br>
+        <div>
+            <input type="radio" name="returnMethod" value="Home Pickup" required />${Resource.msg("label.yamota.input.HomePickup", "forms", null)}
+        </div>
+        <div>
+            <input type="radio" name="returnMethod" value="Convenience Store Drop-off" required /> ${Resource.msg("label.yamota.input.convenienceStore", "forms", null)}
+        </div>
+        <button type="submit" class="yamato-confirm-order" data-action="${URLUtils.url("Yamota-YamotaComplete","currentYamotoStage", "startConfirm")}">${Resource.msg("label.yamota.input.SubmitReturn", "forms", null)}</button></br>
+        <div class="col text-center">
+            <a href="${URLUtils.url('Yamota-Show')}" class="text-center" aria-label="${Resource.msg('label.yamota.input.mypage','forms',null)}">
+                <isprint value="${Resource.msg('label.yamota.input.mypage','forms',null)}" encoding="off" />
+            </a>
+        </div>
+    </div>
+
+    <!-- Step 3: -->
+    <div class="yomotoCompleteContainer d-none">
+        <isprint value="${Resource.msg("label.yamota.input.YomotocompleteForm", "forms", null)}" encoding="on" />
+        ${Resource.msg('label.yamota.input.TrackingNumber','forms',null)}:<span id="trackingNum"></span>
+        ${Resource.msg('label.yamota.input.ReturnMethod','forms',null)}:<span id="selectedReturnMethod"></span>
+        <img id="qrCodeImg" src="" alt="Yamato QR Code" />
+        <isprint value="${Resource.msg("label.yamota.input.QrCode", "forms", null)}" encoding="on" />
+    </div>
+</isdecorate>
