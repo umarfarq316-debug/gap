@@ -15,7 +15,9 @@ exports.authorizeOrderPayment = function (order) {
             return applePayHookResult;
         } else  {
             var OrderMgr = require("dw/order/OrderMgr");
-            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            Transaction.wrap(function () { 
+                order.billing.payment.selectedPaymentInstruments = {};
+                OrderMgr.failOrder(order, true); });
             var error = new Status(Status.ERROR);
             error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
             redirectUrl = URLUtils.url("Cart-Show");
@@ -76,6 +78,7 @@ exports.shippingMethodSelected = function (basket, shippingMethod, event, respon
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     cartHelper.setShippingMethod();
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
+    response.lineItems = response.lineItems.filter(item => item.label !== "Discounts");
     response.total = applePayHelper.recalculateApplePayTotals(basket, response.total, response.lineItems);
 };
 exports.shippingContactSelected = function (basket, event, response) {
@@ -122,9 +125,8 @@ exports.createOrder = function (currentBasket, event) {
                 // Check if there is any invalid field error in the save address response
                 if (decryptedPaymentInfo.error.message) {
                     var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
-                    var errorCode = errorMessage.errorCode ? errorMessage.errorCode : "";
+                    applePayLogger.error(Resource.msg("decryptedInfo.applePay.not.found", "applepay", null, errorMessage.fault.faultstring.toString()));
                 }
-                applePayLogger.error(Resource.msg("decryptedInfo.applePay.not.found", "applepay", null));
                 redirectUrl = URLUtils.url("Cart-Show");
                 applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
                 return null;
@@ -211,7 +213,7 @@ exports.createOrder = function (currentBasket, event) {
             }
             return order;
         } catch (error) {
-            applePayLogger.error(Resource.msg("order.applePay.createOrder.exception", "applepay", null));
+            applePayLogger.error(Resource.msg("order.applePay.createOrder.exception", "applepay", null, error.toString()));
             Transaction.wrap(function () {
                 currentBasket.customerEmail = "";
             });
