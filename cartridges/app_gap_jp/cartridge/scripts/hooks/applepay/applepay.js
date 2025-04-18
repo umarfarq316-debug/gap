@@ -37,8 +37,8 @@ exports.authorizeOrderPayment = function (order) {
             // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
             if (errors.length > 0) {
                 for (let i = 0; i < errors.length; i++) {
-                    const element = errors[i];
-                    applePayLogger.error("shippingAddress:" +element.toString());
+                    const elementShippingAdd = errors[i];
+                    applePayLogger.error("shippingAddress:" +elementShippingAdd.toString());
                 }
                 OrderMgr = require("dw/order/OrderMgr");
                 Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
@@ -56,8 +56,8 @@ exports.authorizeOrderPayment = function (order) {
             // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
             if (errors.length > 0) {
                 for (let i = 0; i < errors.length; i++) {
-                    const element = errors[i];
-                    applePayLogger.error("billingAddress:" + element.toString());
+                    const elementBillingAdd = errors[i];
+                    applePayLogger.error("billingAddress:" + elementBillingAdd.toString());
                 }
                 OrderMgr = require("dw/order/OrderMgr");
                 Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
