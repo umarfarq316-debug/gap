@@ -323,7 +323,7 @@ module.exports = {
         return errors;
     },
 
-    resetBasket : function (currentBasket) {   
+    resetApplePayBasket : function (currentBasket) {   
         var collections = require("*/cartridge/scripts/util/collections");
         var PaymentInstrument = require("dw/order/PaymentInstrument");
         Transaction.wrap(function () {

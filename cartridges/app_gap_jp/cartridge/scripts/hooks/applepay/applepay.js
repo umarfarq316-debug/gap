@@ -126,7 +126,7 @@ exports.createOrder = function (currentBasket, event) {
                     var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
                     applePayLogger.error(Resource.msg("decryptedInfo.applePay.not.found", "applepay", JSONHelper.stringify(errorMessage)));
                 }
-                applePayHelper.resetBasket(currentBasket);
+                applePayHelper.resetApplePayBasket(currentBasket);
                 return null;
             }
 
@@ -147,7 +147,7 @@ exports.createOrder = function (currentBasket, event) {
 
             applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
         } catch (error) {
-            applePayHelper.resetBasket(currentBasket);
+            applePayHelper.resetApplePayBasket(currentBasket);
             applePayLogger.error("Applepay createOrder hook processing handler" + error.toString());
             return null;
         }
@@ -156,7 +156,7 @@ exports.createOrder = function (currentBasket, event) {
         try {
             var order = COHelpers.createOrder(currentBasket);
             if (!order) {
-                applePayHelper.resetBasket(currentBasket);
+                applePayHelper.resetApplePayBasket(currentBasket);
                 applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
                 return order;
             }
@@ -190,14 +190,14 @@ exports.createOrder = function (currentBasket, event) {
                 error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
             }
             if (handlePaymentResult.error) {
-                applePayHelper.resetBasket(currentBasket);
+                applePayHelper.resetApplePayBasket(currentBasket);
                 return order;
             }
             return order;
         } catch (error) {
             applePayLogger.error(Resource.msg("order.applePay.createOrder.exception", "applepay", null, error.toString()));
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-            applePayHelper.resetBasket(currentBasket);
+            applePayHelper.resetApplePayBasket(currentBasket);
             return order;
         }
     }
@@ -220,6 +220,6 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     session.custom.applePaySessionReset = "yes";   // eslint-disable-line
-    applePayHelper.resetBasket(basket);
+    applePayHelper.resetApplePayBasket(basket);
     session.privacy.anonymous_auth = {};
 };
