@@ -321,5 +321,23 @@ module.exports = {
         }
         
         return errors;
+    },
+
+    resetBasket : function (currentBasket) {   
+        var collections = require("*/cartridge/scripts/util/collections");
+        var PaymentInstrument = require("dw/order/PaymentInstrument");
+        Transaction.wrap(function () {
+            currentBasket.customerEmail = "";
+            currentBasket.defaultShipment.shippingAddress.countryCode = "";
+            currentBasket.defaultShipment.shippingAddress.postalCode = "";
+            currentBasket.custom.blackboxdeviceid = "";
+            var paymentInstruments = currentBasket.getPaymentInstruments(
+                PaymentInstrument.METHOD_DW_APPLE_PAY
+            );
+     
+            collections.forEach(paymentInstruments, function (item) {
+                currentBasket.removePaymentInstrument(item);
+            });
+        });
     }
 };
