@@ -1220,6 +1220,10 @@ header {
     }
     
     @include media-breakpoint-down(md) {
+        .slick-arrow {
+            width: 28px;
+            height: 28px;
+        }
         .slick-arrow.slick-next {
             right: 0;
             top: 28%;
@@ -1239,6 +1243,9 @@ header {
         display: flex;
         flex-wrap: wrap;
         row-gap: 16px;
+         @include media-breakpoint-down(md) {
+            margin-top: 4px;
+         }
     }
     .product-name {
         font-size: 16px !important;
