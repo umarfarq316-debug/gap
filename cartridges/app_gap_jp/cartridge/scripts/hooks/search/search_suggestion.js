@@ -6,6 +6,7 @@ var Status = require("dw/system/Status");
 var URLUtils = require("dw/web/URLUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
 var SuggestModel = require("dw/suggest/SuggestModel");
+var preference = require("*/cartridge/scripts/helpers/preference");
 
 /**
  * Converts a dw.util.ArrayList to a native JavaScript array.
@@ -29,6 +30,16 @@ function toArray(arrayList) {
  */
 function modifyGETResponse(doc) {
     try {
+        var suggestion =JSON.parse(preference.getValue("search_suggestion"));
+    
+        // Parse JSON from custom preference (stored as array of {source_id, destination_id})
+        var idMapping = {};
+        if (suggestion) {
+            suggestion.forEach(function (item) {
+                idMapping[item.source_id] = item.destination_id;
+            });
+        }
+        
         if (doc && doc.categorySuggestions && doc.categorySuggestions.categories) {
             // Convert categories ArrayList to a native array
             var allowedCategories = ["5643", "5063", "84528", "84567", "6170"];
@@ -70,15 +81,26 @@ function modifyGETResponse(doc) {
                 if (level4Category && 
                     level4Category.custom && 
                     level4Category.custom.showCategorySuggestion && 
+                    level4Category.custom.showInMenu &&
                     level4Category.online &&
                     (!level4Category.onlineFrom || new Date(level4Category.onlineFrom) <= new Date()) && 
                     (!level4Category.onlineTo || new Date(level4Category.onlineTo) >= new Date())) {
+                    var mappedCategoryId = !empty(idMapping[level4Category.ID]) ? idMapping[level4Category.ID] : level4Category.ID;
+
+                    var mappedCategory = !empty(mappedCategoryId) && mappedCategoryId !== level4Category.ID
+                        ? CategoryMgr.getCategory(mappedCategoryId)
+                        : level4Category;
+                    
+                    var parentCategory = !empty(mappedCategory) && !empty(mappedCategory.parent) ? mappedCategory.parent : null;
+                    
                     categories.push({
-                        id: level4Category.ID,
-                        c_name: level4Category.displayName,
-                        link: URLUtils.https("Search-Show", "cgid", level4Category.ID),
-                        c_parent_category_name: level4Category.parent.displayName,
-                        c_parent_category_Id: level4Category ? level4Category.parent.ID : null,
+                        id: !empty(mappedCategoryId) ? mappedCategoryId : "",
+                        c_name: !empty(mappedCategory) ? mappedCategory.displayName : "",
+                        link: !empty(mappedCategoryId)
+                            ? URLUtils.https("Search-Show", "cgid", mappedCategoryId)
+                            : "",
+                        c_parent_category_name: parentCategory ? parentCategory.displayName : "",
+                        c_parent_category_Id: parentCategory ? parentCategory.ID : "",
                         c_grand_parent_category_name:
                             level2Category && level2Category.ID === "gap" ? null : level2Category.displayName, // Grandparent category name
                         c_grand_parent_category_Id:
