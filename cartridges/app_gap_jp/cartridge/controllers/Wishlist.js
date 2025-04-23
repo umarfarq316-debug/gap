@@ -6,6 +6,7 @@ var URLUtils = require("dw/web/URLUtils");
 var Resource = require("dw/web/Resource");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
+var ProductMgr = require("dw/catalog/ProductMgr");
 
 server.extend(module.superModule);
 
@@ -71,7 +72,6 @@ server.get("AddToWislistIcon", consentTracking.consent, function (req, res, next
 server.append("Show", function (req, res, next) {
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     seoHelper.getSeoPageTitle(req.pageMetaData, "wishlist.show");
-    var ProductMgr = require("dw/catalog/ProductMgr");
 
     var viewData = res.getViewData();
     viewData.breadcrumbs = [];
@@ -119,6 +119,26 @@ server.append("AddProduct", function (req, res, next) {
     session.custom.addToWhishList = false;
     var pid = req.form.pid  || "";
     var product = ProductFactory.get({pid: pid});
+    if (product.productType !== "variationGroup") {
+        var productData = ProductMgr.getProduct(product.id);
+        if (!empty(productData)) {
+            var productVariationGroups = productData.variationModel.variationGroups;
+            for (var i = 0; i < productVariationGroups.length; i++) {
+                var productVariationGroup = productVariationGroups[i];
+                for (var j = 0; j < productVariationGroup.variants.length; j++) {
+                    var productVariant = productVariationGroup.variants[j];
+                    if (productVariant.ID === pid) {
+                        var productId = productVariationGroup.ID;
+                        product = ProductFactory.get({pid:productId});
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    product.masterId = product.raw.isVariant() || product.raw.isVariationGroup() ? product.raw.getMasterProduct().getID() : product.id;
+
     if (customer.profile == null) {
         session.custom.addToWhishList = true;
         session.custom.pid = pid;
@@ -140,7 +160,25 @@ server.append("AddProduct", function (req, res, next) {
 server.append("RemoveProduct", function (req, res, next) {
     var pid = req.httpParameterMap.pid.value  || "";
     var product = ProductFactory.get({pid: pid});
+    if (product.productType !== "variationGroup") {
+        var productData = ProductMgr.getProduct(product.id);
+        if (!empty(productData)) {
+            var productVariationGroups = productData.variationModel.variationGroups;
+            for (var i = 0; i < productVariationGroups.length; i++) {
+                var productVariationGroup = productVariationGroups[i];
+                for (var j = 0; j < productVariationGroup.variants.length; j++) {
+                    var productVariant = productVariationGroup.variants[j];
+                    if (productVariant.ID === pid) {
+                        var productId = productVariationGroup.ID;
+                        product = ProductFactory.get({pid:productId});
+                        break;
+                    }
+                }
+            }
+        }
+    }
 
+    product.masterId = product.raw.isVariant() || product.raw.isVariationGroup() ? product.raw.getMasterProduct().getID() : product.id;
     res.json({
         success: true,
         product: product

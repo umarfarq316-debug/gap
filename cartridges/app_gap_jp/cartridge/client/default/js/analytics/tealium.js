@@ -728,9 +728,9 @@ module.exports = {
                 page_type: utagData.page_type,
                 product_brand: data.product ? data.product.brand.toUpperCase() : "",
                 product_category: utagData.category_name ? utagData.category_name : "",
-                product_cc_id: data.product ? data.product.id.slice(0, 9) : "",
+                product_cc_id: data.product ? data.product.id : "",
                 product_gross_merchandise: data.product ? ((product_unit_price * data.product.minOrderQuantity).toFixed(2)) : "",
-                product_id: data.pid ? data.pid.slice(0, 6) : "",
+                product_id: data.pid ? data.product.masterId : "",
                 product_name: data.product ? data.product.productName: "",
                 recognition_status: "authenticated"
             };
@@ -765,9 +765,9 @@ module.exports = {
                 page_type: utagData.page_type,
                 product_brand: data.product ? data.product.brand.toUpperCase() : "",
                 product_category: utagData.category_name ? utagData.category_name : "",
-                product_cc_id: data.product ? data.product.id.slice(0, 9) : "",
+                product_cc_id: data.product ? data.product.id : "",
                 product_gross_merchandise: data.product ? ((product_unit_price * data.product.minOrderQuantity).toFixed(2)) : "",
-                product_id: data.product ? data.product.id.slice(0, 6) : "",
+                product_id: data.product ? data.product.masterId : "",
                 product_name: data.product ? data.product.productName : "",
                 recognition_status: "authenticated"
             };
