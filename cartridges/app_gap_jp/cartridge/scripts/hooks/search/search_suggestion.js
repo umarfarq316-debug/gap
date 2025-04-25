@@ -92,6 +92,7 @@ function modifyGETResponse(doc) {
                         : level4Category;
                     
                     var parentCategory = !empty(mappedCategory) && !empty(mappedCategory.parent) ? mappedCategory.parent : null;
+                    var grandParentCategory = !empty(parentCategory) && !empty(parentCategory.parent) ? parentCategory.parent : null;
                     
                     categories.push({
                         id: !empty(mappedCategoryId) ? mappedCategoryId : "",
@@ -102,9 +103,9 @@ function modifyGETResponse(doc) {
                         c_parent_category_name: parentCategory ? parentCategory.displayName : "",
                         c_parent_category_Id: parentCategory ? parentCategory.ID : "",
                         c_grand_parent_category_name:
-                            level2Category && level2Category.ID === "gap" ? null : level2Category.displayName, // Grandparent category name
+                            grandParentCategory && grandParentCategory.ID === "gap" ? null : grandParentCategory.displayName, // Grandparent category name
                         c_grand_parent_category_Id:
-                            level2Category && level2Category.ID === "gap" ? null : level2Category.ID, // Grandparent category ID
+                            grandParentCategory && grandParentCategory.ID === "gap" ? null : grandParentCategory.ID, // Grandparent category ID
                     });
                 }
             }
