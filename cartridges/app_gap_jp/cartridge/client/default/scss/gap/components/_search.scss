@@ -810,14 +810,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     overflow: hidden;
 }
 
-#quickViewModal  .color-value.swatch-circle.swatch-value.unselectable .swatch-circle.swatch-value {
-    opacity: 0.3;
-    
-}
-
 #quickViewModal  .pdp-color-swatches .color-attribute .swatch-circle .slash-line { 
-    background: #EDEDED;
-    border: 0.1rem solid #EDEDED;
+    background: $black;
+    border: 0.1rem solid $white;
     transform: rotate(-46deg); 
 }
 #quickViewModal .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
@@ -887,10 +882,9 @@ button.js-attribute-selector.longTextJS {
     .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
         position: absolute;
         width: 7.365rem;
-        height: 1px;
+        height: 4px;
         left: -19px;
         top: 1.8rem;
-        background: #fff;
         border-radius: 0.2rem;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
