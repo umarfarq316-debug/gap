@@ -89,13 +89,30 @@ server.append("Show", function (req, res, next) {
     });
 
     var productViewDataArray = [];
+    var productId;
     for (var i = 0; i < viewData.wishlist.items.length; i++) {
         var wishListItem = viewData.wishlist.items[i];
         var product = ProductMgr.getProduct(wishListItem.pid); 
+        if (product.variant) {
+            var productVariationGroups = product.variationModel.variationGroups;
+            for (var j = 0; j < productVariationGroups.length; j++) {
+                var productVariationGroup = productVariationGroups[j];
+                for (var k = 0; k < productVariationGroup.variants.length; k++) {
+                    var productVariant = productVariationGroup.variants[k];
+                    if (productVariant.ID === product.ID) {
+                        productId = productVariationGroup.ID;
+                        break;
+                    }
+                }
+            }
+        } else {
+            productId = product.ID;
+        }
         productViewDataArray.push({
             product_brand: product.brand,
             product_category: product.categories && product.categories.length > 0 ? product.categories[0].displayName : "",
-            product_id: product.ID.slice(0, 6),
+            product_cc_id: productId,
+            product_id: product.masterProduct.ID,
             product_gross_retail: product.priceModel.price > 0 ? (product.priceModel.price.value).toString() : product.priceModel.minPrice.value.toString(),
             product_name: product.name,
             product_quantity: 1,

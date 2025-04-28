@@ -185,6 +185,7 @@ function removeTealiumProductData(productID) {
 
 var wishlistProducts = {
     product_category: [],
+    product_cc_id: [],
     product_id: [],
     product_name: [],
     product_sku: [],
@@ -784,7 +785,8 @@ module.exports = {
             var utagData = window.utag_data;
 
             if (data.product_id && wishlistProducts.product_id.indexOf(data.product_id) === -1) {
-                wishlistProducts.product_id.push(data.product_id.slice(0, 6));
+                wishlistProducts.product_cc_id.push(data.product_cc_id);
+                wishlistProducts.product_id.push(data.product_id); 
                 wishlistProducts.product_name.push(data.product_name);
                 wishlistProducts.product_brand.push(data.product_brand.toUpperCase());
                 wishlistProducts.product_quantity.push(data.product_quantity);
@@ -801,6 +803,7 @@ module.exports = {
                 page_name : utagData.page_name.concat(":Wishlist"),
                 business_unit_id : utagData.business_unit_id,
                 page_type : utagData.page_type,
+                product_cc_id : wishlistProducts.product_cc_id,
                 product_id : wishlistProducts.product_id,
                 product_name : wishlistProducts.product_name,
             };
