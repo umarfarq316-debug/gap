@@ -11,6 +11,10 @@ var pageMetaData = require("*/cartridge/scripts/middleware/pageMetaData");
 var variationUtils = require("*/cartridge/scripts/product/variationUtils");
 var Logger = require("dw/system/Logger");
 var storefrontpreferences = require("*/cartridge/config/preferences.js");
+var ProductMgr = require("dw/catalog/ProductMgr");
+var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+var preferences = require("*/cartridge/scripts/helpers/preference"); 
+var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
 server.extend(module.superModule);
 
@@ -27,11 +31,9 @@ server.extend(module.superModule);
   * @param {serverfunction} - get
   */
 server.replace("Show", consentTracking.consent, function (req, res, next) {
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isComingFromPLP = false;
     var cid = req.querystring.cid;
-    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var params = req.querystring;
     if (cid !== undefined) {
         isComingFromPLP = true;
@@ -65,7 +67,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
                 isComingFromPLP: isComingFromPLP,
                 isGAPBrand:isGAPBrand,
                 cid: cid,
-                params: params
+                params: params,
+                masterProductID: showProductPageHelperResult.masterProductID
             });
         }
     }
@@ -80,9 +83,8 @@ server.replace("Show", consentTracking.consent, function (req, res, next) {
  * @memberof Product
  */
 server.append("Show", function (req, res, next) {
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
+    var collection = require("*/cartridge/scripts/util/collections");
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
     var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
@@ -138,26 +140,22 @@ server.append("Show", function (req, res, next) {
     }
 
     if (viewData.product.productType === "variant") {
-        var ProductMgr = require("dw/catalog/ProductMgr");
-        var apiProduct = ProductMgr.getProduct(viewData.product.id);        
-        var variationGroups = apiProduct.getVariationModel().getVariationGroups();
+        var variationGroups = product.getVariationModel().getVariationGroups();
         var storeProdId = null;
         
-        for (var i = 0; i < variationGroups.length; i++) {
-            var variationGroup = variationGroups[i];
-            var variants = variationGroup.getVariants();
-            for (var j = 0; j < variants.length; j++) {
-                if (variants[j].getID() === viewData.product.id) {
-                    storeProdId = variationGroup.ID;
-                    break;
+        collection.forEach(variationGroups, function (variationGroup) {
+            var foundVariant = collection.find(variationGroup.getVariants(),
+                function (variant) { return variant.getID() === product.ID; });
+            if (foundVariant) {
+                storeProdId = variationGroup.ID;
                 }
-            }
-        }
+            
+        })
         viewData.storeProdId = storeProdId;
     }
 
     if (viewData.product) {
-        var comingSoon = cartHelpers.isProductComingSoon(viewData.product.id);
+        var comingSoon = cartHelpers.isProductComing_Soon(viewData.product.raw);
         viewData.isComingSoon = comingSoon ? "true" : "false";
     }
 
@@ -175,12 +173,9 @@ server.append("Show", function (req, res, next) {
 });
 
 server.append("ShowQuickView", function (req, res, next) {
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
     var Resource = require("dw/web/Resource");
     var showProductPageHelperResult = productHelper.showProductPage(req.querystring, req.pageMetaData);
     var isBrProduct = false;
-    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var customer = req.currentCustomer.raw; 
     var viewData = res.getViewData();
     if (viewData.product.brand == Resource.msg("global.brand.bananarepublic", "common", null)) {
@@ -222,12 +217,8 @@ server.append("ShowQuickView", function (req, res, next) {
 
 server.append("Variation", function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var carouselObjects = productHelper.getCarouselObject(req);
-    var isGAPBrand=require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var isShopTheLook = req.querystring.shopTheLook ? req.querystring.shopTheLook : false;
 
     var viewData = res.getViewData();
@@ -319,8 +310,7 @@ server.append("Variation", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.replace("SizeChart", function (req, res, next) {
-    var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
-    var content = productHelpers.getSizeChartHtml(req.querystring.cid);
+    var content = productHelper.getSizeChartHtml(req.querystring.cid);
 
     if (content) {
         res.json({
@@ -343,8 +333,7 @@ server.replace("SizeChart", function (req, res, next) {
  * @param {serverfunction} - get
  */
 server.get("GetUpdatedChart", function (req, res, next) {
-    var productHelpers = require("*/cartridge/scripts/helpers/productHelpers");
-    var model = productHelpers.getUpdateChart(req);
+    var model = productHelper.getUpdateChart(req);
 
     res.render("product/components/sizeguidechartdetails", model);
     next();
@@ -361,9 +350,6 @@ server.get("GetUpdatedChart", function (req, res, next) {
  */
 server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req, res, next) {
     var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
-    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
-    var preferences = require("*/cartridge/scripts/helpers/preference");
-    var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 
     // Collect all product IDs from query parameters
     var productIDs = Object.keys(req.querystring)
@@ -443,7 +429,6 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
  * @returns {String} - primary image url
  */
 server.get("GetPrimaryImage", function (req, res, next) {
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var product = ProductMgr.getProduct(req.querystring.pid);
     var primaryImageUrl = product.getImage("hi-res") ? encodeURI(product.getImage("hi-res").getAbsURL()) : "";
     res.render("product/components/primaryImage", {
