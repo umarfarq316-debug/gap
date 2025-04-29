@@ -183,6 +183,17 @@ function removeTealiumProductData(productID) {
     }
 }
 
+var wishlistProducts = {
+    product_category: [],
+    product_cc_id: [],
+    product_id: [],
+    product_name: [],
+    product_sku: [],
+    product_brand: [],
+    product_quantity: [],
+    product_gross_retail: []
+};
+
 module.exports = {
     // page view
     viewData: function () {
@@ -690,5 +701,114 @@ module.exports = {
             window.utag.data = { ...window.utag.data, ...viewData };   
             window.utag.view(viewData);
         });
-    }
+    },
+
+    addToFavorite: function () {
+        $(document).on("utag:addtofavorite", function (e, data) {
+            if (typeof window.utag_data === "undefined" || !data) {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var standard = (data.product && data.product.price && data.product.price.list) ? data.product.price.list.value : 0;
+            var sale = (data.product && data.product.price && data.product.price.sales) ? data.product.price.sales.value : 0;
+            var product_unit_price = 0;
+
+            if (standard) {
+                product_unit_price = sale;
+            } else if (sale !== 0 && sale !== standard) {
+                product_unit_price = sale;
+            } else if (sale === 0 && standard !== 0) {
+                product_unit_price = standard;
+            }
+
+            var utag_data = {
+                event_name: "favorite_added",
+                business_unit_id: [utagData.business_unit_id],
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                product_brand: data.product ? data.product.brand.toUpperCase() : "",
+                product_category: utagData.category_name ? utagData.category_name : "",
+                product_cc_id: data.product ? data.product.id : "",
+                product_gross_merchandise: data.product ? ((product_unit_price * data.product.minOrderQuantity).toFixed(2)) : "",
+                product_id: data.pid ? data.product.masterId : "",
+                product_name: data.product ? data.product.productName: "",
+                recognition_status: "authenticated"
+            };
+
+            window.utag.link(utag_data);
+        });
+    },
+
+    removeFromFavorite: function () {
+        $(document).on("utag:removefromfavorite", function (e, data) {
+            if (typeof window.utag_data === "undefined" || !data) {
+                return;
+            }
+
+            var utagData = window.utag_data;
+            var standard = (data.product && data.product.price && data.product.price.list) ? data.product.price.list.value : 0;
+            var sale = (data.product && data.product.price && data.product.price.sales) ? data.product.price.sales.value : 0;
+            var product_unit_price = 0;
+
+            if (standard) {
+                product_unit_price = sale;
+            } else if (sale !== 0 && sale !== standard) {
+                product_unit_price = sale;
+            } else if (sale === 0 && standard !== 0) {
+                product_unit_price = standard;
+            }
+
+            var utag_data = {
+                event_name: "favorite_removed",
+                business_unit_id: utagData.business_unit_id,
+                page_name: utagData.page_name,
+                page_type: utagData.page_type,
+                product_brand: data.product ? data.product.brand.toUpperCase() : "",
+                product_category: utagData.category_name ? utagData.category_name : "",
+                product_cc_id: data.product ? data.product.id : "",
+                product_gross_merchandise: data.product ? ((product_unit_price * data.product.minOrderQuantity).toFixed(2)) : "",
+                product_id: data.product ? data.product.masterId : "",
+                product_name: data.product ? data.product.productName : "",
+                recognition_status: "authenticated"
+            };
+
+            window.utag.link(utag_data);
+        });
+    },
+
+    viewFavorite: function () {
+        $(document).on("utag:viewfavorite", function (e, data) {
+            if (typeof window.utag_data === "undefined" && !data) {
+                return;
+            }
+            var utagData = window.utag_data;
+
+            if (data.product_id && wishlistProducts.product_id.indexOf(data.product_id) === -1) {
+                wishlistProducts.product_cc_id.push(data.product_cc_id);
+                wishlistProducts.product_id.push(data.product_id); 
+                wishlistProducts.product_name.push(data.product_name);
+                wishlistProducts.product_brand.push(data.product_brand.toUpperCase());
+                wishlistProducts.product_quantity.push(data.product_quantity);
+                wishlistProducts.product_gross_retail.push(data.product_gross_retail);
+                if (data.product_category) wishlistProducts.product_category.push(data.product_category);
+            }
+
+            var utag_data = {
+                channel: utagData.channel,
+                product_brand : wishlistProducts.product_brand,
+                product_quantity : wishlistProducts.product_quantity,
+                product_category : wishlistProducts.product_category,
+                product_gross_retail : wishlistProducts.product_gross_retail,
+                page_name : utagData.page_name.concat(":Wishlist"),
+                business_unit_id : utagData.business_unit_id,
+                page_type : utagData.page_type,
+                product_cc_id : wishlistProducts.product_cc_id,
+                product_id : wishlistProducts.product_id,
+                product_name : wishlistProducts.product_name,
+            };
+
+            window.utag.link(utag_data);
+        });
+    },
 };

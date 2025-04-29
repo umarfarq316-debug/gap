@@ -85,6 +85,7 @@ module.exports = {
                 },
                 success: function (data) {
                     displayMessage(data, button);
+                    $(document).trigger("utag:addtofavorite", data);
                     var className = ".wishlist-button.product-id-" + data.pid;
                     updateWishlistIcon(url, className, data.pid);
                 },
