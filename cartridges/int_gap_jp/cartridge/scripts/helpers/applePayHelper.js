@@ -279,20 +279,26 @@ module.exports = {
         }
         
         // Check for length restrictions
-        if (address.firstName && address.firstName.length == 0) {
+        if ((address.firstName && address.firstName.length == 0) || (address.firstName && address.firstName.length > 30)) {
             errors.push('error.address.street.length');
         }
-        if (address.lastName && address.lastName.length == 0) {
+        if (address.lastName && address.lastName.length == 0 || (address.lastName && address.lastName.length > 30)) {
             errors.push('error.address.city.length');
         }
-        if (address.postalCode && address.postalCode.length == 0) {
+        if (address.postalCode && address.postalCode.length == 0 || (address.postalCode && address.postalCode.length > 8) || (address.postalCode && address.postalCode.length < 8)) {
             errors.push('error.address.postalcode.length');
         }
-        if (address.city && address.city.length == 0) {
+        if (address.city && address.city.length == 0 || (address.city && address.city.length > 30)) {
             errors.push('error.address.city.length');
         }
-        if (address.address1 && address.address1.length == 0) {
+        if (address.address1 && address.address1.length > 50) {
             errors.push('error.address.address1.length');
+        }
+        if (address.address2 && address.address2.length > 50) {
+            errors.push('error.address.address2.length');
+        }
+        if (address.phone && address.phone.length < 10 && address.phone.length > 16) {
+            errors.push('error.address.phone.length');
         }
 
         // Check for the presence of the "〒" symbol in the postal code
