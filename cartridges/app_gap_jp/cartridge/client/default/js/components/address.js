@@ -176,7 +176,12 @@ module.exports = {
         const select_arr = [".form-group select", ".form-group input"] ;// and use multiple select
 
         $(document).ready(function () {
-            $(select_arr.join(",")).trigger("change");
+            const pageAction = $('.page').data('action');
+
+            // Only run on specific pages — skip PDP (Product-Show)
+            if (pageAction !== 'Product-Show') {
+                $(select_arr.join(",")).trigger("change");
+            }
         });
     },
 
