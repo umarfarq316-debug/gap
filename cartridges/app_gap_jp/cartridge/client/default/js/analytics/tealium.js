@@ -661,5 +661,34 @@ module.exports = {
 
             window.utag.view(utagData);
         });
+    },
+
+    applePayProceedCheckout: function () {
+        $(document).on("utag:applePayProceedCheckout", function () {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }    
+            var viewData = {
+                event_name: "applepay"
+            };
+
+            window.utag.data = { ...window.utag.data, ...viewData };
+            window.utag.view(viewData);
+        });
+    },
+
+    applePayOrderConfirmation: function () {
+        $(document).on("utag:applePayOrderConfirmation", function () {
+            if (typeof window.utag_data === "undefined") {
+                return;
+            }    
+            var utagData = window.utag_data;  
+
+            var viewData = {
+                order_payment_type : utagData.order_payment_type,
+            };
+            window.utag.data = { ...window.utag.data, ...viewData };   
+            window.utag.view(viewData);
+        });
     }
 };

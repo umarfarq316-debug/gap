@@ -158,10 +158,17 @@ module.exports = {
 
         try {
             var accessToken = AuthHelper.getOAuthAccessToken();
+
             if (!accessToken) {
-                Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+                var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+                if (!anonymousAccessToken) {
+                    Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+                } else {
+                    headers.Authorization  =  "Bearer " + anonymousAccessToken;
+                }
             } else {
                 headers.Authorization = "Bearer " + accessToken;
+                Logger.info("access Token: {0}", headers.Authorization);
             }
         } catch (error) {
             Logger.error(error);
@@ -175,7 +182,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -192,43 +199,61 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
-        var server = require("server");
-        var paymentForm = server.forms.getForm("billing");
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+            payments.apple_pay = authApplePayInfo;     
 
-        if (paymentInstrument && paymentForm) {
-            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
-            payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
-            payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
-            payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
-            payment.identifier = paymentInstrument.getCreditCardToken();
-            payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+        } else {
+            var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+            var server = require("server");
+            var paymentForm = server.forms.getForm("billing");
+    
+            if (paymentInstrument && paymentForm) {
+                payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+                payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
+                payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
+                payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
+                payment.identifier = paymentInstrument.getCreditCardToken();
+                payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+            }
+            payments.credit_cards = [payment];
         }
-        payments.credit_cards = [payment];
 
         //orderDetail
         var customerObj = {};
         fvReqBody.order_details = getOrderNewAPIInfo({}, order);
 
-        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false);
-        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true);
+        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture);         
         var sessionProfile = session.customer.profile;
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
         customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
-        customerObj.phone_number = order.billingAddress.phone;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+            customerObj.id = session.custom.externalCustomerId;
+            customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
+        } else {
+            customerObj.phone_number = order.billingAddress.phone;
+            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        }
         customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
         customerObj.billing_address = [billingAddress];
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
-        var blackboxForm = server.forms.getForm("blackbox");
         var clientInfo = customerObj.client_info = {};
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+            if (basket && basket.custom.blackboxdeviceid) {
+                clientInfo.black_box_id = basket.custom.blackboxdeviceid;
+            } else {
+                clientInfo.black_box_id = "";
+            }
+        } else {
+            var blackboxForm = server.forms.getForm("blackbox");//breaking
+            clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
+        }
         clientInfo.ip_address = request.getHttpRemoteAddress();
-        clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
         //orderInfo
         fvReqBody.customer_details = customerObj;
 
