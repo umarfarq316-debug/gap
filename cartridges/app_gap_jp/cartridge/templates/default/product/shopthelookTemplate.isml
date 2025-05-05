@@ -20,6 +20,7 @@
                     <div class="col-12  ${pdict.mainImage.length > 1 ? ' col-md-9' : 'col-md-12'}  order-md-2 gap-carousel">
                         <div class="shoplook-mainslider carousel-inner pdp-main-carousel js-carousel-init">
                             <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
+                                <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
                                 <isif condition="${loopState.count == 1}">
                                     <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'}" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
@@ -34,6 +35,7 @@
                             <div class="shoplook-thumbnail-slider ">
                                 <div  class="carousel-indicators" >
                                     <isloop items="${pdict.carouselObjects}" var="productsImages" status="loopState" >
+                                        <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
                                         <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'} <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
                                             <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
                                                 <img alt="${productsImages.alt}" src="${productsImages.url}" />
@@ -121,7 +123,7 @@
                                                         data-pid="${pdict.product.id}">
                                                         <i class="fa fa-shopping-bag"></i>
                                                         <isif condition="${!pdict.product.readyToOrder}">
-                                                            ${Resource.msg('label.size', 'forms', null)}
+                                                            ${Resource.msg('label.color', 'forms', null)}
                                                         <iselse/>
                                                             ${Resource.msg('label.addtocart', 'forms', null)}
                                                         </isif>
