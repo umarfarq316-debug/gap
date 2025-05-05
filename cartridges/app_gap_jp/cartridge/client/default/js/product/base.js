@@ -696,12 +696,18 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                 });
 
+                var selectedColor = $productContainer.find(".color-block").find(".color-value.selected").length;
                 var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
                 var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
                 var errorMessages = false;
                 if (selectedSize == 1) {  
                     errorMessages = true;
                     $(".attr-error-message.size").hide();
+                }
+
+                if (selectedColor == 1) {  
+                    errorMessages = true;
+                    $(".attr-error-message.color").hide();
                 }
                 
                 if ($("#maincontent .size2-block").is(':visible')) {
@@ -731,9 +737,17 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                             $.spinner().stop();
                         } else {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                                $("button.add-to-cart").text("Select size");
+                                if (selectedColor !== 1) {
+                                    $("button.add-to-cart").text("Select color");
+                                } else {
+                                    $("button.add-to-cart").text("Select size");
+                                }
                             } else {
-                                $("button.add-to-cart").text("サイズを選択");
+                                if (selectedColor !== 1) {
+                                    $("button.add-to-cart").text("カラーを選択");
+                                } else {
+                                    $("button.add-to-cart").text("サイズを選択");
+                                }
                             }
                         }
                     } else {
@@ -1263,6 +1277,7 @@ module.exports = {
 
             $(this).trigger("updateAddToCartFormData", form);
 
+            var selectedColor = $productContainer.find(".color-block").find(".color-value.selected").length;
             var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
             var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
             var errorMessages = [];
@@ -1287,15 +1302,33 @@ module.exports = {
                 }
             }
 
+            if ($productContainer.find(".color-block").length) {
+                if (!selectedColor == 1) {
+                    if (!$("#quickViewModal").is(":visible")) {
+                        $("html,body").animate({scrollTop: $(".attributes").offset().top}, 'slow');
+                    }
+                    $productContainer.find(".color-block .attr-error-message").show();
+                    errorMessages.push("2");
+                }
+            }
+
             // Display the error messages
              
             if (errorMessages.length > 0) {
                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                     getComingSoonValue();
-                    $(".product-details-block button.add-to-cart").text("Select size");
+                    if (!selectedColor == 1) {
+                        $(".product-details-block button.add-to-cart").text("Select color");
+                    } else {
+                        $(".product-details-block button.add-to-cart").text("Select size");
+                    }
                 } else {
-                    $(".product-details-block button.add-to-cart").text("サイズを選択");
+                    if (!selectedColor == 1) {
+                        $(".product-details-block button.add-to-cart").text("カラーを選択");
+                    } else {
+                        $(".product-details-block button.add-to-cart").text("サイズを選択");
                     getComingSoonValue();
+                    }
                 }
                 $.spinner().stop();
             } else {

@@ -371,7 +371,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
         .map(key => req.querystring[key]).reverse();
     
     productIDs = productIDs.filter(function (pid) {
-        return productHelper.getOrderableStatus(pid);
+        return productHelper.getShopTheLookOrderableStatus(pid);
     });
 
     var carouselObjects = [];
@@ -380,23 +380,23 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
     var showProductPageHelperResult;
     var EnableWasPriceMarkdown;
     var colorSwatches;
+    var showFallbackProductPageHelperResult;
     productIDs.forEach(function (pid, index) {
         if (index === 0) {
             showProductPageHelperResult = productHelper.showShopLookPage({ pid: pid }, req.pageMetaData);
             // First product gets detailed information
-            if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
-                var variationAttributes = showProductPageHelperResult.product.variationAttributes;
-
-                colorSwatches = {
-                    groups: variationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
-                    selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
-                        if (attr.attributeId === "color") {
-                            return attr.values ? attr.values.find(function (value) {
-                                return value.selected;
-                            }) : false;
-                        }
-                    }) : ""
-                };
+            if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.available) {
+                if (showProductPageHelperResult && showProductPageHelperResult.product && showProductPageHelperResult.product.variationAttributes) {
+                    colorSwatches = getColorSwatches(showProductPageHelperResult.product);
+                }
+            } else {
+                var fallbackVariant = getFallbackVariantProduct(pid);
+                if (fallbackVariant) {
+                    showFallbackProductPageHelperResult = productHelper.showShopLookPage({ pid: fallbackVariant.ID }, req.pageMetaData);
+                    if (showFallbackProductPageHelperResult && showFallbackProductPageHelperResult.product && showFallbackProductPageHelperResult.product.variationAttributes) {
+                        colorSwatches = getColorSwatches(showFallbackProductPageHelperResult.product);
+                    }
+                }  
             }
 
             EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
@@ -416,7 +416,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
 
     this.on('route:BeforeComplete', function (req, res) { // eslint-disable-line no-shadow
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
-            product: showProductPageHelperResult.product,
+            product: !empty(showFallbackProductPageHelperResult) ? showFallbackProductPageHelperResult.product : showProductPageHelperResult.product,
             addToCartUrl: showProductPageHelperResult.addToCartUrl.toString(),
             resources: showProductPageHelperResult.resources,
             isGAPBrand: isGAPBrand,
@@ -561,6 +561,39 @@ function replacePricePlaceholders(text, product) {
 
         return price;
     });
+}
+
+function getColorSwatches(product) {
+    var variationAttributes = product.variationAttributes;
+
+    return {
+        groups: variationUtils.getColorAttrGroupsByPrice(product),
+        selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
+            return attr.attributeId === "color" && attr.values && attr.values.find(function (value) {
+                return value.selected;
+            });
+        }) : ""
+    };
+}
+
+function getFallbackVariantProduct(pid) {
+    var ProductMgr = require("dw/catalog/ProductMgr");
+    var fallbackVariant = null;
+    var productData = ProductMgr.getProduct(pid);
+    if (!productData.isMaster() && !productData.isVariationGroup()) return null;
+
+    var masterProduct = productData.masterProduct;
+    if (masterProduct.variationGroups.length > 0) {
+        for (var j = 0; j < masterProduct.variationGroups.length; j++) {
+            var variationGroupProduct = masterProduct.variationGroups[j];
+            if (variationGroupProduct.availabilityModel.inStock) {
+                fallbackVariant = variationGroupProduct;
+                break;
+            }
+        }
+    }
+
+    return fallbackVariant; 
 }
 
 module.exports = server.exports();
