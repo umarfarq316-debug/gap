@@ -1,9 +1,9 @@
 "use strict";
 
 //API Includes
-var Logger = require('dw/system/Logger');
+var Logger = require("dw/system/Logger");
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
-var Transaction = require('dw/system/Transaction');
+var Transaction = require("dw/system/Transaction");
 var Resource = require("dw/web/Resource");
 
 module.exports = {
@@ -111,16 +111,17 @@ module.exports = {
         return applePayInfo;
     },
 
-     /**
+    /**
      * Validate Address for Apple Pay Order
      * @returns {Object} Header object
      */
-     validateAndUpdateApplePayAddress: function (currentBasket) {  
+    validateAndUpdateApplePayAddress: function (currentBasket) {  
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");             
         var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
-        var shippingAddress = currentBasket.defaultShipment.shippingAddress;              
+        var shippingAddress = currentBasket.defaultShipment.shippingAddress; 
         
+        // Perform addverfication service validation and persist status for billingAddress
         var billingAddressVerifyObj=paymentRequestDataHelper.validateApplePayAddress(this.getApplePayAddressObj(billingAddress)); 
         if (billingAddressVerifyObj && billingAddress.custom) {
             Transaction.wrap(function () {
@@ -128,7 +129,7 @@ module.exports = {
             });
           
         }    
-        
+        // Perform addverfication service validation and persist status for shippingAddress
         var shippingAddressVerifyObj=paymentRequestDataHelper.validateApplePayAddress(this.getApplePayAddressObj(shippingAddress));        
         if (shippingAddressVerifyObj && shippingAddressVerifyObj.addressVerifiedStatus) {
             Transaction.wrap(function () {
@@ -136,9 +137,9 @@ module.exports = {
             });
           
         } 
-     },
+    },
 
-      /**
+    /**
      * Constructs the payload object to send to AVS service call
      *
      * @param {Object} address 
@@ -146,13 +147,7 @@ module.exports = {
      */
     getApplePayAddressObj: function (address) {
 
-        var formattedStateCode = this.formatStateCode(address.postalCode);
-        if (formattedStateCode) {
-            Transaction.wrap(function () {
-                address.postalCode = formattedStateCode;                
-            });
-          
-        } 
+        var formattedStateCode = this.formatStateCode(address.postalCode);  
         var formattedAddr1 = (address.address1)?this.formatApplePayAddress(address.address1): "";
         var formattedAddr2 = (address.address2)?this.formatApplePayAddress(address.address2): "";
         if (formattedAddr1 || formattedAddr2) {
@@ -218,12 +213,12 @@ module.exports = {
         }
     },
 
-        /**
+    /**
      * Format the Apple pay Address for Double Byte numbers
      * @param {String} stateCode
      * @returns
      */
-     formatApplePayAddress: function(appleAddress) {   
+    formatApplePayAddress: function(appleAddress) {   
         
         appleAddress = appleAddress.replace(/ー/g, "-");
         appleAddress = appleAddress.replace(/－/g, "-");
@@ -232,14 +227,14 @@ module.exports = {
         return appleAddress.replace(doubleReg, function(ch) {
             var charCode = ch.charCodeAt(0);
             if (charCode >= 0xFF10 && charCode <= 0xFF19) { // Full-width digits
-              return String.fromCharCode(charCode - 0xFEE0);
+                return String.fromCharCode(charCode - 0xFEE0);
             } else if (charCode >= 0xFF21 && charCode <= 0xFF3A) { // Full-width uppercase letters
-              return String.fromCharCode(charCode - 0xFEE0);
+                return String.fromCharCode(charCode - 0xFEE0);
             } else if (charCode >= 0xFF41 && charCode <= 0xFF5A) { // Full-width lowercase letters
-              return String.fromCharCode(charCode - 0xFEE0);
+                return String.fromCharCode(charCode - 0xFEE0);
             }
             return ch; // Return the original character if it's not a full-width character
-          });             
+        });             
 
     },
 
@@ -250,7 +245,7 @@ module.exports = {
      * @param {String} stateCode
      * @returns
      */
-     formatStateCode: function(stateCode) {
+    formatStateCode: function(stateCode) {
         
         //remove the hyphen if present
         var initialStatecode = stateCode.replace(/-/g, "");
@@ -267,53 +262,64 @@ module.exports = {
 
     },
 
-    validateAddress : function (address) {     
-        var errors = [];
-        //shipping
-        //address1 city prefecture
-        //billing
-        //first name last name without prefecture
-        // Ensure required fields are provided
-        if (!address || !address.firstName || !address.lastName || !address.postalCode) {
-            errors.push('error.address.missing');
-        }
+    validateApplePayAddressForm : function (address) {     
         
+        var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
+        var errors = [];
+        
+        if (!address || !address.firstName || !address.lastName || !address.postalCode) {
+            errors.push("error.address.missing");
+            applePayLogger.error("error.address.missing");
+        }
         // Check for length restrictions
         if ((address.firstName && address.firstName.length == 0) || (address.firstName && address.firstName.length > 30)) {
-            errors.push('error.address.street.length');
+            errors.push("error.address.firstName.length");
+            applePayLogger.error("error.address.firstName.length");
         }
         if (address.lastName && address.lastName.length == 0 || (address.lastName && address.lastName.length > 30)) {
-            errors.push('error.address.city.length');
+            errors.push("error.address.lastName.length");
+            applePayLogger.error("error.address.lastName.length");
         }
         if (address.postalCode && address.postalCode.length == 0 || (address.postalCode && address.postalCode.length > 8) || (address.postalCode && address.postalCode.length < 8)) {
-            errors.push('error.address.postalcode.length');
+            errors.push("error.address.postalcode.length");
+            applePayLogger.error("error.address.postalcode.length");
         }
         if (address.city && address.city.length == 0 || (address.city && address.city.length > 30)) {
-            errors.push('error.address.city.length');
+            errors.push("error.address.city.length");
+            applePayLogger.error("error.address.city.length");
         }
         if (address.address1 && address.address1.length > 50) {
-            errors.push('error.address.address1.length');
+            errors.push("error.address.address1.length");
+            applePayLogger.error("error.address.address1.length");
         }
         if (address.address2 && address.address2.length > 50) {
-            errors.push('error.address.address2.length');
+            errors.push("error.address.address2.length");
+            applePayLogger.error("error.address.address2.length");
         }
         if (address.phone && address.phone.length < 10 && address.phone.length > 16) {
-            errors.push('error.address.phone.length');
+            errors.push("error.address.phone.length");
+            applePayLogger.error("error.address.phone.length");
         }
-
+        
         // Check for the presence of the "〒" symbol in the postal code
         var invalidSymbolPattern = /〒|^〠/;  // Check if "〒" is present anywhere or "〠" is at the beginning
         if (invalidSymbolPattern.test(address.postalCode)) {
-            errors.push('error.address.postalcode.specialChar');
+            errors.push("error.address.postalcode.specialChar");
+            applePayLogger.error("error.address.postalcode.specialChar"+address.postalCode);
             return errors;  // Error message to update shipping address
         }
-
-        // Format and validate the postal code and 
         var formattedStateCode = this.formatStateCode(address.postalCode);
         if (formattedStateCode) {
             Transaction.wrap(function () {
                 address.postalCode = formattedStateCode;                
             });
+          
+        }
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper"); 
+        var prefName = paymentRequestDataHelper.getPrefectureName(formattedStateCode.substring(0, 2)); 
+        if (null==prefName) {
+            applePayLogger.error("Invalid Prefecture ");
+            errors.push("Invalid Prefecture ");
         }
         // (checking for country code "jp") & non-JP
         var countryCode = address.countryCode.value || "";
@@ -323,7 +329,8 @@ module.exports = {
                 address.countryCode.value = countryCode;                
             });
         } else if (countryCode != "JP") {
-            errors.push('error.invalid.countryCode');
+            errors.push("error.invalid.countryCode");
+            applePayLogger.error("error.invalid.countryCode"+countryCode);
         }
         
         return errors;

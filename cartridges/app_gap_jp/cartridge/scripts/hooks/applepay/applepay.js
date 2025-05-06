@@ -18,7 +18,7 @@ exports.authorizeOrderPayment = function (order) {
             Transaction.wrap(function () {
                 OrderMgr.failOrder(order, true); });
             var error = new Status(Status.ERROR);
-            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
+            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
             redirectUrl = URLUtils.url("Cart-Show");
             applePayHookResult = new ApplePayHookResult(error, redirectUrl);
             return applePayHookResult;
@@ -55,25 +55,57 @@ exports.createOrder = function (currentBasket, event) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     const applePayServices = require("*/cartridge/scripts/services/applePayServices");
     var Status = require("dw/system/Status");
-    var error="";
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     var OrderMgr = require("dw/order/OrderMgr");
+    var redirectUrl = URLUtils.url("Cart-Show");
     //DETOKENIZE THE APPLE
     session.custom.applePaySessionReset = "";
     if (session.custom.applePaySession === "yes") {
         try {         
-            //call apple wallet service
+            //validate Apple pay billingAddress
+            var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
+            var errors = [];
+            var applePayHookResult;
+
+            if (billingAddress) {
+                errors = applePayHelper.validateApplePayAddressForm(billingAddress);
+                if (errors.length > 0) { 
+                    var billingAddressError = new Status(Status.ERROR);
+                    billingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_BILLING_ADDRESS);
+                    applePayHookResult = new ApplePayHookResult(billingAddressError, redirectUrl);
+                    return applePayHookResult;
+                }
+            }
+             
+            // Validate the shippingAddress 
+            var shippingAddress = currentBasket.defaultShipment.shippingAddress; 
+            if (shippingAddress) {
+                errors = applePayHelper.validateApplePayAddressForm(shippingAddress);
+                if (errors.length > 0) { 
+                    var shippingAddressError = new Status(Status.ERROR);
+                    shippingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
+                    applePayHookResult = new ApplePayHookResult(shippingAddressError, redirectUrl);
+                    return applePayHookResult;
+                }
+            }
+           
+            //Perform AVS verfication for Apple Pay Address
+            applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+            
+            //call apple wallet service for token data
             var tokenData = applePayServices.setTokenData(event);
 
-            // Checks the address object and prevents the HTTP call if address fields are empty
+            // Checks the token object and throw error if token data missing
             if (empty(tokenData)) {
                 applePayLogger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
                 return null;
             }
+            // Decrypt token object using Gaptech wallet service
             var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData);
+            
+            // Check for Error in decrypting the data 
             if (decryptedPaymentInfo.error) {
-                // Check if there is any invalid field error in the save address response
+                // Check if there is any error then throw error
                 if (decryptedPaymentInfo.error.message) {
                     var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
                     applePayLogger.error(Resource.msgf("decryptedInfo.applePay.not.found", "applepay", null, JSONHelper.stringify(errorMessage)));
@@ -81,23 +113,26 @@ exports.createOrder = function (currentBasket, event) {
                 applePayHelper.resetApplePayBasket(currentBasket);
                 return null;
             }
-
+            // Check the user Authentication status and retrieve external customer Id
             var authObj = session.privacy.auth ? session.privacy.auth : null;
-            authObj = JSONHelper.parse(authObj);
-            if (authObj && authObj.externalCustomerID) {
-                session.custom.externalCustomerId = authObj.externalCustomerID;
-            } else {
+            var createAnonymousToken = true;
+            if (null != authObj) {
+                var authObjVal = JSONHelper.parse(authObj);   
+                if (authObjVal.externalCustomerID) { 
+                    session.custom.externalCustomerId = authObjVal.externalCustomerID;
+                    createAnonymousToken = false;
+                } 
+            } 
+            // Create and Anonymous customer with the details available
+            if (createAnonymousToken) {
                 var resultProfile = applePayHelper.createAnonymousCustomer(currentBasket);
                 if (resultProfile && resultProfile.error == true) {
-                    Transaction.wrap(function () {
-                        currentBasket.customerEmail = "";
-                    });
                     applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
+                    applePayHelper.resetApplePayBasket(currentBasket);
                     return null;
                 }
             }
-
-            applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+           
         } catch (error) {
             applePayHelper.resetApplePayBasket(currentBasket);
             applePayLogger.error("Applepay createOrder hook processing handler" + error.toString());
@@ -105,21 +140,19 @@ exports.createOrder = function (currentBasket, event) {
         }
             
         // Creates a new order.
+        var order =null;
         try {
-            var order = COHelpers.createOrder(currentBasket);
+            order = COHelpers.createOrder(currentBasket);
             if (!order) {
                 applePayHelper.resetApplePayBasket(currentBasket);
                 applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
                 return order;
             }
-            var req ="";
-            var browserInfoObj = {};
-            var httpParameterMap = req.httpParameterMap; // Retrieve the string
-            var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
-            browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
-            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
             
-            ////////////////////////////////////////////
+            //Pass browserInfoObj as empty for Apple Pay as it need not go thorugh 3DS
+            var browserInfoObj = {};
+            var req ="";
+            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
             if (!order.getCustomerEmail() || order.getCustomerEmail() === "undefined") {////fetch email and paste here if we can
                 var currentCustomer = session.getCustomer();
                 var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
@@ -128,64 +161,9 @@ exports.createOrder = function (currentBasket, event) {
                     order.setCustomerEmail(email);
                 });
             }
-            var errors = [];
-            // var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
-            // var Status = require("dw/system/Status");
-
-            var shippingAddress = currentBasket.defaultShipment.shippingAddress;
             
-            if (shippingAddress) {
-                // Validate the shipping address
-                errors = applePayHelper.validateAddress(shippingAddress);
-                
-                // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
-                if (errors.length > 0) {
-                    for (let i = 0; i < errors.length; i++) {
-                        const elementShippingAdd = errors[i];
-                        applePayLogger.error("shippingAddress:" +elementShippingAdd.toString());
-                    }
-                    OrderMgr = require("dw/order/OrderMgr");
-                    Transaction.wrap(function () {
-                        OrderMgr.failOrder(order, true); });
-                    error = new Status(Status.ERROR);
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
-                    return order;
-                }
-            }
-            var billingAddress = currentBasket.billingAddress;
-            if (billingAddress) {
-                // Validate the shipping address
-                errors = applePayHelper.validateAddress(billingAddress);
-                
-                // If there are errors in the address validation, return INVALID_SHIPPING_ADDRESS status
-                if (errors.length > 0) {
-                    for (let i = 0; i < errors.length; i++) {
-                        const elementBillingAdd = errors[i];
-                        applePayLogger.error("billingAddress:" + elementBillingAdd.toString());
-                    }
-                    OrderMgr = require("dw/order/OrderMgr");
-                    Transaction.wrap(function () {
-                        OrderMgr.failOrder(order, true); });
-                    error = new Status(Status.ERROR);
-                    error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.STATUS_INVALID_SHIPPING_ADDRESS);
-                    // redirectUrl = URLUtils.url("Cart-Show");
-                    // applePayHookResult = new ApplePayHookResult(error, redirectUrl);
-                    return order;
-                }
-            }
             var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
             
-            // Handle custom processing post authorization
-            var options = {
-                req: "",
-                res: ""
-            };
-            var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
-            if (postAuthCustomizations && Object.prototype.hasOwnProperty.call(postAuthCustomizations, "error")) {
-                //res.json(postAuthCustomizations);
-                error = new Status(Status.ERROR);
-                error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, postAuthCustomizations);
-            }
             if (handlePaymentResult.error) {
                 applePayHelper.resetApplePayBasket(currentBasket);
                 return order;
