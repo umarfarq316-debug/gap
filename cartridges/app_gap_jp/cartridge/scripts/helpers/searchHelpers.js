@@ -151,8 +151,14 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
 
     var selectedCategory = CatalogMgr.getCategory(params.cgid);
     var parentCat = !empty(selectedCategory) ? selectedCategory.getParent() : null;
-    var selectedCate = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
-    let showOOSProduct = !empty(params.showOOSProduct) ? params.showOOSProduct : ((parentCat !== null) && !empty(parentCat.custom.showOOSProduct) && (parentCat.custom.showOOSProduct !== false)? parentCat.custom.showOOSProduct : selectedCate);
+    
+    var showOOSProduct = (selectedCategory !== null && selectedCategory.custom.showOOSProduct);
+    if (!empty(params.showOOSProduct) && params.showOOSProduct) {
+        showOOSProduct = params.showOOSProduct;
+    } else if (parentCat !== null && !empty(parentCat.custom.showOOSProduct) && parentCat.custom.showOOSProduct) {
+        showOOSProduct = parentCat.custom.showOOSProduct;
+    }
+
     if (!empty(params.q)) {
         showOOSProduct = false;
     }
