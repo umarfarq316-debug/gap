@@ -288,7 +288,7 @@ module.exports = {
             errors.push("error.address.city.length");
             applePayLogger.error("error.address.city.length");
         }
-        if (address.address1 && address.address1.length > 50) {
+        if (null == address.address1 || address.address1.length == 0 || (address.address1 && address.address1.length > 50)) {
             errors.push("error.address.address1.length");
             applePayLogger.error("error.address.address1.length");
         }
