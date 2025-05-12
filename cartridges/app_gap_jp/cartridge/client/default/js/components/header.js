@@ -166,6 +166,11 @@ module.exports = function () {
             });
         }
 
+        // Hide App download banner 
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('sourceApp') === 'nativeAppLogin') {
+            $('.header-inner-msg').hide();
+        }
     });
 
     $("body").on("blur", ".saved-payment-security-code", function () {
@@ -457,4 +462,6 @@ module.exports = function () {
         $(".search-mobile .header-search-input").focus();
     });
 
-};
+    
+
+}; 
