@@ -14,10 +14,32 @@
     </isscript>
 
     <div class="row d-flex container store-locator-page">
+      <isif condition="${pdict.showSingleStore}"> 
+            <nav aria-label="breadcrumb" class="breadcrumb-wrapper">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="${URLUtils.url('Home-Show')}">
+                            <isprint value="${Resource.msg('breadcrumb.home', 'breadcrumbs', null)}" />
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="${URLUtils.url('Stores-Find')}">
+                            <isprint value="${Resource.msg('find.store.locator', 'storeLocator', null)}" />
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        <isprint value="${pdict.stores.stores[0].name}" />
+                    </li>
+                </ol>
+            </nav>
+            <div class="store-name">${pdict.stores.stores[0].name}</div>
+        </isif>
         <div class="col-7 store-locator-container-left">
-            <h1 class="store-locator-title">
-                <isprint value="${Resource.msg('find.store.locator','storeLocator',null)}" encoding="off" />
-            </h1>
+            <isif condition="${!pdict.showSingleStore}"> 
+                <h1 class="store-locator-title">
+                    <isprint value="${Resource.msg('find.store.locator','storeLocator',null)}" encoding="off" />
+                </h1>
+            </isif>
 
             <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
                 <div class="container">
