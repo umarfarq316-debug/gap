@@ -6955,12 +6955,6 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="search_suggestion">
-                <display-name xml:lang="x-default">Search Suggestion</display-name>
-                <type>text</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-            </attribute-definition>
             <attribute-definition attribute-id="sessionCustomCacheTimeout">
                 <display-name xml:lang="x-default">Session Custom Cache Timeout (minute)</display-name>
                 <description xml:lang="x-default">Timeout to keep an object in session for X minute</description>
@@ -7862,10 +7856,6 @@
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>
                 <attribute attribute-id="blockedRegex"/>
-            </attribute-group>
-            <attribute-group group-id="Search Suggestion">
-                <display-name xml:lang="x-default">Search Suggestion</display-name>
-                <attribute attribute-id="search_suggestion"/>
             </attribute-group>
             <attribute-group group-id="Store Inventory">
                 <display-name xml:lang="x-default">Store Inventory</display-name>

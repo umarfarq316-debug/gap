@@ -6,7 +6,7 @@ var Status = require("dw/system/Status");
 var URLUtils = require("dw/web/URLUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
 var SuggestModel = require("dw/suggest/SuggestModel");
-var preference = require("*/cartridge/scripts/helpers/preference");
+var CustomObjectMgr = require("dw/object/CustomObjectMgr");
 
 /**
  * Converts a dw.util.ArrayList to a native JavaScript array.
@@ -22,6 +22,18 @@ function toArray(arrayList) {
     return result;
 }
 
+function buildIdMapping() {
+    var idMapping = {};
+    var objects = CustomObjectMgr.getAllCustomObjects("RedirectMapping");
+
+    while (objects.hasNext()) {
+        var obj = objects.next();
+        idMapping[obj.custom.sourceCode] = obj.custom.destinationCode;
+    }
+
+    return idMapping;
+}
+
 /**
  * Hook to modify the Search Suggestion API response.
  *
@@ -30,15 +42,7 @@ function toArray(arrayList) {
  */
 function modifyGETResponse(doc) {
     try {
-        var suggestion =JSON.parse(preference.getValue("search_suggestion"));
-    
-        // Parse JSON from custom preference (stored as array of {source_id, destination_id})
-        var idMapping = {};
-        if (suggestion) {
-            suggestion.forEach(function (item) {
-                idMapping[item.source_id] = item.destination_id;
-            });
-        }
+        var idMapping = buildIdMapping();
         
         if (doc && doc.categorySuggestions && doc.categorySuggestions.categories) {
             // Convert categories ArrayList to a native array
