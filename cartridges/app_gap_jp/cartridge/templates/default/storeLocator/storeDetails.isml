@@ -1,6 +1,6 @@
 <div class="store-details" data-store-id="${store.ID}">
     <div class="store-name">${store.name}</div>
-    <div class="store-type">
+    <div class="store-type d-none">
         <isprint value="${store.storeType}" encoding="on" />
     </div>
     <div class="distance">
@@ -84,13 +84,13 @@
             </isif>
         </div>
         <div class="store-buttons d-flex">
-            <isif condition="${store.brand == "Gap"}">
-                <a href="${store.detailsUrl}">
-                    <button type="button" class="view-store-details">
-                        <isprint value="${Resource.msg("store.details","storeLocator",null)}" />
-                    </button>
-                </a>
-            </isif>
+        <isif condition="${store.brand == "Gap"}">
+            <a href="${store.detailsUrl}">
+                <button type="button" class="view-store-details">
+                    <isprint value="${Resource.msg("store.details","storeLocator",null)}" />
+                </button>
+            </a>
+        </isif>
             <a class="store-map" target='_blank' href="https://maps.google.com/?daddr=${store.latitude},${store.longitude}" rel="noopener">
                 <button type="button" class="get-direction">
                     <isprint value="${Resource.msg("store.locator.get.directions","storeLocator",null)}" />
