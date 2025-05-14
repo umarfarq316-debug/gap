@@ -38,12 +38,25 @@ function checkSelectedPDP() {
         } else {
             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                 $(".is-sticky button.add-to-cart").text("Select size");
+                getComingSoonValue();
             } else {
                 $(".is-sticky button.add-to-cart").text("サイズを選択");
+                getComingSoonValue();
             }
         }
     }
 }
+
+/**
+ * Retrieves the relevant pid value
+ * @return {string} - value to be used when adding product to cart
+ */
+function getComingSoonValue() {
+    if ($(".pdp-wishlist-section").hasClass("coming-soon-pdp")) {
+        $(".add-to-cart.btn.btn-primary.sticky-add-to-cart").text("COMING SOON");
+    }
+}
+
 
 /**
  * Retrieves the relevant pid value
@@ -725,8 +738,10 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                             } else {
                                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                     $("button.add-to-cart").text("Select size");
+                                    getComingSoonValue();
                                 } else {
                                     $("button.add-to-cart").text("サイズを選択");
+                                    getComingSoonValue();
                                 }
                                 checkSelectedQuickView();
                                 checkSelectedPDP();
@@ -1138,7 +1153,7 @@ module.exports = {
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop
         }
-
+        getComingSoonValue();
         if ($(window).width() < 769) { 
             $('#showDesktopCart').empty(); // Clear the content for desktop
         }
@@ -1262,9 +1277,11 @@ module.exports = {
              
             if (errorMessages.length > 0) {
                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                    getComingSoonValue();
                     $(".product-details-block button.add-to-cart").text("Select size");
                 } else {
                     $(".product-details-block button.add-to-cart").text("サイズを選択");
+                    getComingSoonValue();
                 }
                 $.spinner().stop();
             } else {
