@@ -6,11 +6,14 @@ var OrderMgr = require('dw/order/OrderMgr');
 var OrderModel = require('*/cartridge/models/order');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var Resource = require('dw/web/Resource');
-var applePayLogger = require("dw/system/Logger").getLogger("GAPapplePay", "GAPapplepay");
+var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 
 server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
     var order = OrderMgr.getOrder(req.querystring.order_id);
-
+    if (!order) {
+        applePayLogger.error("COPlaceOrder-submit order object undefined");
+        return next(new Error("COPlaceOrder-submit order object undefined"));
+    }
     if (!order && req.querystring.order_token !== order.getOrderToken()) {
         return next(new Error('Order token does not match'));
     }
@@ -70,6 +73,8 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         var cardType = paymentData.card_type;
         if (cardType.toLowerCase() == "mastercard") {
             cardType = "master";
+        } else if (cardType.toLowerCase() == "ae") {
+            cardType = "amex";
         }
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
