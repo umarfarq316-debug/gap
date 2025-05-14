@@ -767,14 +767,12 @@ function swatchesSlider() {
 }
 
 function applyCustomSelectSort() {
-    if ($("header.br").length) {
-        $(".sort-by .form-custom-select").each(function () {
-            $(this).wrap("<span class='custom-select-wrapper'></span>");
-            $(this).after("<span class='selected'></span>");
-            var selectedOption = $(this).find(":selected").text();
-            $(this).next(".selected").text(selectedOption);
-        });
-    }
+    $(".sort-by .form-custom-select").each(function () {
+        $(this).wrap("<span class='custom-select-wrapper'></span>");
+        $(this).after("<span class='selected'></span>");
+        var selectedOption = $(this).find(":selected").text();
+        $(this).next(".selected").text(selectedOption);
+    });
 }
 
 function checkArrowsVisibility() {
