@@ -1,7 +1,7 @@
 <isset name="billingFields" value="${pdict.forms.billingForm.addressFields}" scope="page"/>
 <div class="row g-0 d-flex justify-content-start">
     <div class="save-address-error"></div>
-    <button name="same-as-billing" class="back-btn-same-as-shipping" shipping-add-uuid="${pdict.order.shipping && pdict.order.shipping.length > 0 ? pdict.order.shipping[0].UUID : ""}">
+    <button name="same-as-billing" class="back-btn-same-as-shipping" shipping-add-uuid=${pdict.order.shipping && pdict.order.shipping.length > 0 ? pdict.order.shipping[0].UUID : ""}>
         <isinlinesvg svg_src="icon-left" svg_width="11" />
         <isprint value="${Resource.msg("button.billing.same.as.shipping", "address", "")}" encoding="on" />
     </button>

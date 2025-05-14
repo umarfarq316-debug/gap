@@ -136,8 +136,8 @@ function thumbnailsSlider() {
                 breakpoint: 768,
                 settings: {
                     slidesToShow: 3,
-                    slidesToScroll: 3,
-                    infinite: true,
+                    slidesToScroll: 1,
+                    infinite: false,
                     vertical: false,
                     arrows: true
                 }

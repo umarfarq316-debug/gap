@@ -247,9 +247,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         } else if (session.custom.applePaySession === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
-        } else if (session.custom.applePaySession === "yes" && ccAuthFraudResponse && ccAuthFraudResponse.response == null) {
-            error = true;
-            errorCode = "APPLEPAY_HARD_DECLINE";
         }
 
         fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
@@ -272,7 +269,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     }
 
 
-    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode : errorCode};
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails };
 }
 
 /**

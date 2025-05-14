@@ -4,7 +4,7 @@
       {
         "@type-id":"custom.powerreviews.ExportProducts",
         "@supports-organization-context": false,
-        "timeout-in-seconds": 3600,
+        "@timeout-in-ceconds": 3600,
         "chunk-size": 100,
         "description": "Exports Products from configured catalogs to PowerReviews",
         "module": "int_powerreviews_sfra/cartridge/scripts/jobs/exportProducts",
@@ -41,7 +41,7 @@
       {
         "@type-id":"custom.powerreviews.ExportOrders",
         "@supports-organization-context": false,
-        "timeout-in-seconds": 3600,
+        "@timeout-in-ceconds": 3600,
         "chunk-size": 100,
         "description": "Exports Orders from site to PowerReviews",
         "module": "int_powerreviews_sfra/cartridge/scripts/jobs/exportOrders",
