@@ -3,6 +3,8 @@
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 <isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 <isset name="virtusizeKidsAccordion" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("virtusize_kids_accordion")}" scope="page" />
+<isset name="EinsteinRecommendationEnable" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("einstein_recommendation_enable")}" scope="page"/>
+
 <isdecorate template="common/layout/page">
 
     <isscript>
@@ -206,6 +208,9 @@
 
                 <div class="recommendations mt-2">
                     <isif condition="${brandHelper.isGAPBrand()}">
+                        <isif condition="${EinsteinRecommendationEnable}">
+                            <isinclude template="recommendation/viewedRecently"/>
+                        </isif>
                         <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
                         <isinclude template="product/sfccProdRecommendations"/>
                         <div class="sfcc-recom-prods">
