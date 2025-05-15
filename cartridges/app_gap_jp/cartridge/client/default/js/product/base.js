@@ -772,20 +772,27 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                 }   
                 
-                if($("#shopLookModal").length > 0) {
+                if ($("#shopLookModal").length > 0) {
                     var mlinkCode = $("#shopLookModal .mlink-code").text();
-                    var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
-                    var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
+                    var originalUrl = $("#shopLookModal .view-fullDetails-link").length > 0 ? $("#shopLookModal .view-fullDetails-link").attr("href") : data.productUrl;
+                    var mlinkParam = "mlink=" + mlinkCode; // The mlink parameter you want to add
 
-                    // Check if the URL already has query parameters
-                    if (originalUrl.indexOf('?') === -1) {
-                        // No query parameters, so add the mlink parameter
-                        originalUrl += '?' + mlinkParam;
-                    } else {
-                        // Query parameters exist, so append the mlink parameter
-                        originalUrl += '&' + mlinkParam;
+                    if (data.product && data.product.available) {
+                        // Check if the URL already has query parameters
+                        if (originalUrl.indexOf("?") === -1) {
+                            // No query parameters, so add the mlink parameter
+                            originalUrl += "?" + mlinkParam;
+                            var fallbackVariantProductPdpLink = `<div class="view-prod-details text-center">
+                                <a class="view-fullDetails-link" href="${originalUrl}" >${data.resources.shopTheLookViewProductDetailsLinkText}</a>
+                            </div>`;
+                            $("#shopLookModal .view-fullDetails-link").parent(".view-prod-details").remove();
+                            $("#shopLookModal .attributes").append(fallbackVariantProductPdpLink);
+                        } else {
+                            // Query parameters exist, so append the mlink parameter
+                            originalUrl += "&" + mlinkParam;
+                            $("#shopLookModal .view-fullDetails-link").attr("href", originalUrl);
+                        }
                     }
-                    $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
                 }
 
                 checkSelectedQuickView();
