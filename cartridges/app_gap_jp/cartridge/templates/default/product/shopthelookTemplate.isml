@@ -130,9 +130,14 @@
                                     </div>
                                 </div>
                                 <div class="qty_error_msg"></div>
-                                <div class="view-prod-details text-center">
-                                    <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
-                                </div>
+                                <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
+                                    <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
+                                    <isif condition="${isInStock}">
+                                        <div class="view-prod-details text-center">
+                                            <a class="view-fullDetails-link" href="${pdict.productUrl}" > <isprint value="${Resource.msg('shoplook.popup.viewdetails', 'product', null)}" encoding="off" /> </a>
+                                        </div>
+                                    </isif>
+                                </isloop>
                             </div>
                         </div>
                     </div>
