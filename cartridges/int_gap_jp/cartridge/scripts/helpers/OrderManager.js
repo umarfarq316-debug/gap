@@ -135,7 +135,6 @@ OrderManager.prototype = {
         } else {
             customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
         }
-        customerID=null;
         if (null === customerID || !customerID) {
             customerID = this.getGuestCustomerId();
         }
