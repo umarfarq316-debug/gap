@@ -129,15 +129,18 @@ OrderManager.prototype = {
         var orderData = {};
 
         orderData.orderHeader = this.getOrderHeader();
+        var customerID;
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-            orderData.customer = {
-                externalCustomerId: session.custom.externalCustomerId
-            };
+            customerID = session.custom.externalCustomerId;
         } else {
-            orderData.customer = {
-                externalCustomerId: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder)
-            };
+            customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
         }
+        if (null === customerID || !customerID) {
+            customerID = this.getGuestCustomerId();
+        }
+        orderData.customer = {
+            externalCustomerId: customerID,
+        };
         orderData.customerTracking = {
             webSessionId: session.getSessionID()
         };
@@ -881,6 +884,48 @@ OrderManager.prototype = {
         authorizations.push(ccAuth);
 
         return authorizations;
+    },
+
+    /**
+     * @method getGuestCustomerId
+     * @memberof module:helpers/OrderManager
+     * @description
+     * This method creates/retireves Guest customer Id
+     * @returns {Object}
+     */
+    getGuestCustomerId: function () {
+        try {
+            var Enums = require("*/cartridge/scripts/helpers/enum");
+            var AuthHelper = require("*/cartridge/scripts/login/auth");
+            var guestInfo = {
+                emailAddress: this.customerEmail,
+                firstName: this.dwShippingAddress.firstName,
+                lastName: this.dwShippingAddress.lastName,
+                nickname: "",
+                registrationBrand: this.dwOrder.custom.brandCode || this.defaultBrandCode,
+                marketCode: this.apiAttributes.marketCode,
+                accountType: Enums.Customer.ACCOUNT_TYPE_GUEST,
+            };
+
+            var httpResponse = AuthHelper.createProfile(guestInfo);
+            var response = JSON.parse(httpResponse.response);
+            if (httpResponse.error && httpResponse.responseCode == 409) {
+                var errorJSON = JSONHelper.parse(httpResponse.error.message);
+
+                // checks if profile already exists based on error code and continue checkout, else return error
+                if (!empty(errorJSON) && errorJSON.errorCode != Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+                    this.logger.error(errorJSON);
+                } else if (!empty(errorJSON) && errorJSON.errorCode == Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+                    return errorJSON.moreInfo;
+                }
+            } else if (httpResponse.error) {
+                this.logger.error(httpResponse.error);
+            } else {
+                return response.externalCustomerId;
+            }
+        } catch (error) {
+            this.logger.error(error);
+        }
     }
 
 };
