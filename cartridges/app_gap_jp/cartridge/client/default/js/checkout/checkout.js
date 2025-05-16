@@ -921,6 +921,8 @@ var address = require("../components/address");
                                 $(".technical-error .error-message-text").html(data.errorMessage);
                             } else {
                                 $(".error-message.payment-error").show();
+                                $(".payment-error .payment-error-message-text-s3").html(data.errorMessage);
+                                $(".payment-summary button.edit-button").trigger("click");
                                 $(".payment-error .payment-error-message-text").html(data.OOSerrorMessage);
                                 $('#expirationMonth').val($('#expirationMonth option:first').val());
                                 $('#expirationYear').val($('#expirationYear option:first').val());
