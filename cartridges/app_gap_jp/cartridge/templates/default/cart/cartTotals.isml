@@ -89,7 +89,7 @@
     <div>
         <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
     </div>
-    <hr class="total-item-divider d-block d-md-none mb-1">
+
 
     
     <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none gapbox">
