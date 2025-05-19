@@ -19,8 +19,8 @@
                 <isprint value="${store.address2}" />
             </isif>
         </p>
-        <div class="store-phone">
-            <isif condition="${store.phone}">
+        <isif condition="${!empty(store.phone)}">
+            <div class="store-phone">
                 <p>
                     <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
                 </p>
@@ -30,8 +30,9 @@
                         <isprint value="${phoneNumber}" encoding="on" />
                     </a>
                 </isloop>
-            </isif>
-        </div>
+            </div>
+        </isif>
+
         <div class="store-hours">
             <isif condition="${store.storeHours}">
                 <p class="store-hours-title">
