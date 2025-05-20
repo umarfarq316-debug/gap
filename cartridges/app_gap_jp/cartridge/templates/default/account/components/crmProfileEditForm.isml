@@ -222,7 +222,7 @@
             data-range-error="${Resource.msg('error.message.50orless.phone','forms',null)}"
             aria-describedby="form-phone-error"
             name="${pdict.registrationForm.customer.address.phone.htmlName}"
-            minlength="10" maxlength="16"
+            minlength="0" maxlength="16"
             pattern="^(0([1-9]{1}[\-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[\-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"
             placeholder="${Resource.msg('field.shipping.address.phone','address',null)}"
             value="${pdict.registrationForm.customer.address.phone.value || ""}"
@@ -267,21 +267,6 @@
                 <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit">
                     ${Resource.msg('button.crm.upgrade.account', 'account', null)}
                 </button>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col">
-                <a class="btn btn-outline-primary text-uppercase w-100 mb-2 mt-3" href="${URLUtils.url("Account-Show")}">
-                    <isprint value="${Resource.msg('label.crm.upgrade.later', 'account', null)}" encoding="on" />
-                </a>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col text-center">
-                <a href="${URLUtils.url("Account-Show", "doNotRemind", true)}" class="return-to-dashboard mt-2 d-inline-block">
-                    <isprint value="${Resource.msg('label.crm.upgrade.remind.never', 'account', null)}" encoding="on" />
-                </a>
             </div>
         </div>
     </isif>

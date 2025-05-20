@@ -1016,3 +1016,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .parentCatStyle {
     color: #6666; 
 }
+
+.pd-einsteincarousel .br-search-carousel.einstein-carousel-category .carousel-item {
+    padding: 0;
+}

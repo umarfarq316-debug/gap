@@ -5,8 +5,11 @@ var Bytes = require("dw/util/Bytes");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 
 function getVirtuSizeObj(req, product) {
-    var dateObj = product.getOnlineFrom();
-    var formattedDate = formatDate(dateObj);
+    var formattedDate;
+    if (product) {
+        var dateObj = product.getOnlineFrom();
+        formattedDate = formatDate(dateObj);
+    }
     var instanceType = System.getInstanceType();
     var pageType = preferences.getValue("page");
     var prodVersion = preferences.getValue("product_version");

@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <fieldset>
     <isinclude template="checkout/billing/blackbox" />
 </fieldset>
@@ -87,5 +88,15 @@
     <span class="enable-applepay d-none">${applePayEnabled}</span>
     <div>
         <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+    </div>
+    <hr class="total-item-divider d-block d-md-none mb-1">
+
+    
+    <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none gapbox">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <iscontentasset aid="cart-decision-box-gap" />
+        <iselse>
+            <iscontentasset aid="cart-decision-box-br" />
+        </isif>
     </div>
 </div>
