@@ -8,6 +8,18 @@ var server = require("server");
 
 server.extend(module.superModule);
 
+var OrderMgr = require("dw/order/OrderMgr");
+var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+var Order = require("dw/order/Order");
+var URLUtils = require("dw/web/URLUtils");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+var OrderModel = require('*/cartridge/models/order');
+var Transaction = require("dw/system/Transaction");
+var StringUtils = require("dw/util/StringUtils");
+var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
+var Logger = require("dw/system/Logger");
+
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
  * @name Base/CheckoutServices-SubmitPayment
@@ -153,8 +165,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-    var Logger = require("dw/system/Logger");
+    var StringUtils = require("dw/util/StringUtils");
+    var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
 
+    session.custom.applePaySession = "no";
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
     if (!currentBasket) {
@@ -289,19 +303,25 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });
     }
 
+    var browserInfoObj = {};
+    var httpParameterMap = req.httpParameterMap; // Retrieve the string
+    var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
+    browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
+
     // Handles payment authorization
-    var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo);
+    var handlePaymentResult;
+    if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
+        browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, browserInfoObj);
+    } else {
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, null);
+    }
 
     // Handle custom processing post authorization
     var options = {
         req: req,
         res: res
     };
-    var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
-    if (postAuthCustomizations && Object.prototype.hasOwnProperty.call(postAuthCustomizations, "error")) {
-        res.json(postAuthCustomizations);
-        return next();
-    }
 
     if (order.getCustomerEmail() === "undefined") {
         var currentCustomer = session.getCustomer();
@@ -319,7 +339,45 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });  
         return next();
     }
-
+    if (!empty(handlePaymentResult) && !empty(handlePaymentResult.resDetails)) {
+        var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
+        ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
+        if (postAuthCustomizations.isFinal == false) {
+            var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
+            var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+            Transaction.wrap(function () {
+                order.custom.paymentData = postAuthRes.payment_data;
+            });
+            fingerprintres = JSON.parse(fingerprintres);
+            if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
+                var dataObj = { 
+                    threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                    threeDSMethodNotificationURL : preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo,
+                    threeDSMethodUrl: fingerprintres.threeDSMethodUrl
+                };
+            } else if (postAuthCustomizations.paymentResponse.rescode == "ChallengeShopper") {
+                var dataObj = { 
+                    threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                    acsTransID: fingerprintres.acsTransID,
+                    messageVersion: fingerprintres.messageVersion,	
+                    challengeWindowSize : '05',
+                    messageType : 'CReq' 
+                };
+            }
+            var stringifiedDataObject = JSON.stringify(dataObj);
+            var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+            encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+            res.json({
+                error: false,
+                encodedJSON: encodedJSON,
+                actionUrl: ("threeDSMethodUrl" in fingerprintres && !empty(fingerprintres.threeDSMethodUrl)) ? fingerprintres.threeDSMethodUrl : fingerprintres.acsURL,
+                rescode: postAuthCustomizations.paymentResponse.rescode,
+                threedsredirect: URLUtils.url("CheckoutServices-ThreeDSNotification", "cres", encodedJSON, "orderNo", order.orderNo).toString(),
+                threeDSMethodNotificationURL: preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo +"&threeDSMethodData=" + encodedJSON
+            });
+            return next();
+        }
+    }
     var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", currentBasket, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
     if (fraudDetectionStatus.status === "fail") {
         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
@@ -408,6 +466,203 @@ server.post("ReadToken", server.middleware.https, function (req, res, next) {
     });
 
     next();
+});
+
+/**
+ * CheckoutServices-ThreeDSMethodNotification : The CheckoutServices-ThreeDSMethodNotification endpoint Handles the fingerprint response
+ * @name Base/CheckoutServices-ThreeDSMethodNotification
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.post('ThreeDSMethodNotification', function (req, res, next) {
+    // Handle the fingerprint response
+    try {
+        var identifyStartTime = !empty(session.privacy.identifyTimeStamp) ? Number(session.privacy.identifyTimeStamp) : null;
+        var decodedthreeDSMethodData, threeDSMethodData;
+        if (identifyStartTime) {
+            var elapsedTime = Date.now() - identifyStartTime;
+        
+            // Handle if more than 10 seconds passed
+            if (elapsedTime > 10000) {
+                decodedthreeDSMethodData = { threeDSCompInd: "N" };
+            } else {
+                threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+                decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
+            }
+        } else {
+            threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
+            decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
+        }
+        var ordernumber = req.querystring.orderNo;
+        var order = OrderMgr.getOrder(ordernumber);
+
+        var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
+        if (IdentifyResult.error) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+            return next();
+        }
+
+        var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+        if (fraudDetectionStatus.status === "fail") {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+            // fraud detection failed
+            req.session.privacyCache.set("fraudDetectionStatus", true);
+
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+            });
+
+            return next();
+        }
+
+        if (!empty(IdentifyResult) && ("ccAuthFraudResponse" in IdentifyResult && "result" in IdentifyResult.ccAuthFraudResponse.auth_response) && IdentifyResult.ccAuthFraudResponse.auth_response.result === "SUCCESS") {
+            // Places the order
+            var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+            if (placeOrderResult.error) {
+                res.json({
+                    error: true,
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+                });
+                return next();
+            }
+            // Checks the below conditions and triggers order confirmation Email if all conditions are met
+            if (preferences.getValue("orderConfirmationNotificationsEnabled")
+                && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+                COHelpers.sendConfirmationEmail(order);
+            }
+
+            // Reset usingMultiShip after successful order placement
+            req.session.privacyCache.set("usingMultiShipping", false);
+
+            // CRM coupon redemption
+            if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+                COHelpers.redeemAppliedCoupons(order);
+            }
+            
+            res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+            return next();
+        } else {
+            res.render('threedsform', {
+                IdentifyResult: IdentifyResult
+            });
+        }
+    } catch (error) {
+        Logger.error("Error in 3DS authentication process: " + error.toString());
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
+        return next();
+    }
+    next();
+});
+
+/**
+ * CheckoutServices-SetCookie : The CheckoutServices-SetCookie endpoint Handles the setting cookie value
+ * @name Base/CheckoutServices-SetCookie
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.get(    
+    "SetCookie",
+    server.middleware.https,
+    function (req, res, next) {
+        try {
+            if (!empty(req.querystring.identifyTimeStamp)) {
+                req.session.privacyCache.set("identifyTimeStamp", req.querystring.identifyTimeStamp);
+                req.session.privacyCache.set("challengeTimeStamp", req.querystring.identifyTimeStamp);
+            } else if (!empty(req.querystring.challengeTimeStamp)) {
+                req.session.privacyCache.set("challengeTimeStamp", req.querystring.challengeTimeStamp);
+            }
+            res.json({ success: true });
+        } catch (error) {
+            res.json({ success: false, error: error.message });
+        }
+        return next();
+    }
+);
+
+/**
+ * CheckoutServices-ThreeDSNotification : The CheckoutServices-ThreeDSNotification endpoint Handles the Challenge response
+ * @name Base/CheckoutServices-ThreeDSNotification
+ * @function
+ * @memberof CheckoutServices
+ * @param {middleware} - server.middleware.https
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - post
+ */
+server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
+    var cres, decodedcres;
+    try {
+        var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : null;
+        var ordernumber = req.querystring.orderNo;
+        var order = OrderMgr.getOrder(ordernumber);
+
+        if (empty(session.privacy.auth)) {
+            res.redirect(URLUtils.url("Login-Show"));
+            return next();
+        }
+        
+        if (challengeStartTime && (Date.now() - challengeStartTime) <= preferences.getValue("3DSTimeoutSetting")) {
+            decodedcres = JSON.parse(StringUtils.decodeBase64(request.httpParameterMap.cres.value));
+            cres = decodedcres.transStatus;
+        } else {
+            cres = "U";
+        }
+
+        var challengeResult = COHelpers.handle3dsPayment(order, cres);
+
+        if (challengeResult.error) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+            return next();
+        }
+
+        var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
+        if (fraudDetectionStatus.status === "fail") {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+
+            // fraud detection failed
+            req.session.privacyCache.set("fraudDetectionStatus", true);
+
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
+            });
+
+            return next();
+        }
+
+        // Places the order
+        var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+        if (placeOrderResult.error) {
+            res.json({
+                error: true,
+                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+            });
+            return next();
+        }
+
+        res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
+        return next();
+    } catch (error) {
+        Logger.error("Error in 3DS authentication process: " + error.toString());
+        res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
+        return next();
+    }
+    
 });
 
 module.exports = server.exports();

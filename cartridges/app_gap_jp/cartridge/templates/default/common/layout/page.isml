@@ -40,10 +40,6 @@
         <isinclude url="${URLUtils.url('ConsentTracking-Check')}"/>
         <isinclude sf-toolkit="off" template="/common/scripts" />
 
-        <isset name="enableThreatMatrix" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}" scope="page" />
-        <isif condition="${enableThreatMatrix}">
-            <isinclude template="threatMatrix" />
-        </isif>
         <isif condition="${pdict.virtusizeEnable}">
             <script defer type="text/javascript" src = "${URLUtils.staticURL('/js/virtuSize.js')}"></script>
         </isif>

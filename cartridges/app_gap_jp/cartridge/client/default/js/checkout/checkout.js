@@ -84,43 +84,7 @@ var address = require("../components/address");
             );
             // Load EFO script(auto address population) based on current checkout step
             address.loadEFOScripts(checkoutStages[currentStage]);
-        }
-
-        function updateThreatMatrix() {
-            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
-            if (isThreatMatrixEnabled == "true") {
-                var url = $("#ifrCurrPageIdbilling").data("src");
-                var currStage = window.location.search;
-                if (currStage.length && currStage.indexOf("stage") >= 0) {
-                    currStage = window.location.search.split("=")[1];
-                }                            
-                url += ".js?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-                var threatscriptElement = document.createElement("script");
-                threatscriptElement.type = "application/javascript";
-                threatscriptElement.src = url;
-                threatscriptElement.id = "threatscript";
-                document.head.appendChild(threatscriptElement);
-            }
-        }
-
-        function updateThreatMatrixIframe() {
-            var isThreatMatrixEnabled = $("#threatMatrixValue").val();
-            if (isThreatMatrixEnabled == "true") {
-                var url = $("#ifrCurrPageIdbilling").data("src");
-                var currStage = window.location.search;
-                if (currStage.length && currStage.indexOf("stage") >= 0) {
-                    currStage = window.location.search.split("=")[1];
-                }                            
-                url += "?org_id=" + $("#ifrCurrPageIdbilling").data("orgid") + "&pageid=" + currStage + "&session_id=" + $("#ifrCurrPageIdbilling").data("sessionid");
-                $(".iframe-update").append("<noscript><iframe style='width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;' src='"+ url +"' id='noframe'></iframe></noscript>");
-                $(".iframe-update").children().append("<script>function tmx_profiling_complete(session_id) {console.log('tmx_profiling_complete called with session_id '+session_id);}</script>");
-            }
-        }
-
-        function removeThreatMatrix() {
-            $("#threatscript").remove();
-            $(".iframe-update").children().remove();
-        }
+        }        
 
         function addRemoveStickyHeader(currentStage) {
             if (currentStage=="3") {
@@ -132,6 +96,68 @@ var address = require("../components/address");
             }
         }
 
+        $(document).ready(function () {
+            // Extract the ACS url that will provide the content for the challenge iframe
+            if ($('#IdentifyactionUrl').length > 0) {
+                const acsURL = $("#IdentifyactionUrl").val();
+                const IFRAME_NAME = 'threeDSChallengeIframe';
+                const threedsContainer = $('#identifyPopupDiv');
+
+                const $iframe = $('<iframe>', {
+                    name: IFRAME_NAME,
+                    height: "400px",
+                    style: 'border: none;'
+                });
+                threedsContainer.append($iframe);
+
+                const form = $('<form>', {
+                    id: 'cReqForm',
+                    action: acsURL,
+                    target: IFRAME_NAME,
+                    method: 'POST'
+                });
+                
+                const $input = $('<input>', {
+                    type: 'hidden',
+                    name: 'creq',
+                    value: $("#Identifyencodedjson").val()
+                });
+                
+                form.append($input);
+                threedsContainer.append(form);
+
+                setTimeout(function () {
+                    var nativeForm = form.get(0);
+                    if (nativeForm) {
+                        nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                        threedsContainer.get(0).removeChild(nativeForm);
+                    }
+                }, 100);
+                form.removeAttr('target');
+                form.submit();
+            }
+        });
+
+
+        // Collect browser information
+        function getBrowserInfo() {
+            try {
+                return {
+                    accept_header: navigator.userAgent,
+                    user_agent: navigator.userAgent,
+                    color_depth: screen.colorDepth,
+                    java_enabled: navigator.javaEnabled(),
+                    java_script_enabled: (typeof window !== "undefined"),
+                    language: "en-JP",
+                    screen_height: screen.height,
+                    screen_width: screen.width,
+                    time_zone_offset: new Date().getTimezoneOffset()
+                };
+            } catch (error) {
+                return null;
+            }
+        }
+        
         var header = $(".order-summary-header");
         var orderReviewStep = $(".ghost-state.order-review-step");
         // var headerHeight = header.outerHeight();
@@ -326,13 +352,10 @@ var address = require("../components/address");
                                         errorMessage: data.customer.paymentCardListError
                                     });
                                 }
-
                                 // re-init the credit card validation handler
                                 billingHelpers.handleCreditCardNumber();
 
-                                toolTip.tooltipFunctionality();
-                                updateThreatMatrix();
-                                updateThreatMatrixIframe();
+                                toolTip.tooltipFunctionality();                                
                             },
                             error: function (err) {
                                 // enable the next:Payment button here
@@ -345,6 +368,7 @@ var address = require("../components/address");
                             }
                         });
                     }
+                    $(".3ds-error-message-text").hide();
                     return defer;
                 } else if (stage === "payment") {
                     //
@@ -477,7 +501,7 @@ var address = require("../components/address");
                                     // Populate the Address Summary
                                     //
                                     $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment"});
-
+                                    $(".3ds-error-message-text").hide();
                                     if (data.renderedPaymentInstruments) {
                                         $(".stored-payments").empty().html(
                                             data.renderedPaymentInstruments
@@ -492,8 +516,7 @@ var address = require("../components/address");
 
                                     scrollAnimate();
                                     defer.resolve(data);
-                                }
-                                removeThreatMatrix();
+                                }                               
                             },
                             error: function (err) {
                                 // enable the next:Place Order button here
@@ -514,9 +537,11 @@ var address = require("../components/address");
                     
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.spinner().start();
+                    const browserInfo = getBrowserInfo();
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
+                        data: {browserInfo: JSON.stringify(browserInfo)},
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
@@ -532,6 +557,116 @@ var address = require("../components/address");
                                     }
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
+                                }
+                                $.spinner().stop();
+                            } else if (data.encodedJSON) {
+                                const encodedJSON = data.encodedJSON;
+                                if (data.rescode == "IdentifyShopper") {
+                                    $('#threedsIdentifyUrl').val(data.threeDSMethodNotificationURL);
+                                    const threeDSMethodURL = data.actionUrl;
+                                    const $threedsContainer = $('#threedsContainer');
+                                    const IFRAME_NAME = 'threeDSMethodIframe';
+
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        width: '0',
+                                        height: '0',
+                                        style: 'display: none;'
+                                    });
+
+                                    $threedsContainer.append($iframe);
+
+                                    const $form = $('<form>', {
+                                        id: 'threedsMethodForm',
+                                        action: threeDSMethodURL,
+                                        target: 'threeDSMethodIframe',
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'threeDSMethodData',
+                                        value: data.encodedJSON
+                                    });
+                                    $form.append($input);
+                                    $threedsContainer.append($form);
+
+                                    setTimeout(function () {
+                                        var nativeForm = $form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target'); // Remove target to avoid rendering inside iframe
+                                            $threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    $form.removeAttr('target'); 
+                                      
+                                    var url = $("#setCookieUrl").val() + "?identifyTimeStamp=" + Date.now();
+                                    $.ajax({
+                                        url: url,
+                                        method: "GET",
+                                        success: function (response) {
+                                            if (response.success) {
+                                                console.log("Server confirmed cookie set:", response);
+                                            }
+                                        },
+                                        error: function () {
+                                            console.error("Error setting cookie:");
+                                        }
+                                    });
+                                    $form.submit();
+                                } else if (data.rescode == "ChallengeShopper") {
+                                    $('#threedsChallengeUrl').val(data.threedsredirect);
+                                    const acsURL = data.actionUrl;
+                                    const IFRAME_NAME = 'threeDSChallengeIframe';
+                                    const threedsContainer = $('#threedsContainer');
+                                    const $iframe = $('<iframe>', {
+                                        name: IFRAME_NAME,
+                                        height: "400px",
+                                        style: 'border: none;'
+                                    });
+                                    threedsContainer.append($iframe);
+
+                                    const form = $('<form>', {
+                                        id: 'cReqForm',
+                                        action: acsURL,
+                                        target: IFRAME_NAME,
+                                        method: 'POST'
+                                    });
+                                    
+                                    const $input = $('<input>', {
+                                        type: 'hidden',
+                                        name: 'creq',
+                                        value: encodedJSON
+                                    });
+                                    form.append($input);
+                                    threedsContainer.append(form);
+ 
+                                    setTimeout(function () {
+                                        var nativeForm = form.get(0);
+                                        if (nativeForm) {
+                                            nativeForm.removeAttribute('target');
+                                            threedsContainer.get(0).removeChild(nativeForm);
+                                        }
+                                    }, 100);
+                                    
+                                    form.removeAttr('target');
+                                    
+                                    var url = $("#setCookieUrl").val() + "?challengeTimeStamp=" + Date.now();
+                                    $.ajax({
+                                        url: url,
+                                        method: "GET",
+                                        success: function (response) {
+                                            if (response.success) {
+                                                console.log("Server confirmed cookie set:", response);
+                                            }
+                                        },
+                                        error: function () {
+                                            console.error("Error setting cookie:");
+                                        }
+                                    });
+                                    form.submit();
+
                                 }
                                 $.spinner().stop();
                             } else {
@@ -661,9 +796,7 @@ var address = require("../components/address");
                 // Handle Edit buttons on shipping and payment summary cards
                 //
                 $(".customer-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("customer");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("customer");                    
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
@@ -718,15 +851,12 @@ var address = require("../components/address");
                                 }
                             }
                         });
-                    }
-                    removeThreatMatrix();
+                    }                    
                     members.gotoStage("shipping");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");
-                    updateThreatMatrix();
-                    updateThreatMatrixIframe();
+                    members.gotoStage("payment");                    
                 });
 
                 //
@@ -839,11 +969,7 @@ var address = require("../components/address");
                 if (members.currentStage > 0) {
                     // move state back
                     members.currentStage--;
-                    updateUrl(members.currentStage);
-
-                    if (checkoutStages[members.currentStage] === "shipping") {
-                        removeThreatMatrix();
-                    }
+                    updateUrl(members.currentStage);           
 
                     if (checkoutStages[members.currentStage] === "shipping" && $(".shipping-address-block") && !$(".shipping-address-block").hasClass("d-none")) {
                         $(".js-address-validate").removeClass("d-none");

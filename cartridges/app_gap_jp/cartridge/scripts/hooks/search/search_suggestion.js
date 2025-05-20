@@ -32,17 +32,14 @@ function modifyGETResponse(doc) {
             var allowedCategories = ["5643", "5063", "84528", "84567"];
             // Convert categories ArrayList to a native array
             var categoriesArray = toArray(doc.categorySuggestions.categories);
-        
-            // Create a new array with enriched category objects
             var enrichedCategories = categoriesArray.map(function (category) {
                 var mainCategory = CategoryMgr.getCategory(category.id);
                 var parentCategory = null;
                 var grandParentCategory = null;
-        
+                
                 if (mainCategory) {
                     parentCategory = mainCategory.parent; // Get parent category
                     grandParentCategory = parentCategory ? parentCategory.parent : null; // Get grandparent category
-        
                     // Exclude if grandparent is "br"
                     if (!(grandParentCategory && grandParentCategory.ID === "br") &&
                         !(grandParentCategory && grandParentCategory.parent && grandParentCategory.parent.ID === "br")) {
@@ -57,13 +54,14 @@ function modifyGETResponse(doc) {
                         };
                     }
                 }
-        
+
                 return null;
 
             }).filter(function (category) {
                 return category !== null;
             });
             doc.categorySuggestions.categories = enrichedCategories.filter(function (cat) {
+
                 return (
                     allowedCategories.includes(cat.c_parent_category_Id) ||
                     allowedCategories.includes(cat.c_grand_parent_category_Id)
@@ -101,7 +99,6 @@ function modifyGETResponse(doc) {
         return doc;
     }
 }
-
 
 module.exports = {
     modifyGETResponse: modifyGETResponse

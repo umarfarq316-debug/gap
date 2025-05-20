@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <div class="summary-details card-section card-items-billing pt-2">
     <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
@@ -5,7 +6,6 @@
     </span>
     <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
 </div>
-
 <iscomment> Billing Address Details </iscomment>
 <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
 <div class="summary-details billing card-section card-items-billing-address pt-2">

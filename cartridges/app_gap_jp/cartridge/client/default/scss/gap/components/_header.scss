@@ -506,3 +506,18 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         z-index: 2010;
     }
 }
+
+.fa-expand:before {
+    content: "" !important;
+}
+
+.fa-plus:before {
+    content: "" !important;
+}
+
+.fa-minus:before {
+    content: "" !important;
+}
+.fa-shopping-bag:before {
+    content: "" !important;
+}

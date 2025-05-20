@@ -183,6 +183,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
+header.gap:not(.sidebarHeader) .header-banner .header-banner-links .user .dropdown-toggle {
+    color: $white;
+}
+
 .announcement-overlay-heading {
     font-style: normal;
     font-weight: 700;
@@ -389,4 +393,7 @@ h3.carousel-title.carouselHeader > span {
     border: none;
     background: #000;
     opacity: 0.3;
+}
+.fa-shopping-bag:before {
+    content: "" !important;
 }

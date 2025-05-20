@@ -6,6 +6,9 @@
 var Logger = require("dw/system/Logger").getLogger("GapCCPaymentDataHelper");
 var StringUtils = require("dw/util/StringUtils");
 var Calendar = require("dw/util/Calendar");
+var MappingMgr=require("dw/util/MappingMgr");
+var addressValidationHelper = require("*/cartridge/scripts/helpers/addressValidationHelper");
+var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
 
 
 /**
@@ -69,7 +72,7 @@ function getDeviceType() {
 function getAuditData(auditData, order, paymentApiAttributes) {
     auditData.client_app = paymentApiAttributes.clientApp;
     auditData.transaction_originated_client = getDeviceType();
-    auditData.synthetic =  order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;
+    auditData.synthetic = order && order.custom && order.custom.isSyntheticOrder ? order.custom.isSyntheticOrder : false;
     auditData.tracking_id = session.sessionID;
 
     return auditData;
@@ -89,7 +92,7 @@ function getExternalCustomerCreationDate(customer) {
         creationDate = new Date();
     }
 
-    return  StringUtils.formatCalendar(new Calendar(creationDate), "yyyy-MM-dd HH:mm:ss");
+    return StringUtils.formatCalendar(new Calendar(creationDate), "yyyy-MM-dd HH:mm:ss");
 }
 
 
@@ -139,7 +142,7 @@ function getExternalCustomerID(customer, order) {
 function getCCPaymentInstrument(order) {
     var PaymentInstrument = require("dw/order/PaymentInstrument");
     var paymentInstruments = order.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD);
-    var ccPaymentInstrument =  paymentInstruments && paymentInstruments.length > 0 ? paymentInstruments[0] : null;
+    var ccPaymentInstrument = paymentInstruments && paymentInstruments.length > 0 ? paymentInstruments[0] : null;
 
     if (!ccPaymentInstrument) {
         Logger.error("Credit card payment instrument not found during payment processing API calls");
@@ -159,7 +162,7 @@ function getGapCreditCardType(PaymentInstrument, requestedCardType) {
     var allPaymentCards = paymentMethod ? paymentMethod.getActivePaymentCards().toArray() : [];
 
     var requestedCard = allPaymentCards.filter(function (paymentCard) {
-        return  requestedCardType == paymentCard.cardType;
+        return requestedCardType == paymentCard.cardType;
     });
 
     return requestedCard.length > 0 ? requestedCard[0].custom.gapTechID : requestedCardType.toUpperCase();
@@ -175,7 +178,7 @@ function getHeaders(header, order, paymentApiAttributes) {
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
     header.market_code = paymentApiAttributes.marketCode;
-    header.brand = isGAPBrand? "GAP": "BR";
+    header.brand = isGAPBrand ? "GAP" : "BR";
     header.channel = PaymentApiConst.CHANNEL;
     header.currency = PaymentApiConst.CURRENCY;
     header.correlation_id = order.getOrderNo();
@@ -183,15 +186,14 @@ function getHeaders(header, order, paymentApiAttributes) {
     header.transaction_type = "AuthAndFraud";
     return header;
 }
-
 /**
- * Builds address object for payment API request body
+ * Builds address object for payment API request bodynode -v
  * @param {dw.order.OrderAddress} apiAddress
  * @param {String} email
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -201,9 +203,18 @@ function copyAddressToObject(apiAddress, email, emailKey) {
     address.cityName = apiAddress.city;
     address.countryCode = apiAddress.countryCode.value;
     address.countyName = getCountryName(apiAddress.countryCode.value);
-    address.postalCode = apiAddress.postalCode;
-    address.stateProvinceCode = getStateCode(apiAddress.stateCode);
-    address.stateProvinceName = apiAddress.stateCode;
+    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+    var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode); 
+    address.postalCode = formattedStateCode;   
+
+    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        var prefName = getPrefectureName(formattedStateCode.substring(0,2));
+        address.stateProvinceName  = prefName;
+        address.stateProvinceCode  = getStateCode(prefName);       
+    } else {
+        address.stateProvinceCode = getStateCode(apiAddress.stateCode);
+        address.stateProvinceName = apiAddress.stateCode;    
+    } 
 
     if (email) {//these fields are used in fraud validation and order placement services
         // Store email dynamically in defined key or use emailAddress as default
@@ -215,8 +226,14 @@ function copyAddressToObject(apiAddress, email, emailKey) {
 
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
-        address.phoneNumber = apiAddress.phone;
+        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+            address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
+        } else {
+            address.phoneNumber = phone ? phone : apiAddress.phone;
+        } 
+        
         address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+        
     }
 
     return address;
@@ -250,16 +267,20 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     address.city_name = apiAddress.city;
     address.country_code = apiAddress.countryCode.value;
     address.country_name = getCountryName(apiAddress.countryCode.value);
-    address.postal_code = apiAddress.postalCode;
-    address.state_province_code = getStateCode(apiAddress.stateCode);
-    address.state_province_name = apiAddress.stateCode;
-
-    if (shippingAddress == true) {//these fields are used in fraud validation and order placement services
-        // Store email dynamically in defined key or use emailAddress as default
-        address.verification_status = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
-    }
-
-
+    var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+    var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
+    address.postal_code = formattedStateCode;     
+    
+    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        var prefName = getPrefectureName(formattedStateCode.substring(0,2));
+        address.state_province_name = prefName;
+        address.state_province_code = getStateCode(prefName);  
+    } else {
+        address.state_province_code = getStateCode(apiAddress.stateCode);
+        address.state_province_name = apiAddress.stateCode;
+    }  
+   
+    address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
     return address;
 }
 /**
@@ -288,6 +309,64 @@ function getProductBrand(product) {
     return productBrand || "";
 }
 
+/**
+ * Returns Prefecture name corresponding to postcode Prefix
+ * @param {String} postalPrefix
+ * @returns String} Prefecture name
+ */
+function getPrefectureName(postalPrefix) {    
+    const POSTAL_MAPPING_ID = "postalMapping"; 
+    var mappingKey = new dw.util.MappingKey(postalPrefix);   
+    var prefectureName = MappingMgr.getFirst(POSTAL_MAPPING_ID, mappingKey);
+
+    return prefectureName;
+
+}
+
+/**
+ * Validate address on the Apple Pay Order
+ * @param {String} applePayAddress
+ * @returns String} Prefecture name
+ */
+function validateApplePayAddress(applePayAddress) { 
+
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    // response object from AVS service call
+    var validationResult = addressValidationHelper.getValidationResult(applePayAddress);
+    
+    var resultObj = validationResult.error == null ? validationResult.parseJSON() : validationResult;
+    var matchAccuracy = !empty(resultObj) ? resultObj.matchAccuracy : "";
+    
+    // checks for the address match accuracy, and returns the appropriate response
+    switch (matchAccuracy) {
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.ADDRESS_LINE_SUGGESTIONS_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.LAST_LINE_SUGGESTIONS_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.NO_MATCH_FOUND:
+            return addressValidationHelper.getAddressChangeResponse(applePayAddress, resultObj);
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.APPROXIMATE_MATCH_FOUND:
+        case AddressValidatorConfig.AVS_MATCH_ACCURACY.MATCH_FOUND:
+            // exact match
+            return {
+                valid: true,
+                originalAddress: applePayAddress,
+                addressVerifiedStatus:
+                    !empty(resultObj) && !empty(resultObj.normalizedAddress)
+                        ? resultObj.normalizedAddress.verificationStatus
+                        : Enums.AVS_STATUS.NotVerified,
+            };
+        default:
+            return {
+                valid: false,
+                originalAddress: applePayAddress,
+                addressVerifiedStatus:
+                    !empty(resultObj) && !empty(resultObj.normalizedAddress)
+                        ? resultObj.normalizedAddress.verificationStatus
+                        : Enums.AVS_STATUS.NotVerified,
+            };
+    }
+
+}
+
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
     getDeviceType: getDeviceType,
@@ -302,5 +381,7 @@ module.exports = {
     getCountryName: getCountryName,
     getExternalCustomerCreationDate: getExternalCustomerCreationDate,
     getProductBrand: getProductBrand,
-    copyAddressToObjectNewAPI: copyAddressToObjectNewAPI
+    copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
+    getPrefectureName: getPrefectureName,
+    validateApplePayAddress: validateApplePayAddress
 };

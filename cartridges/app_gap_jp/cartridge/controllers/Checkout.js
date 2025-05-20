@@ -72,6 +72,7 @@ server.replace(
         }
 
         var requestStage = req.querystring.stage;
+        var errMsg = req.querystring.errMsg ? Resource.msg("error.technical.payment", "checkout", null) : null;
         var currentStage = requestStage || "customer";
         var billingAddress = currentBasket.billingAddress;
         if (session.custom.couponLineItemValid === false) {
@@ -241,7 +242,8 @@ server.replace(
             totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
             ACIFraudScript: ACIFraudScript,
             serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
-            stage : pageId
+            stage : pageId,
+            errMsg : errMsg
         });
 
         return next();

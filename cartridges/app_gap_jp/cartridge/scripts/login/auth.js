@@ -379,6 +379,12 @@ module.exports = {
             if (!empty(tokenObj.customerEmail)) {
                 authObj.customerEmail = tokenObj.customerEmail;
             }
+            if (tokenObj.pisri) {
+                authObj.piSriValue = tokenObj.pisri;
+            }
+            if (!empty(tokenObj.userType2)) {
+                authObj.userType2 = tokenObj.userType2;
+            }
         }
 
         // sets the auth object to the session so that it can be used by other scripts.
@@ -400,6 +406,8 @@ module.exports = {
             var jsonChunks = tokenID.split("}");
             var customerID = "";
             var customerEmail = "";
+            var pisri = "";
+            var userType2 = "";
 
             // The decoded string is split into chunks, each chunk is a JSON object.
             for (var chunk of jsonChunks) {
@@ -415,13 +423,24 @@ module.exports = {
                     }
 
                     customerID = obj.sub;
+
+                    if (obj["pi.sri"]) {
+                        pisri = obj["pi.sri"];
+                    }
+
+                    if (obj["usertype2"]) {
+                        userType2 = obj["usertype2"];
+                    }
+                        
                     break;
                 }
             }
 
             return {
                 customerEmail: customerEmail,
-                customerID: customerID
+                customerID: customerID,
+                pisri: pisri,
+                userType2: userType2
             };
         } catch (error) {
             Logger.error(error);
@@ -464,17 +483,22 @@ module.exports = {
      *
      * @returns {Object} The api response
      */
-    createGuestAccount: function (basket) {
-        var billingAddress = basket.getBillingAddress();
-        var guestInfo = {
-            emailAddress: basket.getCustomerEmail(),
-            firstName: billingAddress.firstName,
-            lastName: billingAddress.lastName,
-            nickname: "",
-            registrationBrand: brandCode,
-            marketCode: marketCode,
-            accountType: Enums.Customer.ACCOUNT_TYPE_GUEST
-        };
+    createGuestAccount: function (basket, applePayGuestInfo) {
+        var guestInfo = {};
+        if (applePayGuestInfo) {
+            guestInfo = applePayGuestInfo;
+        } else {
+            var billingAddress = basket.getBillingAddress();
+            guestInfo = {
+                emailAddress: basket.getCustomerEmail(),
+                firstName: billingAddress.firstName,
+                lastName: billingAddress.lastName,
+                nickname: "",
+                registrationBrand: brandCode,
+                marketCode: marketCode,
+                accountType: Enums.Customer.ACCOUNT_TYPE_GUEST
+            };
+        }
 
         return this.createProfile(guestInfo);
     },
@@ -576,5 +600,25 @@ module.exports = {
             .send({
                 body: { "token": accessToken }
             });
+    },
+
+    revokeLLSISession: function (piSriValue) {
+        var accessToken = this.getOAuthAccessToken();        
+        try {
+            return GapServicesManager.post(ApiConstants.LLSI_SESSION_SERVICE)
+                .setPath(ApiConstants.LLSI_SESSION_ENDPOINT)
+                .setHeaders({
+                    "Authorization": "Bearer " + accessToken,
+                    "Content-Type": ApiConstants.CONTENT_TYPE_JSON
+                })
+                .send({
+                    body: {"sri": piSriValue}
+                });
+        } catch (error) {
+            return { 
+                success: false, 
+                error: error.message
+            };
+        } 
     }
 };
