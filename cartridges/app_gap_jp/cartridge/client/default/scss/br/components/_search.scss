@@ -771,6 +771,14 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         @include media-breakpoint-up(lg) {
             line-height: 12px;
         }
+        @include media-breakpoint-down(md) {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+        }
     }
     .product-list-section .product-tile .tile-body .pdp-link {
         padding-bottom: 4px !important;
