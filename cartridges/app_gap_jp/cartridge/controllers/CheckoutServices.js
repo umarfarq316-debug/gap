@@ -210,6 +210,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         res.json({
             error: true,
             errorMessage: validationOrderStatus.message,
+            errorType: "ooserror",
             OOSerrorMessage: Resource.msgf("error.outOfStock.message", "checkout", null, URLUtils.https("Cart-Show").toString())
         });
         return next();
