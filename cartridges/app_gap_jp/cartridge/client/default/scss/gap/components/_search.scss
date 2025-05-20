@@ -552,7 +552,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         }
 
         .breadcrumbs .breadcrumbs-title {
-            margin-bottom: -20px !important;
             margin-top: 16px;
         }
         
@@ -1351,5 +1350,31 @@ button.js-attribute-selector.longTextJS {
 .pdp-wishlist-section.coming-soon-pdp {
     .availability-qty {
         display: none;
+    }
+}
+
+.page[data-action="Search-Show"] {
+    .search-results {
+        @include media-breakpoint-down(sm) { 
+            .mkt_ebb_main {
+                margin-bottom: 0px !important
+            }
+            .top-category-content.d-flex.flex-column {
+                margin-bottom: -16px;
+            }
+        }
+    }
+
+    .search-results {
+        @include media-breakpoint-down(sm) { 
+            .applied-filters-container .selected-refinement {
+                margin: 0;
+                margin-bottom: 0;
+                margin-top: 16px;
+            }
+            .applied-filters-container .selected-refinement:first-child {
+                margin-left: 16px;
+            }
+        }
     }
 }
