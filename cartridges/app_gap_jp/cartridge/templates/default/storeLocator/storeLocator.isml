@@ -12,6 +12,7 @@
             ns: "store"
         };
     </isscript>
+    <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
     <div class="row d-flex container store-locator-page">
       <isif condition="${pdict.showSingleStore}"> 
