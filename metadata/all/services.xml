@@ -170,6 +170,12 @@
         <password />
     </service-credential>
 
+    <service-credential service-credential-id="geptech.llsi.session.credential">
+        <url>https://stage.api.gap.com/llsi_sessions/v1</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
         <timeout-millis>60000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -524,6 +530,16 @@
     </service-profile>
 
     <service-profile service-profile-id="gaptech.store.inventory.https.get.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>10</cb-calls>
+        <cb-millis>20000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="geptech.llsi.session.post.profile">
         <timeout-millis>5000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -964,6 +980,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.applepay.decrypt.profile</profile-id>
         <credential-id>gaptech.applepay.decrypt.credentials</credential-id>
+    </service>
+
+    <service service-id="gaptech.llsi.session.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>geptech-llsi-session</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>geptech.llsi.session.post.profile</profile-id>
+        <credential-id>geptech.llsi.session.credential</credential-id>
     </service>
 
 </services>

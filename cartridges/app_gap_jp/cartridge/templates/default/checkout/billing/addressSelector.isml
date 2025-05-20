@@ -1,10 +1,41 @@
 <isset name="billingAddress" scope="page" value="${pdict.order.billing.billingAddress.address}">
+<isset name="redirected" value="${pdict.errMsg}" scope="page" />
 <select id="billingAddressSelector"
     name="addressSelector"
     class="addressSelector form-control custom-select svg-bg-icon-arrow-down"
     data-create-shipment-url="${URLUtils.https('Checkout-SetBillingAddress')}"
     >
-    <isif condition="${pdict.order.billing.matchingAddressId || !billingAddress}">
+    <isif condition="${redirected && !empty(billingAddress)}">
+        <option value="new"
+            data-first-name="" data-last-name=""
+            data-address1="" data-address2=""
+            data-city="" data-state-code=""
+            data-country-code="" data-postal-code=""
+            data-phone=""
+            >
+            ${Resource.msg('msg.new.address', 'checkout', null)}
+        </option>
+        <option value="${pdict.order.shipping && pdict.order.shipping.length > 0 ? pdict.order.shipping[0].UUID : ""}"
+            selected
+            data-first-name="${billingAddress.firstName||''}"
+            data-last-name="${billingAddress.lastName||''}"
+            data-address1="${billingAddress.address1||''}"
+            data-address2="${billingAddress.address2||''}"
+            data-city="${billingAddress.city||''}"
+            data-state-code="${billingAddress.stateCode}"
+            data-country-code="${billingAddress.countryCode ? billingAddress.countryCode.value : ''}"
+            data-postal-code="${billingAddress.postalCode}"
+            data-phone="${billingAddress.phone}"
+            >
+            <isprint value="${billingAddress.lastName || ''}" encoding="off" />
+            <isprint value="${billingAddress.firstName || ''}" encoding="off" />
+            <isprint value="${billingAddress.postalCode || ''}" encoding="off" />
+            <isprint value="${billingAddress.stateCode}" encoding="off" />
+            <isprint value="${billingAddress.city || ''}" encoding="off" />
+            <isprint value="${billingAddress.address1 || ''}" encoding="off" />
+            <isprint value="${billingAddress.address2 || ''}" encoding="off" />
+        </option>
+    <iselseif condition="${pdict.order.billing.matchingAddressId || !billingAddress}">
         <option value="new"
             data-first-name="" data-last-name=""
             data-address1="" data-address2=""

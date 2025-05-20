@@ -5,6 +5,8 @@
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapCCFraudValidation");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var URLUtils = require("dw/web/URLUtils");
+var Transaction = require("dw/system/Transaction");
 
 /**
  * Builds Order Lines/product line items object for auth/fraud check API
@@ -182,7 +184,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -259,6 +261,18 @@ module.exports = {
 
         //auditData
         fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
+        if (!empty(browserInfoObj) && !empty(browserInfoObj.browserInfo)) {
+            var challengeCallBackUrl =URLUtils.https("CheckoutServices-ThreeDSNotification").toString()+"?orderNo="+order.orderNo;
+            fvReqBody.three_ds_secure = {
+                "browser_info": browserInfoObj.browserInfo,
+                "origin_url": browserInfoObj.origin_url,
+                "version":"3DS2",
+                "notification_url": challengeCallBackUrl
+            };
+        }
+        Transaction.wrap(function () {
+            order.custom.threeDSReqData = JSON.stringify(fvReqBody);
+        });
 
         return fvReqBody;
     }

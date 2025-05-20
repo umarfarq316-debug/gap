@@ -183,6 +183,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 }
 
+header.gap:not(.sidebarHeader) .header-banner .header-banner-links .user .dropdown-toggle {
+    color: $white;
+}
+
 .announcement-overlay-heading {
     font-style: normal;
     font-weight: 700;

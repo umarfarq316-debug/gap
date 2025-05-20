@@ -129,15 +129,18 @@ OrderManager.prototype = {
         var orderData = {};
 
         orderData.orderHeader = this.getOrderHeader();
+        var customerID;
         if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-            orderData.customer = {
-                externalCustomerId: session.custom.externalCustomerId
-            };
+            customerID = session.custom.externalCustomerId;
         } else {
-            orderData.customer = {
-                externalCustomerId: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder)
-            };
+            customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
         }
+        if (null === customerID || !customerID) {
+            customerID = this.getGuestCustomerId();
+        }
+        orderData.customer = {
+            externalCustomerId: customerID,
+        };
         orderData.customerTracking = {
             webSessionId: session.getSessionID()
         };
@@ -182,7 +185,7 @@ OrderManager.prototype = {
             header.lineOfBusiness = this.orderAttrs.LINE_OF_BUSINESS;
             header.originatingDeviceInteraction = this.orderAttrs.ORIGINATING_DEVICE_INTERACTION;
             header.enteredBy = this.orderAttrs.ORIGINATING_CLIENT_APP;
-            header.fraudValidationStatus = this.dwPaymentInstruments[0]
+            header.fraudValidationStatus = this.dwPaymentInstruments[0] && this.dwPaymentInstruments[0].paymentTransaction && "custom" in this.dwPaymentInstruments[0].paymentTransaction && "fraudValidationCode" in this.dwPaymentInstruments[0].paymentTransaction.custom
                 ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
 
         } catch (error) {
@@ -711,10 +714,11 @@ OrderManager.prototype = {
             // var currentBasket = BasketMgr.createBasketFromOrder(this.dwOrder);
             // var orderrr = this.dwOrder;
             var ccPaymentInstruments;
+            var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
             if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
+                ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
             }
 
             for (var currentPaymentInstrument of ccPaymentInstruments) {
@@ -748,47 +752,57 @@ OrderManager.prototype = {
                     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay ? paymentGatewayResponse.auth_response.authorizations.apple_pay : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     }
                     var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
                         ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                    var Transaction;
                     if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
-                        var Transaction = {
+                        Transaction = {
                             id : transactionGuid,
                             status : paymentAuthorization.details.response_code
                         };
                         transactions.push(Transaction);
                         paymentInfo.transactions = transactions;
                     } else {
-                        var requestedAmount = paymentTransaction.amount.value;
-                        // payment card/payment instrument details
-                        var creditcard = {
-                            cardIdentifier: paymentAuthorization.payment_identifier,
-                            cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
-                            cardHolderName: currentPaymentInstrument.creditCardHolder,
-                            expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                            expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                            cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                            paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                            creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
-                        };
-    
-                        creditcards.push(creditcard);
-    
-                        if (!empty(transactionGuid)) {
-                            var transaction = {};
-                            transaction.id = transactionGuid;
-                            transaction.status = paymentStatus;
-    
-                            transactions.push(transaction);
-                        }
-                        paymentInfo.creditCards = creditcards;
-            
-                        // paymemnt transactions info
-                        if (transactions.length > 0) {
+                        if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
+                            Transaction = {
+                                id : transactionGuid,
+                                status : paymentAuthorization.details.response_code
+                            };
+                            transactions.push(Transaction);
                             paymentInfo.transactions = transactions;
+                        } else {
+                            var requestedAmount = paymentTransaction.amount.value;
+                            // payment card/payment instrument details
+                            var creditcard = {
+                                cardIdentifier: paymentAuthorization.payment_identifier,
+                                cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
+                                cardHolderName: currentPaymentInstrument.creditCardHolder,
+                                expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
+                                expiryYear: currentPaymentInstrument.creditCardExpirationYear,
+                                cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                                displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
+                                paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
+                                creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
+                            };
+        
+                            creditcards.push(creditcard);
+        
+                            if (!empty(transactionGuid)) {
+                                var transaction = {};
+                                transaction.id = transactionGuid;
+                                transaction.status = paymentStatus;
+        
+                                transactions.push(transaction);
+                            }
+                            paymentInfo.creditCards = creditcards;
+                
+                            // paymemnt transactions info
+                            if (transactions.length > 0) {
+                                paymentInfo.transactions = transactions;
+                            }
                         }
                     }
                 }
@@ -870,6 +884,48 @@ OrderManager.prototype = {
         authorizations.push(ccAuth);
 
         return authorizations;
+    },
+
+    /**
+     * @method getGuestCustomerId
+     * @memberof module:helpers/OrderManager
+     * @description
+     * This method creates/retireves Guest customer Id
+     * @returns {Object}
+     */
+    getGuestCustomerId: function () {
+        try {
+            var Enums = require("*/cartridge/scripts/helpers/enum");
+            var AuthHelper = require("*/cartridge/scripts/login/auth");
+            var guestInfo = {
+                emailAddress: this.customerEmail,
+                firstName: this.dwShippingAddress.firstName,
+                lastName: this.dwShippingAddress.lastName,
+                nickname: "",
+                registrationBrand: this.dwOrder.custom.brandCode || this.defaultBrandCode,
+                marketCode: this.apiAttributes.marketCode,
+                accountType: Enums.Customer.ACCOUNT_TYPE_GUEST,
+            };
+
+            var httpResponse = AuthHelper.createProfile(guestInfo);
+            var response = JSON.parse(httpResponse.response);
+            if (httpResponse.error && httpResponse.responseCode == 409) {
+                var errorJSON = JSONHelper.parse(httpResponse.error.message);
+
+                // checks if profile already exists based on error code and continue checkout, else return error
+                if (!empty(errorJSON) && errorJSON.errorCode != Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+                    this.logger.error(errorJSON);
+                } else if (!empty(errorJSON) && errorJSON.errorCode == Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+                    return errorJSON.moreInfo;
+                }
+            } else if (httpResponse.error) {
+                this.logger.error(httpResponse.error);
+            } else {
+                return response.externalCustomerId;
+            }
+        } catch (error) {
+            this.logger.error(error);
+        }
     }
 
 };
