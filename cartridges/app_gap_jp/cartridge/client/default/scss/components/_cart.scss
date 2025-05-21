@@ -1653,6 +1653,7 @@
 
             @include media-breakpoint-down(md) {
                 font-size: 14px;
+                background-position-y: 17px;
             }
         }
 
@@ -1728,6 +1729,7 @@
             @include media-breakpoint-down(md) {
                 font-size: 14px;
                 padding-bottom: 0px;
+                background-position-y: 17px;
             }
         }
 
