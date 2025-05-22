@@ -29,6 +29,7 @@ function checkSelectedQuickView() {
 function checkSelectedPDP() {
     if(!$("#quickViewModal").is(":visible")) {
         var visibleElements = $('.is-sticky').find('button.js-attribute-selector.attribute-selector-button.selected:visible');
+         
         if(visibleElements.length > 0) {
             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                 $(".is-sticky button.add-to-cart").text("Add to cart");
@@ -53,7 +54,11 @@ function checkSelectedPDP() {
  */
 function getComingSoonValue() {
     if ($(".pdp-wishlist-section").hasClass("coming-soon-pdp")) {
-        $(".add-to-cart.btn.btn-primary.sticky-add-to-cart").text("COMING SOON");
+        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+            $("button.add-to-cart").text("COMING SOON");
+        } else {
+            $("button.add-to-cart").text("近日公開");
+        }
     }
 }
 
@@ -611,10 +616,23 @@ function updateCTAForComingSoonPDP(response, $productContainer) {
         // Disable the add-to-cart button
         $productContainer.find('.add-to-cart').prop('disabled', true);
         $productContainer.find('.quantity-select').prop('disabled', true);
+        $productContainer.find('.pdp-wishlist-section').addClass("coming-soon-pdp"); 
+        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+            $("button.add-to-cart").text("COMING SOON");
+        } else {
+            $("button.add-to-cart").text("近日公開");
+        }
+        
     } else {
         // Enable the add-to-cart button if it's not coming soon
         $productContainer.find('.add-to-cart').prop('disabled', false);
         $productContainer.find('.quantity-select').prop('disabled', false);
+        $productContainer.find('.pdp-wishlist-section').removeClass("coming-soon-pdp"); 
+        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+            $("button.add-to-cart").text("Add to cart");
+        } else {
+            $("button.add-to-cart").text("カートに追加");
+        }
     }
 }
 
@@ -636,7 +654,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             method: "GET",
             success: function (data) {
                 handleVariantResponse(data, $productContainer);
-                updateCTAForComingSoonPDP(data, $productContainer);
                 $('.quick-view-dialog').removeClass('highlight');
                 updateOptions(data.product.optionsHtml, $productContainer);
                 if (data.shopTheLook) {
@@ -705,7 +722,12 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 
                 // Display the error messages
                 if (data.isComingSoon) {
-                    $("button.add-to-cart").text("COMING SOON");
+                    if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                        $("button.add-to-cart").text("COMING SOON");
+                    } else {
+                        $("button.add-to-cart").text("近日公開");
+                    }
+                    
                     $.spinner().stop();
                 } else {
                     if (data.shopTheLook) {
@@ -734,7 +756,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 }
                                 $.spinner().stop();
                                 checkSelectedQuickView();
-                                checkSelectedPDP();
+                                checkSelectedPDP( );
                             } else {
                                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                     $("button.add-to-cart").text("Select size");
@@ -744,7 +766,8 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                     getComingSoonValue();
                                 }
                                 checkSelectedQuickView();
-                                checkSelectedPDP();
+                                checkSelectedPDP( );
+                                updateCTAForComingSoonPDP(data, $productContainer);
                             }
                         } ,1500);
                     }
@@ -768,6 +791,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
 
                 checkSelectedQuickView();
                 checkSelectedPDP();
+                updateCTAForComingSoonPDP(data, $productContainer);
             },
             error: function () {
                 $.spinner().stop();

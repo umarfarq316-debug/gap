@@ -145,7 +145,8 @@
                                     <isinclude template="product/components/productAvailability" />
                                 </div>
                                 <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.id)}" scope="page" /> 
-                                <div class="d-flex pdp-wishlist-section ${isComingSoon ? 'coming-soon-pdp' : ''}">
+                                
+                                <div class="d-flex pdp-wishlist-section">
                                     <div class="availability-qty">
                                         <div class="qty-message-container">
                                             <div class="simple-quantity form-group">
