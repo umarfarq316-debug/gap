@@ -1347,12 +1347,6 @@ button.js-attribute-selector.longTextJS {
     }
 }
 
-.pdp-wishlist-section.coming-soon-pdp {
-    .availability-qty {
-        display: none;
-    }
-}
-
 .page[data-action="Search-Show"] {
     .search-results {
         @include media-breakpoint-down(sm) { 

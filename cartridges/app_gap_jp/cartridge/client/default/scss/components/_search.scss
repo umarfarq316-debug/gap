@@ -1522,3 +1522,9 @@
         display: inline-block;
     }
 }
+
+.pdp-wishlist-section.coming-soon-pdp {
+    .availability-qty, .simple-quantity {
+        display: none;
+    }
+}
