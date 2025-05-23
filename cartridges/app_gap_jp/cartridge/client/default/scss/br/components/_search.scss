@@ -385,11 +385,11 @@
         }
         .tile-body {
             color: $black;
-            padding: rem-calc(8)  rem-calc(8)  rem-calc(32)  rem-calc(8) ;
+            padding: rem-calc(0)  rem-calc(8)  rem-calc(32)  rem-calc(8) ;
             width: 100%;
             background: transparent;
             @include media-breakpoint-down(md) { 
-                padding: rem-calc(8)  rem-calc(8)  rem-calc(16)  rem-calc(8) ;
+                padding: rem-calc(0)  rem-calc(8)  rem-calc(16)  rem-calc(8) ;
             }
             .price {
                 font-size: rem-calc(12);
@@ -766,18 +766,24 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        display: block;
+        display: none;
         width: 100%;
         @include media-breakpoint-up(lg) {
             line-height: 12px;
         }
         @include media-breakpoint-down(md) {
-            display: -webkit-box;
+            display: none;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 2;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: normal;
+        }
+    }
+    .product-list-section .product-tile .marketing-flags .marketing-flag:first-child { 
+        display: block;
+        @include media-breakpoint-down(md) { 
+            display: -webkit-box;
         }
     }
     .product-list-section .product-tile .tile-body .pdp-link {
@@ -804,6 +810,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .product-grid .marketing-heading {
         padding-top: 32px !important;
+        @include media-breakpoint-down(md) {
+            padding-top: 16px !important;
+        }
     }
     .search-applied-container .applied-filters-chips {
         gap: 8px;
