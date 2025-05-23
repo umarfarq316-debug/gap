@@ -1265,9 +1265,8 @@ button.js-attribute-selector.longTextJS {
             display: block;
         }
         .applied-filters-container .close .svg-bg-icon-close {
-            width: 16px;
-            height: 16px;
-            margin-bottom: -3px;
+            width: 10px;
+            height: 10px;
         }
         .filter-results, .sort-by-section, .form-custom-select {
             color: #2B2B2B !important;
@@ -1294,14 +1293,10 @@ button.js-attribute-selector.longTextJS {
         }
         .search-filter-section {
             padding-top: 16px;
-            margin: 4px 0;
             line-height: 24px;
         }
         .btn.btn-primary.filter-results .dark.br-plus-icon.d-md-none {
             margin: 4px;
-        }
-        .btn.btn-primary.filter-results {
-            margin-left: 16px;
         }
         .matching-result-count {
             margin-top: 10px;
