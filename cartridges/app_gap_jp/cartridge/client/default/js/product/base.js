@@ -629,9 +629,9 @@ function updateCTAForComingSoonPDP(response, $productContainer) {
         $productContainer.find('.quantity-select').prop('disabled', false);
         $productContainer.find('.pdp-wishlist-section').removeClass("coming-soon-pdp"); 
         if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-            $("button.add-to-cart").text("Add to cart");
+            $("button.add-to-cart").text("Select size");
         } else {
-            $("button.add-to-cart").text("カートに追加");
+            $("button.add-to-cart").text("サイズを選択");
         }
     }
 }
