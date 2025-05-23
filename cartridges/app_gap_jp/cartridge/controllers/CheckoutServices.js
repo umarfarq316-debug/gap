@@ -312,9 +312,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, browserInfoObj);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null);
     }
 
     // Handle custom processing post authorization
@@ -342,6 +342,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (!empty(handlePaymentResult) && !empty(handlePaymentResult.resDetails)) {
         var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
         ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
+        Transaction.wrap(function () {
+            order.custom.checkoutFlowType = "3DS order : " + postAuthCustomizations.paymentResponse.rescode;
+        });
         if (postAuthCustomizations.isFinal == false) {
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
@@ -602,6 +605,7 @@ server.get(
  * @param {serverfunction} - post
  */
 server.post('ThreeDSNotification', server.middleware.https, function (req, res, next) {
+    var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
     var cres, decodedcres;
     try {
         var challengeStartTime =  !empty(session.privacy.challengeTimeStamp) ? Number(session.privacy.challengeTimeStamp) : null;
@@ -658,7 +662,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
         res.redirect(URLUtils.url("Order-3dsConfirm", "orderID", order.orderNo, "orderToken", order.orderToken).toString());
         return next();
     } catch (error) {
-        Logger.error("Error in 3DS authentication process: " + error.toString());
+        ThreeDSLogger.error("Error in 3DS authentication process: " + error.message + " : " + error.stack);
         res.redirect(URLUtils.url("Error-ErrorCode", "err", "01").toString());
         return next();
     }

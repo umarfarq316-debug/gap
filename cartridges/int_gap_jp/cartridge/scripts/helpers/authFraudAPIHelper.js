@@ -189,6 +189,7 @@ module.exports = {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+        var StringUtils = require("dw/util/StringUtils");
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
@@ -253,7 +254,7 @@ module.exports = {
             }
         } else {
             var blackboxForm = server.forms.getForm("blackbox");//breaking
-            clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
+            clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
         }
         clientInfo.ip_address = request.getHttpRemoteAddress();
         //orderInfo
@@ -270,8 +271,9 @@ module.exports = {
                 "notification_url": challengeCallBackUrl
             };
         }
-        Transaction.wrap(function () {
-            order.custom.threeDSReqData = JSON.stringify(fvReqBody);
+        var encodedThreeDSReqData = StringUtils.encodeBase64(JSON.stringify(fvReqBody));
+        Transaction.wrap(function () { 
+            order.custom.threeDSReqData = encodedThreeDSReqData;
         });
 
         return fvReqBody;
