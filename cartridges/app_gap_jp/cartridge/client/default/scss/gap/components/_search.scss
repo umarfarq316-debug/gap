@@ -395,6 +395,8 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             font-weight: 400;
             line-height: 32px;
             margin-right: 16px;
+            z-index: 99;
+            position: relative;
         }
     }
 
@@ -1365,6 +1367,11 @@ button.js-attribute-selector.longTextJS {
 }
 
 .page[data-action="Search-Show"] {
+    @include media-breakpoint-down(sm) { 
+        header:not(.sidebarHeader).fixed .navbar-header {
+            z-index: 9999;
+        }
+    }
     .search-results {
         @include media-breakpoint-down(sm) { 
             .mkt_ebb_main {
