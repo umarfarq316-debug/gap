@@ -657,19 +657,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             } else {
                 fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
                 if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && !("three_ds_response" in ccAuthFraudResponse.auth_response)) {
-                    var payment_Instrument = Collection.find(order.paymentInstruments, function (pi) {
-                        return pi.paymentMethod === 'CREDIT_CARD';
-                    });
-                    var payment_Processor = PaymentMgr.getPaymentMethod(payment_Instrument.paymentMethod).paymentProcessor;
-                    if (payment_Processor === null) {
-                        Transaction.begin();
-                        payment_Instrument.paymentTransaction.setTransactionID(order.orderNo);
-                        Transaction.commit();
-                    } else {
-                        setTransactionDetails(payment_Instrument, payment_Processor, ccAuthFraudResponse, order, externalCustomerID);
-                        //set fraud status code
-                        setFraudStatusCode(payment_Instrument, fraudValidationCode, order);
-                    }
+                setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode);
                 }
                 return {
                     error: false,
@@ -757,19 +745,7 @@ function handle3dsPayment(order, cres) {
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
         fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-        var payment_Instrument = Collection.find(order.paymentInstruments, function (pi) {
-            return pi.paymentMethod === 'CREDIT_CARD';
-        });
-        var payment_Processor = PaymentMgr.getPaymentMethod(payment_Instrument.paymentMethod).paymentProcessor;
-        if (payment_Processor === null) {
-            Transaction.begin();
-            payment_Instrument.paymentTransaction.setTransactionID(order.orderNo);
-            Transaction.commit();
-        } else {
-            setTransactionDetails(payment_Instrument, payment_Processor, ccAuthFraudResponse, order, externalCustomerID);
-            //set fraud status code
-            setFraudStatusCode(payment_Instrument, fraudValidationCode, order);
-        }
+        setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode);
         return {
             error: false,
             rescode: rescode
@@ -840,6 +816,28 @@ function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
         Logger.error(error);
     }
 }
+
+function setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode) {
+    try {
+        var payment_Instrument = Collection.find(order.paymentInstruments, function (pi) {
+            return pi.paymentMethod === 'CREDIT_CARD';
+        });
+
+        var payment_Processor = PaymentMgr.getPaymentMethod(payment_Instrument.paymentMethod).paymentProcessor;
+
+        if (payment_Processor === null) {
+            Transaction.begin();
+            payment_Instrument.paymentTransaction.setTransactionID(order.orderNo);
+            Transaction.commit();
+        } else {
+            setTransactionDetails(payment_Instrument, payment_Processor, ccAuthFraudResponse, order, externalCustomerID);
+            setFraudStatusCode(payment_Instrument, fraudValidationCode, order);
+        }
+    } catch (error) {
+        ThreeDSLogger.error('Error in setPaymentAndFraudInfo: {0}', error.message);
+    }   
+}
+
 
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
