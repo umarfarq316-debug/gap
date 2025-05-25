@@ -76,7 +76,7 @@
     </service-credential>
 
     <service-credential service-credential-id="gaptech.place.order.post.credential">
-        <url>https://stage.api.gap.com/commerce/orders/</url>
+        <url>https://stage.api.gap.com/commerce_orders/v1/</url>
         <user-id/>
         <password/>
     </service-credential>
