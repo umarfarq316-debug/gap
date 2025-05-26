@@ -34,7 +34,7 @@
             <isif condition="${loopStatus.index == listLength-1}">
                 <iscomment> dont show title when mainBanner is configured for BR </iscomment>
                 <isif condition="${pdict.isPageDesigner || (IsGAPBrand) || (!IsGAPBrand && !categoryCustomAttributes.mainBannerImage)}">
-                    <h1 class="d-block breadcrumbs-title mb-0 pb-0 ${categoryCustomAttributes.hideSubCategoryLabel ? 'd-none' : ''}">
+                    <h1 class="d-block breadcrumbs-title mb-0 pb-0">
                         <isprint value="${breadcrumbName}" encoding="on" />
                     </h1>
                 </isif>
