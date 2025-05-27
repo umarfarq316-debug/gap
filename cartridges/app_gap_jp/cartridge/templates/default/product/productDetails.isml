@@ -211,8 +211,9 @@
                     <isif condition="${brandHelper.isGAPBrand()}">
                         <isif condition="${EinsteinRecommendationEnable.enable}">
                             <isinclude template="recommendation/viewedRecently"/>
+                        <iselse>
+                            <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
                         </isif>
-                        <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
                         <isinclude template="product/sfccProdRecommendations"/>
                         <div class="sfcc-recom-prods">
                             <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
