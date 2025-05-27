@@ -209,7 +209,7 @@
 
                 <div class="recommendations mt-2">
                     <isif condition="${brandHelper.isGAPBrand()}">
-                        <isif condition="${EinsteinRecommendationEnable}">
+                        <isif condition="${EinsteinRecommendationEnable.enable}">
                             <isinclude template="recommendation/viewedRecently"/>
                         </isif>
                         <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
