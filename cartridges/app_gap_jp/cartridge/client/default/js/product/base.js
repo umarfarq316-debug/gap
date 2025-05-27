@@ -619,10 +619,18 @@ function updateCTAForComingSoonPDP(response, $productContainer) {
         $productContainer.find('.add-to-cart').prop('disabled', false);
         $productContainer.find('.quantity-select').prop('disabled', false);
         $productContainer.find('.pdp-wishlist-section').removeClass("coming-soon-pdp"); 
-        if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-            $("button.add-to-cart").text("Select size");
+        if($productContainer.hasClass('product-quickview')) {
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $productContainer.find("button.add-to-cart").text("Add to cart");
+            } else {
+                $productContainer.find("button.add-to-cart").text("カートに追加");
+            }
         } else {
-            $("button.add-to-cart").text("サイズを選択");
+            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
+                $productContainer.find("button.add-to-cart").text("Select size");
+            } else {
+                $productContainer.find("button.add-to-cart").text("サイズを選択");
+            }
         }
     }
 }
