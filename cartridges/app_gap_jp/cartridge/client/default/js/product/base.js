@@ -625,12 +625,6 @@ function updateCTAForComingSoonPDP(response, $productContainer) {
             } else {
                 $productContainer.find("button.add-to-cart").text("カートに追加");
             }
-        } else {
-            if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                $productContainer.find("button.add-to-cart").text("Select size");
-            } else {
-                $productContainer.find("button.add-to-cart").text("サイズを選択");
-            }
         }
     }
 }
@@ -761,7 +755,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 }
                                 checkSelectedQuickView();
                                 checkSelectedPDP( );
-                                updateCTAForComingSoonPDP(data, $productContainer);
+                                 
                             }
                         } ,1500);
                     }
