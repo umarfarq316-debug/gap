@@ -984,6 +984,48 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     }
 };
 
+let redirectedOnce = false;
+
+function autoSelectFirstAvailableColor() {
+    const currentUrl = new URL(window.location.href);
+    const pathname = currentUrl.pathname;
+
+    // Get current pid from the URL only 9 digits 6 digits will work as is
+    const pidMatch = pathname.match(/\/(\d{9})\.html$/);
+    const currentPid = pidMatch ? pidMatch[1] : null;
+
+    if (!currentPid || redirectedOnce) return;
+
+    const $allColorButtons = $('[data-attr="color"] button');
+
+    // Check if the current pid is already in the color swatches
+    const pidExistsInSwatches = $allColorButtons.toArray().some(btn => {
+        return $(btn).attr('data-variantpid') === currentPid;
+    });
+
+    if (pidExistsInSwatches) {
+        // retrunr as current PID is already valid and available
+        return;
+    }
+
+    // else, redirect to the first available color
+    const $firstAvailableColor = $allColorButtons.first();
+
+    if ($firstAvailableColor.length) {
+        const newPid = $firstAvailableColor.attr('data-variantpid');
+        if (newPid && newPid !== currentPid && newPid.length === 9) {
+            redirectedOnce = true;
+
+            const newUrl = `${location.origin}${pathname.replace(currentPid, newPid)}`;
+            window.location.href = newUrl;
+        }
+    }
+}
+
+$(document).ready(function () {
+    setTimeout(autoSelectFirstAvailableColor, 100);
+});
+
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
