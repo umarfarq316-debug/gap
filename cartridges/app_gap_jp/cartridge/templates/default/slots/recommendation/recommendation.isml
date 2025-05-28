@@ -2,7 +2,7 @@
     <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
     <isset name="slotCustomAttributes" value="${slotcontent.custom}" scope="page" />
     <div class="product-carousel recommendations recently-viewed d-none ${brandHelper.isGAPBrand() ? '' : 'br-search-carousel'}"
-        data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile.toString() : '2'}"
+        data-sm-slides="${"carouselSizeMobile" in slotCustomAttributes ? slotCustomAttributes.carouselSizeMobile.toString() : '2.5'}"
         data-lg-slides="${"carouselSizeDesktop" in slotCustomAttributes ? slotCustomAttributes.carouselSizeDesktop.toString() : '4'}"
         data-dots= "true"
     >
