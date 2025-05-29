@@ -60,6 +60,12 @@
                                 <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
                             </button>                            
                         </div>
+                        <iscomment> overlay badge on PLP product tile </iscomment>
+                        <isloop items="${product.marketingFlags}" var="flag">
+                            <isif condition="${flag.position == 10}">
+                                <div class="overlay-badge">${flag.value}</div>
+                            </isif>
+                        </isloop>
                     </div>
                 </div>
             

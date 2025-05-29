@@ -376,11 +376,23 @@
 .pdp-carousels {
     &.carousel {
         width: 100% !important;
+        position: relative;
     }
     .product-image-container {
         @include media-breakpoint-up(lg) {
             width: 100%;
         }
+    }
+    .overlay-badge {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        padding: 4px;
+        background: $white;
+        color: $black;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.18px;
     }
 }
 
