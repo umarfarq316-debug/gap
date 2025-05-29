@@ -93,7 +93,12 @@
                         "7",
                         "8",
                         "9",
-                        "10"
+                        "10",
+                        "11",
+                        "12",
+                        "13",
+                        "14",
+                        "15"
                     ],
                     "default_value": "1",
                     "required": true
@@ -202,7 +207,7 @@
                     "id": "xsCarouselSlidesToDisplay",
                     "name": "Number of slides to display on phones",
                     "type": "enum",
-                    "values": ["1", "2", "2.5", "3"],
+                    "values": ["1", "1.5", "2", "2.5", "3"],
                     "required": true
                 }
             ]
