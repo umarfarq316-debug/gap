@@ -785,6 +785,28 @@
         </folder-links>
     </content>
 
+    <content content-id="footer-brandswitcher-gap">
+        <display-name xml:lang="x-default">footer-brandswitcher-gap</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;brand-switcher&quot;&gt;&#13;    &lt;div class=&quot;brand-switch active&quot;&gt;&#13;        &lt;a href=&quot;https://www.gap.co.jp/?ssiteID=BR_JP&quot;&gt;&#13;            &lt;img src=&quot;images/gap.png?$staticlink$&quot; class=&quot;gap&quot; alt=&quot;gap&quot;&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;brand-switch &quot;&gt;&#13;        &lt;a href=&quot;https://bananarepublic.gap.co.jp/?ssiteID=GAP_JP&quot;&gt;&#13;            &lt;img src=&quot;images/br-dark.svg?$staticlink$&quot; class=&quot;br&quot; alt=&quot;br&quot;&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;&#13;&lt;style&gt;&#13;.footer-company-info {&#13;    border-top: 0.1rem solid #c5c7d0 !important;&#13;}&#13;&lt;/style&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
+    <content content-id="footer-brandswitcher-br">
+        <display-name xml:lang="x-default">footer-brandswitcher-br</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;brand-switcher&quot;&gt;&#13;    &lt;div class=&quot;brand-switch active&quot;&gt;&#13;        &lt;a href=&quot;https://www.gap.co.jp/?ssiteID=BR_JP&quot;&gt;&#13;            &lt;img src=&quot;images/gap.png?$staticlink$&quot; class=&quot;gap&quot; alt=&quot;gap&quot;&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;    &lt;div class=&quot;brand-switch &quot;&gt;&#13;        &lt;a href=&quot;https://bananarepublic.gap.co.jp/?ssiteID=GAP_JP&quot;&gt;&#13;            &lt;img src=&quot;images/br-dark.svg?$staticlink$&quot; class=&quot;br&quot; alt=&quot;br&quot;&gt;&#13;        &lt;/a&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;&#13;&lt;style&gt;&#13;.footer-company-info {&#13;    border-top: 0.1rem solid #c5c7d0 !important;&#13;}&#13;&lt;/style&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+
     <content content-id="cart-decision-box-br">
         <display-name xml:lang="x-default">cart-decision-box-br</display-name>
         <online-flag>true</online-flag>
