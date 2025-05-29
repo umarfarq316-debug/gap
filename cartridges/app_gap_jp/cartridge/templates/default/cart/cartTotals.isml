@@ -1,8 +1,7 @@
-<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <fieldset>
     <isinclude template="checkout/billing/blackbox" />
 </fieldset>
-
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="card-body order-total-summary">
     <div class="row">
         <div class="col-6">
@@ -84,12 +83,13 @@
             <img src="${URLUtils.staticURL('/images/chevron-right.svg')}" style="width: 12px; height: 12px; margin-left: 10px; margin-top: 6px;"/>
         </a>
     </div>
+    
     <isset name="applePayEnabled" value="${require("*/cartridge/scripts/helpers/preference").getValue("enableApplePay")}" scope="page"/>
     <span class="enable-applepay d-none">${applePayEnabled}</span>
     <div>
         <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
     </div>
-    <hr class="total-item-divider d-block d-md-none mb-1">
+
 
     
     <div class="col-12 pdp-attributes-section pdp-decision-box d-block d-md-none gapbox">
