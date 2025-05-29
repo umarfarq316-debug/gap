@@ -147,7 +147,7 @@
                 border: 0;
                 border-bottom: solid rem-calc(1);
                 color: $white;
-                font-size: rem-calc(11);
+                font-size: rem-calc(9);
                 font-weight: 400;
                 padding: rem-calc(6 2 0);
                 text-decoration: none;
@@ -161,13 +161,16 @@
                     background: rgba(0, 37, 84, 0.8);
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
-                    left: rem-calc(8);
+                    right: rem-calc(14);
+                    left: inherit;
                     padding: rem-calc(0 8 6);
                     position: absolute;
                     z-index: 1;
+                    margin-bottom: 0 !important;
 
                     @include media-breakpoint-down(lg) {
                         bottom: rem-calc(16);
+                        right: rem-calc(8);
                     }
                 }
 
@@ -770,3 +773,4 @@
         }
     }
 }
+

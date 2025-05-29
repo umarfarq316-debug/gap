@@ -388,6 +388,7 @@ function createCarousel(imgs, $productContainer) {
     var brCarousel = $productContainer.find(".br-carousel");
     var $fmContainer = gapCarousel.find(".fm-container").clone();
     var $fmContainerBr = brCarousel.find(".fm-container").clone();
+    var $overlayBadge = gapCarousel.find(".overlay-badge").clone();
 
     var thumbImgSize = "?q=h&w=105";
     var mainImgSize = "?q=h&w=655";
@@ -423,6 +424,7 @@ function createCarousel(imgs, $productContainer) {
     }
 
     gapCarousel.append($fmContainer);
+    gapCarousel.append($overlayBadge);
     brCarousel.find(".product-image").first().append($fmContainerBr);
 
     var findMinecontent = $("#findmine-app-container section [class^='sc-']");
