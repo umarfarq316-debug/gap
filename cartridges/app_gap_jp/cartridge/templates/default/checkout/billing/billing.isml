@@ -23,8 +23,9 @@
             </div>
         </div>
         <div class="alert alert-danger error-message payment-error mb-0 pb-0 pt-2" role="alert">
-            <p class="payment-error-message-text  mb-0"></p>
+            <p class="payment-error-message-text-s3  mb-0"></p>
         </div>
+        
         <isif condition="${pdict.errMsg}">
             <div class="alert alert-danger error-message technical-error mb-0 pb-0 pt-2 d-block" role="alert">
                 <p class="3ds-error-message-text">${pdict.errMsg}</p>

@@ -31,7 +31,7 @@
                         <isinclude template="search/pageHeading" />
 
                         <isif condition="${pdict.productSearch.productIds.length > 0}">
-                            <div class="d-lg-none">
+                            <div class="d-none">
                                 <isif condition="${!pdict.productSearch.isCategorySearch}">
                                     <div class="matching-result-count px-2">
                                         <span class="search-matching-results">
@@ -61,14 +61,43 @@
                                     <isinclude template="search/appliedFilterChips" />
                                 </div>
                             </isif>
-                            <div class="d-flex search-filter-section">
-                                <div class="col-6 d-lg-none filter-button px-0">
-                                    <button type="button" class="btn btn-primary filter-results col-12">
-                                        <isinlinesvg svg_src="icon-sliders" svg_width="24" />
+                            <div class="d-flex search-filter-section justify-content-between">
+                                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                                    <div class="col-3 d-lg-none">
+                                        <isif condition="${!pdict.productSearch.isCategorySearch}">
+                                            <div class="matching-result-count px-2">
+                                                <span class="search-matching-results d-md-none">
+                                                    <isprint value="${Resource.msgf('label.matchingresultsnew', 'search', null, pdict.productSearch.count)}" />
+                                                </span>
+                                                <span class="search-matching-results d-none d-md-block">
+                                                    <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
+                                                </span>
+                                            </div>
+                                        <iselse>
+                                            <div class="matching-result-count px-2">
+                                                <span class="search-matching-results">
+                                                    <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
+                                                </span>
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </isif>
+                                <div class="col-9 d-lg-none filter-button px-0 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-primary filter-results">
+                                    <span class="d-none d-md-block">
+                                        <isinlinesvg svg_src="icon-sliders" svg_width="24"/>
+                                    </span>
+                                        <img src="${URLUtils.staticURL('/images/gap-filter-icon.svg')}" style="margin-right: 4px;" class="dark br-plus-icon d-md-none" alt="cart icon" />
                                         ${Resource.msg('button.filter', 'search', null)}
                                     </button>
+                                    <span class="stock-width-filter"></span>
+                                    <div class="px-0 sort-by-section">
+                                        <div class="sort-container position-relative">
+                                            <isinclude template="search/sortOrderMenu" />
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-6 col-lg-12 px-0 sort-by-section">
+                                <div class="col-6 col-lg-12 px-0 sort-by-section d-none d-md-block">
                                     <div class="sort-container position-relative">
                                         <isinclude template="search/sortOrderMenu" />
                                     </div>

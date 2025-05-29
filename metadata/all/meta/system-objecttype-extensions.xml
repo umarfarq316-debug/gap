@@ -6427,6 +6427,78 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="einstein-endpoints">
+                <display-name xml:lang="x-default">Einstein Endpoints</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "viewedRecently": "https://api.cquotient.com/v3/personalization/recs/bjhh-ShopJP/viewed-recently",
+                            "productToProduct": "https://api.cquotient.com/v3/personalization/recs/bjhh-ShopJP/product-to-product",
+                            "rules": {
+                                        "type": "show",
+                                        "field": "current_price",
+                                        "operator": "greaterThan",
+                                        "values": [19.99]
+                                    }
+                        },
+                        "br": {
+                            "br-viewedRecently": "https://api.cquotient.com/v3/personalization/recs/bjhh-ShopJP/viewed-recently",
+                            "br-product-to-product": "https://api.cquotient.com/v3/personalization/recs/bjhh-ShopJP/product-to-product",
+                            "rules": {
+                                        "type": "show",
+                                        "field": "current_price",
+                                        "operator": "greaterThan",
+                                        "values": [19.99]
+                                    }
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="x-cq-client-id">
+                <display-name xml:lang="x-default">x cq client id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>a362c319-7e0f-4d8a-8000-918756652b80</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="carouselSize">
+                <display-name xml:lang="x-default">Carouse lSize</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "carouselSizeMobile": 3,
+                            "carouselSizeDesktop": 5
+                        },
+                        "br": {
+                            "carouselSizeMobile": 3,
+                            "carouselSizeDesktop": 5
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="einstein_recommendation_enable">
+                <display-name xml:lang="x-default">Einstein Recommendation Enable</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>
+                    {
+                        "gap": {
+                            "enable": true
+                        },
+                        "br": {
+                            "enable": true
+                        }
+                    }
+                </default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="eligibleReturnLocationCode">
                 <display-name xml:lang="x-default">eligibleReturnLocationCode Flag</display-name>
                 <description xml:lang="x-default">eligibleReturnLocationCode flag config for OMS API Call</description>
@@ -7852,6 +7924,13 @@
             <attribute-group group-id="Contact us configs">
                 <display-name xml:lang="x-default">Contact us configs</display-name>
                 <attribute attribute-id="contactUsConfigs"/>
+            </attribute-group>
+            <attribute-group group-id="Einstein Recommendation">
+                <display-name xml:lang="x-default">Einstein Recommendation</display-name>
+                <attribute attribute-id="x-cq-client-id"/>
+                <attribute attribute-id="einstein_recommendation_enable"/>
+                <attribute attribute-id="einstein-endpoints"/>
+                <attribute attribute-id="carouselSize"/>
             </attribute-group>
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>

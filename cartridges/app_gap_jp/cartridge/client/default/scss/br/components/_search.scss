@@ -115,8 +115,21 @@
     }
 }
 
+.page[data-action="Search-Show"] {
+    header {
+        .container {
+            @include media-breakpoint-up(xxl) {
+                max-width: 1920px;
+            }
+        }
+    }
+}
+
 .container.search-results {
     max-width: none;
+    @include media-breakpoint-up(xxl) {
+        max-width: 1920px;
+    }
     .product-grid {
         margin: 0;
         padding: 0;
@@ -371,15 +384,12 @@
             min-height: auto;
         }
         .tile-body {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            color: $white;
-            padding: rem-calc(20);
+            color: $black;
+            padding: rem-calc(0)  rem-calc(8)  rem-calc(32)  rem-calc(8) ;
             width: 100%;
-            background: linear-gradient(360deg, rgba(0, 0, 0, 0.38) 3.72%, rgba(0, 0, 0, 0.28) 71.64%, rgba(0, 0, 0, 0.12) 87.62%, rgba(0, 0, 0, 0.00) 99.61%);
+            background: transparent;
             @include media-breakpoint-down(md) { 
-                padding: rem-calc(15) rem-calc(8) rem-calc(8);
+                padding: rem-calc(0)  rem-calc(8)  rem-calc(16)  rem-calc(8) ;
             }
             .price {
                 font-size: rem-calc(12);
@@ -399,11 +409,11 @@
                     }
                     
                     .price-value {
-                        color: $white;
+                        color: $black;
                     }
                 }
                 .strike-through ,  del{
-                    color: $white;
+                    color: $black;
                     font-family: "Lynstone-regular";
                 }
             }
@@ -413,7 +423,7 @@
                 a {
                     font-size: rem-calc(14);
                     line-height: 1.6rem;
-                    color: $white;
+                    color: $black;
                     text-transform: capitalize;
                     font-family: "Lynstone-regular";
                     letter-spacing: 0.5px;
@@ -422,13 +432,34 @@
                     }
                 }
             }
+            .plp-swatches-slider .swatches-slider .swatch-item {
+                width: auto;
+            }
+            .swatches {
+                .swatches-slider .selected-color { 
+                    border-color: $black;
+                }
+                a {
+                    border-radius: 0;
+                    padding: rem-calc(3);
+                }
+                .swatch-circle {
+                    border-radius: 0;
+                    box-shadow: 0 0 0 1px #929292;
+                }
+            }
+            .tile-body-footer {
+                .ratings {
+                    margin-bottom: 0;
+                }
+            }
         }
 
         .marketing-flags {
             flex-direction: column;
-            color: $white !important;
+            color: $black !important;
             .marketing-flag {
-                color: $white !important;
+                color: $black !important;
                 font-weight: 400;
             }
         }
@@ -737,12 +768,32 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         padding: 0;
     }
     .product-list-section .product-tile .marketing-flags .marketing-flag {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: none;
+        width: 100%;
         @include media-breakpoint-up(lg) {
             line-height: 12px;
+        }
+        @include media-breakpoint-down(md) {
+            display: none;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+        }
+    }
+    .product-list-section .product-tile .marketing-flags .marketing-flag:first-child { 
+        display: block;
+        @include media-breakpoint-down(md) { 
+            display: -webkit-box;
         }
     }
     .product-list-section .product-tile .tile-body .pdp-link {
         padding-bottom: 4px !important;
+        padding-top: 8px;
     }
     .product-list-section .product-tile .tile-body .price {
         @include media-breakpoint-up(lg) {
@@ -764,6 +815,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .product-grid .marketing-heading {
         padding-top: 32px !important;
+        @include media-breakpoint-down(md) {
+            padding-top: 16px !important;
+        }
     }
     .search-applied-container .applied-filters-chips {
         gap: 8px;

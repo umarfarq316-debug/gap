@@ -3,6 +3,8 @@
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 <isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 <isset name="virtusizeKidsAccordion" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("virtusize_kids_accordion")}" scope="page" />
+<isset name="EinsteinRecommendationEnable" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("einstein_recommendation_enable")}" scope="page"/>
+
 <isdecorate template="common/layout/page">
 
     <isscript>
@@ -143,6 +145,8 @@
                                 <div class="availability-message-container">
                                     <isinclude template="product/components/productAvailability" />
                                 </div>
+                                <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.id)}" scope="page" /> 
+                                
                                 <div class="d-flex pdp-wishlist-section">
                                     <div class="availability-qty">
                                         <div class="qty-message-container">
@@ -206,7 +210,11 @@
 
                 <div class="recommendations mt-2">
                     <isif condition="${brandHelper.isGAPBrand()}">
-                        <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
+                        <isif condition="${EinsteinRecommendationEnable.enable}">
+                            <isinclude template="recommendation/viewedRecently"/>
+                        <iselse>
+                            <isslot id="product-recommendations-recently-viewed-gap" context="global" description="Recently viewed products for GAP PDP" context-object="${pdict.product.raw}" />
+                        </isif>
                         <isinclude template="product/sfccProdRecommendations"/>
                         <div class="sfcc-recom-prods">
                             <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />

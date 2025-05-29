@@ -1,0 +1,30 @@
+<isset name="CarouselSize" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("carouselSize")}" scope="page"/>
+<div class="product-carousel recommendations recently-viewed"
+    data-sm-slides = ${CarouselSize ? CarouselSize.carouselSizeMobile : "3"}
+    data-lg-slides = ${CarouselSize ? CarouselSize.carouselSizeDesktop : "5"}
+    data-dots= "true"
+>
+    <div class="carousel-heading">
+        <div class="carousel-title d-flex justify-content-between align-items-center">
+            <div class="col-12 position-relative text-left">
+                <h4 class="title">
+                    <span>
+                        <isprint value="${Resource.msg('label.viewed.recently.recommendations', 'common', null)}" />
+                    </span>
+                </h4>
+            </div>
+        </div>
+    </div>
+    <div class="container-full einstein-carousel">
+        <div class="product-slide slide position-relative">
+            <div class="carousel-inner w-100 mx-auto">
+                <div id="recommendations-container" class="new-recomm-slider slick-slider" role="listbox"
+                    data-recommender="viewed-recently" data-recommendation-url="${URLUtils.url('UserRecommendations-GetRecommendations')}" data-tile-url="${URLUtils.url('Tile-Show')}"
+                    >
+                </div>
+            </div>
+            <div class="dot-controls"></div>
+            <div class="arrow-controls"></div>
+        </div>
+    </div>
+</div>

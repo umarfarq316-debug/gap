@@ -919,9 +919,12 @@ var address = require("../components/address");
                             if (data.errorType == "technical") {
                                 $(".error-message.technical-error").show();
                                 $(".technical-error .error-message-text").html(data.errorMessage);
+                            } else if (data.errorType == "ooserror") {
+                                $(".error-message.payment-error").show();
+                                $(".payment-error .payment-error-message-text").html(data.OOSerrorMessage);
                             } else {
                                 $(".error-message.payment-error").show();
-                                $(".payment-error .payment-error-message-text").html(data.errorMessage);
+                                $(".payment-error .payment-error-message-text-s3").html(data.errorMessage);
                                 $(".payment-summary button.edit-button").trigger("click");
                                 $('#expirationMonth').val($('#expirationMonth option:first').val());
                                 $('#expirationYear').val($('#expirationYear option:first').val());
