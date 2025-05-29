@@ -45,7 +45,11 @@
     <div class="footer-bottom">
         <div class="footer-brand-switcher">
             <div class="footer-wrapper">
-                <isinclude template="/components/footer/brandSwitchFooter" />
+                <isif condition="${IsGAPBrand}">
+                    <iscontentasset aid="footer-brandswitcher-gap" />
+                <iselse>
+                    <iscontentasset aid="footer-brandswitcher-br" />
+                </isif>
             </div>
             <div class="promo-drawer-slot d-flex justify-content-center position-fixed bottom-0" >
                 <isif condition="${IsGAPBrand}">
