@@ -42,7 +42,7 @@
                 </h1>
             </isif>
 
-            <div class="jumbotron map-canvas" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
+            <div class="jumbotron map-canvas ${pdict.showSingleStore ? 'standalone' : ''}" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
                 <div class="container">
                     <div class="row">
                         <p class="store-locator-no-apiKey alert alert-danger d-none">
