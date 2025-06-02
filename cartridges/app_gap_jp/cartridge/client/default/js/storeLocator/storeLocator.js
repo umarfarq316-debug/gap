@@ -24,13 +24,21 @@ function appendToUrl(url, params) {
  */
 function maps() {
     var map;
+    var zoom;
+    var standAloneStoreObj = document.querySelector(".standalone");
+    if (standAloneStoreObj) {
+        zoom = parseInt($(".results").data("radius"), 10);
+    } else {
+        zoom = 5.85;
+    }
+    
     try {
         var infowindow = new google.maps.InfoWindow();
         // Init Japan Map in the center of the viewport
         var latlng = new google.maps.LatLng(35.6762, 139.6503);
         var mapOptions = {
             scrollwheel: false,
-            zoom: 5.85,
+            zoom: zoom,
             center: latlng
         };
 
@@ -92,7 +100,17 @@ function maps() {
         });
         // Fit the all the store marks in the center of a minimum bounds when any store has been found.
         if (mapdiv && mapdiv.length !== 0) {
-            map.fitBounds(bounds);
+            if (mapdiv.length === 1) {
+                var singleLocation = new google.maps.LatLng(mapdiv[0].latitude, mapdiv[0].longitude);
+                map.setCenter(singleLocation);
+                if (standAloneStoreObj) {
+                    map.setZoom(zoom);
+                } else {
+                    map.setZoom(12);
+                }
+            } else {
+                map.fitBounds(bounds);
+            }
         }
         window.localStorage.setItem("mapsErrorReload", true);
     } catch (error) {
