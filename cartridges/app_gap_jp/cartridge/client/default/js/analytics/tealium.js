@@ -808,7 +808,7 @@ module.exports = {
                 product_name : wishlistProducts.product_name,
             };
 
-            window.utag.link(utag_data);
+            window.utag.view(utag_data);
         });
     },
 };
