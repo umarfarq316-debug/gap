@@ -157,7 +157,7 @@ $(document).ready(function () {
         var bottom_of_screen = $(window).scrollTop() + $(window).innerHeight();
         var top_of_screen = $(window).scrollTop();
 
-        if ((bottom_of_screen > top_of_element) && (top_of_screen < bottom_of_element)) {
+        if (top_of_screen < bottom_of_element) {
             $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
             $addToCartBtn.removeClass("sticky-bottom");
         } else {
