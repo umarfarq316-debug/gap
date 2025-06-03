@@ -28,7 +28,7 @@
                         aria-label="${Resource.msgf('label.social.twitter', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                       <img src="${URLUtils.staticURL('/images/Icon_X.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
+                       <img src="${URLUtils.staticURL('/images/logo-black-new.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                     </a>
                 </li>
             </isif>
@@ -39,7 +39,7 @@
                         aria-label="${Resource.msgf('label.social.line', 'product', null, product.productName)}"
                         class="share-icons" target="_blank" rel="noopener"
                     >
-                        <img src="${URLUtils.staticURL('/images/Icon_LINE.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
+                        <img src="${URLUtils.staticURL('/images/line-new.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
                     </a>
                 </li>
             </isif>
