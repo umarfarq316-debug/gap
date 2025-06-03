@@ -1,25 +1,30 @@
 <div class="store-details" data-store-id="${store.ID}">
     <address>
-        <p class="store-location">
-            <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
-        </p>
-        <p class="store-postal-code">
-            <isprint value="${Resource.msgf("zip.code.official.sign","checkout",null,store.postalCode)}" />
-        </p>
-        <p class="store-address-details">
-            <isif condition="${store.prefecture}">
-                <isprint value="${store.prefecture}" />
-            </isif>
-            <isif condition="${store.city}">
-                <isprint value="${store.city}" />
-            </isif>
-            <isprint value="${store.address1}" />
-            <isif condition="${store.address2}">
-                <isprint value="${store.address2}" />
-            </isif>
-        </p>
+        <div class="d-flex">
+            <p class="store-location">
+                <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
+            </p>
+            <p class="store-postal-code">
+                <isprint value="${Resource.msgf("zip.code.official.sign","checkout",null,store.postalCode)}" />
+            </p>
+        </div>
+        <div class="d-flex">
+            <div class="emptysection"></div>
+            <p class="store-address-details">
+                <isif condition="${store.prefecture}">
+                    <isprint value="${store.prefecture}" />
+                </isif>
+                <isif condition="${store.city}">
+                    <isprint value="${store.city}" />
+                </isif>
+                <isprint value="${store.address1}" />
+                <isif condition="${store.address2}">
+                    <isprint value="${store.address2}" />
+                </isif>
+            </p>
+        </div>
         <isif condition="${!empty(store.phone)}">
-            <div class="store-phone">
+            <div class="store-phone d-flex">
                 <p>
                     <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
                 </p>
@@ -32,7 +37,7 @@
             </div>
         </isif>
 
-        <div class="store-hours">
+        <div class="store-hours d-flex">
             <isif condition="${store.storeHours}">
                 <p class="store-hours-title">
                     <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
@@ -51,7 +56,7 @@
                 </div> 
             </isif>
         </div>
-        <div class="products">
+        <div class="products d-flex">
             <p class="products-title">
                 <isprint value="${Resource.msg("store.details.products","storeLocator",null)}" encoding="on" />
             </p>
