@@ -48,6 +48,26 @@ function checkSelectedPDP() {
     }
 }
 
+function checkUnselectableButtons() {
+    $("#shopLookModal .size-block .attributeslengthJS").each(function () {
+        var allButtons = $(this).find("button"); // Get all buttons inside the div
+        var allUnselectable = allButtons.length > 0 && allButtons.filter(":disabled").length === allButtons.length;
+
+        if (allUnselectable) {
+            $(".showerrorbtn").removeClass("d-none");
+            $(".quantity-cart-wrap").addClass("d-none");
+            $(".view-prod-details").addClass("d-none");
+            $(".js-carousel-init .item").addClass("OOS");
+        } else {
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
+        }
+    });
+}
+
 /**
  * Retrieves the relevant pid value
  * @return {string} - value to be used when adding product to cart
@@ -401,7 +421,7 @@ function createCarousel(imgs, $productContainer) {
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
     if($productContainer.hasClass("js-shoplook-popup")) {
-        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
+        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /><div class=\" soldout-plp  \">SOLD OUT</div></div>");
     } else {
         if (($(".PDP-page").length > 0) || $(".search-results").length > 0) {
             for (var i = 0; i < imgs.length; i++) {
@@ -696,12 +716,18 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                 });
 
+                var selectedColor = $productContainer.find(".color-block").find(".color-value.selected").length;
                 var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
                 var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
                 var errorMessages = false;
                 if (selectedSize == 1) {  
                     errorMessages = true;
                     $(".attr-error-message.size").hide();
+                }
+
+                if (selectedColor == 1) {  
+                    errorMessages = true;
+                    $(".attr-error-message.color").hide();
                 }
                 
                 if ($("#maincontent .size2-block").is(':visible')) {
@@ -721,6 +747,9 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $.spinner().stop();
                 } else {
                     if (data.shopTheLook) {
+                        if ($(".product-quickview").hasClass("js-shoplook-popup")) {
+                            checkUnselectableButtons();
+                        }
                         if (errorMessages) {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                 $("button.add-to-cart").text("Add to cart");
@@ -731,9 +760,17 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                             $.spinner().stop();
                         } else {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
-                                $("button.add-to-cart").text("Select size");
+                                if (selectedColor !== 1) {
+                                    $("button.add-to-cart").text("Select color");
+                                } else {
+                                    $("button.add-to-cart").text("Select size");
+                                }
                             } else {
-                                $("button.add-to-cart").text("サイズを選択");
+                                if (selectedColor !== 1) {
+                                    $("button.add-to-cart").text("カラーを選択");
+                                } else {
+                                    $("button.add-to-cart").text("サイズを選択");
+                                }
                             }
                         }
                     } else {
@@ -763,20 +800,27 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     }
                 }   
                 
-                if($("#shopLookModal").length > 0) {
+                if ($("#shopLookModal").length > 0) {
                     var mlinkCode = $("#shopLookModal .mlink-code").text();
-                    var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
-                    var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
+                    var originalUrl = $("#shopLookModal .view-fullDetails-link").length > 0 ? $("#shopLookModal .view-fullDetails-link").attr("href") : data.productUrl;
+                    var mlinkParam = "mlink=" + mlinkCode; // The mlink parameter you want to add
 
-                    // Check if the URL already has query parameters
-                    if (originalUrl.indexOf('?') === -1) {
-                        // No query parameters, so add the mlink parameter
-                        originalUrl += '?' + mlinkParam;
-                    } else {
-                        // Query parameters exist, so append the mlink parameter
-                        originalUrl += '&' + mlinkParam;
+                    if (data.product && data.product.available) {
+                        // Check if the URL already has query parameters
+                        if (originalUrl.indexOf("?") === -1) {
+                            // No query parameters, so add the mlink parameter
+                            originalUrl += "?" + mlinkParam;
+                            var fallbackVariantProductPdpLink = `<div class="view-prod-details text-center">
+                                <a class="view-fullDetails-link" href="${originalUrl}" >${data.resources.shopTheLookViewProductDetailsLinkText}</a>
+                            </div>`;
+                            $("#shopLookModal .view-fullDetails-link").parent(".view-prod-details").remove();
+                            $("#shopLookModal .attributes").append(fallbackVariantProductPdpLink);
+                        } else {
+                            // Query parameters exist, so append the mlink parameter
+                            originalUrl += "&" + mlinkParam;
+                            $("#shopLookModal .view-fullDetails-link").attr("href", originalUrl);
+                        }
                     }
-                    $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
                 }
 
                 checkSelectedQuickView();
@@ -1263,6 +1307,7 @@ module.exports = {
 
             $(this).trigger("updateAddToCartFormData", form);
 
+            var selectedColor = $productContainer.find(".color-block").find(".color-value.selected").length;
             var selectedSize = $productContainer.find(".size-block").find("button.selected").length;
             var selectedLength = $productContainer.find(".size2-block").find("button.selected").length;
             var errorMessages = [];
@@ -1287,15 +1332,33 @@ module.exports = {
                 }
             }
 
+            if ($productContainer.find(".color-block").length) {
+                if (!selectedColor == 1) {
+                    if (!$("#quickViewModal").is(":visible")) {
+                        $("html,body").animate({scrollTop: $(".attributes").offset().top}, 'slow');
+                    }
+                    $productContainer.find(".color-block .attr-error-message").show();
+                    errorMessages.push("2");
+                }
+            }
+
             // Display the error messages
              
             if (errorMessages.length > 0) {
                 if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                     getComingSoonValue();
-                    $(".product-details-block button.add-to-cart").text("Select size");
+                    if (!selectedColor == 1) {
+                        $(".product-details-block button.add-to-cart").text("Select color");
+                    } else {
+                        $(".product-details-block button.add-to-cart").text("Select size");
+                    }
                 } else {
-                    $(".product-details-block button.add-to-cart").text("サイズを選択");
+                    if (!selectedColor == 1) {
+                        $(".product-details-block button.add-to-cart").text("カラーを選択");
+                    } else {
+                        $(".product-details-block button.add-to-cart").text("サイズを選択");
                     getComingSoonValue();
+                    }
                 }
                 $.spinner().stop();
             } else {
