@@ -1487,4 +1487,7 @@ header {
     .carousel-item {
         padding: 0;
     }
+    .slick-track .slick-slide.slick-cloned:first-child {
+        margin-left: -10px;
+    }
 }
