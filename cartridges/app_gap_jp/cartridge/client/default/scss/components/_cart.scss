@@ -1515,14 +1515,7 @@
     }
 }
 
-.apple-pay-section {
-    border: 1px solid #000;
-    padding: 8px 50px;
-    text-align: center;
-    height: 44px;
-    padding-top: 10px;
-    cursor: pointer;
-}
+ 
 
 .sticky-footer {
     .apple-pay-section {
@@ -1543,7 +1536,7 @@
 }
 
 @supports (-webkit-appearance: none) and (stroke-color: transparent) {
-    .dw-apple-pay-cart {
+    .dw-apple-pay-button{
         min-width: 100% !important;
         border-radius: 0 !important;
         background-color: white !important;
@@ -1551,6 +1544,10 @@
         background-repeat: no-repeat;
         color: transparent;
         background-position: center;
+        height: 44px;
+        &::after {
+            content: "" !important;
+        }
     }
 
     .proceed-checkout {
@@ -1563,23 +1560,22 @@
         width: 50% !important;
     }
 
+    .sticky-footer {
+        .dw-apple-pay-button{
+            margin-left: 8px !important;
+         }
+    }
     .apple-pay-section {
         display: block ;
         background-size: 48.3px 20.1px !important;
     }
 
-    .disableapplepayinchrome {
-        display: block !important;
-    }
+     
     .applePay-rendered {
-        .disableapplepayinchrome , .showAppleDevice.enalbeApple {
-            width: 50%!important;
+        .disableapplepayinchrome , .showAppleDevice {
+            width: 48.5%!important;
         }
     }
-}
-
-.showAppleDevice.enalbeApple {
-    margin-right: 8px !important;
 }
 
 .embeddedServiceHelpButton {
