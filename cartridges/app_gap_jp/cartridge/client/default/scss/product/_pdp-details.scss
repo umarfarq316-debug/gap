@@ -147,7 +147,7 @@
                 border: 0;
                 border-bottom: solid rem-calc(1);
                 color: $white;
-                font-size: rem-calc(11);
+                font-size: rem-calc(9);
                 font-weight: 400;
                 padding: rem-calc(6 2 0);
                 text-decoration: none;
@@ -161,11 +161,11 @@
                     background: rgba(0, 37, 84, 0.8);
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
-                    left: rem-calc(8);
+                    left: initial;
                     padding: rem-calc(0 8 6);
                     position: absolute;
                     z-index: 1;
-
+                    right: 14px;
                     @include media-breakpoint-down(lg) {
                         bottom: rem-calc(16);
                     }
@@ -186,11 +186,11 @@
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
                     height: fit-content;
-                    left: rem-calc(8);
+                    left: inherit;
                     max-width: fit-content;
                     padding: rem-calc(0 8 6);
                     position: absolute;
-
+                    right: 8px;
                     button {
                         background: transparent;
                         color: $black;
