@@ -24,7 +24,10 @@
                                 <isif condition="${loopState.count == 1}">
                                     <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'}" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
-                                        <div class="soldout-plp">SOLD OUT</div>
+                                        <div class="soldout-plp sldout">
+                                            <p class="main-text">SOLD OUT</p>
+                                            <p class="sub-text">Sこのカラーは売り切れました</p>
+                                        </div>
                                     </div>
                                 </isif>
                             </isloop>

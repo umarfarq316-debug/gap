@@ -1242,6 +1242,10 @@ button.js-attribute-selector.longTextJS {
         display: -ms-flexbox;
         display: flex;
     }
+    .shoplook-thumbnail-slider.arrows-visible .carousel-indicators::after {
+        bottom: 7px;
+        content: "";
+    }
 }
 
 @media screen and (min-width: 769px) and (max-width: 991px) { 
@@ -1616,6 +1620,36 @@ button.js-attribute-selector.longTextJS {
         position: absolute;
         top: 0;
         width: 100%;
+    }
+    .shoplook-mainslider .OOS {
+        .main-text {
+            font-size: 28px !important;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 40px !important;
+        }
+        .sub-text {
+            font-size: 16px !important;
+            font-style: normal !important;
+            font-weight: 400 !important;
+            line-height: 22px !important;
+        }
+    }
+    .OOS .soldout-plp.sldout {
+        display: block !important;
+    }
+    .sldout p {
+        top: 45%;
+        transform: translateY(-50%);
+        position: relative;
+        text-align: center;
+        margin-bottom: 0;
+    }
+    .soldout-plp {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px;
     }
     .prod-image.carousel-item.OOS {
         position: relative;
