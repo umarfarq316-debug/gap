@@ -138,9 +138,6 @@
         @include media-breakpoint-down(sm) {
             height: rem-calc(320);
         }
-        @media screen and (max-width: 400px) {
-            height: rem-calc(340);
-        }
     }
 
     .create-account-module {
