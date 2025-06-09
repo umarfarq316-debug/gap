@@ -405,3 +405,103 @@
         }
     }
 }
+
+.store-detail-card.card-body {
+    .store-details {
+        word-break: keep-all;
+    }
+}
+
+.single-page {
+    .store-locator-container-left, .map-canvas, .store-locator-container-right {
+        margin-top: 0 !important;
+    }
+    .store-name {
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        margin-top: 40px;
+        margin-bottom: 16px;
+
+        @include media-breakpoint-down(sm) {
+            font-size: 23px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 32px; /* 139.13% */
+            margin-top: 32px;
+            margin-bottom: 8px;
+        }
+    }
+    .store-detail-card.card-body {
+        box-shadow: none;
+        padding-top: 0 !important;
+    }
+    .store-location {
+        padding-top: 0 !important;
+    }
+    .store-location, .store-phone p, .store-hours-title, .products-title, .emptysection {
+        width: 80px;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px; /* 142.857% */
+    }
+    .store-hours-title, .products-title, .store-postal-code {
+        padding-top: 0 !important
+    }
+    .store-hours, .products {
+        padding-top: 16px;
+    }
+    .products {
+        padding-bottom: 16px;
+    }
+    .store-address-details, .store-postal-code, .store-phone-number, .today-business-hours, .products-details {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+    }
+    .store-detail-card.card-body {
+        padding-left: 0 !important;
+
+        @include media-breakpoint-down(sm) {
+            padding-top: 8px !important;
+        }
+    }
+    .store-locator-container-left .map-canvas {
+        height: 300px !important;
+    }
+    .collapse.show {
+        margin-left: -20%;
+        margin-top: 10px;
+    }
+    a {
+        text-decoration: none;
+    }
+    .breadcrumb {
+        border-bottom: none !important;
+        margin-bottom: 0;
+        margin: 16px 0;
+    }
+    .store-name, .breadcrumb-wrapper {
+        @include media-breakpoint-down(sm) {
+            padding-left: 0 !important;
+        }
+    }
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: var(--bs-breadcrumb-divider, "/") /* rtl: var(--bs-breadcrumb-divider, "/") */;
+        padding: 0 12px;
+    }
+    .breadcrumb-item {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px;
+    }
+}
+
+
+.store-detail-card.card-body .store-details .distance .distance-icon {
+    top: -3rem;
+}
