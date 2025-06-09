@@ -140,9 +140,7 @@ function removeItemFromWishListData(pid) {
 }
 
 function viewWishList(wishListObjData) {
-    wishListObjData.forEach(function (item) {
-        $(document).trigger("utag:viewfavorite", item);
-    });
+    $(document).trigger("utag:viewfavorite", [wishListObjData]);
 }
 
 var wishListObj = document.querySelector(".wishListObj");
