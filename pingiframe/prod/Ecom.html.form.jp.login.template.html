@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- version: SFCC_JP_08_18_2023 -->
+<!-- version: SFCC_JP_09_06_2025 -->
 #*
 The server renders this HTML page in an end-user's browser when
 needed authentication credentials may be obtained via HTTP Basic
@@ -116,18 +116,21 @@ is not recommended as it may interfere with expected server behavior.
                         #end
                         *#
                     </div>
-                    <div class="consent-checkbox">
-                        <input id="consent_check" checked type="checkbox"/>  
-                        <label for="consent_check">
-                            <span>ログイン状態を保持する</span>
-                        </label>
-                        <span class="info "  id="openPopup"></span>
+                     
+                    #if($showMyDeviceCheckbox)
+                    <div class="ping-checkbox-container stacked consent-checkbox">
+                        <label class="my-computer">
+                            <input id="myDevice" type="checkbox" name="$myDevice" $myDeviceChecked />
+                                                   $templateMessages.getMessage($messageKeyPrefix, "myDeviceTitle")
+                            </label>
+                        
                     </div>
+                    #end
                     <div class="ping-buttons">
                         <input type="hidden" name="$ok" value=""/>
                         <input type="hidden" name="$cancel" value=""/>
 
-                        <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")">
+                        <button type="button" class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "signInButtonTitle")">
                             ログイン
                         </button>
                     </div><!-- .ping-buttons -->
@@ -140,19 +143,7 @@ is not recommended as it may interfere with expected server behavior.
         </div><!-- .ping-body-container -->
 
     </div><!-- .ping-container -->
-    <div id="popup" class="popup">
-        <div class="popup-content">
-            <div class="popup-header">
-                <span class="close">&times;</span>
-                <h2>ログイン状態を保持する</h2>
-            </div>
-            <div class="popup-body">
-                <p>「ログイン状態を保持する」をチェックしログインすると、次回以降メールアドレスとパスワードを入力せずに、ログインしている状態でご利用いただけます（最長72日間）。解除する場合はログアウトしてください。共用の端末をご利用の際は、個人情報保護のため「ログイン状態を保持する」のチェックを外してください。
-                </p>
-            </div>
-            
-        </div>
-    </div>
+
     <script src="assets/scripts/iframe-resizer-window.js"></script>
     <script type="text/javascript">
         function postOk() {
