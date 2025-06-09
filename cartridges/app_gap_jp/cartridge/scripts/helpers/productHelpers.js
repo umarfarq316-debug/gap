@@ -83,6 +83,24 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var params = querystring;
     var product = ProductFactory.get(params);
 
+    if ((product.productType === "variationGroup" || product.productType === "variant") && !product.available) {
+        var childProduct = ProductMgr.getProduct(product.id);
+        var masterProduct = childProduct.isMaster() ? childProduct : childProduct.masterProduct;
+
+        if (masterProduct) {
+            var variationModel = masterProduct.getVariationModel();
+            var allVariants = variationModel.getVariants().toArray();
+
+            var fallbackVariant = allVariants.find(function (variant) {
+                return variant.availabilityModel.isOrderable() && variant.online;
+            });
+
+            if (fallbackVariant) {
+                product = ProductFactory.get({ pid: fallbackVariant.ID });
+            }
+        }
+    }
+
     if (product.productType === "variant" || product.productType === "variationGroup") {
         var prd = ProductMgr.getProduct(params.pid);
         var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
