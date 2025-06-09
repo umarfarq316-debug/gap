@@ -42,7 +42,7 @@
                                         <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'} <isif condition="${loopState.count == 1}">active-prod </isif>" data-pid="${productsImages.pid}">
                                             <div class="img-wrap " data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">
                                                 <img alt="${productsImages.alt}" src="${productsImages.url}" />
-                                                <div class="soldout-plp">SOLD OUT</div>
+                                                <div class="soldout-plp child-sold-out" data-src="${URLUtils.url('Product-ShowStylesPopUp','pid', productsImages.pid)}">SOLD OUT</div>
                                             </div>
                                         </div>
                                     </isloop>
@@ -142,7 +142,7 @@
                                 </div>
                                 <div class="showerrorbtn d-none">
                                     <button class="errorbtnOOS">
-                                        カラーを選択してください
+                                        ${Resource.msg('label.soldout', 'forms', null)}
                                     </button>
                                 </div>
                                 <div class="qty_error_msg"></div>

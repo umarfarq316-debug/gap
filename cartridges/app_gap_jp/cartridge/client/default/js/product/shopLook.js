@@ -252,7 +252,7 @@ module.exports = {
 
 checkUnselectableButtons();
 // Attach a click event handler to all images in the left section
-$(document).on('click', '.shoplook-thumbnail-slider .img-wrap img', function() {
+$(document).on('click', '.shoplook-thumbnail-slider .img-wrap img, .child-sold-out', function() {
 
     let selectedValueUrl = $(this).parent().data('src');
         
