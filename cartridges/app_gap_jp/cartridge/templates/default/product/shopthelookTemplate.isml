@@ -142,7 +142,7 @@
                                 </div>
                                 <div class="showerrorbtn d-none">
                                     <button class="errorbtnOOS">
-                                        カラーを選択してください
+                                        ${Resource.msg('label.soldout', 'forms', null)}
                                     </button>
                                 </div>
                                 <div class="qty_error_msg"></div>
