@@ -201,7 +201,7 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;     
 
         } else {
@@ -224,15 +224,15 @@ module.exports = {
         var customerObj = {};
         fvReqBody.order_details = getOrderNewAPIInfo({}, order);
 
-        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture);
-        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture);         
+        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture, basket);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture, basket);         
         var sessionProfile = session.customer.profile;
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
         customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
             customerObj.id = session.custom.externalCustomerId;
             customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
         } else {
@@ -245,7 +245,7 @@ module.exports = {
 
         //clientInfo
         var clientInfo = customerObj.client_info = {};
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
             if (basket && basket.custom.blackboxdeviceid) {
                 clientInfo.black_box_id = basket.custom.blackboxdeviceid;
             } else {

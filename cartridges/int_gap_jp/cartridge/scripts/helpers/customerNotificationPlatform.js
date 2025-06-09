@@ -158,7 +158,7 @@ function getChargesAndPayment(order) {
                 PromoTotal: getPromoTotal(order)
             },
             PaymentDetails: {
-                Payments: getPayments(order.getPaymentInstruments().toArray())
+                Payments: getPayments(order)
             }
         };
     } catch (error) {
@@ -195,14 +195,14 @@ function getPromoTotal(lineItemCtnr) {
 }
 
 // Payment card information
-function getPayments(paymentInstruments) {
+function getPayments(order) {
     var payments = [];
     var lastFour = "", paymentMode = "";
 
     try {
-        paymentInstruments.forEach(function (paymentInstrument) {
+        order.paymentInstruments.forEach(function (paymentInstrument) {
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
-            if (session.custom.applePaySession == "yes") {
+            if (order.custom.applePaySession == "yes") {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
                 var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
                 lastFour = paymentData.last_four;

@@ -167,8 +167,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var StringUtils = require("dw/util/StringUtils");
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
-
-    session.custom.applePaySession = "no";
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
     if (!currentBasket) {
@@ -181,6 +179,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });
         return next();
     }
+
+    Transaction.wrap(function () {
+        currentBasket.custom.applePaySession = "no";
+    });
 
     var validatedProducts = validationHelpers.validateProducts(currentBasket);
     if (validatedProducts.error) {
@@ -314,9 +316,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, browserInfoObj);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null);
     }
 
     // Handle custom processing post authorization

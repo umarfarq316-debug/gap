@@ -59,8 +59,10 @@ exports.createOrder = function (currentBasket, event) {
     var OrderMgr = require("dw/order/OrderMgr");
     var redirectUrl = URLUtils.url("Cart-Show");
     //DETOKENIZE THE APPLE
-    session.custom.applePaySessionReset = "";
-    if (session.custom.applePaySession === "yes") {
+    Transaction.wrap(function () {
+        currentBasket.custom.applePaySessionReset = "";
+    });
+    if (currentBasket.custom.applePaySession === "yes") {
         try {         
             //validate Apple pay billingAddress
             var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
@@ -184,7 +186,9 @@ exports.prepareBasket  = function (basket, parameters) {
 };
 
 exports.getRequest = function (basket, request) {
-    session.custom.applePaySession = 'yes';   // eslint-disable-line
+    Transaction.wrap(function () {
+       basket.custom.applePaySession = 'yes'; // eslint-disable-line
+    });
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
     request.shippingMethods = applePayHelper.setShippingMethods(basket, request.shippingMethods);
@@ -194,7 +198,9 @@ exports.getRequest = function (basket, request) {
 };
 
 exports.cancel = function (basket) {
-    session.custom.applePaySessionReset = "yes";   // eslint-disable-line
+    Transaction.wrap(function () {
+        basket.custom.applePaySessionReset = "yes"; // eslint-disable-line
+    });
     applePayHelper.resetApplePayBasket(basket);
     session.privacy.anonymous_auth = {};
 };

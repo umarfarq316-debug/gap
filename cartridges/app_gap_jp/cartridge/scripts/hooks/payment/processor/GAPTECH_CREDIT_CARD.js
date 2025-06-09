@@ -244,10 +244,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             resDetails = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null;
         } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
-        } else if (session.custom.applePaySession === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
+        } else if (basket.custom.applePaySession === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
-        } else if (session.custom.applePaySession === "yes" && ccAuthFraudResponse && ccAuthFraudResponse.response == null) {
+        } else if (basket.custom.applePaySession === "yes" && ccAuthFraudResponse && ccAuthFraudResponse.response == null) {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
         }
@@ -261,7 +261,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
     } catch (e) {
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
         } else {
@@ -284,7 +284,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
 function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID) {
     try {
         var transactionID;
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        if (order.custom.applePaySession === "yes" && order.custom.applePaySessionReset !== "yes") {
             transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_transaction_guid: "";
             externalCustomerID = session.custom.externalCustomerId;
         } else {

@@ -193,7 +193,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone, applePaySession, applePaySessionReset) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -207,7 +207,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode); 
     address.postalCode = formattedStateCode;   
 
-    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+    if (applePaySession === "yes" && applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.stateProvinceName  = prefName;
         address.stateProvinceCode  = getStateCode(prefName);       
@@ -226,7 +226,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
 
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+        if (applePaySession === "yes" && applePaySessionReset !== "yes") {
             address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
         } else {
             address.phoneNumber = phone ? phone : apiAddress.phone;
@@ -257,7 +257,7 @@ function getStateCode(prefectureName) {
     return (!empty(stateOption) && !empty(stateOption.id)) ? stateOption.id : "";
 }
 
-function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
+function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, basket) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.address_line1 = apiAddress.address1;
@@ -271,7 +271,7 @@ function copyAddressToObjectNewAPI(apiAddress, email, shippingAddress) {
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
     address.postal_code = formattedStateCode;     
     
-    if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes") {
+    if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.state_province_name = prefName;
         address.state_province_code = getStateCode(prefName);  
