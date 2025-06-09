@@ -7249,6 +7249,12 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="storeStandAloneMapDistance">
+                <display-name xml:lang="x-default">Store Stand Alone Map Distance</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="storeType">
                 <display-name xml:lang="x-default">Store Type</display-name>
                 <type>text</type>
@@ -7808,6 +7814,7 @@
                 <attribute attribute-id="cookieDomain"/>
                 <attribute attribute-id="enable3DSFeature"/>
                 <attribute attribute-id="3DSTimeoutSetting"/>
+                <attribute attribute-id="storeStandAloneMapDistance"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
