@@ -8,7 +8,7 @@
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
 
         var pageContext = { // eslint-disable-line no-unused-vars
-            title: "Profile",
+            title: "WishList",
             type: "Profile",
             ns: "profile"
         };

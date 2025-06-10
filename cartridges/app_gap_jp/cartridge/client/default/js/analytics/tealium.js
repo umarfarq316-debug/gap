@@ -778,29 +778,32 @@ module.exports = {
     },
 
     viewFavorite: function () {
-        $(document).on("utag:viewfavorite", function (e, data) {
-            if (typeof window.utag_data === "undefined" && !data) {
+        $(document).off("utag:viewfavorite");
+        $(document).on("utag:viewfavorite", function (e, wishlistDataArray) {
+            if (typeof window.utag_data === "undefined" && (!Array.isArray(wishlistDataArray) || wishlistDataArray.length === 0)) {
                 return;
             }
             var utagData = window.utag_data;
 
-            if (data.product_id && wishlistProducts.product_id.indexOf(data.product_id) === -1) {
-                wishlistProducts.product_cc_id.push(data.product_cc_id);
-                wishlistProducts.product_id.push(data.product_id); 
-                wishlistProducts.product_name.push(data.product_name);
-                wishlistProducts.product_brand.push(data.product_brand.toUpperCase());
-                wishlistProducts.product_quantity.push(data.product_quantity);
-                wishlistProducts.product_gross_retail.push(data.product_gross_retail);
-                if (data.product_category) wishlistProducts.product_category.push(data.product_category);
-            }
+            wishlistDataArray.forEach(function (data) {
+                if (wishlistProducts.product_id.indexOf(data.product_id) === -1) {
+                    wishlistProducts.product_cc_id.push(data.product_cc_id);
+                    wishlistProducts.product_id.push(data.product_id);
+                    wishlistProducts.product_name.push(data.product_name);
+                    wishlistProducts.product_brand.push(data.product_brand.toUpperCase());
+                    wishlistProducts.product_quantity.push(data.product_quantity);
+                    wishlistProducts.product_gross_retail.push(data.product_gross_retail);
+                    if (data.product_category) wishlistProducts.product_category.push(data.product_category);
+                }
+            });
 
-            var utag_data = {
+            var utagViewData = {
                 channel: utagData.channel,
                 product_brand : wishlistProducts.product_brand,
                 product_quantity : wishlistProducts.product_quantity,
                 product_category : wishlistProducts.product_category,
                 product_gross_retail : wishlistProducts.product_gross_retail,
-                page_name : utagData.page_name.concat(":Wishlist"),
+                page_name : utagData.page_name,
                 business_unit_id : utagData.business_unit_id,
                 page_type : utagData.page_type,
                 product_cc_id : wishlistProducts.product_cc_id,
@@ -808,7 +811,8 @@ module.exports = {
                 product_name : wishlistProducts.product_name,
             };
 
-            window.utag.view(utag_data);
+            window.utag_data = { ...window.utag_data, ...utagViewData };
+            window.utag.view(utagViewData);
         });
     },
 };
