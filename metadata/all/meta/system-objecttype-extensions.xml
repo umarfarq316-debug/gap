@@ -164,15 +164,8 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="applePaySession">
-                <display-name xml:lang="x-default">applePaySession</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="applePaySessionReset">
-                <display-name xml:lang="x-default">applePaySessionReset</display-name>
+            <attribute-definition attribute-id="applePayOrder">
+                <display-name xml:lang="x-default">applePayOrder</display-name>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -194,8 +187,7 @@
         <group-definitions>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
-                <attribute attribute-id="applePaySessionReset"/>
-                <attribute attribute-id="applePaySession"/>
+                <attribute attribute-id="applePayOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -2610,15 +2602,8 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="applePaySession">
-                <display-name xml:lang="x-default">applePaySession</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
-            <attribute-definition attribute-id="applePaySessionReset">
-                <display-name xml:lang="x-default">applePaySessionReset</display-name>
+            <attribute-definition attribute-id="applePayOrder">
+                <display-name xml:lang="x-default">applePayOrder</display-name>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -2635,8 +2620,7 @@
                 <attribute attribute-id="isSyntheticOrder"/>
                 <attribute attribute-id="paymentData"/>
                 <attribute attribute-id="threeDSReqData"/>
-                <attribute attribute-id="applePaySessionReset"/>
-                <attribute attribute-id="applePaySession"/>
+                <attribute attribute-id="applePayOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

@@ -202,7 +202,7 @@ function getPayments(order) {
     try {
         order.paymentInstruments.forEach(function (paymentInstrument) {
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
-            if (order.custom.applePaySession == "yes") {
+            if (order.custom.applePayOrder == "yes") {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
                 var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
                 lastFour = paymentData.last_four;

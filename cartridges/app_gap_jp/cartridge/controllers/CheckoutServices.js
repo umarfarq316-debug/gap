@@ -181,7 +181,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     }
 
     Transaction.wrap(function () {
-        currentBasket.custom.applePaySession = "no";
+        currentBasket.custom.applePayOrder = "no";
     });
 
     var validatedProducts = validationHelpers.validateProducts(currentBasket);

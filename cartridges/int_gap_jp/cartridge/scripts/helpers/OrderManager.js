@@ -130,7 +130,7 @@ OrderManager.prototype = {
 
         orderData.orderHeader = this.getOrderHeader();
         var customerID;
-        if (this.dwOrder.custom.applePaySession === "yes" && this.dwOrder.custom.applePaySessionReset !== "yes") {
+        if (this.dwOrder.custom.applePayOrder === "yes") {
             customerID = session.custom.externalCustomerId;
         } else {
             customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
@@ -148,8 +148,8 @@ OrderManager.prototype = {
         orderData.lines = this.getProductLines();
         orderData.headerPriceInfo = this.getHeaderPriceInfo();
         orderData.shipmentPreference = this.getShipmentPreference();
-        orderData.shippingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwShippingAddress, this.customerEmail, "email", session.custom.shippingAddressPrefecture, null, this.dwOrder.custom.applePaySession, this.dwOrder.custom.applePaySessionReset);
-        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail, "email", session.custom.billingAddressPrefecture, this.dwShippingAddress.phone, this.dwOrder.custom.applePaySession, this.dwOrder.custom.applePaySessionReset);
+        orderData.shippingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwShippingAddress, this.customerEmail, "email", session.custom.shippingAddressPrefecture, null, this.dwOrder.custom.applePayOrder);
+        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail, "email", session.custom.billingAddressPrefecture, this.dwShippingAddress.phone, this.dwOrder.custom.applePayOrder);
         orderData.payment = this.getPaymentInfo();
 
         return orderData;
@@ -715,7 +715,7 @@ OrderManager.prototype = {
             // var orderrr = this.dwOrder;
             var ccPaymentInstruments;
             var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
-            if (this.dwOrder.custom.applePaySession === "yes" && this.dwOrder.custom.applePaySessionReset !== "yes") {
+            if (this.dwOrder.custom.applePayOrder === "yes") {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
                 ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
@@ -727,7 +727,7 @@ OrderManager.prototype = {
 
                 // If Auth call throws error or in case of timeout, send basic details for reauthorization
                 if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
-                    if (this.dwOrder.custom.applePaySession !== "yes") {
+                    if (this.dwOrder.custom.applePayOrder !== "yes") {
                         var failedAuthCard = {
                             cardIdentifier: currentPaymentInstrument.creditCardToken,
                             cardIdentifierFormat: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
@@ -749,7 +749,7 @@ OrderManager.prototype = {
                 } else {
                     var authHeader = paymentGatewayResponse.auth_response;
                     var paymentAuthorization;
-                    if (this.dwOrder.custom.applePaySession === "yes" && this.dwOrder.custom.applePaySessionReset !== "yes") {
+                    if (this.dwOrder.custom.applePayOrder === "yes") {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay ? paymentGatewayResponse.auth_response.authorizations.apple_pay : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
@@ -758,7 +758,7 @@ OrderManager.prototype = {
                         ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
                     var Transaction;
-                    if (this.dwOrder.custom.applePaySession === "yes" && this.dwOrder.custom.applePaySessionReset !== "yes") {
+                    if (this.dwOrder.custom.applePayOrder === "yes") {
                         Transaction = {
                             id : transactionGuid,
                             status : paymentAuthorization.details.response_code

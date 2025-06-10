@@ -201,7 +201,7 @@ module.exports = {
         var payments = fvReqBody.payments = {};
 
         var payment = {};
-        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+        if (basket.custom.applePayOrder === "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;     
 
         } else {
@@ -232,7 +232,7 @@ module.exports = {
         customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
         customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
+        if (basket.custom.applePayOrder === "yes") {
             customerObj.id = session.custom.externalCustomerId;
             customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
         } else {
@@ -245,7 +245,7 @@ module.exports = {
 
         //clientInfo
         var clientInfo = customerObj.client_info = {};
-        if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
+        if (basket.custom.applePayOrder === "yes") {
             if (basket && basket.custom.blackboxdeviceid) {
                 clientInfo.black_box_id = basket.custom.blackboxdeviceid;
             } else {

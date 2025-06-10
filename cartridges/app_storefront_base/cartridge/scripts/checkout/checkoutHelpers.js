@@ -564,7 +564,7 @@ function handlePayments(order, orderNumber) {
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
                         result.error = true;
-                        if (order.custom.applePaySession == "yes") {
+                        if (order.custom.applePayOrder == "yes") {
                             result.errorCode = authorizationResult.errorCode;
                         }
                         break;

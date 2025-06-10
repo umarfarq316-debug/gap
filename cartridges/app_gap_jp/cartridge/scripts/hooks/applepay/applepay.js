@@ -59,10 +59,7 @@ exports.createOrder = function (currentBasket, event) {
     var OrderMgr = require("dw/order/OrderMgr");
     var redirectUrl = URLUtils.url("Cart-Show");
     //DETOKENIZE THE APPLE
-    Transaction.wrap(function () {
-        currentBasket.custom.applePaySessionReset = "";
-    });
-    if (currentBasket.custom.applePaySession === "yes") {
+    if (currentBasket.custom.applePayOrder === "yes") {
         try {         
             //validate Apple pay billingAddress
             var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
@@ -187,7 +184,7 @@ exports.prepareBasket  = function (basket, parameters) {
 
 exports.getRequest = function (basket, request) {
     Transaction.wrap(function () {
-       basket.custom.applePaySession = 'yes'; // eslint-disable-line
+       basket.custom.applePayOrder = 'yes'; // eslint-disable-line
     });
     request.lineItems = applePayHelper.recalculateApplePayLineItems(basket, request.lineItems);
     request.total = applePayHelper.recalculateApplePayTotals(basket, request.total, request.lineItems);
@@ -199,7 +196,7 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     Transaction.wrap(function () {
-        basket.custom.applePaySessionReset = "yes"; // eslint-disable-line
+        basket.custom.applePayOrder = "no"; // eslint-disable-line
     });
     applePayHelper.resetApplePayBasket(basket);
     session.privacy.anonymous_auth = {};

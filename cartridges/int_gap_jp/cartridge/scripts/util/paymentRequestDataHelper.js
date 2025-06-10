@@ -193,7 +193,7 @@ function getHeaders(header, order, paymentApiAttributes) {
  * @param {String} emailKey A key to use for email address info
  * @returns
  */
-function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone, applePaySession, applePaySessionReset) {
+function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValue, phone, applePayOrder) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var address = {};
     address.addressLine1 = apiAddress.address1;
@@ -207,7 +207,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode); 
     address.postalCode = formattedStateCode;   
 
-    if (applePaySession === "yes" && applePaySessionReset !== "yes") {
+    if (applePayOrder === "yes") {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.stateProvinceName  = prefName;
         address.stateProvinceCode  = getStateCode(prefName);       
@@ -226,7 +226,7 @@ function copyAddressToObject(apiAddress, email, emailKey, prefectureApplePayValu
 
         address.firstName = apiAddress.firstName;
         address.lastName = apiAddress.lastName;
-        if (applePaySession === "yes" && applePaySessionReset !== "yes") {
+        if (applePayOrder === "yes") {
             address.phoneNumber = apiAddress.phone ? apiAddress.phone : phone;
         } else {
             address.phoneNumber = phone ? phone : apiAddress.phone;
@@ -271,7 +271,7 @@ function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, 
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
     address.postal_code = formattedStateCode;     
     
-    if (basket.custom.applePaySession === "yes" && basket.custom.applePaySessionReset !== "yes") {
+    if (basket.custom.applePayOrder === "yes") {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.state_province_name = prefName;
         address.state_province_code = getStateCode(prefName);  

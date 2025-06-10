@@ -7,9 +7,9 @@ exports.onRequest = function () {
     if (!isSafari(userAgent)) {
         // This means it's Chrome or any non-Safari browser
         var basket = BasketMgr.getCurrentBasket();
-        if (basket && basket.custom.applePaySession == "yes") {
+        if (basket && basket.custom.applePayOrder == "yes") {
             Transaction.wrap(function () {
-                basket.custom.applePaySession = "";
+                basket.custom.applePayOrder = "";
             });
         }
     }
