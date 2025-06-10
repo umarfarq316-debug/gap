@@ -9,7 +9,7 @@ exports.onRequest = function () {
         var basket = BasketMgr.getCurrentBasket();
         if (basket && basket.custom.applePayOrder == "yes") {
             Transaction.wrap(function () {
-                basket.custom.applePayOrder = "";
+                basket.custom.applePayOrder = "no";
             });
         }
     }
