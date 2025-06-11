@@ -6896,6 +6896,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="overlayBadgeColor">
+                <display-name xml:lang="x-default">Overlay Badge Color</display-name>
+                <description xml:lang="x-default">Brand specific config, controls the  Overlay Badge Color</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="paymentApiAttributes">
                 <display-name xml:lang="x-default">Attributes config for payment APIs</display-name>
                 <type>text</type>
@@ -7815,6 +7822,7 @@
                 <attribute attribute-id="enable3DSFeature"/>
                 <attribute attribute-id="3DSTimeoutSetting"/>
                 <attribute attribute-id="storeStandAloneMapDistance"/>
+                <attribute attribute-id="overlayBadgeColor"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
