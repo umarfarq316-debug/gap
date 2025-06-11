@@ -737,7 +737,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 }
 
                 if (selectedColor == 1) {  
-                    errorMessages = true;
                     $(".attr-error-message.color").hide();
                 }
                 
@@ -805,7 +804,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 }
                                 checkSelectedQuickView();
                                 checkSelectedPDP( );
-                                 
+                                updateCTAForComingSoonPDP(data, $productContainer);
                             }
                         } ,1500);
                     }
@@ -836,7 +835,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
 
                 checkSelectedQuickView();
                 checkSelectedPDP();
-                updateCTAForComingSoonPDP(data, $productContainer);
             },
             error: function () {
                 $.spinner().stop();
@@ -1349,6 +1347,7 @@ module.exports = {
                         $("html,body").animate({scrollTop: $(".attributes").offset().top}, 'slow');
                     }
                     $productContainer.find(".color-block .attr-error-message").show();
+                    $productContainer.find(".size-block .attr-error-message").hide();
                     errorMessages.push("2");
                 }
             }
