@@ -43,7 +43,7 @@
                     <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
                 </p>
                 <isset name="collapseID" value="${store.name.replace(/ /gi, "").toLowerCase()}" scope="page" />
-                <div class="today-business-hours 22">
+                <div class="today-business-hours">
                     <a class="today-hours collapsed" data-bs-toggle="collapse" href="${'#' + collapseID}" role="button" aria-expanded="false" aria-controls="${collapseID}">
                         <span class="today-business-hours-title">
                             <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
