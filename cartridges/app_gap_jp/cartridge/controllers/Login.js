@@ -39,39 +39,15 @@ server.replace(
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
-        var preferences = require("*/cartridge/scripts/helpers/preference");
-        var JSONHelper = require("*/cartridge/scripts/helpers/json");
-        var activeBrandID = brandHelper.getActiveBrandId();
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "login.show");
-
-        var brandurl = preferences.getValue("CRMExternalLinkUrls");
-        var app = JSONHelper.parse(brandurl);
-        var baseURL = app[activeBrandID] || null;
-        var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
-        var action = req.querystring.action === "crm_upgrade" ? "crm_upgrade" : null;
-        if (!empty(sourceApp)) {
-            var sourceAppMapping = {
-                nativeAppLogin: "nativeRedirectLink",
-                crmLogin: "crmRedirectLink",
-                lineAppLogin: "crmRedirectLink"
-            };
-
-            if (sourceAppMapping[sourceApp]) {
-                session.custom.nativeURL = baseURL[sourceAppMapping[sourceApp]];
-                session.custom.sourceApp = sourceApp;
-            }
-        } else if (empty(action)) {
-            session.custom.nativeURL = null;
-        }
-
 
         var target = req.querystring.rurl || 1;
 
         var userName = "";
         var actionUrl = URLUtils.url("Account-Login", "rurl", target);
-        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW","sourceApp", session.custom.sourceApp).relative().toString();
+        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW").relative().toString();
         var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
         var profileDeactivated =  req.querystring.profileDeactivated;
@@ -143,9 +119,7 @@ server.replace(
             crmProfileUpgrade: req.querystring.upgrade_profile == "true",
             membershipTermsGap: externalCRMLinks.membershipTermsGAP,
             membershipTermsBr: externalCRMLinks.membershipTermsBR,
-            integrationUrl: URLUtils.url("Login-CRMLogin"),
-            sourceApp: sourceApp,
-            linkRedirectUrl: session.custom.nativeURL || null
+            integrationUrl: URLUtils.url("Login-CRMLogin")
         });
 
         next();

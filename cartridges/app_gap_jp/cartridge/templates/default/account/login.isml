@@ -77,7 +77,7 @@
                                 <div class="pb-2">
                                     <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
                                 </div>
-                                <a href="${URLUtils.url("Login-Show", "action", "register", "sourceApp", pdict.sourceApp)}" class="btn btn-outline-primary w-100">
+                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary w-100">
                                     <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                                 </a>
                             </div>
@@ -99,7 +99,7 @@
                             </div>
                             <div class="card-body">
                                 <iscontentasset aid="create-account-benefits" />
-                                <a href="${URLUtils.url("Login-Show", "action", "register", "sourceApp", pdict.sourceApp)}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
+                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
                                     <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                                 </a>
                             </div>
@@ -158,15 +158,9 @@
                         </isif>
                         <div class="text-center w-100 login-btn mt-0 mb-3">
                             <isset name="successCtaText" value="${pdict.crmProfileUpgrade || pdict.isCRMEnabled ? 'link.sucess.account.upgrade' : 'link.sucess.account.creation'}" scope="page" />
-                            <isif condition="${!empty(pdict.linkRedirectUrl)}">
-                                <a class="btn btn-primary link-to-account" href="${pdict.linkRedirectUrl}">
-                                    <isprint value="${Resource.msg(successCtaText, 'account', null)}" encoding="on" />
-                                </a>
-                            <iselse/>
-                                <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
-                                    <isprint value="${Resource.msg(successCtaText, 'account', null)}" encoding="on" />
-                                </a>
-                            </isif>
+                            <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
+                                <isprint value="${Resource.msg(successCtaText, 'account', null)}" encoding="on" />
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -192,15 +186,6 @@
                             <iscontentasset aid="${brandHelper.getContentId(failureMessage)}" />
                         </div>
                         <div class="text-center w-100 login-btn">
-                            <isif condition="${!empty(pdict.linkRedirectUrl)}">
-                                <a class="btn btn-primary link-to-account" href="${pdict.linkRedirectUrl}">
-                                    <isprint value="${Resource.msg(successCtaText, 'account', null)}" encoding="on" />
-                                </a>
-                            <iselse/>
-                                <a class="btn btn-primary link-to-account" href="${pdict.continueLoginUrl}">
-                                    <isprint value="${Resource.msg(successCtaText, 'account', null)}" encoding="on" />
-                                </a>
-                            </isif>
                             <a class="btn btn-outline-primary link-to-account" href="${pdict.continueLoginUrl}">
                                 <isprint value="${Resource.msg('link.failure.account.creation', 'account', null)}" encoding="on" />
                             </a>
