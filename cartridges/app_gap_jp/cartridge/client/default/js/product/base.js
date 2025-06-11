@@ -1199,8 +1199,12 @@ module.exports = {
             } else {
                 $(".search-applied-container").removeClass("searhcheck");
             }
-
-             
+            var headingText = $(".marketing-heading").html().trim().replace(/\s+/g, "");
+            if (headingText.length === 0) {
+                $(".search-results > .row").addClass("marketingzero"); 
+            } else {
+                $(".search-results > .row").removeClass("marketingzero");
+            }
         }, 500); // Runs every 500ms
 
         if ($(window).width() > 768) { 
