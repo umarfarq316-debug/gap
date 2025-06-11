@@ -73,7 +73,7 @@
 
         <div class="store-pecial-hours">
             <isif condition="${store.storeSpecialHrs}">
-                <isprint value="${store.storeSpecialHrs}" encoding="off"/>
+                <span><isprint value="${store.storeSpecialHrs}" encoding="off"/></span>
             </isif>
         </div>
     </address>
