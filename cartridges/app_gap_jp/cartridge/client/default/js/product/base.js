@@ -177,6 +177,16 @@ function getQuantitySelected($el) {
     return getQuantitySelector($el).val();
 }
 
+function checkInventoryClass() {
+    $(".swatches__color").each(function () {
+        if ($(this).find(".swatch-circle.selected").length > 0) {
+            $(this).addClass("has-selected");
+        } else {
+            $(this).removeClass("has-selected"); // Optional: remove if not selected
+        }
+    });
+}
+
 /**
  * Process the attribute values for an attribute that has image swatches
  *
@@ -239,6 +249,7 @@ function processSwatchValues(attr, $productContainer, msgs, shopTheLook) {
             $attrValue.removeClass("selectable");
             $attrValue.addClass("unselectable");
         }
+        checkInventoryClass();
     });
 }
 checkSelectedQuickView();
