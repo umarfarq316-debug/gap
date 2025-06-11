@@ -28,7 +28,7 @@
                 <p>
                     <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
                 </p>
-                <i class="fa fa-phone" aria-hidden="true"></i>
+                <i class="fa fa-phone d-none" aria-hidden="true"></i>
                 <isloop items="${store.phone}" var="phoneNumber" status="loopstatus">
                     <a class="store-phone-number" href="tel:${phoneNumber.includes("(") ? phoneNumber.split("(")[0] : phoneNumber}">
                         <isprint value="${phoneNumber}" encoding="on" />
@@ -43,17 +43,17 @@
                     <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
                 </p>
                 <isset name="collapseID" value="${store.name.replace(/ /gi, "").toLowerCase()}" scope="page" />
-                <p class="today-business-hours">
+                <div class="today-business-hours 22">
                     <a class="today-hours collapsed" data-bs-toggle="collapse" href="${'#' + collapseID}" role="button" aria-expanded="false" aria-controls="${collapseID}">
                         <span class="today-business-hours-title">
                             <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
                         </span>
                         <span class="today-business-hours-time"></span>
                     </a>
-                </p>
-                <div class="collapse" id="${collapseID}">
-                <isprint value="${store.storeHours}" encoding="off"/>
-                </div> 
+                     <div class="collapse" id="${collapseID}">
+                        <isprint value="${store.storeHours}" encoding="off"/>
+                    </div>
+                </div>
             </isif>
         </div>
         <div class="products d-flex">
