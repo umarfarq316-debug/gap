@@ -346,6 +346,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (!empty(handlePaymentResult) && !empty(handlePaymentResult.resDetails)) {
         var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
         ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
+        Transaction.wrap(function () {
+            order.custom.checkoutFlowType = "3DS order : " + postAuthCustomizations.paymentResponse.rescode;
+        });
         if (postAuthCustomizations.isFinal == false) {
             var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
             var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);

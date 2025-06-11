@@ -2584,6 +2584,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="checkoutFlowType">
+                <display-name xml:lang="x-default">Checkout Flow Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="retryGapTechCustomerNotification">
                 <display-name xml:lang="x-default">Retry Send Order Confirmation Email</display-name>
                 <type>boolean</type>
@@ -2621,6 +2627,7 @@
                 <attribute attribute-id="paymentData"/>
                 <attribute attribute-id="threeDSReqData"/>
                 <attribute attribute-id="applePayOrder"/>
+                <attribute attribute-id="checkoutFlowType"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

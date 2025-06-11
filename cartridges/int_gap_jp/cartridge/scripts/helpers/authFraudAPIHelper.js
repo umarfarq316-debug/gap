@@ -189,6 +189,7 @@ module.exports = {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+        var StringUtils = require("dw/util/StringUtils");
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
@@ -230,7 +231,8 @@ module.exports = {
         customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
         customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
         customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
-        customerObj.internal_fraud_status = customerFraudStatusHelper.getCustomerFraudStatus(order, customer);
+        // gaptech.customer.fraud.status.get service is disabled in Prod
+        customerObj.internal_fraud_status = "B";
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
         if (basket.custom.applePayOrder === "yes") {
             customerObj.id = session.custom.externalCustomerId;
@@ -253,7 +255,7 @@ module.exports = {
             }
         } else {
             var blackboxForm = server.forms.getForm("blackbox");//breaking
-            clientInfo.black_box_id = blackboxForm.blackboxDeviceID.value;
+            clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
         }
         clientInfo.ip_address = request.getHttpRemoteAddress();
         //orderInfo
@@ -270,8 +272,9 @@ module.exports = {
                 "notification_url": challengeCallBackUrl
             };
         }
-        Transaction.wrap(function () {
-            order.custom.threeDSReqData = JSON.stringify(fvReqBody);
+        var encodedThreeDSReqData = StringUtils.encodeBase64(JSON.stringify(fvReqBody));
+        Transaction.wrap(function () { 
+            order.custom.threeDSReqData = encodedThreeDSReqData;
         });
 
         return fvReqBody;
