@@ -390,9 +390,12 @@
         padding: 4px;
         background: $white;
         color: $black;
-        font-size: 9px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.18px;
+        @include media-breakpoint-down(sm) {
+            font-size: 9px;
+        }
     }
 }
 
