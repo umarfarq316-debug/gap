@@ -171,6 +171,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="externalCustomerID">
+                <display-name xml:lang="x-default">External Customer ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="appliedCouponIDs">
                 <display-name xml:lang="x-default">Applied Coupons ID</display-name>
                 <type>text</type>
@@ -188,6 +195,7 @@
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
+                <attribute attribute-id="externalCustomerID"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
