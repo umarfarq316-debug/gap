@@ -396,6 +396,13 @@ module.exports = {
         });
     }
 };
+$(window).on("load", function () {
+    $(".pr-rating-stars").each(function () {
+        if ($(this).find(".pr-star-v4-100-filled").length > 0) {
+            $(this).addClass("hide-class-stars"); // Replace with your actual class name
+        }
+    });
+});
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
 $("#addToCartSuccess").on("shown.bs.modal", function () {
     $slider.slick("setPosition");
