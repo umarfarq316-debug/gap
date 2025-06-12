@@ -7196,14 +7196,6 @@
                     }
                 </default-value>
             </attribute-definition>
-            <attribute-definition attribute-id="storeDetailsUrl">
-                <display-name xml:lang="x-default">Store Details static Url</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>https://gapnews.jp/shops/</default-value>
-            </attribute-definition>
             <attribute-definition attribute-id="storeLocatorRadius">
                 <display-name xml:lang="x-default">Store Locator Search Distance</display-name>
                 <type>double</type>
@@ -7792,7 +7784,6 @@
                 <attribute attribute-id="includeAdobeFonts"/>
                 <attribute attribute-id="akamaiPrefix"/>
                 <attribute attribute-id="defaultVariationValues"/>
-                <attribute attribute-id="storeDetailsUrl"/>
                 <attribute attribute-id="variationAttrOrder"/>
                 <attribute attribute-id="displayFreeShippingInfo"/>
                 <attribute attribute-id="OrderTypeList"/>
