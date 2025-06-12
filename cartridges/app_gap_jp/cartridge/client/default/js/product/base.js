@@ -1196,7 +1196,7 @@ module.exports = {
             }
         });
 
-        setInterval(function () {
+        $(document).ready(function () {
             if ($(".selected-refinement").length > 0) {
                 $(".search-applied-container").addClass("callinout");
             } else {
@@ -1208,14 +1208,16 @@ module.exports = {
             } else {
                 $(".search-applied-container").removeClass("searhcheck");
             }
-            
-            var headingText = $(".marketing-heading").html().trim().replace(/\s+/g, "");
+
+            var headingElement = $(".marketing-heading");
+            var headingHtml = headingElement.length > 0 ? headingElement.html() : "";
+            var headingText = headingHtml ? headingHtml.trim().replace(/\s+/g, "") : "";
             if (headingText.length === 0) {
                 $(".search-results > .row").addClass("marketingzero"); 
             } else {
                 $(".search-results > .row").removeClass("marketingzero");
             }
-        }, 500); // Runs every 500ms
+        });
 
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop
