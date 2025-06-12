@@ -59,121 +59,125 @@ exports.createOrder = function (currentBasket, event) {
     var OrderMgr = require("dw/order/OrderMgr");
     var redirectUrl = URLUtils.url("Cart-Show");
     //DETOKENIZE THE APPLE
-    if (currentBasket.custom.applePayOrder === "yes") {
-        try {         
-            //validate Apple pay billingAddress
-            var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
-            var errors = [];
-            var applePayHookResult;
+    if (currentBasket.custom.applePayOrder != "yes") {
+        Transaction.wrap(function () {
+            currentBasket.custom.applePayOrder = "yes";
+        });
+    }
+    try {         
+        //validate Apple pay billingAddress
+        var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
+        var errors = [];
+        var applePayHookResult;
 
-            if (billingAddress) {
-                errors = applePayHelper.validateApplePayAddressForm(billingAddress);
-                if (errors.length > 0) { 
-                    var billingAddressError = new Status(Status.ERROR);
-                    billingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_BILLING_ADDRESS);
-                    applePayHookResult = new ApplePayHookResult(billingAddressError, redirectUrl);
-                    return applePayHookResult;
-                }
+        if (billingAddress) {
+            errors = applePayHelper.validateApplePayAddressForm(billingAddress);
+            if (errors.length > 0) { 
+                var billingAddressError = new Status(Status.ERROR);
+                billingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_BILLING_ADDRESS);
+                applePayHookResult = new ApplePayHookResult(billingAddressError, redirectUrl);
+                return applePayHookResult;
             }
-             
-            // Validate the shippingAddress 
-            var shippingAddress = currentBasket.defaultShipment.shippingAddress; 
-            if (shippingAddress) {
-                errors = applePayHelper.validateApplePayAddressForm(shippingAddress);
-                if (errors.length > 0) { 
-                    var shippingAddressError = new Status(Status.ERROR);
-                    shippingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
-                    applePayHookResult = new ApplePayHookResult(shippingAddressError, redirectUrl);
-                    return applePayHookResult;
-                }
-            }
-           
-            //Perform AVS verfication for Apple Pay Address
-            applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+        }
             
-            //call apple wallet service for token data
-            var tokenData = applePayServices.setTokenData(event);
+        // Validate the shippingAddress 
+        var shippingAddress = currentBasket.defaultShipment.shippingAddress; 
+        if (shippingAddress) {
+            errors = applePayHelper.validateApplePayAddressForm(shippingAddress);
+            if (errors.length > 0) { 
+                var shippingAddressError = new Status(Status.ERROR);
+                shippingAddressError.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
+                applePayHookResult = new ApplePayHookResult(shippingAddressError, redirectUrl);
+                return applePayHookResult;
+            }
+        }
+        
+        //Perform AVS verfication for Apple Pay Address
+        applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+        
+        //call apple wallet service for token data
+        var tokenData = applePayServices.setTokenData(event);
 
-            // Checks the token object and throw error if token data missing
-            if (empty(tokenData)) {
-                applePayLogger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
-                return null;
-            }
-            // Decrypt token object using Gaptech wallet service
-            var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData);
-            
-            // Check for Error in decrypting the data 
-            if (decryptedPaymentInfo.error) {
-                // Check if there is any error then throw error
-                if (decryptedPaymentInfo.error.message) {
-                    var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
-                    applePayLogger.error(Resource.msgf("decryptedInfo.applePay.not.found", "applepay", null, JSONHelper.stringify(errorMessage)));
-                }
-                applePayHelper.resetApplePayBasket(currentBasket);
-                return null;
-            }
-            // Check the user Authentication status and retrieve external customer Id
-            var authObj = session.privacy.auth ? session.privacy.auth : null;
-            var createAnonymousToken = true;
-            if (null != authObj) {
-                var authObjVal = JSONHelper.parse(authObj);   
-                if (authObjVal.externalCustomerID) { 
-                    session.custom.externalCustomerId = authObjVal.externalCustomerID;
-                    createAnonymousToken = false;
-                } 
-            } 
-            // Create and Anonymous customer with the details available
-            if (createAnonymousToken) {
-                var resultProfile = applePayHelper.createAnonymousCustomer(currentBasket);
-                if (resultProfile && resultProfile.error == true) {
-                    applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
-                    applePayHelper.resetApplePayBasket(currentBasket);
-                    return null;
-                }
-            }
-           
-        } catch (error) {
-            applePayHelper.resetApplePayBasket(currentBasket);
-            applePayLogger.error("Applepay createOrder hook processing handler" + error.toString());
+        // Checks the token object and throw error if token data missing
+        if (empty(tokenData)) {
+            applePayLogger.error(Resource.msg("encrypted.Token.not.found", "applepay", null));
             return null;
         }
-            
-        // Creates a new order.
-        var order =null;
-        try {
-            order = COHelpers.createOrder(currentBasket);
-            if (!order) {
+        // Decrypt token object using Gaptech wallet service
+        var decryptedPaymentInfo = applePayServices.getDecryptedPaymentInfo(tokenData);
+        
+        // Check for Error in decrypting the data 
+        if (decryptedPaymentInfo.error) {
+            // Check if there is any error then throw error
+            if (decryptedPaymentInfo.error.message) {
+                var errorMessage = JSONHelper.parse(decryptedPaymentInfo.error.message);
+                applePayLogger.error(Resource.msgf("decryptedInfo.applePay.not.found", "applepay", null, JSONHelper.stringify(errorMessage)));
+            }
+            applePayHelper.resetApplePayBasket(currentBasket);
+            return null;
+        }
+        // Check the user Authentication status and retrieve external customer Id
+        var authObj = session.privacy.auth ? session.privacy.auth : null;
+        var createAnonymousToken = true;
+        if (null != authObj) {
+            var authObjVal = JSONHelper.parse(authObj);   
+            if (authObjVal.externalCustomerID) { 
+                session.custom.externalCustomerId = authObjVal.externalCustomerID;
+                createAnonymousToken = false;
+            } 
+        } 
+        // Create and Anonymous customer with the details available
+        if (createAnonymousToken) {
+            var resultProfile = applePayHelper.createAnonymousCustomer(currentBasket);
+            if (resultProfile && resultProfile.error == true) {
+                applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
                 applePayHelper.resetApplePayBasket(currentBasket);
-                applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
-                return order;
+                return null;
             }
-            
-            //Pass browserInfoObj as empty for Apple Pay as it need not go thorugh 3DS
-            var browserInfoObj = {};
-            var req ="";
-            var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
-            if (!order.getCustomerEmail() || order.getCustomerEmail() === "undefined") {////fetch email and paste here if we can
-                var currentCustomer = session.getCustomer();
-                var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
-                var email = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : customerEmail;
-                Transaction.wrap(function () {
-                    order.setCustomerEmail(email);
-                });
-            }
-            
-            var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
-            
-            if (handlePaymentResult.error) {
-                applePayHelper.resetApplePayBasket(currentBasket);
-                return order;
-            }
+        }
+        
+    } catch (error) {
+        applePayHelper.resetApplePayBasket(currentBasket);
+        applePayLogger.error("Applepay createOrder hook processing handler" + error.toString());
+        return null;
+    }
+        
+    // Creates a new order.
+    var order =null;
+    try {
+        order = COHelpers.createOrder(currentBasket);
+        if (!order) {
+            applePayHelper.resetApplePayBasket(currentBasket);
+            applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
             return order;
-        } catch (error) {
-            applePayLogger.error(Resource.msgf("order.applePay.createOrder.exception", "applepay", null, error.toString()));
-            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        }
+        
+        //Pass browserInfoObj as empty for Apple Pay as it need not go thorugh 3DS
+        var browserInfoObj = {};
+        var req ="";
+        var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
+        if (!order.getCustomerEmail() || order.getCustomerEmail() === "undefined") {////fetch email and paste here if we can
+            var currentCustomer = session.getCustomer();
+            var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
+            var email = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : customerEmail;
+            Transaction.wrap(function () {
+                order.setCustomerEmail(email);
+                order.custom.externalCustomerId = session.custom.externalCustomerId;
+            });
+        }
+        
+        var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
+        
+        if (handlePaymentResult.error) {
             applePayHelper.resetApplePayBasket(currentBasket);
             return order;
         }
+        return order;
+    } catch (error) {
+        applePayLogger.error(Resource.msgf("order.applePay.createOrder.exception", "applepay", null, error.toString()));
+        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+        applePayHelper.resetApplePayBasket(currentBasket);
+        return order;
     }
 };
 
@@ -195,9 +199,6 @@ exports.getRequest = function (basket, request) {
 };
 
 exports.cancel = function (basket) {
-    Transaction.wrap(function () {
-        basket.custom.applePayOrder = "no"; // eslint-disable-line
-    });
     applePayHelper.resetApplePayBasket(basket);
     session.privacy.anonymous_auth = {};
 };

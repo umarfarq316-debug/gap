@@ -229,9 +229,12 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
         var rescode, resDetails;
 
-        if(ccAuthFraudResBody && "error" in ccAuthFraudResBody) {
-            //trigger cancel auth if Auth call throws error or in case of timeout.
-            error = true;
+        var authResponse = ccAuthFraudResBody && ccAuthFraudResBody.auth_response ? ccAuthFraudResBody.auth_response : null;
+        var threeDSResponse = authResponse && authResponse.three_ds_response ? authResponse.three_ds_response : null;
+        var fraudDetail = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail : null;
+        var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
+
+        if (ccAuthFraudResBody && 'error' in ccAuthFraudResBody) {
             rescode = ccAuthFraudResBody.responseCode;
             if (rescode !== 400) {
                 error = false;
@@ -239,22 +242,25 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
             cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
-        } else if (!empty(ccAuthFraudResBody) && ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response))) {
-            rescode = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response.reason_code : null;
-            resDetails = ('auth_response' in ccAuthFraudResBody && 'three_ds_response' in ccAuthFraudResBody.auth_response && !empty(ccAuthFraudResBody.auth_response.three_ds_response)) ? ccAuthFraudResBody.auth_response.three_ds_response : null;
-        } else if (ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+        } else if (!empty(threeDSResponse)) {
+            resDetails = threeDSResponse || null;
+            rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
+        } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
-        } else if (basket.custom.applePayOrder === "yes" && ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.result && ccAuthFraudResBody.auth_response.result === Enums.PaymentStatus.SOFTDECLINE) {
-            error = true;
-            errorCode = "APPLEPAY_HARD_DECLINE";
-        } else if (basket.custom.applePayOrder === "yes" && ccAuthFraudResponse && ccAuthFraudResponse.response == null) {
+        }
+
+        // Handle Apple Pay soft decline or null response
+        if (isApplePayOrder && ((authResponse && authResponse.result === Enums.PaymentStatus.SOFTDECLINE) || (ccAuthFraudResponse && ccAuthFraudResponse.response == null))) {
             error = true;
             errorCode = "APPLEPAY_HARD_DECLINE";
         }
 
-        fraudValidationCode = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-        var threeDSResponse = ccAuthFraudResBody && "auth_response" in ccAuthFraudResBody && "three_ds_response" in ccAuthFraudResBody.auth_response;
-        if (!threeDSResponse) {
+        // Set fraud validation code if present
+        if (fraudDetail && fraudDetail.validation_code) {
+            fraudValidationCode = fraudDetail.validation_code;
+        }
+
+        if (!(authResponse && authResponse.three_ds_response)) {
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);

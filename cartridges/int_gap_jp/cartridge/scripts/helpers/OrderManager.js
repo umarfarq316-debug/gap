@@ -130,8 +130,9 @@ OrderManager.prototype = {
 
         orderData.orderHeader = this.getOrderHeader();
         var customerID;
+        // here the below code is not valid always for Apple Pay
         if (this.dwOrder.custom.applePayOrder === "yes") {
-            customerID = session.custom.externalCustomerId;
+            customerID = this.dwOrder.custom.externalCustomerId;
         } else {
             customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
         }
@@ -715,7 +716,7 @@ OrderManager.prototype = {
             // var orderrr = this.dwOrder;
             var ccPaymentInstruments;
             var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
-            if (this.dwOrder.custom.applePayOrder === "yes") {
+            if (this.dwOrder.custom.applePayOrder === "yes" && applePayPaymentInst.length > 0) {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
                 ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
