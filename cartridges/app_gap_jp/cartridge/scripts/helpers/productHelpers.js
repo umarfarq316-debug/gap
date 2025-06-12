@@ -83,24 +83,6 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
     var params = querystring;
     var product = ProductFactory.get(params);
 
-    if ((product.productType === "variationGroup" || product.productType === "variant") && !product.available) {
-        var childProduct = ProductMgr.getProduct(product.id);
-        var masterProduct = childProduct.isMaster() ? childProduct : childProduct.masterProduct;
-
-        if (masterProduct) {
-            var variationModel = masterProduct.getVariationModel();
-            var allVariants = variationModel.getVariants().toArray();
-
-            var fallbackVariant = allVariants.find(function (variant) {
-                return variant.availabilityModel.isOrderable() && variant.online;
-            });
-
-            if (fallbackVariant) {
-                product = ProductFactory.get({ pid: fallbackVariant.ID });
-            }
-        }
-    }
-
     if (product.productType === "variant" || product.productType === "variationGroup") {
         var prd = ProductMgr.getProduct(params.pid);
         var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
@@ -600,24 +582,35 @@ base.getProductVariationValue = function (product, attr) {
  */
 function normalizeSelectedAttributes(apiProduct, params) {
     var collections = require("*/cartridge/scripts/util/collections");
-    if (!apiProduct.master) {
-        return params.variables;
-    }
-
     var variables = params.variables || {};
+
     if (apiProduct.variationModel) {
-        collections.forEach(apiProduct.variationModel.productVariationAttributes, function (attribute) {
-            var allValues = apiProduct.variationModel.getAllValues(attribute);
-            if (allValues.length === 1) {
-                variables[attribute.ID] = {
-                    id: apiProduct.ID,
-                    value: allValues.get(0).ID
-                };
+        var variationModel = apiProduct.variationModel;
+
+        collections.forEach(variationModel.productVariationAttributes, function (attribute) {
+            var selectedValue = variationModel.getSelectedValue(attribute);
+            var allValues = variationModel.getAllValues(attribute);
+
+            // Only add if not already present
+            if (!variables[attribute.ID]) {
+                if (selectedValue) {
+                    // Use already selected value
+                    variables[attribute.ID] = {
+                        id: apiProduct.ID,
+                        value: selectedValue.ID
+                    };
+                } else if (allValues.length === 1) {
+                    // Auto-select if only one option
+                    variables[attribute.ID] = {
+                        id: apiProduct.ID,
+                        value: allValues.get(0).ID
+                    };
+                }
             }
         });
     }
 
-    return Object.keys(variables) ? variables : null;
+    return Object.keys(variables).length ? variables : null;
 }
 
 /**
