@@ -269,21 +269,6 @@
                 </button>
             </div>
         </div>
-
-        <div class="row">
-            <div class="col">
-                <a class="btn btn-outline-primary text-uppercase w-100 mb-2 mt-3" href="${URLUtils.url("Account-Show")}">
-                    <isprint value="${Resource.msg('label.crm.upgrade.later', 'account', null)}" encoding="on" />
-                </a>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col text-center">
-                <a href="${URLUtils.url("Account-Show", "doNotRemind", true)}" class="return-to-dashboard mt-2 d-inline-block">
-                    <isprint value="${Resource.msg('label.crm.upgrade.remind.never', 'account', null)}" encoding="on" />
-                </a>
-            </div>
-        </div>
     </isif>
 </form>
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
