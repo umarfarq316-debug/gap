@@ -958,7 +958,7 @@
     <service-credential service-credential-id="gaptech.applepay.decrypt.credentials">
         <url>https://stage.api.gap.com/apple_wallet_payments/v2/tokens</url>
         <user-id>testgap10@gmail.com</user-id>
-        <password encrypted="true" encryption-type="common.export">NyylXdSCoBCvIEJvJcsRlQE78xTAK0ezzW3H9V7IMWNx0hz2TGW5UgBgcN64p8T4</password>
+        <password encrypted="true" encryption-type="common.export"></password>
     </service-credential>
 
     <service-profile service-profile-id="gaptech.applepay.decrypt.profile">
