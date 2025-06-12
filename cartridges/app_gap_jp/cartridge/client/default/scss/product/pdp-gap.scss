@@ -1228,3 +1228,22 @@
         display: none;
     }
 }
+
+.PDP-page {
+    @include media-breakpoint-down(sm) {
+        .p-w-r .pr-snippet-stars-reco-inline .pr-snippet-read-and-write a {
+            font-size: 12px !important;
+            color: #404040 !important;
+            text-decoration: underline;
+        }
+        .pr-star-v4.pr-star-v4-0-filled {
+            display: none;
+        }
+        .pr-rating-stars.hide-class-stars .pr-star-v4.pr-star-v4-0-filled {
+            display: inline-block;
+        }
+        .product-details-block .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-read-and-write .pr-snippet-write-review-link.pr-underline {
+            text-decoration: underline !important;
+        }
+    }
+}
