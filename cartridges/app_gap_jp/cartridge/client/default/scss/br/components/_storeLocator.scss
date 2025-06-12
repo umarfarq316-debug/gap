@@ -96,14 +96,23 @@ div.store-detail-card.card-body {
 
             .get-direction {
                 color: $ivory;
-                font-weight: 600;
+                font-weight: 400;
                 border: solid rem-calc(0.1) $ivory;
-                border-radius: rem-calc(4);
+                border-radius: rem-calc(0);
 
                 &::after {
                     background-image: url($icon-map-no-fill-br);
                 }
             }
         }
+    }
+}
+
+.store-locator-page .store-locator-container .results-card .card-body {
+    margin-bottom: 0;
+}
+.row.d-flex.container.store-locator-page {
+    address {
+        margin-bottom: 0;
     }
 }
