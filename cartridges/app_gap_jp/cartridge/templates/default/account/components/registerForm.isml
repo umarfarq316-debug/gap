@@ -17,38 +17,8 @@
                 </span>
             </div>
             <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
-                <div class="crm-account-main">
-                    <iscontentasset aid="${brandHelper.getContentId('create-account-crm-prompt')}" />
-
-                    <div class="d-flex flex-row create-account-options">
-                        <div class="d-flex align-items-center custom-radio">
-                            <input type="radio" id="crm-login-link" data-id="membership-link" name="create-account" value="yes" />
-                            <label for="crm-login-link">
-                                <isprint value="${Resource.msg("label.account.crm.promp.yes", "account", null)}" encoding="off" />
-                            </label>
-                        </div>
-                        <div class="d-flex align-items-center custom-radio">
-                            <input type="radio" id="crm-create-account" data-id="membership-form" name="create-account"  value="no" />
-                            <label for="crm-create-account">
-                                <isprint value="${Resource.msg("label.account.crm.promp.no", "account", null)}" encoding="off" />
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div id="membership-link" class="create-account-container d-none">
-                    <div class="row">
-                        <div class="col">
-                            <a class="w-100 btn btn-save btn-block mt-4 btn-secondary crm-btn"
-                                rel="noopener" href="${pdict.integrationUrl}" target="_blank"
-                                >
-                                <isprint value="${Resource.msg('login.crm.member.account', 'account', null)}" encoding="on" />
-                                <isinlinesvg svg_src="icon-redirect-arrow" svg_width="14" />
-                            </a>
-                        </div>
-                    </div>
-                </div>
                 <div class="service-error"></div>
-                <div id="membership-form" class="create-account-container d-none">
+                <div id="membership-form" class="create-account-container">
                     <isinclude template="account/components/crmRegisterForm" />
                 </div>
             <iselse>
