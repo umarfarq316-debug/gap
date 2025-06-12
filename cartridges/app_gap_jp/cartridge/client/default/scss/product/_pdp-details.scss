@@ -147,11 +147,15 @@
                 border: 0;
                 border-bottom: solid rem-calc(1);
                 color: $white;
-                font-size: rem-calc(9);
+                font-size: rem-calc(12);
                 font-weight: 400;
                 padding: rem-calc(6 2 0);
                 text-decoration: none;
                 text-transform: uppercase;
+                @include media-breakpoint-down(sm) {
+                    font-size: rem-calc(9);
+                }
+                
             }
             
             .gap-carousel {
@@ -161,7 +165,7 @@
                     background: rgba(0, 37, 84, 0.8);
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
-                    right: rem-calc(14);
+                    right: rem-calc(8);
                     left: inherit;
                     padding: rem-calc(0 8 6);
                     position: absolute;
@@ -170,7 +174,6 @@
 
                     @include media-breakpoint-down(lg) {
                         bottom: rem-calc(16);
-                        right: rem-calc(8);
                     }
                 }
 
