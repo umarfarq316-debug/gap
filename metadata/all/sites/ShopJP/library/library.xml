@@ -10435,7 +10435,7 @@ CityName, XX 00000 USA&lt;br /&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div id="pixlee_container"&gt;&lt;/div&gt;&lt;script type="text/javascript"&gt;window.PixleeAsyncInit = function() {Pixlee.init({apiKey:'Ccj9ULReyJr51ojSnaYu'});Pixlee.addSimpleWidget({widgetId:2864917});};&lt;/script&gt;&lt;script src="https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js"&gt;&lt;/script&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div id="pixlee_container"&gt;&lt;/div&gt;&lt;script type="text/javascript"&gt;window.PixleeAsyncInit = function() {Pixlee.init({apiKey:''});Pixlee.addSimpleWidget({widgetId:2864917});};&lt;/script&gt;&lt;script src="https://assets.pxlecdn.com/assets/pixlee_widget_1_0_0.js"&gt;&lt;/script&gt;</custom-attribute>
         </custom-attributes>
     </content>
 
