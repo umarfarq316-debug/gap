@@ -1234,6 +1234,8 @@
             font-size: 12px !important;
             color: #404040 !important;
             text-decoration: underline;
+            position: relative;
+            top: -2px;
         }
         .pr-star-v4.pr-star-v4-0-filled {
             display: none;
@@ -1243,6 +1245,15 @@
         }
         .product-details-block .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-read-and-write .pr-snippet-write-review-link.pr-underline {
             text-decoration: underline !important;
+        }
+        .pr-snippet-read-and-write {
+            margin-left: 2px !important;
+            margin-top: 4px !important;
+        }
+    }
+    @include media-breakpoint-up(md) {
+        .review-section .ratings.pull-right {
+            margin-bottom: -20px !important;
         }
     }
 }
