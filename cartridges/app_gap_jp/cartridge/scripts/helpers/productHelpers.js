@@ -588,6 +588,10 @@ function normalizeSelectedAttributes(apiProduct, params) {
         var variationModel = apiProduct.variationModel;
 
         collections.forEach(variationModel.productVariationAttributes, function (attribute) {
+            // Skip if already defined
+            if (variables[attribute.ID]) {
+                return;
+            }
             var selectedValue = variationModel.getSelectedValue(attribute);
             var allValues = variationModel.getAllValues(attribute);
 
