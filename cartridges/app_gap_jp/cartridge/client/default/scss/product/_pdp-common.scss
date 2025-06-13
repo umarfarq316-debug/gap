@@ -393,6 +393,7 @@
         font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.18px;
+        line-height: 13.5px;
         @include media-breakpoint-down(sm) {
             font-size: 9px;
         }
