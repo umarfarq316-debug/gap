@@ -14,52 +14,54 @@
     </isscript>
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
-    <div class="row d-flex container store-locator-page ${pdict.showSingleStore ? 'single-page' : ''}">
-      <isif condition="${pdict.showSingleStore}">
-            <nav aria-label="breadcrumb" class="breadcrumb-wrapper">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item">
-                        <a href="${URLUtils.url('Home-Show')}">
-                            <isprint value="${Resource.msg('breadcrumb.home', 'breadcrumbs', null)}" />
-                        </a>
-                    </li>
-                    <li class="breadcrumb-item">
-                        <a href="${URLUtils.url('Stores-Find')}">
-                            <isprint value="${Resource.msg('find.store.locator', 'storeLocator', null)}" />
-                        </a>
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                        <isprint value="${pdict.stores.stores[0].name}" />
-                    </li>
-                </ol>
-            </nav>
-            <div class="store-name">${pdict.stores.stores[0].name}</div>
-        </isif>
-        <div class="col-7 store-locator-container-left">
-            <isif condition="${!pdict.showSingleStore}">
-                <h1 class="store-locator-title">
-                    <isprint value="${Resource.msg('find.store.locator','storeLocator',null)}" encoding="off" />
-                </h1>
+    <div class="container store-locator-page ${pdict.showSingleStore ? 'single-page' : ''}">
+        <div class="row d-flex inner-layout">
+            <isif condition="${pdict.showSingleStore}">
+                <nav aria-label="breadcrumb" class="breadcrumb-wrapper">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="${URLUtils.url('Home-Show')}">
+                                <isprint value="${Resource.msg('breadcrumb.home', 'breadcrumbs', null)}" />
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="${URLUtils.url('Stores-Find')}">
+                                <isprint value="${Resource.msg('find.store.locator', 'storeLocator', null)}" />
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            <isprint value="${pdict.stores.stores[0].name}" />
+                        </li>
+                    </ol>
+                </nav>
+                <div class="store-name">${pdict.stores.stores[0].name}</div>
             </isif>
+            <div class="col-7 store-locator-container-left">
+                <isif condition="${!pdict.showSingleStore}">
+                    <h1 class="store-locator-title">
+                        <isprint value="${Resource.msg('find.store.locator','storeLocator',null)}" encoding="off" />
+                    </h1>
+                </isif>
 
-            <div class="jumbotron map-canvas ${pdict.showSingleStore ? 'standalone' : ''}" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
-                <div class="container">
-                    <div class="row">
-                        <p class="store-locator-no-apiKey alert alert-danger d-none">
-                            <isprint value="${Resource.msg('error.no.api.key','storeLocator',null)}" encoding="off" />
-                        </p>
+                <div class="jumbotron map-canvas ${pdict.showSingleStore ? 'standalone' : ''}" data-has-google-api="${pdict.stores.googleMapsApi ? true : false}" data-locations="${pdict.stores.locations}" data-error-message ="${Resource.msg('error.general','storeLocator',null)}">
+                    <div class="container">
+                        <div class="row">
+                            <p class="store-locator-no-apiKey alert alert-danger d-none">
+                                <isprint value="${Resource.msg('error.no.api.key','storeLocator',null)}" encoding="off" />
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-5 store-locator-container-right">
-            <isinclude template="storeLocator/storeLocatorNoDecorator" />
-        </div>
-        <isif condition="${pdict.showSingleStore}"> 
-            <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
-                <isinclude template="gaiax/gaiax"/>
+            <div class="col-5 store-locator-container-right">
+                <isinclude template="storeLocator/storeLocatorNoDecorator" />
+            </div>
+            <isif condition="${pdict.showSingleStore}"> 
+                <isif condition="${gaiaxConfiguration && gaiaxConfiguration.enable}">
+                    <isinclude template="gaiax/gaiax"/>
+                </isif>
             </isif>
-        </isif>
+        </div>
     </div>
 </isdecorate>
