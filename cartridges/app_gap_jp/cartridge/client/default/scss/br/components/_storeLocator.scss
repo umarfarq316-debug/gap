@@ -109,10 +109,18 @@ div.store-detail-card.card-body {
 }
 
 .store-locator-page .store-locator-container .results-card .card-body {
-    margin-bottom: 0;
+    margin-bottom: 8px;
 }
 .row.d-flex.container.store-locator-page {
     address {
         margin-bottom: 0;
+    }
+}
+.single-page .breadcrumb-item a {
+    color: #666666;
+}
+.store-locator-page {
+    .fa.fa-phone {
+        display: none;
     }
 }
