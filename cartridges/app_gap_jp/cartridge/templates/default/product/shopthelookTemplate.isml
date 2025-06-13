@@ -26,7 +26,7 @@
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                         <div class="soldout-plp sldout">
                                             <p class="main-text">SOLD OUT</p>
-                                            <p class="sub-text">このカラーは売り切れました</p>
+                                            <p class="sub-text">${Resource.msg('label.soldout.promtmsg', 'forms', null)}</p>
                                         </div>
                                     </div>
                                 </isif>
