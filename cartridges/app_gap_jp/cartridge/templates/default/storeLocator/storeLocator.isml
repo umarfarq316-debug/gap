@@ -14,8 +14,7 @@
     </isscript>
     <isinclude template="/components/modules" sf-toolkit="off" />
     <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
-    <div class="container store-locator-page ${pdict.showSingleStore ? 'single-page' : ''}">
-        <div class="row d-flex inner-layout">
+    <div class="row d-flex container store-locator-page ${pdict.showSingleStore ? 'single-page' : ''}">
             <isif condition="${pdict.showSingleStore}">
                 <nav aria-label="breadcrumb" class="breadcrumb-wrapper">
                     <ol class="breadcrumb">
@@ -62,6 +61,5 @@
                     <isinclude template="gaiax/gaiax"/>
                 </isif>
             </isif>
-        </div>
     </div>
 </isdecorate>

@@ -613,6 +613,17 @@
     word-break: keep-all;
     position: relative;
 }
-.container.store-locator-page {
-    padding-left: 48px;
+.single-page {
+    .products-title {
+        width: 108px !important;
+
+        @include media-breakpoint-down(sm) {
+            width: 130px !important;
+        }
+    }
+}
+.container.store-locator-page.single-page {
+    @include media-breakpoint-up(md) {
+        padding: 0 40px;
+    }
 }
