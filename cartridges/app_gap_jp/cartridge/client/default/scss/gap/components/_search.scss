@@ -1714,4 +1714,12 @@ button.js-attribute-selector.longTextJS {
 .footer-company-info.footer-wrapper {
     border: none !important;
 }
-
+#shopLookModal {
+    .js-attribute-selector.unselectable:disabled {
+        width: auto !important;
+    }
+    .attr-error-message.color {
+        margin-bottom: 16px;
+        margin-top: -16px;
+    }
+}
