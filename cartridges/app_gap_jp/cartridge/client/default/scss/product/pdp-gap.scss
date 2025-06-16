@@ -843,7 +843,7 @@
     }
     .product-name {
         @include media-breakpoint-down(md) {
-            margin-top: 8px;
+            margin-top: 0;
             padding-bottom: 8px !important;
         }
 
@@ -1225,6 +1225,20 @@
 .PDP-page {
     .product-carousel.recommendations.recently-viewed .color-swatches.plp-swatches-slider .swatch-item {
         display: none;
+    }
+    .color-block .attribute {
+        margin-top: 0;
+    }
+    div.availability{
+        margin-top: 8px;
+    }
+}
+.vs-placeholder-inpage  {
+    .inpage-wrapper {
+        padding: 0;
+    }
+    .inpage-footer-wrapper .logo-section[data-v-b992a26c] {
+        padding-bottom: 0;
     }
 }
 
