@@ -278,6 +278,9 @@
 
         .attribute {
             margin-top: rem-calc(12);
+            @include  media-breakpoint-down(md) {
+                margin-top: 0;
+            }
         }
     }
 
