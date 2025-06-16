@@ -88,23 +88,18 @@ function fillModalElement(selectedValueUrl, dataIDs) {
                 $(".gap-carousel").addClass("col-md-12 one-style").removeClass("col-md-9");
             }
             var mlinkCode = $("#shopLookModal .mlink-code").text();
-            var $viewDetailsLink = $("#shopLookModal .view-fullDetails-link");
-            if ($viewDetailsLink.length > 0) {
-                var originalUrl = $viewDetailsLink.attr("href");
-            }
+            var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
             var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
 
             // Check if the URL already has query parameters
-            if ((originalUrl)) {
-                if (originalUrl.indexOf("?") === -1) {
+            if (originalUrl.indexOf('?') === -1) {
                 // No query parameters, so add the mlink parameter
-                    originalUrl += "?" + mlinkParam;
-                } else {
-                    // Query parameters exist, so append the mlink parameter
-                    originalUrl += "&" + mlinkParam;
-                }
-                $viewDetailsLink.attr("href", originalUrl);
+                originalUrl += '?' + mlinkParam;
+            } else {
+                // Query parameters exist, so append the mlink parameter
+                originalUrl += '&' + mlinkParam;
             }
+            $("#shopLookModal .view-fullDetails-link").attr('href', originalUrl);
             $.spinner().stop();
         },
         error: function () {
