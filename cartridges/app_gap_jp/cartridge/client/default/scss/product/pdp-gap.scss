@@ -1271,3 +1271,19 @@
         }
     }
 }
+
+
+.PDP-page .pdp-carousels .thumbnails .slick-list {
+    @include media-breakpoint-down(sm) {
+        overflow: hidden;
+        margin-right: 16px;
+        padding-right: 0 !important;
+    }
+}
+
+.pdp-carousels .thumbnails ol:after {
+    @include media-breakpoint-down(sm) {
+        content: "";
+        background: transparent;
+    }
+}
