@@ -49,7 +49,7 @@ function getAllAttrValues(
             description: value.description,
             displayValue: value.displayValue,
             value: value.value,
-            selected: false,
+            selected: isSelected,
             selectable: variationModel.hasOrderableVariants(attr, value)
         };
 

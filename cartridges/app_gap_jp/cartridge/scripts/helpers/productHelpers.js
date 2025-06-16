@@ -189,25 +189,6 @@ base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
     return breadcrumbs;
 };
 
-base.getShopTheLookOrderableStatus = function (productID) {
-    var flag = true;
-    var ProductMgr = require("dw/catalog/ProductMgr");
-    var ProductAvailabilityModel = require("dw/catalog/ProductAvailabilityModel");
-
-    var product = ProductMgr.getProduct(productID);
-    if (!product) {
-        return false;
-    }
-    var productMaster = product.master ? product : product.getVariationModel().getMaster();
-    var availabilityStatus = productMaster ? productMaster.availabilityModel.availabilityStatus : product.availabilityModel.availabilityStatus;
-
-    if (availabilityStatus && availabilityStatus == ProductAvailabilityModel.AVAILABILITY_STATUS_NOT_AVAILABLE) {
-        flag = true;
-    }
-
-    return flag;
-};
-
 base.getOrderableStatus = function (productID) {
     var flag = true;
     var ProductMgr = require("dw/catalog/ProductMgr");

@@ -378,6 +378,9 @@
     .attr-error-message {
         color: $dark-red;
         font-size: rem-calc(14);
+        &.color {
+            display: none !important;
+        }
     }  
 }
 
