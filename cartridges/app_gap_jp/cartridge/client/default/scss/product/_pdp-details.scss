@@ -453,7 +453,7 @@
             display: flex;
             align-items: center;
             gap: rem-calc(9);
-            margin-top: rem-calc(2);
+            margin-top: 0;
 
             &::before {
                 content: "";
