@@ -719,11 +719,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     errorMessages = true;
                     $(".attr-error-message.size").hide();
                 }
-
-                if (selectedColor == 1) {  
-                    errorMessages = true;
-                    $(".attr-error-message.color").hide();
-                }
                 
                 if ($("#maincontent .size2-block").is(':visible')) {
                     if ($("#maincontent .size2-block").find("button").length > 1) {
@@ -1306,16 +1301,6 @@ module.exports = {
                     }
                     $productContainer.find(".size2-block .attr-error-message").show();
                     errorMessages.push('1');
-                }
-            }
-
-            if ($productContainer.find(".color-block").length) {
-                if (!selectedColor == 1) {
-                    if (!$("#quickViewModal").is(":visible")) {
-                        $("html,body").animate({scrollTop: $(".attributes").offset().top}, 'slow');
-                    }
-                    $productContainer.find(".color-block .attr-error-message").show();
-                    errorMessages.push("2");
                 }
             }
 
