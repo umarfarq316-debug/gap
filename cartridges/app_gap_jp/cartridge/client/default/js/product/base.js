@@ -57,13 +57,11 @@ function checkUnselectableButtons() {
             $(".showerrorbtn").removeClass("d-none");
             $(".quantity-cart-wrap").addClass("d-none");
             $(".view-prod-details").addClass("d-none");
-            $(".js-carousel-init .item").addClass("OOS");
         } else {
             $(".showerrorbtn").addClass("d-none");
             $(".nonooserrormsg").addClass("d-none");
             $(".quantity-cart-wrap").removeClass("d-none");
             $(".view-prod-details").removeClass("d-none");
-            $(".js-carousel-init .item").removeClass("OOS");
         }
     });
 }
@@ -432,7 +430,7 @@ function createCarousel(imgs, $productContainer) {
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
     if($productContainer.hasClass("js-shoplook-popup")) {
-        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /><div class=\" soldout-plp  \">SOLD OUT</div></div>");
+        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
     } else {
         if (($(".PDP-page").length > 0) || $(".search-results").length > 0) {
             for (var i = 0; i < imgs.length; i++) {
