@@ -419,7 +419,11 @@
     }
 }
 .store-detail-card.card-body .store-details .store-name {
-    width: 80%;
+    width: 85%;
+
+    @include media-breakpoint-up(lg) {
+        width: 88%;
+    }
 }
 .single-page {
     .store-locator-container-left, .map-canvas, .store-locator-container-right {
@@ -609,6 +613,7 @@
 }
 .store-detail-card.card-body .store-details .distance .distance-icon {
     top: 0;
+    padding-left: 8px;
 }
 .store-detail-card.card-body .store-details {
     word-break: keep-all;
