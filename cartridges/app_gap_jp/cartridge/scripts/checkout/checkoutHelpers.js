@@ -836,6 +836,48 @@ function setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, 
     }
 }
 
+/**
+* handle 3ds post auth response
+ */
+function threedsHandlePayment(postAuthCustomizations, order) {
+    var StringUtils = require("dw/util/StringUtils");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    try {
+        var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
+        var paymentResCode = postAuthCustomizations.paymentResponse.rescode;
+        Transaction.wrap(function () {
+            order.custom.paymentData = postAuthRes.payment_data;
+        });
+        var dataObj;
+        var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+        fingerprintres = JSON.parse(fingerprintres);
+        if (paymentResCode == "IdentifyShopper") {
+            dataObj = { 
+                threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                threeDSMethodNotificationURL : preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo,
+                threeDSMethodUrl: fingerprintres.threeDSMethodUrl
+            };
+        } else if (paymentResCode == "ChallengeShopper") {
+            dataObj = { 
+                threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                acsTransID: fingerprintres.acsTransID,
+                messageVersion: fingerprintres.messageVersion,	
+                challengeWindowSize : Enums.ThreeDSConstants.challengeWindowSize,
+                messageType : Enums.ThreeDSConstants.messageType
+            };
+        }
+        var stringifiedDataObject = JSON.stringify(dataObj);
+        var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+        encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+        return {
+            fingerprintres: fingerprintres,
+            encodedJSON: encodedJSON,
+        };
+    } catch (error) {
+        ThreeDSLogger.error(error.message + " : " + error.stack);
+    }
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -849,5 +891,6 @@ module.exports = Object.assign(module.superModule, {
     handlePayments: handlePayments,
     getFMOrderData: getFMOrderData,
     handle3dsPayment: handle3dsPayment,
-    handleIdentifyResponse: handleIdentifyResponse
+    handleIdentifyResponse: handleIdentifyResponse,
+    threedsHandlePayment: threedsHandlePayment
 });
