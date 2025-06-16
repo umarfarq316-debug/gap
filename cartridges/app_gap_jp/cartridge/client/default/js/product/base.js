@@ -694,6 +694,11 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     updateColorSwatches(colorDetails, $productContainer);
                     var quickViewColorDetails = data.product.selectedColor.displayValue;
                     updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
+                    if (data.shopTheLook) {
+                        var colorText = `<span class="selected-color">${colorDetails}</span>`;
+                        $("#shopLookModal .attributes .selected-color").remove();
+                        $("#shopLookModal .selected-color-name").append(colorText);
+                    }
                 }
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
