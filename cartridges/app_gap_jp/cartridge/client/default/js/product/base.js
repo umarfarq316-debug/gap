@@ -674,11 +674,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     updateColorSwatches(colorDetails, $productContainer);
                     var quickViewColorDetails = data.product.selectedColor.displayValue;
                     updateQuickViewColorSwatches(quickViewColorDetails, $productContainer);
-                    if (data.shopTheLook) {
-                        var colorText = `<span class="selected-color">${colorDetails}</span>`;
-                        $("#shopLookModal .attributes .selected-color").remove();
-                        $("#shopLookModal .selected-color-name").append(colorText);
-                    }
                 }
                 $("body").trigger("product:afterAttributeSelect",
                     { data: data, container: $productContainer });
@@ -773,7 +768,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 }
                                 checkSelectedQuickView();
                                 checkSelectedPDP( );
-                                updateCTAForComingSoonPDP(data, $productContainer);
                             }
                         } ,1500);
                     }
@@ -797,6 +791,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
 
                 checkSelectedQuickView();
                 checkSelectedPDP();
+                updateCTAForComingSoonPDP(data, $productContainer);
             },
             error: function () {
                 $.spinner().stop();
