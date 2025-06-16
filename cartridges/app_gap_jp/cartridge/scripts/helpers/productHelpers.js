@@ -66,17 +66,6 @@ base.getCarouselObject = function (req) {
     return carouselObjectList;
 };
 
-base.getResources = function getResources() {
-    var Resource = require("dw/web/Resource");
-
-    return {
-        info_selectforstock: Resource.msg("info.selectforstock", "product",
-            "Select Styles for Availability"),
-        assistiveSelectedText: Resource.msg("msg.assistive.selected.text", "common", null),
-        shopTheLookViewProductDetailsLinkText: Resource.msg("shoplook.popup.viewdetails", "product", null),
-    };
-};
-
 base.getShopTheLookImages = function (pid) {
     var ProductFactory = require("*/cartridge/scripts/factories/shopLookImage"); 
     var params = {};
@@ -187,25 +176,6 @@ base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
     });
 
     return breadcrumbs;
-};
-
-base.getShopTheLookOrderableStatus = function (productID) {
-    var flag = true;
-    var ProductMgr = require("dw/catalog/ProductMgr");
-    var ProductAvailabilityModel = require("dw/catalog/ProductAvailabilityModel");
-
-    var product = ProductMgr.getProduct(productID);
-    if (!product) {
-        return false;
-    }
-    var productMaster = product.master ? product : product.getVariationModel().getMaster();
-    var availabilityStatus = productMaster ? productMaster.availabilityModel.availabilityStatus : product.availabilityModel.availabilityStatus;
-
-    if (availabilityStatus && availabilityStatus == ProductAvailabilityModel.AVAILABILITY_STATUS_NOT_AVAILABLE) {
-        flag = true;
-    }
-
-    return flag;
 };
 
 base.getOrderableStatus = function (productID) {

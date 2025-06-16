@@ -1128,9 +1128,9 @@ button.js-attribute-selector.longTextJS {
             padding-right: 0;
         }
     }
-    .product-details-block{
-        @include media-breakpoint-up(md) { 
-            padding-left: 10px !important;
+    .js-carousel-init .prod-image.carousel-item img {
+        @include media-breakpoint-up(md) {
+            max-width: 365px !important;
         }
     }
     .add-to-cart {
@@ -1219,32 +1219,6 @@ button.js-attribute-selector.longTextJS {
     .product-detail .attributes {
         box-shadow: none !important;
         margin-top: 0px;
-    }
-    #shopLookModal .soldout-plp {
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
-        background: rgba(43, 43, 43, 0.533);
-        color: #fff;
-        display: none;
-        font-weight: 700;
-        height: 100%;
-        justify-content: center;
-        left: 0;
-        position: absolute;
-        top: 0;
-        width: 100%;
-    }
-    #shopLookModal .prod-image.carousel-item.OOS .soldout-plp {
-        display: -webkit-box;
-        display: -ms-flexbox;
-        display: flex;
-    }
-    .shoplook-thumbnail-slider.arrows-visible .carousel-indicators::after {
-        bottom: 7px;
-        content: "";
     }
 }
 
@@ -1606,120 +1580,3 @@ button.js-attribute-selector.longTextJS {
     padding: 0 !important;
 }
 
-#shopLookModal {
-    .soldout-plp {
-        -webkit-box-pack: center;
-        -ms-flex-pack: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
-        background: rgba(43, 43, 43, .533);
-        color: #fff;
-        display: none;
-        font-weight: 700;
-        height: 100%;
-        justify-content: center;
-        left: 0;
-        position: absolute;
-        top: 0;
-        width: 100%;
-    }
-    .shoplook-mainslider .OOS {
-        .main-text {
-            font-size: 28px !important;
-            font-style: normal;
-            font-weight: 500;
-            line-height: 40px !important;
-        }
-        .sub-text {
-            font-size: 16px !important;
-            font-style: normal !important;
-            font-weight: 400 !important;
-            line-height: 22px !important;
-        }
-    }
-    .OOS .soldout-plp.sldout {
-        display: block !important;
-    }
-    .sldout p {
-        top: 45%;
-        transform: translateY(-50%);
-        position: relative;
-        text-align: center;
-        margin-bottom: 0;
-    }
-    .soldout-plp {
-        font-size: 12px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 20px;
-    }
-    .prod-image.carousel-item.OOS {
-        position: relative;
-        cursor: auto;
-    }
-    .img-wrap {
-        position: relative;
-    }
-    .item.OOS {
-        position: relative;
-    }
-    .OOS .soldout-plp {
-        display: flex;
-    }
-    .prod-image.carousel-item.OOS {
-        .soldout-plp {
-            display: flex;
-        }
-    }
-    .errorbtnOOS {
-        width: 100%;
-        height: 45px;
-        margin: 0;
-        background: #002554;
-        padding: 10px;
-        color: white;
-    }
-    .nonooserrormsg {
-        color: #d00000;
-        font-size: 1.4rem;
-    }
-    .showerrorbtn .errorbtnOOS {
-        background: rgba(0, 37, 84, 0.40);
-        border: none;
-        min-height: 48px;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px;
-        pointer-events: none;
-    }
-    .showerrorbtn {
-        pointer-events: none;
-    }
-}
-
-.footer-company-info {
-    border-top: 0.1rem solid #c5c7d0 !important;
-}
-.footer-company-info.footer-wrapper {
-    border: none !important;
-}
-.footer-brand-switcher {
-    padding: 0 !important;
-}
-.footer-wrapper .brand-switcher {
-    padding: 3.2rem 0;
-}
-.footer-company-info.footer-wrapper {
-    border: none !important;
-}
-#shopLookModal {
-    .js-attribute-selector.unselectable:disabled {
-        width: auto !important;
-    }
-    .attr-error-message.color {
-        margin-bottom: 16px;
-        margin-top: -16px;
-    }
-}
