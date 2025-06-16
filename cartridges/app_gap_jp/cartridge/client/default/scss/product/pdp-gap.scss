@@ -1244,6 +1244,9 @@
 
 .PDP-page {
     @include media-breakpoint-down(sm) {
+        .product-detail .review-section {
+            margin-top: -5px;
+        }
         .p-w-r .pr-snippet-stars-reco-inline .pr-snippet-read-and-write a {
             font-size: 12px !important;
             color: #404040 !important;
@@ -1262,7 +1265,22 @@
         }
         .pr-snippet-read-and-write {
             margin-left: 2px !important;
-            margin-top: 4px !important;
+            margin-top: 6px !important;
+        }
+        .pr-snippet-stars-reco-stars {
+            line-height: 32px;
+        }
+        .pr-snippet-review-count {
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 16px;
+            text-decoration-line: underline;
+            text-decoration-style: solid;
+            text-decoration-skip-ink: none;
+            text-decoration-thickness: auto;
+            text-underline-offset: auto;
+            text-underline-position: from-font;
         }
     }
     @include media-breakpoint-up(md) {
