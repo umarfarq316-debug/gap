@@ -457,6 +457,7 @@
     }
     .store-location, .store-phone p, .store-hours-title, .products-title, .emptysection {
         width: 80px;
+        min-width: 80px;
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
@@ -613,17 +614,23 @@
     word-break: keep-all;
     position: relative;
 }
-.single-page {
-    .products-title {
-        width: 108px !important;
 
-        @include media-breakpoint-down(sm) {
-            width: 130px !important;
-        }
-    }
-}
 .container.store-locator-page.single-page {
     @include media-breakpoint-up(md) {
         padding: 0 40px;
+    }
+}
+
+.container.store-locator-page.single-page {
+    @media only screen and (max-width: 991px) {
+        padding: 0 16px !important;
+    }
+
+    @media (min-width: 992px) and (max-width: 1274px) { 
+        padding: 0 30px !important;
+    }
+
+    @media only screen and (min-width: 1275px) {
+        padding: 0 !important;
     }
 }
