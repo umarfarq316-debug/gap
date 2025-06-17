@@ -311,3 +311,9 @@
         line-height: 11px;
     }
 }
+
+.plp-category.PCS  ,  .plp-category.OOS {  
+    .overlay-badge {
+        display: none;
+    }
+}
