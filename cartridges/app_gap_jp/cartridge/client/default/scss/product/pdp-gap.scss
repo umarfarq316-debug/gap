@@ -982,6 +982,9 @@
 .product-details-section {
     .size2-block .attribute {
         margin-top: 16px !important;
+        @include media-breakpoint-down(sm) { 
+            margin-top: 0 !important;
+        }
     }
     .product-details-block .availability-message-container {
         padding-bottom: 16px !important;
