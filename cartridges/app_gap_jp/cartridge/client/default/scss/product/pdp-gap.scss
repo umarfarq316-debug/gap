@@ -1235,7 +1235,8 @@
             color: #404040 !important;
             text-decoration: underline;
             position: relative;
-            top: -2px;
+            top: -2px; 
+            font-family: $font-helvetica-neue;
         }
         .pr-star-v4.pr-star-v4-0-filled {
             display: none;
@@ -1279,12 +1280,5 @@
         overflow: hidden;
         margin-right: 16px;
         padding-right: 0 !important;
-    }
-}
-
-.pdp-carousels .thumbnails ol:after {
-    @include media-breakpoint-down(sm) {
-        content: "";
-        background: transparent;
     }
 }
