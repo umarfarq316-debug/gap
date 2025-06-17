@@ -610,6 +610,7 @@
 
         @include media-breakpoint-down(md) {
             font-size: 14px;
+            margin: 0 0 8px 0px;
         }
 
         &::before {
@@ -1212,7 +1213,7 @@
         margin-top: 0;
     }
     div.availability{
-        margin-top: 8px;
+        margin-top: 0;
     }
 }
 .vs-placeholder-inpage  {
