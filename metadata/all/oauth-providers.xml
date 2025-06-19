@@ -2,8 +2,8 @@
 <oauth-providers xmlns="http://www.demandware.com/xml/impex/oauthprovider/2013-07-16">
     <oauth-provider provider-id="GapRegUserAuthentication">
         <description>GAP Registered User OAuth Provider</description>
-        <client-id>Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</client-id>
-        <client-secret>v67iXH0vYAzYPkCK</client-secret>
+        <client-id></client-id>
+        <client-secret></client-secret>
         <scopes>openid profile</scopes>
         <authorization-url>https://stage.api.gap.co.jp/commerce/credentials/authorize</authorization-url>
         <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>
@@ -14,8 +14,8 @@
 
     <oauth-provider provider-id="GapGuestAuthentication">
         <description>GAP Guest User OAuth Provider</description>
-        <client-id>zUBiacwqmrC85YwcLyzD55syBxOK9AcO</client-id>
-        <client-secret>RAFowAAT8R5OdJYN</client-secret>
+        <client-id></client-id>
+        <client-secret></client-secret>
         <scopes>openid profile</scopes>
         <authorization-url>https://stage.api.gap.co.jp/commerce/credentials/authorize</authorization-url>
         <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>
@@ -26,8 +26,8 @@
 
     <oauth-provider provider-id="GapAnonymousAuthentication">
         <description>GAP Anonymous User OAuth Provider</description>
-        <client-id>D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</client-id>
-        <client-secret>Y4EOGiACM6oD9wPN</client-secret>
+        <client-id></client-id>
+        <client-secret></client-secret>
         <scopes>openid profile</scopes>
         <authorization-url>https://stage.api.gap.co.jp/commerce/credentials/authorize</authorization-url>
         <token-url>https://stage.api.gap.com/commerce/credentials/token</token-url>

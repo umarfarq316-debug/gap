@@ -3,7 +3,6 @@
 var base = module.superModule;
 
 var StoreModel = require("*/cartridge/models/store");
-var Site = require("dw/system/Site");
 var storeHelpers = require("*/cartridge/scripts/helpers/storeHelpers");
 var brandHelper = require("*/cartridge/scripts/helpers/brand");
 
@@ -57,7 +56,7 @@ function createGeoLocationObject(storesObject) {
 module.exports = function stores(storesResultsObject, searchKey, searchRadius, actionUrl, apiKey, distanceFromSearch) {
     base.call(this, storesResultsObject, searchKey, searchRadius, actionUrl, apiKey);
     this.stores = createStoresObject(storesResultsObject, distanceFromSearch);
-    this.radius = Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius")  ? Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius") : 10;
+    this.radius = searchRadius;
     this.storesResultsHtml = this.stores ? storeHelpers.createStoresResultsHtml(this.stores) : null;
     this.locations = JSON.stringify(createGeoLocationObject(storesResultsObject));
 };

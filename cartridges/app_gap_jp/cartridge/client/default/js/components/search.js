@@ -626,7 +626,13 @@ function updateTileData(response, self) {
     }
     var marketingFlags = "";
     if (Array.isArray(response.product.marketingFlags)) {
-        $.each(response.product.marketingFlags.slice(0, 3), function (index, flag) {
+        var filteredFlags = response.product.marketingFlags.filter(function (flag) {
+            return flag.position != 10; // Ensure it's not position 10
+        }).slice(0, 3); // Take the first 3 valid flags
+
+        var marketingFlags = ""; // Initialize variable to store flags HTML
+
+        $.each(filteredFlags, function (index, flag) {
             var flagHTML = "<span class='marketing-flag";
             if (!response.isGAPBrand) {
                 flagHTML += " flag-no-borders";

@@ -157,6 +157,16 @@ function getQuantitySelected($el) {
     return getQuantitySelector($el).val();
 }
 
+function checkInventoryClass() {
+    $(".swatches__color").each(function () {
+        if ($(this).find(".swatch-circle.selected").length > 0) {
+            $(this).addClass("has-selected");
+        } else {
+            $(this).removeClass("has-selected"); // Optional: remove if not selected
+        }
+    });
+}
+
 /**
  * Process the attribute values for an attribute that has image swatches
  *
@@ -219,6 +229,7 @@ function processSwatchValues(attr, $productContainer, msgs, shopTheLook) {
             $attrValue.removeClass("selectable");
             $attrValue.addClass("unselectable");
         }
+        checkInventoryClass();
     });
 }
 checkSelectedQuickView();
@@ -388,6 +399,7 @@ function createCarousel(imgs, $productContainer) {
     var brCarousel = $productContainer.find(".br-carousel");
     var $fmContainer = gapCarousel.find(".fm-container").clone();
     var $fmContainerBr = brCarousel.find(".fm-container").clone();
+    var $overlayBadge = gapCarousel.find(".overlay-badge").clone();
 
     var thumbImgSize = "?q=h&w=105";
     var mainImgSize = "?q=h&w=655";
@@ -423,6 +435,7 @@ function createCarousel(imgs, $productContainer) {
     }
 
     gapCarousel.append($fmContainer);
+    gapCarousel.append($overlayBadge);
     brCarousel.find(".product-image").first().append($fmContainerBr);
 
     var findMinecontent = $("#findmine-app-container section [class^='sc-']");
@@ -755,7 +768,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                                 }
                                 checkSelectedQuickView();
                                 checkSelectedPDP( );
-                                 
                             }
                         } ,1500);
                     }
@@ -1141,7 +1153,7 @@ module.exports = {
             }
         });
 
-        setInterval(function () {
+        $(document).ready(function () {
             if ($(".selected-refinement").length > 0) {
                 $(".search-applied-container").addClass("callinout");
             } else {
@@ -1154,13 +1166,15 @@ module.exports = {
                 $(".search-applied-container").removeClass("searhcheck");
             }
 
-            var headingText = $(".marketing-heading").html().trim().replace(/\s+/g, "");
+            var headingElement = $(".marketing-heading");
+            var headingHtml = headingElement.length > 0 ? headingElement.html() : "";
+            var headingText = headingHtml ? headingHtml.trim().replace(/\s+/g, "") : "";
             if (headingText.length === 0) {
                 $(".search-results > .row").addClass("marketingzero"); 
             } else {
                 $(".search-results > .row").removeClass("marketingzero");
             }
-        }, 500); // Runs every 500ms
+        });
 
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop

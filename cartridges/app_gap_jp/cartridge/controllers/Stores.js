@@ -46,6 +46,14 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
     var stores = storeHelpers.getStores(radius, postalCode, lat, long, req.geolocation, showMap, null, storeID);
     if (empty(stores)) {
         res.redirect(URLUtils.url("Stores-Find"));
+    } else if (storeID) {
+        var viewData = {
+            stores: stores,
+            horizontalView: horizontalView,
+            isForm: isForm,
+            showMap: showMap,
+            showSingleStore: true
+        };
     } else {
         var viewData = {
             stores: stores,
@@ -53,9 +61,8 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
             isForm: isForm,
             showMap: showMap
         };
-
-        res.render('storeLocator/storeLocator', viewData);
-    }
+     }
+    res.render('storeLocator/storeLocator', viewData);
     next();
 });
 

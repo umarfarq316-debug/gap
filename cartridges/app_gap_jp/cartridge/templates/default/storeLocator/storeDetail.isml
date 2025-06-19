@@ -1,0 +1,80 @@
+<div class="store-details" data-store-id="${store.ID}">
+    <address>
+        <div class="d-flex">
+            <p class="store-location">
+                <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
+            </p>
+            <p class="store-postal-code">
+                <isprint value="${Resource.msgf("zip.code.official.sign","checkout",null,store.postalCode)}" />
+            </p>
+        </div>
+        <div class="d-flex">
+            <div class="emptysection"></div>
+            <p class="store-address-details">
+                <isif condition="${store.prefecture}">
+                    <isprint value="${store.prefecture}" />
+                </isif>
+                <isif condition="${store.city}">
+                    <isprint value="${store.city}" />
+                </isif>
+                <isprint value="${store.address1}" />
+                <isif condition="${store.address2}">
+                    <isprint value="${store.address2}" />
+                </isif>
+            </p>
+        </div>
+        <isif condition="${!empty(store.phone)}">
+            <div class="store-phone d-flex">
+                <p>
+                    <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
+                </p>
+                <i class="fa fa-phone d-none" aria-hidden="true"></i>
+                <isloop items="${store.phone}" var="phoneNumber" status="loopstatus">
+                    <a class="store-phone-number" href="tel:${phoneNumber.includes("(") ? phoneNumber.split("(")[0] : phoneNumber}">
+                        <isprint value="${phoneNumber}" encoding="on" />
+                    </a>
+                </isloop>
+            </div>
+        </isif>
+
+        <div class="store-hours d-flex">
+            <isif condition="${store.storeHours}">
+                <p class="store-hours-title">
+                    <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
+                </p>
+                <isset name="collapseID" value="${store.name.replace(/ /gi, "").toLowerCase()}" scope="page" />
+                <div class="today-business-hours">
+                    <a class="today-hours collapsed" data-bs-toggle="collapse" href="${'#' + collapseID}" role="button" aria-expanded="false" aria-controls="${collapseID}">
+                        <span class="today-business-hours-title">
+                            <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
+                        </span>
+                        <span class="today-business-hours-time"></span>
+                    </a>
+                     <div class="collapse" id="${collapseID}">
+                        <isprint value="${store.storeHours}" encoding="off"/>
+                    </div>
+                </div>
+            </isif>
+        </div>
+        <div class="products d-flex">
+            <p class="products-title">
+                <isprint value="${Resource.msg("store.details.products","storeLocator",null)}" encoding="on" />
+            </p>
+            <p class="products-details">
+                <isloop items="${store.productTypes}" var="productType" status="loopstatus">
+                    <isif condition="${loopstatus.last}">
+                        <isprint value="${productType}" encoding="on" />
+                    <iselse/>
+                        <isprint value="${productType + Resource.msg("japanese.comma", "common", null)}" encoding="on" />
+                    </isif>
+                </isloop>
+            </p>
+        </div>
+
+        <div class="store-pecial-hours">
+            <isif condition="${store.storeSpecialHrs}">
+                <span><isprint value="${store.storeSpecialHrs}" encoding="off"/></span>
+            </isif>
+        </div>
+    </address>
+</div>
