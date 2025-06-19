@@ -221,3 +221,7 @@
     vertical-align: bottom;
     margin-left: 0;
 }
+.consent-checkbox  label {
+    font-size: 14px;
+    color: #020202 !important;
+}
