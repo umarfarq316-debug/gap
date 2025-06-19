@@ -179,11 +179,13 @@
     <service-credential service-credential-id="marigold.api.offers.credentials">
         <url>https://api-cust480stg.edp.cheetahces.jp</url>
         <user-id/>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="marigold.auth.post.credential">
         <url>https://cust480stg.edp.cheetahces.jp</url>
         <user-id/>
+        <password/>
     </service-credential>
 
      <service-profile service-profile-id="marigold.api.offers.profile">
