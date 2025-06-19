@@ -179,13 +179,13 @@
     <service-credential service-credential-id="marigold.api.offers.credentials">
         <url>https://api-cust480stg.edp.cheetahces.jp</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">Q6NKdsqHhwuoevVulfSKKVbig7aBOMGNwUFtjpDK+/lw/0/vXwDy+bHBwFvuIC+k</password>
+        <password/>
     </service-credential>
 
     <service-credential service-credential-id="marigold.auth.post.credential">
         <url>https://cust480stg.edp.cheetahces.jp</url>
         <user-id/>
-        <password encrypted="true" encryption-type="common.export">4TUY53dcUBmCECZNAffLwRjYjCA9bvPRLV6yHc15eYVN3EUE+DX3sfAgHM2WVWdO</password>
+        <password/>
     </service-credential>
 
      <service-profile service-profile-id="marigold.api.offers.profile">
