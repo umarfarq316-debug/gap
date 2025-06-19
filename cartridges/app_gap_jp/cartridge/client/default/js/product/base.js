@@ -1178,8 +1178,24 @@ module.exports = {
             $(".store-inventory a").attr("href", inventory);
         });
     },
+    
 
     availability: function () {
+        $(window).on("load", function () {
+            var $swatchesGroup = $(".swatches-group-items");
+            
+            if ($swatchesGroup.length) {
+                var hasSelectedSwatch = $swatchesGroup.find("li").has("div.swatch-value.selected.unselectable").length > 0;
+
+                if (!hasSelectedSwatch) {
+                    var $colorAttr = $swatchesGroup.find(".color-attribute").first();
+                    if ($colorAttr.length) {
+                        $colorAttr.trigger("click");
+                    }
+                }
+            }
+        });
+
         $(document).on("change", ".quantity-select", function (e) {
             e.preventDefault();
 
