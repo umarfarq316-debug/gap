@@ -7,6 +7,7 @@
 
 .product-breadcrumb {
     .breadcrumbs {
+        line-height: 16px;
         @include media-breakpoint-down(lg) {
             border-top: 1px solid $gray80;
             margin: 0;
@@ -147,11 +148,15 @@
                 border: 0;
                 border-bottom: solid rem-calc(1);
                 color: $white;
-                font-size: rem-calc(11);
+                font-size: rem-calc(12);
                 font-weight: 400;
                 padding: rem-calc(6 2 0);
                 text-decoration: none;
                 text-transform: uppercase;
+                @include media-breakpoint-down(sm) {
+                    font-size: rem-calc(9);
+                }
+                
             }
             
             .gap-carousel {
@@ -161,10 +166,12 @@
                     background: rgba(0, 37, 84, 0.8);
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
-                    left: rem-calc(8);
+                    right: rem-calc(8);
+                    left: inherit;
                     padding: rem-calc(0 8 6);
                     position: absolute;
                     z-index: 1;
+                    margin-bottom: 0 !important;
 
                     @include media-breakpoint-down(lg) {
                         bottom: rem-calc(16);
@@ -186,11 +193,11 @@
                     border-radius: rem-calc(1);
                     bottom: rem-calc(8);
                     height: fit-content;
-                    left: rem-calc(8);
+                    left: initial;
                     max-width: fit-content;
                     padding: rem-calc(0 8 6);
                     position: absolute;
-
+                    right: 8px;
                     button {
                         background: transparent;
                         color: $black;
@@ -272,6 +279,9 @@
 
         .attribute {
             margin-top: rem-calc(12);
+            @include  media-breakpoint-down(md) {
+                margin-top: 0;
+            }
         }
     }
 
@@ -446,7 +456,7 @@
             display: flex;
             align-items: center;
             gap: rem-calc(9);
-            margin-top: rem-calc(2);
+            margin-top: 0;
 
             &::before {
                 content: "";
@@ -770,3 +780,4 @@
         }
     }
 }
+
