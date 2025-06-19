@@ -42,7 +42,7 @@
                                             <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
                                         </li>
                                         <li class="coupon-info-item offer-details">
-                                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.id, 'isCart', true)}"
+                                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId, 'isCart', true)}"
                                                 class="coupon-detail-link"
                                                 aria-label="${Resource.msg("label.coupons.view","account",null)}"
                                                 data-title="${Resource.msg('label.coupon.detail','account',null)}"

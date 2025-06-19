@@ -204,9 +204,8 @@ server.replace(
             accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
 
             if (isCRMEnabled && isCRMCustomer) {
-                var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
-                CouponListModel = new CRMCouponsList();
-
+                var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
+                CouponListModel = new MarigoldCouponsList();
                 rewards = CouponListModel.getSortedCouponList().filter(function (reward) {
                     return reward.active && !reward.inStore;
                 });
