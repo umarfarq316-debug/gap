@@ -188,7 +188,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                 }</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
-            <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
+            <preference preference-id="PRApiKey"></preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
             <preference preference-id="PRID">80933</preference>
             <preference preference-id="PRLocalesConfigs">{
@@ -415,10 +415,10 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="applicationID">718353816</preference>
             <preference preference-id="bluefin_api_config">{
     "baseURL": "https://secure-cert.shieldconex.com",
-    "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
+    "hmacKey": "",
     "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
     "partnerID": "gap_hmac",
-    "partnerKey": "792acf683510feec554dd6719ea9e907",
+    "partnerKey": "",
     "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
     "templateID": "48d522d7f3b20846fe40660fecb23ffc",
     "templateName": "SFCC_UI_HMAC",
@@ -656,13 +656,13 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
         ]
     }
 }</preference>
-            <preference preference-id="gapApigeeAnonymousApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
-            <preference preference-id="gapApigeeAnonymousApiSecret">Y4EOGiACM6oD9wPN</preference>
-            <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
-            <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
-            <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
-            <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
-            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey"></preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret"></preference>
+            <preference preference-id="gapApigeeApiKey"></preference>
+            <preference preference-id="gapApigeeApiSecret"></preference>
+            <preference preference-id="gapApigeeGuestApiKey"></preference>
+            <preference preference-id="gapApigeeGuestApiSecret"></preference>
+            <preference preference-id="gapCrmApiKey"></preference>
             <preference preference-id="gapHostName">development-sfcc.gap.co.jp</preference>
             <preference preference-id="gapIncMarketingFlagsConfig">{
 	"gap": {
@@ -807,7 +807,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		}
 	}
 }</preference>
-            <preference preference-id="gapStoreInventoryApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
+            <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
@@ -906,7 +906,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                 "gap": true,
                 "br": true
             }</preference>
-            <preference preference-id="licenseKey">NRBR-6a7b8a1b21aebe2edb6</preference>
+            <preference preference-id="licenseKey"></preference>
             <preference preference-id="linksPerSitemapFile">45000</preference>
             <preference preference-id="listPriceDefault">{
                 "gap": "jp-gap-standard-yen",
@@ -915,7 +915,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="logFileNames">{
 	"logfilenames": "{jobs-blade,api-blade,error-blade,service-sftp-blade,customerror-blade,service-customers-blade,service-avs-blade,service-access_token-blade,service-gaptech-address-blade,service-bluefin-blade,service-order-blade,service-gaptech-cc-auth-blade,service-gaptech-vaultid-blade,service-cc-fraud-validation-blade,service-cc_cancel_auth-blade,service-customer-notification-blade,service-gaptech_vertex-blade,service-gaptech_place_order-blade,service-customer-credentials-blade,service-get-customer-fraud-status-blade,service-gaptech-order-details-blade,service-geptech_order_history-blade}"
 }</preference>
-            <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
+            <preference preference-id="mapAPI"></preference>
             <preference preference-id="maxAlternateImagesPDP">7</preference>
             <preference preference-id="newRelicEnabled">true</preference>
             <preference preference-id="notApplicablePageTypesForOptimizely">
@@ -1450,7 +1450,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
             <preference preference-id="KeywordSortingEnable">true</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
-            <preference preference-id="PRApiKey">486100e7-fee8-4c05-abfe-bca313f72553</preference>
+            <preference preference-id="PRApiKey"></preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
             <preference preference-id="PRID">80933</preference>
             <preference preference-id="PRLocalesConfigs">{
@@ -1775,10 +1775,10 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="basketLifeTime">240</preference>
             <preference preference-id="bluefin_api_config">{
     "baseURL": "https://secure-cert.shieldconex.com",
-    "hmacKey": "NzkyYWNmNjgzNTEwZmVlYzU1NGRkNjcxOWVhOWU5MDc=",
+    "hmacKey": "",
     "libraryURL": "https://secure-cert.shieldconex.com/js/iframe.api.v1.js",
     "partnerID": "gap_hmac",
-    "partnerKey": "792acf683510feec554dd6719ea9e907",
+    "partnerKey": "",
     "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
     "templateID": "48d522d7f3b20846fe40660fecb23ffc",
     "templateName": "SFCC_UI_HMAC",
@@ -2039,13 +2039,13 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
         ]
     }
 }</preference>
-            <preference preference-id="gapApigeeAnonymousApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
-            <preference preference-id="gapApigeeAnonymousApiSecret">Y4EOGiACM6oD9wPN</preference>
-            <preference preference-id="gapApigeeApiKey">Y95V08xGAVxp62TJGGlSF5TPPPUo6LmP</preference>
-            <preference preference-id="gapApigeeApiSecret">v67iXH0vYAzYPkCK</preference>
-            <preference preference-id="gapApigeeGuestApiKey">zUBiacwqmrC85YwcLyzD55syBxOK9AcO</preference>
-            <preference preference-id="gapApigeeGuestApiSecret">RAFowAAT8R5OdJYN</preference>
-            <preference preference-id="gapCrmApiKey">osfstgsySXJpmkdy4CRmyE</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey"></preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret"></preference>
+            <preference preference-id="gapApigeeApiKey"></preference>
+            <preference preference-id="gapApigeeApiSecret"></preference>
+            <preference preference-id="gapApigeeGuestApiKey"></preference>
+            <preference preference-id="gapApigeeGuestApiSecret"></preference>
+            <preference preference-id="gapCrmApiKey"></preference>
             <preference preference-id="gapHostName">staging-sfcc.gap.co.jp</preference>
             <preference preference-id="gapIncMarketingFlagsConfig">{
 	"gap": {
@@ -2190,7 +2190,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		}
 	}
 }</preference>
-            <preference preference-id="gapStoreInventoryApiKey">D8AJNACZgAyIXqLFLt6TNtygjOAGsL8B</preference>
+            <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
@@ -2290,7 +2290,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                 "br": true
             }</preference>
             <preference preference-id="isExportSyntheticOrder">false</preference>
-            <preference preference-id="licenseKey">NRBR-6a7b8a1b21aebe2edb6</preference>
+            <preference preference-id="licenseKey"></preference>
             <preference preference-id="linksPerSitemapFile">45000</preference>
             <preference preference-id="listPriceDefault">{
                 "gap": "jp-gap-standard-yen",
@@ -2299,7 +2299,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="logFileNames">{
 	"logfilenames": "{jobs-blade,api-blade,error-blade,service-sftp-blade,customerror-blade,service-customers-blade,service-avs-blade,service-access_token-blade,service-gaptech-address-blade,service-bluefin-blade,service-order-blade,service-gaptech-cc-auth-blade,service-gaptech-vaultid-blade,service-cc-fraud-validation-blade,service-cc_cancel_auth-blade,service-customer-notification-blade,service-gaptech_vertex-blade,service-gaptech_place_order-blade,service-customer-credentials-blade,service-get-customer-fraud-status-blade,service-gaptech-order-details-blade,service-geptech_order_history-blade}"
 }</preference>
-            <preference preference-id="mapAPI">AIzaSyC7LoiqHQHYl0DYYt9PyWU_GLy0l7CzsIU</preference>
+            <preference preference-id="mapAPI"></preference>
             <preference preference-id="maxAlternateImagesPDP">7</preference>
             <preference preference-id="maxOrderQty">{
                 "gap": {
@@ -2881,7 +2881,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
             <preference preference-id="KeywordSortingEnable">true</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
-            <preference preference-id="PRApiKey">69b01e4f-17ce-4410-9344-47cd60ed793e</preference>
+            <preference preference-id="PRApiKey"></preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
             <preference preference-id="PRID">1581891691</preference>
             <preference preference-id="PRLocalesConfigs">{
@@ -3117,10 +3117,10 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="applicationID">718355644</preference>
             <preference preference-id="bluefin_api_config">{
     "baseURL": "https://secure.shieldconex.com",
-    "hmacKey": "MDUyN2U3OTJmYWI0NjRjOTRlOTk5OThhNDZkY2M3MGE=",
+    "hmacKey": "",
     "libraryURL": "https://secure.shieldconex.com/js/iframe.api.v1.js",
     "partnerID": "GAP",
-    "partnerKey": "0527e792fab464c94e99998a46dcc70a",
+    "partnerKey": "",
     "paymentProcessorID": "GAPTECH_CREDIT_CARD_BLUEFIN",
     "templateID": "e297f0c087573bd2d01d1e33cc70e812",
     "templateName": "SFCC_UI_Prod",
@@ -3376,13 +3376,13 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
         ]
     }
 }</preference>
-            <preference preference-id="gapApigeeAnonymousApiKey">dH4aGv81O1mtQf8YAoUqu4h0cfJGnxSp</preference>
-            <preference preference-id="gapApigeeAnonymousApiSecret">EV6poxemmGCG7Mr6</preference>
-            <preference preference-id="gapApigeeApiKey">7JkktL8mTJWKjqzcTC0ScDt87OMzigFl</preference>
-            <preference preference-id="gapApigeeApiSecret">F0Xj7Jtg7BK409hV</preference>
-            <preference preference-id="gapApigeeGuestApiKey">jBgQgY2aGVVzKbuIi1FMiPs1x0No6VE7</preference>
-            <preference preference-id="gapApigeeGuestApiSecret">2f244oxi7WJSK4vf</preference>
-            <preference preference-id="gapCrmApiKey">Rqm2vpUEE8gXh6ry2eNE</preference>
+            <preference preference-id="gapApigeeAnonymousApiKey"></preference>
+            <preference preference-id="gapApigeeAnonymousApiSecret"></preference>
+            <preference preference-id="gapApigeeApiKey"></preference>
+            <preference preference-id="gapApigeeApiSecret"></preference>
+            <preference preference-id="gapApigeeGuestApiKey"></preference>
+            <preference preference-id="gapApigeeGuestApiSecret"></preference>
+            <preference preference-id="gapCrmApiKey"></preference>
             <preference preference-id="gapHostName">www.gap.co.jp</preference>
             <preference preference-id="gapIncMarketingFlagsConfig">{
 	"gap": {
@@ -3527,7 +3527,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		}
 	}
 }</preference>
-            <preference preference-id="gapStoreInventoryApiKey">dH4aGv81O1mtQf8YAoUqu4h0cfJGnxSp</preference>
+            <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
@@ -3631,13 +3631,13 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 	"br": true
 }</preference>
             <preference preference-id="isExportSyntheticOrder">false</preference>
-            <preference preference-id="licenseKey">NRBR-4c469572768eeedb787</preference>
+            <preference preference-id="licenseKey"></preference>
             <preference preference-id="linksPerSitemapFile">45000</preference>
             <preference preference-id="listPriceDefault">{
                 "gap": "jp-gap-standard-yen",
                 "br": "jp-br-standard-yen"
             }</preference>
-            <preference preference-id="mapAPI">AIzaSyBM6j4-KZAWosh3YNDhtSEaljyaAnHg1F8</preference>
+            <preference preference-id="mapAPI"></preference>
             <preference preference-id="maxOrderQty">{
                 "gap": {
                     "maxOrderQty":"5"

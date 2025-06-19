@@ -157,13 +157,22 @@ $(document).ready(function () {
         var bottom_of_screen = $(window).scrollTop() + $(window).innerHeight();
         var top_of_screen = $(window).scrollTop();
 
-        if ((bottom_of_screen > top_of_element) && (top_of_screen < bottom_of_element)) {
-            $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
-            $addToCartBtn.removeClass("sticky-bottom");
+        if ($("header").hasClass("br")) {
+            if ((bottom_of_screen > top_of_element) && (top_of_screen < bottom_of_element)) {
+                $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
+                $addToCartBtn.removeClass("sticky-bottom");
+            } else {
+                $promoDrawerSlot.addClass("d-none").removeClass("position-fixed bottom-0");
+                $addToCartBtn.addClass("sticky-bottom");
+            }
         } else {
-            $promoDrawerSlot.addClass("d-none").removeClass("position-fixed bottom-0");
-                
-            $addToCartBtn.addClass("sticky-bottom");
+            if (top_of_screen < bottom_of_element) {
+                $promoDrawerSlot.removeClass("d-none").addClass("position-fixed bottom-0");
+                $addToCartBtn.removeClass("sticky-bottom");
+            } else {
+                $promoDrawerSlot.addClass("d-none").removeClass("position-fixed bottom-0");
+                $addToCartBtn.addClass("sticky-bottom");
+            }
         }
     }
     if ($(".product-details-section .add-to-cart").hasClass("sticky-add-to-cart")) {
@@ -387,6 +396,13 @@ module.exports = {
         });
     }
 };
+$(window).on("load", function () {
+    $(".pr-rating-stars").each(function () {
+        if ($(this).find(".pr-star-v4-100-filled").length > 0) {
+            $(this).addClass("hide-class-stars"); // Replace with your actual class name
+        }
+    });
+});
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
 $("#addToCartSuccess").on("shown.bs.modal", function () {
     $slider.slick("setPosition");

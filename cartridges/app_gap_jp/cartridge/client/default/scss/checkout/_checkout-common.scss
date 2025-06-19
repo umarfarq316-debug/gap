@@ -115,7 +115,10 @@ header {
 }
 
 .gap-oauth-iframe {
-    height: rem-calc(194);
+    height: rem-calc(258);
+    @include media-breakpoint-down(sm) {
+        height: rem-calc(320);
+    }
 }
 
 .gap-oauth-iframe-guest {

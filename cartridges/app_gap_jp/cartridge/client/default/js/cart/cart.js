@@ -415,16 +415,8 @@ module.exports = function () {
         }
     });
 
-    var isAndroid = navigator.userAgent.toLowerCase().indexOf("android") !== -1;
-
-    if (isAndroid) {
-        $(".showAppleDevice").removeClass("enalbeApple");
-        $(".disableapplepayinchrome").removeClass("d-none");
-        // Perform actions specific to Android 
-    } else {
-        $(".showAppleDevice").addClass("enalbeApple");
-        $(".disableapplepayinchrome").addClass("d-none");
-    }
+    
+    
 
     $("body").on("click", ".remove-product", function (e) {
         e.preventDefault();
