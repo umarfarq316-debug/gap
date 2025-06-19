@@ -544,7 +544,7 @@ module.exports = {
             "title": "",
             "firstName": registrationFormObj.firstName,
             "lastName": registrationFormObj.lastName,
-            "gender": "",
+            "gender": registrationFormObj.gender,
             "nickName": "",
             "zipCode": registrationFormObj.postalCode,
             "phoneNumber": "",
@@ -558,7 +558,10 @@ module.exports = {
                 Enums.Customer.PROFILE_TYPE_ECOM
             ],
             "acquiredBy": [],
-            "specialCare": false
+            "specialCare": false,
+            "firstNameKatakana": registrationFormObj.firstNameKana,
+            "lastNameKatakana": registrationFormObj.lastNameKana,
+            "dateOfBirth": registrationFormObj.birthDate
         };
     },
     /**

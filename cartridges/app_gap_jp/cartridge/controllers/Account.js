@@ -207,6 +207,7 @@ server.replace(
         var registrationForm = server.forms.getForm(formName);
         var upgradeOnly = req.form.CRMUpgrade || false;
         var crmMemberID = "";
+        var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
 
         try {
             // form validation
@@ -218,6 +219,10 @@ server.replace(
                 var registrationFormObj = {
                     firstName: registrationForm.customer.firstname.value,
                     lastName: registrationForm.customer.lastname.value,
+                    firstNameKana: registrationForm.customer.firstnameKana.htmlValue,
+                    lastNameKana: registrationForm.customer.lastnameKana.htmlValue,
+                    gender: registrationForm.customer.gender.htmlValue,
+                    birthDate: registrationForm.customer.birthday.htmlValue,
                     email: registrationForm.customer.email.value,
                     postalCode: postalCodeForm.postalCode.value,
                     password: passwordForm.password.value,
@@ -294,9 +299,15 @@ server.replace(
 
             if (registrationForm.valid) {
                 var target = req.querystring.rurl || 1;
+                var redirectUrl;
+                if (sourceApp) {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target, "sourceApp", sourceApp).toString()
+                } else {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString();
+                }
                 res.json({
                     success: true,
-                    redirectUrl: URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString()
+                    redirectUrl: redirectUrl
                 });
 
                 return next();
@@ -520,6 +531,10 @@ server.replace(
             profileForm.customer.lastname.value = registrationForm.customer.lastname.value;
             profileForm.customer.email.value = registrationForm.customer.email.value;
             profileForm.customer.postalCode.value = registrationForm.customer.address.postalCode.value;
+            profileForm.customer.firstnameKana.htmlValue = registrationForm.customer.firstnameKana.htmlValue;
+            profileForm.customer.lastnameKana.htmlValue = registrationForm.customer.lastnameKana.htmlValue;
+            profileForm.customer.gender.htmlValue = registrationForm.customer.gender.htmlValue;
+            profileForm.customer.birthdate.htmlValue = registrationForm.customer.birthday.htmlValue;
         }
 
         var result = {
@@ -527,6 +542,10 @@ server.replace(
             lastName: profileForm.customer.lastname.value,
             emailAddress: profileForm.customer.email.value,
             zipCode: profileForm.customer.postalCode.value,
+            firstnameKana: profileForm.customer.firstnameKana.htmlValue,
+            lastnameKana: profileForm.customer.lastnameKana.htmlValue,
+            gender: profileForm.customer.gender.htmlValue,
+            birthDate: profileForm.customer.birthdate.htmlValue,
             profileForm: profileForm
         };
 
