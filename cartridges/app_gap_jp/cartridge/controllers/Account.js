@@ -207,6 +207,7 @@ server.replace(
         var registrationForm = server.forms.getForm(formName);
         var upgradeOnly = req.form.CRMUpgrade || false;
         var crmMemberID = "";
+        var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
 
         try {
             // form validation
@@ -298,9 +299,15 @@ server.replace(
 
             if (registrationForm.valid) {
                 var target = req.querystring.rurl || 1;
+                var redirectUrl;
+                if (sourceApp) {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target, "sourceApp", sourceApp).toString()
+                } else {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString();
+                }
                 res.json({
                     success: true,
-                    redirectUrl: URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString()
+                    redirectUrl: redirectUrl
                 });
 
                 return next();
