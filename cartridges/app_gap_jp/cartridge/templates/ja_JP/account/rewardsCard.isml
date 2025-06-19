@@ -43,11 +43,11 @@
                         </ul>
 
                         <div class="w-100 d-flex align-items-center">
-                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.id)}"
+                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId)}"
                                 class="coupon-detail-link overlay-click-disabled card-link btn inverted"
                                 aria-label="${Resource.msg("label.coupons.view","account",null)}"
                                 data-title="${Resource.msg('label.coupon.detail','account',null)}"
-                                data-coupon-id="${reward.id}"
+                                data-coupon-id="${reward.offerResponseId}"
                             >
                                 <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
                             </a>
