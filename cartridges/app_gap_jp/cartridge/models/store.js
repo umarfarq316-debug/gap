@@ -2,6 +2,8 @@
 
 var base = module.superModule;
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+var URLUtils = require("dw/web/URLUtils");
 var server = require("server");
 
 function getPrefectures() {
@@ -24,6 +26,8 @@ function getPhoneNumbers(phoneNumber) {
 
 module.exports = function store(storeObject, storeDistance)  {
     base.call(this, storeObject);
+    var activeBrand = BrandHelper.getActiveBrandId();
+    var storeDetailsUrl = URLUtils.url("Stores-Find", "brand", activeBrand, "storeID", this.ID);
     if (storeObject.custom && storeObject.custom.brand) {
         this.brand = storeObject.custom.brand;
     }
@@ -37,8 +41,8 @@ module.exports = function store(storeObject, storeDistance)  {
         this.storeSpecialHrs = storeObject.custom.storespecialhrs.markup;
     }
     this.storeDistance = storeDistance;
-    if (preferenceHelper.getValue("storeDetailsUrl")) {
-        this.detailsUrl = preferenceHelper.getValue("storeDetailsUrl") + this.ID;
+    if (storeDetailsUrl) {
+        this.detailsUrl = storeDetailsUrl;
     }
     if (storeObject.stateCode) {
         this.prefecture = isNaN(parseInt(storeObject.stateCode, 10)) ? storeObject.stateCode : getPrefectures()[parseInt(storeObject.stateCode, 10)].value;

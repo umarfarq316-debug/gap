@@ -222,7 +222,7 @@
             data-range-error="${Resource.msg('error.message.50orless.phone','forms',null)}"
             aria-describedby="form-phone-error"
             name="${pdict.registrationForm.customer.address.phone.htmlName}"
-            minlength="10" maxlength="16"
+            minlength="0" maxlength="16"
             pattern="^(0([1-9]{1}[\-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[\-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"
             placeholder="${Resource.msg('field.shipping.address.phone','address',null)}"
             value="${pdict.registrationForm.customer.address.phone.value || ""}"

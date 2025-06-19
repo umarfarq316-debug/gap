@@ -12,6 +12,13 @@
         };
     </isscript>
     <div class="cart-components">
+        <iscomment> LLSI Auto Login enablement for Cart Page </iscomment>
+        <isif condition="${!pdict.CurrentCustomer.authenticated}">
+            <iframe style="display: none;"
+                src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+                title="${Resource.msg('login.iframe.title', 'account', null)}">
+            </iframe>
+        </isif>
         <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
             <isinclude template="reporting/reportingUrls" />
         </isif>

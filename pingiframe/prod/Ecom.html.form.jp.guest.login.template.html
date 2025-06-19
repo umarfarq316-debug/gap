@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- template name: gap.rest.api.email.template.html -->
-<!-- version: SFCC_JP_08_18_2023 -->
+<!-- version: SFCC_JP_09_06_2025 -->
 #set( $messageKeyPrefix = "gap.rest.api.email.template." )
 
 <html lang="$locale.getLanguage()" dir="ltr">
@@ -43,7 +43,7 @@
                     <input type="hidden" name="ok" value="" />
                     <input type="hidden" name="adapterState" value="email" />
 
-                    <button type="button" disabled class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
+                    <button type="button" class="ping-button normal allow" title="$templateMessages.getMessage($messageKeyPrefix, "buttonsubmit")">
                     	お届け先情報の入力に進む
 					</button>
                 </div>

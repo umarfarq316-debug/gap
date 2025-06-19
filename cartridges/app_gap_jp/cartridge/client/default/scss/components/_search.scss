@@ -1528,3 +1528,9 @@
         display: none;
     }
 }
+
+.search-results {
+    .plp-category.OOS .marketing-flags {
+        display: none !important;
+    }
+}
