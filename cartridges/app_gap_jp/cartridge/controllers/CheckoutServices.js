@@ -327,15 +327,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         res: res
     };
 
-    if (order.getCustomerEmail() === "undefined") {
-        var currentCustomer = session.getCustomer();
-        var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
-        var email = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : customerEmail;
-        Transaction.wrap(function () {
-            order.setCustomerEmail(email);
-        });
-    }
-
     if (handlePaymentResult.error) {
         res.json({
             error: true,
