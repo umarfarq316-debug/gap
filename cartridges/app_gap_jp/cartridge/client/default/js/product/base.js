@@ -1182,15 +1182,18 @@ module.exports = {
 
     availability: function () {
         $(window).on("load", function () {
-            var $swatchesGroup = $(".swatches-group-items");
-            
-            if ($swatchesGroup.length) {
-                var hasSelectedSwatch = $swatchesGroup.find("li").has("div.swatch-value.selected.unselectable").length > 0;
+            if ($(".container.product-detail.product-wrapper").length) {
 
-                if (!hasSelectedSwatch) {
-                    var $colorAttr = $swatchesGroup.find(".color-attribute").first();
-                    if ($colorAttr.length) {
-                        $colorAttr.trigger("click");
+                var $swatchesGroup = $(".swatches-group-items");
+                
+                if ($swatchesGroup.length) {
+                    var hasSelectedSwatch = $swatchesGroup.find("li").has("div.swatch-value.selected.unselectable").length > 0;
+
+                    if (!hasSelectedSwatch) {
+                        var $colorAttr = $swatchesGroup.find(".color-attribute").first();
+                        if ($colorAttr.length) {
+                            $colorAttr.trigger("click");
+                        }
                     }
                 }
             }
