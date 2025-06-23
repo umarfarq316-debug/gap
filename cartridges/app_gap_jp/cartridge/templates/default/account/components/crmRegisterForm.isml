@@ -1,5 +1,5 @@
 <form action="${pdict.createAccountUrl}" class="crm-registration" method="POST" name="${pdict.registrationForm.htmlName}">
-    <div class="form-control-label-main mt-4">
+    <div class="form-control-label-main">
         <isprint value="${pdict.registrationForm.customer.email.label}" encoding="htmlcontent" />
         <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
     </div>
