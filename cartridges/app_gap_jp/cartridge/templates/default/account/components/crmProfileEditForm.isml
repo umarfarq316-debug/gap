@@ -264,7 +264,7 @@
     <iselse>
         <div class="row">
             <div class="col">
-                <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit">
+                <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit mb-4">
                     ${Resource.msg('button.crm.upgrade.account', 'account', null)}
                 </button>
             </div>
