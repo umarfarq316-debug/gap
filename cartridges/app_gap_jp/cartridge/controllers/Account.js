@@ -524,10 +524,10 @@ server.replace(
             profileForm.customer.lastname.value = registrationForm.customer.lastname.value;
             profileForm.customer.email.value = registrationForm.customer.email.value;
             profileForm.customer.postalCode.value = registrationForm.customer.address.postalCode.value;
-            profileForm.customer.firstnameKana.htmlValue = registrationForm.customer.firstnameKana.htmlValue;
-            profileForm.customer.lastnameKana.htmlValue = registrationForm.customer.lastnameKana.htmlValue;
-            profileForm.customer.gender.htmlValue = registrationForm.customer.gender.htmlValue;
-            profileForm.customer.birthdate.htmlValue = registrationForm.customer.birthday.htmlValue;
+            profileForm.customer.firstnameKana.value = registrationForm.customer.firstnameKana.value;
+            profileForm.customer.lastnameKana.value = registrationForm.customer.lastnameKana.value;
+            profileForm.customer.gender.value = registrationForm.customer.gender.value;
+            profileForm.customer.birthdate.value = registrationForm.customer.birthday.value;
         }
 
         var result = {
