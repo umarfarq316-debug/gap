@@ -95,6 +95,11 @@ function setSaveLaterList(saveLaterList) {
     return setCookie({name: "saveLaterList", value: saveLaterList, httpOnly: true});
 }
 
+function setSriCookie(piSri)  {
+    var domain = request.httpHost;
+    return setCookie({name: "sricookie", value: piSri, httpOnly: true, path :"/", domain: domain});
+}
+
 // guest wishlist
 function getCookieSaveLaterList() {
     var saveForLaterCookie = getCookie("saveLaterList");
@@ -108,5 +113,6 @@ module.exports = {
     getCookie: getCookie,
     setCookie: setCookie,
     storeHistoryCookie : storeHistoryCookie,
-    deleteCookie: deleteCookie
+    deleteCookie: deleteCookie,
+    setSriCookie: setSriCookie
 };

@@ -1011,6 +1011,60 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     }
 };
 
+function getValue(selector) {
+    var el = document.querySelector(selector);
+    return el ? el.value : "";
+}
+
+function loadThreatMetrix() {
+    var cookie = utils.getCookie("tmxSessionID");
+    if (cookie) {
+        console.log("tmxSessionID cookie already exists. Skipping ThreatMetrix profiling script.");
+        return;
+    }
+
+    // Collect values from hidden input fields (rendered server-side)
+    var orgID = getValue(".orgID");
+    var metrixUrlPref = getValue(".metrixUrlPref");
+    var sessionID = getValue(".sessionID");
+    var cookieExpiryMinutes = getValue(".cookieExpiryMinutes");
+    var pageID = "loginpage";
+
+    // Dynamically inject the profiling script
+    var script = document.createElement("script");
+    script.src = metrixUrlPref + "tags.js?org_id=" + orgID + "&pageid=" + pageID + "&session_id=" + sessionID;
+    script.id = "Headerscript";
+    script.setAttribute("data-src", metrixUrlPref + "tags.js?");
+    script.setAttribute("data-orgid", orgID);
+    script.setAttribute("data-sessionid", sessionID);
+
+    // Set cookie once script is loaded
+    script.onload = function () {
+        var domain = window.location.hostname;
+        var date = new Date();
+        date.setTime(date.getTime() + (cookieExpiryMinutes * 60 * 1000));
+        var expires = "; Expires=" + date.toUTCString();
+        var cleanedSessionID = sessionID.replace(/=*$/, "");
+
+        document.cookie = "tmxSessionID=" + cleanedSessionID + expires + "; Path=/; domain=" + domain + "; Secure";
+        console.log("ThreatMetrix session cookie set.");
+    };
+
+    var iframeContainer = document.querySelector(".iframe-update") || document.body;
+    if (iframeContainer) {
+        iframeContainer.appendChild(script);
+    }
+
+    window.tmx_profiling_complete = function (session_id) {
+        console.log("tmx_profiling_complete called with session_id" + session_id);
+    };
+}
+
+var enableThreatMatrix = document.querySelector(".enableThreatMatrix");
+if (enableThreatMatrix) {
+    loadThreatMetrix();
+}
+
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
