@@ -86,7 +86,7 @@
                                     <isprint value="${Resource.msg('label.profile.birthday','account',null)}" />
                                 </span>
                                 <span>
-                                    <isprint value="${(!empty(pdict.account.profile.birthdate) && pdict.account.profile.birthdate != "null") ? pdict.account.profile.birthdate : profileAttribute.formattedBirthDate}" encoding="on" />
+                                    <isprint value="${(!empty(pdict.account.profile.dateOfBirth) && pdict.account.profile.dateOfBirth != "null") ? Resource.msgf("profile.birthdate.format", "account", null, pdict.account.profile.dateOfBirth.split("-")) : profileAttribute.formattedBirthDate}" encoding="on" />
                                 </span>
                             </div>
                             <isif condition="${!empty(profileAttribute.phone)}">

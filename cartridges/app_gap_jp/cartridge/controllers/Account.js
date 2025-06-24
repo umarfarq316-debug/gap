@@ -218,8 +218,8 @@ server.replace(
                 var registrationFormObj = {
                     firstName: registrationForm.customer.firstname.value,
                     lastName: registrationForm.customer.lastname.value,
-                    firstNameKana: registrationForm.customer.firstnameKana.htmlValue,
-                    lastNameKana: registrationForm.customer.lastnameKana.htmlValue,
+                    firstNameKatakana: registrationForm.customer.firstnameKana.htmlValue,
+                    lastNameKatakana: registrationForm.customer.lastnameKana.htmlValue,
                     gender: registrationForm.customer.gender.htmlValue,
                     birthDate: registrationForm.customer.birthday.htmlValue,
                     email: registrationForm.customer.email.value,
@@ -375,6 +375,10 @@ server.replace(
         profileForm.customer.lastname.value = accountModel.profile.lastName;
         profileForm.customer.email.value = accountModel.profile.emailAddress;
         profileForm.customer.postalCode.value = accountModel.profile.zipCode;
+        profileForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
+        profileForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
+        profileForm.customer.gender.value = accountModel.profile.gender;
+        profileForm.customer.birthdate.value = accountModel.profile.dateOfBirth;
 
         // Get membership link
         var externalLinks = CRMProfileHelper.getExternalLinks();
@@ -535,8 +539,8 @@ server.replace(
             lastName: profileForm.customer.lastname.value,
             emailAddress: profileForm.customer.email.value,
             zipCode: profileForm.customer.postalCode.value,
-            firstnameKana: profileForm.customer.firstnameKana.htmlValue,
-            lastnameKana: profileForm.customer.lastnameKana.htmlValue,
+            firstNameKatakana: profileForm.customer.firstnameKana.htmlValue,
+            lastNameKatakana: profileForm.customer.lastnameKana.htmlValue,
             gender: profileForm.customer.gender.htmlValue,
             birthDate: profileForm.customer.birthdate.htmlValue,
             profileForm: profileForm
