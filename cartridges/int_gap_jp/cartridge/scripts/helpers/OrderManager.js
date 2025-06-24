@@ -126,71 +126,89 @@ OrderManager.prototype = {
      * @returns {Object} orderData
      */
     createOrderData: function () {
-        var orderData = {};
-
-        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-        var Enums = require("*/cartridge/scripts/helpers/enum");
-        var activeBrandID = isGAPBrand? "GAP": "BR";
-        var orderDateCal = new Calendar(this.dwOrder.getCreationDate());
+        var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
         var currencyCode = this.dwOrder.getCurrencyCode();
-        orderDateCal.setTimeZone(Site.timezone);
-        orderData.order_number = this.dwOrder.getOrderNo();
-        orderData.order_date = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
-        orderData.created_date = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
-        orderData.order_type = this.orderAttrs.ORDER_TYPE_SALES;
-        orderData.order_subtype = this.orderAttrs.ORDER_PURPOSE;
-        orderData.locale = this.dwOrder.getCustomerLocaleID();
-        orderData.country = Site.getCustomPreferenceValue("countryCode").value;
-        orderData.currency = this.apiAttributes.CURRENCY;
-        orderData.fraud_verification_status = this.dwPaymentInstruments[0]
-        ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
-        orderData.LocalCurrencyCode=currencyCode.toString(),
 
-        orderData.customerTracking = {
+        return {
+            order_number: this.dwOrder.getOrderNo(),
+            order_date: this.formatDate(orderDateCal),
+            created_date: this.formatDate(orderDateCal),
+            order_type: this.orderAttrs.ORDER_TYPE_SALES,
+            order_subtype: this.orderAttrs.ORDER_PURPOSE,
+            locale: this.dwOrder.getCustomerLocaleID(),
+            country: this.getCountryCode(),
+            currency: this.apiAttributes.CURRENCY,
+            fraud_verification_status: this.getFraudStatus(),
+            LocalCurrencyCode: currencyCode.toString(),
+            customerTracking: this.getCustomerTracking(),
+            customer_details: this.getCustomerDetails(),
+            point_of_sale: this.getPointOfSale(),
+            line_items: this.getProductLines(),
+            fulfillment_preferences: this.getShipmentPreference(),
+            gift_preferences: [],
+            additional_charges: [],
+            donations: [],
+            payment_transactions: this.getTransactions(),
+            tags: ["ORDER_PURPOSE_REGULAR"]
+        };
+    },
+
+
+    getOrderCalendar: function (creationDate) {
+        var orderDateCal = new Calendar(creationDate);
+        orderDateCal.setTimeZone(Site.timezone);
+        return orderDateCal;
+    },
+
+    formatDate: function (calendar) {
+        return StringUtils.formatCalendar(calendar, "yyyy-MM-dd'T'HH:mm:ssZ");
+    },
+
+    getCountryCode: function () {
+        return Site.getCustomPreferenceValue("countryCode").value;
+    },
+
+    getFraudStatus: function () {
+        return this.dwPaymentInstruments[0] ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
+    },
+
+    getCustomerTracking: function () {
+        return {
             webSessionId: session.getSessionID()
         };
-        orderData.customer_details = {
-            loyalty_tier: null,
-            loyalty_member_id: null,
-            customer_id: paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder),
-            customer_type: this.dwOrder.customer.isRegistered() ?  Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
-            first_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.firstName : "",
-            last_name: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.lastName : "",
-            business_name:this.orderAttrs.LINE_OF_BUSINESS,
-            email: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.email : this.customerEmail,
-            phone_number: this.dwOrder.customer.profile ? this.dwOrder.customer.profile.phoneHome : ""
-        };
+    },
 
-        orderData.point_of_sale = {
+    getCustomerDetails: function () {
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+        var customer = this.dwOrder.customer;
+        var profile = customer.profile;
+
+        return {
+            customer_id: paymentRequestDataHelper.getExternalCustomerID(customer, this.dwOrder),
+            customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
+            first_name: profile ? profile.firstName : "",
+            last_name: profile ? profile.lastName : "",
+            business_name: this.orderAttrs.LINE_OF_BUSINESS,
+            email: profile ? profile.email : this.customerEmail,
+            phone_number: profile ? profile.phoneHome : ""
+        };
+    },
+
+    getPointOfSale: function () {
+        return {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
             channel: this.apiAttributes.CHANNEL,
-            created_by: null,
             order_source: {
                 checkout_provider: "GAP",
-                location: null,
-                location_id: null
+                location_id: this.orderAttrs.LOCATION_ID
             },
-            device:{
-                id: null,
-                type: null,
-                interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION,
+            device: {
+                interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION
             },
-            ip_address:request.getHttpRemoteAddress(),
-            reference_id: null,
+            ip_address: request.getHttpRemoteAddress(),
             additional_attributes: [],
-            order_references: null,
             tags: []
         };
-        orderData.line_items = this.getProductLines();
-        orderData.fulfillment_preferences = this.getShipmentPreference();
-        orderData.gift_preferences = [];
-        orderData.additional_charges = [];
-        orderData.donations = [];
-        orderData.payment_transactions = this.getTransactions();
-        orderData.payments = this.getPaymentInfo();
-        orderData.tags =  ["ORDER_PURPOSE_REGULAR"];
-
-        return orderData;
     },
 
     /**
@@ -223,11 +241,8 @@ OrderManager.prototype = {
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
                 productLine.fulfillment_preference_id = shippingMethodID; 
-                productLine.gift_preference_id = null;
-                productLine.AutoAddInd = null;
-                productLine.IsParent = null;
-                productLine.ReservationID = null;
-                productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;;
+                productLine.gift_preference_id = this.dwOrder.getOrderNo();
+                productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
 
                 productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
@@ -250,9 +265,7 @@ OrderManager.prototype = {
                            
                 productLine.line_price_breakdown = {
                     pricing: pricingInfo,
-                    category: null,
-                    name: null,
-                    reason: null,
+                    reason: this.orderAttrs.ORDER_TYPE_SALES,
                     taxes: [{
                         name: this.pricingAttr.TAX_TYPE_VAT,
                         percentage: pli.getTaxRate(),
@@ -296,8 +309,7 @@ OrderManager.prototype = {
             var itemDesc = sizeValue + " " + size2Value;
 
             var colorDesc = (colorValue || "");
-            var ItemDivNumber = null;
-            var ItemIsOrderableInd = null;
+            var ItemIsOrderableInd = lineProduct.availabilityModel.isOrderable(); //needed lineProduct.orderAble ?
             return {
                 style: lineStyleNumber,
                 sku: pli.getProductID(),
@@ -305,7 +317,6 @@ OrderManager.prototype = {
                 type:this.orderAttrs.ITEM_TYPE_MERCH,
                 ItemGiftWrapInd: object.getAttributeValue(lineProduct, "gapIncItemGiftWrappable") || false,
                 ShipChrgApplInd: true,
-                ItemDivNumber: ItemDivNumber,
                 ItemIsOrderableInd: ItemIsOrderableInd,
                 descriptions: [
                     {
@@ -331,10 +342,8 @@ OrderManager.prototype = {
                         description: lineDesc
                     }
                 ],
-                vendor_details: null,
                 tax_code: pli.getTaxClassID(),
-                hs_code: null,
-                tags: []
+                tags: []   
             };
         } catch (error) {
             this.logger.error(error);
@@ -693,7 +702,9 @@ OrderManager.prototype = {
                     award_id: promotion && promotion.custom && promotion.custom.awardID 
                         ? promotion.custom.awardID.toString() 
                         : promoID,
-                    promo_id: promoID,
+                    id: promoID,
+                    code: promoID,
+                    category: "",
                     type: awardType,
                     description: callOutMessage ? callOutMessage.toString() : "",
                     amount : Math.abs(priceAdjustment.getPriceValue()),
@@ -723,12 +734,10 @@ OrderManager.prototype = {
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
         var shipmentSetting = shipmentSettings[shippingMethodID] || {};
-
-        var currentTimestamp = (new Date().getTime() / 1000).toFixed(9);
+        var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
+        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
 
         var shipInfo = {
-            carrier: null,
-            reason: null,
             addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
             instructions: []
         };
@@ -737,22 +746,19 @@ OrderManager.prototype = {
             name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             category: this.pricingAttr.CHARGE_CATEGORY_PRICE,
             amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
-            reason: null,
-            description: null,
-            taxes: this.getTaxesInfo(),
-            discounts: this.getPromotions()
+            taxes: this.getTaxesInfo()
         }];
 
         var shipData = Object.assign({}, shipmentSetting, {
             id: defaultShipment.UUID,
             type: "SHIP",
-            max_deliver_date: currentTimestamp,
-            min_deliver_date: currentTimestamp,
+            business_day: true,
+            max_days_to_deliver: maxDaysToDeliver,
+            method: "STANDARD",
+            min_days_to_deliver: MinDaysToDeliver,
             instructions: [],
-            pickup_info: null,
             ship_info: shipInfo,
-            price_breakdown: priceBreakdown,
-            instructions: null
+            price_breakdown: priceBreakdown
         });
 
         shipmentPreferencesData.push(shipData);
@@ -923,7 +929,7 @@ OrderManager.prototype = {
                     
                     preferencesTaxes.push({
                         name: this.pricingAttr.TAX_TYPE_VAT,
-                        percentage: 0.00,
+                        percentage: 0.00, // ?
                         amount: formatUtil.formatMoneyValue(taxAmount),
                         taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
                     });

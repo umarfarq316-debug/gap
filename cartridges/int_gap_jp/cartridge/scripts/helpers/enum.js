@@ -10,7 +10,8 @@ module.exports = {
         ELIGIBLE_RETURN_LOCATION: "Online",
         ORIGINATING_DEVICE_INTERACTION: "SELF_SERVE",
         ITEM_TYPE_MERCH: "MERCH",
-        ORDER_TYPE_SELLERID: "GAP-JP",
+        ORDER_TYPE_SELLERID: "SFCCJP",
+        LOCATION_ID: "online",
         SHIPPING_METHOD_STANDARD: "standardShipping",
         SHIPPING_METHOD_ID_STANDARD: "STANDARD"
     },
