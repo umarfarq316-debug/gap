@@ -39,7 +39,7 @@
                     </div>
                 </div>
                 <div class="service-error"></div>
-                <div id="membership-form" class="create-account-container mt-4 "> 
+                <div id="membership-form" class="create-account-container">
                     <isinclude template="account/components/crmProfileEditForm" />
                 </div>
             </div>
