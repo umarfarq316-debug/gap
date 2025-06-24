@@ -1020,3 +1020,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .pd-einsteincarousel .br-search-carousel.einstein-carousel-category .carousel-item {
     padding: 0;
 }
+
+header.br:hover .minicart-link {
+    color: white;
+}
+.navbar-header:hover .minicart-link {
+    color: black !important;
+}
