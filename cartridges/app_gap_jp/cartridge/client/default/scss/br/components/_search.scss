@@ -758,7 +758,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-weight: 400 !important;
     }
     .text-color-red.now-label {
-        color: white !important;
+        color: $black !important;
     }
     .breadcrumbs .breadcrumbs-title {
         padding-bottom: 12px !important;
