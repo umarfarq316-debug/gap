@@ -559,8 +559,8 @@ module.exports = {
             ],
             "acquiredBy": [],
             "specialCare": false,
-            "firstNameKatakana": registrationFormObj.firstNameKana,
-            "lastNameKatakana": registrationFormObj.lastNameKana,
+            "firstNameKatakana": registrationFormObj.firstNameKatakana,
+            "lastNameKatakana": registrationFormObj.lastNameKatakana,
             "dateOfBirth": registrationFormObj.birthDate
         };
     },
