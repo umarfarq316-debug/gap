@@ -1019,7 +1019,6 @@ function getValue(selector) {
 function loadThreatMetrix() {
     var cookie = utils.getCookie("tmxSessionID");
     if (cookie) {
-        console.log("tmxSessionID cookie already exists. Skipping ThreatMetrix profiling script.");
         return;
     }
 
@@ -1040,14 +1039,15 @@ function loadThreatMetrix() {
 
     // Set cookie once script is loaded
     script.onload = function () {
-        var domain = window.location.hostname;
-        var date = new Date();
-        date.setTime(date.getTime() + (cookieExpiryMinutes * 60 * 1000));
-        var expires = "; Expires=" + date.toUTCString();
-        var cleanedSessionID = sessionID.replace(/=*$/, "");
+        if (sessionID) {
+            var tmxDomain = getValue(".tmxDomain");
+            var date = new Date();
+            date.setTime(date.getTime() + (cookieExpiryMinutes * 60 * 1000));
+            var expires = "; Expires=" + date.toUTCString();
+            var cleanedSessionID = sessionID.replace(/=*$/, "");
 
-        document.cookie = "tmxSessionID=" + cleanedSessionID + expires + "; Path=/; domain=" + domain + "; Secure";
-        console.log("ThreatMetrix session cookie set.");
+            document.cookie = "tmxSessionID=" + cleanedSessionID + expires + "; Path=/; domain=" + tmxDomain + "; Secure";
+        }
     };
 
     var iframeContainer = document.querySelector(".iframe-update") || document.body;
@@ -1060,7 +1060,7 @@ function loadThreatMetrix() {
     };
 }
 
-var enableThreatMatrix = document.querySelector(".enableThreatMatrix");
+var enableThreatMatrix = getValue(".enableThreatMatrix");
 if (enableThreatMatrix) {
     loadThreatMetrix();
 }

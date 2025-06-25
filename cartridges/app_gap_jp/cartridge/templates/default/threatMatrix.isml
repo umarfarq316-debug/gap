@@ -3,5 +3,6 @@
 <input class="sessionID" type="hidden" value="${session.sessionID}"/>
 <input class="cookieExpiryMinutes" type="hidden" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieExpiry : ''}">
 <input class="enableThreatMatrix" type="hidden" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}">
+<input class="tmxDomain" type="hidden" value="${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ''}">
 <div class="iframe-update">
 </div>
