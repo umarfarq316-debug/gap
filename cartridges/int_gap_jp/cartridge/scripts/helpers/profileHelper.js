@@ -213,10 +213,10 @@ function getProfileInfoObj(profile) {
         lastName: profile.lastName,
         emailAddress: profile.emailAddress,
         zipCode: profile.zipCode,
-        firstNameKatakana: profile.firstnameKana,
-        lastNameKatakana:profile.lastnameKana,
+        firstNameKatakana: profile.firstNameKatakana,
+        lastNameKatakana: profile.lastNameKatakana,
         gender: profile.gender,
-        birthdate: profile.birthDate
+        dateOfBirth: profile.dateOfBirth
     } : {};
 }
 
