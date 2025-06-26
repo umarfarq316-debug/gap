@@ -505,6 +505,12 @@ server.replace("Logout", function (req, res, next) {
             // Log the error
             Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
         }
+        var sriCookie = cookieUtil.getCookie("sricookie");
+        if (sriCookie) {
+            var sriCookiePath = "/";
+            var sriCookieDomain = req.host;
+            cookieUtil.deleteCookie(sriCookie, sriCookiePath, sriCookieDomain);
+        }
     } else {
         Logger.error("pi_Sri missing");
     }
