@@ -6,12 +6,7 @@
 <isset name="System" value="${require('dw/system/System')}" scope="page" />
 <isset name="activeBrandID" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
 
-<head>
-    <isset name="enableThreatMatrix" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}" scope="page" />
-    <isif condition="${enableThreatMatrix}">
-        <isinclude template="threatMatrix" />
-    </isif>
-</head>
+<head></head>
 
 <iscomment>
     The page meta title will be replaced by Altezza content otherwise will default to SFCC rule based content
