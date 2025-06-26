@@ -758,7 +758,14 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-weight: 400 !important;
     }
     .text-color-red.now-label {
-        color: white !important;
+        color: $black !important;
+    }
+    .product-tile .tile-body .price {
+        .text-color-red.now-label {
+            @include media-breakpoint-down(md) {
+                font-size: 12px;
+            }
+        }
     }
     .breadcrumbs .breadcrumbs-title {
         padding-bottom: 12px !important;
