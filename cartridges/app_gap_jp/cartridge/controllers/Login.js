@@ -39,6 +39,7 @@ server.replace(
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+        var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "login.show");
@@ -66,6 +67,18 @@ server.replace(
 
         var profileForm = server.forms.getForm("profile");
         var registrationForm = server.forms.getForm("registration");
+        var accountModel = accountHelpers.getAccountModel(req);
+        if(!empty(accountModel && accountModel.profile && accountModel.profile.firstNameKatakana && accountModel.profile.lastNameKatakana)) {
+            registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
+            registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
+            registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth;
+            registrationForm.customer.gender.options.forEach(function (gender) {
+            if (gender.value === accountModel.profile.gender) {
+                    gender.checked = true;
+                    registrationForm.customer.gender.selectedOption = gender;
+                }
+            });
+        };
 
         session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
