@@ -208,7 +208,7 @@ server.replace(
         var upgradeOnly = req.form.CRMUpgrade || false;
         var crmMemberID = "";
         var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
-
+        var redirectEvent = "success";
         try {
             // form validation
             if (CRMProfileHelper.isValidForm(registrationForm, upgradeOnly)) {
@@ -237,8 +237,6 @@ server.replace(
                     registrationFormObj.form.login.passwordconfirm.valid = false;
                     registrationFormObj.form.login.passwordconfirm.error = Resource.msg("error.password.mismatch", "account", null);
                 }
-
-                var redirectEvent = "success";
 
                 // checks the account registration form is valid and password matches the password constraints
                 // and creates the customer account in GAP external system
@@ -296,7 +294,11 @@ server.replace(
                     registrationForm.clear();
                 }
             }
+        } catch (e) {
+            Logger.error(e.toString());
+        }
 
+        try {
             if (registrationForm.valid) {
                 var target = req.querystring.rurl || 1;
                 var redirectUrl;
@@ -309,18 +311,17 @@ server.replace(
                     success: true,
                     redirectUrl: redirectUrl
                 });
-
                 return next();
+            } else {
+                var contentHelper = require("*/cartridge/scripts/helpers/content");
+                res.json({
+                    fields: formErrors.getFormErrors(registrationForm),
+                    serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                });
             }
         } catch (e) {
             Logger.error(e.toString());
         }
-
-        var contentHelper = require("*/cartridge/scripts/helpers/content");
-        res.json({
-            fields: formErrors.getFormErrors(registrationForm),
-            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
-        });
 
         return next();
     }

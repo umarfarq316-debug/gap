@@ -155,7 +155,7 @@
         </div>
         <isif condition="${isProfileEditForm || (pdict.navTabValue === 'crm_upgrade' && !empty(pdict.registrationForm.customer.birthday.value))}">
             <span class="birth-date d-block">
-                <isprint value="${pdict.customerBirthDate ? "pdict.customerBirthDate" : Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
+                <isprint value="${pdict.customerBirthDate ? pdict.customerBirthDate : Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
             <span class="not-editable">
                 <isprint value="${Resource.msg("label.birthday.not.editable", "account", null)}" encoding="on" />
