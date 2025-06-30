@@ -432,14 +432,14 @@ server.replace(
                 customerBirthDate = customerProfile.formattedBirthDate;
 
                 registrationForm.customer.firstname.value = customerProfile.firstName;
-                registrationForm.customer.firstnameKana.value = customerProfile.firstNameKana;
+                registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
                 registrationForm.customer.lastname.value = customerProfile.lastName;
-                registrationForm.customer.lastnameKana.value = customerProfile.lastNameKana;
+                registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
                 registrationForm.customer.email.value = customerProfile.email;
-                registrationForm.customer.birthday.value = customerProfile.birthDate;
+                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth;
                 registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
                 registrationForm.customer.gender.options.forEach(function (gender) {
-                    if (gender.value === customerProfile.gender) {
+                    if (gender.value === accountModel.profile.gender) {
                         gender.checked = true;
                         registrationForm.customer.gender.selectedOption = gender;
                     }
@@ -1197,6 +1197,10 @@ server.post(
                         "lastName": gapProfile.lastName,
                         "zipCode": gapProfile.zipCode,
                         "emailAddress": gapProfile.emailAddress,
+                        "firstNameKatakana": gapProfile.firstNameKatakana,
+                        "lastNameKatakana": gapProfile.lastNameKatakana,
+                        "gender": gapProfile.gender,
+                        "dateOfBirth": gapProfile.dateOfBirth,
                         "active": false
                     };
                     var deactivateResponse = gapProfileHelper.updateUserProfile(gapProfileData);
