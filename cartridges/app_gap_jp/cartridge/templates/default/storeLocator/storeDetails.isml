@@ -1,6 +1,6 @@
 <div class="store-details" data-store-id="${store.ID}">
     <div class="store-name">${store.name}</div>
-    <div class="store-type">
+    <div class="store-type d-none">
         <isprint value="${store.storeType}" encoding="on" />
     </div>
     <div class="distance">
@@ -31,8 +31,8 @@
                 <isprint value="${store.address2}" />
             </isif>
         </p>
-        <div class="store-phone">
-            <isif condition="${store.phone}">
+        <isif condition="${!empty(store.phone)}">
+            <div class="store-phone">
                 <p>
                     <isprint value="${Resource.msg("store.details.phone","storeLocator",null)}" encoding="on" />
                 </p>
@@ -42,8 +42,8 @@
                         <isprint value="${phoneNumber}" encoding="on" />
                     </a>
                 </isloop>
-            </isif>
-        </div>
+            </div>
+        </isif>
         <div class="store-hours">
             <isif condition="${store.storeHours}">
                 <p class="store-hours-title">
@@ -84,13 +84,11 @@
             </isif>
         </div>
         <div class="store-buttons d-flex">
-            <isif condition="${store.brand == "Gap"}">
-                <a href="${store.detailsUrl}">
-                    <button type="button" class="view-store-details">
-                        <isprint value="${Resource.msg("store.details","storeLocator",null)}" />
-                    </button>
-                </a>
-            </isif>
+            <a href="${store.detailsUrl}">
+                <button type="button" class="view-store-details">
+                    <isprint value="${Resource.msg("store.details","storeLocator",null)}" />
+                </button>
+            </a>
             <a class="store-map" target='_blank' href="https://maps.google.com/?daddr=${store.latitude},${store.longitude}" rel="noopener">
                 <button type="button" class="get-direction">
                     <isprint value="${Resource.msg("store.locator.get.directions","storeLocator",null)}" />

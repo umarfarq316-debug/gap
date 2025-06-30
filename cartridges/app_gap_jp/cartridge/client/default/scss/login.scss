@@ -133,8 +133,11 @@
 
     .gap-oauth-iframe {
         width: 100%;
-        height: rem-calc(238);
+        height: rem-calc(258);
         overflow: hidden;
+        @include media-breakpoint-down(sm) {
+            height: rem-calc(320);
+        }
     }
 
     .create-account-module {

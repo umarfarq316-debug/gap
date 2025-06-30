@@ -72,7 +72,7 @@ function getThumbnailSliderConfig() {
             {
                 breakpoint: 1024,
                 settings: {
-                    slidesToShow: 6.5
+                    slidesToShow: 8
                 }
             }
         ]
