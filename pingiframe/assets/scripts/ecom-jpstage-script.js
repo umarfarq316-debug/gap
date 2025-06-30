@@ -1,4 +1,4 @@
-/* version: SFCC_JP_11_15_2023 */
+/* version: SFCC_JP_30_06_2025  */
 
 $.urlParam = function (name) {
     var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.search);
