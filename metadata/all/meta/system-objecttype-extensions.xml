@@ -7064,6 +7064,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="omsshipmentpreference">
+                <display-name xml:lang="x-default">oms Shipment Preference</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="displayFreeShippingInfo">
                 <display-name xml:lang="x-default">Show Free Shipping Info</display-name>
                 <description xml:lang="x-default">Brand specific config, controls the visibility of free shipping info block in cart page</description>
@@ -7793,6 +7799,7 @@
                 <attribute attribute-id="plpGridSize"/>
                 <attribute attribute-id="enablePLPCategoryMarketingBanner"/>
                 <attribute attribute-id="shipmentPreferences"/>
+                <attribute attribute-id="omsshipmentpreference"/>
                 <attribute attribute-id="sessionCustomCacheTimeout"/>
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>

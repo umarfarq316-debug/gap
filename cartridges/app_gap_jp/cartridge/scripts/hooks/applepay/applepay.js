@@ -8,21 +8,10 @@ var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalcul
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var URLUtils = require("dw/web/URLUtils");
 exports.authorizeOrderPayment = function (order) {
-    if (!order || order.status.value == 8) {
-        if (!order) {
-            var redirectUrl = URLUtils.url("Cart-Show");
-            var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
-            return applePayHookResult;
-        } else  {
-            var OrderMgr = require("dw/order/OrderMgr");
-            Transaction.wrap(function () {
-                OrderMgr.failOrder(order, true); });
-            var error = new Status(Status.ERROR);
-            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
-            redirectUrl = URLUtils.url("Cart-Show");
-            applePayHookResult = new ApplePayHookResult(error, redirectUrl);
-            return applePayHookResult;
-        }
+    if (!order) {
+        var redirectUrl = URLUtils.url("Cart-Show");
+        var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+        return applePayHookResult;
     }
     return new Status(Status.OK);
 };
@@ -166,16 +155,10 @@ exports.createOrder = function (currentBasket, event) {
             });
         }
         
-        var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
-        
-        if (handlePaymentResult.error) {
-            applePayHelper.resetApplePayBasket(currentBasket);
-            return order;
-        }
+        COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);
         return order;
     } catch (error) {
         applePayLogger.error(Resource.msgf("order.applePay.createOrder.exception", "applepay", null, error.toString()));
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
         applePayHelper.resetApplePayBasket(currentBasket);
         return order;
     }
