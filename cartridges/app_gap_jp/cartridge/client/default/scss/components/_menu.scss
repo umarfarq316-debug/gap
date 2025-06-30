@@ -279,9 +279,8 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
                     box-shadow: none;
 
                     .nav-link {
-                        visibility: hidden;
+                        padding-left: 14px;
                         z-index: 0;
-                        pointer-events: none;
                     }
                 }
             }
@@ -703,5 +702,16 @@ header {
     @include media-breakpoint-up(md) {
         display: flex;
         justify-content: center;
+    }
+}
+
+.header-nav {
+    @include media-breakpoint-down(sm) {
+        .dropdown-menu-inner .showli:last-child {
+            display: block;
+        }
+        .dropdown-menu-inner .showli {
+            display: none;
+        }
     }
 }
