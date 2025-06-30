@@ -24,7 +24,7 @@ module.exports = {
         TAX_TYPE_VAT: "VAT",
         PRICE_TYPE_REGULAR: "REGULAR",
         PRICE_TYPE_MARKDOWN: "MARKDOWN",
-        PRICE_TYPE_PROMOTION: "PROMOTION"
+        PRICE_TYPE_PROMOTION: "PROMOTIONAL"
     },
     Promotions: {
         DISCOUNT_TYPE_PCTOFF: "PCTOFF",
