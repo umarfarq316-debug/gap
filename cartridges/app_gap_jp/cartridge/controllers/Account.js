@@ -1343,7 +1343,10 @@ server.post(
         }
     
         res.json({
-            success: !result.error
+            success: !result.error,
+            sqrcImageUrl: result.message ? result.message.sqrcImageUrl : null,
+            sqrcHint: Resource.msg("msg.sqrc.display.hint", "account", null),
+            sqrcErrorText: Resource.msg("msg.sqrc.error.msg", "account", null)
         });
 
         next();
