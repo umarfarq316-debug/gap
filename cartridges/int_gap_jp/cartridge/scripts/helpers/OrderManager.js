@@ -745,17 +745,18 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getShipmentPreference: function () {
-        var shipmentPreferences = preferences.getValue("omsshipmentpreference");
+        var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
         var shipmentPreferencesData = [];
 
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
         var shipmentSetting = shipmentSettings[shippingMethodID] || {};
-        var maxDaysToDeliver = shipmentSetting ? shipmentSetting.max_days_to_deliver : "";
-        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.min_days_to_deliver : "";
+        var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
+        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
         var method = shipmentSetting ? shipmentSetting.method : "";
         var type = shipmentSetting ? shipmentSetting.type : "";
+        var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
 
         var shipInfo = {
             addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
@@ -769,17 +770,17 @@ OrderManager.prototype = {
             taxes: this.getTaxesInfo()
         }];
 
-        var shipData = Object.assign({}, shipmentSetting, {
+        var shipData = {
             id: defaultShipment.UUID,
             type: type,
-            business_day: true,
+            business_day: inBusinessDays,
             max_days_to_deliver: maxDaysToDeliver,
             method: method,
             min_days_to_deliver: MinDaysToDeliver,
             instructions: [],
             ship_info: shipInfo,
             price_breakdown: priceBreakdown
-        });
+        };
 
         shipmentPreferencesData.push(shipData);
         return shipmentPreferencesData;
