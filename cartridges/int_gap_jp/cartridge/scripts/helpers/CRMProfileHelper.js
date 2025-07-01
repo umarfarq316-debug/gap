@@ -242,12 +242,12 @@ function getCouponDetails(memberID, couponID) {
 function redeemCoupon(memberID, couponID) {
     try {
         var httpPath = SEPARATOR + memberID + SEPARATOR + "coupons" + SEPARATOR + couponID;
-        var response = GapServicesManager.post(ApiConstants.CRM_PROFILE_SERVICE)
+        var response = GapServicesManager.get(ApiConstants.CRM_PROFILE_SERVICE)
             .setPath(httpPath)
             .setHeaders(httpHeaders)
             .send({});
 
-        return response;
+        return response.parseJSON();
     } catch (err) {
         Logger.error(err.message + ":" + err.stack);
 

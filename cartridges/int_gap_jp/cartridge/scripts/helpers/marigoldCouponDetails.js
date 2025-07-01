@@ -43,7 +43,6 @@ MarigoldCouponDetails.prototype.init = function () {
         this.couponCode = coupon.coupon.barcode;
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
         this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
-        this.qrImg = !empty(coupon.sqrcImageUrl) ? urlHelper.toHttps(coupon.sqrcImageUrl) : null;
 
         var couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
         var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");

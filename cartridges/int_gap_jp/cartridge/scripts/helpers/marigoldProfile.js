@@ -26,7 +26,7 @@ function createIconUrl(name) {
 function GetMembershipDetail(marigoldProfileRes) {
     var memberShip = [];
     var receiveRewardBrands = marigoldProfileRes.data.receive_reward_brands;
-    var brandsArray = receiveRewardBrands.includes("Both") ? ["GAP", "BANANA REPUBLIC"] : receiveRewardBrands;
+    var brandsArray = receiveRewardBrands.includes("Both") ? ["GAP", "BANANA REPUBLIC"] : [receiveRewardBrands.toUpperCase()];
 
     try {
         brandsArray.forEach(function (brand) {
