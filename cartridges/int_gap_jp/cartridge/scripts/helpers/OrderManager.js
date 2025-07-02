@@ -26,7 +26,7 @@ var formatUtil = require("*/cartridge/scripts/util/formatting");
 var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
-
+var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
 /**
  * @function getAuthValidationCode
  *
@@ -51,7 +51,6 @@ function getAuthValidationCode(transactionDetails) {
  * @returns {OrderManager}
  */
 function OrderManager(order) {
-    var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
@@ -107,13 +106,29 @@ OrderManager.prototype = {
      */
     placeOrder: function (isOrderPlaceRetry) {
         try {
+            var customerDetails = this.getCustomerDetails();
+
+            if (customerDetails && customerDetails.error === true) {
+                var errorMessage = "Order export failed due to missing required customer fields: " + (customerDetails.missingFields || []).join(", ");
+                this.logger.error(errorMessage);
+
+                return {
+                    error: {
+                        name: "OrderValidationError",
+                        message: errorMessage,
+                        missingFields: customerDetails.missingFields || [],
+                        toString: function () {
+                            return this.name + ": " + this.message;
+                        }
+                    }
+                };
+            }
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
 
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
-
             return {
                 error: error
             };
@@ -146,9 +161,6 @@ OrderManager.prototype = {
             point_of_sale: this.getPointOfSale(),
             line_items: this.getProductLines(),
             fulfillment_preferences: this.getShipmentPreference(),
-            gift_preferences: [],
-            additional_charges: [],
-            donations: [],
             payment_transactions: this.getTransactions(),
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
@@ -184,13 +196,33 @@ OrderManager.prototype = {
         var customer = this.dwOrder.customer;
         var profile = customer.profile;
 
+        var customer_id = paymentRequestDataHelper.getExternalCustomerID(customer, this.dwOrder);
+        var first_name = profile ? profile.firstName : "";
+        var last_name = profile ? profile.lastName : "";
+        var email = profile ? profile.email : this.customerEmail;
+
+        var missingFields = [];
+        if (!customer_id) missingFields.push("customer_id");
+        this.logger.error("Before validation: first_name=[" + first_name + "]");
+        if (!first_name || !first_name.trim()) missingFields.push("first_name");
+        if (!last_name || !last_name.trim()) missingFields.push("last_name");
+        if (!email || !email.trim()) missingFields.push("email");
+
+        if (missingFields.length > 0) {
+            this.logger.error("Missing required customer fields: " + missingFields.join(", "));
+            return {
+                error: true,
+                missingFields: missingFields
+            };
+        }
+
         return {
-            customer_id: paymentRequestDataHelper.getExternalCustomerID(customer, this.dwOrder),
+            customer_id: customer_id,
             customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
-            first_name: profile ? profile.firstName : "",
-            last_name: profile ? profile.lastName : "",
+            first_name: first_name,
+            last_name: last_name,
             business_name: this.orderAttrs.LINE_OF_BUSINESS,
-            email: profile ? profile.email : this.customerEmail,
+            email: email,
             phone_number: profile ? profile.phoneHome : ""
         };
     },
@@ -206,9 +238,7 @@ OrderManager.prototype = {
             device: {
                 interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION
             },
-            ip_address: request.getHttpRemoteAddress(),
-            additional_attributes: [],
-            tags: []
+            ip_address: request.getHttpRemoteAddress()
         };
     },
 
@@ -276,10 +306,6 @@ OrderManager.prototype = {
                     }],
                     discounts: discountPromos
                 };
-                
-                productLine.instructions = [];
-                productLine.tags = [];
-                        
                 productLines.push(productLine);
                 line_number++;
             }
@@ -432,6 +458,7 @@ OrderManager.prototype = {
 
     getTransactions: function () {
         var transactions = [];
+        const AUTHORIZED = "AUTHORIZED";
         try {
             var ccPaymentInstruments;
             var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
@@ -456,7 +483,7 @@ OrderManager.prototype = {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     }
 
-                    paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+                    paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
 
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
@@ -471,11 +498,14 @@ OrderManager.prototype = {
                             mode:mode,
                             address:address
                         });
+                    } else {
+                        return {};
                     }
                 }
             }
         } catch (error) {
             this.logger.error("Error fetching transactions: " + error.toString());
+            return {};
         }
         return transactions;
     },
@@ -759,8 +789,7 @@ OrderManager.prototype = {
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
-            instructions: []
+            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email")
         };
 
         var priceBreakdown = [{
@@ -777,7 +806,6 @@ OrderManager.prototype = {
             max_days_to_deliver: maxDaysToDeliver,
             method: method,
             min_days_to_deliver: MinDaysToDeliver,
-            instructions: [],
             ship_info: shipInfo,
             price_breakdown: priceBreakdown
         };
