@@ -452,7 +452,7 @@ server.replace(
                 registrationForm.customer.email.value = customerProfile.email;
                 registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth ? accountModel.profile.dateOfBirth : customerBirthDate;
                 registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
-                var genderValue = accountModel.profile.gender !== "null" ? accountModel.profile.gender : customerProfile.gender;
+                var genderValue = (!empty(accountModel.profile.gender) && accountModel.profile.gender !== "null" && accountModel.profile.gender !== undefined) ? accountModel.profile.gender : customerProfile.gender;
                 registrationForm.customer.gender.options.forEach(function (gender) {
                     if (gender.value === genderValue) {
                         gender.checked = true;
