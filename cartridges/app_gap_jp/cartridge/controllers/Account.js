@@ -201,6 +201,7 @@ server.replace(
         var formErrors = require("*/cartridge/scripts/formErrors");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
@@ -268,6 +269,18 @@ server.replace(
                     } else {
                         var apiProfile = apiResponse.parseJSON();
                         crmMemberID = apiProfile.externalCustomerId;
+                    }
+                } else if (registrationFormObj.validForm && upgradeOnly) {
+                    // Update user profile in GapTech
+                    var profileResult = profileHelpers.updateUserProfile(registrationFormObj);
+
+                    if (empty(profileResult) || !profileResult.valid) {
+                        res.json({
+                            success: false,
+                            invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
+                            errorMessage: Resource.msg("edit.profile.service.error", "account", null),
+                            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                        });
                     }
                 }
 
