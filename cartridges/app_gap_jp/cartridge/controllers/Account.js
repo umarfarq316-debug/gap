@@ -200,6 +200,7 @@ server.replace(
         var formErrors = require("*/cartridge/scripts/formErrors");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
@@ -267,6 +268,18 @@ server.replace(
                     } else {
                         var apiProfile = apiResponse.parseJSON();
                         crmMemberID = apiProfile.externalCustomerId;
+                    }
+                } else if (registrationFormObj.validForm && upgradeOnly) {
+                    // Update user profile in GapTech
+                    var profileResult = profileHelpers.updateUserProfile(registrationFormObj);
+
+                    if (empty(profileResult) || !profileResult.valid) {
+                        res.json({
+                            success: false,
+                            invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
+                            errorMessage: Resource.msg("edit.profile.service.error", "account", null),
+                            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                        });
                     }
                 }
 
@@ -433,14 +446,15 @@ server.replace(
                 customerBirthDate = customerProfile.formattedBirthDate;
 
                 registrationForm.customer.firstname.value = customerProfile.firstName;
-                registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
+                registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana ? accountModel.profile.firstNameKatakana : customerProfile.firstNameKana;
                 registrationForm.customer.lastname.value = customerProfile.lastName;
-                registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
+                registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana ? accountModel.profile.lastNameKatakana : customerProfile.lastNameKana;
                 registrationForm.customer.email.value = customerProfile.email;
-                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth;
+                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth ? accountModel.profile.dateOfBirth : customerBirthDate;
                 registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
+                var genderValue = accountModel.profile.gender !== "null" ? accountModel.profile.gender : customerProfile.gender;
                 registrationForm.customer.gender.options.forEach(function (gender) {
-                    if (gender.value === accountModel.profile.gender) {
+                    if (gender.value === genderValue) {
                         gender.checked = true;
                         registrationForm.customer.gender.selectedOption = gender;
                     }
