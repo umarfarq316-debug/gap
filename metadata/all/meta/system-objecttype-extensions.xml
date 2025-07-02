@@ -7183,6 +7183,13 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="sriCookieExpiry">
+                <display-name xml:lang="x-default">Sri Cookie Expiry</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>1</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="status_order">
                 <display-name xml:lang="x-default">Status Order</display-name>
                 <type>text</type>
@@ -8030,6 +8037,7 @@
                 <attribute attribute-id="onlineMertixPrefix"/>
                 <attribute attribute-id="tmsCookieExpiry"/>
                 <attribute attribute-id="showMyDeviceCheckbox"/>
+                <attribute attribute-id="sriCookieExpiry"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>
