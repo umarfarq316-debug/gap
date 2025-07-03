@@ -5,7 +5,7 @@
     window.FindMine.match({
         application: "${fmConfiguration.appID}",
         product_id: "${styleId}",
-        product_color_id: "${colorDetails.ID.length == 9 ? colorDetails.ID.substring(6,8): colorDetails.ID.substring(7,9)}",
+        product_color_id: "${pdict.product.id.length == 9 ? pdict.product.id.substring(6,8): pdict.product.id.substring(7,9)}",
         product_price: ${product.price && product.price.sales && product.price.sales.value ? product.price.sales.value : null },
         product_in_stock:${isInStock},
         product_on_sale: ${temporaryDiscount || markdownDiscount || false},

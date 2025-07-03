@@ -19,9 +19,8 @@
             type: "Product",
             ns: "product"
         };
-        var colorDetails = require("dw/catalog/ProductMgr").getProduct(pdict.product.id);
         // eslint-disable-next-line no-unused-vars
-        var styleId = colorDetails && colorDetails.masterProduct && colorDetails.masterProduct.ID ? colorDetails.masterProduct.ID : null;
+        var styleId = pdict.masterProductID;
     </isscript>
 
     <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page" />
@@ -31,7 +30,7 @@
     <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
     <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
     <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
-    <isset name="isInStock" value="${cartHelper.isProductInStock(colorDetails.ID)}" scope="page" />
+    <isset name="isInStock" value="${cartHelper.isProductInStock(pdict.product.id)}" scope="page" />
     <isset name="temporaryDiscount" value="${product.price ? product.price.promotionPriceAvailable : null}" scope="page" />
     <isset name="markdownDiscount" value="${product.price ? product.price.markdownPriceAvailable : null}" scope="page" />
     <isset name="storeProductId" value="${pdict.storeProdId ? pdict.storeProdId : product.id}" scope="page" />

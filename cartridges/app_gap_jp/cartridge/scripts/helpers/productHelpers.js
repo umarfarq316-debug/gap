@@ -7,6 +7,8 @@ var Logger = require("dw/system/Logger");
 var Site = require("dw/system/Site");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var preferences = require("*/cartridge/scripts/helpers/preference");
+var URLUtils = require("dw/web/URLUtils");
+var ProductMgr = require("dw/catalog/ProductMgr");
 
 // pref
 var defaultVariationPref = preferences.getValue("defaultVariationValues");
@@ -23,8 +25,6 @@ base.getCustomAttribute = function (product, attr) {
 // to get the carouselObject when if we have the video custom attribute or else it will be images
 base.getCarouselObject = function (req) {
     var ProductFactory = require("*/cartridge/scripts/factories/product");
-    var ProductMgr = require("dw/catalog/ProductMgr");
-
     var urlPrefix = preferences.getValue("akamaiPrefix");
     var params = req.querystring;
     var product = ProductFactory.get(params);
@@ -75,21 +75,21 @@ base.getShopTheLookImages = function (pid) {
 };
 
 base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
-    var URLUtils = require("dw/web/URLUtils");
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
     var params = querystring;
     var product = ProductFactory.get(params);
-
+    var masterProduct;
     if (product.productType === "variant" || product.productType === "variationGroup") {
         var prd = ProductMgr.getProduct(params.pid);
-        var masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
+        masterProduct = ProductFactory.get({pid: prd.isMaster() ? prd.ID : prd.masterProduct.ID});
 
         if (masterProduct && masterProduct.price && masterProduct.price.type === "range") {
             product.rangePrice = masterProduct.price;
         }
+    } else if (product.productType === "master") {
+        masterProduct = product;
     }
 
     var addToCartUrl = URLUtils.url("Cart-AddProduct");
@@ -119,13 +119,12 @@ base.showProductPage = function showProductPage(querystring, reqPageMetaData) {
         breadcrumbs: breadcrumbs,
         canonicalUrl: canonicalUrl,
         schemaData: schemaData,
-        orderable: orderable
+        orderable: orderable,
+        masterProductID: masterProduct.id
     };
 };
 
 base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) {
-    var URLUtils = require("dw/web/URLUtils");
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductFactory = require("*/cartridge/scripts/factories/shopTheLook");
     var pageMetaHelper = require("*/cartridge/scripts/helpers/pageMetaHelper");
 
@@ -143,9 +142,7 @@ base.showShopLookPage = function showShopLookPage(querystring, reqPageMetaData) 
 };
 
 base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
-    var URLUtils = require("dw/web/URLUtils");
     var CatalogMgr = require("dw/catalog/CatalogMgr");
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var Resource = require("dw/web/Resource");
 
     var category;
@@ -180,7 +177,6 @@ base.getAllBreadcrumbs = function (cgid, pid, breadcrumbs) {
 
 base.getOrderableStatus = function (productID) {
     var flag = true;
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var ProductAvailabilityModel = require("dw/catalog/ProductAvailabilityModel");
 
     var product = ProductMgr.getProduct(productID);
@@ -219,7 +215,6 @@ base.getAllImages = function (product, type) {
 
     // Get alternate images from master product, if product has less than one image or one image
     if (images.length <= 1) {
-        var ProductMgr = require("dw/catalog/ProductMgr");
         var object = require("*/cartridge/scripts/util/object");
         var currentVariationGroup;
         var selectedColor;
@@ -288,7 +283,6 @@ base.getShopLookImages = function (product, type) {
 
     // Get alternate images from master product, if product has less than one image or one image
     if (images.length < 1) {
-        var ProductMgr = require("dw/catalog/ProductMgr");
         var object = require("*/cartridge/scripts/util/object");
         var currentVariationGroup;
         var selectedColor;
@@ -369,7 +363,6 @@ base.getSizeChartHtml = function (sizeChartId) {
     var Template = require("dw/util/Template");
     var HashMap = require("dw/util/HashMap");
     var Resource = require("dw/web/Resource");
-    var URLUtils = require("dw/web/URLUtils");
     var CustomObjectMgr = require("dw/object/CustomObjectMgr");
     var CUSTOM_OBJECT_SIZE_GUIDE = "SizeGuide";
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
@@ -528,7 +521,6 @@ base.sortedSizeFiltersOnPLP = function (sizeFilters) {
 };
 
 base.generateBrandSpecificProductUrl = function (lineItem) {
-    var URLUtils = require("dw/web/URLUtils");
     var Resource = require("dw/web/Resource");
 
     var enableBrandSwitchByHostname = Site.current.preferences.custom.enableBrandSwitchByHostname;
@@ -645,7 +637,6 @@ base.getConfig = function (apiProduct, params) {
  * @returns {List} productRecList
  */
 base.getProductRecommendations = function (productID) {
-    var ProductMgr = require("dw/catalog/ProductMgr");
     var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
     var ArrayList = require("dw/util/ArrayList");
     var productObject = ProductMgr.getProduct(productID);

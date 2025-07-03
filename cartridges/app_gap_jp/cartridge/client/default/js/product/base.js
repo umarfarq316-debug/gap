@@ -1184,8 +1184,12 @@ module.exports = {
             $('#showDesktopCart').empty(); // Clear the content for desktop
         }
         
+        let hasRunUpdateDefaultVariation = false;
         window.addEventListener("load", function () {
-            updateDefaultVariationSelection();
+            if (!hasRunUpdateDefaultVariation) {
+                hasRunUpdateDefaultVariation = true;
+                updateDefaultVariationSelection();
+            }
         });
         $(document).on("click", ".color-attribute", function () {
             var inventory = $(this).attr("data-inventory-url");
@@ -1197,19 +1201,22 @@ module.exports = {
         $(document).on("change", ".quantity-select", function (e) {
             e.preventDefault();
 
-            var $productContainer = $(this).closest(".product-detail");
+            const $select = $(this);
+            let $productContainer = $select.closest(".product-detail");
             if (!$productContainer.length) {
-                $productContainer = $(this).closest(".modal-content").find(".product-quickview");
+                $productContainer = $select.closest(".modal-content").find(".product-quickview");
             }
 
             if ($(".bundle-items", $productContainer).length === 0) {
-                attributeSelect($(e.currentTarget).find("option:selected").data("url"),
-                    $productContainer);
+                const selectedUrl = $select.find("option:selected").data("url");
+                if (selectedUrl) {
+                    attributeSelect(selectedUrl, $productContainer);
+                }
             }
         });
 
         $('.attributeslengthJS button').each(function() {
-            var buttonContent = $(this).html().trim().replace(/\s+/g, '');  // Get and clean up button content
+            const buttonContent = $(this).text().trim().replace(/\s+/g, '');  // Get and clean up button content
             if (buttonContent.length > 4) {  // If content length is more than 5
               $(this).addClass('longTextJS');  // Add class
             }
@@ -1219,7 +1226,7 @@ module.exports = {
             if ($(".js-attribute-selector").hasClass("selected")) {
                 $(".brPDP .quantity-select").show();
             } else {
-                $("brPDP .quantity-select").hide();
+                $(".brPDP .quantity-select").hide();
             }
         });
     },

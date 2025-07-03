@@ -18,25 +18,26 @@ function updateAddToCartEnableDisableOtherElements(enableOrDisable) {
 function updateWishlistIcon(response) {
     var url = $(".add-to-wishlist-icon").attr("data-url");
     var pid = response.data.product.id;
-
-    $.spinner().start();
-    $.ajax({
-        url: url,
-        type: "get",
-        dataType: "html",
-        data: {
-            pid: pid,
-            isPDP:true
-        },
-        success: function (data) {
-            $(".add-to-wishlist-icon").empty();
-            $(".add-to-wishlist-icon").append($(data).filter(".add-to-wishlist-icon").html());
-            $.spinner().stop();
-        },
-        error: function () {
-            $.spinner().stop();
-        }
-    });
+    if (url != undefined) {
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: "get",
+            dataType: "html",
+            data: {
+                pid: pid,
+                isPDP:true
+            },
+            success: function (data) {
+                $(".add-to-wishlist-icon").empty();
+                $(".add-to-wishlist-icon").append($(data).filter(".add-to-wishlist-icon").html());
+                $.spinner().stop();
+            },
+            error: function () {
+                $.spinner().stop();
+            }
+        });
+    }
 }
 
 function zoomEvents() {
