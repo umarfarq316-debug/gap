@@ -460,6 +460,15 @@ server.replace(
                     }
                 });
 
+                if (empty(registrationForm.customer.gender.selectedOption)) {    
+                    registrationForm.customer.gender.options.forEach(function (gender) {
+                        if (gender.value === customerProfile.gender) {
+                            gender.checked = true;
+                            registrationForm.customer.gender.selectedOption = customerProfile.gender;
+                        }
+                    });
+                }
+
                 registrationForm.customer.livewith.options.forEach(function (livewith) {
                     if ((customerProfile.livesWith || []).indexOf(livewith.value) != -1) {
                         livewith.checked = true;
