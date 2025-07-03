@@ -16,6 +16,7 @@ var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManage
 var ApiConstants = require("*/cartridge/scripts/APIConstants");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var BrandHelper = require("*/cartridge/scripts/helpers/brand");
+var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 
 var activeBrandID = BrandHelper.getActiveBrandId();
 var marketCode = preferences.getValue("countryCode").value;
@@ -103,6 +104,7 @@ module.exports = {
                 }
 
                 session.privacy.profileInfo = sessionHelper.createSessionCustomCacheObj(userInfo);
+                cookieUtils.setSriCookie(authObject.piSriValue);
             }
 
             return {
