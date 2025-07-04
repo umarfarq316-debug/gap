@@ -24,6 +24,8 @@ MarigoldCouponDetails.prototype.init = function () {
         var applicableBrands = applicableCouponBrands.getApplicableBrands();
         var appliedCoupons = applicableCouponBrands.getAppliedCoupons();
         var availableStoreTypes = coupon ? coupon.offer.subheading : [];
+        var availableCouponCategories = coupon ? coupon.offer.categories[1] : [];
+        var isMultiCoupon = availableCouponCategories.includes("unlimited");
         var storeTypeArray = availableStoreTypes.split(",").map(storeType => storeType.trim());
         var hasOnlineCoupon = availableStoreTypes.toLowerCase()
             .split(",")
@@ -37,6 +39,7 @@ MarigoldCouponDetails.prototype.init = function () {
         this.applicableOnCurrentBasket = applicableBrands.indexOf(this.brandID) != -1;
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
+        this.multiCoupon = isMultiCoupon;
         this.hybrid = hasOnlineCoupon && storeTypeArray.length > 1;
         this.inStore = !hasOnlineCoupon && storeTypeArray.length > 0;
         this.online = hasOnlineCoupon && !this.hybrid;
