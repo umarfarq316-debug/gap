@@ -87,15 +87,10 @@ MarigoldCouponsList.prototype = {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
 
                 if (couponList.length > 0) {
-                    var eventIdCounts = couponList.reduce(function (counts, coupon) {
-                        var eventId = coupon.barcode;
-                        counts[eventId] = (counts[eventId] || 0) + 1;
-                        return counts;
-                    }, {});
                     var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCoupon");
 
                     this.allCoupons = couponList.map(function (coupon) {
-                        return new marigoldCouponModel(coupon, eventIdCounts);
+                        return new marigoldCouponModel(coupon);
                     });
                     this.empty = false;
                 }
@@ -118,6 +113,8 @@ MarigoldCouponsList.prototype = {
     // @return {Array} the coupons list sorted by brand, type, store and expiry date
     getSortedCouponList: function () {
         try {
+            var seen = {};
+            var appliedCoupons = [];
             var couponsList = this.allCoupons.length > 0 ? this.allCoupons : this.getAllCoupons();
             if (couponsList.length == 0) {
                 return [];
@@ -130,9 +127,14 @@ MarigoldCouponsList.prototype = {
             var sortedCouponsList = this.sortCoupons();
 
             var basket = BasketMgr.getCurrentOrNewBasket();
-            var appliedCoupons = sortedCouponsList.allCoupons
-                .filter(function (reward) { return reward.applied; })
-                .map(function (reward) { return reward.offerResponseId; });
+            sortedCouponsList.allCoupons.forEach(function (reward) {
+                if (reward.applied && !seen[reward.couponCode]) {
+                    seen[reward.couponCode] = true;
+                    appliedCoupons.push(reward.offerResponseId);
+                } else {
+                    reward.applied = false;
+                }
+            });     
 
             Transaction.wrap(function () {
                 basket.custom.appliedCouponIDs = JSONHelper.stringify(appliedCoupons);
