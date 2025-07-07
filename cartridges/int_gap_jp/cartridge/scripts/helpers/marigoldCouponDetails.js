@@ -25,7 +25,6 @@ MarigoldCouponDetails.prototype.init = function () {
         var appliedCoupons = applicableCouponBrands.getAppliedCoupons();
         var availableStoreTypes = coupon ? coupon.offer.subheading : [];
         var availableCouponCategories = coupon ? coupon.offer.categories[1] : [];
-        var isMultiCoupon = availableCouponCategories.includes("unlimited");
         var storeTypeArray = availableStoreTypes.split(",").map(storeType => storeType.trim());
         var hasOnlineCoupon = availableStoreTypes.toLowerCase()
             .split(",")
@@ -39,6 +38,7 @@ MarigoldCouponDetails.prototype.init = function () {
         this.applicableOnCurrentBasket = applicableBrands.indexOf(this.brandID) != -1;
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
+        this.multiCoupon = availableCouponCategories.includes("unlimited");
         this.hybrid = hasOnlineCoupon && storeTypeArray.length > 1;
         this.inStore = !hasOnlineCoupon && storeTypeArray.length > 0;
         this.online = hasOnlineCoupon && !this.hybrid;
@@ -46,7 +46,7 @@ MarigoldCouponDetails.prototype.init = function () {
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
         this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
 
-        var couponType = Resource.msg("label.coupons.type." + (isMultiCoupon ? "multiple" : "single"), "account", null);
+        var couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
         var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");
 
         this.type = Resource.msgf("coupons.type." + typeResource, "account", null, couponType);
