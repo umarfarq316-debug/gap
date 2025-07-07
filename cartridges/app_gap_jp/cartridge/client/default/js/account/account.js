@@ -210,3 +210,16 @@ $(document).ready(function () {
         validateCardExpiryDate();
     });
 });
+
+$(window).on("load", function () {
+    if ($(".crm-account-upgrade").length > 0) {
+        let zipInput = $("input#customerZipCodedefault");
+        let zipVal = zipInput.val();
+
+        if (zipVal === "und-efin" || zipVal === "undefined") {
+            zipInput.val(""); // or use ' ' if you want a space
+        } else {
+            console.log("hi");
+        }
+    }
+});
