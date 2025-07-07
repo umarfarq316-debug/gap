@@ -218,8 +218,6 @@ $(window).on("load", function () {
 
         if (zipVal === "und-efin" || zipVal === "undefined") {
             zipInput.val(""); // or use ' ' if you want a space
-        } else {
-            console.log("hi");
         }
     }
 });
