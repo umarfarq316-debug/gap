@@ -400,6 +400,23 @@
     }
 }
 
+.product-slide {
+    .overlay-badge {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        padding: 4px;
+        background: $white;
+        color: $black;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.18px;
+        line-height: 13.5px;
+        @include media-breakpoint-down(sm) {
+            font-size: 9px;
+        }
+    }
+}
 .pdp-carousel-modal {
     .thumbnails {
         .slick-list {
