@@ -111,19 +111,6 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
     </script>
     <script async src="${URLUtils.staticURL('/js/ThreatMetrix.js')}" type="text/javascript"></script>
 </isif>
-
 <script type="application/ld+json">
-{
-      "@context": https://schema.org,
-      "@type": "OnlineStore",
-      "name": "BANANA REPUBLIC公式オンラインストア",
-      "url": "https://bananarepublic.gap.co.jp/",
-      "sameAs": "[https://www.facebook.com/BRJapan/ ,    https://www.instagram.com/bananarepublic_jp ,    https://jp.pinterest.com/bananarepublic/   ]",
-      "logo": "https://bananarepublic.gap.co.jp/on/demandware.static/Sites-ShopJP-Site/-/default/static/images/logo/br-logo-256.png",
-      "description": "BANANA REPUBLIC公式オンラインストアでは、ウィメンズ（レディース）とメンズのアパレル、シューズ、アクセサリーを豊富にご用意しています。サンフランシスコで1978年に創業以来、上質な素材使いを特徴とした上品で汎⽤性のあるワードローブを提供してきました。考え抜かれたデザインで、本格的なものづくりに拘ったコレクションは、何度でも新しい感覚で着られ、どんなスタイルにもあうラインナップが揃っています。",
-      "contactPoint": {
-        "contactType": "Customer Service",
-        "url": "https://bananarepublic.gap.co.jp/contactus/",
-      }
-}
+    <iscontentasset aid="favicon-seo-json" />
 </script>
