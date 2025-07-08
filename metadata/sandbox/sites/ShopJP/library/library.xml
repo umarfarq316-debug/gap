@@ -1439,6 +1439,19 @@
         <page-attributes/>
     </content>
 
+    <content content-id="favicon-seo-json">
+    <display-name xml:lang="x-default">Json for setting favicon to SEO</display-name>
+    <description xml:lang="x-default">Json for setting favicon to SEO</description>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">{&#13;      &quot;@context&quot;: https://schema.org,&#13;      &quot;@type&quot;: &quot;OnlineStore&quot;,&#13;      &quot;name&quot;: &quot;BANANA REPUBLIC公式オンラインストア&quot;,&#13;      &quot;url&quot;: &quot;https://bananarepublic.gap.co.jp/&quot;,&#13;      &quot;sameAs&quot;: &quot;[https://www.facebook.com/BRJapan/ ,    https://www.instagram.com/bananarepublic_jp ,    https://jp.pinterest.com/bananarepublic/   ]&quot;,&#13;      &quot;logo&quot;: &quot;images/icons/br-logo-256.png?$staticlink$&quot;,&#13;      &quot;description&quot;: &quot;BANANA REPUBLIC公式オンラインストアでは、ウィメンズ（レディース）とメンズのアパレル、シューズ、アクセサリーを豊富にご用意しています。サンフランシスコで1978年に創業以来、上質な素材使いを特徴とした上品で汎⽤性のあるワードローブを提供してきました。考え抜かれたデザインで、本格的なものづくりに拘ったコレクションは、何度でも新しい感覚で着られ、どんなスタイルにもあうラインナップが揃っています。&quot;,&#13;      &quot;contactPoint&quot;: {&#13;        &quot;contactType&quot;: &quot;Customer Service&quot;,&#13;        &quot;url&quot;: &quot;https://bananarepublic.gap.co.jp/contactus/&quot;,&#13;      }&#13;}</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+  
+
     <content content-id="22c29488ef0d0abe3e880b274b">
         <display-name xml:lang="x-default">230616_Stories</display-name>
         <type>component.commerce_assets.staticPage</type>
