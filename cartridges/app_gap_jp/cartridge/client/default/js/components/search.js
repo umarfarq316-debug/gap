@@ -646,4 +646,17 @@ function updateTileData(response, self) {
         });
     }
     $(self).closest(".product-tile").find(".marketing-flags").html(marketingFlags);
+
+
+    // Update overlay badge
+    var flags = response.product.marketingFlags;
+    var valueAtPosition10 = null;
+
+    $.each(flags, function(index, flag) {
+        if (flag.position === "10") {
+            valueAtPosition10 = flag.value;
+            return false; 
+        }
+    });
+    $(self).closest(".product-tile").find(".overlay-badge").text(valueAtPosition10);
 }
