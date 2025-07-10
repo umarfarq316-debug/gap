@@ -112,7 +112,8 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
     <script async src="${URLUtils.staticURL('/js/ThreatMetrix.js')}" type="text/javascript"></script>
 </isif>
 <isif condition="${!brandHelper.isGAPBrand()}">
-    <script type="application/ld+json">
-        <iscontentasset aid="favicon-seo-json" />
-    </script>
+    <isset name="faviconContent" value="${require('dw/content/ContentMgr').getContent('favicon-seo-json')}" scope="page" />
+    <isif condition="${faviconContent.custom.body}">
+        <isprint value="${faviconContent.custom.body}" encoding="off" />
+    </isif>
 </isif>
