@@ -59,6 +59,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/GAPfavicon.ico')}" />
 <iselse>
     <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/BRfavicon.ico')}" />
+    <link rel="apple-touch-icon"  href="${URLUtils.staticURL('.images/logo/br-logo-180.png')}"/>
 </isif>
 <link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
 <isloop items="${ require('*/cartridge/scripts/assets.js').styles }" var="style">
@@ -108,5 +109,10 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
             window.tmxSitePreferences.cookieExpiryMinutes = "${currentSite.preferences.custom.tmsCookieExpiry}";
             window.tmxSitePreferences.tmxDomain = "${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ''}";
     </script>
-    <script async src="${URLUtils.staticURL('/js/ThreatMetrix.js')}" type="text/javascript"></script> 
+    <script async src="${URLUtils.staticURL('/js/ThreatMetrix.js')}" type="text/javascript"></script>
+</isif>
+<isif condition="${!brandHelper.isGAPBrand()}">
+    <script type="application/ld+json">
+        <iscontentasset aid="favicon-seo-json" />
+    </script>
 </isif>
