@@ -396,10 +396,10 @@ server.replace(
         profileForm.customer.lastname.value = accountModel.profile.lastName;
         profileForm.customer.email.value = accountModel.profile.emailAddress;
         profileForm.customer.postalCode.value = accountModel.profile.zipCode;
-        profileForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
-        profileForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
-        profileForm.customer.gender.value = accountModel.profile.gender;
-        profileForm.customer.birthdate.value = accountModel.profile.dateOfBirth;
+        profileForm.customer.firstnameKana.value = !empty(accountModel.profile.firstNameKatakana) ? accountModel.profile.firstNameKatakana: '';
+        profileForm.customer.lastnameKana.value = !empty(accountModel.profile.lastNameKatakana) ? accountModel.profile.lastNameKatakana : '';
+        profileForm.customer.gender.value = !empty(accountModel.profile.gender)? accountModel.profile.gender: '';
+        profileForm.customer.birthdate.value = !empty(accountModel.profile.dateOfBirth) ? accountModel.profile.dateOfBirth: '';
 
         // Get membership link
         var externalLinks = CRMProfileHelper.getExternalLinks();
@@ -427,28 +427,19 @@ server.replace(
                 customerBirthDate = customerProfile.formattedBirthDate;
 
                 registrationForm.customer.firstname.value = customerProfile.firstName;
-                registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana ? accountModel.profile.firstNameKatakana : customerProfile.firstNameKana;
+                registrationForm.customer.firstnameKana.value = !empty(accountModel.profile.firstNameKatakana) ? accountModel.profile.firstNameKatakana : '';
                 registrationForm.customer.lastname.value = customerProfile.lastName;
-                registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana ? accountModel.profile.lastNameKatakana : customerProfile.lastNameKana;
+                registrationForm.customer.lastnameKana.value = !empty(accountModel.profile.lastNameKatakana) ? accountModel.profile.lastNameKatakana : '';
                 registrationForm.customer.email.value = customerProfile.email;
-                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth ? accountModel.profile.dateOfBirth : customerBirthDate;
+                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth ? accountModel.profile.dateOfBirth : '';
                 registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
-                var genderValue = (!empty(accountModel.profile.gender) && accountModel.profile.gender !== "null" && accountModel.profile.gender !== undefined) ? accountModel.profile.gender : customerProfile.gender;
+                var genderValue = (!empty(accountModel.profile.gender) && accountModel.profile.gender !== "null" && accountModel.profile.gender !== undefined) ? accountModel.profile.gender : '';
                 registrationForm.customer.gender.options.forEach(function (gender) {
                     if (gender.value === genderValue) {
                         gender.checked = true;
                         registrationForm.customer.gender.selectedOption = gender;
                     }
                 });
-
-                if (empty(registrationForm.customer.gender.selectedOption)) {    
-                    registrationForm.customer.gender.options.forEach(function (gender) {
-                        if (gender.value === customerProfile.gender) {
-                            gender.checked = true;
-                            registrationForm.customer.gender.selectedOption = customerProfile.gender;
-                        }
-                    });
-                }
 
                 registrationForm.customer.livewith.options.forEach(function (livewith) {
                     if ((customerProfile.livesWith || []).indexOf(livewith.value) != -1) {
