@@ -203,6 +203,7 @@ server.replace(
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
         var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var Enums = require("*/cartridge/scripts/helpers/enum");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
@@ -290,6 +291,10 @@ server.replace(
                 var isCRMCustomer = profileHelper.getCustomAttribute(currentCustomer.profile, "isCRMCustomer");
 
                 if (isCRMEnabled && registrationForm.valid) {
+                    if (customer.authenticated && empty(session.privacy.auth)) {
+                        AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);   
+                    }
+                    crmMemberID = AuthHelper.getExternalCustomerID();
                     var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
                     var crmAccountRes = crmAccountStatus.parseJSON();
 
