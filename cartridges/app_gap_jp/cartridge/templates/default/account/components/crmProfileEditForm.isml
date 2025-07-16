@@ -1,4 +1,9 @@
 <isset name="isProfileEditForm" value="${typeof formAction != 'undefined' && formAction == 'edit'}" scope="page" />
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/profileLogin.js");
+    assets.addCss("/css/profileLogin.css");
+</isscript>
 <form action="${isProfileEditForm ? URLUtils.url('Account-SaveProfile') : pdict.createAccountUrl}"
     class="${isProfileEditForm ? 'edit-profile-form crm-edit-profile-form' : 'crm-registration account-upgrade-form'}" method="POST" name="${pdict.registrationForm.htmlName}"
     >
@@ -147,9 +152,9 @@
             <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <isif condition="${isProfileEditForm || (pdict.navTabValue === 'crm_upgrade' && !empty(pdict.registrationForm.customer.birthday.value))}">
+        <isif condition="${isProfileEditForm && pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)}">
             <span class="birth-date d-block">
-                <isprint value="${pdict.customerBirthDate ? pdict.customerBirthDate : Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
+                <isprint value="${Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
             <span class="not-editable">
                 <isprint value="${Resource.msg("label.birthday.not.editable", "account", null)}" encoding="on" />
@@ -171,7 +176,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthyear"
                         name="dob-year" data-label="${Resource.msg('select.default.year','forms',null)}"
-                        class="year-selector custom-select birthday-selector"
+                        class="year-selector custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthyear">
@@ -181,7 +186,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthmonth"
                         name="dob-month" data-label="${Resource.msg('select.default.month','forms',null)}"
-                        class="month-selector custom-select birthday-selector"
+                        class="month-selector custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthmonth">
@@ -191,7 +196,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthdate"
                         name="dob-day" data-label="${Resource.msg('select.default.date','forms',null)}"
-                        class="date-selector me-1 custom-select birthday-selector"
+                        class="date-selector me-1 custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthdate">
