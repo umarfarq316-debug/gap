@@ -187,7 +187,7 @@ module.exports = {
             });
         });
 
-        $(document).on("click", "a.sqrc-link-btn", function (e) {
+        $(document).off("click", "a.sqrc-link-btn").on("click", "a.sqrc-link-btn", function (e) {
             e.preventDefault();
             var $this = $(this);
             var couponId = $this.data("coupon-id");
