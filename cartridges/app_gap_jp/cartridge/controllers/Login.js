@@ -43,6 +43,7 @@ server.replace(
         var preferences = require("*/cartridge/scripts/helpers/preference");
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
         var Enums = require("*/cartridge/scripts/helpers/enum");
+        var Logger = require("dw/system/Logger");
         var activeBrandID = brandHelper.getActiveBrandId();
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
@@ -64,13 +65,14 @@ server.replace(
                 session.custom.nativeURL = baseURL[sourceAppMapping[sourceApp]];
                 session.custom.sourceApp = sourceApp;
             }
-            if (customer.authenticated && empty(session.privacy.auth)) {
-                AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);   
-            }
         } else if (empty(action)) {
             session.custom.nativeURL = null;
         }
 
+        if (customer.authenticated && empty(session.privacy.auth)) {
+            Logger.info("calling auth service");
+            AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);   
+        }
 
         var target = req.querystring.rurl || 1;
 
