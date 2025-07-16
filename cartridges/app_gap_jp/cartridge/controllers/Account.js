@@ -201,6 +201,7 @@ server.replace(
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
         var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
@@ -274,6 +275,7 @@ server.replace(
                     var profileResult = profileHelpers.updateUserProfile(registrationFormObj);
 
                     if (empty(profileResult) || !profileResult.valid) {
+                        Logger.error("Error updating user profile");
                         res.json({
                             success: false,
                             invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
@@ -345,7 +347,6 @@ server.replace(
                 });
                 return next();
             } else {
-                var contentHelper = require("*/cartridge/scripts/helpers/content");
                 res.json({
                     fields: formErrors.getFormErrors(registrationForm),
                     serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
