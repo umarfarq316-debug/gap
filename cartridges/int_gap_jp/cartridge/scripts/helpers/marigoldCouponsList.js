@@ -55,6 +55,8 @@ MarigoldCouponsList.prototype = {
             var integration_id = AuthHelper.getExternalCustomerID();
             var couponList = [];
             var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+            var filteredCouponList = [];
+            var barcodeList = [];
 
             var marigoldAuthToken = session.privacy.marigoldAuthToken;
             var ssoToken = session.privacy.ssoToken;
@@ -87,9 +89,20 @@ MarigoldCouponsList.prototype = {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
 
                 if (couponList.length > 0) {
+                    for (var i = 0; i < couponList.length; i++) {
+                        var couponData = couponList[i];
+                        if (barcodeList.indexOf(couponData.coupon.barcode)===-1) {
+                            if (!empty(couponData.coupon.barcode)) {
+                                barcodeList.push(couponData.coupon.barcode);
+                                filteredCouponList.push(couponData);
+                            } else {
+                                filteredCouponList.push(couponData);
+                            }
+                        }
+                    }
                     var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCoupon");
 
-                    this.allCoupons = couponList.map(function (coupon) {
+                    this.allCoupons = filteredCouponList.map(function (coupon) {
                         return new marigoldCouponModel(coupon);
                     });
                     this.empty = false;
@@ -113,8 +126,6 @@ MarigoldCouponsList.prototype = {
     // @return {Array} the coupons list sorted by brand, type, store and expiry date
     getSortedCouponList: function () {
         try {
-            var seen = {};
-            var appliedCoupons = [];
             var couponsList = this.allCoupons.length > 0 ? this.allCoupons : this.getAllCoupons();
             if (couponsList.length == 0) {
                 return [];
@@ -127,14 +138,9 @@ MarigoldCouponsList.prototype = {
             var sortedCouponsList = this.sortCoupons();
 
             var basket = BasketMgr.getCurrentOrNewBasket();
-            sortedCouponsList.allCoupons.forEach(function (reward) {
-                if (reward.applied && !seen[reward.couponCode]) {
-                    seen[reward.couponCode] = true;
-                    appliedCoupons.push(reward.offerResponseId);
-                } else {
-                    reward.applied = false;
-                }
-            });     
+            var appliedCoupons = sortedCouponsList.allCoupons
+                .filter(function (reward) { return reward.applied; })
+                .map(function (reward) { return reward.offerResponseId; });    
 
             Transaction.wrap(function () {
                 basket.custom.appliedCouponIDs = JSONHelper.stringify(appliedCoupons);
