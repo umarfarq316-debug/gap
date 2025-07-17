@@ -1117,6 +1117,10 @@
     }
 }
 
+.new-recomm-slider {
+    .slick-slide > div { padding: 0 .8rem 0 0; }
+}
+
 .saved-later-items-count {
     &::before {
         content: "(";
