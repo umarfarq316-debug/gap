@@ -70,10 +70,10 @@ server.replace(
         }
 
         if (customer.authenticated && empty(session.privacy.auth)) {
-            Logger.info("calling auth service");
-            AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);   
+            AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);
+            Logger.info("While logging in account - session.privacy.auth value is: " + session.privacy.auth);   
         }
-
+        Logger.info("after calling Auth service - session.privacy.auth value is: " + session.privacy.auth);
         var target = req.querystring.rurl || 1;
 
         var userName = "";
