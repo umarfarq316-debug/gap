@@ -1827,3 +1827,38 @@
         background-position-y: 55%;
     }
 }
+
+.cart-page {
+    @include media-breakpoint-down(sm) {
+        .product-info .line-item-name a {
+            text-decoration: none;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 22px;
+        }
+        .product-info {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+        .product-info:first-of-type {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .product-info .remove-product {
+            top: 4px;
+            right: 0.4rem;
+            padding: 0 8px 16px 16px;
+        }
+        .line-item-attributes {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .product-info .item-image {
+            width: 11.6rem;
+            height: 15.3rem;
+        }
+    }
+}
