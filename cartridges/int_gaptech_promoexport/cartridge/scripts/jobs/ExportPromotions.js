@@ -21,7 +21,6 @@ function exportPromotions(pdict) {
 }
 
 function createCSV(pdict) {
-    pdict.ExportPath = "/export/promotions/PromotionData";
     if (!pdict.ExportPath) {
         return false;
     }
