@@ -152,6 +152,7 @@
             border-radius: 0;
             height: 34px;
             width: 34px;
+            border: 1px solid #ccc;
 
             @include media-breakpoint-down(sm) {
                 height: 32px;
@@ -418,9 +419,7 @@
     .attributes, .size-chart {
         box-shadow: none !important;
     }
-    .pdp-color-swatches .color-attribute {
-        margin-right: 16px;
-    }
+    
     .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border: 2px solid #404040;
         padding: 2px;
@@ -536,11 +535,11 @@
         float: left;
         width: 40px;
         height: 40px;
-        margin-right: 4px;
+        margin-right: 8px;
         margin-bottom: 4px;
     }
     .swatches__color.has-selected {
-        margin-right: 8px;
+        margin-right: 12px;
     }
     .attribute .swatches-group {
         margin-bottom: 16px;
