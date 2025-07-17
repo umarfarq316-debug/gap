@@ -4,9 +4,7 @@ var System = require('dw/system/System');
 var Site = require('dw/system/Site');
 var Status = require('dw/system/Status');
 var Logger = require('dw/system/Logger');
-var Pipelet = require('dw/system/Pipelet');
 var PromotionMgr = require('dw/campaign/PromotionMgr');
-var Promotion = require('dw/campaign/Promotion');
 var StringUtils = require('dw/util/StringUtils');
 var HashMap = require('dw/util/HashMap');
 var HashSet = require('dw/util/HashSet');
@@ -23,32 +21,32 @@ function exportPromotions(pdict) {
 }
 
 function createCSV(pdict) {
+    pdict.ExportPath = "/export/promotions/PromotionData";
     if (!pdict.ExportPath) {
         return false;
     }
 
-    var promotionsMap = new dw.util.HashMap();
+    var promotionsMap = new HashMap();
     var campaigns = PromotionMgr.getCampaigns().iterator();
 
     // Prepare a map between promotion and assigned campaigns list
     while (campaigns.hasNext()) {
         var campaign = campaigns.next();
-        var campPromotions = campaign.getPromotions().iterator();
+        var campPromotions = campaign.getPromotions().iterator();// all promotion of campaign
+        if (campaign.isEnabled()) {
+            while (campPromotions.hasNext()) {
+                var promotion = campPromotions.next(); 
 
-        while (campPromotions.hasNext()) {
-            var promotion = campPromotions.next();
-
-            // Only interested in enabled campaigns
-            if (campaign.isEnabled()) {
-                var promCampaigns = promotionsMap.get(promotion.ID);
-                if (promCampaigns == null) {
-                    promCampaigns = new HashSet();
+                // Only interested in enabled campaigns
+                    let promCampaigns = promotionsMap.get(promotion.ID);
+                    if (promCampaigns == null) {
+                        promCampaigns = new HashSet();
+                    }
+                    promCampaigns.add(campaign);// hash
+                    promotionsMap.put(promotion.ID, promCampaigns);
                 }
-                promCampaigns.add(campaign);
-                promotionsMap.put(promotion.ID, promCampaigns);
             }
         }
-    }
 
     var exportFolder = new File(GapImpexConstants.FILE_PATH + pdict.ExportPath);
     if (!exportFolder.exists()) {
@@ -79,9 +77,10 @@ function createCSV(pdict) {
         while (allPromotions.hasNext()) {
 
         	var promotion = allPromotions.next();
-            var promCampaigns = promotionsMap.get(promotion.ID);
-            writePromotion(csvWriter, promotion, promCampaigns);
-
+            let promCampaigns = promotionsMap.get(promotion.ID);
+            if(promCampaigns){
+                 writePromotion(csvWriter, promotion, promCampaigns);
+            }
         }
     } catch ( err ) {
         Logger.error( "Cannot create promotions export csv. Error is: " + err.message + "\n" + err.stack);
@@ -124,29 +123,22 @@ function writePromotion(csvWriter, promotion, campaigns) {
     var endDate = GapImpexConstants.DEFAULT_END_DATE;
 
     // Check schedule of each campaign having the promotion assigned
-    if (campaigns != null) {
-        var campIt = campaigns.iterator();
-        var now = new Calendar();
+    if (promotion != null) {
         var earliestStartDate = null;
         var latestEndDate = null;
-
-        while (campIt.hasNext()) {
-            var campaign = campIt.next();
-
-            if (campaign.getStartDate() != null) {
-                var cStartDate = new Calendar(campaign.getStartDate());
+            if (promotion.getStartDate() != null) {
+                var cStartDate = new Calendar(promotion.getStartDate());
                 if (earliestStartDate == null || cStartDate.before(earliestStartDate)) {
                     earliestStartDate = cStartDate;
                 }
             }
 
-            if (campaign.getEndDate() != null) {
-                var cEndDate = new Calendar(campaign.getEndDate());
+            if (promotion.getEndDate() != null) {
+                var cEndDate = new Calendar(promotion.getEndDate());
                 if (latestEndDate == null || cEndDate.after(latestEndDate)) {
                     latestEndDate = cEndDate;
                 }
             }
-        }
 
         if (earliestStartDate != null) {
             startDate = StringUtils.formatCalendar(earliestStartDate, GapImpexConstants.DATE_FORMAT);
