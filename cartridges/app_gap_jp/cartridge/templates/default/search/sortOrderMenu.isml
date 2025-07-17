@@ -4,7 +4,7 @@
             <span class="d-none d-md-block">
                 <isinlinesvg svg_src="icon-sort" class="icon-sort" svg_width="24" />
             </span> 
-            <img src="${URLUtils.staticURL('/images/Frame.svg')}" style="width: 24px; margin-top: 3px; height: 24px;" class="svg-icon icon svg-wrapper svg-icon-sort d-md-none" alt="cart icon" />
+            <img src="${URLUtils.staticURL('/images/Frame.svg')}" style="width: 24px; margin-top: 2px; height: 24px;" class="svg-icon icon svg-wrapper svg-icon-sort d-md-none" alt="cart icon" />
         <iselse>
             <isinlinesvg svg_src="icon-sort" class="icon-sort" svg_width="24" />
         </isif>
