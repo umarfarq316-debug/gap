@@ -202,6 +202,8 @@ server.replace(
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
         var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
@@ -239,10 +241,13 @@ server.replace(
                     registrationFormObj.form.login.passwordconfirm.error = Resource.msg("error.password.mismatch", "account", null);
                 }
 
+                if (customer.authenticated && empty(session.privacy.auth)) {
+                    AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);   
+                }
+
                 // checks the account registration form is valid and password matches the password constraints
                 // and creates the customer account in GAP external system
                 if (registrationFormObj.validForm && !upgradeOnly) {
-                    var AuthHelper = require("*/cartridge/scripts/login/auth");
                     var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
 
                     if (apiResponse.error) {
@@ -289,6 +294,7 @@ server.replace(
                 var isCRMCustomer = profileHelper.getCustomAttribute(currentCustomer.profile, "isCRMCustomer");
 
                 if (isCRMEnabled && registrationForm.valid) {
+                    crmMemberID = AuthHelper.getExternalCustomerID();
                     var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
                     var crmAccountRes = crmAccountStatus.parseJSON();
 
