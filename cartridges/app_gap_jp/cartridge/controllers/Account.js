@@ -296,6 +296,10 @@ server.replace(
 
                 if (isCRMEnabled && registrationForm.valid) {
                     crmMemberID = AuthHelper.getExternalCustomerID();
+                    if (customer.authenticated && empty(crmMemberID)) {
+                        crmMemberID = customer.profile && customer.profile.credentials.externalID ? customer.profile.credentials.externalID : "";
+                    }
+                    Logger.info("crmMemberID while account submit: " + crmMemberID);
                     var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
                     var crmAccountRes = crmAccountStatus.parseJSON();
 

@@ -54,6 +54,10 @@ function updateUserProfile(profileObj) {
     try {
         var headers = serviceHelper.getProfileServiceHeaders(APIConstants.CUSTOMER_POST_SERVICE);
         var externalCustomerID = AuthHelper.getExternalCustomerID();
+        if (customer.authenticated && empty(externalCustomerID)) {
+            externalCustomerID = customer.profile && customer.profile.credentials.externalID ? customer.profile.credentials.externalID : "";
+        }
+        Logger.info("externalCustomerID while profile update: " + externalCustomerID);
 
         if (empty(headers) || empty(externalCustomerID)) {
             return { error: true };
