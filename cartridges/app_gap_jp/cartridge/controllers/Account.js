@@ -241,12 +241,6 @@ server.replace(
                     registrationFormObj.form.login.passwordconfirm.valid = false;
                     registrationFormObj.form.login.passwordconfirm.error = Resource.msg("error.password.mismatch", "account", null);
                 }
-                Logger.info("before account form submitting - session.privacy.auth value is: " + session.privacy.auth);
-                if (customer.authenticated && empty(session.privacy.auth)) {
-                    AuthHelper.finalizeOAuthLogin(Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION);
-                    Logger.info("after Auth service call - session.privacy.auth value is: " + session.privacy.auth);   
-                }
-                Logger.info("after account form submitting - session.privacy.auth value is: " + session.privacy.auth);
                 // checks the account registration form is valid and password matches the password constraints
                 // and creates the customer account in GAP external system
                 if (registrationFormObj.validForm && !upgradeOnly) {
@@ -300,7 +294,6 @@ server.replace(
                     if (customer.authenticated && empty(crmMemberID)) {
                         crmMemberID = customer.profile && customer.profile.credentials.externalID ? customer.profile.credentials.externalID : "";
                     }
-                    Logger.info("crmMemberID while account submit: " + crmMemberID);
                     var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
                     var crmAccountRes = crmAccountStatus.parseJSON();
 
