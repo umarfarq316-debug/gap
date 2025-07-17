@@ -6,12 +6,7 @@
 <isset name="System" value="${require('dw/system/System')}" scope="page" />
 <isset name="activeBrandID" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
 
-<head>
-    <isset name="enableThreatMatrix" value="${dw.system.Site.current.preferences.custom.enableThreatMatrix}" scope="page" />
-    <isif condition="${enableThreatMatrix}">
-        <isinclude template="threatMatrix" />
-    </isif>
-</head>
+<head></head>
 
 <iscomment>
     The page meta title will be replaced by Altezza content otherwise will default to SFCC rule based content
@@ -64,6 +59,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/GAPfavicon.ico')}" />
 <iselse>
     <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/BRfavicon.ico')}" />
+    <link rel="apple-touch-icon"  href="${URLUtils.staticURL('.images/logo/br-logo-180.png')}"/>
 </isif>
 <link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
 <isloop items="${ require('*/cartridge/scripts/assets.js').styles }" var="style">
@@ -104,4 +100,19 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
     </script>
     <script async src="${URLUtils.staticURL('/js/NewRelic.js')}" type="text/javascript"></script>
 </isif>
-
+<isif condition="${currentSite.preferences.custom.enableThreatMatrix}">
+    <script>
+            window.tmxSitePreferences = {};
+            window.tmxSitePreferences.orgID = "${currentSite.preferences.custom.threatMatrixOrgId}";
+            window.tmxSitePreferences.metrixUrlPref = "${currentSite.preferences.custom.onlineMertixPrefix}";
+            window.tmxSitePreferences.sessionID = "${session.sessionID}";
+            window.tmxSitePreferences.cookieExpiryMinutes = "${currentSite.preferences.custom.tmsCookieExpiry}";
+            window.tmxSitePreferences.tmxDomain = "${dw.system.Site.current.preferences.custom ? dw.system.Site.current.preferences.custom.tmsCookieDomain : ''}";
+    </script>
+    <script async src="${URLUtils.staticURL('/js/ThreatMetrix.js')}" type="text/javascript"></script>
+</isif>
+<isif condition="${!brandHelper.isGAPBrand()}">
+    <script type="application/ld+json">
+        <iscontentasset aid="favicon-seo-json" />
+    </script>
+</isif>

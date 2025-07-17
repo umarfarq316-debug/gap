@@ -23,10 +23,14 @@ base.getStores = function (radius, postalCode, lat, long, geolocation, showMap, 
     var countryCode = "JP";
     var distanceUnit = countryCode === "US" ? "mi" : "km";
     var resolvedRadius = Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius")  ? Site.getCurrent().getCustomPreferenceValue("storeLocatorRadius") : 10;
+    var standAloneRadius = Site.getCurrent().getCustomPreferenceValue("storeStandAloneMapDistance")  ? Site.getCurrent().getCustomPreferenceValue("storeStandAloneMapDistance") : 10;
 
     var searchKey = {};
     var storeMgrResult = null;
+    var stores;
     var location = {};
+    var actionUrl = url || URLUtils.url("Stores-FindStores", "showMap", true).toString();
+    var apiKey = Site.getCurrent().getCustomPreferenceValue("mapAPI");
 
     var distanceFromSearch = [];
     if (storeID) {
@@ -43,6 +47,7 @@ base.getStores = function (radius, postalCode, lat, long, geolocation, showMap, 
 
         storeMgrResult = new LinkedHashMap();
         storeMgrResult.put(store, 0);
+        stores = new StoresModel(storeMgrResult.keySet(), searchKey, standAloneRadius, actionUrl, apiKey, distanceFromSearch);
     } else {
         // find by coordinates (detect location)
         location.lat = lat && long ? parseFloat(lat) : geolocation.latitude;
@@ -50,10 +55,8 @@ base.getStores = function (radius, postalCode, lat, long, geolocation, showMap, 
         storeMgrResult = StoreMgr.searchStoresByCoordinates(location.lat, location.long, distanceUnit, resolvedRadius);
         searchKey = { lat: location.lat, long: location.long };
         distanceFromSearch = storeMgrResult.values();
+        stores = new StoresModel(storeMgrResult.keySet(), searchKey, resolvedRadius, actionUrl, apiKey, distanceFromSearch);
     }
-    var actionUrl = url || URLUtils.url("Stores-FindStores", "showMap", true).toString();
-    var apiKey = Site.getCurrent().getCustomPreferenceValue("mapAPI");
-    var stores = new StoresModel(storeMgrResult.keySet(), searchKey, resolvedRadius, actionUrl, apiKey, distanceFromSearch);
 
     return stores;
 };

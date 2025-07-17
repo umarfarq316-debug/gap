@@ -6920,6 +6920,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>false</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="overlayBadgeColor">
+                <display-name xml:lang="x-default">Overlay Badge Color</display-name>
+                <description xml:lang="x-default">Brand specific config, controls the  Overlay Badge Color</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="paymentApiAttributes">
                 <display-name xml:lang="x-default">Attributes config for payment APIs</display-name>
                 <type>text</type>
@@ -7200,6 +7207,13 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="sriCookieExpiry">
+                <display-name xml:lang="x-default">Sri Cookie Expiry</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>1</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="status_order">
                 <display-name xml:lang="x-default">Status Order</display-name>
                 <type>text</type>
@@ -7212,14 +7226,6 @@
                         "OUT_OF_STOCK": 3
                     }
                 </default-value>
-            </attribute-definition>
-            <attribute-definition attribute-id="storeDetailsUrl">
-                <display-name xml:lang="x-default">Store Details static Url</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-                <default-value>https://gapnews.jp/shops/</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="storeLocatorRadius">
                 <display-name xml:lang="x-default">Store Locator Search Distance</display-name>
@@ -7272,6 +7278,12 @@
                         <value>mi</value>
                     </value-definition>
                 </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeStandAloneMapDistance">
+                <display-name xml:lang="x-default">Store Stand Alone Map Distance</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="storeType">
                 <display-name xml:lang="x-default">Store Type</display-name>
@@ -7803,7 +7815,6 @@
                 <attribute attribute-id="includeAdobeFonts"/>
                 <attribute attribute-id="akamaiPrefix"/>
                 <attribute attribute-id="defaultVariationValues"/>
-                <attribute attribute-id="storeDetailsUrl"/>
                 <attribute attribute-id="variationAttrOrder"/>
                 <attribute attribute-id="displayFreeShippingInfo"/>
                 <attribute attribute-id="OrderTypeList"/>
@@ -7832,6 +7843,8 @@
                 <attribute attribute-id="cookieDomain"/>
                 <attribute attribute-id="enable3DSFeature"/>
                 <attribute attribute-id="3DSTimeoutSetting"/>
+                <attribute attribute-id="storeStandAloneMapDistance"/>
+                <attribute attribute-id="overlayBadgeColor"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
@@ -8048,6 +8061,7 @@
                 <attribute attribute-id="onlineMertixPrefix"/>
                 <attribute attribute-id="tmsCookieExpiry"/>
                 <attribute attribute-id="showMyDeviceCheckbox"/>
+                <attribute attribute-id="sriCookieExpiry"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>

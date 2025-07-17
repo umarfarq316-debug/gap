@@ -49,7 +49,7 @@
         </isif>
         <isif condition="${empty(pdict.svgImageDesktop) && empty(pdict.svgImageMobile)}">
             <isif condition="${!empty(pdict.imageLink)}">
-                <a href="${pdict.imageLink}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
+                <a href="${pdict.imageLink}${pdict.mlink ? (pdict.imageLink && pdict.imageLink.indexOf('?') != -1 ? '&' : '?') + 'mlink=' + pdict.mlink : ''}" class="h-100 d-flex flex-column align-items-center justify-content-center text-decoration-none">
                     <isif condition="${!empty(pdict.overlayText)}">
                         <div class="text-center">
                             <isprint value="${pdict.overlayText}" encoding="off" />

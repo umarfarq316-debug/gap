@@ -5,7 +5,7 @@ var Bytes = require("dw/util/Bytes");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 
 function getVirtuSizeObj(req, product) {
-    var formattedDate;
+    var formattedDate = null;
     if (product) {
         var dateObj = product.getOnlineFrom();
         formattedDate = formatDate(dateObj);
@@ -17,14 +17,14 @@ function getVirtuSizeObj(req, product) {
     var customer = req.currentCustomer.raw;
     var instance = "staging";
     var device = "desktop";
-
+    var hashedUserId = null;
     if (customer && customer.profile) {
         var MessageDigest = require("dw/crypto/MessageDigest");
         var Encoding = require("dw/crypto/Encoding");
         var msgDigest = new MessageDigest(MessageDigest.DIGEST_SHA_256);
         var userIdBytes = new Bytes(customer.profile.customerNo, "UTF-8");
         var hashedBytes = msgDigest.digestBytes(userIdBytes); 
-        var hashedUserId = Encoding.toHex(hashedBytes);
+        hashedUserId = Encoding.toHex(hashedBytes);
     }
     
     if (instanceType === System.PRODUCTION_SYSTEM) {
