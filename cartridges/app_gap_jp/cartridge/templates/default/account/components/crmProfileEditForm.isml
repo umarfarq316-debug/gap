@@ -130,7 +130,7 @@
         </div>
         <div class="form-group field-main customer-gender col-12 p-0 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
             <div class="d-flex gap-4">
-                <isif condition="${!isProfileEditForm}">
+                <isif condition="${!isProfileEditForm && empty(pdict.registrationForm.customer.gender.selectedOption)}">
                     <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
                 <iselse/>
                     <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required
@@ -158,7 +158,7 @@
             <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <isif condition="${isProfileEditForm && pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)}">
+        <isif condition="${isProfileEditForm || (pdict.navTabValue === 'crm_upgrade' && (pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)))}">
             <span class="birth-date d-block">
                 <isprint value="${Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
