@@ -130,7 +130,14 @@
         </div>
         <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
             <div class="d-flex gap-4">
-                <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"/>
+                <isif condition="${!isProfileEditForm && empty(pdict.registrationForm.customer.gender.selectedOption)}">
+                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                <iselse/>
+                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required
+                        value="${pdict.registrationForm.customer.gender.selectedOption.value}"
+                        data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"
+                    />
+                </isif>
                 <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                     <div class="d-flex gap-1 radio-options">
                         <input type="radio" name="gender" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
@@ -152,7 +159,7 @@
             <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <isif condition="${isProfileEditForm && pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)}">
+        <isif condition="${isProfileEditForm || (pdict.navTabValue === 'crm_upgrade' && (pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)))}">
             <span class="birth-date d-block">
                 <isprint value="${Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
