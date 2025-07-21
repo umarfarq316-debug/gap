@@ -141,6 +141,7 @@
                 <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                     <div class="d-flex gap-1 radio-options">
                         <input type="radio" name="gender" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                            <isif condition="${gender.checked}">checked</isif>
                             data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
                         <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
                             <isprint value="${gender.label}" />
