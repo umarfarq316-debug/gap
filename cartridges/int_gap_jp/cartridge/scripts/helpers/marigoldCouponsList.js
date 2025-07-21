@@ -89,21 +89,12 @@ MarigoldCouponsList.prototype = {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
 
                 if (couponList.length > 0) {
-                    for (var i = 0; i < couponList.length; i++) {
-                        var couponData = couponList[i];
-                        if (barcodeList.indexOf(couponData.coupon.barcode)===-1) {
-                            if (!empty(couponData.coupon.barcode)) {
-                                barcodeList.push(couponData.coupon.barcode);
-                                filteredCouponList.push(couponData);
-                            } else {
-                                filteredCouponList.push(couponData);
-                            }
-                        }
-                    }
                     var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCoupon");
 
-                    this.allCoupons = filteredCouponList.map(function (coupon) {
+                    this.allCoupons = couponList.map(function (coupon) {
                         return new marigoldCouponModel(coupon);
+                    }).filter(function (couponModel) {
+                        return !couponModel.empty;
                     });
                     this.empty = false;
                 }

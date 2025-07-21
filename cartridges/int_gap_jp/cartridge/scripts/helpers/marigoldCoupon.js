@@ -7,6 +7,9 @@ var Logger = require("dw/system/Logger").getLogger("GapTech", "MarigoldProfile")
 // script modules
 var urlHelper = require("*/cartridge/scripts/helpers/url");
 
+var barcodeCountMap = {};
+var seenInstanceMap = {};
+var deduplicatedCoupons = [];
 function MarigoldCoupon(obj) {
     this.empty = false;
     this.raw = obj || null;
@@ -22,6 +25,32 @@ MarigoldCoupon.prototype.init = function () {
         if (coupon == null) {
             return this;
         }
+
+        if (!empty(coupon.coupon.barcode)) {
+            const barcode = coupon.coupon.barcode;
+
+            barcodeCountMap[barcode] = (barcodeCountMap[barcode] || 0) + 1;
+
+            if (seenInstanceMap[barcode]) {
+                // Duplicate
+                this.empty = true;
+            } else {
+                // First time seeing this barcode
+                seenInstanceMap[barcode] = this; // <-- store reference to this instance
+                deduplicatedCoupons.push(barcode);
+                this.empty = false;
+            }
+
+            // Always set usesLeft to the current total so far
+            this.usesLeft = barcodeCountMap[barcode];
+
+            // But if it's the first seen coupon, update its usesLeft again to final count
+            if (seenInstanceMap[barcode] && seenInstanceMap[barcode] !== true) {
+                seenInstanceMap[barcode].usesLeft = barcodeCountMap[barcode];
+            }
+        }
+
+
         var applicableBrands = require("*/cartridge/scripts/helpers/brandCouponHelper").getApplicableBrands();
         var appliedCoupons = require("*/cartridge/scripts/helpers/brandCouponHelper").getAppliedCoupons();
         var availableStoreTypes = coupon.offer ? coupon.offer.subheading : [];
