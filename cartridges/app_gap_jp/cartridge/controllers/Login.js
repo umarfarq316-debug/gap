@@ -537,6 +537,7 @@ server.replace("Logout", function (req, res, next) {
     var cookieUtil = require("*/cartridge/scripts/helpers/cookieUtils");
     var Site = require("dw/system/Site");
 
+    var cookieDomain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
     var pi_Sri = JSONHelper.parse(session.privacy.auth); 
     if (!empty(pi_Sri)) {
         var piSriValue = pi_Sri.piSriValue;
@@ -544,6 +545,12 @@ server.replace("Logout", function (req, res, next) {
         if (revokeResponse.error) {
             // Log the error
             Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+        }
+        var sriCookie = cookieUtil.getCookie("sricookie");
+        if (sriCookie) {
+            var sriCookiePath = "/";
+            var sriCookieDomain = sriCookie.domain ? sriCookie.domain : cookieDomain;
+            cookieUtil.deleteCookie(sriCookie, sriCookiePath, sriCookieDomain);
         }
     } else {
         Logger.error("pi_Sri missing");
@@ -553,7 +560,6 @@ server.replace("Logout", function (req, res, next) {
     
     var cookie = cookieUtil.getCookie("tmxSessionID");
     if (cookie) {
-        var cookieDomain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
         var path = cookie.path ? cookie.path : "/";
         var domain = cookie.domain ? cookie.domain : cookieDomain;
         cookieUtil.deleteCookie(cookie, path, domain);
