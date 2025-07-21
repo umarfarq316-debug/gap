@@ -114,6 +114,7 @@ function getPromotionIDs(promotionIDs, order) {
  * @returns
  */
 function getOrderNewAPIInfo(orderInfo, order) {
+    var customer = order.customer;
 
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
@@ -122,8 +123,7 @@ function getOrderNewAPIInfo(orderInfo, order) {
     var StringUtils = require("dw/util/StringUtils");
     var Calendar = require("dw/util/Calendar");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-    var sessionProfile = session.customer.profile;
-
+   
     orderInfo.order_date = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
     orderInfo.order_total = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
     orderInfo.shipping_method = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
@@ -132,7 +132,8 @@ function getOrderNewAPIInfo(orderInfo, order) {
     orderInfo.enterprise_code = brandHelper.isGAPBrand() ? "GOL_JP" : "BROL_JP";
     orderInfo.ship_charge_amount = order.getAdjustedShippingTotalNetPrice().getDecimalValue().round(2).toString();
     orderInfo.total_tax_amount = order.getAdjustedMerchandizeTotalTax().add(order.getShippingTotalTax()).getDecimalValue().round(2).toString();
-    orderInfo.associate_id = sessionProfile && sessionProfile.firstName + sessionProfile && sessionProfile.lastName;
+    orderInfo.associate_id = (order.billingAddress && order.billingAddress.firstName || (customer && customer.profile && customer.profile.firstName) || "") + 
+    (order.billingAddress && order.billingAddress.lastName || (customer && customer.profile && customer.profile.lastName) || "");
     //additionalData
     var additionalData = orderInfo.additional_data = {};
     additionalData.gift_message = order.getDefaultShipment().getGiftMessage() || ""; //gift message is not implement, yet we fetch it. because it will be developed later.
@@ -227,10 +228,9 @@ module.exports = {
 
         var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture, basket);
         var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture, basket);         
-        var sessionProfile = session.customer.profile;
-        customerObj.first_name = sessionProfile && sessionProfile.firstName || order.billingAddress.firstName; //for logged in user get details from session profile else get it from billing address
-        customerObj.last_name = sessionProfile && sessionProfile.lastName || order.billingAddress.lastName;
-        customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() : sessionProfile.email;
+        customerObj.first_name = order.billingAddress && order.billingAddress.firstName ? order.billingAddress.firstName : (customer && customer.profile && customer.profile.firstName); //for logged in user get details from session profile else get it from billing address
+        customerObj.last_name =  order.billingAddress && order.billingAddress.lastName ? order.billingAddress.lastName : (customer && customer.profile && customer.profile.lastName);
+        customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() :  (customer && customer.profile && customer.profile.email);
         // gaptech.customer.fraud.status.get service is disabled in Prod
         customerObj.internal_fraud_status = "B";
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
