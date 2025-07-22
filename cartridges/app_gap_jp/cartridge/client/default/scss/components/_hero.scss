@@ -87,3 +87,15 @@
         }
     }
 }
+
+.page-not-found-container {
+    .container .slick-dots li {
+        padding: 4px !important;
+    }
+    .container-full.einstein-carousel {
+        margin-bottom: 40px;
+    }
+    ul.slick-dots {
+        padding-bottom: 0 !important;
+    }
+}
