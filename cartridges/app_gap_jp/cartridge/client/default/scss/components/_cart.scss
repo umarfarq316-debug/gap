@@ -1118,7 +1118,12 @@
 }
 
 .new-recomm-slider {
-    .slick-slide > div { padding: 0 .8rem 0 0; }
+    .slick-slide > div { 
+        padding: 0 .8rem 0 0; 
+        @include media-breakpoint-down (sm) {
+            padding: 0 16px 0 0; 
+        }
+    }
 }
 
 .saved-later-items-count {
