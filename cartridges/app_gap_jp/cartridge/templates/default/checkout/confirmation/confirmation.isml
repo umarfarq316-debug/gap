@@ -60,8 +60,8 @@
                             </isif>
                         </isif>
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
-                            <isset name="enableHideShowLoginAccount" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("hideShowAccountCreation")}" scope="page" />
-                            <isif condition="${enableHideShowLoginAccount}">
+                            <isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
+                            <isif condition="${enableLoginAndAccountSection}">
                                 <div class="confirmation-create-account col-12 card">
                                     <isinclude template="checkout/confirmation/confirmationCreateAccount" />
                                     <iscomment> ptje 1805 new content slot created for LINE message for guest user </iscomment>

@@ -1,5 +1,5 @@
-<isset name="enableHideShowLoginAccount" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("hideShowAccountCreation")}" scope="page" />
-<isif condition="${enableHideShowLoginAccount}">
+<isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
+<isif condition="${enableLoginAndAccountSection}">
     <div class="d-flex flex-column iframe-container">
         <span class="text-capitalize checkout-login-title">
             <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />

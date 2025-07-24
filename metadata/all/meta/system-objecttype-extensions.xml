@@ -6856,10 +6856,10 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="hideShowAccountCreation">
-                <display-name xml:lang="x-default">hideShowAccountCreation</display-name>
+            <attribute-definition attribute-id="enableLoginAndAccountSection">
+                <display-name xml:lang="x-default">Enable Login And Account Section</display-name>
                 <type>boolean</type>
-                <mandatory-flag>false</mandatory-flag>
+                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="mLinkTracking">
@@ -7827,7 +7827,7 @@
                 <attribute attribute-id="3DSTimeoutSetting"/>
                 <attribute attribute-id="storeStandAloneMapDistance"/>
                 <attribute attribute-id="overlayBadgeColor"/>
-                <attribute attribute-id="hideShowAccountCreation"/>
+                <attribute attribute-id="enableLoginAndAccountSection"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
