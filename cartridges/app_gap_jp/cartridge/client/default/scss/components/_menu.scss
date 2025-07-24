@@ -288,17 +288,6 @@ $slide-out-animation: left 0.5s cubic-bezier(0, 1, 0.5, 1);
     }
 }
 
-.header-nav {
-    @include media-breakpoint-down(sm) {
-        .dropdown-menu-inner .showli:last-child {
-            display: block;
-        }
-        .dropdown-menu-inner .showli {
-            display: none;
-        }
-    }
-}
-
 .multilevel-dropdown {
     .dropdown-menu {
         top: 90%;
