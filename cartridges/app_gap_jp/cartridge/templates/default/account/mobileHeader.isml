@@ -19,20 +19,12 @@
 </isif>
 <isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isif condition="${brandHelper.isGAPBrand()}">
-    <div class="d-lg-none bg-color-light-gray static-links 333">
-        <isif condition="${!pdict.CurrentCustomer.authenticated}">
-            <iscontentasset aid="hamburger-menu-unregistered-gap"/>
-        <iselse/>
-            <iscontentasset aid="hamburger-menu-registered-gap"/>
-        </isif>
+    <div class="d-lg-none bg-color-light-gray static-links">
+        <iscontentasset aid="${pdict.mobileMenuContentID}"/>
     </div>
 <iselse/>
     <div class="d-lg-none bg-color-smoke-white static-links">
-        <isif condition="${!pdict.CurrentCustomer.authenticated}">
-            <iscontentasset aid="hamburger-menu-unregistered-br"/>
-        <iselse/>
-            <iscontentasset aid="hamburger-menu-registered-br"/>
-        </isif>
+        <iscontentasset aid="${pdict.mobileMenuContentID}"/>
     </div>
 </isif>
     
