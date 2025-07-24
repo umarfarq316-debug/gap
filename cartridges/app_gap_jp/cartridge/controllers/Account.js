@@ -319,7 +319,6 @@ server.replace(
 
                         Transaction.wrap(function () {
                             currentCustomer.profile.custom.isCRMCustomer = !empty(crmAccountRes.message);
-                            currentCustomer.profile.custom.member_id = marigoldAccount ? marigoldAccount.data : marigoldAccount.data.member_id;
                         });
                     }
 
