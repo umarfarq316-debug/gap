@@ -6856,6 +6856,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="hideShowAccountCreation">
+                <display-name xml:lang="x-default">hideShowAccountCreation</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="mLinkTracking">
                 <display-name xml:lang="x-default">MLink Tracking</display-name>
                 <type>text</type>
@@ -7821,6 +7827,7 @@
                 <attribute attribute-id="3DSTimeoutSetting"/>
                 <attribute attribute-id="storeStandAloneMapDistance"/>
                 <attribute attribute-id="overlayBadgeColor"/>
+                <attribute attribute-id="hideShowAccountCreation"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
