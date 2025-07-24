@@ -148,20 +148,17 @@
 .product-detail {
     .attributes {
         .swatch-circle {
-            border: 0;
+            border-color: #99999A;
             border-radius: 0;
             height: 34px;
             width: 34px;
+            border: 1.5px solid #ccc;
 
             @include media-breakpoint-down(sm) {
                 height: 32px;
                 width: 32px;
             }
         }
-    }
-
-    .color-value.swatch-circle.swatch-value.unselectable .swatch-circle.swatch-value {
-        opacity: 0.3;
     }
 
     .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
@@ -418,9 +415,7 @@
     .attributes, .size-chart {
         box-shadow: none !important;
     }
-    .pdp-color-swatches .color-attribute {
-        margin-right: 16px;
-    }
+    
     .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border: 2px solid #404040;
         padding: 2px;
@@ -536,22 +531,22 @@
         float: left;
         width: 40px;
         height: 40px;
-        margin-right: 4px;
+        margin-right: 8px;
         margin-bottom: 4px;
     }
     .swatches__color.has-selected {
-        margin-right: 8px;
+        margin-right: 12px;
     }
     .attribute .swatches-group {
         margin-bottom: 16px;
     }
     .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
         width: 6rem;
-        height: 2px;
+        height: 4px;
         left: -12px;
-        top: 16px;
-        background: #EDEDED;
-        border: 0.1rem solid #EDEDED;
+        top: 13px;
+        background: $black;
+        border: 0.1rem solid $white;
         transform: rotate(-46deg);
         bottom: -5%;
 

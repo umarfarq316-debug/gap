@@ -542,6 +542,17 @@ function handleVariantResponse(response, $productContainer) {
     if ($(".PDP-page").length > 0 || $(".product-quickview").find(".pdp-flag").length > 0) {
         if ((response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) && !response.isComingSoon) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
+
+            var flags = response.product.marketingFlags;
+            var valueAtPosition10 = null;
+
+            $.each(flags, function(index, flag) {
+                if (flag.position === "10") {
+                    valueAtPosition10 = flag.value;
+                    return false; // break the loop
+                }
+            });
+            $(".overlay-badge").text(valueAtPosition10);
         }
     }
     if (response.productUrl) {
