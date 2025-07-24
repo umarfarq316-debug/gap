@@ -8,7 +8,7 @@
         </span>
         <isloop items="${menuItem.subCategories}" var="category">
             <isif condition="${category.subCategories}">
-                <li class="dropdown-item dropdown nav-subcategory accordion-${category.defaultCategoryAccordionOpen} collapsed ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                <li class="dropdown-item dropdown nav-subcategory accordion-${category.defaultCategoryAccordionClose} ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
                     <a href="${category.url}" id="${category.id}" class="dropdown-link dropdown-collapse d-flex ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" aria-expanded="false" tabindex="0">
                         <isprint value="${category.name}" encoding="on" />
                         <isinlinesvg svg_src="icon-arrow-down" svg_width="15"/>
