@@ -289,7 +289,7 @@ server.replace(
                 var isCRMCustomer = profileHelper.getCustomAttribute(currentCustomer.profile, "isCRMCustomer");
 
                 if (isCRMEnabled && registrationForm.valid) {
-                    crmMemberID = AuthHelper.getExternalCustomerID();
+                    crmMemberID = empty(crmMemberID) ? AuthHelper.getExternalCustomerID() : crmMemberID;
                     if (customer.authenticated && empty(crmMemberID)) {
                         crmMemberID = customer.profile && customer.profile.credentials.externalID ? customer.profile.credentials.externalID : "";
                     }
