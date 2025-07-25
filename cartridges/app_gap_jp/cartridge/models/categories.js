@@ -34,7 +34,7 @@ function categoryToObject(category, categoryLevel) {
 
     result.isSaleCategory = category.custom.isSaleCategory;
     result.disableClickOnCategory = category.custom.disableClickOnCategory;
-    result.defaultCategoryAccordionOpen = category.custom.defaultCategoryAccordionOpen;
+    result.defaultCategoryAccordionClose = category.custom.defaultCategoryAccordionClose;
 
     if (categoryLevel < 3) {//allows only upto level 2 categories to search for subcategories. Only Level 1,2 and 3 categories should be displayed on the megamenu.
         var subCategories = category.hasOnlineSubCategories() ?

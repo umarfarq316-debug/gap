@@ -459,7 +459,7 @@ module.exports = function () {
 
     $('.dropdown-item.dropdown.nav-subcategory').each(function() {
         if ($(this).hasClass('accordion-true')) {
-          $(this).removeClass('collapsed');
+          $(this).addClass('collapsed');
         }
     });
 
