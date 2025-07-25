@@ -1,5 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
 <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl pe-lg-0 ${!brandHelper.isGAPBrand() ? " ps-lg-3" : ""}">
     <div id="pdpCarousel-${product.id}" class="quick-view-pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
          
@@ -29,6 +30,12 @@
                             </div>
                         </isloop>
                     </div>
+                    <iscomment> overlay badge on PLP product tile </iscomment>
+                    <isloop items="${product.marketingFlags}" var="flag">
+                        <isif condition="${flag.position == 10}">
+                            <div class="overlay-badge" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+                        </isif>
+                    </isloop>
                 </div>
 
                 <div class="thumbnails  col-lg-12 ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'col-3 col-lg-12': ''} ${pdict.carouselObjects && pdict.carouselObjects.length == 1 ? 'd-none': ''}">
