@@ -756,6 +756,12 @@
             margin: 0;
         }
     }
+    .gap-carousel.main-images {
+        position: relative;
+        .overlay-badge {
+            z-index: 2;
+        }
+    }
 }
 
 #shopLookModal {
