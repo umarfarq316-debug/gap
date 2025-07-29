@@ -547,7 +547,7 @@ function handleVariantResponse(response, $productContainer) {
             var valueAtPosition10 = null;
 
             $.each(flags, function(index, flag) {
-                if (flag.position === "10") {
+                if (flag.position === "10" && flag.value && flag.value.trim() !== "") {
                     valueAtPosition10 = flag.value;
                     return false; // break the loop
                 }
