@@ -1875,3 +1875,39 @@
 .container.cart.cart-page .line-item-name a {
     text-decoration: none;   
 }
+
+.cart-page {
+    @include media-breakpoint-up(md) {
+        .product-info .remove-product {
+            top: 1rem !important;
+        }
+    }
+    .card .btn-cart-save-later {
+        margin-top: 10px !important;
+    }
+    .product-info .line-item-name a {
+        z-index: 999;
+        position: relative;
+    }
+    picture.picture {
+        position: relative;
+    }
+    .cart-page-band {
+        display: block !important;
+        position: absolute;
+        left: 2px;
+        bottom: 1px;
+
+        @include media-breakpoint-up(md) {
+            left: 6px;
+        }
+    }
+    @include media-breakpoint-down(sm) {
+        .product-info .line-item-attributes .attribute-name {
+            width: auto;
+        }
+        .product-info .item-attributes .product-price .price-block {
+            margin-left: 0 !important;
+        }
+    }
+}
