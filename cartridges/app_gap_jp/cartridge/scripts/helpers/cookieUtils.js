@@ -99,7 +99,7 @@ function setSriCookie(piSri)  {
     var Site = require("dw/system/Site");
     var domain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
     var expiryDays = Site.getCurrent().getCustomPreferenceValue("sriCookieExpiry");
-    return setCookie({name: "sricookie", value: piSri, httpOnly: true, path :"/", domain: domain, maxAge:expiryDays});
+    return setCookie({name: "sricookie", value: piSri, httpOnly: false, path :"/", domain: domain, maxAge:expiryDays});
 }
 
 // guest wishlist
