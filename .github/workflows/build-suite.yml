@@ -75,10 +75,10 @@ jobs:
       - name: Upload to Staging and activate code version
         if: github.event.inputs.environment == 'staging'
         env:
-          CERT_B64: ${{ secrets.CERTIFICATE_2FA}}
+          CERT_B64: ${{ secrets.CERTIFICATE_2FA_TEST}}
         run: |
           echo "$CERT_B64" | base64 --decode > certificate.p12
-          sfcc-ci code:deploy -i ${{vars.CERT_INSTANCE_URL}} --certificate certificate.p12 --passphrase "${{secrets.CERTIFICATE_PASSWORD}}" "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
+          sfcc-ci code:deploy -i ${{vars.CERT_INSTANCE_URL}} --certificate certificate.p12 --passphrase "${{secrets.CERTIFICATE_PASSWORD_TEST}}" "./${{env.BUILD_NUMBER}}.zip" -a --selfsigned -D
           rm -f certificate.p12
 
       - name: ZIP and import metadata
