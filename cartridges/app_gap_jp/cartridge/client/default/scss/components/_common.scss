@@ -238,3 +238,67 @@ body {
         line-height: 11px;
     }
 }
+
+.homepage-gap .quick-view-pdp-carousels .overlay-badge {
+    @include media-breakpoint-up(md) {
+        position: absolute;
+        bottom: 18px;
+        left: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .18px;
+        line-height: 13.5px;
+        padding: 4px;
+    }
+}
+
+.homepage-gap .quick-view-pdp-carousels {
+    @include media-breakpoint-down(sm) {
+        .carousel-inner.pdp-main-carousel.js-carousel-init.slick-initialized.slick-slider + .overlay-badge {
+            position: relative;
+            bottom: 39px;
+            width: fit-content;
+            left: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .18px;
+            line-height: 13.5px;
+            padding: 4px;
+        }
+    }
+}
+
+.PDP-page .quick-view-pdp-carousels .overlay-badge {
+    @include media-breakpoint-up(md) {
+        position: absolute;
+        bottom:5px;
+        left: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .18px;
+        line-height: 13.5px;
+        padding: 4px;
+    }
+}
+
+.PDP-page .quick-view-pdp-carousels {
+    @include media-breakpoint-down(sm) {
+        .carousel-inner.pdp-main-carousel.js-carousel-init.slick-initialized.slick-slider + .overlay-badge {
+            position: relative;
+            bottom: 29px;
+            width: fit-content;
+            left: 9px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .18px;
+            line-height: 13.5px;
+            padding: 4px;
+        }
+    }
+}
+
+.page[data-action="Search-Show"] {
+    .quick-view-pdp-carousels .overlay-badge {
+        bottom: 9px;
+    }
+}
