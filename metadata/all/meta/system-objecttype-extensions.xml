@@ -463,8 +463,8 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
-            <attribute-definition attribute-id="defaultCategoryAccordionOpen">
-                <display-name xml:lang="x-default">Default Category Navigation Accordion Open</display-name>
+            <attribute-definition attribute-id="defaultCategoryAccordionClose">
+                <display-name xml:lang="x-default">Default Category Navigation Accordion Close</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -990,7 +990,7 @@
                 <attribute attribute-id="comingSoonDetail"/>
                 <attribute attribute-id="showCategorySuggestion"/>
                 <attribute attribute-id="enableEBBDynamicCategoryName"/>
-                <attribute attribute-id="defaultCategoryAccordionOpen"/>
+                <attribute attribute-id="defaultCategoryAccordionClose"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
