@@ -44,6 +44,7 @@ server.replace(
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
         var Enums = require("*/cartridge/scripts/helpers/enum");
         var Logger = require("dw/system/Logger");
+        var profileMigrate = require("dw/system/Logger").getLogger("PTJE-2684", "PTJE-2684");
         var activeBrandID = brandHelper.getActiveBrandId();
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
@@ -93,6 +94,10 @@ server.replace(
         var profileForm = server.forms.getForm("profile");
         var registrationForm = server.forms.getForm("registration");
         var accountModel = accountHelpers.getAccountModel(req);
+        if (accountModel.profile && empty(accountModel.profile.dateOfBirth)) {
+            var customerNo = customer.profile && customer.profile.customerNo ? customer.profile.customerNo : ""
+            profileMigrate.info("dateOfBirth is empty for profile: " + customerNo);
+        }
         if(!empty(accountModel && accountModel.profile && accountModel.profile.firstNameKatakana && accountModel.profile.lastNameKatakana)) {
             registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
             registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
