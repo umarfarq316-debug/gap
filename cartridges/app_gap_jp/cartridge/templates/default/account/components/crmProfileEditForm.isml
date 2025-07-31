@@ -122,38 +122,68 @@
         </label>
         <div class="invalid-feedback" id="form-email-error"></div>
     </div>
-
-    <div class="row split-fields gender-field mt-4 mb-4 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
-        <div class="form-control-label-main pb-0 col-12">
-            <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
-            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
-        </div>
-        <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
-            <div class="d-flex gap-4">
-                <isif condition="${!isProfileEditForm && empty(pdict.registrationForm.customer.gender.selectedOption)}">
-                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
-                <iselse/>
-                    <input type="text" class="d-none" name="${pdict.navTabValue !== 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" required
-                        value="${pdict.registrationForm.customer.gender.selectedOption.value}"
-                        data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"
-                    />
-                </isif>
-                <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
-                    <div class="d-flex gap-1 radio-options">
-                        <input type="radio" name="${(isProfileEditForm && !empty(pdict.registrationForm.customer.gender.htmlValue)) || pdict.navTabValue === 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
-                            <isif condition="${gender.checked}">checked</isif>
-                            data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
-                        <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
-                            <isprint value="${gender.label}" />
-                        </label>
-                    </div>
-                </isloop>
+    <isset name="isGender" value="${false}" scope="page" />
+    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+        <isif condition="${gender.checked}">
+            <isset name="isGender" value="${true}" scope="page" />
+        </isif>
+    </isloop>
+    <isif condition="${pdict.navTabValue == 'crm_upgrade' && !isGender}">
+        <div class="row split-fields gender-field <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+            <div class="form-control-label-main pb-0 col-12">
+                <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
+                <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
             </div>
-            <div class="invalid-feedback" id="State">
-                <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
+            <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+                <div class="d-flex gap-4">
+                    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+                        <div class="d-flex gap-1 radio-options">
+                            <input type="radio" name="${pdict.registrationForm.customer.gender.htmlName}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                                data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
+                            <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
+                                <isprint value="${gender.label}" />
+                            </label>
+                        </div>
+                    </isloop>
+                </div>
+                <div class="invalid-feedback" id="State">
+                    <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
+                </div>
             </div>
         </div>
-    </div>
+    <iselse/>
+        <div class="row split-fields gender-field mt-4 mb-4 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+            <div class="form-control-label-main pb-0 col-12">
+                <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
+                <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+            </div>
+            <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+                <div class="d-flex gap-4">
+                    <isif condition="${!isProfileEditForm && empty(pdict.registrationForm.customer.gender.selectedOption)}">
+                        <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                    <iselse/>
+                        <input type="text" class="d-none" name="${pdict.navTabValue !== 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" required
+                            value="${pdict.registrationForm.customer.gender.selectedOption.value}"
+                            data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"
+                        />
+                    </isif>
+                    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+                        <div class="d-flex gap-1 radio-options">
+                            <input type="radio" name="${(isProfileEditForm && !empty(pdict.registrationForm.customer.gender.htmlValue)) || pdict.navTabValue === 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                                <isif condition="${gender.checked}">checked</isif>
+                                data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
+                            <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
+                                <isprint value="${gender.label}" />
+                            </label>
+                        </div>
+                    </isloop>
+                </div>
+                <div class="invalid-feedback" id="State">
+                    <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
+                </div>
+            </div>
+        </div>
+    </isif>
 
     <div class="form-group field-main field-standard birthday-selector col-12 col-md-8 mb-4 mt-0 <isif condition="${!!pdict.registrationForm.customer.birthday.mandatory === true}">required</isif>">
         <div class="form-control-label-main">
