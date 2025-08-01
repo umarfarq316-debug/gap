@@ -436,6 +436,11 @@ function createCarousel(imgs, $productContainer) {
 
     gapCarousel.append($fmContainer);
     gapCarousel.append($overlayBadge);
+    var bgColor = $(".overlayBadgeColorConfigBgColor").html();
+    var fontColor =  $(".overlayBadgeColorConfigFontColor").html();
+    if (gapCarousel.find(".overlay-badge").length === 0) {
+        gapCarousel.append(`<div class="overlay-badge" style="background: ${bgColor}; color: ${fontColor};"></div>`);
+    }
     brCarousel.find(".product-image").first().append($fmContainerBr);
 
     var findMinecontent = $("#findmine-app-container section [class^='sc-']");
@@ -542,8 +547,8 @@ function handleVariantResponse(response, $productContainer) {
     if ($(".PDP-page").length > 0 || $(".product-quickview").find(".pdp-flag").length > 0) {
         if ((response.product.marketingFlagsHtml.trim() !== "" && variantResponsePid === variantPid) && !response.isComingSoon) {
             $(".pdp-flag").html(response.product.marketingFlagsHtml);
-
-            var flags = response.product.marketingFlags;
+        }
+        var flags = response.product.marketingFlags;
             var valueAtPosition10 = null;
 
             $.each(flags, function(index, flag) {
@@ -552,8 +557,8 @@ function handleVariantResponse(response, $productContainer) {
                     return false; // break the loop
                 }
             });
-            $(".overlay-badge").text(valueAtPosition10);
-        }
+
+            $productContainer.find(".overlay-badge").text(valueAtPosition10);
     }
     if (response.productUrl) {
         $(".view-fullDetails-link").attr("href", response.productUrl);
