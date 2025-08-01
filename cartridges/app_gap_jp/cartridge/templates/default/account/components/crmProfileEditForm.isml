@@ -136,9 +136,10 @@
             </div>
             <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
                 <div class="d-flex gap-4">
+                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"/>
                     <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
                         <div class="d-flex gap-1 radio-options">
-                            <input type="radio" name="${pdict.registrationForm.customer.gender.htmlName}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                            <input type="radio" name="gender" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
                                 data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
                             <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
                                 <isprint value="${gender.label}" />
