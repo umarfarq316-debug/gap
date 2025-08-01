@@ -540,22 +540,43 @@
     .attribute .swatches-group {
         margin-bottom: 16px;
     }
-    .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
-        width: 6rem;
-        height: 4px;
-        left: -12px;
-        top: 13px;
-        background: $black;
-        border: 0.1rem solid $white;
-        transform: rotate(-46deg);
-        bottom: -5%;
-
-        @include media-breakpoint-down(sm) {
+    .pdp-color-swatches {
+        .color-attribute .swatch-circle .slash-line {
+            width: 57px;
+            height: 6px;
             left: -14px;
+            top: 12px;
+            background: $black;
+            border: 2px solid $white;
+            transform: rotate(-45deg);
+            bottom: -5%;
+    
+            @include media-breakpoint-down(sm) {
+                left: -14px;
+            }
+        }
+        .color-attribute .swatch-circle.selected .slash-line{
+            width: 48px;
+            height: 6px;
+            left: -7px;
+            top: 14px; 
+            border-top: 2px solid $white;  
+            border-bottom: 2px solid $white;
+            border-left: 0;
+            border-right: 0;
+            @include media-breakpoint-down(sm) {
+                width: 45px;
+                height: 6px;
+                left: -6px;
+                top: 13px;
+            }
         }
     }
+    
 }
-
+.product-detail .attributes .swatch-circle {
+    overflow:visible;
+}
 .pdp-wishlist-section {
     .simple-quantity {
         margin: 0;
