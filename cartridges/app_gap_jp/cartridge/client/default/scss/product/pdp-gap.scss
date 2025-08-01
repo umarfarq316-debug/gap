@@ -21,6 +21,13 @@
             overflow-y: hidden;
             overflow-x: hidden;
         }
+        .thumbnails {
+            .product-image-container .carousel-indicators .slick-slide {
+                @include media-breakpoint-down(sm) {
+                    width: 42px !important;
+                }
+            }
+        }
     }
 
 

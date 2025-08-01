@@ -1,4 +1,9 @@
 <isset name="isProfileEditForm" value="${typeof formAction != 'undefined' && formAction == 'edit'}" scope="page" />
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/profileLogin.js");
+    assets.addCss("/css/profileLogin.css");
+</isscript>
 <form action="${isProfileEditForm ? URLUtils.url('Account-SaveProfile') : pdict.createAccountUrl}"
     class="${isProfileEditForm ? 'edit-profile-form crm-edit-profile-form' : 'crm-registration account-upgrade-form'}" method="POST" name="${pdict.registrationForm.htmlName}"
     >
@@ -117,45 +122,77 @@
         </label>
         <div class="invalid-feedback" id="form-email-error"></div>
     </div>
-
-    <div class="row split-fields gender-field field-main <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
-        <div class="form-control-label-main pb-0 p-0 col-12">
-            <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
-            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
-        </div>
-        <div class="form-group field-main customer-gender col-12 p-0 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
-            <div class="d-flex gap-4">
-                <isif condition="${!isProfileEditForm}">
-                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
-                <iselse/>
-                    <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required
-                        value="${pdict.registrationForm.customer.gender.selectedOption.value}"
-                        data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"
-                    />
-                </isif>
-                <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
-                    <div class="d-flex gap-1 radio-options">
-                        <input type="radio" name="${isProfileEditForm && !empty(pdict.registrationForm.customer.gender.htmlValue) ? pdict.registrationForm.customer.gender.htmlName : "gender"}" id="gender-${gender.value.toLowerCase()}" <isif condition="${gender.checked}">checked</isif> value="${gender.value}">
-                        <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
-                            <isprint value="${gender.label}" />
-                        </label>
-                    </div>
-                </isloop>
+    <isset name="isGender" value="${false}" scope="page" />
+    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+        <isif condition="${gender.checked}">
+            <isset name="isGender" value="${true}" scope="page" />
+        </isif>
+    </isloop>
+    <isif condition="${pdict.navTabValue == 'crm_upgrade' && !isGender}">
+        <div class="row split-fields gender-field <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+            <div class="form-control-label-main pb-0 col-12">
+                <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
+                <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
             </div>
-            <div class="invalid-feedback" id="State">
-                <isprint value="${pdict.registrationForm.customer.gender.error}" />
+            <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+                <div class="d-flex gap-4">
+                    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+                        <div class="d-flex gap-1 radio-options">
+                            <input type="radio" name="${pdict.registrationForm.customer.gender.htmlName}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                                data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
+                            <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
+                                <isprint value="${gender.label}" />
+                            </label>
+                        </div>
+                    </isloop>
+                </div>
+                <div class="invalid-feedback" id="State">
+                    <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
+                </div>
             </div>
         </div>
-    </div>
+    <iselse/>
+        <div class="row split-fields gender-field mt-4 mb-4 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+            <div class="form-control-label-main pb-0 col-12">
+                <isprint value="${pdict.registrationForm.customer.gender.label}" encoding="htmlcontent" />
+                <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+            </div>
+            <div class="form-group customer-gender col-12 mb-0 <isif condition="${!!pdict.registrationForm.customer.gender.mandatory === true}">required</isif>">
+                <div class="d-flex gap-4">
+                    <isif condition="${!isProfileEditForm && empty(pdict.registrationForm.customer.gender.selectedOption)}">
+                        <input type="text" class="d-none" name="${pdict.registrationForm.customer.gender.htmlName}" required />
+                    <iselse/>
+                        <input type="text" class="d-none" name="${pdict.navTabValue !== 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" required
+                            value="${pdict.registrationForm.customer.gender.selectedOption.value}"
+                            data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}"
+                        />
+                    </isif>
+                    <isloop items="${pdict.registrationForm.customer.gender.options}" var="gender">
+                        <div class="d-flex gap-1 radio-options">
+                            <input type="radio" name="${(isProfileEditForm && !empty(pdict.registrationForm.customer.gender.htmlValue)) || pdict.navTabValue === 'crm_upgrade' ? pdict.registrationForm.customer.gender.htmlName : "gender"}" id="gender-${gender.value.toLowerCase()}" value="${gender.value}" required
+                                <isif condition="${gender.checked}">checked</isif>
+                                data-missing-error="${Resource.msg('error.message.gender.not.selected', 'forms', null)}">
+                            <label class="form-control-label me-1 position-static" for="gender-${gender.value.toLowerCase()}">
+                                <isprint value="${gender.label}" />
+                            </label>
+                        </div>
+                    </isloop>
+                </div>
+                <div class="invalid-feedback" id="State">
+                    <isprint value="${Resource.msg('error.message.gender.not.selected', 'forms', null)}" />
+                </div>
+            </div>
+        </div>
+    </isif>
 
     <div class="form-group field-main field-standard birthday-selector col-12 col-md-8 mb-4 mt-0 <isif condition="${!!pdict.registrationForm.customer.birthday.mandatory === true}">required</isif>">
         <div class="form-control-label-main">
             <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <isif condition="${isProfileEditForm}">
+        <isif condition="${isProfileEditForm || (pdict.navTabValue === 'crm_upgrade' && (pdict.registrationForm.customer.birthday && !empty(pdict.registrationForm.customer.birthday.value)))}">
             <span class="birth-date d-block">
-                <isprint value="${pdict.customerBirthDate}" encoding="on" />
+                <isprint value="${Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
             <span class="not-editable">
                 <isprint value="${Resource.msg("label.birthday.not.editable", "account", null)}" encoding="on" />
@@ -166,7 +203,7 @@
                 id="registration-form-birthday"
                 class="selected-dob d-none"
                 data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-                data-pattern-mismatch="${Resource.msg('error.message.parse.birthday.form','forms',null)}"
+                data-pattern-mismatch="${Resource.msg('error.missing.date.message.required','forms',null)}"
                 data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
                 aria-describedby="form-birthday-error"
                 <isprint value=${pdict.registrationForm.customer.birthday.attributes} encoding="off" />
@@ -177,7 +214,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthyear"
                         name="dob-year" data-label="${Resource.msg('select.default.year','forms',null)}"
-                        class="year-selector custom-select birthday-selector"
+                        class="year-selector custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthyear">
@@ -187,7 +224,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthmonth"
                         name="dob-month" data-label="${Resource.msg('select.default.month','forms',null)}"
-                        class="month-selector custom-select birthday-selector"
+                        class="month-selector custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthmonth">
@@ -197,7 +234,7 @@
                 <div class="form-group field-main required mb-0">
                     <select id="birthdate"
                         name="dob-day" data-label="${Resource.msg('select.default.date','forms',null)}"
-                        class="date-selector me-1 custom-select birthday-selector"
+                        class="date-selector me-1 custom-select birthday-selector ${isProfileEditForm ? 'svg-bg-icon-arrow-down' : ''}"
                         >
                     </select>
                     <label class="form-control-label" for="birthdate">
@@ -236,17 +273,20 @@
     <isinclude template="account/components/subscriptionForm" />
 
     <isif condition="${!isProfileEditForm}">
-        <div class="privacy-policy d-flex  gap-1 col-12">
-            <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
-            <isset name="privacyPolicy" value="${pdict.privacyPolicyUrl}" scope="page" />
-            <isset name="terms" value="${pdict.termsUrl}" scope="page" />
-            <isset name="membershipTermsGap" value="${pdict.membershipTermsGap}" scope="page" />
-            <isset name="membershipTermsBr" value="${pdict.membershipTermsBr}" scope="page" />
-            <input type="checkbox" class="col-2" name="privacy-policy" required id="privacy-policy">
-            <label class="privacy-policy-text" for="privacy-policy">
-                <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
-                <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, terms, membershipTermsGap, membershipTermsBr, privacyPolicy)}" encoding="off" />
-            </label>
+        <div class="form-group privacy-policy-wrapper required mt-0 mb-0">
+            <div class="privacy-policy d-flex  gap-1 col-12">
+                <isset name="brandId" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
+                <isset name="privacyPolicy" value="${pdict.privacyPolicyUrl}" scope="page" />
+                <isset name="terms" value="${pdict.termsUrl}" scope="page" />
+                <isset name="membershipTermsGap" value="${pdict.membershipTermsGap}" scope="page" />
+                <isset name="membershipTermsBr" value="${pdict.membershipTermsBr}" scope="page" />
+                <input type="checkbox" class="col-2" name="privacy-policy" required id="privacy-policy" data-missing-error="${Resource.msg('error.message.check.agreement','forms',null)}">
+                <label class="privacy-policy-text" for="privacy-policy" style="font-size: 14px; color: #2b2b2b;">
+                    <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
+                    <isprint value="${Resource.msgf('description.privacypolicy.registration.' + brandId , 'registration', null, terms, membershipTermsGap, membershipTermsBr, privacyPolicy)}" encoding="off" />
+                </label>
+            </div>
+            <div class="invalid-feedback" id="privacy-policy"></div>
         </div>
     </isif>
 
@@ -267,21 +307,6 @@
                 <button type="submit" class="btn btn-block btn-primary w-100 mt-4 crm-profile-submit">
                     ${Resource.msg('button.crm.upgrade.account', 'account', null)}
                 </button>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col">
-                <a class="btn btn-outline-primary text-uppercase w-100 mb-2 mt-3" href="${URLUtils.url("Account-Show")}">
-                    <isprint value="${Resource.msg('label.crm.upgrade.later', 'account', null)}" encoding="on" />
-                </a>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col text-center">
-                <a href="${URLUtils.url("Account-Show", "doNotRemind", true)}" class="return-to-dashboard mt-2 d-inline-block">
-                    <isprint value="${Resource.msg('label.crm.upgrade.remind.never', 'account', null)}" encoding="on" />
-                </a>
             </div>
         </div>
     </isif>
