@@ -3,7 +3,7 @@
 var base = module.superModule;
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
-var RECENT_SEARCH_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+var RECENT_SEARCH_COOKIE_MAX_AGE = preferences.getValue("recentSearchCookieMaxAge");
 var URLUtils = require("dw/web/URLUtils");
 var ACTION_ENDPOINT = 'Search-Show';
 
@@ -181,6 +181,7 @@ base.setupSearch = function (apiProductSearch, params, httpParameterMap) {
 
 // Save cookies
 base.updateRecentSearchSuggestions = function (req) {
+    var preferenceConfig = require("*/cartridge/config/preferences.js");
     var queryStr = req.querystring.q;
     if (queryStr) {
         var recentSearchPhrasesCookie = cookieUtils.getCookie("recentSearchPhrases");
@@ -197,9 +198,12 @@ base.updateRecentSearchSuggestions = function (req) {
             recentSearchPhrases.splice(recentSearchPhrases.indexOf(queryStr), 1);
         }
         recentSearchPhrases.splice(0, 0, queryStr);
+        if (recentSearchPhrases.length > preferenceConfig.maxSuggestions) {
+            recentSearchPhrases.length = preferenceConfig.maxSuggestions;
+        }
         cookieUtils.storeHistoryCookie("recentSearchPhrases", JSON.stringify(recentSearchPhrases), RECENT_SEARCH_COOKIE_MAX_AGE);
     }
-}
+};
 
 /**
  * returns recent search suggestions
