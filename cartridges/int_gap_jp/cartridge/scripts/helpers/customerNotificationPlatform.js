@@ -330,9 +330,15 @@ module.exports = {
 
                 note = emailResult.response;
             }
+            var notes = order.getNotes().toArray().reverse();
+            // Get the last note, if available
+            var lastNote = notes.length > 0 ? notes[notes.length - 1] : null;
+            var lastNoteKey = lastNote ? lastNote.text : null;
+            // Only add the note if it's different from the last one
+            if (!lastNoteKey || lastNoteKey.toString() !== note.toString()) {
+                order.addNote("CNP Confirmation Mail", note.substring(0, 4000));
+            }
 
-            // ORDER NOTES
-            order.addNote("CNP Confirmation Mail", note.substring(0, 4000));
         });
 
         return {
