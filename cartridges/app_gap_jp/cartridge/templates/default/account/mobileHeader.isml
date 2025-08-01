@@ -21,17 +21,17 @@
 <isif condition="${brandHelper.isGAPBrand()}">
     <div class="d-lg-none bg-color-light-gray static-links">
         <isif condition="${!pdict.CurrentCustomer.authenticated}">
-            <iscontentasset aid="hamburger-menu-unregistered-gap"/>
+            <iscontentasset aid="hamburger-menu-unregistered-gap-new"/>
         <iselse/>
-            <iscontentasset aid="hamburger-menu-registered-gap"/>
+            <iscontentasset aid="hamburger-menu-registered-gap-new"/>
         </isif>
     </div>
 <iselse/>
     <div class="d-lg-none bg-color-smoke-white static-links">
         <isif condition="${!pdict.CurrentCustomer.authenticated}">
-            <iscontentasset aid="hamburger-menu-unregistered-br"/>
+            <iscontentasset aid="hamburger-menu-unregistered-br-new"/>
         <iselse/>
-            <iscontentasset aid="hamburger-menu-registered-br"/>
+            <iscontentasset aid="hamburger-menu-registered-br-new"/>
         </isif>
     </div>
 </isif>
