@@ -8,7 +8,7 @@
         </span>
         <isloop items="${menuItem.subCategories}" var="category">
             <isif condition="${category.subCategories}">
-                <li class="dropdown-item dropdown nav-subcategory accordion-${category.defaultCategoryAccordionClose} ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
+                <li class="dropdown-item dropdown nav-subcategory ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
                     <a href="${category.url}" id="${category.id}" class="dropdown-link dropdown-collapse d-flex ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" aria-expanded="false" tabindex="0">
                         <isprint value="${category.name}" encoding="on" />
                         <isinlinesvg svg_src="icon-arrow-down" svg_width="15"/>
@@ -17,11 +17,51 @@
                     <isset name="menuItem" value="${category}" scope="page" />
                     <isinclude template="components/header/menuItemInner" />
                 </li>
+                <li class="showli">
+                    <isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <div class="d-lg-none bg-color-light-gray static-links d-block">
+                            <isif condition="${!pdict.CurrentCustomer.authenticated}">
+                                <iscontentasset aid="hamburger-menu-unregistered-gap-new"/>
+                            <iselse/>
+                                <iscontentasset aid="hamburger-menu-registered-gap-new"/>
+                            </isif>
+                        </div>
+                    <iselse>
+                        <div class="d-lg-none bg-color-light-gray static-links d-block">
+                            <isif condition="${!pdict.CurrentCustomer.authenticated}">
+                                <iscontentasset aid="hamburger-menu-unregistered-br-new"/>
+                            <iselse/>
+                                <iscontentasset aid="hamburger-menu-registered-br-new"/>
+                            </isif>
+                        </div>
+                    </isif>
+                </li>
             <iselse>
                 <li class="dropdown-item ${category.isSaleCategory ? 'sale-category' : ''}" role="presentation">
                     <a href="${category.url}" id="${category.id}" role="menuitem" class="dropdown-link ${category.disableClickOnCategory ? 'non-clickable-category' : ''}" tabindex="0">
                         <isprint value="${category.name}" encoding="on" />
                     </a>
+                </li>
+                <li class="showli">
+                    <isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <div class="d-lg-none bg-color-light-gray static-links d-block">
+                            <isif condition="${!pdict.CurrentCustomer.authenticated}">
+                                <iscontentasset aid="hamburger-menu-unregistered-gap-new"/>
+                            <iselse/>
+                                <iscontentasset aid="hamburger-menu-registered-gap-new"/>
+                            </isif>
+                        </div>
+                    <iselse>
+                        <div class="d-lg-none bg-color-light-gray static-links d-block">
+                            <isif condition="${!pdict.CurrentCustomer.authenticated}">
+                                <iscontentasset aid="hamburger-menu-unregistered-br-new"/>
+                            <iselse/>
+                                <iscontentasset aid="hamburger-menu-registered-br-new"/>
+                            </isif>
+                        </div>
+                    </isif>
                 </li>
             </isif>
         </isloop>
