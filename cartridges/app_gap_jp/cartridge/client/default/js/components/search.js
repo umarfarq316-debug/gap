@@ -657,5 +657,11 @@ function updateTileData(response, self) {
             return false; 
         }
     });
+    var bgColor = $(".overlayBadgeColorConfigBgColor").html();
+    var fontColor =  $(".overlayBadgeColorConfigFontColor").html();
+    if ($(self).closest(".product-tile").find(".overlay-badge").length === 0) {
+        $(self).closest(".product-tile").find(".image-container").append(`<div class="overlay-badge" style="background: ${bgColor}; color: ${fontColor};"></div>`);
+    }
+    
     $(self).closest(".product-tile").find(".overlay-badge").text(valueAtPosition10);
 }
