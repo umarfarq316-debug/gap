@@ -132,7 +132,7 @@ OrderManager.prototype = {
         var customerID;
         // here the below code is not valid always for Apple Pay
         if (this.dwOrder.custom.applePayOrder === "yes") {
-            customerID = this.dwOrder.custom.externalCustomerId;
+            customerID = this.dwOrder.custom.externalCustomerID;
         } else {
             customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
         }

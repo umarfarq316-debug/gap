@@ -162,7 +162,7 @@ exports.createOrder = function (currentBasket, event) {
             var email = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : customerEmail;
             Transaction.wrap(function () {
                 order.setCustomerEmail(email);
-                order.custom.externalCustomerId = session.custom.externalCustomerId;
+                order.custom.externalCustomerID = session.custom.externalCustomerId;
             });
         }
         
