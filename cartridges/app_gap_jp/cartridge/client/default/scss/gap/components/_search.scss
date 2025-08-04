@@ -1538,6 +1538,7 @@ button.js-attribute-selector.longTextJS {
     @include media-breakpoint-down(lg) {
         .product-detail .product-details-section .product-image-container .carousel-indicators .slick-slide {
             width: 42px !important;
+            min-width: 42px !important;
         }
         .pdp-carousels .thumbnails ol li img {
             width: autp;
