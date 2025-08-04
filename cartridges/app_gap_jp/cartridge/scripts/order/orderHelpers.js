@@ -278,73 +278,47 @@ function preparePackages(orderDetails) {
             packageObj.items = [];
             var lineProduct = itemDetail.product;
 
-            // find if the item is already added in the packages array
-            // if yes, then update the quantity and total price
-            var itemIndex = collections.findIndex(packages, function (pkg) {
-                return pkg.itemSku == lineProduct.sku;
+            item.images = getProductImage(lineProduct);
+            item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
+            item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
+            item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
+            item.qty = itemDetail.unitStatuses[0].quantity;
+            item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
+            item.promotions = [];
+            item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
+            item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+
+            lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
+                if (promotion.description) {
+                    item.promotions.push(promotion.description);
+                }
             });
 
-            if (itemIndex > -1) {
-                var currentPackage = packages[itemIndex];
-                
-                currentPackage.items[0].qty += itemDetail.unitStatuses[0].quantity;
-                var total = Number(itemDetail.linePriceBreakdown.pricing.currentPrice) * Number(currentPackage.items[0].qty);
-                currentPackage.items[0].total = getFormattedPrice(total);
-                currentPackage.items[0].rawPriceValue += itemDetail.linePriceBreakdown.pricing.paidPrice;
+            packageObj.items.push(item);
+            packageObj.trackingNumberMap = {};
 
-                if (itemDetail.unitStatuses[0].status == "RETURNED") {
-                    if (!currentPackage.items[0].returnQty) {
-                        currentPackage.items[0].returnQty = 0;
-                        currentPackage.items[0].retrnPrice = 0;
-                    }
-                    currentPackage.items[0].returnQty += itemDetail.unitStatuses[0].quantity;
-                    currentPackage.items[0].retrnPrice += itemDetail.linePriceBreakdown.pricing.paidPrice * itemDetail.unitStatuses[0].quantity;
-                    currentPackage.items[0].returnPrice = getFormattedPrice(currentPackage.items[0].retrnPrice);
-                }
-                
-            } else {
-                item.images = getProductImage(lineProduct);
-                item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
-                item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
-                item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
-                item.qty = itemDetail.unitStatuses[0].quantity;
-                item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
-                item.promotions = [];
-                item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * itemDetail.unitStatuses[0].quantity);
-                item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+            packageObj.status = getStatusDescription(unitStatus);
+            var trackingNumber = unitStatus && unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
 
-                lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
-                    if (promotion.description) {
-                        item.promotions.push(promotion.description);
-                    }
-                });
-
-                packageObj.items.push(item);
-                packageObj.trackingNumberMap = {};
-
-                var unitStatus = itemDetail.unitStatuses[0];
-                packageObj.status = getStatusDescription(unitStatus);
-                var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
-
-                if (trackingNumber) {
-                    var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
-                    packageObj.trackingNumberMap = {
-                        trackingNumber: trackingNumber,
-                        link: fullTrackingURL ? fullTrackingURL : trackingURL
-                    };
-                }
-
-                if (itemDetail.unitStatuses[0].status === "RETURNED") {
-                    item.returnQty = itemDetail.unitStatuses[0].quantity;
-                    item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.returnQty;
-                    item.returnPrice = getFormattedPrice(item.retrnPrice);
-                }
-
-                packageObj.itemSku = lineProduct.sku;
-
-                packages.push(packageObj);
+            if (trackingNumber) {
+                var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+                var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+                packageObj.trackingNumberMap = {
+                    trackingNumber: trackingNumber,
+                    link: fullTrackingURL ? fullTrackingURL : trackingURL
+                };
             }
+
+            var unitStatus = itemDetail.unitStatuses[0];
+            if (unitStatus.status === "RETURNED") {
+                item.returnQty = item.qty;
+                item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.qty;
+                item.returnPrice = getFormattedPrice(item.retrnPrice);
+            }
+
+            packageObj.itemSku = lineProduct.sku;
+
+            packages.push(packageObj);
         });
     }
 
@@ -543,7 +517,7 @@ function getOrderDetails(req) {
             }
         }
         
-        orderModel.returnDate = returnDate;
+        orderModel.returnDate = returnDate.length > 0 ? returnDate : [];
         orderModel.returnShipmentFee = getFormattedPrice(returnShippingFee);
         var pdfOrderDate = orderDetails.orderDate ? StringUtils.formatCalendar(
             new Calendar(new Date(orderDetails.orderDate)), "yyyy/MM/dd"
