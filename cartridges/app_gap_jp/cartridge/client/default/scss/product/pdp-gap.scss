@@ -450,7 +450,7 @@
         margin-bottom: 8px;
 
         @include media-breakpoint-down(sm) {
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
     }
     .social-container {
@@ -1299,5 +1299,11 @@
         overflow: hidden;
         margin-right: 16px;
         padding-right: 0 !important;
+    }
+}
+
+.PDP-page {
+    .non-input-label { 
+        margin-bottom: 8px;
     }
 }
