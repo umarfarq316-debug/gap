@@ -60,17 +60,20 @@
                             </isif>
                         </isif>
                         <isif condition="${pdict.returningCustomer === false && pdict.order.orderEmail}">
-                            <div class="confirmation-create-account col-12 card">
-                                <isinclude template="checkout/confirmation/confirmationCreateAccount" />
-                                <iscomment> ptje 1805 new content slot created for LINE message for guest user </iscomment>
-                                <isif condition="${!pdict.returningCustomer}">
-                                    <isif condition="${brandHelper.isGAPBrand()}">
-                                        <isslot id="order-complete-gap-guest" context="global" description="LINE message app banner for GAP Order Confirmation Page in guest case" />
-                                    <iselse>
-                                        <isslot id="order-complete-br-guest" context="global" description="LINE message app banner for BR Order Confirmation Page in guest case" />
+                            <isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
+                            <isif condition="${enableLoginAndAccountSection}">
+                                <div class="confirmation-create-account col-12 card">
+                                    <isinclude template="checkout/confirmation/confirmationCreateAccount" />
+                                    <iscomment> ptje 1805 new content slot created for LINE message for guest user </iscomment>
+                                    <isif condition="${!pdict.returningCustomer}">
+                                        <isif condition="${brandHelper.isGAPBrand()}">
+                                            <isslot id="order-complete-gap-guest" context="global" description="LINE message app banner for GAP Order Confirmation Page in guest case" />
+                                        <iselse>
+                                            <isslot id="order-complete-br-guest" context="global" description="LINE message app banner for BR Order Confirmation Page in guest case" />
+                                        </isif>
                                     </isif>
-                                </isif>
-                            </div>
+                                </div>
+                            </isif>
                         </isif>
   
                         
