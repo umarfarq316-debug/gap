@@ -1,12 +1,15 @@
+<isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
 <div class="d-flex flex-column card-body text-center account-registration">
-    <div class="btn-block login-customer">
-        <div>
-            <isprint value="${Resource.msg('msg.guest.customer.exists','checkout',null)}" encoding="off" />
+    <isif condition="${enableLoginAndAccountSection}">
+        <div class="btn-block login-customer">
+            <div>
+                <isprint value="${Resource.msg('msg.guest.customer.exists','checkout',null)}" encoding="off" />
+            </div>
+            <button type="button" class="btn btn-outline-primary js-btn-switch-card mt-1 mb-2" data-card="checkout-login-card">
+                <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
+            </button>
         </div>
-        <button type="button" class="btn btn-outline-primary js-btn-switch-card mt-1 mb-2" data-card="checkout-login-card">
-            <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
-        </button>
-    </div>
+    </isif>
     <div class="btn-block account-register">
         <div class="customer-register-label">
             <isprint value="${Resource.msg('msg.customer.register','checkout',null)}" encoding="off" />
