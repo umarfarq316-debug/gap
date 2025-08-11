@@ -1,0 +1,32 @@
+<div class="confirm-details card-summary col-12">
+    <div class="card">
+        <div class="card-body order-history-card-body">
+            <div class="card-header card-order-number">
+                <h5 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h5>
+            </div>
+
+            <isif condition="${pdict.order.isOrderDetailsPage}">
+                <div class="card-section card-info-group pt-2">
+                    <div class="order-number card-info-text m-0">
+                        <span class="card-info-text card-info-title">
+                            <isprint value="${Resource.msg("order.details.order.number", "order", null)}" encoding="off" />
+                        </span>
+                        <span class="card-info-text">
+                            <isprint value="${pdict.order.orderNo}" encoding="on" />
+                        </span>
+                    </div>
+                    <div class="order-date m-0">
+                        <span class="card-info-text card-info-title">
+                            <isprint value="${Resource.msg("order.details.order.date", "order", null)}" encoding="on" />
+                        </span>
+                        <span class="card-info-text">
+                            <isprint value="${Resource.msg(pdict.order.orderDate)}" encoding="on" />
+                        </span>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </div>
+</div>
+
+

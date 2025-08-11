@@ -200,7 +200,8 @@ server.replace(
 
             res.render("account/orderDetails", {
                 order: orderModel,
-                breadcrumbs: breadcrumbs
+                breadcrumbs: breadcrumbs,
+                email: customer.profile ? customer.profile.email : "",
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));
