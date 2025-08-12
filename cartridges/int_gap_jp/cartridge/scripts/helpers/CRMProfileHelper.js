@@ -66,6 +66,15 @@ function generateJWT(header, payload) {
     return jwtToken;
 }
 
+function mapGenderForCRMAPI(genderValue) {
+    var genderMap = {
+        'Male': 'man',
+        'Female': 'woman',
+        'Others': 'the other'
+    };
+    return genderMap[genderValue] || null; // fallback to original if no match
+}
+
 // builds the payload for the CRM customer profile data
 function createCRMProfileData(form, edit) {
 
@@ -86,6 +95,7 @@ function createCRMProfileData(form, edit) {
                 receiveRewardBrands.push(brand.trim());
             }
         });
+        formObject.customer.gender = mapGenderForCRMAPI(formObject.customer.gender);
 
         var payload = {
             "firstName": formObject.customer.firstname,
