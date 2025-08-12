@@ -1,5 +1,5 @@
 <isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
-<div class="d-flex flex-column card-body text-center account-registration">
+<div class="d-flex flex-column card-body text-center account-registration ${enableLoginAndAccountSection ? '' : 'pt-0'}">
     <isif condition="${enableLoginAndAccountSection}">
         <div class="btn-block account-register">
             <div class="customer-register-label">
