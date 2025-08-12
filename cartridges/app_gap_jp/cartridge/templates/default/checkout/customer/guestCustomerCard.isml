@@ -1,6 +1,6 @@
 <isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
-<div class="d-flex flex-column card-body text-center account-registration">
-    <isif condition="${enableLoginAndAccountSection}">
+<isif condition="${enableLoginAndAccountSection}">
+    <div class="d-flex flex-column card-body text-center account-registration">
         <div class="btn-block login-customer">
             <div>
                 <isprint value="${Resource.msg('msg.guest.customer.exists','checkout',null)}" encoding="off" />
@@ -9,16 +9,16 @@
                 <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
             </button>
         </div>
-    </isif>
-    <div class="btn-block account-register">
-        <div class="customer-register-label">
-            <isprint value="${Resource.msg('msg.customer.register','checkout',null)}" encoding="off" />
+        <div class="btn-block account-register">
+            <div class="customer-register-label">
+                <isprint value="${Resource.msg('msg.customer.register','checkout',null)}" encoding="off" />
+            </div>
+            <button type="button"
+                class="btn btn-outline-primary mt-1 customer-register-btn"
+                onclick="window.location='${URLUtils.url("Account-Show", 'rurl', pdict.oAuthReentryEndpoint + "#register")}'"
+                >
+                <isprint value="${Resource.msg('button.account.register','checkout',null)}" encoding="off" />
+            </button>
         </div>
-        <button type="button"
-            class="btn btn-outline-primary mt-1 customer-register-btn"
-            onclick="window.location='${URLUtils.url("Account-Show", 'rurl', pdict.oAuthReentryEndpoint + "#register")}'"
-            >
-            <isprint value="${Resource.msg('button.account.register','checkout',null)}" encoding="off" />
-        </button>
     </div>
-</div>
+</isif>
