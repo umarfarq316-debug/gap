@@ -1,4 +1,5 @@
-<div class="d-flex flex-column iframe-container">
+<isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
+<div class="d-flex flex-column iframe-container ${enableLoginAndAccountSection ? '' : 'pb-0'}">
     <span class="text-capitalize checkout-login-title">
         <isprint value="${Resource.msg('button.checkout.guest','checkout',null)}" encoding="off" />
     </span>
