@@ -45,6 +45,7 @@ exports.createOrder = function (currentBasket, event) {
     const applePayServices = require("*/cartridge/scripts/services/applePayServices");
     var Status = require("dw/system/Status");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
+    var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var OrderMgr = require("dw/order/OrderMgr");
     var redirectUrl = URLUtils.url("Cart-Show");
     //DETOKENIZE THE APPLE
@@ -83,7 +84,25 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
-        
+
+        //validate stateCode prefecture value when missing throws error
+        if (currentBasket.custom.applePayOrder === "yes") {
+            shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
+            var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
+
+            if (shippingAddress && shippingAddress.postalCode) {
+                var formatted = applePayHelper.formatStateCode(shippingAddress.postalCode);
+                var prefName  = paymentDataHelper.getPrefectureName(formatted.substring(0, 2)); // same function you already use
+
+                if (!prefName) {
+                    // Decline: reset basket & return error hook result (consistent with your other early exits)
+                    applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
+                    applePayHelper.resetApplePayBasket(currentBasket);
+                    return null;
+                }
+            }
+        }
+
         //call apple wallet service for token data
         var tokenData = applePayServices.setTokenData(event);
 
