@@ -39,6 +39,8 @@
     </div>
 </isif>
 
-<div class="d-none">
-    <form action="${URLUtils.url('Account-PasswordResetEmail', 'mobile', pdict.mobile)}"></form>
-</div>
+<isif condition="${!enableLoginAndAccountSection}">
+    <div class="d-none testing123">
+        <form action="${URLUtils.url('Account-PasswordResetEmail', 'mobile', pdict.mobile)}"></form>
+    </div>
+</isif>
