@@ -73,9 +73,9 @@
             mandatory="true" binding="gender" missing-error="error.message.required"
             value-error="gender.field.invalid">
 			<options>
-				<option value="woman" label="label.input.gender.woman" optionid="2">Female</option>
-				<option value="man" label="label.input.gender.man" optionid="1">Male</option>
-				<option value="the other" label="label.input.gender.other" optionid="3">Other</option>
+				<option value="Female" label="label.input.gender.woman" optionid="2">Female</option>
+				<option value="Male" label="label.input.gender.man" optionid="1">Male</option>
+				<option value="Others" label="label.input.gender.other" optionid="3">Other</option>
 			</options>
 		</field>
 	</group>
