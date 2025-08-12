@@ -296,9 +296,9 @@ function preparePackages(orderDetails) {
 
             var unitStatus = itemDetail.unitStatuses[0];
 
-            if (unitStatus.status === "RETURNED") {
-                item.returnQty = item.qty;
-                item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.qty;
+            if (itemDetail.unitStatuses[0].status === "RETURNED") {
+                item.returnQty = itemDetail.unitStatuses[0].quantity;
+                item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.returnQty;
                 item.returnPrice = getFormattedPrice(item.retrnPrice);
             }
 
