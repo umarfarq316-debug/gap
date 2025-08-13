@@ -5,6 +5,7 @@ var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 var Site = require("dw/system/Site").getCurrent();
+var Calendar = require('dw/util/Calendar');
 
 var collections = require("*/cartridge/scripts/util/collections.js");
 
@@ -325,6 +326,12 @@ function preparePackages(orderDetails) {
     return packages;
 }
 
+function orderRemorseDate(orderCreationDate) {
+    var remorsePeriodDuration = Site.getCustomPreferenceValue('remorsePeriodDuration'); // minutes
+    var remorseDeadline = new Calendar(orderCreationDate);
+    remorseDeadline.add(Calendar.MINUTE, remorsePeriodDuration);
+    return new Date() < remorseDeadline.getTime(); 
+}
 /**
  * Returns the payment card details for the order
  * @param {Object} order - order detail
@@ -542,5 +549,6 @@ function getStatusDescription(unitStatus) {
 
 module.exports = Object.assign(module.superModule, {
     getOrders: getOrders,
-    getOrderDetails: getOrderDetails
+    getOrderDetails: getOrderDetails,
+    orderRemorseDate: orderRemorseDate
 });
