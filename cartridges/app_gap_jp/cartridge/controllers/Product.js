@@ -371,7 +371,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
         .map(key => req.querystring[key]).reverse();
     
     productIDs = productIDs.filter(function (pid) {
-        return productHelper.getOrderableStatus(pid);
+        return productHelper.getShopTheLookOrderableStatus(pid);
     });
 
     var carouselObjects = [];
