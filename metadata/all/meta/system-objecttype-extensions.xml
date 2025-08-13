@@ -7589,6 +7589,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="remorsePeriodDuration">
+                <display-name xml:lang="x-default">remorsePeriodDuration</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="prefectureOrderObj">
                 <display-name xml:lang="x-default">Prefecture Order Obj</display-name>
                 <type>text</type>
@@ -7821,6 +7827,7 @@
                 <attribute attribute-id="3DSTimeoutSetting"/>
                 <attribute attribute-id="storeStandAloneMapDistance"/>
                 <attribute attribute-id="overlayBadgeColor"/>
+                <attribute attribute-id="remorsePeriodDuration"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
