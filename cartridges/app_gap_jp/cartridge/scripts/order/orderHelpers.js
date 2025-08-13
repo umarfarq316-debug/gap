@@ -288,6 +288,7 @@ function preparePackages(orderDetails) {
             item.promotions = [];
             item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+            item.lineNumber = itemDetail.lineNumber;
 
             lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
                 if (promotion.description) {

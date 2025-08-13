@@ -7594,6 +7594,7 @@
                 <type>int</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+                <default-value>60</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="prefectureOrderObj">
                 <display-name xml:lang="x-default">Prefecture Order Obj</display-name>
