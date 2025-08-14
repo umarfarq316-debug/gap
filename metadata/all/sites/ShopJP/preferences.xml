@@ -455,7 +455,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"integrationUrl": "https://i.gap.co.jp/integrations",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": true,
-                "promoCalloutLength": 34
+    "promoCalloutLength": 34,
+    "3dsCallbackURL": "https://development-sfcc.gap.co.jp/threedsnotification/"
 	},
 	"br": {
 		"showMemberHamburgerDetails": false,
@@ -477,7 +478,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"integrationUrl": "https://i.gap.co.jp/integrations",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": true,
-                "promoCalloutLength": 34
+    "promoCalloutLength": 34,
+    "3dsCallbackURL": "https://development-sfcc.bananarepublic.gap.co.jp/threedsnotification/"
 	}
 }</preference>
             <preference preference-id="brandSpecificTealiumPreferences">{
@@ -1813,7 +1815,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": false,
-		"promoCalloutLength": 19
+		"promoCalloutLength": 19,
+    "3dsCallbackURL": "https://staging-sfcc.gap.co.jp/threedsnotification/"
 	},
 	"br": {
 		"showMemberHamburgerDetails": false,
@@ -1833,7 +1836,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": true,
-		"promoCalloutLength": 19
+		"promoCalloutLength": 19,
+		"3dsCallbackURL": "https://staging-sfcc.bananarepublic.gap.co.jp/threedsnotification/"
 	}
 }</preference>
             <preference preference-id="brandSpecificTealiumPreferences">{
@@ -3155,7 +3159,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": false,
-		"promoCalloutLength": 19
+		"promoCalloutLength": 19,
+    "3dsCallbackURL": "https://www.gap.co.jp/threedsnotification/"
 	},
 	"br": {
 		"showMemberHamburgerDetails": false,
@@ -3175,7 +3180,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"membershipTerms": "https://stg.myrepublic.jp/terms-of-members",
 		"lowStockThreshold": 5,
 		"EnableWasPriceMarkdown": true,
-		"promoCalloutLength": 19
+		"promoCalloutLength": 19,
+    "3dsCallbackURL": "https://bananarepublic.gap.co.jp/threedsnotification/"
 	}
 }</preference>
             <preference preference-id="brandSpecificTealiumPreferences">{

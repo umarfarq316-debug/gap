@@ -6526,6 +6526,7 @@
                 <type>double</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+                <default-value>600000</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="enableBrandSwitchByHostname">
                 <display-name xml:lang="x-default">Enable Brand Switch By Hostname</display-name>
