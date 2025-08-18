@@ -81,7 +81,7 @@
     </div>
 </div>
 <div class="text-start mt-2">
-    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100">
+    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo)}">
         <isprint value="${Resource.msg('cancel', 'confirmation', null)}" encoding="on" />
     </a>
 </div>
