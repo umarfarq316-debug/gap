@@ -87,3 +87,34 @@
         }
     }
 }
+
+.page-not-found-container {
+    .container .slick-dots li {
+        padding: 4px !important;
+    }
+    .container-full.einstein-carousel {
+        margin-bottom: 40px;
+    }
+    ul.slick-dots {
+        padding-bottom: 0 !important;
+    }
+}
+
+.page-not-found-container {
+    @include media-breakpoint-down(sm) {
+        overflow: hidden;
+    }
+    .product-carousel .carousel-inner .slick-arrow {
+        top: calc(50% - 10rem);
+    }
+    .product-carousel.recommendations.recently-viewed {
+        margin-top: 40px;
+    }
+    .product-carousel .carousel-title span {
+        font-size: 23px;
+
+        @include media-breakpoint-down(sm) {
+            font-size: 19px;
+        }
+    }
+}

@@ -31,8 +31,6 @@ $.ajax({
                     }
                 });
             });
-        } else {
-            console.error("Error in recommendations:", data.recommendations.message);
         }
     },
     error: function () {

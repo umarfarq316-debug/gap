@@ -457,4 +457,10 @@ module.exports = function () {
         $(".search-mobile .header-search-input").focus();
     });
 
+    $('.dropdown-item.dropdown.nav-subcategory').each(function() {
+        if ($(this).hasClass('accordion-true')) {
+          $(this).addClass('collapsed');
+        }
+    });
+
 };
