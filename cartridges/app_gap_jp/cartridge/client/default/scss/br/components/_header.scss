@@ -1016,3 +1016,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .parentCatStyle {
     color: #6666; 
 }
+
+header.br:hover .minicart-link {
+    color: white;
+}
+.navbar-header:hover .minicart-link {
+    color: black !important;
+}
