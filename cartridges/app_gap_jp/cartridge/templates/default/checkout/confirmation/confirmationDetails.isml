@@ -23,12 +23,13 @@
                             <isprint value="${Resource.msg(pdict.order.orderDate)}" encoding="on" />
                         </span>
                     </div>
-                    <isif condition="${pdict.showCancelButton}"> 
+                    <isif condition="${pdict.showCancelButton}">
                         <div class="text-start mt-2">
                             <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}" class="btn btn-secondary w-100">
-                                <isprint value="${Resource.msg('cancelButton', 'confirmation', null)}" encoding="on" />
+                                <isprint value="${Resource.msg('text.cancel.button', 'confirmation', null)}" encoding="on" />
                             </a>
                         </div>
+                        <p class="mt-1 mb-0">${Resource.msg('text.static.cancel', 'confirmation', null)}</p>
                     </isif>
                 </div>
             </isif>
