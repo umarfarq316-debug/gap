@@ -1,37 +1,46 @@
-<div class="d-flex flex-column iframe-container">
-    <span class="text-capitalize checkout-login-title">
-        <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
-    </span>
-    <iframe class="gap-oauth-iframe js-gap-oauth-form"
-        src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
-        title="${Resource.msg('login.iframe.title','account',null)}"
-        >
-    </iframe>
-    <span class="text-center">
-        <a
-            id="password-reset"
-            class="d-inline-block mb-1 password-reset"
-            title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
-            data-bs-toggle="modal"
-            href="${URLUtils.url('Account-PasswordResetDialogForm')}"
-            data-bs-target="#requestPasswordResetModal"
+<isset name="enableLoginAndAccountSection" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("enableLoginAndAccountSection")}" scope="page" />
+<isif condition="${enableLoginAndAccountSection}">
+    <div class="d-flex flex-column iframe-container">
+        <span class="text-capitalize checkout-login-title">
+            <isprint value="${Resource.msg('button.customer.login','checkout',null)}" encoding="off" />
+        </span>
+        <iframe class="gap-oauth-iframe js-gap-oauth-form"
+            src="${URLUtils.url('Login-OAuthLoginInclude', 'oauthProvider', 'GapRegUserAuthentication')}"
+            title="${Resource.msg('login.iframe.title','account',null)}"
             >
-            <isprint value="${Resource.msg('link.login.forgotpassword', 'login', null)}" encoding="off" />
-        </a>
-        <isinclude template="account/password/requestPasswordResetModal"/>
-    </span>
+        </iframe>
+        <span class="text-center">
+            <a
+                id="password-reset"
+                class="d-inline-block mb-1 password-reset"
+                title="${Resource.msg('link.login.forgotpassword', 'login', null)}"
+                data-bs-toggle="modal"
+                href="${URLUtils.url('Account-PasswordResetDialogForm')}"
+                data-bs-target="#requestPasswordResetModal"
+                >
+                <isprint value="${Resource.msg('link.login.forgotpassword', 'login', null)}" encoding="off" />
+            </a>
+            <isinclude template="account/password/requestPasswordResetModal"/>
+        </span>
 
-    <div class="consent-wrap">
-        <span class="info "  id="expand_it"> 「ログイン状態を保持する」について <span class="svg-icon svg-bg-icon-arrow-black down-arrow"> </span></span>
-        <div id="expand_accordion" class="consent-accordion">
-            <div class="consent-accordion-content">
-                    
-                <div class="popup-body">
-                    <p>「ログイン状態を保持する」をチェックしてログインすると、次回以降のアクセス時もログインしたままの状態が維持されます（最長72日間）。この機能を利用するには、ブラウザのCookieを有効にする必要があります。共有端末では、個人情報保護のためチェックを外してください。ログイン状態を解除する場合は、ログアウトしてください。
-                    </p>
+        <div class="consent-wrap">
+            <span class="info "  id="expand_it"> 「ログイン状態を保持する」について <span class="svg-icon svg-bg-icon-arrow-black down-arrow"> </span></span>
+            <div id="expand_accordion" class="consent-accordion">
+                <div class="consent-accordion-content">
+                        
+                    <div class="popup-body">
+                        <p>「ログイン状態を保持する」をチェックしてログインすると、次回以降のアクセス時もログインしたままの状態が維持されます（最長72日間）。この機能を利用するには、ブラウザのCookieを有効にする必要があります。共有端末では、個人情報保護のためチェックを外してください。ログイン状態を解除する場合は、ログアウトしてください。
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-</div>
+    </div>
+</isif>
+
+<isif condition="${!enableLoginAndAccountSection}">
+    <div class="d-none testing123">
+        <form action="${URLUtils.url('Account-PasswordResetEmail', 'mobile', pdict.mobile)}"></form>
+    </div>
+</isif>

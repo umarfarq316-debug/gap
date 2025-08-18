@@ -18,6 +18,7 @@ var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+var Collection = require("app_storefront_base/cartridge/scripts/util/collections");
 
 /**
  * handles the payment authorization for each payment instrument
@@ -564,7 +565,8 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
         var paymentData = order.custom.paymentData;
-        var reqData = JSON.parse(order.custom.threeDSReqData);
+        var decodedThreeDSReqData = StringUtils.decodeBase64(order.custom.threeDSReqData);
+        var reqData = JSON.parse(decodedThreeDSReqData);
         var threeDSCompInd;
         if (!empty(decodedthreeDSMethodData) && "threeDSServerTransID" in decodedthreeDSMethodData) {
             threeDSCompInd = {threeDSCompInd: "Y"};
@@ -655,9 +657,7 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             } else {
                 fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
                 if (ccAuthFraudResponse && ccAuthFraudResponse.auth_response && !("three_ds_response" in ccAuthFraudResponse.auth_response)) {
-                    setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
-                    //set fraud status code
-                    setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
+                    setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode);
                 }
                 return {
                     error: false,
@@ -677,7 +677,10 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             rescode: rescode
         };
     } catch (error) {
-        Logger.error(error.message + " : " + error.stack);
+        ThreeDSLogger.error("3DS IdentifyFlow Error" + error.message + " : " + error.stack);
+        return {
+            error: true
+        };
     }
 }
 
@@ -691,7 +694,8 @@ function handle3dsPayment(order, cres) {
 
     try {
         var fingerprintres = order.custom.paymentData;
-        var reqData = JSON.parse(order.custom.threeDSReqData);
+        var encodedThreeDSReqData= StringUtils.decodeBase64(order.custom.threeDSReqData);
+        var reqData = JSON.parse(encodedThreeDSReqData);
         var threedsObject = {
             "transStatus": cres
         }
@@ -705,7 +709,7 @@ function handle3dsPayment(order, cres) {
         };
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": reqData});
         ccAuthFraudResponse = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
-
+        var error, rescode;
         if (("error" in ccAuthFraudResponse && ccAuthFraudResponse.error) && ("responseCode" in ccAuthFraudResponse && ccAuthFraudResponse.responseCode == 401)) {
             error = true;
             rescode = ccAuthFraudResponse.responseCode;
@@ -737,19 +741,20 @@ function handle3dsPayment(order, cres) {
             };  
         }
 
-        var rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;
+        rescode = ('auth_response' in ccAuthFraudResponse && !empty(ccAuthFraudResponse.auth_response.result)) ? ccAuthFraudResponse.auth_response.result : null;
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
         fraudValidationCode = ccAuthFraudResponse && ccAuthFraudResponse.fraud_response && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail && ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code ? ccAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code : fraudValidationCode;
-        setTransactionDetails(order.paymentInstrument, order.paymentTransaction.paymentProcessor, ccAuthFraudResponse, order, externalCustomerID);
-        //set fraud status code
-        setFraudStatusCode(order.paymentInstrument, fraudValidationCode, order);
+        setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode);
         return {
             error: false,
             rescode: rescode
         };
     } catch (error) {
-        Logger.error(error.message + " : " + error.stack);
+        ThreeDSLogger.error("3DS challengeFlow Error" + error.message + ":" + error.stack);
+        return {
+            error: true
+        };
     }
 }
 
@@ -762,13 +767,11 @@ function handle3dsPayment(order, cres) {
 function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID) {
     try {
         var transactionID;
-        if (session.custom.applePaySession == "yes") {
+        if (order.custom.applePayOrder == "yes") {
             transactionID = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_transaction_guid: "";
             var last_four = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.last_four: "";
             var applePayCardType = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.card_type: "";
             var paymentMode = ccAuthFraudResBody && ccAuthFraudResBody.auth_response && ccAuthFraudResBody.auth_response.authorizations && ccAuthFraudResBody.auth_response.authorizations.apple_pay ? ccAuthFraudResBody.auth_response.authorizations.apple_pay.payment_mode: "";
-            session.custom.applePayLastFour = last_four;
-            session.custom.applePayCardType = applePayCardType;
             session.custom.paymentMode = paymentMode;
             externalCustomerID = session.custom.externalCustomerId;
         } else {
@@ -785,7 +788,7 @@ function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudR
         });
 
     } catch (error) {
-        Logger.error(error);
+        ThreeDSLogger.error("Error while setting paymentTransaction details : " + error.message + " " + error.stack);
     }
 }
 
@@ -812,6 +815,69 @@ function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
     }
 }
 
+function setPaymentAndFraudInfo(order, ccAuthFraudResponse, externalCustomerID, fraudValidationCode) {
+    try {
+        var payment_Instrument = Collection.find(order.paymentInstruments, function (pi) {
+            return pi.paymentMethod === 'CREDIT_CARD';
+        });
+
+        var payment_Processor = PaymentMgr.getPaymentMethod(payment_Instrument.paymentMethod).paymentProcessor;
+
+        if (payment_Processor === null) {
+            Transaction.begin();
+            payment_Instrument.paymentTransaction.setTransactionID(order.orderNo);
+            Transaction.commit();
+        } else {
+            setTransactionDetails(payment_Instrument, payment_Processor, ccAuthFraudResponse, order, externalCustomerID);
+            setFraudStatusCode(payment_Instrument, fraudValidationCode, order);
+        }
+    } catch (error) {
+        ThreeDSLogger.error('Error in setPaymentAndFraudInfo: {0}', error.message);
+    }
+}
+
+/**
+* handle 3ds post auth response
+ */
+function threedsHandlePayment(postAuthCustomizations, order) {
+    var StringUtils = require("dw/util/StringUtils");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    try {
+        var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
+        var paymentResCode = postAuthCustomizations.paymentResponse.rescode;
+        Transaction.wrap(function () {
+            order.custom.paymentData = postAuthRes.payment_data;
+        });
+        var dataObj;
+        var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
+        fingerprintres = JSON.parse(fingerprintres);
+        if (paymentResCode == "IdentifyShopper") {
+            dataObj = { 
+                threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                threeDSMethodNotificationURL : preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo,
+                threeDSMethodUrl: fingerprintres.threeDSMethodUrl
+            };
+        } else if (paymentResCode == "ChallengeShopper") {
+            dataObj = { 
+                threeDSServerTransID : fingerprintres.threeDSServerTransID,
+                acsTransID: fingerprintres.acsTransID,
+                messageVersion: fingerprintres.messageVersion,	
+                challengeWindowSize : Enums.ThreeDSConstants.challengeWindowSize,
+                messageType : Enums.ThreeDSConstants.messageType
+            };
+        }
+        var stringifiedDataObject = JSON.stringify(dataObj);
+        var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
+        encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+        return {
+            fingerprintres: fingerprintres,
+            encodedJSON: encodedJSON,
+        };
+    } catch (error) {
+        ThreeDSLogger.error(error.message + " : " + error.stack);
+    }
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -825,5 +891,6 @@ module.exports = Object.assign(module.superModule, {
     handlePayments: handlePayments,
     getFMOrderData: getFMOrderData,
     handle3dsPayment: handle3dsPayment,
-    handleIdentifyResponse: handleIdentifyResponse
+    handleIdentifyResponse: handleIdentifyResponse,
+    threedsHandlePayment: threedsHandlePayment
 });

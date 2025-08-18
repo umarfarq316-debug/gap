@@ -1,3 +1,5 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isdecorate template="common/layout/page">
     <isinclude template="/components/modules" sf-toolkit="off" />
 
@@ -20,6 +22,15 @@
 
         <div class="container">
             <iscontentasset aid="page-not-found" />
+        </div>
+        <div class="container">
+            <isif condition="${brandHelper.isGAPBrand()}">
+                <isslot id="error404-recommendations-gap1" context="global" description="Error Page Content Slot 1 for Gap" />
+                <isslot id="error404-recommendations-gap2" context="global" description="Error Page Content Slot 2 for Gap" />
+            <iselse/>
+                <isslot id="error404-recommendations-br1" context="global" description="Error Page Content Slot 1 for Gap" />
+                <isslot id="error404-recommendations-br2" context="global" description="Error Page Content Slot 2 for Gap" />
+            </isif>
         </div>
     </div>
 </isdecorate>

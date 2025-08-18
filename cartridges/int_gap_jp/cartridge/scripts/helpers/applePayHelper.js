@@ -344,6 +344,7 @@ module.exports = {
             currentBasket.defaultShipment.shippingAddress.countryCode = "";
             currentBasket.defaultShipment.shippingAddress.postalCode = "";
             currentBasket.custom.blackboxdeviceid = "";
+            currentBasket.custom.applePayOrder = "no";
             var paymentInstruments = currentBasket.getPaymentInstruments(
                 PaymentInstrument.METHOD_DW_APPLE_PAY
             );

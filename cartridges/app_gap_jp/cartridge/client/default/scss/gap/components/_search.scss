@@ -811,14 +811,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     overflow: hidden;
 }
 
-#quickViewModal  .color-value.swatch-circle.swatch-value.unselectable .swatch-circle.swatch-value {
-    opacity: 0.3;
-    
-}
-
 #quickViewModal  .pdp-color-swatches .color-attribute .swatch-circle .slash-line { 
-    background: #EDEDED;
-    border: 0.1rem solid #EDEDED;
+    background: $black;
+    border: 0.1rem solid $white;
     transform: rotate(-46deg); 
 }
 #quickViewModal .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
@@ -888,10 +883,9 @@ button.js-attribute-selector.longTextJS {
     .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
         position: absolute;
         width: 7.365rem;
-        height: 1px;
+        height: 4px;
         left: -19px;
-        top: 1.8rem;
-        background: #fff;
+        top: 1.8rem; 
         border-radius: 0.2rem;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
@@ -1246,7 +1240,7 @@ button.js-attribute-selector.longTextJS {
             .sort-by .sort-by-arrows {
                 position: relative;
                 right: 0;
-                top: 11px;
+                top: 10px;
                 margin-left: 4px;
             }
 
@@ -1338,7 +1332,7 @@ button.js-attribute-selector.longTextJS {
             margin-bottom: 8px !important;
 
             .search-filter-section {
-                padding-top: 8px;
+                padding-top: 0px;
             }
         }
         .marketingzero {
@@ -1444,9 +1438,6 @@ button.js-attribute-selector.longTextJS {
         .product-detail .attributes {
             margin-top: 16px;
         }
-        .product-detail .attribute .swatches-group {
-            margin-bottom: 0;
-        }
         .size-block .variation-attribute-label.size {
             padding-top: 8px !important;
         }
@@ -1491,7 +1482,7 @@ button.js-attribute-selector.longTextJS {
             margin: 0;
         }
         .product-detail .swatches__color {
-            margin-right: 1px;
+            margin-right: 8px;
         }
         .product-detail .swatches__color {
             margin-bottom: 1px;
@@ -1543,12 +1534,13 @@ button.js-attribute-selector.longTextJS {
 .PDP-page {
     @include media-breakpoint-down(lg) {
         .product-detail .product-details-section .product-image-container .carousel-indicators .slick-slide {
-            width: 40px !important;
+            width: 42px !important;
+            min-width: 42px !important;
         }
         .pdp-carousels .thumbnails ol li img {
-            width: 40px;
-            height: 53px;
-            min-width: 40px;
+            width: autp;
+            height: auto;
+            min-width: auto;
         }
     }
 }
@@ -1594,4 +1586,25 @@ button.js-attribute-selector.longTextJS {
 }
 .footer-company-info.footer-wrapper {
     border: none !important;
+}
+
+.scrolled-sticky {
+    @include media-breakpoint-down(sm) {
+        .sort-by-section {
+            height: 32px;   
+        }
+        .sort-by-section .custom-select-wrapper .selected {
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+        img.svg-icon.icon.svg-wrapper.svg-icon-sort.d-md-none {
+            margin-top: -2px !important;
+        }
+        .stock-width-filter {
+            margin-top: 10px;
+        }
+        .sort-by-arrows {
+            top: 7px !important;
+        }
+    }
 }
