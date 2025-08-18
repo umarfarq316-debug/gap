@@ -1438,9 +1438,6 @@ button.js-attribute-selector.longTextJS {
         .product-detail .attributes {
             margin-top: 16px;
         }
-        .product-detail .attribute .swatches-group {
-            margin-bottom: 0;
-        }
         .size-block .variation-attribute-label.size {
             padding-top: 8px !important;
         }
@@ -1537,12 +1534,13 @@ button.js-attribute-selector.longTextJS {
 .PDP-page {
     @include media-breakpoint-down(lg) {
         .product-detail .product-details-section .product-image-container .carousel-indicators .slick-slide {
-            width: 40px !important;
+            width: 42px !important;
+            min-width: 42px !important;
         }
         .pdp-carousels .thumbnails ol li img {
-            width: 40px;
-            height: 53px;
-            min-width: 40px;
+            width: autp;
+            height: auto;
+            min-width: auto;
         }
     }
 }

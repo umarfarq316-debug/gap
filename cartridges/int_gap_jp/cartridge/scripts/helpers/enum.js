@@ -82,5 +82,11 @@ module.exports = {
     },
     AUTH_RESPONSE_DETAILS: {
         XSYNTHETIC_STATUS: "XSYNTHETIC"
+    },
+    ThreeDSConstants: {
+        challengeWindowSize: '05',
+        messageType: "CReq",
+        cres: "U",
+        threeDSCompInd: "N"
     }
 };

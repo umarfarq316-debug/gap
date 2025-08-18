@@ -1857,7 +1857,7 @@
         .product-info .remove-product {
             top: 4px;
             right: 0.4rem;
-            padding: 0 8px 16px 16px;
+            padding: 0px 6px 0 16px;
         }
         .line-item-attributes {
             font-size: 14px;
@@ -1893,7 +1893,6 @@
         position: relative;
     }
     .cart-page-band {
-        display: block !important;
         position: absolute;
         left: 2px;
         bottom: 1px;

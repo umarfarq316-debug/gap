@@ -1,6 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig.bgColor}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig.fontColor} </div>
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
     <isif condition="${!empty(pdict.comingSoonDetailMsg)}">
@@ -47,7 +48,7 @@
     <iscomment> overlay badge on PLP product tile </iscomment>
     <isif condition="${IsGAPBrand}">
         <isloop items="${product.marketingFlags}" var="flag">
-            <isif condition="${flag.position == 10 && !empty(flag.value)}">
+            <isif condition="${flag.position == 10}">
                  <div class="overlay-badge" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
             </isif>
         </isloop>

@@ -157,21 +157,21 @@
         .swatch-circle {
             border-color: #99999A;
             border-radius: 0;
-            height: 34px;
-            width: 34px;
+            height: 32px;
+            width: 32px;
             border: 1.5px solid #ccc;
-
-            @include media-breakpoint-down(sm) {
-                height: 32px;
-                width: 32px;
-            }
+            margin-right: 0;
+        }
+        img.swatch-circle.swatch-value {
+            border: 0;
         }
     }
 
     .color-value.swatch-circle.swatch-value.selected.unselectable .swatch-circle.swatch-value {
         opacity: 1;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
+        border: 1.5px solid #ccc;
     }
 
     .pdp-attributes-section {
@@ -426,14 +426,8 @@
     .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border: 2px solid #404040;
         padding: 2px;
-        height: 38px;
-        width: 38px;
-        margin-top: -2px;
-
-        @include media-breakpoint-down(sm) {
-            height: 36px;
-            width: 36px;
-        }
+        height: auto;
+        width: auto;
     }
     .product-details-block {
         @include media-breakpoint-up(md) {
@@ -463,7 +457,7 @@
         margin-bottom: 8px;
 
         @include media-breakpoint-down(sm) {
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
     }
     .social-container {
@@ -531,38 +525,68 @@
         width: 100%;
         display: flex;
     }
-    .pdp-color-swatches .swatches-group-items {
-        display: block;
+    .pdp-color-swatches {
+        .swatches-group-items {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .color-attribute{
+            width: auto;
+            height: auto;
+            margin: 4px;
+        }
     }
+    
     .swatches__color {
-        float: left;
-        width: 40px;
-        height: 40px;
-        margin-right: 8px;
-        margin-bottom: 4px;
+         margin-right: 0 !important; 
+         .sr-only {
+            display: none;
+         }
+         @include media-breakpoint-down(sm) {
+            margin-right: 0 !important;
+         }
     }
     .swatches__color.has-selected {
-        margin-right: 12px;
+        .color-attribute{ 
+            margin: 0;
+        }
     }
     .attribute .swatches-group {
         margin-bottom: 16px;
     }
-    .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
-        width: 6rem;
-        height: 4px;
-        left: -12px;
-        top: 13px;
-        background: $black;
-        border: 0.1rem solid $white;
-        transform: rotate(-46deg);
-        bottom: -5%;
-
-        @include media-breakpoint-down(sm) {
+    .pdp-color-swatches {
+        .color-attribute .swatch-circle .slash-line {
+            width: 57px;
+            height: 6px;
             left: -14px;
+            top: 12px;
+            background: $black;
+            border: 2px solid $white;
+            transform: rotate(-45deg);
+            bottom: -5%;
+    
+            @include media-breakpoint-down(sm) {
+                left: -14px;
+            }
+        }
+        .color-attribute .swatch-circle.selected .slash-line{
+            width: 50px;
+            height: 6px;
+            left: -7px;
+            top: 15px;
+            border-top: 2px solid $white;
+            border-bottom: 2px solid $white;
+            border-left: 0;
+            border-right: 0;
         }
     }
+    
 }
-
+.product-detail .attributes .swatch-circle {
+    overflow:visible;
+}
 .pdp-wishlist-section {
     .simple-quantity {
         margin: 0;
@@ -687,9 +711,6 @@
     .js-attribute-selector {
         border-radius: 0 !important;
         height: 42px !important;
-    }
-    .swatch-circle {
-        margin-right: 4px !important;
     }
     .pr-star-v4 {
         width: 14px !important;
@@ -1285,5 +1306,11 @@
         overflow: hidden;
         margin-right: 16px;
         padding-right: 0 !important;
+    }
+}
+
+.PDP-page {
+    .non-input-label { 
+        margin-bottom: 8px;
     }
 }

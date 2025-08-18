@@ -19,6 +19,7 @@ var Transaction = require("dw/system/Transaction");
 var StringUtils = require("dw/util/StringUtils");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 var Logger = require("dw/system/Logger");
+var Enums = require("*/cartridge/scripts/helpers/enum");
 
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
@@ -165,10 +166,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-    var StringUtils = require("dw/util/StringUtils");
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
-
-    session.custom.applePaySession = "no";
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
     if (!currentBasket) {
@@ -181,6 +179,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         });
         return next();
     }
+
+    Transaction.wrap(function () {
+        currentBasket.custom.applePayOrder = "no";
+    });
 
     var validatedProducts = validationHelpers.validateProducts(currentBasket);
     if (validatedProducts.error) {
@@ -314,9 +316,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, browserInfoObj);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, null, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null);
     }
 
     // Handle custom processing post authorization
@@ -324,15 +326,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         req: req,
         res: res
     };
-
-    if (order.getCustomerEmail() === "undefined") {
-        var currentCustomer = session.getCustomer();
-        var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
-        var email = currentBasket.getCustomerEmail() ? currentBasket.getCustomerEmail() : customerEmail;
-        Transaction.wrap(function () {
-            order.setCustomerEmail(email);
-        });
-    }
 
     if (handlePaymentResult.error) {
         res.json({
@@ -345,30 +338,9 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         var postAuthCustomizations = hooksHelper("app.post.auth", "postAuthorization", handlePaymentResult, order, options, require("*/cartridge/scripts/hooks/postAuthorizationHandling").postAuthorization);
         ThreeDSLogger.info("auth status for order : " + order.orderNo + " 3DSStatus: " + postAuthCustomizations.paymentResponse.rescode);
         if (postAuthCustomizations.isFinal == false) {
-            var postAuthRes = postAuthCustomizations.paymentResponse.resDetails;
-            var fingerprintres = StringUtils.decodeBase64(postAuthRes.token);
-            Transaction.wrap(function () {
-                order.custom.paymentData = postAuthRes.payment_data;
-            });
-            fingerprintres = JSON.parse(fingerprintres);
-            if (postAuthCustomizations.paymentResponse.rescode == "IdentifyShopper") {
-                var dataObj = { 
-                    threeDSServerTransID : fingerprintres.threeDSServerTransID,
-                    threeDSMethodNotificationURL : preferences.getValueFromBrandSpecificJson("3dsCallbackURL") + "?orderNo=" + order.orderNo,
-                    threeDSMethodUrl: fingerprintres.threeDSMethodUrl
-                };
-            } else if (postAuthCustomizations.paymentResponse.rescode == "ChallengeShopper") {
-                var dataObj = { 
-                    threeDSServerTransID : fingerprintres.threeDSServerTransID,
-                    acsTransID: fingerprintres.acsTransID,
-                    messageVersion: fingerprintres.messageVersion,	
-                    challengeWindowSize : '05',
-                    messageType : 'CReq' 
-                };
-            }
-            var stringifiedDataObject = JSON.stringify(dataObj);
-            var encodedJSON = StringUtils.encodeBase64(stringifiedDataObject);
-            encodedJSON = encodedJSON.replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+            var threedsHandlePaymentResult = COHelpers.threedsHandlePayment(postAuthCustomizations, order);
+            var fingerprintres = threedsHandlePaymentResult.fingerprintres;
+            var encodedJSON = threedsHandlePaymentResult.encodedJSON;
             res.json({
                 error: false,
                 encodedJSON: encodedJSON,
@@ -490,7 +462,7 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
         
             // Handle if more than 10 seconds passed
             if (elapsedTime > 10000) {
-                decodedthreeDSMethodData = { threeDSCompInd: "N" };
+                decodedthreeDSMethodData = { threeDSCompInd: Enums.ThreeDSConstants.threeDSCompInd };
             } else {
                 threeDSMethodData = request.httpParameterMap.threeDSMethodData.value;
                 decodedthreeDSMethodData = JSON.parse(StringUtils.decodeBase64(threeDSMethodData));
@@ -501,6 +473,11 @@ server.post('ThreeDSMethodNotification', function (req, res, next) {
         }
         var ordernumber = req.querystring.orderNo;
         var order = OrderMgr.getOrder(ordernumber);
+
+        if (order && (order.status.value != 0) || (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED)) {
+            res.redirect(URLUtils.https('Home-Show'));
+            return next();
+        }
 
         var IdentifyResult = COHelpers.handleIdentifyResponse(order, req, res, decodedthreeDSMethodData);
         if (IdentifyResult.error) {
@@ -610,6 +587,11 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
         var ordernumber = req.querystring.orderNo;
         var order = OrderMgr.getOrder(ordernumber);
 
+        if (order && (order.status.value != 0) || (order.getExportStatus().getValue() == Order.EXPORT_STATUS_EXPORTED)) {
+            res.redirect(URLUtils.https('Home-Show'));
+            return next();
+        }
+
         if (empty(session.privacy.auth)) {
             res.redirect(URLUtils.url("Login-Show"));
             return next();
@@ -619,7 +601,7 @@ server.post('ThreeDSNotification', server.middleware.https, function (req, res, 
             decodedcres = JSON.parse(StringUtils.decodeBase64(request.httpParameterMap.cres.value));
             cres = decodedcres.transStatus;
         } else {
-            cres = "U";
+            cres = Enums.ThreeDSConstants.cres;
         }
 
         var challengeResult = COHelpers.handle3dsPayment(order, cres);
