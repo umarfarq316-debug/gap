@@ -6,13 +6,7 @@
     }
 
     .tile-body {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        color: $white;
-        padding: 20px;
-        width: 100%;
-        background: linear-gradient(360deg, rgba(0, 0, 0, 0.38) 3.72%, rgba(0, 0, 0, 0.28) 71.64%, rgba(0, 0, 0, 0.12) 87.62%, rgba(0, 0, 0, 0.00) 99.61%);
+        color: $black;
         @include media-breakpoint-down(md) { 
             padding: 15px 8px 8px;
         }
@@ -32,10 +26,6 @@
                 @include media-breakpoint-down(md) {
                     font-size: 12px;
                 }
-                
-                .price-value {
-                    color: $white;
-                }
             }
             .strike-through ,  del{
                 color: $white;
@@ -49,7 +39,7 @@
             a {
                 font-size: 14px;
                 line-height: 1.6rem;
-                color: $white;
+                color: $black;
                 text-transform: capitalize;
                 font-family: "Lynstone-regular";
                 letter-spacing: 0.5px;
