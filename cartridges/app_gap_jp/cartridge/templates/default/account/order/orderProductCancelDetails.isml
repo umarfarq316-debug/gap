@@ -4,9 +4,7 @@
 </isscript>
 <div class="card card-summary mx-0 mt-2 mb-2">
     <div class="card-body">
-        <isif condition="${!pdict.order.hideOrderCancelCTA}">
-            <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/>
-        </isif>
+        <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/>
         <isloop items="${pdict.order.shipping}" var="shippingModel">
             <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
                 <div class="package order-product-details">
@@ -14,9 +12,7 @@
                         <div class="line-items card-section pt-2">
                             <isloop items="${package.items}" var="item" status="loopstatus">
                                 <div class="col-lg-12 d-flex flex-row product-container pb-1">
-                                    <isif condition="${!item.hideCancelCTA}">
-                                        <input type="checkbox" class="cancel-checkbox me-2" name="cancelItem" value="${item.lineNumber}" data-quantity="${item.qty}"/>
-                                    </isif>
+                                    <input type="checkbox" class="cancel-checkbox me-2" name="cancelItem" value="${item.lineNumber}" data-quantity="${item.qty}"/>
                                     <div class="item-image d-flex">
                                         <img class="product-image"
                                             src="${item.images['hi-res'][0].url}"
@@ -57,17 +53,15 @@
                                                 <isprint value="${item.qty.toFixed()}" encoding="on" />
                                             </span>
                                         </div>
-                                        <isif condition="${!item.hideCancelCTA}">
-                                            <div class="mt-2">
-                                                <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
-                                                    <option value="">Select Reason</option>
-                                                    <option value="Changed Mind">Changed Mind</option>
-                                                    <option value="Ordered by Mistake">Ordered by Mistake</option>
-                                                    <option value="Found Cheaper">Found Cheaper</option>
-                                                    <option value="Other">Other</option>
-                                                </select>
-                                            </div>
-                                        </isif>
+                                        <div class="mt-2">
+                                            <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
+                                                <option value="">Select Reason</option>
+                                                <option value="Changed Mind">Changed Mind</option>
+                                                <option value="Ordered by Mistake">Ordered by Mistake</option>
+                                                <option value="Found Cheaper">Found Cheaper</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                             </isloop>
