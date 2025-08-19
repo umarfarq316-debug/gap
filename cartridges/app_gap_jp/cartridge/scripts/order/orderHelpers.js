@@ -289,6 +289,7 @@ function preparePackages(orderDetails) {
             item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
             item.lineNumber = itemDetail.lineNumber;
+            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "AWAITING_CANCELLATION" ? true : false;
 
             lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
                 if (promotion.description) {
@@ -491,6 +492,7 @@ function getOrderDetails(req) {
         var paidPrice; 
         var returnShippingFee = 0;         
         var returingAmount = [];
+        var hideOrderCancelCTA = true;
         var returnItemsSummaryDetails = orderDetails.returnItemsSummary;
         returnItemsSummaryDetails ? returnItemsSummaryDetails.amountBreakdown.forEach((amount) => {
             amount.charges.forEach((charge) => {
@@ -501,6 +503,13 @@ function getOrderDetails(req) {
         var orderDetailslineItems = Array.from(orderDetails.lineItems);
         for (let z= 0; z < orderDetailslineItems.length; z++) {
             var unitStatuse = orderDetailslineItems[z].unitStatuses;
+
+            orderDetailslineItems[z].hideCancel = unitStatuse[0].status === "AWAITING_CANCELLATION" || "";
+
+            // show full-order cancel checkbox if at least one line is NOT awaiting cancellation
+            if (!orderDetailslineItems[z].hideCancel) {
+                hideOrderCancelCTA = false;
+            }
             if (unitStatuse[0].status == "RETURNED") {
                 paidPrice = orderDetailslineItems[z].linePriceBreakdown.pricing.paidPrice;
             }
@@ -537,6 +546,7 @@ function getOrderDetails(req) {
         orderModel.itemPrice = returingAmount || [];
         orderModel.returnedOrderNum = returnedOrderNum;
         orderModel.showReturnCTA = showReturnCTA;
+        orderModel.hideOrderCancelCTA = hideOrderCancelCTA;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
