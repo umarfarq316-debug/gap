@@ -3,7 +3,7 @@
         <div class="card-body order-history-card-body">
 
             <isif condition="${pdict.order.isOrderDetailsPage}">
-                <div class="card-section card-info-group pt-2">
+                <div class="card-section card-info-group pt-2 cancel">
                     <div class="order-number card-info-text m-0">
                         <span class="card-info-text card-info-title">
                             <isprint value="${Resource.msg("order.details.order.number", "order", null)}" encoding="off" />
@@ -12,8 +12,22 @@
                             <isprint value="${pdict.order.orderNo}" encoding="on" />
                         </span>
                     </div>
+                    <div class="mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> </div>
                 </div>
             </isif>
+            <isinclude template="account/order/orderProductCancelDetails" />
         </div>
     </div>
+</div>
+
+<div class="text-start mt-2 text-center">
+    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100 final-cancel-button" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo)}">
+        <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
+    </a>
+</div>
+
+<div class="order-cancel text-center">
+    <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
+        <isprint value="${Resource.msg('final.cancel.back.link','confirmation',null)}" encoding="on" />
+    </a>
 </div>

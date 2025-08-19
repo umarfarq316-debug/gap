@@ -13,7 +13,7 @@
         <div class="col-sm-12 col-md-7 mx-auto">
             <div class="order-history-head">
                 <h1 class="account-main-title">
-                    <isprint value="${Resource.msg('heading.online.order.details','order',null)}" encoding="on" />
+                    <isprint value="${Resource.msg('heading.cancel.order','order',null)}" encoding="on" />
                 </h1>
             </div>
             <div class="row justify-content-center">
@@ -24,7 +24,6 @@
                 <iselse>
                     <div class="container order-list-container">
                         <isinclude template="checkout/confirmation/cancelConfirmationDetails" />
-                        <isinclude template="account/order/orderProductCancelDetails" />
                     </div>
                 </isif>
             </div>

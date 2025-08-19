@@ -1,9 +1,11 @@
-<div class="card card-summary mx-0 mt-2 mb-2">
-    <div class="card-body">
-        <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/>
+
+<div class="prod-cancel-wrap">
+        <div class="full-cancel-wrap">
+            <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> 注文すべてをキャンセル </label>
+        </div>
         <isloop items="${pdict.order.shipping}" var="shippingModel">
             <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
-                <div class="package order-product-details">
+                <div class="package order-product-details order-product-cancel-details">
                     <div class="order-details-content">
                         <div class="line-items card-section pt-2">
                             <isloop items="${package.items}" var="item" status="loopstatus">
@@ -49,16 +51,16 @@
                                                 <isprint value="${item.qty.toFixed()}" encoding="on" />
                                             </span>
                                         </div>
-                                        <div class="mt-2">
-                                            <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
-                                                <option value="">Select Reason</option>
-                                                <option value="Changed Mind">Changed Mind</option>
-                                                <option value="Ordered by Mistake">Ordered by Mistake</option>
-                                                <option value="Found Cheaper">Found Cheaper</option>
-                                                <option value="Other">Other</option>
-                                            </select>
-                                        </div>
                                     </div>
+                                </div>
+                                <div class="mt-2">
+                                    <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
+                                        <option value="">Select Reason</option>
+                                        <option value="Changed Mind">Changed Mind</option>
+                                        <option value="Ordered by Mistake">Ordered by Mistake</option>
+                                        <option value="Found Cheaper">Found Cheaper</option>
+                                        <option value="Other">Other</option>
+                                    </select>
                                 </div>
                             </isloop>
                             <div class="order-status col-lg-12 product-container order-details-section">
@@ -78,16 +80,4 @@
                 </div>
             </isloop>
         </isloop>
-    </div>
-</div>
-<div class="text-start mt-2">
-    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo)}">
-        <isprint value="${Resource.msg('cancel', 'confirmation', null)}" encoding="on" />
-    </a>
-</div>
-
-<div class="order-cancel">
-    <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
-        <isprint value="${Resource.msg('link.order.cancel','order',null)}" encoding="on" />
-    </a>
 </div>

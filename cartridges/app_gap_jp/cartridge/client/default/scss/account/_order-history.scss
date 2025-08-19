@@ -269,3 +269,41 @@
     }
 }
 
+.card-summary .card-section.cancel-page {
+    margin: 0 40px ;
+    @include media-breakpoint-down(sm) {
+        margin: 0 8px;
+    }
+}
+
+.full-cancel-wrap {
+    padding: 16px 0;
+}
+
+.prod-cancel-wrap {
+    padding: 0 40px;
+
+    @include media-breakpoint-down(sm) {
+        padding: 0 8px;
+    }
+}
+
+.order-product-cancel-details {
+    .card-section{
+        margin: 0;
+    }
+}
+.final-cancel-button {
+    width: 356px !important ;
+    @include media-breakpoint-down(sm) {
+        width: 100% !important ;
+    }
+}
+
+.order-cancel {
+    padding-top: 16px;
+    a {
+        line-height: 24px;
+        display: inline-block;
+    }
+}
