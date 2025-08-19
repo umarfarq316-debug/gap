@@ -322,3 +322,31 @@
 .order-list-container  .order-product-cancel-details .item-attributes {
     box-shadow: none;
 }
+
+.confirmationCancelModal {
+    .modal-content {
+        border-radius: 4px;
+    }
+    .final-cancel-button {
+        color: $white !important;
+    }
+    .modal-body {
+        box-shadow: none;
+    }
+    .modal-dialog {
+        top: 40%;
+         @include media-breakpoint-down(sm) {
+            top: initial;
+            bottom: 10PX;
+            position: absolute;
+            width: 100%;
+            margin: 0;
+         }
+    }
+    .final-cancel-button {
+        width: 100% !important ;
+        @include media-breakpoint-down(sm) {
+            width: 100% !important ;
+        }
+    }
+}
