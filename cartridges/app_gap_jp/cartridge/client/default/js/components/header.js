@@ -241,6 +241,26 @@ module.exports = function () {
         }
     });
 
+    // ==== In the first page ====
+    $(document).on("click", ".breadcrumb-item a", function () {
+        localStorage.setItem("showCancelPopup", "1");
+    });
+
+    $(document).ready(function () {
+        if (localStorage.getItem("showCancelPopup") === "1") {
+            // show popup
+            $("#orderCancleModal").modal("show");
+    
+            // auto dismiss after 6s
+            setTimeout(function () {
+                $("#orderCancleModal").modal("hide");
+            }, 6000);
+    
+            // clear flag so refresh won't show again
+            localStorage.removeItem("showCancelPopup");
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
