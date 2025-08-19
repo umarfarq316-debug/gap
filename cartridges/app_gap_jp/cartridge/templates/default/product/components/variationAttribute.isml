@@ -21,42 +21,87 @@
 
         <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
         <isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+        <isset name="colorMatch" value="${false}" scope="page" />
         <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups}">
             <isloop items="${pdict.colorSwatches.groups}" var="colorAttrGroup" >
                 <li class="swatches-group">
                     <isif condition="${pdict.colorSwatches.groups && pdict.colorSwatches.groups.length > 1}">
-                        <div class="swatches-pricing">
-                            <isif condition="${colorAttrGroup.promotionPriceAvailable}">
-                                <span class="text-color-red now-label">
-                                    <isprint value="${Resource.msg('label.just.price', 'pricing', null)}" />
-                                </span>
-                            </isif>
+                        <isif condition="${pdict.shopTheLook}">
+                            <isloop items="${pdict.colorSwatches.selectedColor.values}" var="selectedColorValue" status="loopstatus">
+                                <isloop items="${colorAttrGroup.colors}" var="colorValue">
+                                    <isif condition="${!colorMatch && (colorValue == selectedColorValue.id)}">
+                                        <div class="swatches-pricing">
+                                            <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                                                <span class="text-color-red now-label">
+                                                    <isprint value="${Resource.msg('label.just.price', 'pricing', null)}" />
+                                                </span>
+                                            </isif>
 
-                            <isif condition="${colorAttrGroup.salePrice}" >
-                                <div class="swatches-pricing-sale ${colorAttrGroup.listPrice ? "sale-price" : ""}">
-                                    <isprint value="${colorAttrGroup.salePrice}" />
-                                </div>
-                            </isif>
+                                            <isif condition="${colorAttrGroup.salePrice}" >
+                                                <div class="swatches-pricing-sale ${colorAttrGroup.listPrice ? 'js-shop-the-look-sale-price' : ''}">
+                                                    <isprint value="${colorAttrGroup.salePrice}" />
+                                                </div>
+                                            </isif>
 
-                            <isif condition="${colorAttrGroup && colorAttrGroup.listPrice !== null}">
-                                <isif condition="${colorAttrGroup.promotionPriceAvailable || (colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
-                                    <isif condition="${(colorAttrGroup.listPrice)}" >
-                                        <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
-                                            <isprint value="${colorAttrGroup.listPrice}" />
+                                            <isif condition="${colorAttrGroup && colorAttrGroup.listPrice !== null}">
+                                                <isif condition="${colorAttrGroup.promotionPriceAvailable || (colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
+                                                    <isif condition="${(colorAttrGroup.listPrice)}" >
+                                                        <div class="swatches-pricing-list ${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? "js-shop-the-look-swatches__pricing-list--std" : ""}">
+                                                            <isprint value="${colorAttrGroup.listPrice}" />
+                                                        </div>
+                                                        <isif condition="${(colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
+                                                            <span class="js-shop-the-look-sale-text">
+                                                                <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                                            </span>
+                                                        </isif>
+                                                    </isif>
+                                                <iselse>
+                                                    <span class="js-shop-the-look-sale-text">
+                                                        <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                                    </span>
+                                                </isif>
+                                            </isif>
                                         </div>
-                                        <isif condition="${(colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
-                                            <span class="sale-text">
-                                                <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
-                                            </span>
-                                        </isif>
+                                        <!-- Set flag to true to avoid further processing -->
+                                        <isset name="colorMatch" value="${true}" scope="page" />
+                                        <isbreak/>
                                     </isif>
-                                <iselse>
-                                    <span class="sale-text">
-                                        <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                </isloop>
+                            </isloop>
+                        <iselse>
+                            <div class="swatches-pricing">
+                                <isif condition="${colorAttrGroup.promotionPriceAvailable}">
+                                    <span class="text-color-red now-label">
+                                        <isprint value="${Resource.msg('label.just.price', 'pricing', null)}" />
                                     </span>
                                 </isif>
-                            </isif>
-                        </div>
+
+                                <isif condition="${colorAttrGroup.salePrice}" >
+                                    <div class="swatches-pricing-sale ${colorAttrGroup.listPrice ? "sale-price" : ""}">
+                                        <isprint value="${colorAttrGroup.salePrice}" />
+                                    </div>
+                                </isif>
+
+                                <isif condition="${colorAttrGroup && colorAttrGroup.listPrice !== null}">
+                                    <isif condition="${colorAttrGroup.promotionPriceAvailable || (colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
+                                        <isif condition="${(colorAttrGroup.listPrice)}" >
+                                            <div class="swatches-pricing-list${colorAttrGroup.salePrice || (colorAttrGroup && colorAttrGroup.promotionPriceAvailable) ? " swatches__pricing-list--std" : ""}">
+                                                <isprint value="${colorAttrGroup.listPrice}" />
+                                            </div>
+                                            <isif condition="${(colorAttrGroup.markdownPriceAvailable && pdict.EnableWasPriceMarkdown)}">
+                                                <span class="sale-text">
+                                                    <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                                </span>
+                                            </isif>
+                                        </isif>
+                                    <iselse>
+                                        <span class="sale-text">
+                                            <isprint value="${Resource.msg('label.sale.price', 'pricing', null)}" />
+                                        </span>
+                                    </isif>
+                                </isif>
+                            </div>
+                        </isif>
                     <iselseif condition="${!isGapBrand}">
                         <div class="pricing-rating-container">
                             <!-- Prices -->
@@ -72,33 +117,65 @@
                             <isloop items="${colorAttrGroup.colors}" var="color" >
                                 <isloop items="${attr.values}" var="attrValue">
                                     <isif condition="${color === attrValue.id}">
-                                        <li class="swatches__${attr.attributeId.toLowerCase()}">
-                                            <isif condition="${!(isBundle && product.productType === "variant" && !attrValue.selected) }">
-                                                <button class="color-attribute"
-                                                    aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
-                                                    aria-describedby="${attrValue.id}"
-                                                    data-variantpid="${attrValue.id}"
-                                                    data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
-                                                    data-inventory-url="${attrValue.inventoryUrl}&cid=${pdict.cid}"
-                                                >
-                                                    <div data-attr-value="${attrValue.value}"
-                                                        class="
-                                                            ${attr.id}-value
-                                                            swatch-circle
-                                                            swatch-value
-                                                            ${attrValue.selected ? "selected" : ""}
-                                                            ${attrValue.selectable ? "selectable" : "unselectable"}"
-                                                            >
-                                                        <div class="slash-line ${attrValue.selectable ? "d-none" : ""}"></div>
-                                                        <img class="swatch-circle swatch-value" src="${attrValue.images["swatch"].length > 0 ? attrValue.images["swatch"][0].url : ""}" alt="">
+                                        <isif condition="${pdict.shopTheLook}">
+                                            <isif condition="${(attrValue.selectable === false && color === pdict.product.id) || (attrValue.selectable && color === pdict.product.id)}">
+                                                <li class="swatches__${attr.attributeId.toLowerCase()}">
+                                                    <isif condition="${!(isBundle && product.productType === "variant" && !attrValue.selected) }">
+                                                        <button class="color-attribute"
+                                                            aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
+                                                            aria-describedby="${attrValue.id}"
+                                                            data-variantpid="${attrValue.id}"
+                                                            data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
+                                                            data-inventory-url="${attrValue.inventoryUrl}&cid=${pdict.cid}"
+                                                        >
+                                                            <div data-attr-value="${attrValue.value}"
+                                                                class="
+                                                                    ${attr.id}-value
+                                                                    swatch-circle
+                                                                    swatch-value
+                                                                    ${attrValue.selected ? "selected" : ""}
+                                                                    ${attrValue.selectable ? "selectable" : "unselectable"}"
+                                                                    >
+                                                                <div class="slash-line ${attrValue.selectable ? "d-none" : ""}"></div>
+                                                                <img class="swatch-circle swatch-value" src="${attrValue.images["swatch"].length > 0 ? attrValue.images["swatch"][0].url : ""}" alt="">
 
-                                                    </div>
-                                                    <span id="${attrValue.id}" class="sr-only selected-assistive-text">
-                                                        <isprint value="${attrValue.selected ? Resource.msg("msg.assistive.selected.text", "common", null) : ""}" encoding="off" />
-                                                    </span>
-                                                </button>
+                                                            </div>
+                                                            <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                                                                <isprint value="${attrValue.selected ? Resource.msg("msg.assistive.selected.text", "common", null) : ""}" encoding="off" />
+                                                            </span>
+                                                        </button>
+                                                    </isif>
+                                                </li>
                                             </isif>
-                                        </li>
+                                        <iselse/>
+                                            <li class="swatches__${attr.attributeId.toLowerCase()}">
+                                                <isif condition="${!(isBundle && product.productType === "variant" && !attrValue.selected) }">
+                                                    <button class="color-attribute"
+                                                        aria-label="${Resource.msg("label.select", "common", null)} ${attr.displayName} ${attrValue.displayValue}"
+                                                        aria-describedby="${attrValue.id}"
+                                                        data-variantpid="${attrValue.id}"
+                                                        data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
+                                                        data-inventory-url="${attrValue.inventoryUrl}&cid=${pdict.cid}"
+                                                    >
+                                                        <div data-attr-value="${attrValue.value}"
+                                                            class="
+                                                                ${attr.id}-value
+                                                                swatch-circle
+                                                                swatch-value
+                                                                ${attrValue.selected ? "selected" : ""}
+                                                                ${attrValue.selectable ? "selectable" : "unselectable"}"
+                                                                >
+                                                            <div class="slash-line ${attrValue.selectable ? "d-none" : ""}"></div>
+                                                            <img class="swatch-circle swatch-value" src="${attrValue.images["swatch"].length > 0 ? attrValue.images["swatch"][0].url : ""}" alt="">
+
+                                                        </div>
+                                                        <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                                                            <isprint value="${attrValue.selected ? Resource.msg("msg.assistive.selected.text", "common", null) : ""}" encoding="off" />
+                                                        </span>
+                                                    </button>
+                                                </isif>
+                                            </li>
+                                        </isif>
 
                                     </isif>
                                 </isloop>
