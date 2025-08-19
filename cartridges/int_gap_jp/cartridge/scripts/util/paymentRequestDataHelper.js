@@ -283,6 +283,64 @@ function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, 
     address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
     return address;
 }
+
+function copyAddressToObjectNew(apiAddress, email, emailKey) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var addresses = [];
+    var address = {
+        type : "BILLING",
+        first_name: apiAddress.firstName,
+        last_name: apiAddress.lastName,
+        company_name: apiAddress.companyName || "Self",
+        address_line_1: apiAddress.address1,
+        address_line_2: apiAddress.address2 || "",
+        address_line_3: "",
+        city: apiAddress.city,
+        county_name: getCountryName(apiAddress.countryCode.value),
+        state_province_code: getStateCode(apiAddress.stateCode),
+        state_province_name: apiAddress.stateCode,
+        postal_code: apiAddress.postalCode,
+        country_code: apiAddress.countryCode.value,
+        country_name: getCountryName(apiAddress.countryCode.value),
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
+        residential_address_flag: true,
+    };
+
+    if (email) {
+        address[emailKey || "email"] = email;
+    }
+    address.phone_number = apiAddress.phone;
+    addresses.push(address);
+    return addresses; 
+}
+
+function copyAddressToObjectOMSAPI(apiAddress, email, emailKey) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var address = {
+        type : "BILLING",
+        first_name: apiAddress.firstName,
+        last_name: apiAddress.lastName,
+        company_name: apiAddress.companyName || "Self",
+        address_line_1: apiAddress.address1,
+        address_line_2: apiAddress.address2 || "",
+        address_line_3: "",
+        city: apiAddress.city,
+        // county_name: getCountryName(apiAddress.countryCode.value),
+        state_province_code: getStateCode(apiAddress.stateCode),
+        state_province_name: apiAddress.stateCode,
+        postal_code: apiAddress.postalCode,
+        country_code: apiAddress.countryCode.value,
+        country_name: "JP",
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
+        residential_address_flag: true,
+    };
+
+    if (email) {
+        address[emailKey || "email"] = email;
+    }
+    address.phone_number = apiAddress.phone;
+    return address;
+}
 /**
  * Returns country name
  * @param {String} countryCode
@@ -383,5 +441,7 @@ module.exports = {
     getProductBrand: getProductBrand,
     copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
     getPrefectureName: getPrefectureName,
-    validateApplePayAddress: validateApplePayAddress
+    validateApplePayAddress: validateApplePayAddress,
+    copyAddressToObjectNew: copyAddressToObjectNew,
+    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI
 };
