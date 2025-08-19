@@ -66,6 +66,8 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
         viewData.comingSoonDetail  = plpProductSearch.comingSoonDetail;
         viewData.catComingSoonStartDate = plpProductSearch.catComingSoonStartDate;
     }
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     viewData.cgid = req.querystring.cgid;
