@@ -77,4 +77,36 @@ server.append(
     }
 );
 
+server.post('Submit', function (req, res, next) {
+    var orderNo = req.querystring.orderNo || req.form.orderNo;
+    var lineItems = [];
+    try {
+        lineItems = JSON.parse(req.form.line_items || '[]');
+    } catch (e) {
+        res.json({
+            success: false,
+            error: 'Invalid request format'
+        });
+        return next();
+    }
+
+    var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
+
+    if (true) {
+        var order = OrderMgr.getOrder(orderNo);
+        res.json({
+            success: true,
+            redirectUrl: URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.customerEmail).toString(),	
+            response: orderCancelservice.object
+        });
+    } else {
+        res.json({
+            success: false,
+            error: orderCancelservice.errorMessage
+        });
+    }
+
+    return next();
+});
+
 module.exports = server.exports();
