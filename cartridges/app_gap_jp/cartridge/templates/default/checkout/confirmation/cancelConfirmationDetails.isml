@@ -1,6 +1,6 @@
 <div class="confirm-details card-summary col-12">
     <div class="card">
-        <div class="card-body order-history-card-body">
+        <div class="card-body order-history-card-body order-history-card-body-cancel ">
 
             <isif condition="${pdict.order.isOrderDetailsPage}">
                 <div class="card-section card-info-group pt-2 cancel">

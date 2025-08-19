@@ -278,6 +278,7 @@
 
 .full-cancel-wrap {
     padding: 16px 0;
+    border-bottom: 1px solid #e6e9ef;
 }
 
 .prod-cancel-wrap {
@@ -293,6 +294,7 @@
         margin: 0;
     }
 }
+ 
 .final-cancel-button {
     width: 356px !important ;
     @include media-breakpoint-down(sm) {
@@ -305,5 +307,14 @@
     a {
         line-height: 24px;
         display: inline-block;
+    }
+}
+
+.order-history-card-body-cancel {
+    .card-section.cancel {
+        margin: 0 40px;
+        @include media-breakpoint-down(sm) {
+            margin: 0 8px;
+        }
     }
 }
