@@ -77,7 +77,7 @@ server.append(
     }
 );
 
-server.post('Submit', function (req, res, next) {
+server.get('Submit', function (req, res, next) {
     var orderNo = req.querystring.orderNo || req.form.orderNo;
     var lineItems = [];
     try {
