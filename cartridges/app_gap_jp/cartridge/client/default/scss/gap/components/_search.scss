@@ -1755,3 +1755,26 @@ button.js-attribute-selector.longTextJS {
 .product-detail .selected-color-name {
     text-transform: initial;
 }
+
+#shopLookModal {
+    .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
+        border-radius: .2rem;
+        height: 4px;
+        left: -19px;
+        position: absolute;
+        top: 1.9rem;
+        -webkit-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+        width: 7.665rem;
+        z-index: 1;
+    }
+    .color-attribute .swatch-circle.selected {
+        border: 0;
+        padding: 0;
+    }
+    
+    .color-attribute .swatch-circle.unselectable img {
+        border: 2px solid #3f546a !important;
+        padding: 2px;
+    }
+}
