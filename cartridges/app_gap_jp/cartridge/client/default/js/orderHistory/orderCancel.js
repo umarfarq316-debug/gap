@@ -29,7 +29,7 @@ module.exports = function () {
                     line_items: JSON.stringify(selectedItems)
                 },
                 success: function (response) {
-                    alert('Order cancelled successfully.');
+                    window.location.href = response.redirectUrl;
                 },
                 error: function (xhr) {
                     alert('Failed to cancel order. Please try again.');
