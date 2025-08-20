@@ -350,3 +350,26 @@
         }
     }
 }
+
+#orderCancleModal {
+    color: #000;
+    font-family: Poppins;
+    font-size: 18.051px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    .modal-body {
+        padding: 16px;
+    }
+    .modal-header {
+        background-color: white;
+        border: none;
+    }
+    .modal-content {
+        border-radius: 6px;
+        background: var(--Color-Structural-neutral-dark, #333);
+        box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+        color: white;
+    }
+}

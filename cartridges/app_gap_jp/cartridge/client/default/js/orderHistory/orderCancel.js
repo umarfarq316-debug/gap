@@ -2,7 +2,7 @@
 
 module.exports = function () {
     $(document).ready(function () {
-        $('#toggleCancelModeBtn').on('click', function (e) {
+        $(".final-cancel-button").on('click', function (e) {
             e.preventDefault();
             const selectedItems = [];
             
@@ -23,18 +23,19 @@ module.exports = function () {
 
             $.ajax({
                 url: cancelUrl,
-                type: 'POST',
+                type: "GET",
                 data: {
                     orderNo: $(this).data('order-no'),
                     line_items: JSON.stringify(selectedItems)
                 },
                 success: function (response) {
+                    localStorage.setItem("showCancelPopup", "1");
                     window.location.href = response.redirectUrl;
                 },
-                error: function (xhr) {
+                error: function (response) {
                     alert('Failed to cancel order. Please try again.');
                 }
             });
         });
     });
-}
+};

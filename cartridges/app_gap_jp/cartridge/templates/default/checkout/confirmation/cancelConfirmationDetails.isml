@@ -21,7 +21,7 @@
 </div>
 
 <div class="text-start mt-2 text-center">
-    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100 final-cancel-button"  data-bs-toggle="modal" data-bs-target="#confirmationCancelModal">
+    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100"  data-bs-toggle="modal" data-bs-target="#confirmationCancelModal">
         <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
     </a>
 </div>
