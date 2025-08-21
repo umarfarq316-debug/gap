@@ -197,8 +197,12 @@ OrderManager.prototype = {
         var profile = customer.profile;
 
         var customer_id = paymentRequestDataHelper.getExternalCustomerID(customer, this.dwOrder);
-        var first_name = profile ? profile.firstName : "";
-        var last_name = profile ? profile.lastName : "";
+        var first_name = profile ? profile.firstName: (this.dwOrder.billingAddress && this.dwOrder.billingAddress.firstName) ? this.dwOrder.billingAddress.firstName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.firstName : '');
+
+        var last_name = profile ? profile.lastName : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.lastName) ? this.dwOrder.billingAddress.lastName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.lastName : '');
+       
         var email = profile ? profile.email : this.customerEmail;
 
         var missingFields = [];
@@ -334,7 +338,12 @@ OrderManager.prototype = {
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
             var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
             var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
-            brandCode = (brandCode === "GP") ? "GAP" : brandCode;
+            var brandMap = {
+                "GP": "GAP",
+                "BR": "BANANA_REPUBLIC"
+            };
+
+            brandCode = brandMap[brandCode] || brandCode;
 
             // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
             var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
