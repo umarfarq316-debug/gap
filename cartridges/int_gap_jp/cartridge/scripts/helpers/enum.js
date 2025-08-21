@@ -75,6 +75,9 @@ module.exports = {
         ERROR_CODE_PROFILE_EXISTS: 7,
         CRM: {
             TRANSACTION_COUNT_MAX: 2
+        },
+        MARIGOLD: {
+            TRANSACTION_COUNT_MAX: 2
         }
     },
     AUTH_RESPONSE_DETAILS: {

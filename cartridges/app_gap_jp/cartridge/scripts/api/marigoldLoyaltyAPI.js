@@ -1,0 +1,299 @@
+"use strict";
+
+var ApiConstants = require("*/cartridge/scripts/APIConstants");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var Logger = require("dw/system/Logger").getLogger("MarigoldAPI", "OAuth");
+
+var SEPARATOR = "/";
+var headers = {
+    "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+    "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED
+};
+
+function getOAuthMarigoldAPI() {
+    try {
+        var UrlsHelper = require("*/cartridge/scripts/helpers/url.js");
+        var path = UrlsHelper.appendParams(ApiConstants.OAUTH_TOKEN_MARIGOLD_ENDPOINT, null);
+        
+        var requestBody = {
+            "grant_type": preferences.getValue("grant_type"),
+            "client_id": preferences.getValue("client_id"),
+            "client_secret": preferences.getValue("client_secret")
+        };
+        var response = GapServicesManager.post(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({body: requestBody});
+
+        var parsedResponse = response.parseJSON();
+        if (parsedResponse && parsedResponse.access_token) {
+            session.privacy.marigoldAuthToken = parsedResponse.access_token;
+        }
+
+        return parsedResponse;
+
+    } catch (error) {
+        Logger.error("Error during OAuth request: {0}", error.message);
+        
+        return {error: true};
+    }    
+}
+
+/**
+ * @description Create the Marigold customer profile
+ * @param {SfraFormBase} form
+ * @param {String} External memberID
+ * @returns {Object} Profile data
+ */
+function createMarigoldMemberSSO(form, memberID, access_token) {
+    try {
+        var formObject = form ? form.toObject() : null;
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
+        var externalCustomerID = (memberID || AuthHelper.getExternalCustomerID());
+        var path = ApiConstants.SSO_ENDPOINT;
+        var requestBody = {};
+
+        if (!empty(formObject)) {
+            requestBody = {
+                access_token: access_token,
+                first_name: formObject.customer.firstname,
+                last_name: formObject.customer.lastname,
+                email: formObject.customer.email,
+                integration_id: externalCustomerID
+            }; 
+        } else {
+            requestBody = {
+                access_token: access_token,
+                integration_id: externalCustomerID
+            };
+        }
+
+        var response = GapServicesManager.post(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(headers)
+            .send({
+                body: requestBody
+            });
+
+        var parsedResponse = response.parseJSON();
+        
+        if (parsedResponse && parsedResponse.data.access_token) {
+            session.privacy.ssoToken = parsedResponse.data.access_token;
+        }
+
+        return parsedResponse;
+        
+    } catch (error) {
+        Logger.error("Error during creating member in marigold: {0}", error.message);
+
+        return {
+            error: true
+        };
+    }
+}
+
+function updateProfile(form, access_token) {
+    try {
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var formObject = form.toObject();
+        var brandsArray = formObject.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
+        var receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
+
+        var path = ApiConstants.MARIGOLD_UPDATE_PROFILE_ENDPOINT;
+
+        var requestBody = {
+            birthdate: formObject.customer.birthday,
+            receive_reward_brands: receiveRewardBrands
+        }; 
+
+        var response = GapServicesManager.put(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send({
+                body: requestBody
+            });
+
+        return response.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during updating profile in marigold: {0}", error.message);
+
+        return {
+            error: true
+        };
+    }
+}
+
+/**
+ * @description Gets the list of coupon data associated with the Marigold member
+ * @param {String} External memberID
+ * @returns {Object} Coupon data
+ */
+function getMarigoldMemberSummary(access_token) {
+    try {
+        var path = ApiConstants.MARIGOLD_OFFER_ENDPOINT + "?processing_status=" + "pending" + "&usable=" + true + "&result_with_categories=" + true;
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var memberSummaryResponse = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+        
+        return memberSummaryResponse.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during getting member : {0}", error.message);
+
+        return {
+            error: true
+        };
+    }    
+}
+
+/**
+ * @description Returns the coupon data for the given coupon ID
+ * @param {String} couponID
+ * @returns {Object} Profile data
+ */
+function getCouponDetails(access_token, couponID) {
+    try {
+        var coupon_ID = couponID;
+        var path = ApiConstants.MARIGOLD_OFFER_ENDPOINT + SEPARATOR + coupon_ID + "?result_with_categories=" + true;
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+
+        var response = GapServicesManager.get(ApiConstants.MARIGOLD_OFFERS_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+
+        return response.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during getting coupon : {0}", error.message);
+
+        return {
+            error: true
+        };
+    }  
+}
+
+/**
+ * @description Retrieves the customer profile data for the given integration ID
+ *              by making an HTTP call to the Marigold services
+ * @returns {Object} Profile data
+ */
+function getMemberProfile(access_token) {
+    try {
+        var path = ApiConstants.MARIGOLD_UPDATE_PROFILE_ENDPOINT;
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+
+        var response = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+
+        return response.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during getting member profile : {0}", error.message);
+
+        return {
+            error: true
+        };
+    }  
+}
+
+/**
+ * @description Redeem the coupon code
+ * @param {String} couponID offer response's sequence ID
+ * @returns {Object} Coupon data
+ */
+function redeemCoupon(access_token, couponID) {
+    try {
+        var coupon_ID = couponID;
+        var path = ApiConstants.MARIGOLD_OFFER_ENDPOINT + SEPARATOR + coupon_ID;
+        var requestBody = {
+            processing_status :"complete"
+        };
+
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var response = GapServicesManager.put(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send({
+                body: requestBody
+            });
+
+        return response.parseJSON();
+
+    } catch (err) {
+        Logger.error(err.message + ":" + err.stack);
+
+        return {
+            error: err
+        };
+    }
+}
+
+function refreshSSOToken(responseName) {
+    if (!responseName && session.privacy.ssoToken) {
+        return session.privacy.ssoToken;
+    }
+
+    var marigoldAuthToken = session.privacy.marigoldAuthToken;
+    
+    var newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken);
+
+    if (!newTokenResponse) {
+        Logger.error("Failed to get new SSO token response.");
+        return null;
+    }
+
+    if (newTokenResponse.error.message.name) {
+        marigoldAuthToken = getOAuthMarigoldAPI();
+        if (!marigoldAuthToken) {
+            Logger.error("Marigold access token retrieval failed after unauthorized response.");
+            return null;
+        }
+
+        newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken);
+        if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
+            Logger.error("Failed to retrieve new SSO token after token refresh.");
+            return null;
+        }
+    }
+
+    return newTokenResponse.data.access_token;
+}
+
+
+module.exports = {
+    getOAuthMarigoldAPI: getOAuthMarigoldAPI,
+    createMarigoldMemberSSO: createMarigoldMemberSSO,
+    updateProfile: updateProfile,
+    getMarigoldMemberSummary: getMarigoldMemberSummary,
+    getCouponDetails: getCouponDetails,
+    getMemberProfile: getMemberProfile,
+    redeemCoupon: redeemCoupon,
+    refreshSSOToken: refreshSSOToken
+};

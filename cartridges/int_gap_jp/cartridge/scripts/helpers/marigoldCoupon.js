@@ -1,0 +1,89 @@
+"use strict";
+
+// dw scripts
+var Resource = require("dw/web/Resource");
+var Logger = require("dw/system/Logger").getLogger("GapTech", "MarigoldProfile");
+
+// script modules
+var urlHelper = require("*/cartridge/scripts/helpers/url");
+
+var barcodeCountMap = {};
+var seenInstanceMap = {};
+var deduplicatedCoupons = [];
+function MarigoldCoupon(obj) {
+    this.empty = false;
+    this.raw = obj || null;
+    this.init();
+}
+
+MarigoldCoupon.prototype.init = function () {
+    try {
+        var activeBrand = session.custom.brand.toUpperCase();
+        var coupon = this.raw;
+        this.empty = coupon == null;
+
+        if (coupon == null) {
+            return this;
+        }
+
+        if (!empty(coupon.coupon.barcode)) {
+            const barcode = coupon.coupon.barcode;
+
+            barcodeCountMap[barcode] = (barcodeCountMap[barcode] || 0) + 1;
+
+            if (seenInstanceMap[barcode]) {
+                // Duplicate
+                this.empty = true;
+            } else {
+                // First time seeing this barcode
+                seenInstanceMap[barcode] = this; // <-- store reference to this instance
+                deduplicatedCoupons.push(barcode);
+                this.empty = false;
+            }
+
+            // Always set usesLeft to the current total so far
+            this.usesLeft = barcodeCountMap[barcode];
+
+            // But if it's the first seen coupon, update its usesLeft again to final count
+            if (seenInstanceMap[barcode] && seenInstanceMap[barcode] !== true) {
+                seenInstanceMap[barcode].usesLeft = barcodeCountMap[barcode];
+            }
+        }
+
+
+        var applicableBrands = require("*/cartridge/scripts/helpers/brandCouponHelper").getApplicableBrands();
+        var appliedCoupons = require("*/cartridge/scripts/helpers/brandCouponHelper").getAppliedCoupons();
+        var availableStoreTypes = coupon.offer ? coupon.offer.subheading : [];
+        var storeTypeArray = availableStoreTypes.split(",").map(storeType => storeType.trim());
+        var hasOnlineCoupon = availableStoreTypes.toLowerCase().split(",").some(storeType => storeType.trim().includes("online"));
+        
+        this.id = coupon.offer.integration_id;
+        this.offerResponseId = coupon.id;
+        this.name = coupon.offer.label;
+        this.notes = coupon.offer.details;
+        this.content = coupon.offer.body;
+        this.brandID = coupon.offer.categories[0].toUpperCase() === activeBrand ? activeBrand : coupon.offer.categories[0].toUpperCase();
+        this.applicableOnCurrentBasket = applicableBrands.indexOf(this.brandID) != -1;
+        this.active = new Date(coupon.usage_end_date) > new Date();
+        this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
+
+        // Use eventIdCounts to determine multiCoupon
+        this.hybrid = hasOnlineCoupon && storeTypeArray.length > 1;
+        this.inStore = !hasOnlineCoupon && storeTypeArray.length > 0;
+        this.online = hasOnlineCoupon && !this.hybrid;
+        this.couponCode = coupon.coupon.barcode;
+        this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
+        this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
+
+        var couponType = Resource.msg("label.coupons.type.single", "account", null);
+        var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");
+
+        this.type = Resource.msgf("coupons.type." + typeResource, "account", null, couponType);
+    } catch (error) {
+        Logger.error("Error in MarigoldCoupon.init: {0}", error);
+    }
+
+    return this;
+};
+
+module.exports = MarigoldCoupon;
