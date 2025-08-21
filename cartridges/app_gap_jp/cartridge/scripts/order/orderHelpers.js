@@ -284,6 +284,9 @@ function preparePackages(orderDetails) {
             item.promotions = [];
             item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+
+            item.productID = itemDetail.product.sku;
+
             item.lineNumber = itemDetail.lineNumber;
             item.hideCancelCTA = itemDetail.unitStatuses[0].status === "AWAITING_CANCELLATION" ? true : false;
 

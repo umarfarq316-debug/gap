@@ -15,7 +15,9 @@
                                     </div>
                                     <div class="item-attributes">
                                         <div class="product-name pb-1">
-                                            <isprint value="${item.name}" encoding="on" />
+                                            <a href="${URLUtils.https('Product-Show', 'pid', item.productID)}">
+                                                <isprint value="${item.name}" encoding="on" />
+                                            </a>
                                         </div>
 
                                         <isif condition="${item.color}">
