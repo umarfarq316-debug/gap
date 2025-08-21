@@ -7873,6 +7873,7 @@
                 <attribute attribute-id="storeStandAloneMapDistance"/>
                 <attribute attribute-id="overlayBadgeColor"/>
                 <attribute attribute-id="remorsePeriodDuration"/>
+                <attribute attribute-id="enableLoginAndAccountSection"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
