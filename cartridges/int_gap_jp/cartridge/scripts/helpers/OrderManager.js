@@ -334,7 +334,12 @@ OrderManager.prototype = {
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
             var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
             var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
-            brandCode = (brandCode === "GP") ? "GAP" : brandCode;
+            var brandMap = {
+                "GP": "GAP",
+                "BR": "BANANA_REPUBLIC"
+            };
+
+            brandCode = brandMap[brandCode] || brandCode;
 
             // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
             var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
