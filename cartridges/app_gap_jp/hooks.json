@@ -37,6 +37,10 @@
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         },
         {
+            "name": "dw.system.request.onRequest",
+            "script": "./cartridge/scripts/hooks/onRequest.js"
+        },
+        {
             "name": "dw.extensions.applepay.prepareBasket",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         },

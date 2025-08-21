@@ -164,6 +164,20 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="applePayOrder">
+                <display-name xml:lang="x-default">applePayOrder</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="externalCustomerID">
+                <display-name xml:lang="x-default">External Customer ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="appliedCouponIDs">
                 <display-name xml:lang="x-default">Applied Coupons ID</display-name>
                 <type>text</type>
@@ -180,6 +194,8 @@
         <group-definitions>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
+                <attribute attribute-id="applePayOrder"/>
+                <attribute attribute-id="externalCustomerID"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -459,6 +475,12 @@
             </attribute-definition>
             <attribute-definition attribute-id="disableClickOnCategory">
                 <display-name xml:lang="x-default">Disable click event on this category in menu</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="defaultCategoryAccordionClose">
+                <display-name xml:lang="x-default">Default Category Navigation Accordion Close</display-name>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -984,6 +1006,7 @@
                 <attribute attribute-id="comingSoonDetail"/>
                 <attribute attribute-id="showCategorySuggestion"/>
                 <attribute attribute-id="enableEBBDynamicCategoryName"/>
+                <attribute attribute-id="defaultCategoryAccordionClose"/>
             </attribute-group>
             <attribute-group group-id="xtm">
                 <display-name xml:lang="x-default">XTM Group</display-name>
@@ -2594,6 +2617,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="applePayOrder">
+                <display-name xml:lang="x-default">applePayOrder</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="GapTechOrderAttributes">
@@ -2605,6 +2635,7 @@
                 <attribute attribute-id="isSyntheticOrder"/>
                 <attribute attribute-id="paymentData"/>
                 <attribute attribute-id="threeDSReqData"/>
+                <attribute attribute-id="applePayOrder"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -6565,6 +6596,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="recentSearchCookieMaxAge">
+                <display-name xml:lang="x-default">Recent Search Cookie Max Age (In Second)</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>31536000</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableInfiniteScroll">
                 <display-name xml:lang="x-default">Enable Infinite Scroll</display-name>
                 <description xml:lang="x-default">This Boolean toggles the option for infinite scrolling or pagination from within the search grid.</description>
@@ -6901,6 +6939,12 @@
                 <description xml:lang="x-default">Brand specific config, controls the  Overlay Badge Color</description>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableLoginAndAccountSection">
+                <display-name xml:lang="x-default">Enable Login And Account Section</display-name>
+                <type>boolean</type>
+                <mandatory-flag>true</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="paymentApiAttributes">
@@ -7859,6 +7903,7 @@
                 <attribute attribute-id="gapTechSizeRefinementIDsAttributeID"/>
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
+                <attribute attribute-id="recentSearchCookieMaxAge"/>
             </attribute-group>
             <attribute-group group-id="Synthetic Config">
                 <display-name xml:lang="x-default">Synthetic Config</display-name>

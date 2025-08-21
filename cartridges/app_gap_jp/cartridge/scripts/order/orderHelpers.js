@@ -173,11 +173,7 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
         addressModel.firstName = address.firstName || "";
         addressModel.lastName = address.lastName || "";
         addressModel.city = address.city || "";
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" || "") {
-            addressModel.stateCode = prefectureApplePayValue;
-        } else {
-            addressModel.stateCode = address.stateProvinceName || "";
-        }
+        addressModel.stateCode = address.stateProvinceName || "";
         addressModel.address1 = address.addressLine1 || "";
         addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
