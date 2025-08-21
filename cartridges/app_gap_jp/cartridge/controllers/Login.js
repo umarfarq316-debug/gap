@@ -384,6 +384,37 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
                 var profileHelper = require("*/cartridge/scripts/helpers/profile");
                 var CRMProfile = profileHelper.getCRMProfileData(userID, false);
 
+                // Sync receive_reward_brands from CRM to Marigold if missing
+                var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                var authResponse = marigold.getOAuthMarigoldAPI();
+                if (authResponse && authResponse.access_token) {
+                    var marigoldAccount = marigold.createMarigoldMemberSSO(null, userID, authResponse.access_token);
+                    if (marigoldAccount && marigoldAccount.data) {
+                        var marigoldProfileRes = marigold.getMemberProfile(marigoldAccount.data.access_token);
+                        var rewardsBrandsValue = marigoldProfileRes.data.receive_reward_brands;
+                        if (empty(rewardsBrandsValue)) {
+                            if (CRMProfile && CRMProfile.receiveRewardBrands) {
+                                var rewardsBrandsArray = CRMProfile.receiveRewardBrands;
+                                var rewardsBrandsValueArray = [];
+                                for (var i = 0; i < rewardsBrandsArray.length; i++) {
+                                    rewardsBrandsValueArray.push(rewardsBrandsArray[i]);
+                                }
+                                rewardsBrandsValue = rewardsBrandsValueArray.join(",");
+                                var profileDataObject = {
+                                    customer: {
+                                        brandpreference: rewardsBrandsValue
+                                    }
+                                };
+
+                                var profileUpdateResponse = marigold.updateProfile(profileDataObject, marigoldAccount.data.access_token);
+                                if (profileUpdateResponse.error) {
+                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Transaction.wrap(function () {
                     authenticatedCustomerProfile.custom.isCRMCustomer = !CRMProfile.empty && CRMProfile.active;
                     req.session.privacyCache.set("CRMProfileDeactivated", !CRMProfile.empty && !CRMProfile.active);

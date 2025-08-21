@@ -95,21 +95,31 @@ function createMarigoldMemberSSO(form, memberID, access_token) {
 
 function updateProfile(form, access_token) {
     try {
+        var requestBody;
+        var brandsArray;
+        var receiveRewardBrands;
         var httpHeaders = {
             "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
             "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
             "Authorization": "Bearer " + access_token
         };
-        var formObject = form.toObject();
-        var brandsArray = formObject.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
-        var receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
 
         var path = ApiConstants.MARIGOLD_UPDATE_PROFILE_ENDPOINT;
-
-        var requestBody = {
-            birthdate: formObject.customer.birthday,
-            receive_reward_brands: receiveRewardBrands
-        }; 
+        if (!form.customer) {
+            var formObject = form.toObject();
+            brandsArray = formObject.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
+            receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
+            requestBody = {
+                birthdate: formObject.customer.birthday,
+                receive_reward_brands: receiveRewardBrands
+            }; 
+        } else {
+            brandsArray = form.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
+            receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
+            requestBody = {
+                receive_reward_brands: receiveRewardBrands
+            };
+        }
 
         var response = GapServicesManager.put(ApiConstants.MARIGOLD_SERVICE)
             .setPath(path)

@@ -55,8 +55,6 @@ MarigoldCouponsList.prototype = {
             var integration_id = AuthHelper.getExternalCustomerID();
             var couponList = [];
             var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-            var filteredCouponList = [];
-            var barcodeList = [];
 
             var marigoldAuthToken = session.privacy.marigoldAuthToken;
             var ssoToken = session.privacy.ssoToken;
