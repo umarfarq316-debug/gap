@@ -7865,7 +7865,6 @@
                 <attribute attribute-id="3DSTimeoutSetting"/>
                 <attribute attribute-id="storeStandAloneMapDistance"/>
                 <attribute attribute-id="overlayBadgeColor"/>
-                <attribute attribute-id="enableLoginAndAccountSection"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
