@@ -1023,3 +1023,13 @@ header.br:hover .minicart-link {
 .navbar-header:hover .minicart-link {
     color: black !important;
 }
+
+.page[data-action="Search-Show"], .page[data-action="Product-Show"], .page[data-action="Cart-Show"] {
+
+    header.br:hover .minicart-link {
+        color: black;
+    }
+    .navbar-header:hover .minicart-link {
+        color: black !important;
+    }
+}
