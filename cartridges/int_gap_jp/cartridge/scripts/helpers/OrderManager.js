@@ -197,8 +197,12 @@ OrderManager.prototype = {
         var profile = customer.profile;
 
         var customer_id = paymentRequestDataHelper.getExternalCustomerID(customer, this.dwOrder);
-        var first_name = profile ? profile.firstName : "";
-        var last_name = profile ? profile.lastName : "";
+        var first_name = profile ? profile.firstName: (this.dwOrder.billingAddress && this.dwOrder.billingAddress.firstName) ? this.dwOrder.billingAddress.firstName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.firstName : '');
+
+        var last_name = profile ? profile.lastName : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.lastName) ? this.dwOrder.billingAddress.lastName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.lastName : '');
+       
         var email = profile ? profile.email : this.customerEmail;
 
         var missingFields = [];
