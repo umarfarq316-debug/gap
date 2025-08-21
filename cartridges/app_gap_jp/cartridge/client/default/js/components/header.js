@@ -241,6 +241,22 @@ module.exports = function () {
         }
     });
 
+    // ==== In the first page ====
+    $(document).ready(function () {
+        if (localStorage.getItem("showCancelPopup") === "1") {
+            // show popup
+            $("#orderCancleModal").modal("show");
+    
+            // auto dismiss after 6s
+            setTimeout(function () {
+                $("#orderCancleModal").modal("hide");
+            }, 6000);
+    
+            // clear flag so refresh won't show again
+            localStorage.removeItem("showCancelPopup");
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
@@ -455,6 +471,12 @@ module.exports = function () {
         $("#productSearch.modal.show").addClass("mobile-search-modal");
         $(".suggestions-wrapper-static").removeClass("d-none");
         $(".search-mobile .header-search-input").focus();
+    });
+
+    $('.dropdown-item.dropdown.nav-subcategory').each(function() {
+        if ($(this).hasClass('accordion-true')) {
+          $(this).addClass('collapsed');
+        }
     });
 
 };

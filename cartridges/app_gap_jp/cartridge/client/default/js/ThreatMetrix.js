@@ -8,10 +8,10 @@ window["cookieExpiryMinutes"] = window.tmxSitePreferences.cookieExpiryMinutes;
 window["domain"] = window.tmxSitePreferences.tmxDomain;
 
 (function () {
-
     const tmxCookieKey = "tmxSessionID";
+    const sricookieKey = "sricookie";
     var cookie = getTMXCookie(tmxCookieKey);
-
+    //var sriCookie = getTMXCookie(sricookieKey);
 
     if (cookie) {
         console.log("tmxSessionID cookie already exists. Skipping ThreatMetrix profiling script.");
@@ -21,6 +21,10 @@ window["domain"] = window.tmxSitePreferences.tmxDomain;
     let formattedSessionID = "";
     if (sessionID) {
         formattedSessionID = sessionID.replace(/=*$/, ""); // Remove trailing '='
+        //make tmxSessionId unique per customer session
+        formattedSessionID = formattedSessionID + new Date().getTime().toString();
+    } else {
+        return;
     }
 
     var script = document.createElement("script");
@@ -42,16 +46,7 @@ window["domain"] = window.tmxSitePreferences.tmxDomain;
         console.log("ThreatMetrix session cookie set.");
     };
 
-    function getTMXCookie(key) {
-        var cookies = document.cookie.split(";");
-        for (var i = 0; i < cookies.length; i++) {
-            var tokens = cookies[i].split("=");
-            var cookieKey = tokens[0].trim();
-            if (cookieKey === key) {
-                return tokens[1];
-            }
-        }
-        return "";
+    function getTMXCookie(name) {
+        return document.cookie.indexOf(name) > -1;
     }
-
 })();

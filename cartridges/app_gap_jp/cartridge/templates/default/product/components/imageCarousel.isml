@@ -1,6 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
+<div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig.bgColor}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig.fontColor} </div>
 <isif condition="${brandHelper.isGAPBrand()}">
     <div class="col-12 col-sm-12 col-md-12 col-lg-7 col-xl pe-lg-0 imagepdp ${!brandHelper.isGAPBrand() ? "px-0 ps-lg-3" : ""}">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">

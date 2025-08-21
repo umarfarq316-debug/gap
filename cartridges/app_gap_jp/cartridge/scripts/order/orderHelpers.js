@@ -5,6 +5,7 @@ var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 var Site = require("dw/system/Site").getCurrent();
+var Calendar = require('dw/util/Calendar');
 
 var collections = require("*/cartridge/scripts/util/collections.js");
 
@@ -172,11 +173,7 @@ function populateAddress(addressDetails, prefectureApplePayValue) {
         addressModel.firstName = address.firstName || "";
         addressModel.lastName = address.lastName || "";
         addressModel.city = address.city || "";
-        if (session.custom.applePaySession === "yes" && session.custom.applePaySessionReset !== "yes" || "") {
-            addressModel.stateCode = prefectureApplePayValue;
-        } else {
-            addressModel.stateCode = address.stateProvinceName || "";
-        }
+        addressModel.stateCode = address.stateProvinceName || "";
         addressModel.address1 = address.addressLine1 || "";
         addressModel.address2 = address.addressLine2 || "";
         addressModel.phone = addressDetails && addressDetails.phoneNumber ? addressDetails.phoneNumber : "";
@@ -287,7 +284,12 @@ function preparePackages(orderDetails) {
             item.promotions = [];
             item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+
             item.productID = itemDetail.product.sku;
+
+            item.lineNumber = itemDetail.lineNumber;
+            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "AWAITING_CANCELLATION" ? true : false;
+
             lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
                 if (promotion.description) {
                     item.promotions.push(promotion.description);
@@ -325,6 +327,12 @@ function preparePackages(orderDetails) {
     return packages;
 }
 
+function orderRemorseDate(orderCreationDate) {
+    var remorsePeriodDuration = Site.getCustomPreferenceValue('remorsePeriodDuration'); // minutes
+    var remorseDeadline = new Calendar(orderCreationDate);
+    remorseDeadline.add(Calendar.MINUTE, remorsePeriodDuration);
+    return new Date() < remorseDeadline.getTime(); 
+}
 /**
  * Returns the payment card details for the order
  * @param {Object} order - order detail
@@ -483,6 +491,7 @@ function getOrderDetails(req) {
         var paidPrice; 
         var returnShippingFee = 0;         
         var returingAmount = [];
+        var hideOrderCancelCTA = true;
         var returnItemsSummaryDetails = orderDetails.returnItemsSummary;
         returnItemsSummaryDetails ? returnItemsSummaryDetails.amountBreakdown.forEach((amount) => {
             amount.charges.forEach((charge) => {
@@ -493,6 +502,13 @@ function getOrderDetails(req) {
         var orderDetailslineItems = Array.from(orderDetails.lineItems);
         for (let z= 0; z < orderDetailslineItems.length; z++) {
             var unitStatuse = orderDetailslineItems[z].unitStatuses;
+
+            orderDetailslineItems[z].hideCancel = unitStatuse[0].status === "AWAITING_CANCELLATION" || "";
+
+            // show full-order cancel checkbox if at least one line is NOT awaiting cancellation
+            if (!orderDetailslineItems[z].hideCancel) {
+                hideOrderCancelCTA = false;
+            }
             if (unitStatuse[0].status == "RETURNED") {
                 paidPrice = orderDetailslineItems[z].linePriceBreakdown.pricing.paidPrice;
             }
@@ -529,6 +545,7 @@ function getOrderDetails(req) {
         orderModel.itemPrice = returingAmount || [];
         orderModel.returnedOrderNum = returnedOrderNum;
         orderModel.showReturnCTA = showReturnCTA;
+        orderModel.hideOrderCancelCTA = hideOrderCancelCTA;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
@@ -542,5 +559,6 @@ function getStatusDescription(unitStatus) {
 
 module.exports = Object.assign(module.superModule, {
     getOrders: getOrders,
-    getOrderDetails: getOrderDetails
+    getOrderDetails: getOrderDetails,
+    orderRemorseDate: orderRemorseDate
 });

@@ -269,3 +269,107 @@
     }
 }
 
+.card-summary .card-section.cancel-page {
+    margin: 0 40px ;
+    @include media-breakpoint-down(sm) {
+        margin: 0 8px;
+    }
+}
+
+.full-cancel-wrap {
+    padding: 16px 0;
+    border-bottom: 1px solid #e6e9ef;
+}
+
+.prod-cancel-wrap {
+    padding: 0 40px;
+
+    @include media-breakpoint-down(sm) {
+        padding: 0 8px;
+    }
+}
+
+.order-product-cancel-details {
+    .card-section{
+        margin: 0;
+    }
+}
+ 
+.final-cancel-button {
+    width: 356px !important ;
+    @include media-breakpoint-down(sm) {
+        width: 100% !important ;
+    }
+}
+
+.order-cancel {
+    padding-top: 16px;
+    a {
+        line-height: 24px;
+        display: inline-block;
+    }
+}
+
+.order-history-card-body-cancel {
+    .card-section.cancel {
+        margin: 0 40px;
+        @include media-breakpoint-down(sm) {
+            margin: 0 8px;
+        }
+    }
+}
+
+.order-list-container  .order-product-cancel-details .item-attributes {
+    box-shadow: none;
+}
+
+.confirmationCancelModal {
+    .modal-content {
+        border-radius: 4px;
+    }
+    .final-cancel-button {
+        color: $white !important;
+    }
+    .modal-body {
+        box-shadow: none;
+    }
+    .modal-dialog {
+        top: 40%;
+         @include media-breakpoint-down(sm) {
+            top: initial;
+            bottom: 10PX;
+            position: absolute;
+            width: 100%;
+            margin: 0;
+         }
+    }
+    .final-cancel-button {
+        width: 100% !important ;
+        @include media-breakpoint-down(sm) {
+            width: 100% !important ;
+        }
+    }
+}
+
+#orderCancleModal {
+    color: #000;
+    font-family: Poppins;
+    font-size: 18.051px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    .modal-body {
+        padding: 16px;
+    }
+    .modal-header {
+        background-color: white;
+        border: none;
+    }
+    .modal-content {
+        border-radius: 6px;
+        background: var(--Color-Structural-neutral-dark, #333);
+        box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+        color: white;
+    }
+}

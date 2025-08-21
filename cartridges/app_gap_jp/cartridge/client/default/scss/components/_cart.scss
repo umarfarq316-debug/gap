@@ -1117,6 +1117,15 @@
     }
 }
 
+.new-recomm-slider {
+    .slick-slide > div { 
+        padding: 0 .8rem 0 0; 
+        @include media-breakpoint-down (sm) {
+            padding: 0 16px 0 0; 
+        }
+    }
+}
+
 .saved-later-items-count {
     &::before {
         content: "(";
@@ -1825,5 +1834,79 @@
     #pane-materialthree .tablinks.mobile-collapsible.collapsed {
         background-position: 99%;
         background-position-y: 55%;
+    }
+}
+
+.cart-page {
+    @include media-breakpoint-down(sm) {
+        .product-info .line-item-name a {
+            text-decoration: none;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 22px;
+        }
+        .product-info {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+        .product-info:first-of-type {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .product-info .remove-product {
+            top: 4px;
+            right: 0.4rem;
+            padding: 0px 6px 0 16px;
+        }
+        .line-item-attributes {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .product-info .item-image {
+            width: 11.6rem;
+            height: 15.3rem;
+        }
+    }
+}
+
+.container.cart.cart-page .line-item-name a {
+    text-decoration: none;   
+}
+
+.cart-page {
+    @include media-breakpoint-up(md) {
+        .product-info .remove-product {
+            top: 1rem !important;
+        }
+    }
+    .card .btn-cart-save-later {
+        margin-top: 10px !important;
+    }
+    .product-info .line-item-name a {
+        z-index: 999;
+        position: relative;
+    }
+    picture.picture {
+        position: relative;
+    }
+    .cart-page-band {
+        position: absolute;
+        left: 2px;
+        bottom: 1px;
+
+        @include media-breakpoint-up(md) {
+            left: 6px;
+        }
+    }
+    @include media-breakpoint-down(sm) {
+        .product-info .line-item-attributes .attribute-name {
+            width: auto;
+        }
+        .product-info .item-attributes .product-price .price-block {
+            margin-left: 0 !important;
+        }
     }
 }

@@ -158,7 +158,7 @@ function getChargesAndPayment(order) {
                 PromoTotal: getPromoTotal(order)
             },
             PaymentDetails: {
-                Payments: getPayments(order.getPaymentInstruments().toArray())
+                Payments: getPayments(order)
             }
         };
     } catch (error) {
@@ -195,14 +195,14 @@ function getPromoTotal(lineItemCtnr) {
 }
 
 // Payment card information
-function getPayments(paymentInstruments) {
+function getPayments(order) {
     var payments = [];
     var lastFour = "", paymentMode = "";
 
     try {
-        paymentInstruments.forEach(function (paymentInstrument) {
+        order.paymentInstruments.forEach(function (paymentInstrument) {
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
-            if (session.custom.applePaySession == "yes") {
+            if (order.custom.applePayOrder == "yes") {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
                 var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
                 lastFour = paymentData.last_four;
@@ -330,9 +330,15 @@ module.exports = {
 
                 note = emailResult.response;
             }
+            var notes = order.getNotes().toArray().reverse();
+            // Get the last note, if available
+            var lastNote = notes.length > 0 ? notes[notes.length - 1] : null;
+            var lastNoteKey = lastNote ? lastNote.text : null;
+            // Only add the note if it's different from the last one
+            if (!lastNoteKey || lastNoteKey.toString() !== note.toString()) {
+                order.addNote("CNP Confirmation Mail", note.substring(0, 4000));
+            }
 
-            // ORDER NOTES
-            order.addNote("CNP Confirmation Mail", note.substring(0, 4000));
         });
 
         return {

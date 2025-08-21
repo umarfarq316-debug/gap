@@ -11,7 +11,8 @@ module.exports = {
         ORIGINATING_DEVICE_INTERACTION: "SelfServe",
         ITEM_TYPE_MERCH: "Merch Products",
         SHIPPING_METHOD_STANDARD: "standardShipping",
-        SHIPPING_METHOD_ID_STANDARD: "STANDARD"
+        SHIPPING_METHOD_ID_STANDARD: "STANDARD",
+        Requested_By: "Self"   
     },
     Pricing: {
         CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",
@@ -79,5 +80,11 @@ module.exports = {
     },
     AUTH_RESPONSE_DETAILS: {
         XSYNTHETIC_STATUS: "XSYNTHETIC"
+    },
+    ThreeDSConstants: {
+        challengeWindowSize: '05',
+        messageType: "CReq",
+        cres: "U",
+        threeDSCompInd: "N"
     }
 };

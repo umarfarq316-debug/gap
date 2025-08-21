@@ -1,6 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig.bgColor}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig.fontColor} </div>
 <div class="image-container">
     <div class="soldout-plp">${Resource.msgf('label.soldout', 'common', null)}</div>
     <isif condition="${!empty(pdict.comingSoonDetailMsg)}">
