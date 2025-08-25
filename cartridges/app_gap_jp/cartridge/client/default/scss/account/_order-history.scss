@@ -373,3 +373,10 @@
         color: white;
     }
 }
+
+.self-cancel-btn {
+    width: 356px !important ;
+    @include media-breakpoint-down(sm) { 
+        width: 100% !important;
+    }
+}
