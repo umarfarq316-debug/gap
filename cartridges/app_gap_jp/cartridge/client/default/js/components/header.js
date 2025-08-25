@@ -255,6 +255,17 @@ module.exports = function () {
             // clear flag so refresh won't show again
             localStorage.removeItem("showCancelPopup");
         }
+
+        // Error popup
+        if (localStorage.getItem("showErrorPopup") === "1") {
+            $("#orderErrorModal").modal("show");
+
+            setTimeout(function () {
+                $("#orderErrorModal").modal("hide");
+            }, 6000);
+
+            localStorage.removeItem("showErrorPopup");
+        }
     });
 
     $("body").on("click", ".searchbarpdp", function () {
