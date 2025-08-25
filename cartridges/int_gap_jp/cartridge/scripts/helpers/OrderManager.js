@@ -161,6 +161,7 @@ OrderManager.prototype = {
             point_of_sale: this.getPointOfSale(),
             line_items: this.getProductLines(),
             fulfillment_preferences: this.getShipmentPreference(),
+            additional_charges: [],
             payment_transactions: this.getTransactions(),
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
