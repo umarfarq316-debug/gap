@@ -1592,3 +1592,36 @@ header {
         font-size: 1.4rem;
     }
 }
+
+#shopLookModal .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
+    background: #fff;
+    border: .1rem solid #404040;
+    border-radius: .2rem;
+    height: .271rem;
+    left: -12px;
+    position: absolute;
+    top: 15px;
+    -webkit-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    width: 60px;
+    z-index: 1;
+}
+
+#shopLookModal {
+    .js-attribute-selector.unselectable:disabled:after {
+        height: 1.5px !important;
+        top: 17.5px !important;
+        width: 49px !important;
+    }
+    
+    .js-attribute-selector.unselectable:disabled {
+        overflow: hidden;
+    }
+    .color-attribute .swatch-circle.unselectable {
+        border: 2px solid #3f546a !important;
+        padding: 2px;
+    }
+    .showerrorbtn .errorbtnOOS {
+        background: rgba(0, 0, 0, 0.40) !important;
+    }
+}
