@@ -28,12 +28,16 @@ module.exports = function () {
                     orderNo: $(this).data('order-no'),
                     line_items: JSON.stringify(selectedItems)
                 },
-                success: function (response) {
-                    localStorage.setItem("showCancelPopup", "1");
-                    window.location.href = response.redirectUrl;
+                success: function (data) {
+                    if (!data.success) {
+                        alert('Failed to cancel order. Please try again.' + data.errorMsg);
+                    } else {
+                        localStorage.setItem("showCancelPopup", "1");
+                        window.location.href = response.redirectUrl;
+                    }
                 },
-                error: function (response) {
-                    alert('Failed to cancel order. Please try again.');
+                error: function (error) {
+                    alert('Failed to cancel order. Please try again.' + error.errorMsg);
                 }
             });
         });
