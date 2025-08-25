@@ -33,7 +33,7 @@ module.exports = function () {
                         alert('Failed to cancel order. Please try again.' + data.errorMsg);
                     } else {
                         localStorage.setItem("showCancelPopup", "1");
-                        window.location.href = response.redirectUrl;
+                        window.location.href = data.redirectUrl;
                     }
                 },
                 error: function (error) {
