@@ -116,7 +116,8 @@ module.exports = function () {
                 },
                 success: function (data) {
                     if (!data.success) {
-                        alert('Failed to cancel order. Please try again.' + data.errorMsg);
+                        localStorage.setItem("showErrorPopup", "1");
+                        window.location.href = response.redirectUrl;
                     } else {
                         localStorage.setItem("showCancelPopup", "1");
                         window.location.href = data.redirectUrl;
