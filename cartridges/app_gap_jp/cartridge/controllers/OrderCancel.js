@@ -81,7 +81,7 @@ server.get('Submit', function (req, res, next) {
     var orderNo = req.querystring.orderNo || req.form.orderNo;
     var lineItems = [];
     try {
-        lineItems = JSON.parse(req.form.line_items || '[]');
+        lineItems = JSON.parse(req.querystring.line_items || '[]');
     } catch (e) {
         res.json({
             success: false,
@@ -92,7 +92,7 @@ server.get('Submit', function (req, res, next) {
 
     var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
 
-    if (true) {
+    if (orderCancelservice.responseCode === 200) {
         var order = OrderMgr.getOrder(orderNo);
         res.json({
             success: true,
@@ -102,7 +102,7 @@ server.get('Submit', function (req, res, next) {
     } else {
         res.json({
             success: false,
-            error: orderCancelservice.errorMessage
+            errorMsg: orderCancelservice.error.message
         });
     }
 
