@@ -78,22 +78,17 @@ server.append(
 );
 
 server.get('Submit', function (req, res, next) {
+    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
     var orderNo = req.querystring.orderNo || req.form.orderNo;
-    var lineItems = [];
-    try {
-        lineItems = JSON.parse(req.querystring.line_items || '[]');
-    } catch (e) {
-        res.json({
-            success: false,
-            error: 'Invalid request format'
-        });
-        return next();
-    }
+    var lineItems = JSON.parse(req.querystring.line_items);
 
     var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
 
     if (orderCancelservice.responseCode === 200) {
         var order = OrderMgr.getOrder(orderNo);
+        if (order.customerEmail) {
+            COHelpers.sendCancellationEmail(order, req.locale.id);
+        }
         res.json({
             success: true,
             redirectUrl: URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.customerEmail).toString(),	
