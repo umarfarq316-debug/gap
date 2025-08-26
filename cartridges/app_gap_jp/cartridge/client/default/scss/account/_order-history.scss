@@ -374,26 +374,16 @@
     }
 }
 
-#orderErrorModal {
+.orderErrorModal {
     color: #000;
     font-family: Poppins;
     font-size: 18.051px;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-
-    .modal-body {
-        padding: 16px;
-    }
-    .modal-header {
-        background-color: white;
-        border: none;
-    }
-    .modal-content {
-        border-radius: 2px;
-        background: #FFF9F9;
-        color: black;
-    }
+    border-radius: 2px;
+    background: #FFF9F9;
+    color: black;
 }
 
 .self-cancel-btn {
