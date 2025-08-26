@@ -12,8 +12,8 @@ module.exports = function () {
     
              
             if (!isFullCancel && checkedItems.length === 0) {
-                $(".prod-cancel-wrap").prepend(
-                    `<div class="cancel-error text-danger mb-2">商品と理由を選択して下さい。</div>`
+                $(".card-section.cancel").append(
+                    `<div class="cancel-error full-error text-danger">商品と理由を選択して下さい。</div>`
                 );
                 isValid = false;
             }
@@ -26,8 +26,9 @@ module.exports = function () {
     
                 if (dropdown.val() === "") {
                     dropdown.after(
-                        `<div class="cancel-error text-danger mt-1">理由を選択して下さい。</div>`
+                        `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
                     );
+                    dropdown.addClass("invalid");
                     isValid = false;
                 }
             });
@@ -37,7 +38,7 @@ module.exports = function () {
                 $(".cancel-reason-dropdown").each(function () {
                     if ($(this).val() === "") {
                         $(this).after(
-                            `<div class="cancel-error text-danger mt-1">理由を選択して下さい。</div>`
+                            `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
                         );
                         isValid = false;
                     }

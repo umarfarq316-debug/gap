@@ -12,7 +12,7 @@
                             <isprint value="${pdict.order.orderNo}" encoding="on" />
                         </span>
                     </div>
-                    <div class="mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> </div>
+                    <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> </div>
                 </div>
             </isif>
             <isinclude template="account/order/orderProductCancelDetails" />
