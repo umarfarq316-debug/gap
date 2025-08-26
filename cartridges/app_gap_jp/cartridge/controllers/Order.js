@@ -182,10 +182,6 @@ server.replace(
         var Order = require("dw/order/Order");
         var OrderMgr = require("dw/order/OrderMgr");
         var order = OrderMgr.getOrder(req.querystring.orderID);
-        var orderCancelStatus = order.status.value === Order.ORDER_STATUS_CANCELLED;
-        var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(order.creationDate);
-
-        var showCancelButton = isRemorsePeriodOver && !orderCancelStatus;
 
         var breadcrumbs = [
             {
@@ -204,6 +200,8 @@ server.replace(
 
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
+            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(order.creationDate);
+            var showCancelButton = isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
 
             res.render("account/orderDetails", {
                 order: orderModel,
