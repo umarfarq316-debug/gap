@@ -40,6 +40,7 @@ module.exports = function () {
                         $(this).after(
                             `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
                         );
+                        $(this).addClass("invalid");
                         isValid = false;
                     }
                 });
@@ -118,14 +119,15 @@ module.exports = function () {
                 success: function (data) {
                     if (!data.success) {
                         localStorage.setItem("showErrorPopup", "1");
-                        window.location.href = response.redirectUrl;
+                        window.location.href = data.redirectUrl;
                     } else {
                         localStorage.setItem("showCancelPopup", "1");
                         window.location.href = data.redirectUrl;
                     }
                 },
                 error: function (error) {
-                    alert('Failed to cancel order. Please try again.' + error.errorMsg);
+                    localStorage.setItem("showSystemError", "1");
+                    window.location.href = data.redirectUrl;
                 }
             });
         });

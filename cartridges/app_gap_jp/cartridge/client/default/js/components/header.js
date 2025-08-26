@@ -266,6 +266,12 @@ module.exports = function () {
 
             localStorage.removeItem("showErrorPopup");
         }
+
+        // system error  
+        if (localStorage.getItem("showSystemError") === "1") {
+            $(".system-error-cancel").show();
+            localStorage.removeItem("showErrorPopup");
+        }
     });
 
     $("body").on("click", ".searchbarpdp", function () {
