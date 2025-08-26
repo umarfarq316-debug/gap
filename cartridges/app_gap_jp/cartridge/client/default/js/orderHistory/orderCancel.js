@@ -126,7 +126,7 @@ module.exports = function () {
                     }
                 },
                 error: function (error) {
-                    localStorage.setItem("showSystemError", "1");
+                    localStorage.setItem("showErrorPopup", "1");
                     window.location.href = data.redirectUrl;
                 }
             });
