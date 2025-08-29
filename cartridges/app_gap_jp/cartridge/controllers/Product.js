@@ -392,7 +392,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
                     selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
                         if (attr.attributeId === "color") {
                             return attr.values ? attr.values.find(function (value) {
-                                return value.selected;
+                                return value.selected ? value.selected : value;
                             }) : false;
                         }
                     }) : ""
