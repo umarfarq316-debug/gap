@@ -1162,6 +1162,16 @@ button.js-attribute-selector.longTextJS {
     }
     .pricing-rating-container {
         margin-top: 8px;
+        display: block;
+        .price-block {
+            .sales {
+                display: inline-block;
+            }
+            .sale-text {
+                font-weight: 400;
+                font-size: 14px;
+            }
+        }
     }
     .marketing-flag {
         margin: 2px 4px 2px 0 !important;
