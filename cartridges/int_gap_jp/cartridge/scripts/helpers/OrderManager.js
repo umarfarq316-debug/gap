@@ -162,6 +162,7 @@ OrderManager.prototype = {
             line_items: this.getProductLines(),
             fulfillment_preferences: this.getShipmentPreference(),
             payment_transactions: this.getTransactions(),
+            payments: this.getPaymentInfo(),
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
@@ -837,89 +838,58 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getPaymentInfo: function () {
-        var paymentInfo = [], transactions = []; 
-        var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
-
-        try {
-            // CC Payment Instrument
-            var ccPaymentInstruments;
-            var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
-            if (this.dwOrder.custom.applePayOrder === "yes" && applePayPaymentInst.length > 0) {
-                ccPaymentInstruments = applePayPaymentInst.toArray();
+            var paymentInfo = [];
+            if (this.dwOrder.custom.applePayOrder === "yes") {
+                paymentInfo = [];
             } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
-            }
-
-            for (var currentPaymentInstrument of ccPaymentInstruments) {
-                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
-
-                var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+            try {
+                // CC Payment Instrument
+                var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                for (var currentPaymentInstrument of ccPaymentInstruments) {
+                    var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
     
-                var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
-                var mode = paymentAuthorization.payment_mode;
-                var expiryDate = 
-                    StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") + 
-                    "/" + 
-                    currentPaymentInstrument.creditCardExpirationYear;
-
-                // If Auth call throws error or in case of timeout, send basic details for reauthorization
-                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
-                    paymentInfo.push({
-                        identifier: currentPaymentInstrument.creditCardToken,
-                        identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
-                        expiry: expiryDate,
-                        identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                        display_number: currentPaymentInstrument.creditCardNumberLastDigits,
-                        mode: mode,
-                        address: address,
-                    });
-                } else {
-                    var authHeader = paymentGatewayResponse.auth_response;
-                    if (this.dwOrder.custom.applePayOrder === "yes") {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
+                    var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+    
+                    var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
+                    var mode = paymentAuthorization.payment_mode;
+                    var expiryDate =
+                        StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
+                        "/" +
+                        currentPaymentInstrument.creditCardExpirationYear;
+    
+                    // If Auth call throws error or in case of timeout, send basic details for reauthorization
+                    if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
+                        paymentInfo.push({
+                            status: payment_status,
+                            identifier: currentPaymentInstrument.creditCardToken,
+                            identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                            expiry: expiryDate,
+                            identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                            mode: mode,
+                            address: address,
+                        });
                     } else {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay ? paymentGatewayResponse.auth_response.authorizations.apple_pay : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                    }
-                    var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
-                        ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
-                    var transactionGuid = paymentAuthorization.payment_transaction_guid;
-                    var Transaction;
-                    if (this.dwOrder.custom.applePayOrder === "yes") {
-                        Transaction = {
-                            id : transactionGuid,
-                            status : paymentAuthorization.details.response_code
-                        };
-                        transactions.push(Transaction);
-                        paymentInfo.transactions = transactions;
-                    } else {
-                        if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
-                            Transaction = {
-                                id : transactionGuid,
-                                status : paymentAuthorization.details.response_code
-                            };
-                            transactions.push(Transaction);
-                            paymentInfo.transactions = transactions;
-                        } else {
-                            paymentInfo.push({
-                                status: payment_status,
-                                mode: mode,
-                                identifier: paymentAuthorization.payment_identifier,
-                                identifier_format: paymentAuthorization.payment_identifier_format,
-                                identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                                amount: this.dwOrder.merchandizeTotalGrossPrice.value,
-                                identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
-                                expiry: expiryDate,
-                                display_number: currentPaymentInstrument.creditCardNumberLastDigits,
-                                address: address,
-                            });
-                        }
+                        paymentInfo.push({
+                            status: payment_status,
+                            mode: mode,
+                            identifier: paymentAuthorization.payment_identifier,
+                            identifier_format: paymentAuthorization.payment_identifier_format,
+                            identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
+                            expiry: expiryDate,
+                            display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                            address: address,
+                        });
                     }
                 }
+            } catch (error) {
+                this.logger.error(error);
             }
-        } catch (error) {
-            this.logger.error(error);
         }
         return paymentInfo;
     },
