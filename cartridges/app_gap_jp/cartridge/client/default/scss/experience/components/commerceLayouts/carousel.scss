@@ -193,7 +193,7 @@
 
 .carousel-brand-br {
     .einstein-carousel-category .slick-arrow.slick-next, .einstein-carousel-category .slick-arrow.slick-prev {
-        top: calc(40% - 16px);
+        top: calc(38% - 16px);
     }
     .marketing-flags, .marketing-flags .marketing-flag.flag-no-borders {
         font-weight: normal !important;
@@ -202,4 +202,5 @@
 
 .carousel-brand-br .tile-body {
     padding-top: 8px;
+    padding: 8px 8px 0 8px;
 }
