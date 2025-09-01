@@ -1778,3 +1778,9 @@ button.js-attribute-selector.longTextJS {
         padding: 2px;
     }
 }
+
+.carousel.einstein-carousel.twoslides .slick-track {
+    @include media-breakpoint-down(sm) {
+        margin-left: -18%;
+    }
+}
