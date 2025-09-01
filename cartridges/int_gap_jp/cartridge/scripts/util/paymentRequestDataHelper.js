@@ -288,7 +288,7 @@ function copyAddressToObjectNew(apiAddress, email, emailKey) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var addresses = [];
     var address = {
-        type : "BILLING",
+        type : "SHIP",
         first_name: apiAddress.firstName,
         last_name: apiAddress.lastName,
         company_name: apiAddress.companyName || "Self",
