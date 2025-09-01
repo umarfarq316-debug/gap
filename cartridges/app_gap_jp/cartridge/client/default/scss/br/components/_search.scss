@@ -1625,3 +1625,9 @@ header {
         background: rgba(0, 0, 0, 0.40) !important;
     }
 }
+
+.carousel.einstein-carousel.twoslides .slick-track {
+    @include media-breakpoint-down(sm) {
+        margin-left: -18%;
+    }
+}
