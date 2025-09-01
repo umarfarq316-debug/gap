@@ -138,7 +138,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             ]
                         });
 
-                        // ✅ Add class to slick-track ONLY when xs = 2.5 (bind BEFORE init)
+                        // Add class to slick-track ONLY when xs = 2.5 (bind BEFORE init)
                         var xsVal = parseFloat(noOfTilesxs || 2.5);
                         if (xsVal === 2.5) {
                             $(".einstein-carousel").addClass('twoslides');
