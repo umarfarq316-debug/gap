@@ -1579,3 +1579,16 @@ header {
         font-size: 1.4rem;
     }
 }
+
+.page[data-action="Search-Show"] {
+    .product-grid .product-tile .image-container a .tile-image {
+        @include media-breakpoint-up(lg) {
+            min-width: 480px;
+            min-height: 640px;
+        }
+        @include media-breakpoint-down(sm) {
+            min-width: 237px;
+            min-height: 317px;
+        }
+    }
+}

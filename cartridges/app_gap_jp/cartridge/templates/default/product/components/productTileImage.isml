@@ -24,7 +24,7 @@
     </a>
     <iselse>
         <a class="br-img" href="${pdict.urls.product}">
-        <img class="${'tile-image'}" src="${ImageWithParams}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
+        <img class="${'tile-image'}" loading="lazy" src="${ImageWithParams}" alt="${product.productName}" title="${product.images ? product.images['hi-res'][0].title : ''}" />
     </a>
     </isif>
     

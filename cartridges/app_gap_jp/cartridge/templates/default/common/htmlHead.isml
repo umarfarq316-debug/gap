@@ -58,7 +58,7 @@
 <isif condition="${brandHelper.isGAPBrand()}">
     <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/favicons/GAPfavicon.ico')}" />
 <iselse>
-    <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/logo/br-logo-180.png')}" />
+    <link rel="shortcut icon" type="image/x-icon" href="${URLUtils.staticURL('./images/logo/br-logo-180.png')}" defer/>
     <link rel="apple-touch-icon"  href="${URLUtils.staticURL('./images/logo/br-logo-180.png')}"/>
 </isif>
 <link rel="stylesheet" href="${brandHelper.getBrandStyleSheet()}" />
