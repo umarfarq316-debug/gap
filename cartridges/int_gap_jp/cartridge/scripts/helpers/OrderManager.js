@@ -840,7 +840,7 @@ OrderManager.prototype = {
     getPaymentInfo: function () {
             var paymentInfo = [];
             if (this.dwOrder.custom.applePayOrder === "yes") {
-                paymentInfo = [];
+                paymentInfo = null;
             } else {
             try {
                 // CC Payment Instrument
