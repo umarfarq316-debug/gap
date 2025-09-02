@@ -10,6 +10,7 @@ var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
+var Site = require('dw/system/Site');
 
 server.get('Show', function (req, res, next) {
     var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
@@ -30,11 +31,15 @@ server.get('Show', function (req, res, next) {
     ];
 
     if (req.querystring.orderID) {
+        var cancelReasonsPref = Site.current.getCustomPreferenceValue('cancelReasons');
+        cancelReasonsPref = cancelReasonsPref ? JSON.parse(cancelReasonsPref) : [];
+
         var orderModel = orderHelpers.getOrderDetails(req);
 
         res.render("account/orderCancelDetails", {
             order: orderModel,
-            breadcrumbs: breadcrumbs
+            breadcrumbs: breadcrumbs,
+            cancelReasons:cancelReasonsPref
         });
     } else {
         res.redirect(URLUtils.url("Account-Show"));
