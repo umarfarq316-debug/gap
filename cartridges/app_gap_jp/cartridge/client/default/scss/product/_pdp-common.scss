@@ -249,6 +249,16 @@
                 &.sale-price {
                     color: $dark-red;
                 }
+
+                &.js-shop-the-look-sale-price {
+                    font-size: 16px;
+                    color: $dark-red;
+                }
+            }
+
+            .js-shop-the-look-sale-text {
+                color: #404040;
+                font-weight: 700;
             }
 
             .swatches-pricing-list {
