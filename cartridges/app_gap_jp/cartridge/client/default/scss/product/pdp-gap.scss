@@ -922,6 +922,7 @@
         border: none !important;
     }
     .pr-review-snapshot-header-intro {
+        display: none !important;
         border: none !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -989,13 +990,13 @@
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.selected {
         width: auto;
         min-width: 53px;
-        padding: 8px 16px;
+        padding: 0px 16px;
         margin-right: 6px;
         border: none !important;
     }
 
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
-        width: 53px;
+        min-width: 53px;
         padding: 0;
     }
     .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
@@ -1342,5 +1343,14 @@
 .PDP-page {
     .non-input-label { 
         margin-bottom: 8px;
+    }
+}
+
+.PDP-page .product-detail .pr-review-snapshot-header-intro {
+    display: block !important;
+    border: none;
+
+    .pr-headline {
+        color: #2B2B2B !important;
     }
 }
