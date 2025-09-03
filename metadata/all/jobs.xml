@@ -1111,6 +1111,50 @@
         </triggers>
     </job>
 
+    <job job-id="CategoryRedirectMapping">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="RedirectMappingExport" type="SiteExport" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExportFile">/export/redirects</parameter>
+                    <parameter name="OverwriteExportFile">true</parameter>
+                    <parameter name="SaveOnRealm">false</parameter>
+                    <parameter name="DataUnits">{"export_data_units_configuration":{"sites":{"ShopJP":{"redirect_urls":true}}}}</parameter>
+                </parameters>
+            </step>
+            <step step-id="UnzipRedirectMapping" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFolder">/instance/export/</parameter>
+                    <parameter name="FilePattern">.*\.zip</parameter>
+                    <parameter name="TargetFolder">/instance/export/</parameter>
+                    <parameter name="RemoveArchivesAfterCompletion">false</parameter>
+                    <parameter name="UseArchiveNameAsFolder">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+            <step step-id="RedirectMappingCSV" type="custom.ReadRedirectUrlsFromXMLandWriteInCSV" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="attributes">Source Code, Destination Code</parameter>
+                    <parameter name="ReadFolderLocation">/instance/export/redirects/sites/ShopJP</parameter>
+                    <parameter name="FileName">redirect-urls</parameter>
+                    <parameter name="WriteFolderLocation">/instance/export/redirects/sites/ShopJP</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-05-12Z</date>
+                <time>06:15:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+    
     <job job-id="EXPORT_CRM_COUPONS" priority="0">
         <description/>
         <parameters/>
