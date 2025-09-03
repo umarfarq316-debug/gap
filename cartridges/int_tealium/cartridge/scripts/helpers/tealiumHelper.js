@@ -500,6 +500,9 @@ function buildDataLayer(httpParameterMap) {
 
         if (dl.page_type === "Profile") {
             dl.page_name = dl.page_name + ":" + dl.page_type;
+            if (pageTitle !== dl.page_type) {
+                dl.page_name += ":" + pageTitle;
+            }
             dl.channel = brandCode + ":profile";
         }
 

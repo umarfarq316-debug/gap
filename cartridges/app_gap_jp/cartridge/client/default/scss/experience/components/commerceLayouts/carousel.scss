@@ -6,13 +6,7 @@
     }
 
     .tile-body {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        color: $white;
-        padding: 20px;
-        width: 100%;
-        background: linear-gradient(360deg, rgba(0, 0, 0, 0.38) 3.72%, rgba(0, 0, 0, 0.28) 71.64%, rgba(0, 0, 0, 0.12) 87.62%, rgba(0, 0, 0, 0.00) 99.61%);
+        color: $black;
         @include media-breakpoint-down(md) { 
             padding: 15px 8px 8px;
         }
@@ -32,10 +26,6 @@
                 @include media-breakpoint-down(md) {
                     font-size: 12px;
                 }
-                
-                .price-value {
-                    color: $white;
-                }
             }
             .strike-through ,  del{
                 color: $white;
@@ -45,11 +35,12 @@
 
         .pdp-link {
             padding-bottom: 8px;
+            padding-top: 0;
 
             a {
                 font-size: 14px;
                 line-height: 1.6rem;
-                color: $white;
+                color: $black;
                 text-transform: capitalize;
                 font-family: "Lynstone-regular";
                 letter-spacing: 0.5px;
@@ -198,4 +189,18 @@
     @include media-breakpoint-down(sm) {
         font-size: 14px;
     }
+}
+
+.carousel-brand-br {
+    .einstein-carousel-category .slick-arrow.slick-next, .einstein-carousel-category .slick-arrow.slick-prev {
+        top: calc(38% - 16px);
+    }
+    .marketing-flags, .marketing-flags .marketing-flag.flag-no-borders {
+        font-weight: normal !important;
+    }
+}
+
+.carousel-brand-br .tile-body {
+    padding-top: 8px;
+    padding: 8px 8px 0 8px;
 }

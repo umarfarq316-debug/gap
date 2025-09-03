@@ -1,4 +1,5 @@
 <isif condition="${pdict.wishlist.items.length > 0}">
+    <input type="hidden" class="wishListObj" value="${pdict.wishListObj}">
     <!---product cards--->
     <div class="wishlistItemCards wishlist-container" data-error-msg="${Resource.msg('wishlist.remove.error','wishlist',null)}">
         <isloop items="${pdict.wishlist.items}" var="item">

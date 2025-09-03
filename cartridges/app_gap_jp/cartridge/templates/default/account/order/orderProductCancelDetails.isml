@@ -73,8 +73,9 @@
                                     </div>
                                 </isif>
                             </isloop>
-                            <div class="order-status col-lg-12 product-container order-details-section">
-                                <isif condition="${package.trackingNumberMap.link}">
+                            
+                            <isif condition="${package.trackingNumberMap.link}">
+                                <div class="order-status col-lg-12 product-container order-details-section">
                                     <div class="package-tracking-details">
                                         <span class="card-info-text card-info-title">
                                             <isprint value="${Resource.msg("package.shipping.track.parcel", "order", null)}" encoding="on" />
@@ -83,8 +84,8 @@
                                             <isprint value="${package.trackingNumberMap.trackingNumber}" encoding="on" />
                                         </a>
                                     </div>
-                                </isif>
-                            </div>
+                                </div>
+                            </isif>
                         </div>
                     </div>
                 </div>

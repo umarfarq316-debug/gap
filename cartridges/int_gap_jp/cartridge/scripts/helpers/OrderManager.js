@@ -109,6 +109,19 @@ OrderManager.prototype = {
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
 
+            // Validate first name and last name in shipping address
+            if (!orderData.shippingAddress || !orderData.shippingAddress.firstName || !orderData.shippingAddress.lastName) {
+                return {
+                    error: "firstname and lastname are required in the shipping address",
+                };
+            }
+            // Validate first name and last name in billing address
+            if (!orderData.billingAddress ||!orderData.billingAddress.firstName || !orderData.billingAddress.lastName) {
+                return {
+                    error: "firstname and lastname are required in the billing address",
+                };
+            }
+
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
         } catch (error) {
             this.logger.error(error);
