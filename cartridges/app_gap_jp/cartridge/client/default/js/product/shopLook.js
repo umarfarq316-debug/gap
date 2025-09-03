@@ -62,6 +62,26 @@ function parseHtml(html) {
     return { body: body, productDetails: productDetails,thunmbnailImages:thunmbnailImages,mainImage:mainImage };
 }
 
+function checkUnselectableButtons() {
+    $("#shopLookModal .size-block .attributeslengthJS").each(function () {
+        var allButtons = $(this).find("button"); // Get all buttons inside the div
+        var allUnselectable = allButtons.length > 0 && allButtons.filter(":disabled").length === allButtons.length;
+
+        if (allUnselectable) {
+            $(".showerrorbtn").removeClass("d-none");
+            $(".quantity-cart-wrap").addClass("d-none");
+            $(".view-prod-details").addClass("d-none");
+            $(".js-carousel-init .item").addClass("OOS");
+        } else {
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
+        }
+    });
+}
+
 /**
  * replaces the content in the modal window on for the selected product variation.
  * @param {string} selectedValueUrl - url to be used to retrieve a new product model
@@ -90,6 +110,7 @@ function fillModalElement(selectedValueUrl, dataIDs) {
             var mlinkCode = $("#shopLookModal .mlink-code").text();
             var originalUrl = $("#shopLookModal .view-fullDetails-link").attr('href');
             var mlinkParam = 'mlink=' + mlinkCode; // The mlink parameter you want to add
+            checkUnselectableButtons();
 
             // Check if the URL already has query parameters
             if (originalUrl.indexOf('?') === -1) {
@@ -149,6 +170,10 @@ function thumbnailsSlider() {
 
 module.exports = {
     showQuickview: function () {
+        $("body").on('click', '.showerrorbtn', function () {
+            $(".nonooserrormsg").removeClass("d-none");
+        });
+
         $("body").on('click', '.shop-look-btn', function (e) {
             e.stopImmediatePropagation();
             e.preventDefault();
@@ -171,6 +196,7 @@ module.exports = {
             $(".swatches-group-items .swatches__color .selected").trigger("click");
             var mlinkCode = $(this).data('mlink');
             $("#shopLookModal .mlink-code").text(mlinkCode);
+            checkUnselectableButtons();
             
         });
         $('body').on('click', '.add-to-cart', function () {
@@ -180,6 +206,11 @@ module.exports = {
         $('body').on('click', '.btn-closed-modal', function () {
             $('body').removeClass('removeFstModal');
             $('#shopLookModal').addClass('modal fade');
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
         });
         $('body').on('click', '.continue-shopping', function () {
             $('body').removeClass('removeFstModal');
@@ -215,9 +246,9 @@ module.exports = {
     },
 };
 
-
+checkUnselectableButtons();
 // Attach a click event handler to all images in the left section
-$(document).on('click', '.shoplook-thumbnail-slider .img-wrap img', function() {
+$(document).on('click', '.shoplook-thumbnail-slider .img-wrap img, .child-sold-out', function() {
 
     let selectedValueUrl = $(this).parent().data('src');
         

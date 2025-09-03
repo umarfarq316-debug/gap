@@ -1,4 +1,5 @@
-<isset name="showOnSearchPage" value="${pdict.enableSwatch && pdict.enableSwatch.showOnSearchResultPage !== false && pdict.action == "Search-Show"}" scope="page" />
+<isset name="showOnSearchPageValue" value="${pdict.enableSwatch && pdict.enableSwatch.showOnSearchResultPage ? pdict.enableSwatch.showOnSearchResultPage : false}" scope="page" />
+<isset name="showOnSearchPage" value="${showOnSearchPageValue !== false && (pdict.action == "Search-Show" || pdict.action == "Search-ShowAjax") }" scope="page" />
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="showComingSoonFlag" value="${pdict.showComingSoonFlag}" scope="page" />

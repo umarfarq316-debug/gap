@@ -48,6 +48,25 @@ function checkSelectedPDP() {
     }
 }
 
+function checkUnselectableButtons() {
+    $("#shopLookModal .size-block .attributeslengthJS").each(function () {
+        var allButtons = $(this).find("button"); // Get all buttons inside the div
+        var allUnselectable = allButtons.length > 0 && allButtons.filter(":disabled").length === allButtons.length;
+
+        if (allUnselectable) {
+            $(".showerrorbtn").removeClass("d-none");
+            $(".quantity-cart-wrap").addClass("d-none");
+            $(".view-prod-details").addClass("d-none");
+            $(".js-carousel-init .item").addClass("OOS");
+        } else {
+            $(".showerrorbtn").addClass("d-none");
+            $(".nonooserrormsg").addClass("d-none");
+            $(".quantity-cart-wrap").removeClass("d-none");
+            $(".view-prod-details").removeClass("d-none");
+            $(".js-carousel-init .item").removeClass("OOS");
+        }
+    });
+}
 /**
  * Retrieves the relevant pid value
  * @return {string} - value to be used when adding product to cart
@@ -412,7 +431,7 @@ function createCarousel(imgs, $productContainer) {
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
     if($productContainer.hasClass("js-shoplook-popup")) {
-        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
+        gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /><div class=\" soldout-plp  \">SOLD OUT</div></div>");
     } else {
         if (($(".PDP-page").length > 0) || $(".search-results").length > 0) {
             for (var i = 0; i < imgs.length; i++) {
@@ -748,6 +767,9 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                     $.spinner().stop();
                 } else {
                     if (data.shopTheLook) {
+                        if ($(".product-quickview").hasClass("js-shoplook-popup")) {
+                            checkUnselectableButtons();
+                        }
                         if (errorMessages) {
                             if (pageLanguage && pageLanguage.toLowerCase() === 'en') {
                                 $("button.add-to-cart").text("Add to cart");
