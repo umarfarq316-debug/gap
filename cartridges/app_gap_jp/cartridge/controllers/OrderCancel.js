@@ -10,13 +10,10 @@ var URLUtils = require("dw/web/URLUtils");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
+var Site = require('dw/system/Site');
 
 server.get('Show', function (req, res, next) {
     var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
-    var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
-    seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
-    var Order = require("dw/order/Order");
-    var order = OrderMgr.getOrder(req.querystring.orderID);
 
     var breadcrumbs = [
         {
@@ -34,12 +31,15 @@ server.get('Show', function (req, res, next) {
     ];
 
     if (req.querystring.orderID) {
+        var cancelReasonsPref = Site.current.getCustomPreferenceValue('cancelReasons');
+        cancelReasonsPref = cancelReasonsPref ? JSON.parse(cancelReasonsPref) : [];
+
         var orderModel = orderHelpers.getOrderDetails(req);
 
         res.render("account/orderCancelDetails", {
             order: orderModel,
             breadcrumbs: breadcrumbs,
-            // showCancelButton:showCancelButton
+            cancelReasons:cancelReasonsPref
         });
     } else {
         res.redirect(URLUtils.url("Account-Show"));
@@ -78,26 +78,29 @@ server.append(
 );
 
 server.get('Submit', function (req, res, next) {
-    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
-    var orderNo = req.querystring.orderNo || req.form.orderNo;
-    var lineItems = JSON.parse(req.querystring.line_items);
+    var orderNo = req.querystring.orderNo ? req.querystring.orderNo : null;
+    var lineItems = req.querystring.line_items ? JSON.parse(req.querystring.line_items) : null;
+    if (!empty(orderNo) && !empty(lineItems)) {
+        var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
 
-    var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
-
-    if (orderCancelservice.responseCode === 200) {
-        var order = OrderMgr.getOrder(orderNo);
-        if (order.customerEmail) {
-            COHelpers.sendCancellationEmail(order, req.locale.id);
+        if (orderCancelservice.responseCode === 200) {
+            var order = OrderMgr.getOrder(orderNo);
+            res.json({
+                success: true,
+                redirectUrl: URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.customerEmail).toString(),	
+                response: orderCancelservice.object
+            });
+        } else {
+            res.json({
+                success: false,
+                errorMsg: orderCancelservice.error.message,
+                redirectUrl: URLUtils.https('Account-Show')
+            });
         }
-        res.json({
-            success: true,
-            redirectUrl: URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.customerEmail).toString(),	
-            response: orderCancelservice.object
-        });
     } else {
         res.json({
             success: false,
-            errorMsg: orderCancelservice.error.message
+            redirectUrl: URLUtils.https('Account-Show')
         });
     }
 

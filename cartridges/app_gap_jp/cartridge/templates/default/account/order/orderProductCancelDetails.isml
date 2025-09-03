@@ -65,11 +65,10 @@
                                  <isif condition="${!item.hideCancelCTA}">
                                     <div class="mt-2">
                                         <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
-                                            <option value="">理由を選択 *</option>
-                                            <option value="Changed Mind">気が変わった</option>
-                                            <option value="Ordered by Mistake">誤って注文した</option>
-                                            <option value="Found Cheaper">より安いものが見つかりました</option>
-                                            <option value="Other">他の</option>
+                                            <option value="">${Resource.msg("cancel.reason", "order", null)}</option>
+                                            <isloop items="${pdict.cancelReasons}" var="reason">
+                                                <option value="${reason.code}">${reason.label}</option>
+                                            </isloop>
                                         </select>
                                     </div>
                                 </isif>
