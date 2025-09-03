@@ -299,9 +299,16 @@ function submitOrder(order) {
                 order.setExportStatus(Order.EXPORT_STATUS_EXPORTED);
                 note = OMSPlaceOrderResult.response.toString() || "";
             }
-
-            // adds note to the Order
-            order.addNote("OMS Order Placement", note.substring(0, 4000));
+            
+            var notes = order.getNotes().toArray().reverse();
+            // Get the last note, if available
+            var lastNote = notes.length > 0 ? notes[notes.length - 1] : null;
+            var lastNoteKey = lastNote ? lastNote.text : null;
+            // Only add the note if it's different from the last one
+            if (!lastNoteKey || lastNoteKey.toString() !== note.toString()) {
+                // adds note to the Order
+                order.addNote("OMS Order Placement", note.substring(0, 4000));
+            }
         });
     } catch (error) {
         Logger.error(error.message + " : " + error.stack);

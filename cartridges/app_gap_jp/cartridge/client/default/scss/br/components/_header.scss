@@ -1016,3 +1016,21 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 .parentCatStyle {
     color: #6666; 
 }
+
+header.br:hover .minicart-link {
+    color: white;
+}
+.navbar-header:hover .minicart-link {
+    color: black !important;
+}
+
+.page[data-action="Search-Show"], .page[data-action="Product-Show"], .page[data-action="Cart-Show"], 
+.page[data-action="Page-Show"], .page[data-action="Stores-Find"], .page[data-action="Login-Show"], .page[data-action^="CustomerService-"] {
+
+    header.br:hover .minicart-link {
+        color: black;
+    }
+    .navbar-header:hover .minicart-link {
+        color: black !important;
+    }
+}

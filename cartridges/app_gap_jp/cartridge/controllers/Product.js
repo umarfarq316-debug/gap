@@ -371,7 +371,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
         .map(key => req.querystring[key]).reverse();
     
     productIDs = productIDs.filter(function (pid) {
-        return productHelper.getOrderableStatus(pid);
+        return productHelper.getShopTheLookOrderableStatus(pid);
     });
 
     var carouselObjects = [];
@@ -392,7 +392,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
                     selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
                         if (attr.attributeId === "color") {
                             return attr.values ? attr.values.find(function (value) {
-                                return value.selected;
+                                return value.selected ? value.selected : value;
                             }) : false;
                         }
                     }) : ""
