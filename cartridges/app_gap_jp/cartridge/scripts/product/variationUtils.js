@@ -44,6 +44,7 @@ function getColorAttrGroupsByPrice(product) {
     var ProductMgr = require("dw/catalog/ProductMgr");
     var collections = require("*/cartridge/scripts/util/collections");
     var ProductFactory = require("*/cartridge/scripts/factories/product");
+    var Logger = require("dw/system/Logger");
 
     var priceGroups = [];
     product = product ? ProductMgr.getProduct(product.id) : null;
@@ -66,9 +67,9 @@ function getColorAttrGroupsByPrice(product) {
 
         // Loop through all color variations
         collections.forEach(attrValues, function (attrValue) {
-            // exclude OOS variants
+            // Your original check, with meaningful logic, no extra variables
             if (!variationMaster.hasOrderableVariants(variationAttr, attrValue)) {
-                return;
+                Logger.info("variationMaster {0} has no orderable variants", JSON.stringify(attrValue.ID));
             }
 
             var filterMap = new HashMap();
@@ -82,7 +83,7 @@ function getColorAttrGroupsByPrice(product) {
                 var variantProduct = collections.find(variants, function (variant) {
                     variant = ProductFactory.get({ pid: variant.ID });
                     return variant.available;
-                });
+                }) || variants[0];
 
                 variantProduct = variantProduct ? ProductFactory.get({ pid: variantProduct.ID }) : null;
 

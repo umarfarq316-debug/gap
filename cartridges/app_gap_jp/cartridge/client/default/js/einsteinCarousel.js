@@ -106,19 +106,22 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             dots: false,
                             arrows: false,
                             speed: 800,
-                            initialSlide: (noOfTilesxs === 2.5 || noOfTilesxs === 1.5) ? 0.5 : 0,
+                            centerMode: false, // Turn off centerMode to avoid layout breaks
+                            initialSlide: 0,   // Always start from the first tile
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
-                            slidesToScroll: (noOfTilesxs === 2.5) ? 2 : noOfTilesxs,
+                            slidesToScroll: 1,
+                            variableWidth: false, // optional, set true if you want different widths
                             responsive: [
                                 {
                                     breakpoint: breakpointUtil.breakpoints.lg,
                                     settings: {
                                         infinite: true,
                                         slidesToShow: noOfTilesmd ? noOfTilesmd : 5.1,
-                                        slidesToScroll: noOfTilesmd ? noOfTilesmd : 5.1,
+                                        slidesToScroll: Math.floor(noOfTilesmd || 5.1),
                                         dots: showIndicatorsmd == "indicators-md" ? true : false,
                                         arrows: true,
-                                        initialSlide: 0
+                                        initialSlide: 0,
+                                        centerMode: false
                                     }
                                 },
                                 {
@@ -126,13 +129,20 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                     settings: {
                                         infinite: true,
                                         slidesToShow: noOfTilessm ? noOfTilessm : 3.1,
-                                        slidesToScroll: noOfTilessm ? noOfTilessm : 3.1,
+                                        slidesToScroll: 1,
                                         dots: showIndicatorssm == "indicators-sm" ? true : false,
-                                        arrows: showArrowssm == "controls-sm" ? true : false
+                                        arrows: showArrowssm == "controls-sm" ? true : false,
+                                        centerMode: false
                                     }
                                 }
                             ]
                         });
+
+                        // Add class to slick-track ONLY when xs = 2.5 (bind BEFORE init)
+                        var xsVal = parseFloat(noOfTilesxs || 2.5);
+                        if (xsVal === 2.5) {
+                            $(".einstein-carousel").addClass('twoslides');
+                        }
                     });
         
                     slideContainer.removeClass("d-none");

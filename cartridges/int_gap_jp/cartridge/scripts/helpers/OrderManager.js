@@ -125,7 +125,6 @@ OrderManager.prototype = {
             }
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
-
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
