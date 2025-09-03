@@ -923,7 +923,45 @@
     }
     .pr-review-snapshot-header-intro {
         display: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
+    .pr-review-snapshot-header-intro h1.pr-headline {
+        display: block !important;
+        color: #2B2B2B;
+
+        @include media-breakpoint-down(sm) {
+            font-size: 19px !important;
+        }
+    }
+}
+
+.p-w-r .pr-review-snapshot.pr-review-enhanced .pr-review-snapshot-header .pr-review-snapshot-header-intro .pr-headline {
+    @include media-breakpoint-down(sm) {
+        font-size: 19px !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+.p-w-r .pr-review-snapshot.pr-review-enhanced.pr-snapshot-mobile .pr-review-snapshot-block-container .pr-review-snapshot-block {
+    @include media-breakpoint-down(sm) {
+        padding-top: 12px !important;
+    }
+}
+
+.p-w-r .pr-review-snapshot.pr-review-enhanced.pr-snapshot-mobile .pr-review-snapshot-header {
+    @include media-breakpoint-down(sm) {
+        margin-bottom: 0px !important;
+    }
+}
+
+.p-w-r .pr-review-snapshot.pr-review-enhanced .pr-review-snapshot-block-container .pr-review-snapshot-block {
+    padding-top: 16px !important;
+}
+
+.pr-review-snapshot-block-container.pr-review-snapshot-simple {
+    margin-top: 0 !important;
 }
 
 .pdp-attributes-section .collapse.show {
@@ -952,13 +990,13 @@
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.selected {
         width: auto;
         min-width: 53px;
-        padding: 8px 16px;
+        padding: 0px 16px;
         margin-right: 6px;
         border: none !important;
     }
 
     .size-block .variation-attribute-label.size ~ .js-attribute-selector.attribute-selector-button.selectable.not-available {
-        width: 53px;
+        min-width: 53px;
         padding: 0;
     }
     .variation-attribute-label.size2 ~ .js-attribute-selector.attribute-selector-button.selectable.selected.client-selectable {
@@ -1305,5 +1343,14 @@
 .PDP-page {
     .non-input-label { 
         margin-bottom: 8px;
+    }
+}
+
+.PDP-page .product-detail .pr-review-snapshot-header-intro {
+    display: block !important;
+    border: none;
+
+    .pr-headline {
+        color: #2B2B2B !important;
     }
 }
