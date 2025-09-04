@@ -13883,7 +13883,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;email-subscription-text&quot;&gt;You can edit your subscription preference in the account dashboard.&lt;/span&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;email-subscription-text&quot;&gt;ご希望のメールニュースを選択してください。&lt;/span&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="upgrade-benefits-gap">
