@@ -6,7 +6,7 @@
 <div class="prod-cancel-wrap">
         <isif condition="${!pdict.order.hideOrderCancelCTA}">
             <div class="full-cancel-wrap">
-                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> 注文すべてをキャンセル </label>
+                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> すべての商品を選択 </label>
             </div>
         </isif>
         
@@ -65,7 +65,7 @@
                                  <isif condition="${!item.hideCancelCTA}">
                                     <div class="mt-2">
                                         <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
-                                            <option value="">${Resource.msg("cancel.reason", "order", null)}</option>
+                                            <option value="">${Resource.msg("cancel.reason.new", "order", null)}</option>
                                             <isloop items="${pdict.cancelReasons}" var="reason">
                                                 <option value="${reason.code}">${reason.label}</option>
                                             </isloop>
