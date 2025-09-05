@@ -246,7 +246,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             resDetails = threeDSResponse || null;
             rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
-            error = false;
+            error = true;
         }
 
         // Handle Apple Pay soft decline or null response
