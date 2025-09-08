@@ -141,9 +141,12 @@ OrderManager.prototype = {
      * @returns {Object} orderData
      */
     createOrderData: function () {
+        var Enums = require("*/cartridge/scripts/helpers/enum");
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
         var currencyCode = this.dwOrder.getCurrencyCode();
-
+        var paymentInstrument = this.dwOrder.paymentInstruments[0];
+        var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
+        var authResult = authResponseStr && JSON.parse(authResponseStr).auth_response && JSON.parse(authResponseStr).auth_response.result ? JSON.parse(authResponseStr).auth_response.result : null;
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -162,7 +165,7 @@ OrderManager.prototype = {
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
             payment_transactions: this.getTransactions(),
-            payments: this.getPaymentInfo(),
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE) ? this.getPaymentInfo() : [],
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
