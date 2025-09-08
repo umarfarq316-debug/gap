@@ -74,13 +74,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-footer d-lg-none">
-                                <div class="pb-2">
+                            <div class="card-footer d-lg-none text-left">
+                                <div class="pb-2 new-register-head">
                                     <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
                                 </div>
-                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary w-100">
+                                <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary w-100 new-register-btn">
                                     <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                                 </a>
+                                <a href="#" class="new-register-link" > ${Resource.msg('login.create.account.new.link', 'account', null)}</a>
                             </div>
                         </div>
                     </div>
@@ -96,15 +97,16 @@
                         <div class="d-none d-lg-block w-100">
                             <div class="card">
                                 <div class="card-header">
-                                    <h2>
+                                    <h2 class="new-register-head">
                                         <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
                                     </h2>
                                 </div>
                                 <div class="card-body">
                                     <iscontentasset aid="create-account-benefits" />
-                                    <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn w-100 mt-3">
+                                    <a href="${URLUtils.url("Login-Show", "action", "register")}" class="btn btn-outline-primary create-account-btn new-register-btn w-100 mt-3">
                                         <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                                     </a>
+                                    <a href="#" class="new-register-link" > ${Resource.msg('login.create.account.new.link', 'account', null)}</a>
                                 </div>
                             </div>
                         </div>
