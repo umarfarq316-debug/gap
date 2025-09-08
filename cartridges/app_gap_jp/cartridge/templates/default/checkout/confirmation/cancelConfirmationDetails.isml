@@ -12,7 +12,7 @@
                             <isprint value="${pdict.order.orderNo}" encoding="on" />
                         </span>
                     </div>
-                    <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> </div>
+                    <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> ${Resource.msg('text.final.canceltop.page.new', 'confirmation', null)}</div>
                 </div>
             </isif>
             <isinclude template="account/order/orderProductCancelDetails" />
@@ -22,13 +22,13 @@
 
 <div class="text-start mt-2 text-center">
     <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100 self-cancel-btn">
-        <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
+        <isprint value="${Resource.msg('final.cancel.button.text.new', 'confirmation', null)}" encoding="on" />
     </a>
 </div>
 
 <div class="order-cancel text-center">
     <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
-        <isprint value="${Resource.msg('final.cancel.back.link','confirmation',null)}" encoding="on" />
+        <isprint value="${Resource.msg('final.cancel.back.link.new','confirmation',null)}" encoding="on" />
     </a>
 </div>
 
@@ -37,20 +37,20 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">注文キャンセル</h1>
+        <h1 class="modal-title fs-5" id="exampleModalLabel"><isprint value="${Resource.msg('final.cancel.button.text.confirm', 'confirmation', null)}" encoding="on" /></h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <div class=""> 注文をキャンセルしてもよろしいでしょうか？ </div>
+        <div class=""> <isprint value="${Resource.msg('final.cancel.button.text.confirm.body', 'confirmation', null)}" encoding="on" /></div>
         <div class="text-start mt-2 text-center">
             <a href="#"  class="btn btn-secondary w-100 final-cancel-button" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo)}">
-                <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
+                <isprint value="${Resource.msg('final.cancel.button.text.finaltext', 'confirmation', null)}" encoding="on" />
             </a>
         </div>
 
         <div class="order-cancel text-center">
             <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
-                <isprint value="${Resource.msg('final.cancel.back.link','confirmation',null)}" encoding="on" />
+                <isprint value="${Resource.msg('final.cancel.back.link.cancel.modal','confirmation',null)}" encoding="on" />
             </a>
         </div>
       </div>
