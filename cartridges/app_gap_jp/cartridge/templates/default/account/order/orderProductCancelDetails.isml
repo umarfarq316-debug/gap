@@ -6,7 +6,7 @@
 <div class="prod-cancel-wrap">
         <isif condition="${!pdict.order.hideOrderCancelCTA}">
             <div class="full-cancel-wrap">
-                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> すべての商品を選択 </label>
+                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> <isprint value="${Resource.msg('final.order.cancel.confirmation','confirmation',null)}" encoding="on" /> </label>
             </div>
         </isif>
         
