@@ -84,6 +84,10 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             "Authorize"
                         );
                     }
+                    if (authorizationResult.error) {
+                        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                        break;
+                    }
                 }
             }
         }
