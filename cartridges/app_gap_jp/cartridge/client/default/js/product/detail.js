@@ -441,27 +441,3 @@ var breakpointSize  = breakpointUtil.breakpoints.lg;
         $(".first-size-link #productDetailSizeModal").remove();
     }
 
-
-    // virtusize js for kids 
-    window.addEventListener("load", function () {
-        setTimeout( function(){
-            if ($('#vs-kid').is(':visible')) {
-                if($(".collapse-expand-vs-kids-container").hasClass('kids-accordion-true')) {
-                    // Append the content of #vs-kid to the collapsible div    
-                    $('#collapsibleDiv').append($("#vs-kid"));
-                    $(".collapse-expand-vs-kids-container").show();
-                } else {
-                    $(".collapse-expand-vs-kids-container").hide();
-                    $('#vs-kid').hide();
-                    $("#vs-inpage").show()
-                }
-            }
-        },3000);
-
-        $(document).on('click', '.collapsibleButton', function() {
-            $('#collapsibleDiv').slideToggle();
-            $(this).toggleClass('expand');
-        });
-
-    });
-    
