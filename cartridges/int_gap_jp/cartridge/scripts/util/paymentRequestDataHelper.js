@@ -301,8 +301,8 @@ function copyAddressToObjectNew(apiAddress, email, emailKey) {
         state_province_name: apiAddress.stateCode,
         postal_code: apiAddress.postalCode,
         country_code: apiAddress.countryCode.value,
-        country_name: getCountryName(apiAddress.countryCode.value),
-        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
+        country_name: Enums.Brand.MARKET_CODE_DEFAULT,
+        verification_status: apiAddress.custom.verificationStatus ? "VERIFIED" : Enums.AVS_STATUS.Validated,
         residential_address_flag: true,
     };
 
@@ -325,12 +325,12 @@ function copyAddressToObjectOMSAPI(apiAddress, email, emailKey) {
         address_line_2: apiAddress.address2 || "",
         address_line_3: "",
         city: apiAddress.city,
-        // county_name: getCountryName(apiAddress.countryCode.value),
+        county_name: "",
         state_province_code: getStateCode(apiAddress.stateCode),
         state_province_name: apiAddress.stateCode,
         postal_code: apiAddress.postalCode,
         country_code: apiAddress.countryCode.value,
-        country_name: "JP",
+        country_name: Enums.Brand.MARKET_CODE_DEFAULT,
         verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
         residential_address_flag: true,
     };
