@@ -14772,5 +14772,27 @@ will be back soon !!&lt;/h2&gt;&#13;
       <folder-links>
       </folder-links>
     </content>
+    
+     <content content-id="login-keyvisual-br">
+        <display-name xml:lang="x-default">key visual image</display-name>
+        <description xml:lang="x-default">key visual image for gap in login page for BR</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="key-visual-img"&gt;&lt;img alt="key visual img" src="images/GAP_BR_key_visual.svg?$staticlink$" title="" /&gt;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="login-keyvisual-gap">
+        <display-name xml:lang="x-default">key visual image</display-name>
+        <description xml:lang="x-default">key visual image for gap in login page for GAP</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="key-visual-img"&gt;&lt;img alt="key visual img" src="images/GAP_BR_key_visual.svg?$staticlink$" title="" /&gt;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 
 </library>
