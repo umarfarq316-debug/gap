@@ -14,7 +14,8 @@ module.exports = {
         LOCATION_ID: "online",
         SHIPPING_METHOD_STANDARD: "standardShipping",
         SHIPPING_METHOD_ID_STANDARD: "STANDARD", 
-        LINE_OF_BUSINESS_NAME:"LINE_OF_BUSINESS"
+        LINE_OF_BUSINESS_NAME:"LINE_OF_BUSINESS",
+        CLIENT: "cx-japan-ecom-team"
     },
     Pricing: {
         CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",
@@ -25,7 +26,8 @@ module.exports = {
         TAX_TYPE_VAT: "VAT",
         PRICE_TYPE_REGULAR: "REGULAR",
         PRICE_TYPE_MARKDOWN: "MARKDOWN",
-        PRICE_TYPE_PROMOTION: "PROMOTIONAL"
+        PRICE_TYPE_PROMOTION: "PROMOTIONAL",
+        PRICE_BREAKDOWN_REASON:"Sales",
     },
     Promotions: {
         DISCOUNT_TYPE_PCTOFF: "PCTOFF",
