@@ -226,7 +226,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
         var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, basket, browserInfoObj);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
-        ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : null;
+        ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : ccAuthFraudResponse;
         var rescode, resDetails;
 
         var authResponse = ccAuthFraudResBody && ccAuthFraudResBody.auth_response ? ccAuthFraudResBody.auth_response : null;

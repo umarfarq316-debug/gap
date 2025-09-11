@@ -248,7 +248,7 @@ GapService.prototype.send = function (data) {
             return this.send(data);
         }
 
-        this.responseCode = this.svc.client.getStatusCode();
+        this.responseCode = this.svc.client ? this.svc.client.getStatusCode() : 500;
 
         if (result.errorMessage || !result.isOk()) {
             errorMessage = result.errorMessage || result.msg;
@@ -270,6 +270,8 @@ GapService.prototype.send = function (data) {
 
     if (!empty(errorMessage)) {
         this.error = new Error(errorMessage);
+        this.status = result.status ? result.status : null;
+        this.responseCode = result.error ? result.error : null;
     }
 
     return this;

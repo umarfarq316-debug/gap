@@ -143,10 +143,9 @@ OrderManager.prototype = {
     createOrderData: function () {
         var Enums = require("*/cartridge/scripts/helpers/enum");
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
-        var currencyCode = this.dwOrder.getCurrencyCode();
         var paymentInstrument = this.dwOrder.paymentInstruments[0];
         var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
-        var authResult = authResponseStr && JSON.parse(authResponseStr).auth_response && JSON.parse(authResponseStr).auth_response.result ? JSON.parse(authResponseStr).auth_response.result : null;
+        var authResult = (authResponseStr && JSON.parse(authResponseStr).auth_response && JSON.parse(authResponseStr).auth_response.result) ? JSON.parse(authResponseStr).auth_response.result : JSON.parse(authResponseStr).status;
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -163,8 +162,8 @@ OrderManager.prototype = {
             line_items: this.getProductLines(),
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
-            payment_transactions: this.getTransactions(),
-            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE) ? this.getPaymentInfo() : [],
+            payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : [],
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
@@ -527,7 +526,7 @@ OrderManager.prototype = {
             }
         } catch (error) {
             this.logger.error("Error fetching transactions: " + error.toString());
-            return {};
+            return [];
         }
         return transactions;
     },
@@ -809,8 +808,7 @@ OrderManager.prototype = {
         var method = shipmentSetting ? shipmentSetting.method : "";
         var type = shipmentSetting ? shipmentSetting.type : "";
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
-        //var within_cutoff = shipmentSetting ? shipmentSetting.withinCutoff: "";
-        var within_cutoff = "-1";
+        var within_cutoff = shipmentSetting ? shipmentSetting.withinCutoff: "";
         var currentDate = new Date();
         var maxDeliverDate = new Date(currentDate);
         var minDeliverDate = new Date(currentDate);
@@ -869,11 +867,11 @@ OrderManager.prototype = {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
     
-                    var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                    paymentAuthorization.status = (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
-    
+                    var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "status" in paymentAuthorization ? paymentAuthorization.status : "SOFTDECLINE";
+                    paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
                     var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
-                    var mode = paymentAuthorization.payment_mode;
+                    var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
                     var expiryDate =
                         StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
                         "/" +
