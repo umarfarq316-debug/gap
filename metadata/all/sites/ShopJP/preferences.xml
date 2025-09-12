@@ -1454,7 +1454,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                     }
                 }</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
-            <preference preference-id="OAuthAnony_redirecturi">https://https://staging-sfcc.gap.co.jp/oauthAnonyreentry</preference>
+            <preference preference-id="OAuthAnony_redirecturi">https://staging-sfcc.gap.co.jp/oauthAnonyreentry</preference>
             <preference preference-id="KeywordSortingEnable">true</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
             <preference preference-id="PRApiKey"></preference>
