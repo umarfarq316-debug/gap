@@ -188,11 +188,17 @@
                 <!-- Checkout Workflow Buttons -->
                 <!----------------------------------------------------------------------------------->
                 <div class="next-step-button next-step-button-payment next-step-second">
-
+                    <div class="paypay-supplement-text">
+                        <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
+                        <button type="button" class="info-icon">
+                                    <span class="icon">
+                                        <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+                                    </span>
+                                    <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
+                                </button>
+                    </div>
                     <div class="alert alert-danger service-error-message d-none" role="alert">
-                        <p>
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-                        </p>
                     </div>
                     <div class="alert alert-danger error-message technical-error" role="alert">
                         <p class="error-message-text"></p>
