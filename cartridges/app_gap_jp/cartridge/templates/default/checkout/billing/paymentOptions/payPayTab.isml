@@ -1,5 +1,6 @@
-<label class="paypay-option" data-action="${URLUtils.https('PayPay-Initiate')}" tabindex="0" role="radio" aria-checked="false">
-    <input type="radio" class="paypay-radio-input" name="payment-method" value="true"/>
-    <isprint value="${Resource.msg('label.paypay.paytext', 'common', null)}" encoding="on" />
-    <img src="${URLUtils.staticURL('/images/pay_A@2x 1.png')}" alt="${Resource.msg('label.paypay.logoalt', 'common', null)}"/>
-</label>
+<div class="form-group custom-control custom-radio paypay-option-wrap active">
+        <input type="radio" class="custom-control-input paypay-option paypay-radio-input d-none" data-action="${URLUtils.https('PayPay-Initiate')}"  name="payment-method"  id="payPaySection" value="true" tabindex="0" checked role="radio" aria-checked="false" >
+        <label class="custom-control-label pay-pay-option-label" for="payPaySection">
+            <img src="${URLUtils.staticURL('/images/paypay_logo.svg')}" alt="${Resource.msg('label.paypay.logoalt', 'common', null)}"/>
+        </label>
+    </div>

@@ -47,38 +47,7 @@
                 <isinclude template="checkout/billing/paymentOptions" />
             </fieldset>
 
-            <label class="form-control-label summary-section-label mt-2 pb-1" for="billingAddressSelector">
-                <isprint value="${Resource.msg('heading.billing.address', 'checkout', null)}" encoding="on" />
-            </label>
-            <fieldset class="billing-address-block">
-                <!-------------------------------------------------------------------------->
-                <!-- Billing Address Selector                                             -->
-                <!-------------------------------------------------------------------------->
-                <fieldset class="address-selector-block">
-                    <div class="form-group">
-
-                        <isinclude template="checkout/billing/addressSelector" />
-                        <label class="form-control-label" id="billingLabel" for="billingAddress">${Resource.msg('label.billing.address','checkout',null)}</label>
-                        <div class="invalid-feedback"></div>
-                        <div class="row g-0">
-                            <button class="text-center btn-show-details mt-2 d-none" type="button">${Resource.msg('action.update.address', 'checkout', null)}</button>
-                            <button class="text-center mt-2 btn-add-new js-add-new-address" type="button">${Resource.msg('action.add.new.label', 'checkout', null)}</button>
-                        </div>
-                    </div>
-                </fieldset>
-
-                <!-------------------------------------------------------------------------->
-                <!-- Billing Address                                                      -->
-                <!-------------------------------------------------------------------------->
-                <fieldset class="billing-address">
-                    <isinclude template="checkout/billing/billingAddress" />
-                </fieldset>
-
-                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
-                <input type="hidden" name="localizedNewAddressTitle" value="${Resource.msg('msg.new.address', 'checkout', null)}"/>
-                <isinclude template="checkout/billing/blackbox" />
-            </fieldset>
-
+    
         </form>
     </div>
 </div>

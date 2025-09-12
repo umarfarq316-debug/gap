@@ -1,7 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <isloop items="${pdict.customer.customerPaymentInstruments}" var="paymentInstrument" status="loopState">
-    <div class="col-lg-12 saved-payment-instrument ${loopState.first ? 'selected-payment' : ''}"
+    <div class="col-lg-12 saved-payment-instrument "
         data-uuid="${paymentInstrument.UUID}"
         data-card-number="${paymentInstrument.maskedCreditCardNumber}"
         data-card-type="${paymentInstrument.creditCardType}"

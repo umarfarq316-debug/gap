@@ -136,6 +136,24 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
+
+            $(document).on('change', 'input[name="payment-method"]', function () {
+                if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
+                    // Show credit card section
+                    $('.credit-card-selection-new').removeClass('d-none');
+                    $('.paypay-supplement-text').addClass('d-none');    
+                    $(".paypay-option-wrap").removeClass("active");
+                    $(".credit-card-new-wrap").addClass("active");
+                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment');
+                } else {
+                    // Hide credit card section
+                    $('.credit-card-selection-new').addClass('d-none');
+                    $('.paypay-supplement-text').removeClass('d-none');
+                    $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
+                    $(".credit-card-new-wrap").removeClass("active");
+                    $(".paypay-option-wrap").addClass("active");
+                }
+            });
         });
 
 
