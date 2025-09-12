@@ -7757,6 +7757,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="OAuthAnony_redirecturi">
+                <display-name xml:lang="x-default">OAuthAnony_redirecturi</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="enableStaticCollabMsg">
                 <display-name xml:lang="x-default">Enable Static Collab Msg</display-name>
                 <type>text</type>
@@ -7929,6 +7936,7 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="OAuthAnony_redirecturi"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>

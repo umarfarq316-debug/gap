@@ -187,6 +187,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                     }
                 }</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="OAuthAnony_redirecturi">https://www.gap.co.jp/oauthAnonyreentry</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
             <preference preference-id="PRApiKey"></preference>
             <preference preference-id="PRDefaultLocale">ja_JP</preference>
@@ -1453,6 +1454,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                     }
                 }</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="OAuthAnony_redirecturi">https://staging-sfcc.gap.co.jp/oauthAnonyreentry</preference>
             <preference preference-id="KeywordSortingEnable">true</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
             <preference preference-id="PRApiKey"></preference>
@@ -2889,6 +2891,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 	}
 }</preference>
             <preference preference-id="GoogleVerificationTag">pageTitle</preference>
+            <preference preference-id="OAuthAnony_redirecturi">https://development-sfcc.gap.co.jp/oauthAnonyreentry</preference>
             <preference preference-id="KeywordSortingEnable">true</preference>
             <preference preference-id="OrderTypeList">SALES</preference>
             <preference preference-id="PRApiKey"></preference>
