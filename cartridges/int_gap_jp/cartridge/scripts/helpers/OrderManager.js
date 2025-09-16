@@ -718,9 +718,11 @@ OrderManager.prototype = {
                 }
                 var amount_perunit;
                 if (promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
-                    amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;  
+                    amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
                 } else {
                     amount_perunit = Math.abs(priceAdjustment.getPriceValue());
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
                 }
         
                 var awardType = "";
@@ -732,11 +734,11 @@ OrderManager.prototype = {
                         case Discount.TYPE_PERCENTAGE:
                         case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
                         case Discount.TYPE_FREE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PERCENT_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
                             break;
                         case Discount.TYPE_AMOUNT:
                         case Discount.TYPE_TOTAL_FIXED_PRICE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLAR_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
                             break;
                         case Discount.TYPE_FIXED_PRICE:
                         case Discount.TYPE_PRICEBOOK_PRICE:
