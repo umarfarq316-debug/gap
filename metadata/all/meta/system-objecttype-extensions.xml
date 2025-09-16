@@ -3438,6 +3438,26 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="bopisExclusionEndDate">
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisExclusionStartDate">
+                <type>datetime</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="color">
                 <display-name xml:lang="x-default">Color</display-name>
                 <description xml:lang="x-default">Product color used for variation attribute</description>
@@ -4937,6 +4957,11 @@
                 <attribute attribute-id="tabDetails"/>
                 <attribute attribute-id="refinementColor"/>
                 <attribute attribute-id="orderOfImages"/>
+            </attribute-group>
+            <attribute-group group-id="BOPIS Attributes">
+                <display-name xml:lang="x-default">BOPIS Attributes</display-name>
+                <attribute attribute-id="bopisExclusionEndDate"/>
+                <attribute attribute-id="bopisExclusionStartDate"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -8346,6 +8371,11 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="isBopisEnabled">
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="prefecture">
                 <display-name xml:lang="x-default">Prefecture/District</display-name>
                 <type>string</type>
@@ -8461,6 +8491,7 @@
                 <attribute attribute-id="storeType"/>
                 <attribute attribute-id="storespecialhrs"/>
                 <attribute attribute-id="countryCodeValue"/>
+                <attribute attribute-id="isBopisEnabled"/>
                 <attribute attribute-id="inventoryListId"/>
                 <attribute attribute-id="storeInformation"/>
                 <attribute attribute-id="prefecture"/>
