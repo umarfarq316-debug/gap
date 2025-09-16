@@ -285,7 +285,7 @@ OrderManager.prototype = {
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
                 productLine.fulfillment_preference_id = defaultShipment.UUID; 
-                productLine.gift_preference_id = this.dwOrder.getOrderNo();
+                productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
 
@@ -319,7 +319,7 @@ OrderManager.prototype = {
                         unit_tax_amount: formatUtil.formatMoneyValue(taxAmount),  // Ensure it's a number
                         unit_taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
                     }],
-                    discounts: discountPromos
+                    discounts: proratedLineCharge.lineCharges
                 };
                 productLines.push(productLine);
                 line_number++;
@@ -370,7 +370,7 @@ OrderManager.prototype = {
                 descriptions: [
                     {
                         locale: "ja_JP" || this.dwOrder.getCustomerLocaleID(),
-                        description: lineDesc
+                        description: lineProduct.name
                     }
                 ],
                 color_descriptions: [
@@ -388,7 +388,7 @@ OrderManager.prototype = {
                 style_descriptions: [
                     {
                         locale: this.dwOrder.getCustomerLocaleID(),
-                        description: lineDesc
+                        description: !empty(lineDesc) ? lineDesc : lineProduct.name
                     }
                 ],
                 tax_code: pli.getTaxClassID(),
@@ -637,14 +637,15 @@ OrderManager.prototype = {
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
                     && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
 
-                lineCharge.chargeCategory = chargeCategory;
-                lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
-                lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                lineCharge.chargeDesc = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
+                lineCharge.category = chargeCategory;
+                lineCharge.code = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.id = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
                     ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
-                lineCharge.awardId = awardId;
+                lineCharge.award_id = awardId;
+                lineCharge.amount = Math.abs(lineChargePerUnit.value);
                 lineCharge.amount_per_unit = Math.abs(lineChargePerUnit.value);
-                lineCharge.discountType = discountType;
+                lineCharge.type = discountType;
 
                 unitProratedPrice.lineCharges.push(lineCharge);
             }
@@ -670,24 +671,12 @@ OrderManager.prototype = {
             var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
             var shippingPriceAdjustments = this.dwOrder.getAllShippingPriceAdjustments().toArray();
 
-            // order level promotions
-            for (var orderPriceAdjust of orderPriceAdjustments) {
-                this.getPromotionData(orderPriceAdjust, promotionMap);
-            }
 
             // shipping level promotions
             for (var shippingPriceAdjust of shippingPriceAdjustments) {
                 this.getPromotionData(shippingPriceAdjust, promotionMap);
             }
 
-            // product level promotions
-            for (var lineItem of this.dwAllProductLines) {
-                var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
-
-                for (var linePriceAdjust of lineItemPriceAdjustments) {
-                    this.getPromotionData(linePriceAdjust, promotionMap);
-                }
-            }
 
             var promotionList = promotionMap.values();
 
