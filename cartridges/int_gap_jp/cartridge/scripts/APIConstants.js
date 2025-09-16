@@ -56,6 +56,7 @@ module.exports = {
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
     OAUTH_REFRESH_TOKEN_GRANT_TYPE: "refresh_token",
     OAUTH_TOKEN_APP_NAME: "SFCCGapJP",
+    TRUE_CLINT_IP: "true-client-ip",
 
     //HTTP Methods
     HTTPMethodGET: "GET",
