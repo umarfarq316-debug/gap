@@ -83,6 +83,7 @@ server.append("Show", function (req, res, next) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var cartHelpers = require("*/cartridge/scripts/cart/cartHelpers");
+    var isBopisOnlineExcluded = false;
     var viewData = res.getViewData();
     var socialPreferences = preferences.getBrandValueFromJson("productSharingConfigs");
     var storeSearchEnable = preferences.getBrandValueFromJson("store_search_enable");
@@ -103,12 +104,16 @@ server.append("Show", function (req, res, next) {
             }) : ""
         };
     }
-
     var tzaAttributes = {};
     try {
         var product = viewData.product.raw;
         var custom = product.custom;
-
+        var masterProduct = product.masterProduct;
+        var bopisExclusionStartDate = masterProduct && masterProduct.custom && masterProduct.custom.bopisExclusionStartDate ? masterProduct.custom.bopisExclusionStartDate : "";
+        var bopisExclusionEndDate = masterProduct && masterProduct.custom && masterProduct.custom.bopisExclusionEndDate ? masterProduct.custom.bopisExclusionEndDate : "";
+        var currentTime = require('dw/system/Site').getCalendar().time;
+        isBopisOnlineExcluded = currentTime < bopisExclusionEndDate && currentTime > bopisExclusionStartDate;
+        
         tzaAttributes.canonicalUrl = makeCanonical(custom.tza_canonical);
         tzaAttributes.h1 = custom.tza_h1;
         tzaAttributes.metaTitle = custom.tza_metatitle;
@@ -169,7 +174,7 @@ server.append("Show", function (req, res, next) {
         viewData.virtuSizeObj = JSON.stringify(virtuSizeObj);
         viewData.departmentTags = custom.gapIncDepartmentTags[0];     
     }
-
+    viewData.isBopisOnlineExcluded = isBopisOnlineExcluded;
     res.setViewData(viewData);
     return next();
 });

@@ -109,7 +109,13 @@
                             <div class="d-flex flex-wrap marketing-flags pdp-flag">
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
-
+                            <isif condition="${pdict.isBopisOnlineExcluded}">
+                                <input type="hidden" class="bopis-data" value="${pdict.isBopisOnline}">
+                                <isprint value="${ "BOPIS Exculded:" + pdict.isBopisOnlineExcluded}" encoding="on" />
+                            <iselse>
+                                <isprint value="${ "SELECT STORE: " + pdict.isBopisOnlineExcluded}" encoding="on" />
+                                <isprint value="${ "BUY ONLINE: " + pdict.isBopisOnlineExcluded}" encoding="on" />
+                            </isif>
                             <div class="attributes px-0">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
@@ -145,8 +151,7 @@
                                 <div class="availability-message-container">
                                     <isinclude template="product/components/productAvailability" />
                                 </div>
-                                <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.id)}" scope="page" /> 
-                                
+                                <isset name="isComingSoon" value="${cartHelper.isProductComingSoon(product.id)}" scope="page" />
                                 <div class="d-flex pdp-wishlist-section">
                                     <div class="availability-qty">
                                         <div class="qty-message-container">
