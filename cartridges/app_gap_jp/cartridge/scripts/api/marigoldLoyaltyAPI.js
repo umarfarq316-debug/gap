@@ -105,7 +105,7 @@ function updateProfile(form, access_token) {
         };
 
         var path = ApiConstants.MARIGOLD_UPDATE_PROFILE_ENDPOINT;
-        if (!form.customer) {
+        if (form.formType === "formGroup") {
             var formObject = form.toObject();
             brandsArray = formObject.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
             receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
