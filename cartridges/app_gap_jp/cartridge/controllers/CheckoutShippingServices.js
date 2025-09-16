@@ -10,6 +10,8 @@ server.extend(module.superModule);
 
 var Resource = require('dw/web/Resource');
 var Logger = require("dw/system/Logger");
+var BasketMgr = require("dw/order/BasketMgr");
+var Transaction = require("dw/system/Transaction");
 
 /**
  * CheckoutShippingServices-SubmitShipping : The CheckoutShippingServices-SubmitShipping endpoint submits the shopper's shipping addresse(s) and shipping method(s) and saves them to the basket
@@ -39,6 +41,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
+    var collections = require("*/cartridge/scripts/util/collections");
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -101,6 +104,17 @@ server.append("SubmitShipping", function (req, res, next) {
     this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 
+        var currentBasket = BasketMgr.getCurrentBasket();
+        if (currentBasket) {
+            if (!empty(currentBasket.paymentInstrument)) {
+                Transaction.wrap(function () {
+                    var paymentInstruments = currentBasket.getPaymentInstruments();
+                    collections.forEach(paymentInstruments, function (item) {
+                        currentBasket.removePaymentInstrument(item);
+                    });
+                });
+            }        
+        }
         var _viewData = _res.getViewData();
         var accountModel = _viewData.customer;
 

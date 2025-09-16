@@ -185,7 +185,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -205,7 +205,12 @@ module.exports = {
         var payment = {};
         if (basket.custom.applePayOrder === "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;     
-
+        } else if (!empty(resultRedirect)) {
+            payment.type = "PAYPAY";
+            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.extended_elements = {};
+            payment.identifier = resultRedirect;
+            payments.wallet = payment;
         } else {
             var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
             var server = require("server");
@@ -247,15 +252,17 @@ module.exports = {
 
         //clientInfo
         var clientInfo = customerObj.client_info = {};
-        if (basket.custom.applePayOrder === "yes") {
-            if (basket && basket.custom.blackboxdeviceid) {
-                clientInfo.black_box_id = basket.custom.blackboxdeviceid;
+        if (empty(resultRedirect)) {
+            if (basket.custom.applePayOrder === "yes") {
+                if (basket && basket.custom.blackboxdeviceid) {
+                    clientInfo.black_box_id = basket.custom.blackboxdeviceid;
+                } else {
+                    clientInfo.black_box_id = "";
+                }
             } else {
-                clientInfo.black_box_id = "";
+                var blackboxForm = server.forms.getForm("blackbox");//breaking
+                clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
             }
-        } else {
-            var blackboxForm = server.forms.getForm("blackbox");//breaking
-            clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
         }
         clientInfo.ip_address = request.getHttpRemoteAddress();
         //orderInfo

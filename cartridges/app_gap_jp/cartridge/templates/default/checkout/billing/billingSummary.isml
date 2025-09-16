@@ -4,16 +4,21 @@
     <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
         <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
     </span>
+    <div class="paypay-logo-placeholder"></div>
     <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
 </div>
 <iscomment> Billing Address Details </iscomment>
-<isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
-<div class="summary-details billing card-section card-items-billing-address pt-2">
-    <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
-    <isinclude template="checkout/billing/billingAddressSummary" />
-    <isif condition="${address && address.phone}">
-        <div class="billing-phone">
-            <isprint value="${address.phone}" encoding="on" />
+<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+    <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+        <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
+        <div class="summary-details billing card-section card-items-billing-address pt-2">
+            <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
+            <isinclude template="checkout/billing/billingAddressSummary" />
+            <isif condition="${address && address.phone}">
+                <div class="billing-phone">
+                    <isprint value="${address.phone}" encoding="on" />
+                </div>
+            </isif>
         </div>
     </isif>
-</div>
+</isloop>
