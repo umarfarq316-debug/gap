@@ -154,6 +154,23 @@ var address = require("../components/address");
                     $(".paypay-option-wrap").addClass("active");
                 }
             });
+
+            $(document).on("click", ".paypay-button", function (e) {
+                var url = $(this).attr("href");
+                $.ajax({
+                    url: url,
+                    method: "POST",
+                    dataType : "json",
+                    success: function (data) {
+                        if (data.redirectUrl) {
+                            window.location.href = data.redirectUrl;
+                        }
+                    },
+                    error: function () {
+                        console.error("Failed to update selected payment method");
+                    }
+                });
+            });
         });
 
 
@@ -392,6 +409,70 @@ var address = require("../components/address");
                     //
                     // Submit the Billing Address Form
                     //
+                    var paymentMethodMap = {
+                        creditCardSection: "CREDIT_CARD",
+                        payPaySection: "PAYPAY"
+                    };
+
+                    var selectedInput = $("input[name=payment-method]:checked");
+                    var selectedId = selectedInput.attr("id");
+                    var selectedPI = paymentMethodMap[selectedId] || null;
+
+                    if (!selectedPI) {
+                        console.error("Unknown payment method selected:", selectedId);
+                        defer.reject();
+                        return defer;
+                    }
+
+                    $("body").trigger("checkout:disableButton", ".next-step-button button");
+
+                    if (selectedPI !== "CREDIT_CARD") {
+                        defer.resolve();
+                        // Background call to SubmitPayment to update basket
+                        var csrfToken = $("input[name=csrf_token]").val();
+                        $.ajax({
+                            url: $("#dwfrm_billing").attr("action"), // CheckoutServices-SubmitPayment
+                            method: "POST",
+                            data: {
+                                paymentMethod: selectedPI,
+                                csrf_token: csrfToken
+                            },
+                            success: function (data) {
+                                if (!data.error) {
+                                    $(".paypay-logo-placeholder").html(
+                                        '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
+                                    );
+                                    if (data.paypayRedirectUrl && data.paypayImageUrl) {
+                                        $(".paypay-button-placeholder").html(
+                                            '<a href="' + data.paypayRedirectUrl + '" class="paypay-button">' +
+                                                '<img src="' + data.paypayImageUrl + '" alt="Pay with PayPay" class="paypay-img"/>' +
+                                            '</a>'
+                                        );
+                                    }
+
+                                    if (data.renderedPaypayButton) {
+                                        $(".paypay-button-placeholder").html(data.renderedPaypayButton);
+                                    }
+                                    $("body").trigger("checkout:updateCheckoutView", {
+                                        order: data.order,
+                                        customer: data.customer,
+                                        currentStage: "payment"
+                                    });
+                                    //$(".paypay-logo-image").attr("src", data.renderedPaypayInstrument);
+                                    
+                                } else {
+                                    console.error("PayPay SubmitPayment error:", data);
+                                }
+                            },
+                            error: function (err) {
+                                console.error("PayPay SubmitPayment AJAX error:", err);
+                            }
+                        });
+
+                        $("body").trigger("checkout:enableButton", ".next-step-button button");
+                        return defer;
+                    }
+                    
                     $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
                         if (creditCardData) {
                             var values = creditCardData.values;
