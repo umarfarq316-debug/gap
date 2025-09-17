@@ -179,9 +179,6 @@ server.replace(
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
-        var Order = require("dw/order/Order");
-        var OrderMgr = require("dw/order/OrderMgr");
-        var order = OrderMgr.getOrder(req.querystring.orderID);
 
         var breadcrumbs = [
             {
@@ -200,8 +197,8 @@ server.replace(
 
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
-            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(order.creationDate);
-            var showCancelButton = isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
+            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.orderDate);
+            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
 
             res.render("account/orderDetails", {
                 order: orderModel,

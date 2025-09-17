@@ -43,7 +43,7 @@
       <div class="modal-body">
         <div class=""> 注文をキャンセルしてもよろしいでしょうか？ </div>
         <div class="text-start mt-2 text-center">
-            <a href="#"  class="btn btn-secondary w-100 final-cancel-button" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo)}">
+            <a href="#"  class="btn btn-secondary w-100 final-cancel-button" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo, 'email', pdict.email)}">
                 <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
             </a>
         </div>

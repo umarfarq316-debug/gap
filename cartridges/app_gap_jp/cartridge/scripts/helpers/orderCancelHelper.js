@@ -7,7 +7,7 @@ var GapServicesManager = require('*/cartridge/scripts/services/GapServicesManage
 var APIConstants = require("*/cartridge/scripts/APIConstants");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 
-function cancelOrdeItems(orderNo, lineItems) {
+function cancelOrdeItems(orderNo, lineItems, release_id) {
     try {
         var AuthHelper = require("*/cartridge/scripts/login/auth");
         var accessToken = AuthHelper.getOAuthAccessToken();
@@ -15,7 +15,8 @@ function cancelOrdeItems(orderNo, lineItems) {
         var payload = {
             "client": Enums.Order.ORIGINATING_CLIENT_APP,
             "requested_by":Enums.Order.Requested_By,
-            "line_items": lineItems
+            "line_items": lineItems,
+            "release_id": release_id
         };
 
         var requestId = UUIDUtils.createUUID();
