@@ -32,7 +32,7 @@ module.exports = {
             }
             
             if (!accessToken) {
-                accessToken = session.custom.externalCustomerId ? session.custom.externalCustomerId : null;
+                accessToken = session.privacy.anonymous_auth ? session.privacy.anonymous_auth : null;
             }
 
             if (!accessToken) {
