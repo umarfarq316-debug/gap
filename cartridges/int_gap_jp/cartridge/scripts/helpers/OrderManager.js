@@ -370,7 +370,7 @@ OrderManager.prototype = {
                 descriptions: [
                     {
                         locale: "ja_JP" || this.dwOrder.getCustomerLocaleID(),
-                        description: lineProduct.name
+                        description: !empty(lineDesc) ? lineDesc : lineProduct.name
                     }
                 ],
                 color_descriptions: [
@@ -388,7 +388,7 @@ OrderManager.prototype = {
                 style_descriptions: [
                     {
                         locale: this.dwOrder.getCustomerLocaleID(),
-                        description: !empty(lineDesc) ? lineDesc : lineProduct.name
+                        description: lineProduct.name
                     }
                 ],
                 tax_code: pli.getTaxClassID(),
@@ -635,11 +635,11 @@ OrderManager.prototype = {
                 }
 
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
-                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID : promotionID;
 
                 lineCharge.category = chargeCategory;
                 lineCharge.code = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                lineCharge.id = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.id = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
                 lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
                     ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
                 lineCharge.award_id = awardId;
@@ -702,6 +702,7 @@ OrderManager.prototype = {
         try {
             var promoID = priceAdjustment.promotionID;
             var promotion = priceAdjustment.getPromotion();
+            var promotionID = priceAdjustment.getPromotionID() || "";
 
             // checks if the promotion already in the map, if so then increment award amount
             if (promotionMap.containsKey(promoID)) {
@@ -717,6 +718,7 @@ OrderManager.prototype = {
                     var proratedLineCharges = this.getProratedLineCharges(pli);
                 }
                 var amount_perunit;
+                var chargeCategory = "";
                 if (promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
                     amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
                     chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
@@ -756,15 +758,17 @@ OrderManager.prototype = {
                 }
 
                 var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
+                var awardId = !empty(promotion) && "awardID" in promotion.custom
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
 
                 // Awards/Discounts applied
                 var promos = {
                     award_id: promotion && promotion.custom && promotion.custom.awardID 
-                        ? promotion.custom.awardID.toString() 
+                        ? promotion.custom.awardID
                         : promoID,
-                    id: promoID,
+                    id: awardId.length > 9 ? awardId.substring(0, 9) : awardId,
                     code: promoID,
-                    category: "",
+                    category: chargeCategory,
                     type: awardType,
                     description: callOutMessage ? callOutMessage.toString() : "",
                     amount : Math.abs(priceAdjustment.getPriceValue()),
