@@ -84,7 +84,7 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
-         if (currentBasket.custom.applePayOrder === "yes") {
+        if (currentBasket.custom.applePayOrder === "yes") {
             shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
 
             if (shippingAddress && shippingAddress.postalCode) {
@@ -137,6 +137,7 @@ exports.createOrder = function (currentBasket, event) {
             if (resultProfile && resultProfile.error == true) {
                 applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
                 applePayHelper.resetApplePayBasket(currentBasket);
+                return null;
             }
         }
         
@@ -198,5 +199,5 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     applePayHelper.resetApplePayBasket(basket);
-    session.privacy.anonymous_auth = {};
+    session.privacy.anonymous_auth = null;
 };

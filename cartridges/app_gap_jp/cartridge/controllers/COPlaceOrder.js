@@ -24,7 +24,7 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
     var Order = require("dw/order/Order");
     var Money = require("dw/value/Money");
     try {
-        var placeOrderResult = COHelpers.placeOrder(order, true);
+        var placeOrderResult = COHelpers.placeOrder(order, false);
 
         if (placeOrderResult.error) {
             return ({

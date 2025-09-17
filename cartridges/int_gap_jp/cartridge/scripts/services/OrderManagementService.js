@@ -30,6 +30,10 @@ module.exports = {
             if (isOrderPlaceRetry) {
                 accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
             }
+            
+            if (!accessToken) {
+                accessToken = session.custom.externalCustomerId ? session.custom.externalCustomerId : null;
+            }
 
             if (!accessToken) {
                 Logger.error("Attempted to call {0} without access token", APIConstants.ORDER_DETAILS_SERVICE);
