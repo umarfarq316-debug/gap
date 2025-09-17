@@ -7,6 +7,7 @@ var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
 var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var URLUtils = require("dw/web/URLUtils");
+var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 exports.authorizeOrderPayment = function (order) {
     if (!order) {
         var redirectUrl = URLUtils.url("Cart-Show");
@@ -83,6 +84,21 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+         if (currentBasket.custom.applePayOrder === "yes") {
+            shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
+
+            if (shippingAddress && shippingAddress.postalCode) {
+                var formatted = applePayHelper.formatStateCode(shippingAddress.postalCode);
+                var prefName  = paymentDataHelper.getPrefectureName(formatted.substring(0, 2)); // same function you already use
+
+                if (!prefName) {
+                    // Decline: reset basket & return error hook result (consistent with your other early exits)
+                    applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
+                    applePayHelper.resetApplePayBasket(currentBasket);
+                    return null;
+                }
+            }
+        }
         
         //call apple wallet service for token data
         var tokenData = applePayServices.setTokenData(event);
@@ -121,7 +137,6 @@ exports.createOrder = function (currentBasket, event) {
             if (resultProfile && resultProfile.error == true) {
                 applePayLogger.error(Resource.msg("AnonymousCustomer.applePay.not.created", "applepay", null));
                 applePayHelper.resetApplePayBasket(currentBasket);
-                return null;
             }
         }
         
