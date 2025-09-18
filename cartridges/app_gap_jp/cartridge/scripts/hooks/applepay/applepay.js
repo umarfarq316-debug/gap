@@ -158,7 +158,7 @@ exports.createOrder = function (currentBasket, event) {
         if (!order) {
             applePayHelper.resetApplePayBasket(currentBasket);
             applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
-            return order;
+            return null;
         }
         
         //Pass browserInfoObj as empty for Apple Pay as it need not go thorugh 3DS

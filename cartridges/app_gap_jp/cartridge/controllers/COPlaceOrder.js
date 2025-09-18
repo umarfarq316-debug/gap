@@ -8,7 +8,7 @@ var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var Resource = require('dw/web/Resource');
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 
-server.get('Submit', csrfProtection.generateToken, function (req, res, next) {
+server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
     var order = OrderMgr.getOrder(req.querystring.order_id);
     if (!order) {
         applePayLogger.error("COPlaceOrder-submit order object undefined");

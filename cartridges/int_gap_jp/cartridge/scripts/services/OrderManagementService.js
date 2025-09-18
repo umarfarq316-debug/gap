@@ -34,7 +34,7 @@ module.exports = {
             
             if (!accessToken && !isOrderPlaceRetry) {
                 var authObj = session.privacy.anonymous_auth ? JSONHelper.parse(session.privacy.anonymous_auth) : {};
-                accessToken = !empty(authObj) ? authObj.access_token : AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+                accessToken = !empty(authObj) ? authObj.accessToken : AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
             }
 
             if (!accessToken) {
