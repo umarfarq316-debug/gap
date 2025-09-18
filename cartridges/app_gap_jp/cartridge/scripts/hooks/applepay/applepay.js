@@ -13,6 +13,10 @@ exports.authorizeOrderPayment = function (order) {
         var redirectUrl = URLUtils.url("Cart-Show");
         var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
         return applePayHookResult;
+    } else if(order && order.status.value == 8) {
+        var redirectUrl = URLUtils.url("Cart-Show");
+        var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+        return applePayHookResult;
     }
     return new Status(Status.OK);
 };

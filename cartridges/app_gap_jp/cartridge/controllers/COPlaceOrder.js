@@ -8,7 +8,7 @@ var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var Resource = require('dw/web/Resource');
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 
-server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
+server.get('Submit', csrfProtection.generateToken, function (req, res, next) {
     var order = OrderMgr.getOrder(req.querystring.order_id);
     if (!order) {
         applePayLogger.error("COPlaceOrder-submit order object undefined");
@@ -66,15 +66,21 @@ server.post('Submit', csrfProtection.generateToken, function (req, res, next) {
         var paymentInstrument = order.paymentInstruments[0];
         var paymentTransactions = paymentInstrument.paymentTransaction;
         var authResponseString = paymentTransactions.custom.ccAuthResponse;
-        var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
-
-        var paymentMode = paymentData.payment_mode;
-        var lastFour = paymentData.last_four;
-        var cardType = paymentData.card_type;
-        if (cardType.toLowerCase() == "mastercard") {
-            cardType = "master";
-        } else if (cardType.toLowerCase() == "ae") {
-            cardType = "amex";
+        var paymentData = JSON.parse(authResponseString);
+        paymentData = paymentData && "auth_response" in paymentData && "authorizations" in paymentData.auth_response && 
+            "apple_pay" in paymentData.auth_response.authorizations  ? paymentData.auth_response.authorizations.apple_pay || null: null;
+        var paymentMode = "";
+        var lastFour = "";
+        var cardType = "";
+        if (!empty(paymentData)) {
+            paymentMode = paymentData.payment_mode;
+            lastFour = paymentData.last_four;
+            cardType = paymentData.card_type;
+            if (cardType.toLowerCase() == "mastercard") {
+                cardType = "master";
+            } else if (cardType.toLowerCase() == "ae") {
+                cardType = "amex";
+            }
         }
         if (!req.currentCustomer.profile) {
             var passwordForm = server.forms.getForm('newPasswords');
