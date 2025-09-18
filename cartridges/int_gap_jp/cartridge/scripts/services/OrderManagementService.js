@@ -3,6 +3,7 @@
 // API Includes
 var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSService");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 module.exports = {
 
@@ -29,6 +30,11 @@ module.exports = {
 
             if (isOrderPlaceRetry) {
                 accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+            }
+            
+            if (!accessToken && !isOrderPlaceRetry) {
+                var authObj = session.privacy.anonymous_auth ? JSONHelper.parse(session.privacy.anonymous_auth) : {};
+                accessToken = !empty(authObj) ? authObj.access_token : AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
             }
 
             if (!accessToken) {

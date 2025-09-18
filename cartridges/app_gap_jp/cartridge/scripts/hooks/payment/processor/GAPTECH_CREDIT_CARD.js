@@ -223,7 +223,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
     try {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
-        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
+        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer, order);
         var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, basket, browserInfoObj);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : ccAuthFraudResponse;
@@ -239,8 +239,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             if (rescode !== 400) {
                 error = false;
             }
-            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-            cancelAuthStatusHelper.cancelAuthorization(order);
+            if (!isApplePayOrder) {
+                var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+                cancelAuthStatusHelper.cancelAuthorization(order);
+            }
             //let the order get placed. Do not throw error
         } else if (!empty(threeDSResponse)) {
             resDetails = threeDSResponse || null;
