@@ -163,7 +163,7 @@ OrderManager.prototype = {
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
             payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
-            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : [],
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : null,
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
