@@ -244,7 +244,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
                 cancelAuthStatusHelper.cancelAuthorization(order);
             }
             //let the order get placed. Do not throw error
-        } else if (!empty(threeDSResponse)) {
+        } else if (!empty(threeDSResponse) && threeDSResponse.status != Enums.paymentStatus.ERROR) {
             resDetails = threeDSResponse || null;
             rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {

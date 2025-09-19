@@ -145,7 +145,9 @@ OrderManager.prototype = {
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
         var paymentInstrument = this.dwOrder.paymentInstruments[0];
         var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
-        var authResult = (authResponseStr && JSON.parse(authResponseStr).auth_response && JSON.parse(authResponseStr).auth_response.result) ? JSON.parse(authResponseStr).auth_response.result : JSON.parse(authResponseStr).status;
+        var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
+        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult.status;
+
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -850,14 +852,45 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getPaymentInfo: function () {
-            var paymentInfo = [];
+        var paymentInfo = [];
+        try {
             if (this.dwOrder.custom.applePayOrder === "yes") {
-                paymentInfo = [];
-            } else {
-            try {
-                // CC Payment Instrument
-                var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                // Handle Apple Pay Instruments
                 var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
+                if (applePayPaymentInst.length > 0) {
+                    for (var currentPaymentInstrument of applePayPaymentInst) {
+                        var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                        var paymentGatewayResponse = paymentTransaction.custom && "ccAuthResponse" in paymentTransaction.custom ? JSONHelper.parse(paymentTransaction.custom.ccAuthResponse) : null;
+                            paymentGatewayResponse= paymentGatewayResponse && "auth_response" in paymentGatewayResponse && "authorizations" in paymentGatewayResponse.auth_response && 
+                                "apple_pay" in paymentGatewayResponse.auth_response.authorizations  ? paymentGatewayResponse.auth_response.authorizations.apple_pay || null: null;
+                        
+                        if (!empty(paymentGatewayResponse)) {
+                            var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
+
+                            paymentInfo.push({
+                                status: paymentAuthorization.status || this.paymentStatus.ERROR,
+                                mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
+                                identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                                identifier_type: paymentAuthorization.card_type,
+                                amount: paymentAuthorization.auth_amount,
+                                display_number: paymentAuthorization.last_four,
+                                address: address
+                            });
+                        } else {
+                            // In case of timeout or missing response, return minimal Apple Pay info
+                            paymentInfo.push({
+                                status: this.paymentStatus.SOFTDECLINE,
+                                mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
+                                amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                                address: address
+                            });
+                        }
+                    }
+                }
+            } else {
+                // Handle Credit Card Instruments
+                var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
                 for (var currentPaymentInstrument of ccPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
@@ -880,9 +913,10 @@ OrderManager.prototype = {
                             identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
-                            address: address,
+                            address: address
                         });
                     } else {
                         paymentInfo.push({
@@ -895,13 +929,13 @@ OrderManager.prototype = {
                             identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
                             expiry: expiryDate,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
-                            address: address,
+                            address: address
                         });
                     }
                 }
-            } catch (error) {
-                this.logger.error(error);
             }
+        } catch (error) {
+            this.logger.error("getPaymentInfo method " + error);
         }
         return paymentInfo;
     },
