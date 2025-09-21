@@ -2,7 +2,6 @@
 <isset name="isCustomerLoggedIn" value="${pdict.isCustomerLoggedIn}" scope="page" />
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 <isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
-<isset name="virtusizeKidsAccordion" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("virtusize_kids_accordion")}" scope="page" />
 <isset name="EinsteinRecommendationEnable" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("einstein_recommendation_enable")}" scope="page"/>
 
 <isdecorate template="common/layout/page">
@@ -130,12 +129,6 @@
 
                                 <isif condition="${virtusizeEnable}">
                                     <div class="vs-placeholder-inpage">
-                                        <isif condition="${virtusizeKidsAccordion}">
-                                            <div class="collapse-expand-vs-kids-container kids-accordion-${virtusizeKidsAccordion}" style="display:none">
-                                                <div class="collapse-vs-kids-btn collapsibleButton"> サイズをチェック  <span> <i class="svg-icon svg-icon-chevron-right vs-kid-arrow"></i>  </span> </div>
-                                                <div id="collapsibleDiv" class="collapsible-content " style="display:none"></div>
-                                            </div>
-                                        </isif>
                                     </div>
                                     <input type="hidden" class="virtu-size-gender-gap" value="${pdict.departmentTags}">
                                 </isif>
