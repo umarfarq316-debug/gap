@@ -6,11 +6,9 @@ var OrderMgr = require('dw/order/OrderMgr');
 var URLUtils = require('dw/web/URLUtils');
 var orderCancelHelper = require('*/cartridge/scripts/helpers/orderCancelHelper');
 var Resource = require("dw/web/Resource");
-var URLUtils = require("dw/web/URLUtils");
-var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
-var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var userLoggedIn = require("*/cartridge/scripts/middleware/userLoggedIn");
 var Site = require('dw/system/Site');
+ var Logger = require('dw/system/Logger');
 
 server.get('Show', function (req, res, next) {
     var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
@@ -30,20 +28,29 @@ server.get('Show', function (req, res, next) {
         }
     ];
 
-    if (req.querystring.orderID) {
-        var cancelReasonsPref = Site.current.getCustomPreferenceValue('cancelReasons');
-        cancelReasonsPref = cancelReasonsPref ? JSON.parse(cancelReasonsPref) : [];
+    try {
+        if (req.querystring.orderID) {
+            var cancelReasonsPref = Site.current.getCustomPreferenceValue('cancelReasons');
+            cancelReasonsPref = cancelReasonsPref ? JSON.parse(cancelReasonsPref) : [];
 
-        var orderModel = orderHelpers.getOrderDetails(req);
+            var orderModel = orderHelpers.getOrderDetails(req);
+            var email = customer.profile ? customer.profile.email : orderModel.customerEmail;
 
-        res.render("account/orderCancelDetails", {
-            order: orderModel,
-            breadcrumbs: breadcrumbs,
-            cancelReasons:cancelReasonsPref
-        });
-    } else {
-        res.redirect(URLUtils.url("Account-Show"));
+            res.render("account/orderCancelDetails", {
+                order: orderModel,
+                breadcrumbs: breadcrumbs,
+                cancelReasons: cancelReasonsPref,
+                email: email
+            });
+        } else {
+            res.redirect(URLUtils.url("Order-Details", "orderID", req.querystring.orderID, 'email', email).toString());
+        }
+    } catch (error) {
+        Logger.error("Error in cancelling the order: " + error.toString());
+        res.redirect(URLUtils.url("Order-Details", "err", "01").toString());
+        return next();
     }
+   
     next();
 });
 
@@ -80,28 +87,36 @@ server.append(
 server.get('Submit', function (req, res, next) {
     var orderNo = req.querystring.orderNo ? req.querystring.orderNo : null;
     var lineItems = req.querystring.line_items ? JSON.parse(req.querystring.line_items) : null;
-    if (!empty(orderNo) && !empty(lineItems)) {
-        var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems);
+    var email = req.querystring.email || null;
+    var release_id = "";
 
-        if (orderCancelservice.responseCode === 200) {
-            var order = OrderMgr.getOrder(orderNo);
-            res.json({
-                success: true,
-                redirectUrl: URLUtils.https('Order-Details', 'orderID', order.orderNo, 'email', order.customerEmail).toString(),	
-                response: orderCancelservice.object
-            });
+    try {
+        if (!empty(orderNo) && !empty(lineItems)) {
+            var orderCancelservice= orderCancelHelper.cancelOrdeItems(orderNo, lineItems,release_id);
+
+            if (orderCancelservice.responseCode === 200) {
+                res.json({
+                    success: true,
+                    redirectUrl: URLUtils.https('Order-Details', 'orderID', orderNo, 'email', email).toString(),	
+                    response: orderCancelservice.object
+                });
+            } else {
+                res.json({
+                    success: false,
+                    errorMsg: orderCancelservice.error.message,
+                    redirectUrl: URLUtils.https('Order-Details', 'orderID', orderNo, 'email', email).toString()
+                });
+            }
         } else {
             res.json({
                 success: false,
-                errorMsg: orderCancelservice.error.message,
-                redirectUrl: URLUtils.https('Account-Show')
+                redirectUrl: URLUtils.https('Order-Details', 'orderID', orderNo, 'email', email).toString()
             });
         }
-    } else {
-        res.json({
-            success: false,
-            redirectUrl: URLUtils.https('Account-Show')
-        });
+    } catch (error) {
+        Logger.error("Error in cancelling the order: " + error.toString());
+        res.redirect(URLUtils.url("Order-Details", 'orderID', orderNo, 'email', email).toString());
+        return next();
     }
 
     return next();

@@ -329,7 +329,7 @@ function preparePackages(orderDetails) {
 
 function orderRemorseDate(orderCreationDate) {
     var remorsePeriodDuration = Site.getCustomPreferenceValue('remorsePeriodDuration'); // minutes
-    var remorseDeadline = new Calendar(orderCreationDate);
+    var remorseDeadline = new Calendar(new Date(orderCreationDate));
     remorseDeadline.add(Calendar.MINUTE, remorsePeriodDuration);
     return new Date() < remorseDeadline.getTime(); 
 }
@@ -503,7 +503,7 @@ function getOrderDetails(req) {
         for (let z= 0; z < orderDetailslineItems.length; z++) {
             var unitStatuse = orderDetailslineItems[z].unitStatuses;
 
-            orderDetailslineItems[z].hideCancel = unitStatuse[0].status === "AWAITING_CANCELLATION" || "";
+            orderDetailslineItems[z].hideCancel = unitStatuse[0].status === "AWAITING_CANCELLATION";
 
             // show full-order cancel checkbox if at least one line is NOT awaiting cancellation
             if (!orderDetailslineItems[z].hideCancel) {

@@ -114,7 +114,8 @@ module.exports = function () {
                 type: "GET",
                 data: {
                     orderNo: $(this).data("order-no"),
-                    line_items: JSON.stringify(selectedItems)
+                    line_items: JSON.stringify(selectedItems),
+                    release_id: ""  
                 },
                 success: function (data) {
                     if (!data.success) {
