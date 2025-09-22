@@ -358,7 +358,7 @@ module.exports = {
             "X-commerce-app": ApiConstants.OAUTH_TOKEN_APP_NAME
         };
         // Include True-Client-IP header if available
-        var trueClientIp = request.httpHeaders.get(ApiConstants.TRUE_CLINT_IP);
+        var trueClientIp = request.httpHeaders.get(ApiConstants.TRUE_CLINT_IP) || request.getHttpRemoteAddress();
         if (trueClientIp) { 
             headers["X-Forwarded-For"] = trueClientIp;
         }
