@@ -592,6 +592,12 @@
     border-top: 1px solid #E6E9EF;
     color: #555;
 }
+.payment-details {
+   .paypay-supplement-text {
+    border-top: 0;
+    padding-bottom: 0 !important;
+   }
+}
 .credit-card-new-wrap {
     border-top: 1px solid  #E6E9EF;
     margin-top: 16px;
