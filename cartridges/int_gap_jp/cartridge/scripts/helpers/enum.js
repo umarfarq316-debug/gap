@@ -47,6 +47,9 @@ module.exports = {
         ERROR: "ERROR",
         SOFTDECLINE: "SOFTDECLINE"
     },
+    PlaceOrderStatus: {
+        SOFTDECLINE: "SOFT_DECLINE"
+    },
     Brand: {
         BRAND_CODE_DEFAULT: "GP",
         MARKET_CODE_DEFAULT: "JP",
