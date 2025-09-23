@@ -27,6 +27,7 @@ var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
+var Enums = require("*/cartridge/scripts/helpers/enum");
 /**
  * @function getAuthValidationCode
  *
@@ -51,7 +52,6 @@ function getAuthValidationCode(transactionDetails) {
  * @returns {OrderManager}
  */
 function OrderManager(order) {
-    var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var brandCodeMap = preferences.getValue("brandCodeMap");
@@ -141,12 +141,11 @@ OrderManager.prototype = {
      * @returns {Object} orderData
      */
     createOrderData: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
         var paymentInstrument = this.dwOrder.paymentInstruments[0];
         var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
         var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
-        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult.status;
+        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
 
         return {
             order_number: this.dwOrder.getOrderNo(),
@@ -191,7 +190,6 @@ OrderManager.prototype = {
 
 
     getCustomerDetails: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var customer = this.dwOrder.customer;
         var profile = customer.profile;
 
@@ -268,7 +266,6 @@ OrderManager.prototype = {
      * @returns {Array} productLines
      */
     getProductLines: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var productLines = [];
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var line_number = 1; //initial value
@@ -869,7 +866,7 @@ OrderManager.prototype = {
                             var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
 
                             paymentInfo.push({
-                                status: paymentAuthorization.status || this.paymentStatus.ERROR,
+                                status: paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE,
                                 mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
                                 identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
                                 identifier_type: paymentAuthorization.card_type,
@@ -880,7 +877,7 @@ OrderManager.prototype = {
                         } else {
                             // In case of timeout or missing response, return minimal Apple Pay info
                             paymentInfo.push({
-                                status: this.paymentStatus.SOFTDECLINE,
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
                                 mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
                                 amount: this.dwOrder.merchandizeTotalGrossPrice.value,
                                 address: address
@@ -896,9 +893,10 @@ OrderManager.prototype = {
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
     
                     var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "status" in paymentAuthorization ? paymentAuthorization.status : "SOFTDECLINE";
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
                     paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
-                    var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
+                    var payment_status = paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE;
+                    payment_status == Enums.PaymentStatus.SOFTDECLINE ? Enums.PlaceOrderStatus.SOFTDECLINE : payment_status;
                     var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
                     var expiryDate =
                         StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
@@ -1051,7 +1049,6 @@ OrderManager.prototype = {
      */
     getGuestCustomerId: function () {
         try {
-            var Enums = require("*/cartridge/scripts/helpers/enum");
             var AuthHelper = require("*/cartridge/scripts/login/auth");
             var guestInfo = {
                 emailAddress: this.customerEmail,

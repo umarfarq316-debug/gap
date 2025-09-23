@@ -244,7 +244,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
                 cancelAuthStatusHelper.cancelAuthorization(order);
             }
             //let the order get placed. Do not throw error
-        } else if (!empty(threeDSResponse) && threeDSResponse.status != Enums.paymentStatus.ERROR) {
+        } else if (!empty(threeDSResponse) && threeDSResponse.status != Enums.PaymentStatus.ERROR) {
             resDetails = threeDSResponse || null;
             rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
@@ -263,6 +263,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
         if (!(authResponse && authResponse.three_ds_response)) {
+            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+            //set fraud status code
+            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        } else if (authResponse && "three_ds_response" in authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
