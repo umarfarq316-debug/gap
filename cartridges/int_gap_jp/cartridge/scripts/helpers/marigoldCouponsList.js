@@ -135,7 +135,7 @@ MarigoldCouponsList.prototype = {
                 basket.custom.appliedCouponIDs = JSONHelper.stringify(appliedCoupons);
             });
 
-            this.sortedCouponsList = sortedCouponsList.activeCoupons.concat(sortedCouponsList.expiredCoupons);
+            this.sortedCouponsList = sortedCouponsList.activeCoupons;
         } catch (error) {
             this.logError(error);
         }
