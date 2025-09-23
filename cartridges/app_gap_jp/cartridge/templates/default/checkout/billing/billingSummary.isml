@@ -1,9 +1,11 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <div class="summary-details card-section card-items-billing pt-2">
+ <isif condition="${!payment.paymentMethod === 'PAYPAY'}">
     <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
         <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
     </span>
+ </isif>
     <div class="paypay-logo-placeholder"></div>
     <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
 </div>
