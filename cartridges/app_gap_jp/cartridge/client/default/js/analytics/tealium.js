@@ -351,7 +351,7 @@ module.exports = {
                     page_name : pageName,
                     page_type : "QuickAdd",
                     product_brand : [utagData.brand_code],
-                    product_category : [utagData.category_name],
+                    product_category : utagData.product_category,
                     product_gross_merchandise : [(product_unit_price * product.productQty).toFixed(2)],
                     product_markdown_amount : product_markdown_amount,
                     product_id : [product.masterId],
