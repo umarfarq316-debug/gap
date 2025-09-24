@@ -862,15 +862,29 @@ OrderManager.prototype = {
                             paymentGatewayResponse= paymentGatewayResponse && "auth_response" in paymentGatewayResponse && "authorizations" in paymentGatewayResponse.auth_response && 
                                 "apple_pay" in paymentGatewayResponse.auth_response.authorizations  ? paymentGatewayResponse.auth_response.authorizations.apple_pay || null: null;
                         
+                        var applePayExpiryDate, applePayData;
+                        if (!empty(this.dwOrder.custom.customPaymentData)) {
+                            var decodedJson = StringUtils.decodeBase64(this.dwOrder.custom.customPaymentData);
+                            applePayData = JSON.parse(decodedJson);
+                            applePayExpiryDate = StringUtils.formatNumber(applePayData.expiry_month, "00") + "/" + applePayData.expiry_year;
+                        }
+                        var identifierformat = applePayData.identifier_format ? applePayData.identifier_format : require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT;
+                        var identifier = applePayData.identifier ? applePayData.identifier : "";
+                        var amount = applePayData.amount ? applePayData.amount : this.dwOrder.merchandizeTotalGrossPrice.value;
+                        var expiry = applePayExpiryDate ? applePayExpiryDate : StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
+                            "/" + currentPaymentInstrument.creditCardExpirationYear;
+                
                         if (!empty(paymentGatewayResponse)) {
                             var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
 
                             paymentInfo.push({
                                 status: paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE,
                                 mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
-                                identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                                identifier_format: identifierformat,
                                 identifier_type: paymentAuthorization.card_type,
-                                amount: paymentAuthorization.auth_amount,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
                                 display_number: paymentAuthorization.last_four,
                                 address: address
                             });
@@ -879,7 +893,10 @@ OrderManager.prototype = {
                             paymentInfo.push({
                                 status: Enums.PlaceOrderStatus.SOFTDECLINE,
                                 mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
-                                amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                                identifier_format: identifierformat,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
                                 address: address
                             });
                         }
