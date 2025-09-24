@@ -207,8 +207,6 @@
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
                     <div id="threedsContainer"></div>
-                    <!-- Placeholder div for PayPay button -->
-                    <div class="paypay-button-placeholder"></div>
                     <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
                         <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
                             <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
@@ -217,8 +215,7 @@
                                 <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
                             </button>
                         <iselse>
-                            <!-- Placeholder div for PayPay button -->
-                            <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button">
+                            <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button ${pdict.currentStage === "placeOrder" ? "d-block" : "d-none"}">
                                 <img src="${URLUtils.staticURL('/images/pay_B@2x 2.png')}"
                                     alt="Pay with PayPay" class="paypay-img"/>
                             </a>

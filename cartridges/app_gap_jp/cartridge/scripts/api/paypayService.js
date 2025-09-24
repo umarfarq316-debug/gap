@@ -39,7 +39,7 @@ function initiateToken(currentBasket) {
                     channel: PaymentApiConst.CHANNEL,
                     currency: PaymentApiConst.CURRENCY,
                     market_code: paymentApiAttributes.marketCode,
-                    payment_mode: "PAYPAY"
+                    payment_mode: currentBasket.paymentInstrument.paymentMethod
                 },
                 merchant: {
                     redirect_confirm_url: URLUtils.https("PayPay-Callback").toString(),
