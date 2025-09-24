@@ -155,7 +155,7 @@ var address = require("../components/address");
                 }
             });
 
-            $(document).on("click", ".paypay-button", function (e) {
+            $(document).off("click", ".paypay-button").on("click", ".paypay-button", function () {
                 var url = $(this).attr("href");
                 $.ajax({
                     url: url,
@@ -439,19 +439,10 @@ var address = require("../components/address");
                             },
                             success: function (data) {
                                 if (!data.error) {
-                                    $(".paypay-logo-placeholder").html(
-                                        '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
-                                    );
-                                    if (data.paypayRedirectUrl && data.paypayImageUrl) {
-                                        $(".paypay-button-placeholder").html(
-                                            '<a href="' + data.paypayRedirectUrl + '" class="paypay-button">' +
-                                                '<img src="' + data.paypayImageUrl + '" alt="Pay with PayPay" class="paypay-img"/>' +
-                                            '</a>'
+                                    if ($(".paypay-logo-image").length === 0) {
+                                        $(".paypay-logo-placeholder").html(
+                                            '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
                                         );
-                                    }
-
-                                    if (data.renderedPaypayButton) {
-                                        $(".paypay-button-placeholder").html(data.renderedPaypayButton);
                                     }
                                     $("body").trigger("checkout:updateCheckoutView", {
                                         order: data.order,
@@ -633,7 +624,7 @@ var address = require("../components/address");
                 } else if (stage === "placeOrder") {
                     // disable the placeOrder button here
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
-                    
+
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.spinner().start();
                     const browserInfo = getBrowserInfo();

@@ -58,10 +58,9 @@ server.replace(
                 });
                 currentBasket.createPaymentInstrument(selectedPaymentMethod, currentBasket.totalGrossPrice);
             });
-            var test = URLUtils.staticURL('/images/paypay_logo.svg').toString();
+
             res.json({
-                renderedPaypayInstrument: test,
-                //order: currentBasket,
+                renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
                 paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
                 paypayImageUrl: URLUtils.staticURL("/images/pay_B@2x 2.png").toString(),
                 error: false
@@ -192,12 +191,19 @@ server.replace(
 
                 var billingAddress = currentBasket.billingAddress;
                 var billingForm = server.forms.getForm("billing");
-                var paymentMethodID = billingData.paymentMethod.value;
+                var paymentMethodID = billingData.paymentMethod ? billingData.paymentMethod.value : null;
+                var existingPI = currentBasket.getPaymentInstruments()[0];
                 var result;
 
                 billingForm.creditCardFields.cardNumber.htmlValue = " ";
                 billingForm.creditCardFields.securityCode.htmlValue = " ";
 
+                if (!paymentMethodID && existingPI) {
+                    paymentMethodID = existingPI.paymentMethod;
+
+                    // Skip processor/credit card hooks if PI already exists
+                    billingData.paymentInformation = null;
+                }
                 Transaction.wrap(function () {
                     if (!billingAddress) {
                         billingAddress = currentBasket.createBillingAddress();
@@ -246,16 +252,18 @@ server.replace(
                     ));
                 }
 
-                if (HookMgr.hasHook("app.payment.processor." + processor.ID.toLowerCase())) {
-                    result = HookMgr.callHook("app.payment.processor." + processor.ID.toLowerCase(),
-                        "Handle",
-                        currentBasket,
-                        billingData.paymentInformation,
-                        paymentMethodID,
-                        req
-                    );
-                } else {
-                    result = HookMgr.callHook("app.payment.processor.default", "Handle");
+                if (billingData.paymentInformation) {
+                    if (HookMgr.hasHook("app.payment.processor." + processor.ID.toLowerCase())) {
+                        result = HookMgr.callHook("app.payment.processor." + processor.ID.toLowerCase(),
+                            "Handle",
+                            currentBasket,
+                            billingData.paymentInformation,
+                            paymentMethodID,
+                            req
+                        );
+                    } else {
+                        result = HookMgr.callHook("app.payment.processor.default", "Handle");
+                    }
                 }
 
                 // need to invalidate credit card fields
