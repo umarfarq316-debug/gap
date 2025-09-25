@@ -9,6 +9,7 @@ var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay
 var URLUtils = require("dw/web/URLUtils");
 var StringUtils = require('dw/util/StringUtils');
 var Calendar = require("dw/util/Calendar");
+var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 exports.authorizeOrderPayment = function (order) {
     if (!order) {
         var redirectUrl = URLUtils.url("Cart-Show");
@@ -89,6 +90,21 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+        if (currentBasket.custom.applePayOrder === "yes") {
+            shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
+
+            if (shippingAddress && !empty(shippingAddress.postalCode)) {
+                var formatted = "postalCode" in shippingAddress ? applePayHelper.formatStateCode(shippingAddress.postalCode) : null;
+                var prefName = !empty(formatted) && formatted !== undefined ? paymentDataHelper.getPrefectureName(formatted.substring(0, 2)) : null; // same function you already use
+
+                if (!prefName) {
+                    // Decline: reset basket & return error hook result (consistent with your other early exits)
+                    applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
+                    applePayHelper.resetApplePayBasket(currentBasket);
+                    return null;
+                }
+            }
+        }
         
         //call apple wallet service for token data
         var tokenData = applePayServices.setTokenData(event);
@@ -151,15 +167,12 @@ exports.createOrder = function (currentBasket, event) {
         var browserInfoObj = {};
         var req ="";
         var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
-        var currentDate = StringUtils.formatCalendar(new Calendar(new Date()), "yyyy-MM-dd");
-        var currentYear = currentDate ? currentDate.substring(0, 2) : Resource.msg("cart.expiry.date", "cart", null);
         var applePayDecryptInfo ={
-            "amount": authApplePayInfo.transaction_amount,
+            "amount": authApplePayInfo.amount,
             "identifier": authApplePayInfo.identifier,
             "identifier_format": authApplePayInfo.identifier_format,
-            "expiry_month": authApplePayInfo.expiry_date.substring(2, 4), // Extract month from expiry date
-            "expiry_year": currentYear + authApplePayInfo.expiry_date.substring(0, 2), // Extract year from expiry date
-
+            "expiry_month": authApplePayInfo.expiry_month, // Extract month from expiry date
+            "expiry_year": authApplePayInfo.expiry_year, // Extract year from expiry date
         };
         Transaction.wrap(function () {
             var encodedData = StringUtils.encodeBase64(JSON.stringify(applePayDecryptInfo));
