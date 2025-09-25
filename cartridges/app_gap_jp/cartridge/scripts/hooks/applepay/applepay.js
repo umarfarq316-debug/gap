@@ -7,7 +7,7 @@ var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
 var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var URLUtils = require("dw/web/URLUtils");
-var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+// var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 var StringUtils = require('dw/util/StringUtils');
 var Calendar = require("dw/util/Calendar");
 exports.authorizeOrderPayment = function (order) {
@@ -90,21 +90,21 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
-        if (currentBasket.custom.applePayOrder === "yes") {
-            shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
+        // if (currentBasket.custom.applePayOrder === "yes") {
+        //     shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
 
-            if (shippingAddress && shippingAddress.postalCode) {
-                var formatted = "postalCode" in shippingAddress ? applePayHelper.formatStateCode(shippingAddress.postalCode) : null;
-                var prefName = !empty(formatted) ? paymentDataHelper.getPrefectureName(formatted.substring(0, 2)) : null; // same function you already use
+        //     if (shippingAddress && shippingAddress.postalCode) {
+        //         var formatted = "postalCode" in shippingAddress ? applePayHelper.formatStateCode(shippingAddress.postalCode) : null;
+        //         var prefName = !empty(formatted) ? paymentDataHelper.getPrefectureName(formatted.substring(0, 2)) : null; // same function you already use
 
-                if (!prefName) {
-                    // Decline: reset basket & return error hook result (consistent with your other early exits)
-                    applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
-                    applePayHelper.resetApplePayBasket(currentBasket);
-                    return null;
-                }
-            }
-        }
+        //         if (!prefName) {
+        //             // Decline: reset basket & return error hook result (consistent with your other early exits)
+        //             applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
+        //             applePayHelper.resetApplePayBasket(currentBasket);
+        //             return null;
+        //         }
+        //     }
+        // }
         
         //call apple wallet service for token data
         var tokenData = applePayServices.setTokenData(event);
