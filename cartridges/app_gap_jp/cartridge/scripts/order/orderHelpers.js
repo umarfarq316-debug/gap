@@ -546,6 +546,12 @@ function getOrderDetails(req) {
         orderModel.returnedOrderNum = returnedOrderNum;
         orderModel.showReturnCTA = showReturnCTA;
         orderModel.hideOrderCancelCTA = hideOrderCancelCTA;
+        var allCancelled = orderDetails.lineItems.length > 0 &&
+        orderDetails.lineItems.every(function (lineItem) {
+            var status = lineItem.unitStatuses && lineItem.unitStatuses[0] && lineItem.unitStatuses[0].status;
+            return status === "CANCELLED" || status === "AWAITING_CANCELLATION";
+        });
+        orderModel.isAllCancelled = allCancelled;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
