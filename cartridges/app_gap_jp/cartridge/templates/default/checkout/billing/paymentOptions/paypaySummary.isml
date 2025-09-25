@@ -5,10 +5,10 @@
 </div>
 <div class="paypay-supplement-text">
         <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
-        <button type="button" class="info-icon">
+        <span type="button" class="info-icon">
             <span class="icon">
                 <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
             </span>
             <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
-        </button>
+        </span>
     </div>

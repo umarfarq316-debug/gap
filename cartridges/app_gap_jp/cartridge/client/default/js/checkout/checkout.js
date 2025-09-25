@@ -1052,6 +1052,14 @@ var address = require("../components/address");
 
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
+                var stage = checkoutStages[members.currentStage];
+                if (stage === "placeOrder") {
+                    $(".next-step-button-payment.next-step-second").addClass('with-step4');
+                    $(".paypay-button").removeClass('d-none');
+                } else {
+                    $(".next-step-button-payment.next-step-second").removeClass('with-step4');
+                }
+                
                 $("body").trigger("checkout:newstage");
             },
 

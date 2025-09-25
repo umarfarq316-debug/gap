@@ -190,12 +190,12 @@
                 <div class="next-step-button next-step-button-payment next-step-second">
                     <div class="paypay-supplement-text">
                         <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
-                        <button type="button" class="info-icon">
+                        <span type="button" class="info-icon">
                                     <span class="icon">
                                         <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
                                     </span>
                                     <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
-                                </button>
+                                </span>
                     </div>
                     <div class="alert alert-danger service-error-message d-none" role="alert">
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
@@ -215,7 +215,7 @@
                                 <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
                             </button>
                         <iselse>
-                            <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button ${pdict.currentStage === "placeOrder" ? "d-block" : "d-none"}">
+                            <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button d-none">
                                 <img src="${URLUtils.staticURL('/images/pay_B@2x 2.png')}"
                                     alt="Pay with PayPay" class="paypay-img"/>
                             </a>
