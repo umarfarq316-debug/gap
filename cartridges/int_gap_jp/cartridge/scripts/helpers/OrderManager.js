@@ -879,7 +879,7 @@ OrderManager.prototype = {
 
                             paymentInfo.push({
                                 status: paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE,
-                                mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
+                                mode: PaymentInstrument.paymentMethod,
                                 identifier_format: identifierformat,
                                 identifier_type: paymentAuthorization.card_type,
                                 identifier: identifier,
@@ -892,11 +892,12 @@ OrderManager.prototype = {
                             // In case of timeout or missing response, return minimal Apple Pay info
                             paymentInfo.push({
                                 status: Enums.PlaceOrderStatus.SOFTDECLINE,
-                                mode: PaymentInstrument.METHOD_DW_APPLE_PAY,
+                                mode: PaymentInstrument.paymentMethod,
                                 identifier_format: identifierformat,
                                 identifier: identifier,
                                 amount: amount,
                                 expiry: expiry,
+                                display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                                 address: address
                             });
                         }
