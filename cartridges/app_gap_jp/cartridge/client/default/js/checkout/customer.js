@@ -215,7 +215,9 @@ module.exports = {
                             </div>`;
                             $(".coupon-detail .sqrc-img").append($qrImage);
                         }
-                        $couponsContainer.find("[data-coupon-id=" + couponId + "]").data("scanned", true);
+                        if ($(".single-code-msg").length) {
+                            $couponsContainer.find("[data-coupon-id=" + couponId + "]").data("scanned", true);
+                        }
                         return;
                     } else {
                         var sqrcErrorText = `<div class="sqrc-error mt-2">
