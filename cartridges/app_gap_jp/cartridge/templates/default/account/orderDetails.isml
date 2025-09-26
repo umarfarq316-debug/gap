@@ -27,9 +27,9 @@
                         <isinclude template="account/order/orderProductDetails" />
                         <isif condition="${session.customer.authenticated}">
                             <isif condition="${pdict.order.showReturnCTA}">
-                                <isset name="orderReturnURL" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("orderReturnURL")}" scope="page" />
+                                <isset name="returnPortalUrl" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("returnPortalUrl")}" scope="page" />
                                 <div class="order-return">
-                                    <a href="${orderReturnURL}" class="btn btn-secondary  w-100" title="${Resource.msg('link.order.return.new','order',null)}" aria-label="${Resource.msg('link.order.return.new','order',null)}">
+                                    <a href="${returnPortalUrl}" class="btn btn-secondary  w-100" title="${Resource.msg('link.order.return.new','order',null)}" aria-label="${Resource.msg('link.order.return.new','order',null)}">
                                         <isprint value="${Resource.msg('link.order.return.new','order',null)}" encoding="on" />
                                     </a>
                                 </div>
