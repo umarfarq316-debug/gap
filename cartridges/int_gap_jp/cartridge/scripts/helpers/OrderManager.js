@@ -875,17 +875,15 @@ OrderManager.prototype = {
                             "/" + currentPaymentInstrument.creditCardExpirationYear;
                 
                         if (!empty(paymentGatewayResponse)) {
-                            var paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
-
                             paymentInfo.push({
-                                status: paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE,
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
                                 mode: Enums.PaymentMethod.mode,
                                 identifier_format: identifierformat,
-                                identifier_type: paymentAuthorization.card_type,
+                                identifier_type: paymentGatewayResponse.card_type,
                                 identifier: identifier,
                                 amount: amount,
                                 expiry: expiry,
-                                display_number: paymentAuthorization.last_four,
+                                display_number: paymentGatewayResponse.last_four,
                                 address: address
                             });
                         } else {
