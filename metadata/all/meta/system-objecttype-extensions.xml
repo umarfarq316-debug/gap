@@ -7035,6 +7035,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="orderReturnURL">
+                <display-name xml:lang="x-default">Order Return URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="salePriceDefault">
                 <display-name xml:lang="x-default">Default Sale Price Book ID's</display-name>
                 <description xml:lang="x-default">JSON mapping contains the default sale pricebook id for each brand</description>
@@ -7829,6 +7836,7 @@
                 <attribute attribute-id="gapIncMarketingFlagsConfig"/>
                 <attribute attribute-id="brandSpecificPreferences"/>
                 <attribute attribute-id="returnPortalUrl"/>
+                <attribute attribute-id="orderReturnURL"/>
                 <attribute attribute-id="storeLocatorRadius"/>
                 <attribute attribute-id="productSharingConfigs"/>
                 <attribute attribute-id="saveLaterListLength"/>
