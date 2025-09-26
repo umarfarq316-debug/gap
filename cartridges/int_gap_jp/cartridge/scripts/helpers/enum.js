@@ -96,5 +96,8 @@ module.exports = {
         messageType: "CReq",
         cres: "U",
         threeDSCompInd: "N"
+    },
+    PaymentMethod: {
+        mode: "APPLE_PAY"
     }
 };
