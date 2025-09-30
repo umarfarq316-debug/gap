@@ -54,7 +54,7 @@ MarigoldCoupon.prototype.init = function () {
         var applicableBrands = require("*/cartridge/scripts/helpers/brandCouponHelper").getApplicableBrands();
         var appliedCoupons = require("*/cartridge/scripts/helpers/brandCouponHelper").getAppliedCoupons();
         var availableStoreTypes = coupon.offer ? coupon.offer.subheading : [];
-        var storeTypeArray = availableStoreTypes.split(",").map(storeType => storeType.trim());
+        var hasStoreCoupon = availableStoreTypes.toLowerCase().split(",").some(storeType => (storeType.trim().includes("destination") || storeType.trim().includes("neighborhood") || storeType.trim().includes("outlet") || storeType.trim().includes("specialty") || storeType.trim().includes("factory")));
         var hasOnlineCoupon = availableStoreTypes.toLowerCase().split(",").some(storeType => storeType.trim().includes("online"));
         
         this.id = coupon.offer.integration_id;
@@ -68,8 +68,8 @@ MarigoldCoupon.prototype.init = function () {
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
 
         // Use eventIdCounts to determine multiCoupon
-        this.hybrid = hasOnlineCoupon && storeTypeArray.length > 1;
-        this.inStore = !hasOnlineCoupon && storeTypeArray.length > 0;
+        this.hybrid = hasOnlineCoupon && hasStoreCoupon;
+        this.inStore = !hasOnlineCoupon && hasStoreCoupon;
         this.online = hasOnlineCoupon && !this.hybrid;
         this.couponCode = coupon.coupon.barcode;
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
