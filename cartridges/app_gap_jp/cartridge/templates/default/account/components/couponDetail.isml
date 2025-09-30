@@ -35,9 +35,11 @@
                 </ul>
             </div>
             <isif condition="${!pdict.isCartPage && !reward.online && reward.active}">
-                <div class="single-code-msg mb-2">
-                    <isprint value="${Resource.msg("msg.coupon.single.hint", "account" , null)}" encoding="on" />
-                </div>
+                <isif condition="${!reward.multiCoupon}">
+                    <div class="single-code-msg mb-2">
+                        <isprint value="${Resource.msg("msg.coupon.single.hint", "account" , null)}" encoding="on" />
+                    </div>
+                </isif>
                 <div class="card-body w-100 d-flex flex-column align-items-center justify-content-center mb-2 sqrc-img">
                     <a href="${URLUtils.url("Account-RedeemInStoreCoupons", "rewardId", reward.offerResponseId)}" class="sqrc-link-btn btn btn-outline-primary w-100"
                         aria-label="${Resource.msg("label.button.qr.show","account",null)}"

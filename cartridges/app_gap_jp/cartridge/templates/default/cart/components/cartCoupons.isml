@@ -41,7 +41,7 @@
                                         <li class="coupon-info-item expiry-date">
                                             <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
                                         </li>
-                                        <isif condition="${reward.usesLeft > 1}">
+                                        <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
                                             <isprint value="${Resource.msgf('label.coupons.usesleft', 'account', null, reward.usesLeft)}" />
                                         </isif>
                                         <li class="coupon-info-item offer-details">
