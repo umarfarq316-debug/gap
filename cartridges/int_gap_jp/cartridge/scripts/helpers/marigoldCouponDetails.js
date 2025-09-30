@@ -25,7 +25,7 @@ MarigoldCouponDetails.prototype.init = function () {
         var appliedCoupons = applicableCouponBrands.getAppliedCoupons();
         var availableStoreTypes = coupon ? coupon.offer.subheading : [];
         var availableCouponCategories = coupon ? coupon.offer.categories : [];
-        var storeTypeArray = availableStoreTypes.split(",").map(storeType => storeType.trim());
+        var hasStoreCoupon = availableStoreTypes.toLowerCase().split(",").some(storeType => (storeType.trim().includes("destination") || storeType.trim().includes("neighborhood") || storeType.trim().includes("outlet") || storeType.trim().includes("specialty") || storeType.trim().includes("factory")));
         var hasOnlineCoupon = availableStoreTypes.toLowerCase()
             .split(",")
             .some(storeType => storeType.trim().includes("online"));    
@@ -38,8 +38,8 @@ MarigoldCouponDetails.prototype.init = function () {
         this.applicableOnCurrentBasket = applicableBrands.indexOf(this.brandID) != -1;
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
-        this.hybrid = hasOnlineCoupon && storeTypeArray.length > 1;
-        this.inStore = !hasOnlineCoupon && storeTypeArray.length > 0;
+        this.hybrid = hasOnlineCoupon && hasStoreCoupon;
+        this.inStore = !hasOnlineCoupon && hasStoreCoupon;
         this.online = hasOnlineCoupon && !this.hybrid;
         this.couponCode = coupon.coupon.barcode;
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
