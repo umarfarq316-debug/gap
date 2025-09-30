@@ -14548,7 +14548,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">快適なショッピングをお楽しみください。</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="account-create-success-msg-br">
@@ -14557,7 +14557,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">快適なショッピングをお楽しみください。</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="account-upgrade-failure-msg-gap">
