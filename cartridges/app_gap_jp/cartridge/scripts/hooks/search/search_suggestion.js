@@ -7,6 +7,8 @@ var URLUtils = require("dw/web/URLUtils");
 var ProductFactory = require("*/cartridge/scripts/factories/product");
 var SuggestModel = require("dw/suggest/SuggestModel");
 var CustomObjectMgr = require("dw/object/CustomObjectMgr");
+var ProductSuggestions = require("*/cartridge/models/search/suggestions/product");
+var preferences = require("*/cartridge/config/preferences.js");
 
 /**
  * Converts a dw.util.ArrayList to a native JavaScript array.
@@ -42,6 +44,8 @@ function buildIdMapping() {
  */
 function modifyGETResponse(doc) {
     try {
+        var suggestions;
+        var productSuggestions;
         var idMapping = buildIdMapping();
         
         if (doc && doc.categorySuggestions && doc.categorySuggestions.categories) {
@@ -49,7 +53,6 @@ function modifyGETResponse(doc) {
             var allowedCategories = ["5643", "5063", "84528", "84567", "6170"];
             var searchTerms = doc.query;
             var maxItems = 10;
-            var suggestions;
             suggestions = new SuggestModel();
             suggestions.setFilteredByFolder(false);
             suggestions.setSearchPhrase(searchTerms);
@@ -129,17 +132,24 @@ function modifyGETResponse(doc) {
         }
 
         if (doc && doc.productSuggestions && doc.productSuggestions.products) {
-            var productsArray = toArray(doc.productSuggestions.products);
+            var maxSuggestions = preferences.maxProductSuggestions;
+            suggestions = new SuggestModel();
+            suggestions.setFilteredByFolder(false);
+            suggestions.setSearchPhrase(searchTerms);
+            suggestions.setCategoryID("gap");
+            suggestions.setMaxSuggestions(maxSuggestions);
+            productSuggestions = new ProductSuggestions(suggestions, maxSuggestions);
+            var productsArray = productSuggestions.products;
             var products = productsArray.map(function (product) {
-                var prod = ProductFactory.get({pid:product.productId});
+                var prod = ProductFactory.get({pid:product.id});
                 if (prod && prod.brand !== "br") { 
                     return {
-                        currency: product.currency,
+                        currency: prod.price.sales.currency,
                         link: product.link,
-                        price: product.price,
-                        product_id: product.productId,
-                        product_name: product.productName,
-                        c_web_link_url: URLUtils.https("Product-Show", "pid", product.productId).toString(),
+                        price: prod.price.sales.value,
+                        product_id: product.id,
+                        c_product_name: prod.productName,
+                        c_web_link_url: URLUtils.https("Product-Show", "pid", product.id).toString(),
                         c_product_image: prod.images["hi-res"][0].url
                     };
                 } 
@@ -148,6 +158,11 @@ function modifyGETResponse(doc) {
                 return product !== null;
             });
             doc.productSuggestions.products = products;
+        }
+
+        if (doc && doc.customSuggestions && doc.customSuggestions.customSuggestions.length > 0 && doc.customSuggestions.suggestedPhrases.length > 0) { 
+            delete doc.customSuggestions.customSuggestions;
+            delete doc.customSuggestions.suggestedPhrases;
         }
 
         return new Status(Status.OK);
