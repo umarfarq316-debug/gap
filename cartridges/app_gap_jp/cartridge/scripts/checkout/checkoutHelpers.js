@@ -84,12 +84,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             "Authorize"
                         );
                     }
-
                     if (authorizationResult.error) {
                         Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                        authorizationResult.error = true;
-                        authorizationResult.rescode = result.rescode;
-                        authorizationResult.errorCode = result.errorCode;
                         break;
                     }
                 }
@@ -257,7 +253,7 @@ function createOrder(currentBasket) {
  * Attempts to submit the order to OMS
  * @param {dw.order.Order} order
  */
-function submitOrder(order) {
+function submitOrder(order, isOrderPlaceRetry) {
     var OMSPlaceOrderResult = {};
 
     // OMS API Call begins
@@ -268,7 +264,7 @@ function submitOrder(order) {
         if ((isExportSyntheticOrder && order.custom.isSyntheticOrder) || !order.custom.isSyntheticOrder) {
             var OMSOrder = new OrderManager(order);
             // creates new order in OMS
-            OMSPlaceOrderResult = OMSOrder.placeOrder();
+            OMSPlaceOrderResult = OMSOrder.placeOrder(isOrderPlaceRetry);
         }
 
     } catch (error) {
@@ -362,7 +358,7 @@ function placeOrder(order, fraudDetectionStatus) {
         }
 
         // submit order to Order Management System
-        result = submitOrder(order);
+        result = submitOrder(order, false);
     }
 
     return result;

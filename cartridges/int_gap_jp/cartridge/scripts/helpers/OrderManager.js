@@ -26,7 +26,8 @@ var formatUtil = require("*/cartridge/scripts/util/formatting");
 var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
-
+var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
+var Enums = require("*/cartridge/scripts/helpers/enum");
 /**
  * @function getAuthValidationCode
  *
@@ -51,8 +52,6 @@ function getAuthValidationCode(transactionDetails) {
  * @returns {OrderManager}
  */
 function OrderManager(order) {
-    var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
-    var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var brandCodeMap = preferences.getValue("brandCodeMap");
@@ -79,6 +78,7 @@ function OrderManager(order) {
 
     this.apiAttributes = Object.assign(PaymentAPIAttributes, PaymentAPIConstants);
     this.orderAttrs = Enums.Order;
+    this.Brand = Enums.Brand;
     this.pricingAttr = Enums.Pricing;
     this.promotionsAttr = Enums.Promotions;
     this.paymentStatus = Enums.PaymentStatus;
@@ -104,28 +104,30 @@ OrderManager.prototype = {
      * This method creates the new order data in OMS by calling the OMS service
      * @returns {Object}
      */
-    placeOrder: function () {
+    placeOrder: function (isOrderPlaceRetry) {
         try {
+            var customerDetails = this.getCustomerDetails();
+
+            if (customerDetails && customerDetails.error === true) {
+                var errorMessage = "Order export failed due to missing required customer fields: " + (customerDetails.missingFields || []).join(", ");
+                this.logger.error(errorMessage);
+
+                return {
+                    error: {
+                        name: "OrderValidationError",
+                        message: errorMessage,
+                        missingFields: customerDetails.missingFields || [],
+                        toString: function () {
+                            return this.name + ": " + this.message;
+                        }
+                    }
+                };
+            }
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
-
-            // Validate first name and last name in shipping address
-            if (!orderData.shippingAddress || !orderData.shippingAddress.firstName || !orderData.shippingAddress.lastName) {
-                return {
-                    error: "firstname and lastname are required in the shipping address",
-                };
-            }
-            // Validate first name and last name in billing address
-            if (!orderData.billingAddress ||!orderData.billingAddress.firstName || !orderData.billingAddress.lastName) {
-                return {
-                    error: "firstname and lastname are required in the billing address",
-                };
-            }
-
-            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
+            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
-
             return {
                 error: error
             };
@@ -139,74 +141,121 @@ OrderManager.prototype = {
      * @returns {Object} orderData
      */
     createOrderData: function () {
-        var orderData = {};
+        var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
+        var paymentInstrument = this.dwOrder.paymentInstruments[0];
+        var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
+        var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
+        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
 
-        orderData.orderHeader = this.getOrderHeader();
-        var customerID;
-        // here the below code is not valid always for Apple Pay
-        if (this.dwOrder.custom.applePayOrder === "yes") {
-            customerID = this.dwOrder.custom.externalCustomerID;
-        } else {
-            customerID = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
-        }
-        if (null === customerID || !customerID) {
-            customerID = this.getGuestCustomerId();
-        }
-        orderData.customer = {
-            externalCustomerId: customerID,
+        return {
+            order_number: this.dwOrder.getOrderNo(),
+            order_date: this.formatDate(orderDateCal),
+            created_date: this.formatDate(orderDateCal),
+            order_type: this.orderAttrs.ORDER_TYPE_SALES,
+            order_subtype: this.orderAttrs.ORDER_PURPOSE,
+            locale: this.dwOrder.getCustomerLocaleID(),
+            country: this.getCountryCode(),
+            currency: this.apiAttributes.CURRENCY,
+            fraud_verification_status: this.getFraudStatus(),
+            client: this.orderAttrs.CLIENT,
+            customer_details: this.getCustomerDetails(),
+            point_of_sale: this.getPointOfSale(),
+            line_items: this.getProductLines(),
+            fulfillment_preferences: this.getShipmentPreference(),
+            additional_charges: [],
+            payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : null,
+            tags: ["ORDER_PURPOSE_REGULAR"]
         };
-        orderData.customerTracking = {
-            webSessionId: session.getSessionID()
-        };
-        orderData.promotions = this.getHeaderPromotions();
-        orderData.lines = this.getProductLines();
-        orderData.headerPriceInfo = this.getHeaderPriceInfo();
-        orderData.shipmentPreference = this.getShipmentPreference();
-        orderData.shippingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwShippingAddress, this.customerEmail, "email", session.custom.shippingAddressPrefecture, null, this.dwOrder.custom.applePayOrder);
-        orderData.billingAddress = paymentRequestDataHelper.copyAddressToObject(this.dwBillingAddress, this.customerEmail, "email", session.custom.billingAddressPrefecture, this.dwShippingAddress.phone, this.dwOrder.custom.applePayOrder);
-        orderData.payment = this.getPaymentInfo();
-
-        return orderData;
-
     },
 
-    /**
-     * @method getOrderHeader
-     *
-     * @description This method creates an object with standard order header information.
-     * @returns {Object} header
-     */
-    getOrderHeader: function () {
-        var header = {};
-        var orderDateCal = new Calendar(this.dwOrder.getCreationDate());
+
+    getOrderCalendar: function (creationDate) {
+        var orderDateCal = new Calendar(creationDate);
         orderDateCal.setTimeZone(Site.timezone);
+        return orderDateCal;
+    },
 
-        try {
-            header.orderNumber = this.dwOrder.getOrderNo();
-            header.orderType = this.orderAttrs.ORDER_TYPE_SALES;
-            header.orderDate = StringUtils.formatCalendar(orderDateCal, "yyyy-MM-dd'T'HH:mm:ssZ");
-            header.marketCode = this.apiAttributes.marketCode;
-            header.brandCode = this.dwOrder.custom.brandCode || this.defaultBrandCode;
-            header.channelCode = this.apiAttributes.CHANNEL;
-            header.orderInvoiceCurrencyCode = this.apiAttributes.CURRENCY;
-            header.countryCode = Site.getCustomPreferenceValue("countryCode").value;
-            header.localeCode = this.dwOrder.getCustomerLocaleID();
-            header.originatingClientApplication = this.orderAttrs.ORIGINATING_CLIENT_APP;
-            header.guestCheckout = session.privacy.isGuestCheckout || false;
-            header.taxApplied = true;
-            header.orderPurpose = this.orderAttrs.ORDER_PURPOSE;
-            header.vatInclusivePrices = true;
-            header.lineOfBusiness = this.orderAttrs.LINE_OF_BUSINESS;
-            header.originatingDeviceInteraction = this.orderAttrs.ORIGINATING_DEVICE_INTERACTION;
-            header.enteredBy = this.orderAttrs.ORIGINATING_CLIENT_APP;
-            header.fraudValidationStatus = this.dwPaymentInstruments[0] && this.dwPaymentInstruments[0].paymentTransaction && "custom" in this.dwPaymentInstruments[0].paymentTransaction && "fraudValidationCode" in this.dwPaymentInstruments[0].paymentTransaction.custom
-                ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
+    formatDate: function (calendar) {
+        return StringUtils.formatCalendar(calendar, "yyyy-MM-dd'T'HH:mm:ssZ");
+    },
 
-        } catch (error) {
-            this.logger.error(error);
+    getCountryCode: function () {
+        return Site.getCustomPreferenceValue("countryCode").value;
+    },
+
+    getFraudStatus: function () {
+        return this.dwPaymentInstruments[0] ? this.dwPaymentInstruments[0].paymentTransaction.custom.fraudValidationCode : this.fraudValidation.NotValidated;
+    },
+
+
+    getCustomerDetails: function () {
+        var customer = this.dwOrder.customer;
+        var profile = customer.profile;
+
+        var customer_id;
+        // here the below code is not valid always for Apple Pay//
+        if (this.dwOrder.custom.applePayOrder === "yes") {
+            customer_id = this.dwOrder.custom.externalCustomerID;
+        } else {
+            customer_id = paymentRequestDataHelper.getExternalCustomerID(this.dwOrder.customer, this.dwOrder);
+        }
+        if (null === customer_id || !customer_id) {
+            customer_id = this.getGuestCustomerId();
+        }
+        var first_name = profile ? profile.firstName: (this.dwOrder.billingAddress && this.dwOrder.billingAddress.firstName) ? this.dwOrder.billingAddress.firstName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.firstName : '');
+
+        var last_name = profile ? profile.lastName : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.lastName) ? this.dwOrder.billingAddress.lastName
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.lastName : '');
+       
+        var email = profile ? profile.email : this.customerEmail;
+
+        var missingFields = [];
+        if (!customer_id) missingFields.push("customer_id");
+        this.logger.error("Before validation: first_name=[" + first_name + "]");
+        if (!first_name || !first_name.trim()) missingFields.push("first_name");
+        if (!last_name || !last_name.trim()) missingFields.push("last_name");
+        if (!email || !email.trim()) missingFields.push("email");
+
+        if (missingFields.length > 0) {
+            this.logger.error("Missing required customer fields: " + missingFields.join(", "));
+            return {
+                error: true,
+                missingFields: missingFields
+            };
         }
 
-        return header;
+        return {
+            customer_id: customer_id,
+            customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
+            first_name: first_name,
+            last_name: last_name,
+            business_name: this.orderAttrs.LINE_OF_BUSINESS,
+            email: email,
+            phone_number: profile ? profile.phoneHome : ""
+        };
+    },
+
+    getPointOfSale: function () {
+        return {
+            seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
+            channel: this.apiAttributes.CHANNEL,
+            order_source: {
+                checkout_provider: this.Brand.NAMESPACE.GAP,
+                location_id: this.orderAttrs.LOCATION_ID
+            },
+            device: {
+                interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION
+            },
+            ip_address: request.getHttpRemoteAddress(),
+            additional_attributes: [
+                {
+                    "name": this.orderAttrs.LINE_OF_BUSINESS_NAME,
+                    "value": this.orderAttrs.LINE_OF_BUSINESS,
+                }
+            ],
+        };
     },
 
     /**
@@ -218,32 +267,61 @@ OrderManager.prototype = {
      */
     getProductLines: function () {
         var productLines = [];
-        var lineNumber = 1; //initial value
+        var defaultShipment = this.dwOrder.getDefaultShipment();
+        var line_number = 1; //initial value
 
         for (var pli of this.dwAllProductLines) {
             var proratedLineCharges = this.getProratedLineCharges(pli);
             var proratedTaxLines = [];
-            if ("proratedTaxLines" in pli.custom && !empty(pli.custom.proratedTaxLines)) {
-                proratedTaxLines = JSONHelper.parse(pli.custom.proratedTaxLines);
-            }
-
-            var quantities = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
-
-            for (var i = 0; i < quantities; i++) {
+            var quantity = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
+            for (var i = 0; i < quantity; i++) {
                 var productLine = {};
-                var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
-                productLine.lineNumber = lineNumber;
-                productLine.orderedQuantity = 1;
-                productLine.intentionalBackorder = false; // true for backorder. Setting it to default for OMS API
-                productLine.eligibleReturnLocationCode = preferences.getValue("eligibleReturnLocationCode") || "";
-                productLine.parentLine = false;
+                if ("proratedTaxLines" in pli.custom && !empty(pli.custom.proratedTaxLines)) {
+                    proratedTaxLines = JSONHelper.parse(pli.custom.proratedTaxLines);
+                }
 
+                var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
+                productLine.line_number = line_number;
+                productLine.quantity = 1;
+                productLine.fulfillment_preference_id = defaultShipment.UUID; 
+                productLine.gift_preference_id = null;
+                productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
 
-                productLine.linePriceInfo = this.getLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i]);
-
+                productLine.line_order_type =this.orderAttrs.ORDER_PURPOSE;
+                var discountPromos = this.getPromotions();
+                var pricingInfo = this.getLinePriceInfo(pli, proratedLineCharge, proratedTaxLines[i], discountPromos);
+                var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
+                var currencyCode = this.dwOrder.getCurrencyCode();
+                var tax_Line = proratedTaxLines[i];
+                
+                if (tax_Line) {
+                    unitTax = tax_Line.unitTax;
+                    uniTaxBasis = tax_Line.unitTaxable;
+                    taxAmount = new Money(unitTax, currencyCode);
+                    taxBasisAmount = new Money(uniTaxBasis, currencyCode);
+                } else {
+                    unitTax = proratedLineCharge.tax;
+                    uniTaxBasis = Math.floor(pli.getTaxBasis().decimalValue.multiply(100) / pli.quantityValue) / 100;
+                    taxAmount = new Money(unitTax, currencyCode);
+                    taxBasisAmount = new Money(uniTaxBasis, currencyCode).subtract(taxAmount);
+                }
+                           
+                productLine.line_price_breakdown = {
+                    pricing: pricingInfo,
+                    category: this.pricingAttr.CHARGE_CATEGORY_PRICE,
+                    name: this.pricingAttr.CHARGE_CATEGORY_PRICE,
+                    reason: this.pricingAttr.PRICE_BREAKDOWN_REASON ,
+                    taxes: [{
+                        name: this.pricingAttr.TAX_TYPE_VAT,
+                        percentage: pli.getTaxRate(),
+                        unit_tax_amount: formatUtil.formatMoneyValue(taxAmount),  // Ensure it's a number
+                        unit_taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                    }],
+                    discounts: proratedLineCharge.lineCharges
+                };
                 productLines.push(productLine);
-                lineNumber++;
+                line_number++;
             }
         }
 
@@ -264,6 +342,12 @@ OrderManager.prototype = {
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
             var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
             var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
+            var brandMap = {
+                "GP": "GAP",
+                "BR": "BANANA_REPUBLIC"
+            };
+
+            brandCode = brandMap[brandCode] || brandCode;
 
             // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
             var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
@@ -272,29 +356,43 @@ OrderManager.prototype = {
 
             var itemDesc = sizeValue + " " + size2Value;
 
+            var colorDesc = (colorValue || "");
+            var ItemIsOrderableInd = lineProduct.availabilityModel.isOrderable(); //needed lineProduct.orderAble ?
             return {
-                description: lineDesc,
-                brandCode: brandCode,
-                itemType: object.getAttributeValue(lineProduct, "gapIncItemType") || this.orderAttrs.ITEM_TYPE_MERCH,
-                itemSizeCode: object.getAttributeValue(lineProduct, "gapIncItemSizeCode") || "0",
-                itemStyleNumber: lineStyleNumber,
-                itemSkuNumber: pli.getProductID(),
-                taxCode: pli.getTaxClassID(),
-                itemGiftWrappable: object.getAttributeValue(lineProduct, "gapIncItemGiftWrappable") || false,
-                itemIsHazmat: object.getAttributeValue(lineProduct, "gapIncItemIsHazmat") || false,
-                shippingChargeApplicable: true,
-                upcCode: lineProduct.getUPC(),
-                itemColorDescription: {
-                    ja_JP: (colorValue).substring(0, 100)
-                },
-                itemDescription: {
-                    ja_JP: lineProduct.name
-                },
-                itemSizeDescription: {
-                    ja_JP: itemDesc.substring(0, 100)
-                }
+                style: lineStyleNumber,
+                sku: pli.getProductID(),
+                sku_brand: brandCode,
+                type:this.orderAttrs.ITEM_TYPE_MERCH,
+                ItemGiftWrapInd: object.getAttributeValue(lineProduct, "gapIncItemGiftWrappable") || false,
+                ShipChrgApplInd: true,
+                ItemIsOrderableInd: ItemIsOrderableInd,
+                descriptions: [
+                    {
+                        locale: "ja_JP" || this.dwOrder.getCustomerLocaleID(),
+                        description: !empty(lineDesc) ? lineDesc : lineProduct.name
+                    }
+                ],
+                color_descriptions: [
+                    {
+                        locale: this.dwOrder.getCustomerLocaleID(),
+                        description: colorDesc
+                    }
+                ],
+                size_descriptions: [
+                    {
+                        locale: this.dwOrder.getCustomerLocaleID(),
+                        description: itemDesc 
+                    }
+                ],
+                style_descriptions: [
+                    {
+                        locale: this.dwOrder.getCustomerLocaleID(),
+                        description: lineProduct.name
+                    }
+                ],
+                tax_code: pli.getTaxClassID(),
+                tags: []   
             };
-
         } catch (error) {
             this.logger.error(error);
 
@@ -309,7 +407,7 @@ OrderManager.prototype = {
      * @param {dw.order.ProductLineItem} pli
      * @returns {Object}
      */
-    getLinePriceInfo: function (pli, proratedLineCharge, taxLine) {
+    getLinePriceInfo: function (pli, proratedLineCharge, taxLine, discounts) {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
 
@@ -343,7 +441,12 @@ OrderManager.prototype = {
                     break;
             }
 
-            var currentPriceValue = proratedLineCharge.currentPrice;
+            var currentPriceValue;
+            if (discounts && discounts[0] && discounts[0].amount_per_unit) {
+                currentPriceValue = unitSalePrice.value - discounts[0].amount_per_unit;
+            } else {
+                currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
+            }
             var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
 
@@ -360,28 +463,71 @@ OrderManager.prototype = {
             }
 
             return {
-                currentPrice: formatUtil.formatMoneyValue(currentPrice),
-                retailPrice: unitSalePrice ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
-                currentPriceType: priceType,
-                lineCharge: proratedLineCharge.lineCharges,
-                lineTax: [{
-                    chargeCategory: this.pricingAttr.CHARGE_CATEGORY_PRICE,
-                    chargeName: this.pricingAttr.CHARGE_CATEGORY_PRICE,
-                    taxName: this.pricingAttr.TAX_TYPE_VAT,
-                    taxPercentage: (pli.getTaxRate() * 100),
-                    unitTaxAmount: formatUtil.formatMoneyValue(taxAmount),
-                    unitTaxableAmount: formatUtil.formatMoneyValue(taxBasisAmount),
-                    unitTaxAmountInLocalCurrency: formatUtil.formatMoneyValue(taxAmount),
-                    localCurrencyCode: currencyCode.toString(),
-                    localCurrencyConversionRate: 1
-                }]
+                current_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
+                list_price: unitSalePrice.value > 0 ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
+                retail_price:  parseFloat(formatUtil.formatMoneyValue(unitStandardPrice)),
+                type: priceType
             };
-
         } catch (error) {
             this.logger.error(error);
 
             return {};
         }
+    },
+
+
+    getTransactions: function () {
+        var transactions = [];
+        const AUTHORIZED = "AUTHORIZED";
+        try {
+            var ccPaymentInstruments;
+            var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
+            if (applePayPaymentInst.length > 0) {
+                ccPaymentInstruments = applePayPaymentInst.toArray();
+            } else {
+                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+            }
+    
+            for (var currentPaymentInstrument of ccPaymentInstruments) {
+                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                var ccAuthResponse = paymentTransaction.custom.ccAuthResponse;
+    
+                // Parse the custom authorization response
+                var paymentGatewayResponse = !empty(ccAuthResponse) ? JSONHelper.parse(ccAuthResponse) : null;
+    
+                if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
+                    var paymentAuthorization;
+                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
+                    }
+
+                    paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
+
+                    var transactionGuid = paymentAuthorization.payment_transaction_guid;
+                    var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
+                    var mode= paymentAuthorization.payment_mode;
+                     
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+    
+                    if (!empty(transactionGuid)) {
+                        transactions.push({
+                            id: transactionGuid,
+                            status: paymentStatus,
+                            mode:mode,
+                            address:address
+                        });
+                    } else {
+                        return [];
+                    }
+                }
+            }
+        } catch (error) {
+            this.logger.error("Error fetching transactions: " + error.toString());
+            return [];
+        }
+        return transactions;
     },
 
     /**
@@ -488,16 +634,17 @@ OrderManager.prototype = {
                 }
 
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
-                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID : promotionID;
 
-                lineCharge.chargeCategory = chargeCategory;
-                lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
-                lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                lineCharge.chargeDesc = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
+                lineCharge.category = chargeCategory;
+                lineCharge.code = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.id = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
+                lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
                     ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
-                lineCharge.awardId = awardId;
-                lineCharge.chargePerUnit = Math.abs(lineChargePerUnit.value);
-                lineCharge.discountType = discountType;
+                lineCharge.award_id = awardId;
+                lineCharge.amount = Math.abs(lineChargePerUnit.value);
+                lineCharge.amount_per_unit = Math.abs(lineChargePerUnit.value);
+                lineCharge.type = discountType;
 
                 unitProratedPrice.lineCharges.push(lineCharge);
             }
@@ -508,68 +655,14 @@ OrderManager.prototype = {
         return proratedLineCharges;
     },
 
-    /**
-     * @method getHeaderPriceInfo
-     *
-     * @description This method gets the shipping charge and and tax for the order
-     * @returns {Object}
-     */
-    getHeaderPriceInfo: function () {
-        var headerPrice = {};
-        var headerTaxes = [];
-        var thisObj = this;
-
-        try {
-            var apiOrder = this.dwOrder;
-
-            // Shipping Charge
-            headerPrice.headerCharges = [{
-                chargeAmount: formatUtil.formatMoneyValue(apiOrder.getAdjustedShippingTotalGrossPrice()),
-                chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-                chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE
-            }];
-
-            // Shipping Line taxes
-            for (var shipment of this.dwShipments) {
-                var shippingLineItems = shipment.getShippingLineItems().toArray();
-
-                for (var shippingLineItem of shippingLineItems) {
-                    var taxableAmount = new Money(0, apiOrder.currencyCode);
-                    var taxAmount = new Money(0, apiOrder.currencyCode);
-                    var grossPrice = shippingLineItem.adjustedGrossPrice;
-
-                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
-                        taxableAmount = shippingLineItem.adjustedNetPrice;
-                        taxAmount = shippingLineItem.tax;
-                    }
-
-                    headerTaxes.push({
-                        chargeCategory: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-                        chargeName: thisObj.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-                        taxName: thisObj.pricingAttr.TAX_TYPE_VAT,
-                        taxAmount: formatUtil.formatMoneyValue(taxAmount),
-                        taxPercentage: 0.00,
-                        taxableAmount: formatUtil.formatMoneyValue(taxableAmount)
-                    });
-                }
-            }
-
-            headerPrice.headerTaxes = headerTaxes;
-
-        } catch (error) {
-            this.logger.error(error);
-        }
-
-        return headerPrice;
-    },
 
     /**
-     * @method getHeaderPromotions
+     * @method getPromotions
      *
      * @description Returns all the promotions(including line item promotions) applied to the order
      * @returns {Array}
      */
-    getHeaderPromotions() {
+    getPromotions() {
         var promotionMap = new HashMap();
         var headerPromotions = [];
         try {
@@ -577,24 +670,12 @@ OrderManager.prototype = {
             var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
             var shippingPriceAdjustments = this.dwOrder.getAllShippingPriceAdjustments().toArray();
 
-            // order level promotions
-            for (var orderPriceAdjust of orderPriceAdjustments) {
-                this.getPromotionData(orderPriceAdjust, promotionMap);
-            }
 
             // shipping level promotions
             for (var shippingPriceAdjust of shippingPriceAdjustments) {
                 this.getPromotionData(shippingPriceAdjust, promotionMap);
             }
 
-            // product level promotions
-            for (var lineItem of this.dwAllProductLines) {
-                var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
-
-                for (var linePriceAdjust of lineItemPriceAdjustments) {
-                    this.getPromotionData(linePriceAdjust, promotionMap);
-                }
-            }
 
             var promotionList = promotionMap.values();
 
@@ -620,17 +701,31 @@ OrderManager.prototype = {
         try {
             var promoID = priceAdjustment.promotionID;
             var promotion = priceAdjustment.getPromotion();
+            var promotionID = priceAdjustment.getPromotionID() || "";
 
             // checks if the promotion already in the map, if so then increment award amount
             if (promotionMap.containsKey(promoID)) {
                 var promo = promotionMap.get(promoID);
                 var currencyCode = this.dwOrder.getCurrencyCode();
-                var currentTotal = new Money(promo.awards[0].awardAmount, currencyCode);
+                var currentTotal = new Money(promo.amount, currencyCode);
                 var paPrice = new Money(Math.abs(priceAdjustment.price.value), currencyCode);
                 var newTotal = currentTotal.add(paPrice);
-                promo.awards[0].awardAmount = Math.abs(newTotal.value);
+                promo.amount = Math.abs(newTotal.value);
 
             } else {
+                for (var pli of this.dwAllProductLines) {
+                    var proratedLineCharges = this.getProratedLineCharges(pli);
+                }
+                var amount_perunit;
+                var chargeCategory = "";
+                if (promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
+                    amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
+                } else {
+                    amount_perunit = Math.abs(priceAdjustment.getPriceValue());
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
+                }
+        
                 var awardType = "";
 
                 if (priceAdjustment.appliedDiscount) {
@@ -640,11 +735,11 @@ OrderManager.prototype = {
                         case Discount.TYPE_PERCENTAGE:
                         case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
                         case Discount.TYPE_FREE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PERCENT_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
                             break;
                         case Discount.TYPE_AMOUNT:
                         case Discount.TYPE_TOTAL_FIXED_PRICE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLAR_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
                             break;
                         case Discount.TYPE_FIXED_PRICE:
                         case Discount.TYPE_PRICEBOOK_PRICE:
@@ -662,31 +757,25 @@ OrderManager.prototype = {
                 }
 
                 var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
+                var awardId = !empty(promotion) && "awardID" in promotion.custom
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
 
                 // Awards/Discounts applied
-                var awards = [{
-                    awardId :  !empty(promotion) && "awardID" in promotion.custom
-                                && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promoID,
-                    awardType : awardType,
-                    awardDescription : callOutMessage ? callOutMessage.toString() : "",
-                    awardAmount : Math.abs(priceAdjustment.getPriceValue()),
-                    awardApplied: priceAdjustment.getAppliedDiscount() != null
-                }];
-
-                var promos = {};
-
-                promos.promotionDescription = callOutMessage ? callOutMessage.toString() : "";
-                promos.promotionApplied = true;
-                promos.promotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
-                promos.awards = awards;
-
-                // Applied coupons
-                if (priceAdjustment.isBasedOnCoupon()) {
-                    var couponCode = priceAdjustment.couponLineItem.couponCode;
-                    promos.promotionCode = couponCode.length > 19 ? couponCode.substring(0, 19) : couponCode;
-                }
+                var promos = {
+                    award_id: promotion && promotion.custom && promotion.custom.awardID 
+                        ? promotion.custom.awardID
+                        : promoID,
+                    id: awardId.length > 9 ? awardId.substring(0, 9) : awardId,
+                    code: promoID,
+                    category: chargeCategory,
+                    type: awardType,
+                    description: callOutMessage ? callOutMessage.toString() : "",
+                    amount : Math.abs(priceAdjustment.getPriceValue()),
+                    amount_per_unit: amount_perunit,
+                };
 
                 promotionMap.put(promoID, promos);
+                return promos;
             }
 
         } catch (error) {
@@ -702,15 +791,55 @@ OrderManager.prototype = {
      */
     getShipmentPreference: function () {
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
-        var shipmentSettings = JSONHelper.parse(shipmentPreferences);
+        var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
+        var shipmentPreferencesData = [];
 
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
-        var shippingMethodName = this.apiAttributes.shippingMethod;
+        var shipmentSetting = shipmentSettings[shippingMethodID] || {};
+        var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
+        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
+        var method = shipmentSetting ? shipmentSetting.method : "";
+        var type = shipmentSetting ? shipmentSetting.type : "";
+        var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
+        var within_cutoff = shipmentSetting ? shipmentSetting.withinCutoff: "";
+        var currentDate = new Date();
+        var maxDeliverDate = new Date(currentDate);
+        var minDeliverDate = new Date(currentDate);
+        maxDeliverDate.setDate(currentDate.getDate() + 15);
+        minDeliverDate.setDate(currentDate.getDate() + 2);  
+        var formattedMaxDeliverDate = maxDeliverDate.toISOString();
+        var formattedMinDeliverDate = minDeliverDate.toISOString();
+        var discountPromos = this.getPromotions();
 
-        return Object.assign(shipmentSettings[shippingMethodID], {
-            shipMethod: defaultShipment.shippingMethod ? defaultShipment.shippingMethod.displayName : shippingMethodName
-        });
+        var shipInfo = {
+            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
+        };
+
+        var priceBreakdown = [{
+            name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+            category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+            amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
+            taxes: this.getTaxesInfo(),
+            discounts:  discountPromos
+        }];
+
+        var shipData = {
+            id: defaultShipment.UUID,
+            type: type,
+            business_day: inBusinessDays,
+            max_deliver_date: formattedMaxDeliverDate,
+            min_deliver_date: formattedMinDeliverDate,
+            max_days_to_deliver: maxDaysToDeliver,
+            method: method,
+            min_days_to_deliver: MinDaysToDeliver,
+            within_cutoff: within_cutoff,
+            ship_info: shipInfo,
+            price_breakdown: priceBreakdown
+        };
+
+        shipmentPreferencesData.push(shipData);
+        return shipmentPreferencesData;
     },
 
     /**
@@ -720,114 +849,141 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getPaymentInfo: function () {
-        var paymentInfo = {}, creditcards = [], transactions = [];
-
+        var paymentInfo = [];
         try {
-            // CC Payment Instrument
-            // var BasketMgr = require('dw/order/BasketMgr');
-            // var currentBasket = BasketMgr.createBasketFromOrder(this.dwOrder);
-            // var orderrr = this.dwOrder;
-            var ccPaymentInstruments;
-            var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY);
-            if (this.dwOrder.custom.applePayOrder === "yes" && applePayPaymentInst.length > 0) {
-                ccPaymentInstruments = applePayPaymentInst.toArray();
-            } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
-            }
-
-            for (var currentPaymentInstrument of ccPaymentInstruments) {
-                var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
-
-                // If Auth call throws error or in case of timeout, send basic details for reauthorization
-                if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
-                    if (this.dwOrder.custom.applePayOrder !== "yes") {
-                        var failedAuthCard = {
-                            cardIdentifier: currentPaymentInstrument.creditCardToken,
-                            cardIdentifierFormat: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
-                            cardHolderName: currentPaymentInstrument.creditCardHolder,
-                            expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                            expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                            cardType: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                            paymentStatus: this.paymentStatus.SOFTDECLINE,
-                            creditCardAuthorization:  [
-                                {
-                                    "requestedAmount": paymentTransaction.amount.value
-                                }
-                            ]
-                        };
-                        creditcards.push(failedAuthCard);
-                        paymentInfo.creditCards = creditcards;
-                    }
-                } else {
-                    var authHeader = paymentGatewayResponse.auth_response;
-                    var paymentAuthorization;
-                    if (this.dwOrder.custom.applePayOrder === "yes") {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
-                    } else {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay ? paymentGatewayResponse.auth_response.authorizations.apple_pay : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                    }
-                    var paymentStatus = !empty(authHeader.result) && authHeader.result == this.paymentStatus.SOFTDECLINE
-                        ? this.paymentStatus[authHeader.result] : (paymentAuthorization.status || this.paymentStatus.ERROR);
-                    var transactionGuid = paymentAuthorization.payment_transaction_guid;
-                    var Transaction;
-                    if (this.dwOrder.custom.applePayOrder === "yes") {
-                        Transaction = {
-                            id : transactionGuid,
-                            status : paymentAuthorization.details.response_code
-                        };
-                        transactions.push(Transaction);
-                        paymentInfo.transactions = transactions;
-                    } else {
-                        if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
-                            Transaction = {
-                                id : transactionGuid,
-                                status : paymentAuthorization.details.response_code
-                            };
-                            transactions.push(Transaction);
-                            paymentInfo.transactions = transactions;
-                        } else {
-                            var requestedAmount = paymentTransaction.amount.value;
-                            // payment card/payment instrument details
-                            var creditcard = {
-                                cardIdentifier: paymentAuthorization.payment_identifier,
-                                cardIdentifierFormat: paymentAuthorization.payment_identifier_format,
-                                cardHolderName: currentPaymentInstrument.creditCardHolder,
-                                expiryMonth: StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00"),
-                                expiryYear: currentPaymentInstrument.creditCardExpirationYear,
-                                cardType: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                                displayCode: currentPaymentInstrument.creditCardNumberLastDigits,
-                                paymentStatus: (this.paymentStatus[paymentStatus] || this.paymentStatus.DECLINED),
-                                creditCardAuthorization: this.getCreditCardAuthorization(paymentAuthorization, requestedAmount)
-                            };
-        
-                            creditcards.push(creditcard);
-        
-                            if (!empty(transactionGuid)) {
-                                var transaction = {};
-                                transaction.id = transactionGuid;
-                                transaction.status = paymentStatus;
-        
-                                transactions.push(transaction);
-                            }
-                            paymentInfo.creditCards = creditcards;
+            if (this.dwOrder.custom.applePayOrder === "yes") {
+                // Handle Apple Pay Instruments
+                var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
+                if (applePayPaymentInst.length > 0) {
+                    for (var currentPaymentInstrument of applePayPaymentInst) {
+                        var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                        var paymentGatewayResponse = paymentTransaction.custom && "ccAuthResponse" in paymentTransaction.custom ? JSONHelper.parse(paymentTransaction.custom.ccAuthResponse) : null;
+                            paymentGatewayResponse= paymentGatewayResponse && "auth_response" in paymentGatewayResponse && "authorizations" in paymentGatewayResponse.auth_response && 
+                                "apple_pay" in paymentGatewayResponse.auth_response.authorizations  ? paymentGatewayResponse.auth_response.authorizations.apple_pay || null: null;
+                        
+                        var applePayExpiryDate, applePayData;
+                        if (!empty(this.dwOrder.custom.customPaymentData)) {
+                            var decodedJson = StringUtils.decodeBase64(this.dwOrder.custom.customPaymentData);
+                            applePayData = JSON.parse(decodedJson);
+                            applePayExpiryDate = StringUtils.formatNumber(applePayData.expiry_month, "00") + "/" + applePayData.expiry_year;
+                        }
+                        var identifierformat = applePayData.identifier_format ? applePayData.identifier_format : require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT;
+                        var identifier = applePayData.identifier ? applePayData.identifier : "";
+                        var amount = applePayData.amount ? applePayData.amount : this.dwOrder.merchandizeTotalGrossPrice.value;
+                        var expiry = applePayExpiryDate ? applePayExpiryDate : StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
+                            "/" + currentPaymentInstrument.creditCardExpirationYear;
                 
-                            // paymemnt transactions info
-                            if (transactions.length > 0) {
-                                paymentInfo.transactions = transactions;
-                            }
+                        if (!empty(paymentGatewayResponse)) {
+                            paymentInfo.push({
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
+                                mode: Enums.PaymentMethod.mode,
+                                identifier_format: identifierformat,
+                                identifier_type: paymentGatewayResponse.card_type,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
+                                display_number: paymentGatewayResponse.last_four,
+                                address: address
+                            });
+                        } else {
+                            // In case of timeout or missing response, return minimal Apple Pay info
+                            paymentInfo.push({
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
+                                mode: Enums.PaymentMethod.mode,
+                                identifier_format: identifierformat,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
+                                display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                                address: address
+                            });
                         }
                     }
                 }
+            } else {
+                // Handle Credit Card Instruments
+                var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                for (var currentPaymentInstrument of ccPaymentInstruments) {
+                    var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
+    
+                    var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
+                    paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
+                    var payment_status = paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE;
+                    payment_status == Enums.PaymentStatus.SOFTDECLINE ? Enums.PlaceOrderStatus.SOFTDECLINE : payment_status;
+                    var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
+                    var expiryDate =
+                        StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
+                        "/" +
+                        currentPaymentInstrument.creditCardExpirationYear;
+    
+                    // If Auth call throws error or in case of timeout, send basic details for reauthorization
+                    if (empty(paymentGatewayResponse) || empty(paymentGatewayResponse.auth_response.authorizations)) {
+                        paymentInfo.push({
+                            status: payment_status,
+                            identifier: currentPaymentInstrument.creditCardToken,
+                            identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
+                            expiry: expiryDate,
+                            identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                            mode: mode,
+                            address: address
+                        });
+                    } else {
+                        paymentInfo.push({
+                            status: payment_status,
+                            mode: mode,
+                            identifier: paymentAuthorization.payment_identifier,
+                            identifier_format: paymentAuthorization.payment_identifier_format,
+                            identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
+                            expiry: expiryDate,
+                            display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                            address: address
+                        });
+                    }
+                }
             }
+        } catch (error) {
+            this.logger.error("getPaymentInfo method " + error);
+        }
+        return paymentInfo;
+    },
 
+    getTaxesInfo: function () {
+        try {
+            var apiOrder = this.dwOrder;
+            var preferencesTaxes = [];
 
+            for (var shipment of this.dwShipments) {
+                var shippingLineItems = shipment.getShippingLineItems().toArray();
+                for (var shippingLineItem of shippingLineItems) {
+                    var taxBasisAmount = new Money(0, apiOrder.currencyCode);
+                    var taxAmount = new Money(0, apiOrder.currencyCode);
+                    var grossPrice = shippingLineItem.adjustedGrossPrice;
+                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
+                        taxBasisAmount = shippingLineItem.adjustedNetPrice;
+                        taxAmount = shippingLineItem.tax;
+                    }
+                    
+                    preferencesTaxes.push({
+                        name: this.pricingAttr.TAX_TYPE_VAT,
+                        percentage: 0.00, // ?
+                        amount: formatUtil.formatMoneyValue(taxAmount),
+                        taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                    });
+                }
+            }
         } catch (error) {
             this.logger.error(error);
+            return [];
         }
 
-        return paymentInfo;
+        return preferencesTaxes;
     },
 
     // get credit card payment authorization details
@@ -909,7 +1065,6 @@ OrderManager.prototype = {
      */
     getGuestCustomerId: function () {
         try {
-            var Enums = require("*/cartridge/scripts/helpers/enum");
             var AuthHelper = require("*/cartridge/scripts/login/auth");
             var guestInfo = {
                 emailAddress: this.customerEmail,
