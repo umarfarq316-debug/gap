@@ -987,3 +987,11 @@
     line-height: 24px;  
     color: $nero;
 }
+
+.account-register {
+    background-color: white !important;
+
+    .register-form {
+        border: 1px solid #EBEBEB;
+    }
+}
