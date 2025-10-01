@@ -208,6 +208,9 @@ OrderManager.prototype = {
 
         var last_name = profile ? profile.lastName : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.lastName) ? this.dwOrder.billingAddress.lastName
         : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.lastName : '');
+
+        var phoneNumber = profile && !empty(profile.phoneHome) ? profile.phoneHome : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.phone) ? this.dwOrder.billingAddress.phone
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.phone : '');
        
         var email = profile ? profile.email : this.customerEmail;
 
@@ -233,7 +236,7 @@ OrderManager.prototype = {
             last_name: last_name,
             business_name: this.orderAttrs.LINE_OF_BUSINESS,
             email: email,
-            phone_number: profile ? profile.phoneHome : ""
+            phone_number: phoneNumber
         };
     },
 
@@ -851,9 +854,9 @@ OrderManager.prototype = {
     getPaymentInfo: function () {
         var paymentInfo = [];
         try {
+            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
                 // Handle Apple Pay Instruments
-                var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
                 var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
                 if (applePayPaymentInst.length > 0) {
                     for (var currentPaymentInstrument of applePayPaymentInst) {
