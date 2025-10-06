@@ -192,7 +192,7 @@ server.replace(
                 var billingAddress = currentBasket.billingAddress;
                 var billingForm = server.forms.getForm("billing");
                 var paymentMethodID = billingData.paymentMethod ? billingData.paymentMethod.value : null;
-                var existingPI = currentBasket.getPaymentInstruments()[0];
+                var existingPI = currentBasket.getPaymentInstruments();
                 var result;
 
                 billingForm.creditCardFields.cardNumber.htmlValue = " ";
