@@ -650,6 +650,12 @@
         background-image: none;
     }
     .storeGroupStatus {
+        .badge-bopis {
+            width: 20px;
+            height: 20px;
+            background-repeat: no-repeat ;
+            background-size: 100% ;
+        }
         .status-icon {
             width: 20px;
             height: 20px;

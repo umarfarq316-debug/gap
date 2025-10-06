@@ -102,18 +102,23 @@ function generateStoreHtml(store) {
             statusClass = 'out-of-stock'
             break;
     }
+
+    var bopisBadge = store.isBopisEnabled
+        ? "BOPIS"
+        : "";
+
     return `
         <div class="accordion store ${statusClass} store-${store.ID}" id="accordionExample"  >
                 <div class="accordion-item form-group">
                     <h2 class="accordion-header" id="headingOne">
                         <button class="accordion-button px-0 collapsed custom-select  svg-bg-icon-arrow-down" type="button" data-bs-toggle="collapse" data-bs-target=".collapseOne-${store.ID}" aria-expanded="false" aria-controls="collapseOne-${store.ID}">
-                             ${store.name} 
+                             ${store.name} ${bopisBadge}
                         </button>
                     </h2>
                     <div class="storeGroupStatus mt-1 ${statusClass}">
                         <div class="d-flex">
                              <div class="status-icon"></div>
-                            <span class="ml-2" style="padding-left: 15px;">${statusText}</span>
+                            <span class="ml-2" style="padding-left: 15px;">${statusText}${bopisBadge}</span>
                         </div>
                     </div>
                     <div id="collapseOne" class="collapseOne-${store.ID} accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
