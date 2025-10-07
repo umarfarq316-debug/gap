@@ -378,3 +378,17 @@
 .is-error {
     border-color: $dark-red !important;
 }
+
+.custom-spinner-text {
+    position: fixed;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    z-index: 2400;
+    max-width: 90%;
+    line-height: 1.5;
+    font-weight: 700;
+}
