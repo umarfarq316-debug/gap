@@ -113,31 +113,37 @@ server.replace(
 
         session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
-        var clicks = session.getClickStream().getClicks();
-        var url;
-        for (var i = clicks.length -1; i >= 0; i--) {
-            var pipelineName = clicks[i].pipelineName;
-            if (pipelineName == "Product-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Search-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Cart-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Checkout-Begin") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Home-Show" || pipelineName == "Default-Start") {
-                url = clicks[i].url;
-                break;
+        if (navTabValue === "failure") {
+            if (req.currentCustomer.raw && req.currentCustomer.raw.authenticated) {
+                session.custom.login_url = URLUtils.url("Account-Show").toString();
             }
-        }
-        var redirectUrl = url ? url : "";
+        } else {
+            var clicks = session.getClickStream().getClicks();
+            var url;
+            for (var i = clicks.length -1; i >= 0; i--) {
+                var pipelineName = clicks[i].pipelineName;
+                if (pipelineName == "Product-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Search-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Cart-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Checkout-Begin") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Home-Show" || pipelineName == "Default-Start") {
+                    url = clicks[i].url;
+                    break;
+                }
+            }
+            var redirectUrl = url ? url : "";
 
-        if (!empty(redirectUrl)) {
-            session.custom.login_url = redirectUrl;
+            if (!empty(redirectUrl)) {
+                session.custom.login_url = redirectUrl;
+            }
         }
 
         var externalCRMLinks = CRMProfileHelper.getExternalLinks();
