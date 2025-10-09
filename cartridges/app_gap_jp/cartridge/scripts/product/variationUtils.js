@@ -39,7 +39,7 @@ function getAttributeValues(productVariationModel) {
  * @param {Object} product
  * @return {Object}
  */
-function getColorAttrGroupsByPrice(product) {
+function getColorAttrGroupsByPrice(product, shopTheLook) {
     var HashMap = require("dw/util/HashMap");
     var ProductMgr = require("dw/catalog/ProductMgr");
     var collections = require("*/cartridge/scripts/util/collections");
@@ -83,7 +83,7 @@ function getColorAttrGroupsByPrice(product) {
                 var variantProduct = collections.find(variants, function (variant) {
                     variant = ProductFactory.get({ pid: variant.ID });
                     return variant.available;
-                }) || variants[0];
+                }) || (shopTheLook ? variants[0] : null); // If shopTheLook is true, get the first variant even if it's not available
 
                 variantProduct = variantProduct ? ProductFactory.get({ pid: variantProduct.ID }) : null;
 
