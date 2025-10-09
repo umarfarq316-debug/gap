@@ -116,15 +116,17 @@ function getProductCategoryHierarchy(product, cgid) {
 }
 
 // Category channel ID
-function getCategoryChannel(pCategoryID) {
+function getCategoryChannel(pCategoryID, dl) {
     var category;
+    var pageContextType = dl.page_type ? dl.page_type : "";
+    var isPdpOrPlp = (pageContextType === "Category" || pageContextType === "Product") ? true : false;
 
     if (pCategoryID) {
         var catID = StringUtils.decodeString(pCategoryID, StringUtils.ENCODE_TYPE_HTML);
         category = CatalogMgr.getCategory(catID);
 
         if (category) {
-            while (category.parent != null && category.parent.parent != null && !category.parent.parent.root) {
+            while (category.parent != null && category.parent.parent != null && !category.parent.parent.root && !isPdpOrPlp) {
                 category = category.parent;
             }
         }
@@ -479,6 +481,7 @@ function buildDataLayer(httpParameterMap) {
     var pageTitle;
 
     try {
+        var b = httpParameterMap;
         var brandPreferences = preferences.getBrandValueFromJson("brandSpecificTealiumPreferences");
         var brandCode = (brandPreferences && brandPreferences.id) ? brandPreferences.id : "";
         dl.business_unit_id = (brandPreferences && brandPreferences.businessUnitID) ? brandPreferences.businessUnitID : "";
@@ -576,11 +579,11 @@ function buildDataLayer(httpParameterMap) {
         }
 
         if (pageCategoryId != null && productId == null) {
-            category = getCategoryChannel(pageCategoryId);
+            dl.page_type = "Category";
+            category = getCategoryChannel(pageCategoryId, dl);
             var categoryName = category ? category.displayName : "";
 
             dl.channel = brandCode + (categoryName ? ":" + categoryName : "");
-            dl.page_type = "Category";
             dl.category_id = enc(pageCategoryId);
             dl.page_name = dl.page_name + ":" + dl.page_type;
             dl.category_name = enc(categoryName);
@@ -599,7 +602,7 @@ function buildDataLayer(httpParameterMap) {
 
                 if (product.isProduct()) {
                     var productCategory = getProductCategoryInfo(product, pageCategoryId);
-                    category = getCategoryChannel(pageCategoryId ? pageCategoryId : productCategoryID);
+                    category = getCategoryChannel((pageCategoryId ? pageCategoryId : productCategoryID), dl);
                     dl.channel = brandCode + (category ? ":" + category.displayName : "");
 
                     if (product.isVariant() ||  product.isVariationGroup()) {
@@ -643,7 +646,7 @@ function buildDataLayer(httpParameterMap) {
                         dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
 
                         if (pageCategoryId != null) {
-                            category = getCategoryChannel(pageCategoryId);
+                            category = getCategoryChannel(pageCategoryId, dl);
                             dl.product_category.push(category ? category.displayName : "");
                             dl.product_category_id.push(pageCategoryId);
                         } else {
