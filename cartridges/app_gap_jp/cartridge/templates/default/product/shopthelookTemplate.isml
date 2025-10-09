@@ -22,7 +22,7 @@
                             <isloop items="${pdict.mainImage}" var="productsImages" status="loopState">
                                 <isset name="isInStock" value="${cartHelper.isProductInStock(productsImages.pid)}" scope="page" />
                                 <isif condition="${loopState.count == 1}">
-                                    <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'}" data-pid="${!empty(productsImages.product) ? productsImages.product.id : null}">
+                                    <div class="prod-image carousel-item ${!isInStock ? 'OOS' : 'NNS'}" data-pid="${productsImages.pid}">
                                         <img alt="${productsImages.alt}" src="${productsImages.url}" />
                                         <div class="soldout-plp sldout">
                                             <p class="main-text">SOLD OUT</p>
