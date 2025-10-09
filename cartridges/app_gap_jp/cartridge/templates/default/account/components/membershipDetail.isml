@@ -1,5 +1,6 @@
 <isset name="profile" value="${pdict.CRMProfile}" scope="page" />
-<isif condition="${profile && profile.empty}">
+<isset name="mariGoldProfile" value="${pdict.marigoldProfile}" scope="page" />
+<isif condition="${(profile && profile.empty) && (mariGoldProfile.empty)}">
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
     </div>
@@ -11,7 +12,7 @@
         <div class="member-card">
             <div class="d-flex flex-row justify-content-between">
                 <div class="d-flex mt-2 gap-2">
-                    <isloop items="${profile.memberShip}" var="memberShip">
+                    <isloop items="${mariGoldProfile}" var="memberShip">
                         <div class="">
                             <img src="${memberShip.memberLogo}" alt="${memberShip.brandID}" />
                         </div>
@@ -31,7 +32,7 @@
             </div>
         </div>
         <div class="membership-container">
-            <isloop items="${profile.memberShip}" var="membership" status="membershipLoop">
+            <isloop items="${mariGoldProfile}" var="membership" status="membershipLoop">
                 <div class="d-flex justify-content-between gap-1 my-2">
                     <div class="membership-content col-10">
                         <div class="membership-header ${(membership.brandID + "-" + (membership.stage || "default")).toLowerCase()}">

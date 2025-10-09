@@ -58,14 +58,17 @@
                                         <li class="coupon-info-item expiry-date mb-2">
                                             <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
                                         </li>
+                                        <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
+                                            <isprint value="${Resource.msgf('label.coupons.usesleft', 'account', null, reward.usesLeft)}" />
+                                        </isif>
                                     </ul>
 
                                     <div class="w-100 d-flex align-items-center">
-                                        <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.id)}"
+                                        <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId)}"
                                             class="coupon-detail-link overlay-click-disabled btn ${reward.expired ? 'link coupon-details': 'inverted'}"
                                             aria-label="${Resource.msg("label.coupons.view","account",null)}"
                                             data-title="${Resource.msg('label.coupon.detail','account',null)}"
-                                            data-coupon-id="${reward.id}"
+                                            data-coupon-id="${reward.offerResponseId}"
                                         >
                                             <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
                                         </a>
