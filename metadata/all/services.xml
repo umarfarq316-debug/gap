@@ -1047,4 +1047,31 @@
         <credential-id>geptech.llsi.session.credential</credential-id>
     </service>
 
+    <service-credential service-credential-id="gaptech.order.cancel.patch.credential">
+        <url>https://stage.api.gap.com/commerce_orders/v1/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">t4IRs3TzQa9zeLy61IVsggA4j2PO3hEqMdQSjMv1huw=</password>
+    </service-credential>
+
+    <service-profile service-profile-id="gaptech.order.cancel.patch.profile">
+        <timeout-millis>5000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="gaptech.order.cancel.patch">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech-order-cancel</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.order.cancel.patch.profile</profile-id>
+        <credential-id>gaptech.order.cancel.patch.credential</credential-id>
+    </service>
+
 </services>

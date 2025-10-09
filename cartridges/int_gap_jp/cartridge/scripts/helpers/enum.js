@@ -12,7 +12,7 @@ module.exports = {
         ITEM_TYPE_MERCH: "MERCH",
         ORDER_TYPE_SELLERID: "SFCCJP",
         LOCATION_ID: "online",
-        SHIPPING_METHOD_STANDARD: "standardShipping",
+        SHIPPING_METHOD_STANDARD: "standardShipping",  
         SHIPPING_METHOD_ID_STANDARD: "STANDARD", 
         LINE_OF_BUSINESS_NAME:"LINE_OF_BUSINESS",
         CLIENT: "cx-japan-ecom-team"

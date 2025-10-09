@@ -197,10 +197,14 @@ server.replace(
 
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
+            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.orderDate);
+            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
 
             res.render("account/orderDetails", {
                 order: orderModel,
-                breadcrumbs: breadcrumbs
+                breadcrumbs: breadcrumbs,
+                email: customer.profile ? customer.profile.email : null,
+                showCancelButton:showCancelButton,
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));
