@@ -364,7 +364,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-
+    var shopTheLook = true;
     // Collect all product IDs from query parameters
     var productIDs = Object.keys(req.querystring)
         .filter(key => key.startsWith('pid'))
@@ -388,7 +388,7 @@ server.get("ShowStylesPopUp", cache.applyPromotionSensitiveCache, function (req,
                 var variationAttributes = showProductPageHelperResult.product.variationAttributes;
 
                 colorSwatches = {
-                    groups: variationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product),
+                    groups: variationUtils.getColorAttrGroupsByPrice(showProductPageHelperResult.product, shopTheLook),
                     selectedColor: variationAttributes ? variationAttributes.find(function (attr) {
                         if (attr.attributeId === "color") {
                             return attr.values ? attr.values.find(function (value) {
