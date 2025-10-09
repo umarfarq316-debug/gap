@@ -16,7 +16,9 @@ module.exports = {
         }
         var options = productHelper.getConfig(apiProduct, params);
         product = shopLookFullProduct(product, options.apiProduct, options);                
-        
+        if (product === null) {
+            return null;
+        }
         var urlPrefix = preferences.getValue("akamaiPrefix");
         var images = product.images ? product.images["hi-res"] : [];
         var mainImage = [];
@@ -29,7 +31,8 @@ module.exports = {
                     alt: alternateImage.alt,
                     index: alternateImage.index,
                     title: alternateImage.title,
-                    url: urlPrefix + altered_Images[index]
+                    url: urlPrefix + altered_Images[index],
+                    pid: product.id,
                 };
             });
         }
