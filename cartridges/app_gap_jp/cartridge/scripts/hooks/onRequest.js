@@ -6,7 +6,7 @@ exports.onRequest = function () {
     var userAgent = request.httpUserAgent;
     if (!isSafari(userAgent)) {
         // This means it's Chrome or any non-Safari browser
-        var basket = BasketMgr.getCurrentBasket();
+        var basket = BasketMgr.getCurrentOrNewBasket();
         if (basket && basket.custom.applePayOrder == "yes") {
             Transaction.wrap(function () {
                 basket.custom.applePayOrder = "no";

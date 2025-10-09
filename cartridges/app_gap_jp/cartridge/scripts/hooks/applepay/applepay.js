@@ -7,22 +7,18 @@ var ApplePayHookResult = require("dw/extensions/applepay/ApplePayHookResult");
 var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
 var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
 var URLUtils = require("dw/web/URLUtils");
+var StringUtils = require('dw/util/StringUtils');
+var Calendar = require("dw/util/Calendar");
+var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 exports.authorizeOrderPayment = function (order) {
-    if (!order || order.status.value == 8) {
-        if (!order) {
-            var redirectUrl = URLUtils.url("Cart-Show");
-            var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
-            return applePayHookResult;
-        } else  {
-            var OrderMgr = require("dw/order/OrderMgr");
-            Transaction.wrap(function () {
-                OrderMgr.failOrder(order, true); });
-            var error = new Status(Status.ERROR);
-            error.addDetail(ApplePayHookResult.STATUS_REASON_DETAIL_KEY, ApplePayHookResult.REASON_SHIPPING_ADDRESS);
-            redirectUrl = URLUtils.url("Cart-Show");
-            applePayHookResult = new ApplePayHookResult(error, redirectUrl);
-            return applePayHookResult;
-        }
+    if (!order) {
+        var redirectUrl = URLUtils.url("Cart-Show");
+        var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+        return applePayHookResult;
+    } else if(order && order.status.value == 8) {
+        var redirectUrl = URLUtils.url("Cart-Show");
+        var applePayHookResult = new ApplePayHookResult(new Status(Status.ERROR), redirectUrl);
+        return applePayHookResult;
     }
     return new Status(Status.OK);
 };
@@ -94,6 +90,21 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+        if (currentBasket.custom.applePayOrder === "yes") {
+            shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
+
+            if (shippingAddress && !empty(shippingAddress.postalCode)) {
+                var formatted = "postalCode" in shippingAddress ? applePayHelper.formatStateCode(shippingAddress.postalCode) : null;
+                var prefName = !empty(formatted) && formatted !== undefined ? paymentDataHelper.getPrefectureName(formatted.substring(0, 2)) : null; // same function you already use
+
+                if (!prefName) {
+                    // Decline: reset basket & return error hook result (consistent with your other early exits)
+                    applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");
+                    applePayHelper.resetApplePayBasket(currentBasket);
+                    return null;
+                }
+            }
+        }
         
         //call apple wallet service for token data
         var tokenData = applePayServices.setTokenData(event);
@@ -149,13 +160,25 @@ exports.createOrder = function (currentBasket, event) {
         if (!order) {
             applePayHelper.resetApplePayBasket(currentBasket);
             applePayLogger.error(Resource.msg("order.applePay.createOrder.not.created", "applepay", null));
-            return order;
+            return null;
         }
         
         //Pass browserInfoObj as empty for Apple Pay as it need not go thorugh 3DS
         var browserInfoObj = {};
         var req ="";
         var authApplePayInfo = applePayHelper.populateApplePayInfo(decryptedPaymentInfo);
+        var applePayDecryptInfo ={
+            "amount": authApplePayInfo.amount,
+            "identifier": authApplePayInfo.identifier,
+            "identifier_format": authApplePayInfo.identifier_format,
+            "expiry_month": authApplePayInfo.expiry_month, // Extract month from expiry date
+            "expiry_year": authApplePayInfo.expiry_year, // Extract year from expiry date
+        };
+        Transaction.wrap(function () {
+            var encodedData = StringUtils.encodeBase64(JSON.stringify(applePayDecryptInfo));
+            order.custom.customPaymentData = encodedData;
+        });
+        
         if (!order.getCustomerEmail() || order.getCustomerEmail() === "undefined") {////fetch email and paste here if we can
             var currentCustomer = session.getCustomer();
             var customerEmail = currentCustomer && currentCustomer.profile ? currentCustomer.profile.email : "";
@@ -166,16 +189,10 @@ exports.createOrder = function (currentBasket, event) {
             });
         }
         
-        var handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);        
-        
-        if (handlePaymentResult.error) {
-            applePayHelper.resetApplePayBasket(currentBasket);
-            return order;
-        }
+        COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);
         return order;
     } catch (error) {
         applePayLogger.error(Resource.msgf("order.applePay.createOrder.exception", "applepay", null, error.toString()));
-        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
         applePayHelper.resetApplePayBasket(currentBasket);
         return order;
     }
@@ -200,5 +217,5 @@ exports.getRequest = function (basket, request) {
 
 exports.cancel = function (basket) {
     applePayHelper.resetApplePayBasket(basket);
-    session.privacy.anonymous_auth = {};
+    session.privacy.anonymous_auth = null;
 };

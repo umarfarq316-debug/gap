@@ -21,6 +21,13 @@
             overflow-y: hidden;
             overflow-x: hidden;
         }
+        .thumbnails {
+            .product-image-container .carousel-indicators .slick-slide {
+                @include media-breakpoint-down(sm) {
+                    width: 42px !important;
+                }
+            }
+        }
     }
 
 
@@ -1297,6 +1304,9 @@
         }
         .pr-star-v4.pr-star-v4-0-filled {
             display: none;
+        }
+        .pr-media-modal .pr-star-v4.pr-star-v4-0-filled {
+            display: inline-block;
         }
         .pr-rating-stars.hide-class-stars .pr-star-v4.pr-star-v4-0-filled {
             display: inline-block;

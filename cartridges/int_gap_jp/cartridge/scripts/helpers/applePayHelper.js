@@ -262,6 +262,21 @@ module.exports = {
 
     },
 
+    /**
+     * Validates the postal code format
+     * @param {String} postalCode
+     * @returns {Boolean} true if valid, false otherwise
+     */
+    isValidPostalCode: function (postalCode) {
+        if (!postalCode) {
+            return false; // Check if postalCode is null or undefined
+        }
+        var trimmed = String(postalCode).trim();
+        // Define the required postal code format: 123-4567
+        var pattern = /^([0-9\uFF10-\uFF19]{3})[-\uFF0D]([0-9\uFF10-\uFF19]{4})$/;
+        return pattern.test(trimmed);
+    }, 
+
     validateApplePayAddressForm : function (address) {     
         
         var applePayLogger = require("dw/system/Logger").getLogger("applepay", "applepay");
@@ -315,6 +330,11 @@ module.exports = {
             });
           
         }
+        // Validate postal code format (NNN-NNNN)
+        if (!this.isValidPostalCode(address.postalCode)) {
+            errors.push("error.address.postalcode.invalid.format");
+            applePayLogger.error("error.address.postalcode.invalid.format:"+address.postalCode);
+        }
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper"); 
         var prefName = paymentRequestDataHelper.getPrefectureName(formattedStateCode.substring(0, 2)); 
         if (null==prefName) {
@@ -341,8 +361,10 @@ module.exports = {
         var PaymentInstrument = require("dw/order/PaymentInstrument");
         Transaction.wrap(function () {
             currentBasket.customerEmail = "";
-            currentBasket.defaultShipment.shippingAddress.countryCode = "";
-            currentBasket.defaultShipment.shippingAddress.postalCode = "";
+            if (currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress) {
+                "countryCode" in currentBasket.defaultShipment.shippingAddress ? currentBasket.defaultShipment.shippingAddress.countryCode = "" : "";
+                "postalCode" in currentBasket.defaultShipment.shippingAddress ? currentBasket.defaultShipment.shippingAddress.postalCode = "" : "";
+            }
             currentBasket.custom.blackboxdeviceid = "";
             currentBasket.custom.applePayOrder = "no";
             var paymentInstruments = currentBasket.getPaymentInstruments(

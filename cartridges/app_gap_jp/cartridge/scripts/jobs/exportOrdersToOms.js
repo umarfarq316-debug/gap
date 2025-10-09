@@ -69,7 +69,7 @@ function processOrdersForExport(order) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 
     try {
-        var result = COHelpers.submitOrder(order);
+        var result = COHelpers.submitOrder(order, true);
     } catch (error) {
         Logger.error("exportOrdersToOms.js - Error while exporting order - {0}, Error {1} ", order.getOrderNo(), error.toString());
     }

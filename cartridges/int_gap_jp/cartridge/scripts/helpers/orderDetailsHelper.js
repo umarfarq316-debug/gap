@@ -33,7 +33,7 @@ module.exports = {
         try {
             var orderID = req.querystring.orderID;
             var profileEmail = req.currentCustomer.profile ? req.currentCustomer.profile.email : "";
-            var email = req.querystring.email ? req.querystring.email : profileEmail;
+            var email = req.querystring.email != "undefined" ? req.querystring.email : profileEmail;
 
             if (req.form.trackOrderNumber) {
                 orderID = req.form.trackOrderNumber;
