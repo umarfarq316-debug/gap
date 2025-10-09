@@ -15,8 +15,7 @@ function cancelOrdeItems(orderNo, lineItems, release_id) {
         var payload = {
             "client": Enums.Order.ORIGINATING_CLIENT_APP,
             "requested_by":Enums.Order.Requested_By,
-            "line_items": lineItems,
-            "release_id": release_id
+            "line_items": lineItems
         };
 
         var requestId = UUIDUtils.createUUID();
