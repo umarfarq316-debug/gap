@@ -462,8 +462,8 @@ function createCarousel(imgs, $productContainer) {
     }
     brCarousel.find(".product-image").first().append($fmContainerBr);
 
-    var findMinecontent = $("#findmine-app-container section [class^='sc-']");
-    if ($("#findmine-app-container").length && findMinecontent.length > 1 && findMinecontent.text().trim()) {
+    var findMinecontent = $("#findmine-app-container section div");
+    if ($("#findmine-app-container").length && findMinecontent.length > 0 && findMinecontent.text().trim()) {
         $(".fm-container").removeClass("d-none");
     }
 
