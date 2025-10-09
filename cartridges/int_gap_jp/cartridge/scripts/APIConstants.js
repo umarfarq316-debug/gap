@@ -33,6 +33,7 @@ module.exports = {
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
     MARIGOLD_SERVICE: "marigold.auth.https.post",
     MARIGOLD_OFFERS_SERVICE: "marigold.api.offers.get",
+    ORDER_CANCEL_PATCH_SERVICE: "gaptech.order.cancel.patch",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
