@@ -331,7 +331,7 @@ function orderRemorseDate(orderCreationDate) {
     var remorsePeriodDuration = Site.getCustomPreferenceValue('remorsePeriodDuration'); // minutes
     var remorseDeadline = new Calendar(new Date(orderCreationDate));
     remorseDeadline.add(Calendar.MINUTE, remorsePeriodDuration);
-    return new Date() < remorseDeadline.getTime(); 
+    return remorseDeadline.getTime() < new Date(); 
 }
 /**
  * Returns the payment card details for the order
@@ -442,6 +442,7 @@ function getOrderDetails(req) {
 
         detailsDate.setTimeZone(Site.timezone);
         orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
+        orderModel.creationTimeStamp = orderCreatedDate;
         orderModel.shipping = [];
 
         //billing

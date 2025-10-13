@@ -197,7 +197,7 @@ server.replace(
 
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
-            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.orderDate);
+            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.creationTimeStamp);
             var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
 
             res.render("account/orderDetails", {
