@@ -784,3 +784,16 @@
     }
 }
 
+.storeClassTop {
+    margin-top: 4px; 
+    display: flex;
+}
+
+.storeClassBottom {
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat ;
+    background-size: 100% ;
+    margin-right: 16px;
+    background-image: url("../../images/Store-Outline-Gap.svg");
+}
