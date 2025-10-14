@@ -171,6 +171,21 @@ var address = require("../components/address");
                     }
                 });
             });
+
+            var stage = checkoutStages[members.currentStage];
+            if (stage === "placeOrder") {
+                $(".next-step-button-payment.next-step-second").addClass('with-step4');
+                $(".paypay-button").removeClass('d-none');
+            } else {
+                $(".next-step-button-payment.next-step-second").removeClass('with-step4');
+            }
+
+            if (stage === "payment") { 
+                $(".next-step-button-payment.next-step-second").addClass('with-step3');
+                $(".paypay-button").addClass('d-none');
+            } else {
+                $(".next-step-button-payment.next-step-second").removeClass('with-step3');
+            }
         });
 
 
@@ -1058,6 +1073,13 @@ var address = require("../components/address");
                     $(".paypay-button").removeClass('d-none');
                 } else {
                     $(".next-step-button-payment.next-step-second").removeClass('with-step4');
+                }
+
+                if (stage === "payment") { 
+                    $(".next-step-button-payment.next-step-second").addClass('with-step3');
+                    $(".paypay-button").addClass('d-none');
+                } else {
+                    $(".next-step-button-payment.next-step-second").removeClass('with-step3');
                 }
                 
                 $("body").trigger("checkout:newstage");
