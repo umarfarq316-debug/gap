@@ -395,7 +395,6 @@ function getOrderDetails(req) {
     //API includes
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
-    var OrderMgr = require("dw/order/OrderMgr");
     var linkedOrderID = [];
 
     var orderModel = {

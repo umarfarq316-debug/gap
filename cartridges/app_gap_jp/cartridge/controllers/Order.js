@@ -280,10 +280,14 @@ server.replace(
 
         if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
             var orderModel = orderHelpers.getOrderDetails(req);
+            var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.creationTimeStamp);
+            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
-                isComingFromOrderTrack: true
+                isComingFromOrderTrack: true,
+                email: req.form.trackOrderEmail,
+                showCancelButton: showCancelButton
             });
         } else {
             res.redirect(URLUtils.url("Login-Show"));
