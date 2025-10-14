@@ -277,6 +277,33 @@
         </group-definitions>
     </custom-type>
 
+    <custom-type type-id="RedirectMapping">
+        <display-name xml:lang="x-default">Redirect Mapping</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="sourceCode">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="destinationCode">
+                <display-name xml:lang="x-default">Destination Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>true</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="redirectCategoryMapping">
+                <display-name xml:lang="x-default">Redirect Category Mapping</display-name>
+                <attribute attribute-id="sourceCode"/>
+                <attribute attribute-id="destinationCode"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    
     <custom-type type-id="XTMTranslation">
         <display-name xml:lang="x-default">XTMTranslation</display-name>
         <description xml:lang="x-default">Records jobs that are ready for import</description>
