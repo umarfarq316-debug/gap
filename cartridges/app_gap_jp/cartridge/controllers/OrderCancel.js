@@ -2,7 +2,6 @@
 'use strict';
 
 var server = require('server');
-var OrderMgr = require('dw/order/OrderMgr');
 var URLUtils = require('dw/web/URLUtils');
 var orderCancelHelper = require('*/cartridge/scripts/helpers/orderCancelHelper');
 var Resource = require("dw/web/Resource");
@@ -35,7 +34,9 @@ server.get('Show', function (req, res, next) {
 
             var orderModel = orderHelpers.getOrderDetails(req);
             var email = customer.profile ? customer.profile.email : orderModel.customerEmail;
-
+            if (empty(email)) {
+                email = req.querystring.email || null;
+            }
             res.render("account/orderCancelDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
