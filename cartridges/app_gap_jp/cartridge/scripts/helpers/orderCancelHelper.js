@@ -11,6 +11,9 @@ function cancelOrdeItems(orderNo, lineItems, release_id) {
     try {
         var AuthHelper = require("*/cartridge/scripts/login/auth");
         var accessToken = AuthHelper.getOAuthAccessToken();
+        if(!accessToken) {
+            accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+        }
 
         var payload = {
             "client": Enums.Order.ORIGINATING_CLIENT_APP,
