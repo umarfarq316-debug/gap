@@ -282,7 +282,7 @@
         }
     }
     .modal-footer {
-        background-color: $light-gray;
+        background-color: $white;
         .col-12 {
             @include media-breakpoint-down(sm) {
                 margin: 0;
@@ -301,7 +301,7 @@
     }
     .modal-header,
     .modal-body {
-        background-color: $light-gray;
+        background-color: $white;
     }
 
     .modal-body {
@@ -310,7 +310,7 @@
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-content {
-    background-color: #f6f4eb;
+    background-color: $white;
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
@@ -491,7 +491,7 @@
 }
 
 .page[data-action="Search-Show"] {
-    background-color: $light-gray;
+    background-color: $white;
     footer {
         margin-top: rem-calc(20);
         @include media-breakpoint-up(lg) {
@@ -1338,7 +1338,7 @@ header {
         padding-top: 0;
     }
     .modal-header , .modal-body {
-        background-color: $light-gray;
+        background-color: $white;
     }
     .add-to-cart {
         background-color: $black;
