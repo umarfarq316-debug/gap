@@ -926,6 +926,7 @@ OrderManager.prototype = {
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                             amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
                             address: address
