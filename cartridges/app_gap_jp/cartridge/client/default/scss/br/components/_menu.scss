@@ -38,7 +38,7 @@
     }
 
     .dropdown-menu {
-        background-color: $light-gray;
+        background-color: $white;
 
         .dropdown-link {
             font-weight: 400;
@@ -68,7 +68,7 @@
 
     .dropdown-menu-inner {
         margin-top: 0;
-        background-color: $light-gray;
+        background-color: $white;
         @include media-breakpoint-down(lg) {
             .back-button-placeholder {
                 color: $nero;

@@ -160,7 +160,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     .navbar-header {
-        background-color: $light-gray;
+        background-color: $white;
         transition: all 0.2s ease 0s;
         
         .header-logo {
@@ -232,7 +232,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         @include media-breakpoint-up(md) {
             &:hover {
                 color: $black;
-                background: $light-gray;
+                background: $white;
                 .header-logo {
                     img.light {
                         display: none;
@@ -339,7 +339,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
             &:hover {
                 @include media-breakpoint-up(lg) {
-                    background: $light-gray;
+                    background: $white;
 
                     .header-logo {
                         img.light {
@@ -588,7 +588,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             justify-content: center;
 
             @include media-breakpoint-down(md) { 
-                background-color: $light-gray;
+                background-color: $white;
             }
 
             .nav-link {
@@ -652,7 +652,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .suggestions-wrapper,
         .suggestions-wrapper-static {
-            background-color: $light-gray;
+            background-color: $white;
             top: rem-calc(36);
             margin-right: rem-calc(-100);
 
@@ -667,7 +667,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .suggestions {
-                background-color: $light-gray;
+                background-color: $white;
                 width: 955px;
                 padding: rem-calc(32);
 
@@ -785,7 +785,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             .modal-body-search {
                 
                 @include media-breakpoint-down(lg) { 
-                    background-color: $light-gray;
+                    background-color: $white;
                     padding: rem-calc(6);
                 }
             }
@@ -897,7 +897,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 }
 
 .default-suggestions {
-    background-color: $light-gray;
+    background-color: $white;
     top: 0;
     color: $black;
     @include media-breakpoint-up(lg) {
