@@ -55,36 +55,6 @@ server.get('Show', function (req, res, next) {
     next();
 });
 
-
-server.append(
-    "Show",
-    server.middleware.https,
-    userLoggedIn.validateLoggedIn,
-    function (req, res, next) {
-        var viewData = res.getViewData();
-        var order = viewData.order;
-        var all = [];
-        var unique = [];
-        if (order && order.shipping && order.shipping.length > 0) {
-            order.shipping.forEach(function (ship) {
-                ship.packages.forEach(function (pack) {
-                    pack.items.forEach(function (lineItem) {
-                        lineItem.promotions.forEach(function (promo) {
-                            all.push(promo);
-                        });
-                    });
-                });
-            });
-        }
-        if (all.length > 0) {
-            unique = all.filter((item, index, ar) => ar.indexOf(item) === index);
-        }
-        viewData.promos = unique;
-        res.setViewData(viewData.promos);
-        next();
-    }
-);
-
 server.get('Submit', function (req, res, next) {
     var orderNo = req.querystring.orderNo ? req.querystring.orderNo : null;
     var lineItems = req.querystring.line_items ? JSON.parse(req.querystring.line_items) : null;
