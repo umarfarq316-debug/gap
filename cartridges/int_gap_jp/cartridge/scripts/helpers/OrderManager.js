@@ -122,6 +122,16 @@ OrderManager.prototype = {
                 };
             }
 
+            // Validate country code in shipping address
+            var order = this.dwOrder;
+            var shippingAddress = order.getDefaultShipment().getShippingAddress();
+            if (shippingAddress && shippingAddress.countryCode.value !== "JP") {
+                this.logger.error("Order export failed due to invalid country code in shipping address");
+                return {
+                    error: "Order export failed due to invalid country code in shipping address"
+                };
+            }
+
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
         } catch (error) {
             this.logger.error(error);
