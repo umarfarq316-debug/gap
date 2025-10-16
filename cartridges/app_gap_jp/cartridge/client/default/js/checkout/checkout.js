@@ -159,7 +159,7 @@ var address = require("../components/address");
                 var url = $(this).attr("href");
                 $.ajax({
                     url: url,
-                    method: "POST",
+                    method: "GET",
                     dataType : "json",
                     success: function (data) {
                         if (data.redirectUrl) {
@@ -185,6 +185,20 @@ var address = require("../components/address");
                 $(".paypay-button").addClass('d-none');
             } else {
                 $(".next-step-button-payment.next-step-second").removeClass('with-step3');
+            }
+        });
+
+        $(document).on("click", ".pay-pay-option-label", function () {
+            if ($(".next-step-button").hasClass("d-none")) {
+                $(".js-address-validate").addClass("d-none");
+                $(".next-step-button-payment").removeClass("d-none");
+                $(".js-place-order").addClass("d-none");
+            }
+        });
+
+        $(document).on("click", ".credit-card-section-input", function () {
+            if ($(".paypay-button").length > 0) {
+                $(".paypay-button").empty();
             }
         });
 
@@ -454,10 +468,21 @@ var address = require("../components/address");
                             },
                             success: function (data) {
                                 if (!data.error) {
+                                    $(".payment-details").hide();
+                                    $(".place-order").hide();
                                     if ($(".paypay-logo-image").length === 0) {
                                         $(".paypay-logo-placeholder").html(
                                             '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
                                         );
+                                    }
+
+                                    if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
+                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
+                                                <img src="${data.paypayImageUrl}" 
+                                                    alt="Pay with PayPay" class="paypay-img" 
+                                                />
+                                            </a>`;
+                                        $("#threedsContainer").after(payPayButtonHTML);
                                     }
                                     $("body").trigger("checkout:updateCheckoutView", {
                                         order: data.order,
@@ -480,6 +505,9 @@ var address = require("../components/address");
                     }
                     
                     $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
+                        if ($(".paypay-logo-image").length > 0) {
+                            $(".paypay-logo-placeholder").empty();
+                        }
                         if (creditCardData) {
                             var values = creditCardData.values;
                             var dataToken = values.length ? values[0].value : "";
@@ -572,6 +600,8 @@ var address = require("../components/address");
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 //clear invalid-feedback div if any previous errors
                                 formHelpers.clearPreviousErrors(".payment-form");
+                                $(".js-place-order").css("display", "").show();
+                                $(".js-place-order").removeClass("d-none");
                                 // look for field validation errors
                                 if (data.error) {
                                     if (data.fieldErrors.length) {
@@ -1165,6 +1195,22 @@ var exports = {
                 data.options
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
+            var instruments = data.order.billing.payment.selectedPaymentInstruments || [];
+            var selectedMethod = instruments.length ? instruments[0].paymentMethod : data.paymentMethod;
+            setTimeout(function () {
+                if (selectedMethod === "PAYPAY") {
+                    $(".paypay-button").show();
+				    $(".paypay-logo-image").show();
+                    $(".payment-details").hide();
+                } else if (selectedMethod === "CREDIT_CARD") {
+                    $(".paypay-button").hide();
+				    $(".paypay-logo-image").hide();
+                    $(".payment-details").show();
+                } else {
+                    $(".paypay-button").hide();
+                    $(".paypay-logo-image").hide();
+                }
+            }, 300);
             summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options, data.currentStage);
         });
     },

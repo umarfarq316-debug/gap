@@ -19,7 +19,7 @@ var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 /**
  * Initiates PayPay session and redirects user to PayPay
  */
-server.post("Initiate", function (req, res, next) {
+server.get("Initiate", function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
 
     if (!currentBasket) {

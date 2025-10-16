@@ -48,7 +48,7 @@ server.replace(
             return next();
         }
 
-        var selectedPaymentMethod = req.form.paymentMethod;
+        var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
         
         if (!empty(selectedPaymentMethod)) {
             Transaction.wrap(function () {
@@ -62,7 +62,7 @@ server.replace(
             res.json({
                 renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
                 paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
-                paypayImageUrl: URLUtils.staticURL("/images/pay_B@2x 2.png").toString(),
+                paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
                 error: false
             });
         }
