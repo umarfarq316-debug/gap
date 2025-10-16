@@ -207,20 +207,15 @@
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
                     <div id="threedsContainer"></div>
-                    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
-                        <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
-                            <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
-                                type="submit" name="submit" value="place-order"
-                                >
-                                <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
-                            </button>
-                        <iselse>
-                            <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button d-none">
-                                <img src="${URLUtils.staticURL('/images/pay_B@2x 2.png')}"
-                                    alt="Pay with PayPay" class="paypay-img"/>
-                            </a>
-                        </isif>
-                    </isloop>
+                    <button class="btn btn-primary btn-block place-order w-100 js-place-order d-none" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+                        type="submit" name="submit" value="place-order"
+                        >
+                        <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
+                    </button>
+                    <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button d-none">
+                        <img src="${URLUtils.staticURL('/images/paypay_button_logo.svg')}"
+                            alt="Pay with PayPay" class="paypay-img" />
+                    </a>
                 </div>
                 <div class="js-address-validate next-step-second validate-billing-address d-none">
                     <button class="btn btn-primary btn-block w-100 d-block" type="submit" name="submit"
