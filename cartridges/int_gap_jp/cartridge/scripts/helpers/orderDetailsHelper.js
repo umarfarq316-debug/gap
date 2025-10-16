@@ -67,7 +67,7 @@ module.exports = {
 
             if (req.form.trackOrderNumber) {
                 accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
-            } else if(req.querystring.orderID) {
+            } else if(empty(accessToken) && req.querystring.orderID) {
                 accessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
             }
 

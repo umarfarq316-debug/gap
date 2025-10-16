@@ -288,7 +288,7 @@ function preparePackages(orderDetails) {
             item.productID = itemDetail.product.sku;
 
             item.lineNumber = itemDetail.lineNumber;
-            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "AWAITING_CANCELLATION" ? true : false;
+            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "ORDER_PLACED" ? false : true;
 
             lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
                 if (promotion.description) {
@@ -503,7 +503,7 @@ function getOrderDetails(req) {
         for (let z= 0; z < orderDetailslineItems.length; z++) {
             var unitStatuse = orderDetailslineItems[z].unitStatuses;
 
-            orderDetailslineItems[z].hideCancel = unitStatuse[0].status === "AWAITING_CANCELLATION";
+            orderDetailslineItems[z].hideCancel = unitStatuse[0].status !== "ORDER_PLACED";
 
             // show full-order cancel checkbox if at least one line is NOT awaiting cancellation
             if (!orderDetailslineItems[z].hideCancel) {
@@ -549,7 +549,7 @@ function getOrderDetails(req) {
         var allCancelled = orderDetails.lineItems.length > 0 &&
         orderDetails.lineItems.every(function (lineItem) {
             var status = lineItem.unitStatuses && lineItem.unitStatuses[0] && lineItem.unitStatuses[0].status;
-            return status === "CANCELLED" || status === "AWAITING_CANCELLATION";
+            return status === "CANCELLED" || status !== "ORDER_PLACED";
         });
         orderModel.isAllCancelled = allCancelled;
     } catch (error) {
