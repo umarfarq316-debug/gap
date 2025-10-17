@@ -234,7 +234,7 @@ OrderManager.prototype = {
             customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
             first_name: first_name,
             last_name: last_name,
-            business_name: "",
+            business_name: this.orderAttrs.LINE_OF_BUSINESS,
             email: email,
             phone_number: phoneNumber
         };
@@ -926,7 +926,6 @@ OrderManager.prototype = {
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                             amount: this.dwOrder.merchandizeTotalGrossPrice.value,
-                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
                             address: address
@@ -939,7 +938,6 @@ OrderManager.prototype = {
                             identifier_format: paymentAuthorization.payment_identifier_format,
                             identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                             amount: this.dwOrder.merchandizeTotalGrossPrice.value,
-                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
                             expiry: expiryDate,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             address: address
