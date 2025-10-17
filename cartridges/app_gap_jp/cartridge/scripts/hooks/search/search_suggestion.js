@@ -160,13 +160,6 @@ function modifyGETResponse(doc) {
             doc.productSuggestions.products = products;
         }
 
-        if (doc && doc.customSuggestions && doc.customSuggestions.customSuggestions.length > 0 && doc.customSuggestions.suggestedPhrases.length > 0) { 
-            doc.customSuggestions.customSuggestions = [searchTerms];
-            for (var j = 0; j < doc.customSuggestions.suggestedPhrases.length; j++) {
-                var suggestedPhrase = doc.customSuggestions.suggestedPhrases[j];
-                suggestedPhrase.phrase = searchTerms;
-            }
-        }
 
         return new Status(Status.OK);
     } catch (e) {
