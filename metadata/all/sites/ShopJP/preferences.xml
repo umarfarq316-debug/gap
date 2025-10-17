@@ -1300,7 +1300,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 5,
 		"inBusinessDays": true,
-		"withinCutoff": false,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
@@ -1308,7 +1308,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 5,
 		"inBusinessDays": true,
-		"withinCutoff": false,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	}
@@ -2707,7 +2707,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 2,
 		"inBusinessDays": true,
-		"withinCutoff": true,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
@@ -2715,7 +2715,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 2,
 		"inBusinessDays": true,
-		"withinCutoff": true,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	}
@@ -4057,7 +4057,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 5,
 		"inBusinessDays": true,
-		"withinCutoff": true,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
@@ -4065,7 +4065,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"maxDaysToDeliver": 3,
 		"minDaysToDeliver": 5,
 		"inBusinessDays": true,
-		"withinCutoff": true,
+		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	}
