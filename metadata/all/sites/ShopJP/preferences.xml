@@ -635,7 +635,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"enable": true,
 "appID": "FFB20A4966136052DB3C"
 	}
-}</preference>
+}
+</preference>
             <preference preference-id="fullStoryScriptEnabled">false</preference>
             <preference preference-id="fullStoryScriptSettings">{
     "gap": {
@@ -1392,6 +1393,34 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                         "code": "BRYSNS1"
                 }
         ]
+}</preference>
+            <preference preference-id="bopisConfiguration">{
+  "gap": {
+    "enabled": true,
+    "bopisEnabled": true,
+    "market": "JP",
+    "brand": "GAP",
+    "dropship": false,
+    "backorder": false,
+    "icm": {
+      "enabled": true,
+      "client": "SFCC",
+      "reserveTTLMin": 15
+    }
+  },
+  "br": {
+    "enabled": true,
+    "bopisEnabled": true,
+    "market": "JP",
+    "brand": "BR",
+    "dropship": false,
+    "backorder": false,
+    "icm": {
+      "enabled": true,
+      "client": "SFCC",
+      "reserveTTLMin": 15
+    }
+  }
 }</preference>
             <preference preference-id="tfConfiguration">{
 	"gap": {
