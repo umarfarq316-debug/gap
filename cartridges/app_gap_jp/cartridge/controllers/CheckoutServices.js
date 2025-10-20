@@ -312,6 +312,40 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
     browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
 
+    // === ICM Reservation BEFORE payment authorization ===
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
+
+    var isApplePay = order.getPaymentInstruments("DW_APPLE_PAY").length > 0;
+    // var alreadyReserved = order.custom && order.custom.icmReserved === true;
+
+    // if (!isApplePay && !alreadyReserved) {
+    if (!isApplePay) {
+        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+
+            if (!icmRes.ok) {
+                //need to discuss scenarios here
+                // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                res.json({
+                    error: true,
+                    stage: "payment",
+                    step: "placeOrder",
+                    icm: { reservedAll: false, raw: icmRes.response || {} }
+                });
+                return next();
+            }
+            // we will look reserve part later in terms of containing
+
+            // Transaction.wrap(function () {
+            //     ICMReservationHelper.applyToOrder(order, icmRes.response);
+            //     order.custom.icmReserved = true;
+            // });
+        }
+    }
+
     // Handles payment authorization
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {

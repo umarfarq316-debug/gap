@@ -7713,6 +7713,11 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+                <attribute-definition attribute-id="bopisConfiguration">
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="cardTypeMap">
                 <display-name xml:lang="x-default">CardTypeMap</display-name>
                 <type>text</type>
@@ -8107,6 +8112,10 @@
             <attribute-group group-id="Card Type Mapping">
                 <display-name xml:lang="x-default">Card Type Mapping</display-name>
                 <attribute attribute-id="cardTypeMap"/>
+            </attribute-group>
+            <attribute-group group-id="ICM">
+                <display-name xml:lang="x-default">ICM Configs</display-name>
+                <attribute attribute-id="bopisConfiguration"/>
             </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
