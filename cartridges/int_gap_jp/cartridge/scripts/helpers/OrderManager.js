@@ -234,7 +234,7 @@ OrderManager.prototype = {
             customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
             first_name: first_name,
             last_name: last_name,
-            business_name: this.orderAttrs.LINE_OF_BUSINESS,
+            business_name: "",
             email: email,
             phone_number: phoneNumber
         };
@@ -444,6 +444,9 @@ OrderManager.prototype = {
                 currentPriceValue = unitSalePrice.value - discounts[0].amount_per_unit;
             } else {
                 currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
+            }
+            if (currentPriceValue < 0) {
+                currentPriceValue = proratedLineCharge.currentPrice;
             }
             var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
