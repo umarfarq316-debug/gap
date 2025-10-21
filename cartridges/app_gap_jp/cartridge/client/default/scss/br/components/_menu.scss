@@ -22,7 +22,7 @@
         }
 
         .nav-link {
-            font-family: $font-secondary;
+            font-family: "Lynstone-regular", "kozuka-gothic-pro", sans-serif;
             text-transform: uppercase;
             line-height: rem-calc(22);
             color: $ivory;
@@ -99,7 +99,7 @@
 .main-menu-container {
     .dropdown-menu.show {
         @include media-breakpoint-up(lg) {
-            top: rem-calc(142);
+            top: rem-calc(88);
         }
     }
 
@@ -191,7 +191,7 @@
         }
         
         .close-menu {
-            background-color: $light-gray;
+            background-color: $white;
         }
     }
 
@@ -213,7 +213,7 @@
         background: transparent;
     }
     .dropdown-menu-inner .dropdown-item {
-        background-color: $light-gray;
+        background-color: $white;
         box-shadow: none;
     }
 }
@@ -277,7 +277,7 @@
         color: #666;
     }
     .menu-toggleable-left .bg-inverse , .bg-color-smoke-white {
-        background: #E9E8E3 !important;
+        background: #F2F1EF !important;
     }
 }
 
