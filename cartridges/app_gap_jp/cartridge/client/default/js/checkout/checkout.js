@@ -477,6 +477,7 @@ var address = require("../components/address");
                                     }
 
                                     if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
+                                        $(".paypay-button").remove();
                                         var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
                                                 <img src="${data.paypayImageUrl}" 
                                                     alt="Pay with PayPay" class="paypay-img" 
