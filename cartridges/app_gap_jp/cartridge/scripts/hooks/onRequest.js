@@ -6,10 +6,11 @@ exports.onRequest = function () {
     var userAgent = request.httpUserAgent;
     var referer = request.httpReferer ? request.httpReferer : '';
 
-    var isExternalRedirect = referer && (referer.indexOf("placeOrder") === -1 
-        || referer.indexOf("adyen") === -1 
-        || referer.indexOf("threedsnotification") === -1 
-        || referer.indexOf("challengenotification")) ? false : true;
+    var isExternalRedirect = (referer && (
+        referer.includes("placeOrder") ||
+        referer.includes("adyen") ||
+        referer.includes("threedsnotification") ||
+        referer.includes("challengenotification")));
     if (!isSafari(userAgent) && !isExternalRedirect) {
         // This means it's Chrome or any non-Safari browser
         var basket = BasketMgr.getCurrentOrNewBasket();
