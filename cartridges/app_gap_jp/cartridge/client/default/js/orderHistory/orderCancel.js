@@ -5,47 +5,56 @@ module.exports = function () {
     $(document).ready(function () {
         function validateCancelForm() {
             let isValid = true;
-            $(".cancel-error").remove();
-    
+
             let isFullCancel = $(".fullCancel-checkbox").is(":checked");
-            let checkedItems = $(".cancel-checkbox:checked");
-    
-             
+            let checkedItems = $(".cancel-checkbox:checked"); 
+
             if (!isFullCancel && checkedItems.length === 0) {
-                $(".card-section.cancel").append(
-                    `<div class="cancel-error full-error text-danger">商品と理由を選択して下さい。</div>`
-                );
-                isValid = false;
-            }
-    
-             
-            checkedItems.each(function () {
-                let dropdown = $(this)
-                    .closest(".line-items")
-                    .find(".cancel-reason-dropdown");
-    
-                if (dropdown.val() === "") {
-                    dropdown.after(
-                        `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
+                if ($(".card-section.cancel .full-error").length === 0) {
+                    $(".card-section.cancel").append(
+                        `<div class="cancel-error full-error text-danger">商品と理由を選択して下さい。</div>`
                     );
-                    dropdown.addClass("invalid");
-                    isValid = false;
                 }
-            });
-    
-             
-            if (isFullCancel) {
-                $(".cancel-reason-dropdown").each(function () {
-                    if ($(this).val() === "") {
-                        $(this).after(
+                isValid = false;
+            } else {
+                $(".full-error").remove();  
+            }
+
+            // Validate checked items
+            checkedItems.each(function () {
+                let dropdown = $(this).closest(".line-items").find(".cancel-reason-dropdown");
+
+                if (dropdown.val() === "") { 
+                    if (dropdown.next(".line-item-error").length === 0) {
+                        dropdown.after(
                             `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
                         );
-                        $(this).addClass("invalid");
+                    }
+                    dropdown.addClass("invalid");
+                    isValid = false;
+                } else { 
+                    dropdown.removeClass("invalid");
+                    dropdown.next(".line-item-error").remove();
+                }
+            });
+ 
+            if (isFullCancel) {
+                $(".cancel-reason-dropdown").each(function () {
+                    const dropdown = $(this);
+                    if (dropdown.val() === "") {
+                        if (dropdown.next(".line-item-error").length === 0) {
+                            dropdown.after(
+                                `<div class="cancel-error text-danger line-item-error">理由を選択して下さい。</div>`
+                            );
+                        }
+                        dropdown.addClass("invalid");
                         isValid = false;
+                    } else {
+                        dropdown.removeClass("invalid");
+                        dropdown.next(".line-item-error").remove();
                     }
                 });
             }
-    
             return isValid;
         }
     
@@ -62,9 +71,9 @@ module.exports = function () {
         // full cancel logic
         $(".fullCancel-checkbox").on("change", function () {
             if ($(this).is(":checked")) {
-                $(".cancel-checkbox").prop("checked", false).prop("disabled", true);
+                $(".cancel-checkbox").prop("checked", true).prop("disabled", true);
             } else {
-                $(".cancel-checkbox").prop("disabled", false);
+                $(".cancel-checkbox").prop("disabled", false).prop("checked", false);
             }
         });
 
@@ -131,6 +140,15 @@ module.exports = function () {
                     window.location.href = data.redirectUrl;
                 }
             });
+        });
+
+        $(document).on("change", ".cancel-reason-dropdown", function () {
+            const $this = $(this);
+             
+            if ($this.val() !== "") {
+                $this.removeClass("invalid");  
+                $this.next(".line-item-error").remove();  
+            }
         });
         
     });

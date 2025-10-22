@@ -12,21 +12,6 @@ var Site = require('dw/system/Site');
 server.get('Show', function (req, res, next) {
     var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
 
-    var breadcrumbs = [
-        {
-            htmlValue: Resource.msg("dashboard.header.title", "account", null),
-            url: URLUtils.url("Account-Show").toString()
-        },
-        {
-            htmlValue: Resource.msg("link.header.order.history", "account", null),
-            url: URLUtils.url("Order-History").toString()
-        },
-        {
-            htmlValue: Resource.msg("page.title.order", "account", null),
-            url: URLUtils.url("Account-Show").toString()
-        }
-    ];
-
     try {
         if (req.querystring.orderID) {
             var cancelReasonsPref = Site.current.getCustomPreferenceValue('cancelReasons');
@@ -37,6 +22,25 @@ server.get('Show', function (req, res, next) {
             if (empty(email)) {
                 email = req.querystring.email || null;
             }
+
+            var breadcrumbs = [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("link.header.order.history", "account", null),
+                    url: URLUtils.url("Order-History").toString()
+                },
+                {
+                    htmlValue: Resource.msg("page.title.order", "account", null),
+                    url: URLUtils.url("Order-Details", "orderID", req.querystring.orderID, 'email', email).toString()
+                },
+                {
+                    htmlValue: Resource.msg("page.title.ordercancel", "account", null)
+                }
+            ];
+            
             res.render("account/orderCancelDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
