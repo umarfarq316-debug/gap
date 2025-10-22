@@ -15,6 +15,7 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 var PayPayAuthFraudHelper = require("*/cartridge/scripts/helpers/paypayAuthFraudHelper")
 var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
 
 /**
  * Initiates PayPay session and redirects user to PayPay
@@ -23,12 +24,30 @@ server.get("Initiate", function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
 
     if (!currentBasket) {
-        res.setStatusCode(500);
-        res.json(
-            { 
-                error: true, 
-                message: "No basket found" 
-            });
+        res.redirect(URLUtils.url("Cart-Show"));
+        return next();
+    }
+    
+    var validatedProducts = validationHelpers.validateProducts(currentBasket);
+    if (validatedProducts.error) {
+        res.json({
+            error: true,
+            cartError: true,
+            fieldErrors: [],
+            serverErrors: [],
+            redirectUrl: URLUtils.url("Cart-Show").toString()
+        });
+        return next();
+    }
+
+    var validationOrderStatus = hooksHelper("app.validate.order", "validateOrder", currentBasket, require("*/cartridge/scripts/hooks/validateOrder").validateOrder);
+    if (validationOrderStatus.error) {
+        res.json({
+            error: true,
+            errorMessage: validationOrderStatus.message,
+            errorType: "ooserror",
+            OOSerrorMessage: Resource.msgf("error.outOfStock.message", "checkout", null, URLUtils.https("Cart-Show").toString())
+        });
         return next();
     }
     

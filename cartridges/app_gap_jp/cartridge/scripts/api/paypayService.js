@@ -18,12 +18,7 @@ function initiateToken(currentBasket) {
     var accessToken = AuthHelper.getOAuthAccessToken();
 
     if (!accessToken) {
-        var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
-        if (!anonymousAccessToken) {
-            Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
-        } else {
-            headers.Authorization  = "Bearer " + anonymousAccessToken;
-        }
+        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
     } else {
         headers.Authorization = "Bearer " + accessToken;
         Logger.info("access Token: {0}", headers.Authorization);
