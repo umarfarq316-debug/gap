@@ -910,7 +910,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .dropdown-item a {
     @include media-breakpoint-down(sm) {
-        color: black !important;
+        color: black ;
     }
 }
 .js-button-close.link.position-fixed.btn-close-placeholder {
@@ -1069,12 +1069,12 @@ header {
                 .plp-sticky-search {
                     width: 29rem !important;
                     background: transparent !important;
-                    border-bottom: 1px solid white !important;
+                    border-bottom: 1px solid black !important;
                     padding: 0 !important;
                     height: 45px;
                 }
                 .navbar-header .plp-sticky-search .sitewide-1ruccov-getStyledKeywordElementLi {
-                    color: $white !important;
+                    color: $black !important;
                 }
             }
         }

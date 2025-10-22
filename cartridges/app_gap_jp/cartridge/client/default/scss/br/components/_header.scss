@@ -1,17 +1,21 @@
 .homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { // stylelint-disable-line
-        color: $white;
+        color: $black;
 
         .navbar-header {
-            background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
+            background: $white;
             border: 0;
             position: absolute;
             left: 0;
             right: 0;
             top: auto;
             z-index: 1011;
+            color: $black;
 
             .header-logo {
+                @include media-breakpoint-up(lg) {
+                    width: 300px;
+                }
                 img.light {
                     display: block;
                 }
@@ -29,7 +33,7 @@
                 }
 
                 input {
-                    color: $white;
+                    color: $black;
 
                     &:hover {
                         color: $black;
@@ -42,11 +46,11 @@
             }
 
             .minicart {
-                color: $white;
+                color: $black;
             }
 
             .suggestions-wrapper {
-                border-top: rem-calc(1) solid $white;
+                border-top: rem-calc(1) solid $black;
             }
 
             &:hover {
@@ -63,7 +67,7 @@
         .wishlist-link {
             .svg-icon-heart {
                 path {
-                    stroke: $white;
+                    stroke: $black;
                 }
             }
         }
@@ -73,7 +77,7 @@
         .main-nav-link {
             .nav-link {
                 @include media-breakpoint-up(lg) {
-                    color: $white;
+                    color: $black;
                 }
             }
         }
@@ -160,7 +164,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     .navbar-header {
-        background-color: $light-gray;
+        background-color: $white;
         transition: all 0.2s ease 0s;
         
         .header-logo {
@@ -232,7 +236,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         @include media-breakpoint-up(md) {
             &:hover {
                 color: $black;
-                background: $light-gray;
+                background: $white;
                 .header-logo {
                     img.light {
                         display: none;
@@ -285,25 +289,35 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
         }
     }
-
+    .header-search-input::placeholder {
+        @include media-breakpoint-up(lg) {
+            color: $black ;
+        }
+    }
     &.fixed {
-        color: $white;
+        color: $black;
 
+        .header-search-input::placeholder {
+            @include media-breakpoint-up(lg) {
+                color: $black !important;
+            }
+        }
         .navbar-header {
-            background: linear-gradient(rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.28) 70.83%, rgba(0, 0, 0, 0.12) 87.5%, rgba(0, 0, 0, 0) 100%);
+            background: $white;
             margin-top: 0;
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 9;
+            color: $black;
 
             .header-logo {
                 img.light {
-                    display: block;
+                    display: none;
                 }
 
                 img.dark {
-                    display: none;
+                    display: block;
                 }
             }
 
@@ -311,7 +325,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 .main-nav-link {
                     .nav-link {
                         @include media-breakpoint-up(lg) {
-                            color: $white;
+                            color: $black;
                             &.selected {
                                 color: #929292;
                             }
@@ -321,73 +335,25 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
             .site-search {
                 input {
-                    color: $white;
+                    color: $black;
                 }
             }
-
+            
             .minicart {
-                color: $white;
+                color: $black;
             }
 
             .wishlist-link {
                 .svg-icon-heart {
                     path {
-                        stroke: $white;
-                    }
-                }
-            }
-
-            &:hover {
-                @include media-breakpoint-up(lg) {
-                    background: $light-gray;
-
-                    .header-logo {
-                        img.light {
-                            display: none;
-                        }
-        
-                        img.dark {
-                            display: block;
-                        }
-                    }
-        
-                    .main-menu {
-                        .main-nav-link {
-                            .nav-link {
-                                @include media-breakpoint-up(lg) {
-                                    color: $black;
-                                    &.selected {
-                                        color: #929292;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    .site-search {
-                        input {
-                            color: $black;
-                        }
-                    }
-        
-                    .minicart {
-                        color: $black;
-                    }
-        
-                    .wishlist-link {
-                        .svg-icon-heart {
-                            path {
-                                @include media-breakpoint-up(lg) {
-                                    stroke: $black;
-                                }
-                            }
-                        }
+                        stroke: $black;
                     }
                 }
             }
 
             .site-search {
                 input {
-                    color: $white;
+                    color: $black;
 
                     &::-webkit-search-cancel-button {
                         background: url($icon-cancel);
@@ -397,20 +363,20 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .minicart {
-                color: $white;
+                color: $black;
             }
 
             .wishlist-link {
                 .svg-icon-heart {
                     path {
-                        stroke: $white;
+                        stroke: $black;
                     }
                 }
             }
         }
 
         .suggestions-wrapper {
-            border-top: rem-calc(1) solid $white;
+            border-top: rem-calc(1) solid $black;
         }
 
         &:hover {
@@ -437,11 +403,12 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
 .homepage-br , .categoryLandingPage {
     header:not(.sidebarHeader) { 
+        color: #000;
         .navbar-header  {
             .wishlist-link {
                 .svg-icon-heart {
                     path {
-                        stroke: $white;
+                        stroke: $black;
                     }
                 }
             }
@@ -450,7 +417,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 .main-nav-link {
                     .nav-link {
                         @include media-breakpoint-up(lg) {
-                            color: $white;
+                            color: $black;
                         }
                     }
                 }
@@ -506,6 +473,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
     .row {
         justify-content: space-between;
+        --bs-gutter-x: 0;
     }
 
     [class*="col-"] {
@@ -531,6 +499,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             visibility: hidden;
             width: 33%;
             max-width: none;
+            display: none;
         }
     }
 
@@ -564,14 +533,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         @include media-breakpoint-up(lg) {
             justify-content: end;
-            width: 33%;
+            width: 18%;
             max-width: none;
         }
     }
 
     .main-menu {
-        order: 4;
-        width: 100%;
+        order: 2;
         justify-content: center;
 
         @include media-breakpoint-up(lg) {
@@ -588,7 +556,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             justify-content: center;
 
             @include media-breakpoint-down(md) { 
-                background-color: $light-gray;
+                background-color: $white;
             }
 
             .nav-link {
@@ -652,7 +620,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .suggestions-wrapper,
         .suggestions-wrapper-static {
-            background-color: $light-gray;
+            background-color: $white;
             top: rem-calc(36);
             margin-right: rem-calc(-100);
 
@@ -667,7 +635,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .suggestions {
-                background-color: $light-gray;
+                background-color: $white;
                 width: 955px;
                 padding: rem-calc(32);
 
@@ -785,7 +753,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             .modal-body-search {
                 
                 @include media-breakpoint-down(lg) { 
-                    background-color: $light-gray;
+                    background-color: $white;
                     padding: rem-calc(6);
                 }
             }
@@ -897,7 +865,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 }
 
 .default-suggestions {
-    background-color: $light-gray;
+    background-color: $white;
     top: 0;
     color: $black;
     @include media-breakpoint-up(lg) {
@@ -999,7 +967,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         background: transparent !important;
     }
     .search-svg-icon {
-        color: white !important;
+        color: black !important;
     }
     .custom-feedback {
         display: none;
@@ -1032,5 +1000,17 @@ header.br:hover .minicart-link {
     }
     .navbar-header:hover .minicart-link {
         color: black !important;
+    }
+}
+
+.header-search-input::placeholder, .header-search-input {
+    @include media-breakpoint-up(lg) {
+        color: $black !important;
+    }
+}
+
+.header-logo {
+    @include media-breakpoint-up(lg) {
+        width: 300px;
     }
 }

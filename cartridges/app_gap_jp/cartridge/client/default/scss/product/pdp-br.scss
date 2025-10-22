@@ -934,7 +934,7 @@
 }
 
 .page[data-action=Product-Show] {
-    background-color: #f6f4eb;
+    background-color: $white;
 }
 .product-breadcrumb .breadcrumbs {
     @include media-breakpoint-down(sm) {
