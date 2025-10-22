@@ -39,6 +39,13 @@
                             <isinclude template="cart/cartApproachingDiscount" />
                         </div>
                     </div>
+                    <isset name="brandCode" value="${pdict.brandCode}" scope="page" />
+                    <isset name="lat" value="${pdict.lat}" scope="page" />
+                    <isset name="long" value="${pdict.long}" scope="page" />
+
+                    <iscomment> <div class="col-5 store-locator-container-right">
+                        <isinclude template="storeLocator/bopisStoreLocatorNoDecorator" />
+                    </div> </iscomment>
 
                     <!---totals, and checkout actions--->
                     <div class="totals">
@@ -139,6 +146,6 @@
 
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
-
+        <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventoryFrag', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>
 </isdecorate>

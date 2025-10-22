@@ -66,4 +66,36 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
     next();
 });
 
+/**
+ * Stores-CheckBopisInventoryFrag (GET)
+ * Renders an ISML fragment with availability summary for a store/brand.
+ * qs: storeId=3616&brand=gap
+ */
+server.get("CheckBopisInventory", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BOPIS");
+    var helper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+
+    try {
+        var qs = req.querystring || {};
+        var storeId = qs.storeId ? String(qs.storeId) : "";
+        var brand = qs.brand ? String(qs.brand).toLowerCase() : "";
+
+        if (!storeId) {
+            res.setStatusCode(400);
+            res.render("error/generalerror", { Message: "Missing storeId" });
+            return next();
+        }
+
+        var result = helper.checkBasketInventory(storeId, brand);
+
+        res.render("cart/components/bopisInventorySummary", { api: result });
+        return next();
+    } catch (e) {
+        Logger.error("Stores-CheckBopisInventoryFrag failed: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to check inventory." });
+        return next();
+    }
+});
+
 module.exports = server.exports();
