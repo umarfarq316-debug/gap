@@ -42,9 +42,9 @@
                     <isset name="brandCode" value="${pdict.brandCode}" scope="page" />
                     <isset name="lat" value="${pdict.lat}" scope="page" />
                     <isset name="long" value="${pdict.long}" scope="page" />
-                    <isinclude url="${URLUtils.url(
+                    <iscomment> <isinclude url="${URLUtils.url(
                     'Stores-BopisStores', 'brand', brandCode, 'limit', 3, 'lat', lat, 'long', long
-                    )}" />
+                    )}" /> </iscomment>
 
 
                     <iscomment> <div class="col-5 store-locator-container-right">
@@ -150,6 +150,6 @@
 
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
-
+        <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventoryFrag', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>
 </isdecorate>
