@@ -234,7 +234,7 @@ OrderManager.prototype = {
             customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
             first_name: first_name,
             last_name: last_name,
-            business_name: this.orderAttrs.LINE_OF_BUSINESS,
+            business_name: "",
             email: email,
             phone_number: phoneNumber
         };
@@ -252,7 +252,10 @@ OrderManager.prototype = {
                 interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION
             },
             ip_address: request.getHttpRemoteAddress(),
-            additional_attributes: [],
+            additional_attributes: [{
+                "name": this.orderAttrs.LINE_OF_BUSINESS_NAME,
+                "value": this.orderAttrs.LINE_OF_BUSINESS,
+            }]
         };
     },
 
