@@ -186,7 +186,6 @@
                 </isif>
             </div>
         </div>
-        <isslot id="category-seo" context="category" description="Category SEO" context-object="${pdict.apiProductSearch.category}"/>
     </div>
 <iselse>
     <iscomment> BR PLP Page layout  </iscomment>
