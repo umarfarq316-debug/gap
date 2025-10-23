@@ -146,6 +146,6 @@
 
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
-        <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventoryFrag', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
+        <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventory', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>
 </isdecorate>
