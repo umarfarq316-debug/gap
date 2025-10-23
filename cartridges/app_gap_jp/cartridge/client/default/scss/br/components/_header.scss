@@ -289,19 +289,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
         }
     }
-    .header-search-input::placeholder {
-        @include media-breakpoint-up(lg) {
-            color: $black ;
-        }
-    }
+   
     &.fixed {
         color: $black;
 
-        .header-search-input::placeholder {
-            @include media-breakpoint-up(lg) {
-                color: $black !important;
-            }
-        }
         .navbar-header {
             background: $white;
             margin-top: 0;
@@ -489,7 +480,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         order: 1;
         justify-content: space-between;
         width: 28%;
-        max-width: rem-calc(100);
+        max-width: rem-calc(70);
 
         @include media-breakpoint-up(sm) {
             max-width: rem-calc(76);
@@ -513,7 +504,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .site-logo {
             img {
-                height: rem-calc(20);
+                height: rem-calc(16);
                 @include media-breakpoint-up(lg) {
                     height: rem-calc(20);
                 }
@@ -525,7 +516,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         order: 3;
         justify-content: space-between;
         width: 28%;
-        max-width: rem-calc(100);
+        max-width: rem-calc(70);
 
         @include media-breakpoint-up(sm) {
             max-width: rem-calc(76);
@@ -825,7 +816,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         @include media-breakpoint-up(lg) {
             width: rem-calc(64);
-            margin: 0 rem-calc(24);
+            margin: 0 0 0 rem-calc(24);
             justify-content: space-between;
         }
 
@@ -1007,14 +998,14 @@ header.br:hover .minicart-link {
     }
 }
 
-.header-search-input::placeholder, .header-search-input {
-    @include media-breakpoint-up(lg) {
-        color: $black !important;
-    }
-}
-
 .header-logo {
     @include media-breakpoint-up(lg) {
         width: 300px;
+    }
+}
+
+.main-menu-container {
+    @include media-breakpoint-up(lg) {
+        max-width: 1780px;
     }
 }
