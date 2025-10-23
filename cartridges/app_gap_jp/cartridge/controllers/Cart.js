@@ -183,7 +183,9 @@ server.append("Show", function (req, res, next) {
     viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
     viewData.isCRMCustomer = isCRMCustomer;
     viewData.isCRMEnabled = isCRMEnabled;
-
+    viewData.brandCode = 'gap';    // or 'br' / derive from basket
+    viewData.lat= "";           // e.g., from a cookie if you store it
+    viewData.long= "";
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
         var CouponListModel = new CRMCouponsList();

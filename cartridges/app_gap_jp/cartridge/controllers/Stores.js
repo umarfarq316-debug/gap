@@ -66,4 +66,40 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
     next();
 });
 
+server.get("BopisStores", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BopisStores");
+    var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+
+    try {
+        //hard coding pin location tokyo for now
+        var TOKYO_LAT = 35.6762;
+        var TOKYO_LONG = 139.6503;
+
+        var qs = req.querystring || {};
+        var brandCode = (qs.brand || "").toLowerCase();
+        var options = {
+            brand: brandCode,
+            lat: (qs.lat != null &&  !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : TOKYO_LAT,
+            long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : TOKYO_LONG,
+            radius: qs.radius ? parseInt(qs.radius, 10) : 10,
+            limit: qs.limit ? parseInt(qs.limit, 10) : 3
+        };
+
+        var stores = storeHelper.findNearestBopisStores(options);
+
+        res.render("cart/components/bopisStoresMini", {
+            brand: brandCode || "all",
+            stores: stores,
+            baseLatitude: options.lat,
+            baseLongitude: options.long
+        });
+        return next();
+    } catch (e) {
+        Logger.error("Stores-BopisStores error: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to load BOPIS stores." });
+        return next();
+    }
+});
+
 module.exports = server.exports();

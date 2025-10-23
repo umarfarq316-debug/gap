@@ -1,0 +1,23 @@
+<isdecorate template="null">
+  <div class="bopis-stores" data-brand="${pdict.brand}">
+    <isif condition="${!pdict.stores || pdict.stores.length == 0}">
+      <div class="bopis-stores__empty">No pickup stores available.</div>
+    <iselse>
+      <ul class="bopis-store-list">
+        <isloop items="${pdict.stores}" var="s">
+          <li class="bopis-store-list__item" data-store-id="${s.id}">
+            <div class="bopis-store-list__name">${s.name}</div>
+            <div class="bopis-store-list__distance">
+              <isif condition="${s.distanceKm != null}">
+                ${s.distanceKm} km away
+              <iselse>
+                Distance unknown
+              </isif>
+            </div>
+          </li>
+        </isloop>
+      </ul>
+    </iselse>
+    </isif>
+  </div>
+</isdecorate>
