@@ -66,38 +66,34 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
     next();
 });
 
-server.get("BopisStores", server.middleware.https, function (req, res, next) {
-    var Logger = require("dw/system/Logger").getLogger("BopisStores");
-    var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+/**
+ * Stores-CheckBopisInventoryFrag (GET)
+ * Renders an ISML fragment with availability summary for a store/brand.
+ * qs: storeId=3616&brand=gap
+ */
+server.get("CheckBopisInventory", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BOPIS");
+    var helper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
 
     try {
-        //hard coding pin location tokyo for now
-        var TOKYO_LAT = 35.6762;
-        var TOKYO_LONG = 139.6503;
-
         var qs = req.querystring || {};
-        var brandCode = (qs.brand || "").toLowerCase();
-        var options = {
-            brand: brandCode,
-            lat: (qs.lat != null &&  !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : TOKYO_LAT,
-            long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : TOKYO_LONG,
-            radius: qs.radius ? parseInt(qs.radius, 10) : 10,
-            limit: qs.limit ? parseInt(qs.limit, 10) : 3
-        };
+        var storeId = qs.storeId ? String(qs.storeId) : "";
+        var brand = qs.brand ? String(qs.brand).toLowerCase() : "";
 
-        var stores = storeHelper.findNearestBopisStores(options);
+        if (!storeId) {
+            res.setStatusCode(400);
+            res.render("error/generalerror", { Message: "Missing storeId" });
+            return next();
+        }
 
-        res.render("cart/components/bopisStoresMini", {
-            brand: brandCode || "all",
-            stores: stores,
-            baseLatitude: options.lat,
-            baseLongitude: options.long
-        });
+        var result = helper.checkBasketInventory(storeId, brand);
+
+        res.render("cart/components/bopisInventorySummary", { api: result });
         return next();
     } catch (e) {
-        Logger.error("Stores-BopisStores error: {0}\n{1}", e.message, e.stack);
+        Logger.error("Stores-CheckBopisInventoryFrag failed: {0}\n{1}", e.message, e.stack);
         res.setStatusCode(500);
-        res.render("error/generalerror", { Message: "Failed to load BOPIS stores." });
+        res.render("error/generalerror", { Message: "Failed to check inventory." });
         return next();
     }
 });
