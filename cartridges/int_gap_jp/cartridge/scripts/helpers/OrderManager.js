@@ -123,9 +123,7 @@ OrderManager.prototype = {
             }
 
             // Validate country code in shipping address
-            var order = this.dwOrder;
-            var shippingAddress = order.getDefaultShipment().getShippingAddress();
-            if (shippingAddress && shippingAddress.countryCode.value !== "JP") {
+            if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
                 this.logger.error("Order export failed due to invalid country code in shipping address");
                 return {
                     error: "Order export failed due to invalid country code in shipping address"
