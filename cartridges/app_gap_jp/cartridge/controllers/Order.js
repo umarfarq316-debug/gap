@@ -203,7 +203,7 @@ server.replace(
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
-                email: customer.profile ? customer.profile.email : null,
+                email: req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null,
                 showCancelButton: showCancelButton
             });
         } else {

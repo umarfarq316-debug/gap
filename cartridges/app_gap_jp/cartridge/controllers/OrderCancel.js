@@ -18,10 +18,7 @@ server.get('Show', function (req, res, next) {
             cancelReasonsPref = cancelReasonsPref ? JSON.parse(cancelReasonsPref) : [];
 
             var orderModel = orderHelpers.getOrderDetails(req);
-            var email = customer.profile ? customer.profile.email : orderModel.customerEmail;
-            if (empty(email)) {
-                email = req.querystring.email || null;
-            }
+            var email = req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null;
 
             var breadcrumbs = [
                 {

@@ -49,7 +49,7 @@
         </div>
 
         <div class="order-cancel text-center">
-            <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
+            <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
                 <isprint value="${Resource.msg('final.cancel.back.link.cancel.modal','confirmation',null)}" encoding="on" />
             </a>
         </div>
