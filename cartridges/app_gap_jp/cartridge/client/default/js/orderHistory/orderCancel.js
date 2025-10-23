@@ -74,6 +74,7 @@ module.exports = function () {
                 $(".cancel-checkbox").prop("checked", true).prop("disabled", true);
             } else {
                 $(".cancel-checkbox").prop("disabled", false).prop("checked", false);
+                $(".cancel-reason-dropdown").prop("selectedIndex", 0);
             }
         });
 
