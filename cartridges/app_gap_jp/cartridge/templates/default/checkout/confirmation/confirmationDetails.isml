@@ -32,7 +32,7 @@
                     <isif condition="${pdict.showCancelButton}">
                         <div class="text-start mt-2">
                             <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}" class="btn btn-secondary w-100">
-                                <isprint value="${Resource.msg('text.cancel.button, 'confirmation', null)}" encoding="on" />
+                                <isprint value="${Resource.msg('text.cancel.button', 'confirmation', null)}" encoding="on" />
                             </a>
                         </div>
                         <p class="mt-1 mb-0">${Resource.msg('text.static.cancel.new', 'confirmation', null)}</p>
