@@ -116,6 +116,12 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.icm.insertion.post.credentials">
+        <url>https://stage.api.gap.com/logical_inventory_reservations/v2/reservations/bulk_insertions</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-credential service-credential-id="xtm.auth.cred">
         <url>https://wstest2.xtm-intl.com/rest-api/auth/token</url>
         <user-id/>
@@ -175,6 +181,16 @@
         <user-id/>
         <password/>
     </service-credential>
+
+    <service-profile service-profile-id="gaptech.icm.insertion.post.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
 
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
         <timeout-millis>60000</timeout-millis>
@@ -558,6 +574,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.delete.profile</profile-id>
         <credential-id>gaptech.profile.delete.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.icm.insertion.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>icm</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.icm.insertion.post.profile</profile-id>
+        <credential-id>gaptech.icm.insertion.post.credentials</credential-id>
     </service>
 
     <service service-id="OSFLicenseManagerActivationService.http">
