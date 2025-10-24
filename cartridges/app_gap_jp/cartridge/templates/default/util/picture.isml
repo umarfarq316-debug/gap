@@ -20,7 +20,7 @@ params:
 
 <picture class="picture ${!empty(pdict.p_class) && pdict.p_class ? pdict.p_class : ''}">
     <isif condition="${brandHelper.isGAPBrand()}">
-        <img src="${URLUtils.staticURL('/images/gap-cart.png')}" alt="cartlogo" class="d-none cart-page-band"/>
+        <img src="${URLUtils.staticURL('/images/gap-cart.png')}" alt="cartlogo" class="cart-page-band"/>
     </isif>
     <source data-srcset="${image.desktop || ''}" media="(min-width: 1280px)"/>
     <source data-srcset="${image.tablet || ''}" media="(min-width: 767px)"/>
