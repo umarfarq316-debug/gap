@@ -392,6 +392,18 @@
         box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
         color: white;
     }
+    .modal-dialog {
+        @include media-breakpoint-up(lg) {
+            position: fixed;
+            z-index: 2; 
+            bottom: 30px;
+            width: 100%;
+            margin: auto;
+            display: block;
+            left: 0;
+            right: 0;
+        }
+    }
 }
 
 .orderErrorModal {
