@@ -506,7 +506,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             img {
                 height: rem-calc(16);
                 @include media-breakpoint-up(lg) {
-                    height: rem-calc(20);
+                    height: auto;
+                    width: 300px;
                 }
             }
         }
@@ -822,7 +823,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         @include media-breakpoint-up(xl) {
             width: rem-calc(80);
-            margin: 0 rem-calc(24);
+            margin: 0 0 0 rem-calc(24);
         }
     }
 
@@ -984,7 +985,7 @@ header.br:hover .minicart-link {
 }
 
 .navbar-header{
-    padding: 22px 0;
+    padding: 23px 0;
 }
 
 .page[data-action="Search-Show"], .page[data-action="Product-Show"], .page[data-action="Cart-Show"], 
@@ -1006,6 +1007,7 @@ header.br:hover .minicart-link {
 
 .main-menu-container {
     @include media-breakpoint-up(lg) {
-        max-width: 1780px;
+        max-width: 1920px;
+        padding: 0 40px;
     }
 }
