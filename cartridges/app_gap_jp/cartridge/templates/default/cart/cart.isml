@@ -31,6 +31,38 @@
             <div class="container cart cart-page" data-promo-callout-length="${pdict.promoCalloutLength}">
                 <div class="grid-rows">
                     <div class="cart-wrapper justify-content-md-left">
+                        <div class="bopisTabCartTop">
+                            <div id="content" class="tabs-br" role="tablist">
+                                <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                                    <div class="card-header" role="tab" id="heading-material">
+                                        <h5 class="mb-0">
+                                            <a data-bs-toggle="collapse" href="#bopis-collapse" aria-expanded="false" aria-controls="bopis-collapse" class="text-left bopisTabCart tablinks mobile-collapsible">
+                                            <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" style="    margin-right: 16px; margin-top: -3px;"/>
+                                            <img alt="" src="gap/pdp/d_package.svg?$staticlink$" title="" />受け取り可能店舗を選択
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                                        ブランドを選択して下さい。
+                                        <div class="bopis-geolocation mb-1">
+                                            <img src="${URLUtils.staticURL('/images/crosshair.png')}" style="    margin-right: 3px; margin-top: -3px;"/>
+                                            <a href="">現在地を使用</a>
+                                        </div>
+                                        <div class="bopis-storelocation">
+                                            <div class="bopis-selectstore">
+                                                <div class="storetxt">
+                                                    <p class="mb-0 storetextone">Gapストア新宿フラッグス</p>
+                                                    <p class="mb-0 storetexttwo">0.54KM</p>
+                                                </div>
+                                                <div class="storebtn">
+                                                    <button>在庫を確認</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <!---product cards--->
                         <div class="products-card-wrapper">
                             <div class="card-product-info-wrapper">
