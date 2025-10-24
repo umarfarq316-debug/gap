@@ -99,7 +99,7 @@
 .main-menu-container {
     .dropdown-menu.show {
         @include media-breakpoint-up(lg) {
-            top: rem-calc(88);
+            top: rem-calc(58);
         }
     }
 
