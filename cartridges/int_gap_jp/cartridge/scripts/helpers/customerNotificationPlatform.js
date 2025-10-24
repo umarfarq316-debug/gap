@@ -200,7 +200,9 @@ function getPayments(order) {
     var lastFour = "", paymentMode = "";
 
     try {
-        order.paymentInstruments.forEach(function (paymentInstrument) {
+        var paymentInstruments = order.getPaymentInstruments().iterator();
+        while (paymentInstruments.hasNext()) {
+            var paymentInstrument = paymentInstruments.next();
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
             if (order.custom.applePayOrder == "yes") {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
@@ -216,7 +218,7 @@ function getPayments(order) {
                 DisplayCardNumber: paymentMode == "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + lastFour : paymentInstrument.maskedCreditCardNumber,
                 PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
             });
-        });
+        };
     } catch (error) {
         Logger.error(error.stack + " : " + error.message);
     }
