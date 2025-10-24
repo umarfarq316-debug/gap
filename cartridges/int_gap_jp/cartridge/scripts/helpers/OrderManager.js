@@ -513,7 +513,7 @@ OrderManager.prototype = {
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
                      
-                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
@@ -817,7 +817,7 @@ OrderManager.prototype = {
         var discountPromos = this.getPromotions();
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
+            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email"),
         };
 
         var priceBreakdown = [{
