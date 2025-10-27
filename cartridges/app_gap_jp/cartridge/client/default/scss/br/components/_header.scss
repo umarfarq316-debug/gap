@@ -180,8 +180,13 @@ header:not(.sidebarHeader) { // stylelint-disable-line
         .main-menu {
             .main-nav-link {
                 letter-spacing: 2px;
+
+                @include media-breakpoint-up(md) {
+                    padding: rem-calc(12) rem-calc(10);
+                }
+                
                 @include media-breakpoint-up(lg) {
-                    padding: 1.2rem 5rem;
+                    padding: 1.2rem 1.2rem;
                     &:hover{
                         border-bottom: 0;
                         .nav-link {
@@ -192,9 +197,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                     }
                 }
 
-                @include media-breakpoint-between(md, lg) {
-                    padding: 1.2rem 1.5rem;
+                @include media-breakpoint-up(xxl) {
+                    padding: rem-calc(12) rem-calc(50);
                 }
+                
                 .nav-link {
                     @include media-breakpoint-up(lg) {
                         color: $black;
@@ -530,6 +536,9 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         @include media-breakpoint-up(sm) {
             max-width: rem-calc(76);
+        }
+        @include media-breakpoint-up(md) { 
+            width: 30%;
         }
 
         @include media-breakpoint-up(lg) {
@@ -1036,5 +1045,7 @@ header.br:hover .minicart-link {
     }
 }
 .navbar-nav .nav-item.dropdown.main-nav-link:first-child {
-    margin-top: 4px;
+    @include media-breakpoint-down(md) {
+        margin-top: 4px;
+    }
 }
