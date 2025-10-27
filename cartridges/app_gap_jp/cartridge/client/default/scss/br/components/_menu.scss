@@ -1,11 +1,11 @@
 .main-menu {
     .dropdown-item.logo-item {
-        padding: rem-calc(25 0);
+        padding: rem-calc(20 0);
         box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
         margin: 0 rem-calc(16);
 
         img {
-            width: 200px;
+            width: 195px;
         }
     }
 
@@ -71,7 +71,7 @@
         margin-top: 0;
         background-color: $white;
         @include media-breakpoint-down(lg) {
-            padding: rem-calc(20 46 45 46);
+            padding: rem-calc(20 0 45 0);
             .back-button-placeholder {
                 color: $nero;
             }
