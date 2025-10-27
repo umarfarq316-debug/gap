@@ -160,7 +160,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     a {
-        color: $black !important;
+        color: inherit;
     }
 
     .navbar-header {
@@ -842,6 +842,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .minicart-link {
             position: relative;
+            color: $black !important;
 
             .minicart-quantity {
                 background-color: $cart-qty-bg;
