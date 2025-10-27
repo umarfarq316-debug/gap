@@ -44,6 +44,18 @@
                                     </div>
                                     <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
                                         ブランドを選択して下さい。
+                                        <div class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
+                                            <select id="regionSelectBopis"
+                                                name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
+                                                class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1">
+                                                <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
+                                                <option>GAP</option>
+                                                <option>BR</option>
+                                            </select>
+                                            <label class="form-control-label form-con-store storebopislabel" for="storeInventory">
+                                                対象店舗
+                                            </label>
+                                        </div>
                                         <div class="bopis-geolocation mb-1">
                                             <img src="${URLUtils.staticURL('/images/crosshair.png')}" style="    margin-right: 3px; margin-top: -3px;"/>
                                             <a class="no-underline" href="">現在地を使用</a>
