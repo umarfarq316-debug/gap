@@ -160,7 +160,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     a {
-        color: $black !important;
+        color: inherit;
     }
 
     .navbar-header {
@@ -561,11 +561,11 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .nav-link {
-                padding: rem-calc(15) rem-calc(32);
+                padding: rem-calc(12) rem-calc(32);
                 font-size: rem-calc(16);
 
                 @include media-breakpoint-down(lg) {
-                    padding: rem-calc(12) 0 rem-calc(12);
+                    padding: rem-calc(15) 0 rem-calc(12);
                 }
             }
         }
@@ -842,6 +842,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .minicart-link {
             position: relative;
+            color: $black !important;
 
             .minicart-quantity {
                 background-color: $cart-qty-bg;
