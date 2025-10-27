@@ -2054,10 +2054,27 @@
             }
         }
     }
+    .regionBopisSelect {
+        .custom-select.svg-bg-icon-arrow-down {
+            background-position: 98%;
+        }
+    }
+    .moveup-label-bopis .form-select + .form-con-store {
+        top: -0.8rem !important;
+        background-color: #FFF !important;
+        padding: 0 3px !important;
+        font-size: 12px !important;
+    }
+    #regionSelectBopis .disabled-option {
+        display: none;
+    }
     .bopisSelectorDesktop .bopislineiteamsec {
         @include media-breakpoint-down(sm) {
             display: none;
         }
+    }
+    .storebopislabel {
+        margin-top: -3px;
     }
     .bopisSelectorMobile {
         .line-item-total-price, hr.line-header-divider {
