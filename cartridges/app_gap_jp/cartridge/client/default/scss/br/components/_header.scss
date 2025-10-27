@@ -160,7 +160,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
     }
 
     a {
-        color: inherit;
+        color: $black !important;
     }
 
     .navbar-header {
@@ -492,6 +492,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             max-width: none;
             display: none;
         }
+        @include media-breakpoint-down(md) {
+            width: auto;
+            gap: 15px;
+        }
     }
 
     .header-logo {
@@ -504,7 +508,8 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .site-logo {
             img {
-                height: rem-calc(16);
+                height: auto;
+                width: 200px;
                 @include media-breakpoint-up(lg) {
                     height: auto;
                     width: 300px;
@@ -527,6 +532,10 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             justify-content: end;
             width: 22%;
             max-width: none;
+        }
+        @include media-breakpoint-down(sm) {
+            width: auto;
+            gap: 15px;
         }
     }
 
@@ -552,7 +561,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
 
             .nav-link {
-                padding: rem-calc(12) rem-calc(32);
+                padding: rem-calc(15) rem-calc(32);
                 font-size: rem-calc(16);
 
                 @include media-breakpoint-down(lg) {
@@ -986,6 +995,10 @@ header.br:hover .minicart-link {
 
 .navbar-header{
     padding: 23px 0;
+    @include media-breakpoint-down(lg) {
+        padding: 7px 0;
+        height: auto;
+    }
 }
 
 .page[data-action="Search-Show"], .page[data-action="Product-Show"], .page[data-action="Cart-Show"], 
