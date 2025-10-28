@@ -855,7 +855,7 @@ OrderManager.prototype = {
     getPaymentInfo: function () {
         var paymentInfo = [];
         try {
-            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
                 // Handle Apple Pay Instruments
                 var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
