@@ -157,6 +157,16 @@ var address = require("../components/address");
 
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function () {
                 var url = $(this).attr("href");
+            
+                $.spinner().start();
+                // Add custom text below the spinner
+                if ($(".custom-spinner-text").length === 0) {
+                    $("body").append(`
+                        <div class="custom-spinner-text">
+                            PayPayに移行しています。 画面を閉じたり、リフレッシュしたりしないでください。
+                        </div>
+                    `);
+                }
                 $.ajax({
                     url: url,
                     method: "GET",
@@ -168,6 +178,10 @@ var address = require("../components/address");
                     },
                     error: function () {
                         console.error("Failed to update selected payment method");
+                    },
+                    complete: function () {
+                        $.spinner().stop();
+                        $(".custom-spinner-text").remove();
                     }
                 });
             });
