@@ -2,7 +2,7 @@ footer {
     font-weight: 400;
 
     .footer-bottom {
-        background-color: $new-br-off-white;
+        background-color: $light-gray;
         color: $black;
         .drawer-collapse {
             width: inherit;
@@ -201,7 +201,7 @@ footer {
 footer {
     .footer-menu {
         @extend %body16;
-        background-color: $new-br-off-white;
+        background-color: $light-gray;
         font-weight: 400;
         padding: rem-calc(0 16);
         border-bottom: 1px solid $black;
