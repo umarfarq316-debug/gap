@@ -585,9 +585,6 @@ input::placeholder {
 #trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
 }
-.homepage-br .br .search .form-control.search-field.header-search-input::placeholder, .homepage-br .br .search .form-control.search-field.header-br-search::placeholder {
-    color: white !important;
-}
 .homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder, .homepage-br .br .navbar-header:hover .form-control.search-field.header-br-search::placeholder  {
     color: black !important;
 }
@@ -960,28 +957,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .pr-histogram-count {
         color: black !important;
-    }
-}
-header {
-    &:not(.sidebarHeader).fixed {
-        .navbar-header {
-            .site-search {
-                .header-search-input {
-                    &::placeholder {
-                        color: white !important;
-                    }
-                }
-            }
-            &:hover {
-                .site-search {
-                    .header-search-input {
-                        &::placeholder {
-                            color: black !important;
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 

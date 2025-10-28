@@ -332,7 +332,8 @@ module.exports = {
                     product_quantity : prod_qty,
                     product_sku : [product.id],
                     sfcc: utagData.sfcc,
-                    hashed_customer_email: utagData.hashed_customer_email
+                    hashed_customer_email: utagData.hashed_customer_email,
+                    customer_uuid: utagData.customer_uuid
                 };
 
                 window.utag.view(viewData);
@@ -362,7 +363,8 @@ module.exports = {
                     product_quantity : prod_qty,
                     product_sku : [product.id],
                     sfcc: utagData.sfcc,
-                    hashed_customer_email: utagData.hashed_customer_email
+                    hashed_customer_email: utagData.hashed_customer_email,
+                    customer_uuid: utagData.customer_uuid
                 };
 
                 window.utag.view(viewData);
