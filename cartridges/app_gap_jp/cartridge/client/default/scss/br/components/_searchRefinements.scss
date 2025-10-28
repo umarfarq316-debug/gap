@@ -263,7 +263,7 @@
 }
 
 .refinement-bar {
-    background-color: $white;
+    background-color: #F6F4EB;
     display: none;
     overflow-y: auto;
     left: 0;
@@ -359,7 +359,7 @@
 
     .apply-filter {
         box-shadow: 0px -1px 6px 0px rgba(0, 0, 0, 0.10);
-        background-color: $white;
+        background-color: #F6F4EB;
 
         @include media-breakpoint-up(lg) {
             max-width: 325px;
