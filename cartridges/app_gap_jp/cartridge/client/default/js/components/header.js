@@ -169,7 +169,7 @@ module.exports = function () {
         // Hide App download banner 
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('sourceApp') === 'nativeAppLogin') {
-            $('.header-inner-msg').hide();
+            $('.header-inner-msg').removeClass('d-flex').hide();
         }
 
     });
