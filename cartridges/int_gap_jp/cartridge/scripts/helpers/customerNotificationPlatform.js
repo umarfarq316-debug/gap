@@ -206,9 +206,15 @@ function getPayments(order) {
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
             if (order.custom.applePayOrder == "yes") {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
-                var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
-                lastFour = paymentData.last_four;
-                paymentMode = paymentData.payment_mode;
+                authResponseString = JSON.parse(authResponseString);
+                if (!empty(authResponseString) && "auth_response" in authResponseString) {
+                    var paymentData = authResponseString.auth_response.authorizations.apple_pay;
+                    lastFour = paymentData.last_four;
+                    paymentMode = paymentData.payment_mode;
+                } else {
+                    paymentMode = Enums.PaymentMethod.mode;
+                    lastFour = paymentInstrument.creditCardNumberLastDigits;
+                }
             }
             var paymentCard = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
             var cardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
