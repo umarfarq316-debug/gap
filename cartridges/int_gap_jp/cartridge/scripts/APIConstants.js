@@ -31,7 +31,7 @@ module.exports = {
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
-    PAYPAY_TOKEN_SERVICE: "gaptech.opm.token.post",
+    PAYPAY_TOKEN_SERVICE: "gaptech.payment.paypay.initiate.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",

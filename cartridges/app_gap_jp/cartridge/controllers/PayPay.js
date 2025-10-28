@@ -51,7 +51,17 @@ server.get("Initiate", function (req, res, next) {
         return next();
     }
     
-    var tokenResponse = payPayService.initiateToken(currentBasket);
+    var order = COHelpers.createOrder(currentBasket);
+    if (!order) {
+        res.json({
+            error: true,
+            errorType: "technical",
+            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+        });
+        return next();
+    }
+
+    var tokenResponse = payPayService.initiateToken(order);
 
     if (tokenResponse) {
         res.json({
@@ -74,15 +84,15 @@ server.get("Initiate", function (req, res, next) {
  */
 server.get("Callback", function (req, res, next) {
     try {
-        var currentBasket = BasketMgr.getCurrentBasket();
+        var orderNo = req.querystring.orderNo;
 
-        if (!currentBasket) {
-            Logger.error("PayPay Callback: No active basket found");
+        if (!orderNo) {
+            Logger.error("PayPay Callback: No order number found");
             res.redirect(URLUtils.https("Cart-Show"));
             return next();
         }
 
-        var order = COHelpers.createOrder(currentBasket);
+        var order = OrderMgr.getOrder(orderNo);
         if (!order) {
             res.json({
                 error: true,
@@ -99,7 +109,7 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
-        var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, currentBasket, redirectResult);
+        var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, null, redirectResult);
 
         if (paypayAuthFraudResponseResult.error) {
             Transaction.wrap(function () {

@@ -80,7 +80,7 @@ function processPayPayAuthFraud(order, currentBasket, redirectResult) {
         );
 
         var paypayAuthFraudResponse = authFraudHelper.getCCAuthFraudService().send({
-            body: paypayAuthFraudRequestBody
+            "body": paypayAuthFraudRequestBody
         });
 
         paypayAuthFraudResponse = paypayAuthFraudResponse && paypayAuthFraudResponse.response
