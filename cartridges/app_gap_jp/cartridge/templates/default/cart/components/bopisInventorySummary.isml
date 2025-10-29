@@ -1,38 +1,9 @@
-<isdecorate template="null">
-  <isif condition="${!pdict.api || !pdict.api.ok}">
-    <div class="bopis-summary bopis-summary--error">
-      Inventory check failed
-      <isif condition="${pdict.api && pdict.api.error}"> (${pdict.api.error})</isif>.
+<isif condition="${!pdict || !pdict.api.ok}">
+    <div class="bopis-inv-error">
+        <isprint value="${pdict && pdict.api.error ? pdict.api.error : 'No data'}" />
     </div>
-  <iselse>
-    <div class="bopis-summary" data-store-id="${pdict.api.storeId}" data-brand="${pdict.api.brand}">
-      <isif condition="${pdict.api.totalSkus == 0}">
-        <div class="bopis-summary__line">No eligible pickup items for this brand.</div>
-      <iselse>
-        <div class="bopis-summary__line">
-          ${pdict.api.inStockCount} out of ${pdict.api.totalSkus} are in stock.
-        </div>
-      </iselse>
-      </isif>
-
-      <ul class="bopis-summary__items">
-        <isloop items="${Object.keys(pdict.api.lineItems || {})}" var="uuid">
-          <isif condition="${pdict.api.lineItems[uuid]}">
-            <li class="bopis-summary__item" data-pli="${uuid}">
-              <isif condition="${pdict.api.lineItems[uuid].inStock}">
-                <span class="ok">✔</span>
-              <iselse>
-                <span class="no">✖</span>
-              </iselse>
-              </isif>
-              SKU: ${pdict.api.lineItems[uuid].productId}
-              — Need: ${pdict.api.lineItems[uuid].requestedQty}
-              — Avail: ${pdict.api.lineItems[uuid].availableQty}
-            </li>
-          </isif>
-        </isloop>
-      </ul>
+<iselse/>
+    <div class="bopis-inv-summary">
+        <span>${pdict.api.inStockCount} out of ${pdict.api.totalSkus} are in stock at store ${pdict.api.storeId}</span>
     </div>
-  </iselse>
-  </isif>
-</isdecorate>
+</isif>

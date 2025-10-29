@@ -158,6 +158,20 @@
             <attribute-definition attribute-id="lastModified"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisSelectedStoreId">
+                <display-name xml:lang="x-default">BOPIS Selected Store ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisSelectedBrand">
+                <display-name xml:lang="x-default">BOPIS Selected Brand</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="sessionAddressBook">
                 <display-name xml:lang="x-default">Session Address Book</display-name>
                 <type>text</type>
@@ -192,6 +206,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisSelectedStoreId"/>
+                <attribute attribute-id="bopisSelectedBrand"/>
+            </attribute-group>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
@@ -3385,6 +3404,18 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisExclusionStartDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion Start</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisExclusionEndDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion End</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="SizeCode">
                 <display-name xml:lang="x-default">SizeCode</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeCode for men, women and kids products.</description>
@@ -4793,6 +4824,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisExclusionStartDate"/>
+                <attribute attribute-id="bopisExclusionEndDate"/>
+            </attribute-group>
             <attribute-group group-id="ExternalSearch">
                 <display-name xml:lang="x-default">Search Engine Optimization Support</display-name>
                 <attribute attribute-id="pageTitle" system="true"/>
@@ -5338,6 +5374,27 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="fulfillmentType">
+                <display-name xml:lang="x-default">Fulfillment Type</display-name>
+                <type>enum-of-string</type>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Ship</display>
+                        <value>ship</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Pickup</display>
+                        <value>pickup</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeId">
+                <display-name xml:lang="x-default">Pickup Store ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="familyStatus">
                 <display-name xml:lang="x-default">Family Status</display-name>
                 <type>enum-of-string</type>
