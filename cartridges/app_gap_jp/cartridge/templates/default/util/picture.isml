@@ -19,9 +19,8 @@ params:
 <isset name="p_data_attrs" value="${pdict.p_data_attrs || ''}" scope="page"/>
 
 <picture class="picture ${!empty(pdict.p_class) && pdict.p_class ? pdict.p_class : ''}">
-    <isif condition="${brandHelper.isGAPBrand()}">
-        <img src="${URLUtils.staticURL('/images/gap-cart.png')}" alt="cartlogo" class="cart-page-band"/>
-    </isif>
+    <img src="${URLUtils.staticURL('/images/gap-cart.png')}" alt="cartlogo" class="cart-page-band-gap d-none"/>
+    <img src="${URLUtils.staticURL('/images/br-bopis.png')}" alt="cartlogo" class="cart-page-band-br d-none"/>
     <source data-srcset="${image.desktop || ''}" media="(min-width: 1280px)"/>
     <source data-srcset="${image.tablet || ''}" media="(min-width: 767px)"/>
     <source data-srcset="${image.mobile || ''}" media="(min-width: 320px)"/>

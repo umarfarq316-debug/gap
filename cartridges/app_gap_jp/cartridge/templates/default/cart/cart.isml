@@ -57,8 +57,7 @@
                                             </label>
                                         </div>
                                         <div class="bopis-geolocation mb-1">
-                                            <img src="${URLUtils.staticURL('/images/crosshair.png')}" style="    margin-right: 3px; margin-top: -3px;"/>
-                                            <a class="no-underline" href="">現在地を使用</a>
+                                            <a class="no-underline bopisgeolocation" href="">現在地を使用</a>
                                         </div>
                                         <div class="bopis-storelocation">
                                             <div class="bopis-selectstore">
