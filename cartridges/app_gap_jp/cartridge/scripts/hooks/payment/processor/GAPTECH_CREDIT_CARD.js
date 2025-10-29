@@ -253,8 +253,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
 
         // Handle Apple Pay soft decline or null response
         if (isApplePayOrder && ((authResponse && authResponse.result === Enums.PaymentStatus.SOFTDECLINE) || (ccAuthFraudResponse && ccAuthFraudResponse.response == null))) {
-            error = false;
-            errorCode = "APPLEPAY_SOFT_DECLINE";
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
         }
 
         // Set fraud validation code if present
@@ -273,9 +273,14 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
     } catch (e) {
-        error = false;
-        var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
-        Logger.error(messageID, orderNumber, e.message, e.stack);
+        if (basket.custom.applePayOrder === "yes") {
+            error = true;
+            errorCode = "APPLEPAY_HARD_DECLINE";
+        } else {
+            error = false;
+            var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
+            Logger.error(messageID, orderNumber, e.message, e.stack);
+        }
     }
 
 
