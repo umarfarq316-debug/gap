@@ -2089,6 +2089,30 @@
     .new-quantity .quantity-btns {
         height: 40px;
     }
+    .has-gap .cart-page-band-gap {
+        display: block !important;
+        position: absolute;
+        bottom: 0;
+    }
+    .has-br .cart-page-band-br {
+        display: block !important;
+        position: absolute;
+        bottom: 0;
+    }
+    .bopisgeolocation {
+        &::before {
+            content: "";
+            position: relative;
+            display: inline-block;
+            top: rem-calc(4);
+            width: 1.8rem;
+            height: 1.8rem;
+            background-image: url($icon-store-location);
+            background-repeat: no-repeat;
+            background-size: rem-calc(18);
+            margin-right: rem-calc(10);
+        }
+    }
     .bopisTabCart {
         background: #F1F1F2;
         padding: 16px;
