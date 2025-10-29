@@ -134,4 +134,44 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
     }
 });
 
+server.get('SelectBopisStore', server.middleware.https, function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var URLUtils  = require('dw/web/URLUtils');
+    var Transaction = require('dw/system/Transaction');
+
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    // var invChecker = require('*/cartridge/scripts/helpers/bopisInventory'); // your checker
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers'); // brand method selector (default shipment)
+
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+
+    if (!storeId) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+
+    var summary = invHelper.checkBasketInventory(storeId, brand);
+    if (!summary || !summary.ok) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+
+    var basket = BasketMgr.getCurrentBasket();
+    if (basket) {
+        Transaction.wrap(function () {
+            invHelper.setBopisSelection(basket, storeId, brand);
+            invHelper.applyBopisAvailabilityToPLIs(basket, summary);
+
+            //just in case, recalculate basket
+            basketCalculationHelpers.calculateTotals(basket);
+            cartHelpers.setShippingMethod();
+        });
+    }
+
+    res.redirect(URLUtils.url('Cart-Show'));
+    return next();
+});
+
 module.exports = server.exports();

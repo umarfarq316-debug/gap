@@ -5,13 +5,24 @@
 <input type="hidden"  class="isLineItemAvailable" value="${pdict.isLineItemAvailable ? true : false}">
 <input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isloop items="${pdict.items}" var="lineItem">
+
+    
     <isif condition="${lineItem.productType === 'bundle'}">
         <isinclude template="cart/productCard/cartBundleCard" />
+        <!-- NEW: per-line fulfillment links -->
+        <isinclude template="cart/components/pliFulfillmentLinks"></isinclude>
+
     <iselse>
         <isif condition="${lineItem.noProduct === true}">
             <isinclude template="cart/productCard/uncategorizedCartProductCard" />
+            <!-- NEW -->
+            <isinclude template="cart/components/pliFulfillmentLinks"></isinclude>
+
         <iselse>
             <isinclude template="cart/productCard/cartProductCard" />
+            <!-- NEW -->
+            <isinclude template="cart/components/pliFulfillmentLinks">
+            </isinclude>
         </isif>
     </isif>
 </isloop>

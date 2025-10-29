@@ -189,6 +189,25 @@
 
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
+        <isset name="selectedBrand" value="${'gap'}" scope="page" />
+
+        <div class="bopis-storelocation">
+            <div class="bopis-selectstore">
+                <div class="storetxt">
+                    <p class="mb-0 storetextone">Gapストア新宿フラッグス</p>
+                    <p class="mb-0 storetexttwo">0.54KM</p>
+                </div>
+                <div class="storebtn">
+                    <a href="${URLUtils.url('Stores-CheckBopisInventory','storeId','3616','brand',selectedBrand)}">Check store inv</a>
+                    <a href="${URLUtils.url('Stores-SelectBopisStore','storeId','3616','brand',selectedBrand)}">select store</a>
+                </div>
+            </div>
+
+            <div class="bopis-summary mt-2">
+                <isinclude url="${URLUtils.url('Stores-CheckBopisInventory','storeId','3616','brand',selectedBrand)}" />
+            </div>
+        </div>
+
         <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventory', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>
 </isdecorate>
