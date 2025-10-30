@@ -36,7 +36,7 @@
                             <isif condition="${attribute.attributeId == "color"}">
                                 <p class="line-item-attributes">
                                     <span class="attribute-name">
-                                        <isprint value="${Resource.msg('label.item.color', 'cart', null)}" encoding="on" />:
+                                        <isprint value="${Resource.msg('label.item.color', 'cart', null)}" encoding="on" />
                                     </span>
                                     <span class="attribute-value">
                                         <isprint value="${attribute.displayValue}" encoding="on" />
@@ -47,7 +47,7 @@
                         <isif condition="${lineItem.sizeWithLengthAttribute != null}">
                             <p class="line-item-attributes">
                                 <span class="attribute-name">
-                                    <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                                    <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />
                                 </span>
                                 <span class="attribute-value">
                                     <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
