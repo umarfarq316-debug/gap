@@ -1933,7 +1933,9 @@
         margin-top: -16px;
         padding: 16px;
         background: #F1F1F2;
-        padding-top: 0;
+        padding-bottom: 3px;
+        margin-bottom: 16px;
+        border-radius: 0 0 5px 5px;
     }
     .bopis-storelocation {
         max-height: rem-calc(272);
@@ -1974,6 +1976,13 @@
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
         margin-left: 0;
+        min-width: 150px;
+        height: 184px;
+
+        @include media-breakpoint-down(sm) {
+            min-width: 90px;
+            min-height: 116px;
+        }
     }
     .cart-page .product-info .item-image {
         margin-right: 0;
@@ -1986,6 +1995,7 @@
     }
     .cart-page .product-info .product-container .item-attributes {
         width: 100%;
+        margin-left: 16px;
 
         @include media-breakpoint-down(sm) {
             margin-left: 8px;
@@ -2053,6 +2063,13 @@
         border: none;
         text-align: right;
         padding-right: 0;
+        text-decoration: underline;
+    }
+    .product-price .line-item-price-info::after {
+        content: " ";
+    }
+    .bopisgeolocation {
+        color: #002554;
     }
     .linebopis {
         .line-item-divider {
@@ -2118,6 +2135,7 @@
             background-repeat: no-repeat;
             background-size: rem-calc(18);
             margin-right: rem-calc(10);
+            color: #002554;
         }
     }
     .bopisTabCart {
