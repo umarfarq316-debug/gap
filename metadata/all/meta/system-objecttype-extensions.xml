@@ -4018,6 +4018,19 @@
                 <order-required-flag>false</order-required-flag>
                 <externally-defined-flag>false</externally-defined-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncTruncProductName">
+                <display-name xml:lang="x-default">Product Name Without Spaces</display-name>
+                <description xml:lang="x-default">product name without spaces</description>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>true</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="gapIncVideoThumbnail">
                 <display-name xml:lang="x-default">Video Thumbnail</display-name>
                 <description xml:lang="x-default">Used for PDP alternate view video thumbnail</description>
@@ -4861,6 +4874,7 @@
                 <attribute attribute-id="gapIncdivisionName"/>
                 <attribute attribute-id="maxOrderQuantity"/>
                 <attribute attribute-id="productPageMaxQuantity"/>
+                <attribute attribute-id="gapIncTruncProductName"/>
             </attribute-group>
             <attribute-group group-id="GAPCustomAttributes">
                 <display-name xml:lang="x-default">Gap Custom Attributes</display-name>
