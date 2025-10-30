@@ -6,7 +6,11 @@
 
 <iscomment> if the coupon code has expired, show the error message. </iscomment>
 <isif condition="${session.custom.couponLineItemValid === false}">
-    <span class="coupon-expire-error-message" role="alert">${Resource.msg('coupon.expire.error.message','cart', null)}</span>
+    <isif condition="${pdict.customerRedemptionLimitExceeded && pdict.customerRedemptionLimitExceeded === true}">
+        <span class="coupon-expire-error-message" role="alert">${Resource.msg('error.redemption.limit.exceeded','cart', null)}</span>
+    <iselse/>
+        <span class="coupon-expire-error-message" role="alert">${Resource.msg('coupon.expire.error.message','cart', null)}</span>
+    </isif>
 </isif>
 <isif condition="${!empty(pdict.totals) && !empty(pdict.totals.discounts)}">
     <isloop items="${pdict.totals.discounts}" var="discount" status="loopStatus">

@@ -123,6 +123,14 @@ OrderManager.prototype = {
                     }
                 };
             }
+
+            // Validate country code in shipping address
+            if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
+                this.logger.error("Order export failed due to invalid country code in shipping address");
+                return {
+                    error: "Order export failed due to invalid country code in shipping address"
+                };
+            }
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);

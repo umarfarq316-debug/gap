@@ -10,6 +10,7 @@ var URLUtils = require("dw/web/URLUtils");
 var StringUtils = require('dw/util/StringUtils');
 var Calendar = require("dw/util/Calendar");
 var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+
 exports.authorizeOrderPayment = function (order) {
     if (!order) {
         var redirectUrl = URLUtils.url("Cart-Show");
