@@ -15,7 +15,7 @@
                                     </div>
                                     <div class="item-attributes">
                                         <div class="product-name pb-1">
-                                            <a class="no-underline" href="${URLUtils.https('Product-Show', 'pid', item.productID)}">
+                                            <a class="no-underline" href="${item.productURL}">
                                                 <isprint value="${item.name}" encoding="on" />
                                             </a>
                                         </div>
