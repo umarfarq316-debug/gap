@@ -282,7 +282,7 @@
         }
     }
     .modal-footer {
-        background-color: $light-gray;
+        background-color: $white;
         .col-12 {
             @include media-breakpoint-down(sm) {
                 margin: 0;
@@ -301,7 +301,7 @@
     }
     .modal-header,
     .modal-body {
-        background-color: $light-gray;
+        background-color: $white;
     }
 
     .modal-body {
@@ -310,7 +310,7 @@
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-content {
-    background-color: #f6f4eb;
+    background-color: $white;
 }
 
 .add-to-cart-modal-container .modal-dialog .modal-bottom .proceed-checkout {
@@ -491,7 +491,7 @@
 }
 
 .page[data-action="Search-Show"] {
-    background-color: $light-gray;
+    background-color: $white;
     footer {
         margin-top: rem-calc(20);
         @include media-breakpoint-up(lg) {
@@ -584,9 +584,6 @@ input::placeholder {
 }
 #trackorder-form-email ~ .form-control-label, input#trackorder-form-number ~ .form-control-label {
     color: $gray80 !important;
-}
-.homepage-br .br .search .form-control.search-field.header-search-input::placeholder, .homepage-br .br .search .form-control.search-field.header-br-search::placeholder {
-    color: white !important;
 }
 .homepage-br .br .navbar-header:hover .form-control.search-field.header-search-input::placeholder, .homepage-br .br .navbar-header:hover .form-control.search-field.header-br-search::placeholder  {
     color: black !important;
@@ -910,7 +907,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .dropdown-item a {
     @include media-breakpoint-down(sm) {
-        color: black !important;
+        color: black;
     }
 }
 .js-button-close.link.position-fixed.btn-close-placeholder {
@@ -960,28 +957,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .pr-histogram-count {
         color: black !important;
-    }
-}
-header {
-    &:not(.sidebarHeader).fixed {
-        .navbar-header {
-            .site-search {
-                .header-search-input {
-                    &::placeholder {
-                        color: white !important;
-                    }
-                }
-            }
-            &:hover {
-                .site-search {
-                    .header-search-input {
-                        &::placeholder {
-                            color: black !important;
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -1069,12 +1044,12 @@ header {
                 .plp-sticky-search {
                     width: 29rem !important;
                     background: transparent !important;
-                    border-bottom: 1px solid white !important;
+                    border-bottom: 1px solid black !important;
                     padding: 0 !important;
                     height: 45px;
                 }
                 .navbar-header .plp-sticky-search .sitewide-1ruccov-getStyledKeywordElementLi {
-                    color: $white !important;
+                    color: $black !important;
                 }
             }
         }
@@ -1338,7 +1313,7 @@ header {
         padding-top: 0;
     }
     .modal-header , .modal-body {
-        background-color: $light-gray;
+        background-color: $white;
     }
     .add-to-cart {
         background-color: $black;
