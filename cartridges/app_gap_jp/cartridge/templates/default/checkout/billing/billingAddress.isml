@@ -60,7 +60,7 @@
                 ${billingFields.country.htmlName}
             "
         >
-            <isset name="defaultCountryCode" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("countryCode").value}" scope="page" />
+            <isset name="defaultCountryCode" value="${require("*/cartridge/scripts/helpers/preference").getCountryCode()}" scope="page" />
             <input class="form-control billingCountry form-field-country" id="billingCountry${lineItem ? lineItem.UUID : 'default'}"
                 <isprint value=${addressFields.country.attributes} encoding="off"/>
                 autocomplete="billing country"
