@@ -42,7 +42,7 @@
                                             </a>
                                         </h5>
                                     </div>
-                                    <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                                    <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
                                         ブランドを選択して下さい。
                                         <div class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
                                             <select id="regionSelectBopis"
@@ -56,20 +56,10 @@
                                                 対象店舗
                                             </label>
                                         </div>
-                                        <div class="bopis-geolocation mb-1">
-                                            <a class="no-underline bopisgeolocation" href="">現在地を使用</a>
+                                        <div id="bopis-geolocation" class="bopis-geolocation mb-1">
+                                            <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation" href="">現在地を使用</a>
                                         </div>
-                                        <div class="bopis-storelocation">
-                                            <div class="bopis-selectstore">
-                                                <div class="storetxt">
-                                                    <p class="mb-0 storetextone">Gapストア新宿フラッグス</p>
-                                                    <p class="mb-0 storetexttwo">0.54KM</p>
-                                                </div>
-                                                <div class="storebtn">
-                                                    <button>在庫を確認</button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container"></div>
                                     </div>
                                 </div>
                             </div>
