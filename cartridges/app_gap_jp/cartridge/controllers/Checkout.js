@@ -78,6 +78,7 @@ server.replace(
         if (session.custom.couponLineItemValid === false) {
             session.custom.couponLineItemValid = true;
         }
+        // Remove any invalid coupon code
         var viewData = res.getViewData();
         if (currentBasket && currentBasket.couponLineItems.length) {
             cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
