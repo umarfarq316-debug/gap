@@ -10,6 +10,7 @@ var URLUtils = require("dw/web/URLUtils");
 var StringUtils = require('dw/util/StringUtils');
 var Calendar = require("dw/util/Calendar");
 var paymentDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+
 exports.authorizeOrderPayment = function (order) {
     if (!order) {
         var redirectUrl = URLUtils.url("Cart-Show");
@@ -90,13 +91,13 @@ exports.createOrder = function (currentBasket, event) {
         
         //Perform AVS verfication for Apple Pay Address
         applePayHelper.validateAndUpdateApplePayAddress(currentBasket);
+        // Validate if Prefecture name is present for Japan locale
         if (currentBasket.custom.applePayOrder === "yes") {
             shippingAddress = currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress;
 
             if (shippingAddress && !empty(shippingAddress.postalCode)) {
                 var formatted = "postalCode" in shippingAddress ? applePayHelper.formatStateCode(shippingAddress.postalCode) : null;
                 var prefName = !empty(formatted) && formatted !== undefined ? paymentDataHelper.getPrefectureName(formatted.substring(0, 2)) : null; // same function you already use
-
                 if (!prefName) {
                     // Decline: reset basket & return error hook result (consistent with your other early exits)
                     applePayLogger.error("Apple Pay decline: missing prefecture name (postal=" + shippingAddress.postalCode + ")");

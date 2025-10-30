@@ -110,6 +110,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                             initialSlide: 0,   // Always start from the first tile
                             slidesToShow: noOfTilesxs ? noOfTilesxs : 2.5,
                             slidesToScroll: 1,
+                            swipeToSlide: true,
                             variableWidth: false, // optional, set true if you want different widths
                             responsive: [
                                 {
@@ -120,6 +121,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                         slidesToScroll: Math.floor(noOfTilesmd || 5.1),
                                         dots: showIndicatorsmd == "indicators-md" ? true : false,
                                         arrows: true,
+                                        swipeToSlide: true,
                                         initialSlide: 0,
                                         centerMode: false
                                     }
@@ -132,6 +134,7 @@ function fillDomElement(einsteinResponse, $parentElement) {
                                         slidesToScroll: 1,
                                         dots: showIndicatorssm == "indicators-sm" ? true : false,
                                         arrows: showArrowssm == "controls-sm" ? true : false,
+                                        swipeToSlide: true,
                                         centerMode: false
                                     }
                                 }
@@ -139,14 +142,22 @@ function fillDomElement(einsteinResponse, $parentElement) {
                         });
 
                         // Add class to slick-track ONLY when xs = 2.5 (bind BEFORE init)
-                        var xsVal = parseFloat(noOfTilesxs || 2.5);
-                        if (xsVal === 2.5) {
-                            $(".einstein-carousel").addClass('twoslides');
-                        }
+                        $(".einstein-carousel").each(function () {
+                            var $carouselWrapper = $(this);
+                            // read xs value from data attribute
+                            var xsVal = parseFloat($carouselWrapper.data("xs") || 2.5);
+                            // count slick slides inside THIS carousel
+                            var totalSlides = $carouselWrapper.find(".slick-slide").length;
+                            if (xsVal === 2.5 && totalSlides > 2) {
+                                $carouselWrapper.addClass("twoslides");
+                            } else {
+                                $carouselWrapper.removeClass("twoslides");
+                            }
+                        });
                     });
-        
+
                     slideContainer.removeClass("d-none");
-        
+
                     $("[class^=carousel-control-]").remove();
                 }, 2000);
             },

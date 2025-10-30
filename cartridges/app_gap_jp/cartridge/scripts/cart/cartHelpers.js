@@ -602,12 +602,18 @@ base.addProductToCart = function (currentBasket, productId, quantity, childProdu
 };
 
 /**
- * If the coupon code is invalid, remove it and save the value in session flagged.
- * @param {dw.order.Basket} currentBasket - Current users's basket
+ * Remove any invalid coupon line items from the basket and set a flag on the viewData to inform
+ * the user that a coupon was removed due to being invalid.
+ * @param {dw.order.Basket} currentBasket - The current basket
+ * @param {Object} viewData - The view data object
  */
-base.removeInvalidCouponLineItem = function (currentBasket) {
+base.removeInvalidCouponLineItem = function (currentBasket, viewData) {
+    viewData.customerRedemptionLimitExceeded = false;
     collections.find(currentBasket.couponLineItems, function (couponLineItem) {
         if (!couponLineItem.valid) {
+            if (couponLineItem.statusCode === "CUSTOMER_REDEMPTION_LIMIT_EXCEEDED") {
+                viewData.customerRedemptionLimitExceeded = true;
+            }
             Transaction.wrap(function () {
                 currentBasket.removeCouponLineItem(couponLineItem);
                 session.custom.couponLineItemValid = false;
