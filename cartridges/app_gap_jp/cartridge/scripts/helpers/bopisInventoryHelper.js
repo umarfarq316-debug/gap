@@ -1,0 +1,250 @@
+"use strict";
+
+/**
+ * BOPIS Inventory Helper — checks basket items against SFCC store inventory.
+ * - Uses ProductInventoryMgr, ProductInventoryList, ProductInventoryRecord
+ * - Store inventory list ID = storeId
+ * - Gates by brand and exclusion window (no separate isBopisEligible flag)
+ */
+
+var BasketMgr = require("dw/order/BasketMgr");
+var StoreMgr = require("dw/catalog/StoreMgr");
+var ProductInventoryMgr = require("dw/catalog/ProductInventoryMgr");
+var Calendar = require("dw/util/Calendar");
+var Transaction = require("dw/system/Transaction");
+
+function lower(v) {
+    return (v && String(v).toLowerCase()) || "";
+}
+
+function getBrandFromPLI(pli) {
+    try {
+        if (pli.custom && pli.custom.brand) return lower(pli.custom.brand);
+        if (pli.product && pli.product.custom && pli.product.custom.brand)
+            return lower(pli.product.custom.brand);
+    } catch (e) {}
+    return "";
+}
+
+function isBopisEligible(pli) {
+    try {
+        if (pli.custom && pli.custom.isBopisEligible === false) return false;
+        if (pli.product && pli.product.custom && pli.product.custom.isBopisEligible === false)
+            return false;
+    } catch (e) {}
+    return true;
+}
+
+/**
+ * Exclusion rule:
+ * If now is within [start, end] → not BOPIS candidate (skip).
+ * If only start set → exclude when now >= start.
+ * If only end set → exclude when now <= end.
+ */
+function isExcludedByWindow(pli) {
+    var p = pli.product && pli.product.custom ? pli.product.custom : null;
+    // var c = pli.custom || {};
+
+    var start = p && p.bopisExclusionStartDate ? p.bopisExclusionStartDate : null;
+    var end   = p && p.bopisExclusionEndDate   ? p.bopisExclusionEndDate   : null;
+
+    var nowMs = Date.now();
+    var startMs = null, endMs = null;
+
+    try { if (start) startMs = (start instanceof Calendar) ? start.getTime().getTime() : start.getTime(); } catch (e) {}
+    try { if (end)   endMs   = (end   instanceof Calendar) ? end.getTime().getTime()   : end.getTime();   } catch (e) {}
+
+    if (startMs && endMs) return nowMs >= startMs && nowMs <= endMs;
+    if (startMs && !endMs) return nowMs >= startMs;
+    if (!startMs && endMs) return nowMs <= endMs;
+    return false;
+}
+
+function getRequestedQty(pli) {
+    return pli.quantity && pli.quantity.value
+        ? Number(pli.quantity.value)
+        : Number(pli.quantityValue || 1);
+}
+
+function availabilityForProduct(invList, productId) {
+    if (!invList || !productId) {
+        return { exists: false, perpetual: false, ats: 0 };
+    }
+
+    var record = invList.getRecord(productId);
+    if (!record) {
+        return { exists: false, perpetual: false, ats: 0 };
+    }
+
+    var perpetual = record.perpetual;
+    var atsQty = 0;
+
+    try {
+        var ats = record.getATS(); // Quantity
+        atsQty = ats ? ats.getValue() : 0;
+    } catch (e) {
+        atsQty = 0;
+    }
+
+    return { exists: true, perpetual: perpetual, ats: atsQty };
+}
+
+/**
+ * Main entry
+ * @param {string} storeId
+ * @param {string} brand ("gap" or "br")
+ * @returns {Object}
+ */
+function checkBasketInventory(storeId, brand) {
+    var store = StoreMgr.getStore(storeId);
+    if (!store) {
+        return { ok: false, error: "invalid_store" };
+    }
+
+    if (!store.custom || store.custom.isBopisEnabled !== true) {
+        return { ok: false, error: "store_not_bopis_enabled" };
+    }
+
+    // The store’s inventory list ID = storeId
+    var invList = ProductInventoryMgr.getInventoryList(storeId);
+    if (!invList) {
+        return { ok: false, error: "inventory_list_not_found", listId: storeId };
+    }
+
+    var basket = BasketMgr.getCurrentBasket();
+    if (!basket) {
+        return { ok: false, error: "empty_basket" };
+    }
+
+    var allPLIs = basket.getAllProductLineItems().toArray();
+    var selectedBrand = lower(brand || "");
+    var candidates = [];
+    var gatedOut = [];
+
+    allPLIs.forEach(function (pli) {
+        var pliBrand = getBrandFromPLI(pli);
+
+        // brand gating for mix-bag, separately dealing for other brand PLIs
+        if (selectedBrand && pliBrand && pliBrand !== selectedBrand) {
+            gatedOut.push(pli.UUID);
+            return;
+        }
+        // exclusion window gating
+        if (isExcludedByWindow(pli)) return;
+        candidates.push(pli);
+    });
+
+    if (candidates.length === 0) {
+        return {
+            ok: true,
+            storeId: storeId,
+            brand: selectedBrand,
+            totalSkus: 0,
+            inStockCount: 0,
+            gatedOutPliUUIDs: gatedOut,
+            lineItems: {},
+            message: "no_bopis_candidates"
+        };
+    }
+
+    var lineItems = {};
+    var inStockCount = 0;
+
+    candidates.forEach(function (pli) {
+        var productId = String(pli.productID);
+        var requestedQty = getRequestedQty(pli);
+        var result = availabilityForProduct(invList, productId);
+        var availableQty = result.perpetual ? Number.MAX_SAFE_INTEGER : result.ats;
+        var inStock = availableQty >= requestedQty;
+
+        if (inStock) inStockCount++;
+
+        lineItems[pli.UUID] = {
+            productId: productId,
+            requestedQty: requestedQty,
+            availableQty: result.perpetual ? "perpetual" : availableQty,
+            inStock: inStock,
+            suggestedFulfillment: inStock ? "pickup" : "ship"
+        };
+    });
+
+    return {
+        ok: true,
+        storeId: storeId,
+        brand: selectedBrand,
+        totalSkus: candidates.length,
+        inStockCount: inStockCount,
+        gatedOutPliUUIDs: gatedOut,
+        lineItems: lineItems
+    };
+}
+
+/**
+ * Persist the selected BOPIS store & brand on basket.
+ */
+function setBopisSelection(basket, storeId, brand) {
+    if (!basket) return;
+    Transaction.wrap(function () {
+        if (!basket.custom) basket.custom = {};
+        basket.custom.bopisSelectedStoreId = String(storeId || '');
+        basket.custom.bopisSelectedBrand   = String((brand || '').toLowerCase());
+    });
+}
+
+/**
+ * Apply availability to PLIs (pickup/ship + storeId).
+ * summary = { storeId, gatedOutPliUUIDs:[], lineItems:{uuid:{inStock:true|false}} }
+ */
+function applyBopisAvailabilityToPLIs(basket, summary) {
+    if (!basket || !summary) return;
+
+    var storeId = String(summary.storeId || '');
+    var gated   = summary.gatedOutPliUUIDs || [];
+    function isGated(uuid) { return gated.indexOf(uuid) >= 0; }
+
+    Transaction.wrap(function () {
+        basket.getAllProductLineItems().toArray().forEach(function (pli) {
+            var uuid = String(pli.UUID);
+            var row  = summary.lineItems && summary.lineItems[uuid];
+
+            if (isGated(uuid) || !row) {
+                // brand-gated or missing -> ship
+                pli.custom.fulfillmentType = 'ship';
+                pli.custom.storeId = null;
+                return;
+            }
+
+            if (row.inStock === true) {
+                pli.custom.fulfillmentType = 'pickup';
+                pli.custom.storeId = storeId;
+            } else {
+                pli.custom.fulfillmentType = 'ship';
+                pli.custom.storeId = null;
+            }
+        });
+    });
+}
+
+/**
+ * Clear basket-level selection if there are no pickup PLIs remaining.
+ */
+function clearSelectionIfNoPickup(basket) {
+    if (!basket) return;
+    var anyPickup = basket.getAllProductLineItems().toArray().some(function (p) {
+        return p.custom && p.custom.fulfillmentType === 'pickup';
+    });
+    if (anyPickup) return;
+
+    Transaction.wrap(function () {
+        if (!basket.custom) basket.custom = {};
+        basket.custom.bopisSelectedStoreId = null;
+        basket.custom.bopisSelectedBrand   = null;
+    });
+}
+
+module.exports = {
+    checkBasketInventory: checkBasketInventory,
+    setBopisSelection: setBopisSelection,
+    applyBopisAvailabilityToPLIs: applyBopisAvailabilityToPLIs,
+    clearSelectionIfNoPickup: clearSelectionIfNoPickup,
+};

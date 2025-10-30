@@ -1,0 +1,9 @@
+<isif condition="${!pdict || !pdict.api.ok}">
+    <div class="bopis-inv-error">
+        <isprint value="${pdict && pdict.api.error ? pdict.api.error : 'No data'}" />
+    </div>
+<iselse/>
+    <div class="bopis-inv-summary">
+        <span>${pdict.api.inStockCount} out of ${pdict.api.totalSkus} are in stock at store ${pdict.api.storeId}</span>
+    </div>
+</isif>

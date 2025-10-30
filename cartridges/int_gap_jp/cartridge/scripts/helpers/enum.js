@@ -8,10 +8,14 @@ module.exports = {
         LINE_OF_BUSINESS: "SPECIALTY",
         ORIGINATING_CLIENT_APP: "SFCCJP",
         ELIGIBLE_RETURN_LOCATION: "Online",
-        ORIGINATING_DEVICE_INTERACTION: "SelfServe",
-        ITEM_TYPE_MERCH: "Merch Products",
+        ORIGINATING_DEVICE_INTERACTION: "SELFSERVE",
+        ITEM_TYPE_MERCH: "MERCH",
+        ORDER_TYPE_SELLERID: "SFCCJP",
+        LOCATION_ID: "online",
         SHIPPING_METHOD_STANDARD: "standardShipping",
-        SHIPPING_METHOD_ID_STANDARD: "STANDARD"
+        SHIPPING_METHOD_ID_STANDARD: "STANDARD", 
+        LINE_OF_BUSINESS_NAME:"LINE_OF_BUSINESS",
+        CLIENT: "cx-japan-ecom-team"
     },
     Pricing: {
         CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",
@@ -22,7 +26,8 @@ module.exports = {
         TAX_TYPE_VAT: "VAT",
         PRICE_TYPE_REGULAR: "REGULAR",
         PRICE_TYPE_MARKDOWN: "MARKDOWN",
-        PRICE_TYPE_PROMOTION: "PROMOTION"
+        PRICE_TYPE_PROMOTION: "PROMOTIONAL",
+        PRICE_BREAKDOWN_REASON:"Sales",
     },
     Promotions: {
         DISCOUNT_TYPE_PCTOFF: "PCTOFF",
@@ -41,6 +46,9 @@ module.exports = {
         NOT_ATTEMPTED: "NOT_ATTEMPTED",
         ERROR: "ERROR",
         SOFTDECLINE: "SOFTDECLINE"
+    },
+    PlaceOrderStatus: {
+        SOFTDECLINE: "SOFT_DECLINE"
     },
     Brand: {
         BRAND_CODE_DEFAULT: "GP",
@@ -64,12 +72,15 @@ module.exports = {
     AVS_STATUS: {
         Verified: "VERIFIED",
         NotVerified: "NOT_VERIFIED",
+        Validated:"VALIDATED",
         UserVerified: "USER_VERIFIED",
         AvsVerified: "AVS_VERIFIED",
         AvsServiceDown: "AVS_SERVICE_DOWN"
     },
     Customer: {
         ACCOUNT_TYPE_GUEST: "GUEST",
+        ACCOUNT_OMS_TYPE_GUEST: "GUEST",
+        ACCOUNT_OMS_TYPE_MEMBER: "MEMBER",
         ACCOUNT_TYPE_WEB: "WEB",
         PROFILE_TYPE_ECOM:"ECOM",
         ERROR_CODE_PROFILE_EXISTS: 7,
@@ -85,5 +96,8 @@ module.exports = {
         messageType: "CReq",
         cres: "U",
         threeDSCompInd: "N"
+    },
+    PaymentMethod: {
+        mode: "APPLE_PAY"
     }
 };

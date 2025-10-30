@@ -66,6 +66,57 @@ server.post('BlackBoxId', function (req, res, next) {
 });
 
 
+server.get('SetFulfillmentType', server.middleware.https, function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var URLUtils  = require('dw/web/URLUtils');
+    var Transaction = require('dw/system/Transaction');
+
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+
+    var basket = BasketMgr.getCurrentBasket();
+    var pliUUID = req.querystring.pliUUID;
+    var type    = (req.querystring.type || '').toLowerCase();
+
+    if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+
+    var target = basket.getAllProductLineItems().toArray().find(function (p) {
+        return String(p.UUID) === pliUUID;
+    });
+
+    if (target) {
+        Transaction.wrap(function () {
+            if (type === 'pickup') {
+                var storeId = basket.custom && basket.custom.bopisSelectedStoreId;
+                if (storeId) {
+                    target.custom.fulfillmentType = 'pickup';
+                    target.custom.storeId = String(storeId);
+                } else {
+                    // no store selected yet → ship
+                    target.custom.fulfillmentType = 'ship';
+                    target.custom.storeId = null;
+                }
+            } else {
+                target.custom.fulfillmentType = 'ship';
+                target.custom.storeId = null;
+            }
+
+            // Clear basket store/brand if no pickup items remain
+            invHelper.clearSelectionIfNoPickup(basket);
+            //just in case, recalculate basket
+            basketCalculationHelpers.calculateTotals(basket);
+        });
+    }
+
+    res.redirect(URLUtils.url('Cart-Show'));
+    return next();
+});
+
+
 /**
  * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
  * @name Base/Cart-RemoveProductLineItem
@@ -183,7 +234,9 @@ server.append("Show", function (req, res, next) {
     viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
     viewData.isCRMCustomer = isCRMCustomer;
     viewData.isCRMEnabled = isCRMEnabled;
-
+    viewData.brandCode = 'gap';    // or 'br' / derive from basket
+    viewData.lat= "";           // e.g., from a cookie if you store it
+    viewData.long= "";
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
         var CouponListModel = new CRMCouponsList();

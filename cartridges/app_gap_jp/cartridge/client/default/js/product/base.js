@@ -1192,6 +1192,15 @@ module.exports = {
         });
 
         $(document).ready(function () {
+            $('#regionSelectBopis').on('change', function () {
+                var selectedValue = $(this).val();
+                 
+                if (selectedValue !== null) {
+                    $(this).closest('.form-group').addClass('moveup-label-bopis'); // Move label up
+                } else {
+                    $(this).closest('.form-group').removeClass('moveup-label-bopis'); // Reset label position
+                }
+            });
             if ($(".selected-refinement").length > 0) {
                 $(".search-applied-container").addClass("callinout");
             } else {

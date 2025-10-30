@@ -3,7 +3,7 @@
         <isprint value="${Resource.msg('title.your.bag','cart',null)}" />
     </h1>
     <isif condition="${!empty(pdict.totals) && !empty(pdict.totals.grandTotal) && Number((pdict.totals.grandTotal).replace(/\D/g, "")) > 0}">
-        <p class="text-right d-lg-none col-sm-6 grand-total-top">
+        <p class="text-right d-none col-sm-6 grand-total-top">
             <span class="total-text">
                 <isprint value="${Resource.msgf('cart.total.amount', 'cart', null, '')}" encoding="off" />
             </span>

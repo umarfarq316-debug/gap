@@ -158,6 +158,20 @@
             <attribute-definition attribute-id="lastModified"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisSelectedStoreId">
+                <display-name xml:lang="x-default">BOPIS Selected Store ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisSelectedBrand">
+                <display-name xml:lang="x-default">BOPIS Selected Brand</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="sessionAddressBook">
                 <display-name xml:lang="x-default">Session Address Book</display-name>
                 <type>text</type>
@@ -192,6 +206,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisSelectedStoreId"/>
+                <attribute attribute-id="bopisSelectedBrand"/>
+            </attribute-group>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
@@ -2574,6 +2593,12 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="customPaymentData">
+                <display-name xml:lang="x-default">customPaymentData</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="externalCustomerID">
                 <display-name xml:lang="x-default">External Customer ID</display-name>
                 <type>string</type>
@@ -2636,6 +2661,7 @@
                 <attribute attribute-id="paymentData"/>
                 <attribute attribute-id="threeDSReqData"/>
                 <attribute attribute-id="applePayOrder"/>
+                <attribute attribute-id="customPaymentData"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -3378,6 +3404,18 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisExclusionStartDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion Start</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisExclusionEndDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion End</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="SizeCode">
                 <display-name xml:lang="x-default">SizeCode</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeCode for men, women and kids products.</description>
@@ -4799,6 +4837,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisExclusionStartDate"/>
+                <attribute attribute-id="bopisExclusionEndDate"/>
+            </attribute-group>
             <attribute-group group-id="ExternalSearch">
                 <display-name xml:lang="x-default">Search Engine Optimization Support</display-name>
                 <attribute attribute-id="pageTitle" system="true"/>
@@ -5345,6 +5388,27 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="fulfillmentType">
+                <display-name xml:lang="x-default">Fulfillment Type</display-name>
+                <type>enum-of-string</type>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">Ship</display>
+                        <value>ship</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Pickup</display>
+                        <value>pickup</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeId">
+                <display-name xml:lang="x-default">Pickup Store ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="familyStatus">
                 <display-name xml:lang="x-default">Family Status</display-name>
                 <type>enum-of-string</type>
@@ -7720,6 +7784,11 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+                <attribute-definition attribute-id="bopisConfiguration">
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="cardTypeMap">
                 <display-name xml:lang="x-default">CardTypeMap</display-name>
                 <type>text</type>
@@ -7770,6 +7839,13 @@
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="OAuthAnony_redirecturi">
+                <display-name xml:lang="x-default">OAuthAnony_redirecturi</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
             <attribute-definition attribute-id="enableStaticCollabMsg">
                 <display-name xml:lang="x-default">Enable Static Collab Msg</display-name>
@@ -7943,6 +8019,7 @@
                 <attribute attribute-id="customerNotificationsServiceAttributes"/>
                 <attribute attribute-id="orderConfirmationNotificationsEnabled"/>
                 <attribute attribute-id="gapCrmApiKey"/>
+                <attribute attribute-id="OAuthAnony_redirecturi"/>
             </attribute-group>
             <attribute-group group-id="ImageConfig">
                 <display-name xml:lang="x-default">Image Configurations</display-name>
@@ -8106,6 +8183,10 @@
             <attribute-group group-id="Card Type Mapping">
                 <display-name xml:lang="x-default">Card Type Mapping</display-name>
                 <attribute attribute-id="cardTypeMap"/>
+            </attribute-group>
+            <attribute-group group-id="ICM">
+                <display-name xml:lang="x-default">ICM Configs</display-name>
+                <attribute attribute-id="bopisConfiguration"/>
             </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>

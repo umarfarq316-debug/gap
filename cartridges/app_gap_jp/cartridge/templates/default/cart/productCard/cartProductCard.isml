@@ -9,7 +9,7 @@
 <isset name="collabCategory" value="${require('*/cartridge/scripts/helpers/collabCategories')}" scope="page" />
 <isset name="isCollabCat" value="${collabCategory.isCollabCategory(lineItem)}" scope="page" />
 
-<div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
+<div class="card product-info ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'} ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
 
     <div class="row ${bonuslineitemrow}">
@@ -26,15 +26,6 @@
                                 p_img_type="${'cart'}"
                             />
                         </div>
-                        <button type="button" class="btn btn-primary btn-cart-save-later cart-delete-confirmation-btn mt-1" data-savelater="true" data-pid="${lineItem.id}"
-                            data-name="${lineItem.productName}"
-                            data-action="${pdict.actionUrls.removeProductLineItemUrl}"
-                            data-uuid="${lineItem.UUID}"
-                            aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
-                        >
-                            <isprint value="${Resource.msg('save.later','cart',null)}" />
-                        </button>
-
                     </div>
 
                     <div class="item-attributes d-flex flex-column">
@@ -99,15 +90,21 @@
 
                         <isinclude template="cart/productCard/cartProductCardAvailability" />
                         <isinclude template="cart/productCard/cartProductCardEdit" />
+                        <div class="bopisSelectorDesktop">
+                            <isinclude template="cart/productCard/cartProductCardProductPrice" />
+                        </div>
                     </div>
+                </div>
+                <div class="bopisSelectorMobile d-md-none">
+                    <isinclude template="cart/productCard/cartProductCardProductPrice" />
                 </div>
             </div>
         </div>
-        <div class="col-12 d-lg-none">
+        <div class="col-12 d-lg-none linebopis">
             <hr class="line-item-divider">
         </div>
 
-        <isinclude template="cart/productCard/cartProductCardProductPrice" />
+        
         <isif condition="${!lineItem.isBonusProductLineItem}"/>
             <div class="close-btn-container">
                 <isinclude template="components/deleteButton" />
