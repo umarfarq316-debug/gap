@@ -151,9 +151,6 @@ server.get("Callback", function (req, res, next) {
                 COHelpers.sendConfirmationEmail(order);
             }
 
-            // Reset usingMultiShip after successful order placement
-            req.session.privacyCache.set("usingMultiShipping", false);
-
             // CRM coupon redemption
             if (preferences.getBrandValueFromJson("isCRMEnabled")) {
                 COHelpers.redeemAppliedCoupons(order);
