@@ -144,6 +144,19 @@ function getValueFromBrandSpecificJson(preference) {
     return null;
 }
 
+/*** Returns country code from site preference
+ * @returns { String } country code
+ */
+function getCountryCode() {
+    var pref = Site.getCurrent().getCustomPreferenceValue("countryCode");
+    var countryCode = (pref && typeof pref.value !== "undefined") ? String(pref.value) : null;
+    if (countryCode !== "JP") {
+        Logger.error("The country code in site preference is not set to JP. Current country code: {0}", countryCode);
+        countryCode = "JP";
+    }
+    return countryCode;
+}
+
 module.exports = {
     isWishlistEnabled: isWishlistEnabled,
     isPopularSearchTermsEnabled: isPopularSearchTermsEnabled,
@@ -151,5 +164,6 @@ module.exports = {
     isEnabled: isEnabled,
     getValue: getValue,
     getBrandValueFromJson: getBrandValueFromJson,
-    getValueFromBrandSpecificJson: getValueFromBrandSpecificJson
+    getValueFromBrandSpecificJson: getValueFromBrandSpecificJson,
+    getCountryCode: getCountryCode
 };
