@@ -285,8 +285,15 @@ function preparePackages(orderDetails) {
             item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
 
-            item.productID = itemDetail.product.sku;
+            var styleId = itemDetail.product.sku.substring(0, 9);
+            var productRedirectUrl;
 
+            if (itemDetail.product.sku_brand === "BANANA_REPUBLIC") {
+                productRedirectUrl = generateProductURL(styleId);
+            } else {
+                productRedirectUrl = URLUtils.url("Product-Show", "pid", styleId);
+            }
+            item.productURL = productRedirectUrl
             item.lineNumber = itemDetail.lineNumber;
             item.hideCancelCTA = itemDetail.unitStatuses[0].status === "ORDER_PLACED" ? false : true;
 
@@ -325,6 +332,19 @@ function preparePackages(orderDetails) {
     }
 
     return packages;
+}
+
+function generateProductURL(styleId) {
+    var Site = require("dw/system/Site");
+    var Resource = require("dw/web/Resource");
+    var brHostName = Site.current.preferences.custom.brHostName;
+    var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
+    var brUrl = URLUtils.url("Product-Show", "pid", styleId);
+    brUrl.append("brand", brBrandName);
+    brUrl = brUrl.append("ssiteID", "BR_JP");
+    var productRedirectUrl = URLUtils.sessionRedirect(brHostName, brUrl).toString();
+    productRedirectUrl = decodeURIComponent(productRedirectUrl.split('url=')[1]);
+    return productRedirectUrl;
 }
 
 function orderRemorseDate(orderCreationDate) {
