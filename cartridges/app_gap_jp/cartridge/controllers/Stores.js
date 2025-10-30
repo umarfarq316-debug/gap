@@ -113,7 +113,7 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
             brand: brandCode,
             lat: (qs.lat != null &&  !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : TOKYO_LAT,
             long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : TOKYO_LONG,
-            radius: qs.radius ? parseInt(qs.radius, 10) : 10,
+            radius: qs.radius ? parseInt(qs.radius, 10) : 10,  //radius is hard coded for now, it should be coming from custom preference
             limit: qs.limit ? parseInt(qs.limit, 10) : 3
         };
 

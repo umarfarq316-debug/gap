@@ -1514,6 +1514,59 @@ module.exports = function () {
     $(document).on("click", ".apple-pay-section", function () {
         $(document).trigger("utag:applePayProceedCheckout");
     });
+
+    $(document).ready(function () {
+        var bopisStoreListContainer = $('#bopis-storelocation-list-container');
+        var bopisStoreListActionUrl = $('#bopis-collapse').data('action');
+
+        function fetchStoreLocations(params) {
+            var url = appendToUrl(bopisStoreListActionUrl, params);
+            $.spinner().start();
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'html',
+                success: function (response) {
+                    bopisStoreListContainer.empty().append(response);
+                },
+                error: function () {
+                    console.error('Failed to fetch store locations.');
+                },
+                complete: function () {
+                    $.spinner().stop();
+                }
+            });
+        }
+
+        function getStoreLocationAndFetch(params = {}) {
+            if (!navigator.geolocation) {
+                $.spinner().stop();
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(function (position) {
+                var locationParams = {
+                    lat: 35.6762,
+                    long: 139.6503,
+                    ...params
+                };
+                fetchStoreLocations(locationParams);
+            });
+        }
+
+        $(document).on('change', '#regionSelectBopis', function () {
+            var brand = $(this).find(':selected').val();
+            if (brand !== 'エリア') {
+                getStoreLocationAndFetch({ brand });
+            }
+        });
+
+        $(document).on('click', '#use-my-currnet-lolcation', function (e) {
+            e.preventDefault();
+            getStoreLocationAndFetch();
+        });
+    });
 };
 
 $(window).on('load', function() {
