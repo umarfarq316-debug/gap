@@ -61,6 +61,65 @@
                 }
             },
             {
+                "@type-id": "custom.ReadRedirectUrlsFromXMLandWriteInCSV",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "true",
+                "description": "My custom script step type",
+                "module": "app_gap_jp/cartridge/scripts/jobs/writeRedirectUrlCSV.js",
+                "function": "extractRedirectUrls",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "attributes",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "false",
+                            "description": "A required string parameter, that contains comma separated attributes"
+                        },
+                        {
+                            "@name": "ReadFolderLocation",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "false",
+                            "description": "A required string parameter, must be a folder location"
+                        },
+                        {
+                            "@name": "FileName",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "false",
+                            "description": "A required string parameter, must be a file name"
+                        },
+                        {
+                            "@name": "WriteFolderLocation",
+                            "@type": "string",
+                            "@required": "true",
+                            "@trim": "false",
+                            "description": "A required string parameter, must be a folder location"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "FINISHED",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        }
+                    ]
+                }
+            },
+            {
                 "@type-id": "custom.ExportOrdersToOMS",
                 "@supports-parallel-execution": "true",
                 "@supports-site-context": "true",

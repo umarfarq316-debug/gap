@@ -233,7 +233,7 @@
                         ${pdict.addressForm.country.mandatory === true ? "required" : ""}
                         ${pdict.addressForm.country.htmlName}"
                         >
-                    <isset name="defaultCountryCode" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("countryCode").value}" scope="page" />
+                    <isset name="defaultCountryCode" value="${require("*/cartridge/scripts/helpers/preference").getCountryCode()}" scope="page" />
                     <input class="form-control" id="country"
                         <isprint value=${pdict.addressForm.country.attributes} encoding="off"/>
                         autocomplete="country"

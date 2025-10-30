@@ -68,7 +68,7 @@ function updateCartTotals(data) {
     $(".tax-total").empty().append(data.totals.totalTax);
     $(".grand-total, .grand-total-top .total-value , .total-amount").empty().append(data.totals.grandTotal);
     $(".sub-total").empty().append(data.totals.subTotal);
-    $(".grand-total-price .merchant-total").empty().append(data.totals.subTotal);
+    $(".grand-total-price .merchant-total").empty().append(data.totals.grandTotal);
     $(".minicart-quantity").empty().append(data.numItems);
     $(".minicart-link").attr({
         "aria-label": data.resources.minicartCountOfItems,

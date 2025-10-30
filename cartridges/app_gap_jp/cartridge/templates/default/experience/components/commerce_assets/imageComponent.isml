@@ -20,7 +20,7 @@
                             <isprint value="${pdict.overlayText}" encoding="off" />
                         </div>
                     </isif>
-                    <picture class="d-block">
+                    <picture class="d-block w-100">
                         <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
                         <img
                             class="image-fluid bnr-image"
@@ -36,7 +36,7 @@
                             <isprint value="${pdict.overlayText}" encoding="off" />
                         </div>
                     </isif>
-                    <picture class="d-block">
+                    <picture class="d-block w-100">
                         <source srcset="${pdict.svgImageDesktop}" media="(min-width: 992px)" />
                         <img
                             class="image-fluid bnr-image"

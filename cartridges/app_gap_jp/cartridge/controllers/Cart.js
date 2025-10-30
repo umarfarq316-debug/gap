@@ -128,7 +128,7 @@ server.prepend("Show", function (req, res, next) {
     }
     var viewData = res.getViewData();
     if (currentBasket && currentBasket.couponLineItems.length) {
-        cartHelper.removeInvalidCouponLineItem(currentBasket);
+        cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
     }
     viewData.isAllSaveLater = !empty(anonymousList) ? true : false;
     viewData.isLineItemAvailable = false;
