@@ -5,6 +5,7 @@ var URLUtils = require("dw/web/URLUtils");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Logger = require("dw/system/Logger").getLogger("GapTech");
 var Site = require("dw/system/Site").getCurrent();
+var Calendar = require('dw/util/Calendar');
 
 var collections = require("*/cartridge/scripts/util/collections.js");
 
@@ -274,79 +275,84 @@ function preparePackages(orderDetails) {
             packageObj.items = [];
             var lineProduct = itemDetail.product;
 
-            // find if the item is already added in the packages array
-            // if yes, then update the quantity and total price
-            var itemIndex = collections.findIndex(packages, function (pkg) {
-                return pkg.itemSku == lineProduct.sku;
+            item.images = getProductImage(lineProduct);
+            item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
+            item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
+            item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
+            item.qty = itemDetail.unitStatuses[0].quantity;
+            item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
+            item.promotions = [];
+            item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
+            item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+
+            var styleId = itemDetail.product.sku.substring(0, 9);
+            var productRedirectUrl;
+
+            if (itemDetail.product.skuBrand === "BR") {
+                productRedirectUrl = generateProductURL(styleId);
+            } else {
+                productRedirectUrl = URLUtils.url("Product-Show", "pid", styleId);
+            }
+            item.productURL = productRedirectUrl
+            item.lineNumber = itemDetail.lineNumber;
+            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "ORDER_PLACED" ? false : true;
+
+            lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
+                if (promotion.description) {
+                    item.promotions.push(promotion.description);
+                }
             });
 
-            if (itemIndex > -1) {
-                var currentPackage = packages[itemIndex];
-                
-                currentPackage.items[0].qty += itemDetail.unitStatuses[0].quantity;
-                var total = Number(itemDetail.linePriceBreakdown.pricing.currentPrice) * Number(currentPackage.items[0].qty);
-                currentPackage.items[0].total = getFormattedPrice(total);
-                currentPackage.items[0].rawPriceValue += itemDetail.linePriceBreakdown.pricing.paidPrice;
+            var unitStatus = itemDetail.unitStatuses[0];
 
-                if (itemDetail.unitStatuses[0].status == "RETURNED") {
-                    if (!currentPackage.items[0].returnQty) {
-                        currentPackage.items[0].returnQty = 0;
-                        currentPackage.items[0].retrnPrice = 0;
-                    }
-                    currentPackage.items[0].returnQty += itemDetail.unitStatuses[0].quantity;
-                    currentPackage.items[0].retrnPrice += itemDetail.linePriceBreakdown.pricing.paidPrice * itemDetail.unitStatuses[0].quantity;
-                    currentPackage.items[0].returnPrice = getFormattedPrice(currentPackage.items[0].retrnPrice);
-                }
-                
-            } else {
-                item.images = getProductImage(lineProduct);
-                item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
-                item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
-                item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
-                item.qty = itemDetail.unitStatuses[0].quantity;
-                item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
-                item.promotions = [];
-                item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * itemDetail.unitStatuses[0].quantity);
-                item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
-
-                lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
-                    if (promotion.description) {
-                        item.promotions.push(promotion.description);
-                    }
-                });
-
-                packageObj.items.push(item);
-                packageObj.trackingNumberMap = {};
-
-                var unitStatus = itemDetail.unitStatuses[0];
-                packageObj.status = getStatusDescription(unitStatus);
-                var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
-
-                if (trackingNumber) {
-                    var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                    var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
-                    packageObj.trackingNumberMap = {
-                        trackingNumber: trackingNumber,
-                        link: fullTrackingURL ? fullTrackingURL : trackingURL
-                    };
-                }
-
-                if (itemDetail.unitStatuses[0].status === "RETURNED") {
-                    item.returnQty = itemDetail.unitStatuses[0].quantity;
-                    item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.returnQty;
-                    item.returnPrice = getFormattedPrice(item.retrnPrice);
-                }
-
-                packageObj.itemSku = lineProduct.sku;
-
-                packages.push(packageObj);
+            if (unitStatus.status === "RETURNED") {
+                item.returnQty = item.qty;
+                item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.qty;
+                item.returnPrice = getFormattedPrice(item.retrnPrice);
             }
+
+            packageObj.items.push(item);
+            packageObj.trackingNumberMap = {};
+            packageObj.status = getStatusDescription(unitStatus);
+            packageObj.itemSku = lineProduct.sku;
+
+            var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
+
+            if (trackingNumber) {
+                var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+                var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+                packageObj.trackingNumberMap = {
+                    trackingNumber: trackingNumber,
+                    link: fullTrackingURL ? fullTrackingURL : trackingURL
+                };
+            }
+
+            packages.push(packageObj);
         });
     }
 
     return packages;
 }
 
+function generateProductURL(styleId) {
+    var Site = require("dw/system/Site");
+    var Resource = require("dw/web/Resource");
+    var brHostName = Site.current.preferences.custom.brHostName;
+    var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
+    var brUrl = URLUtils.url("Product-Show", "pid", styleId);
+    brUrl.append("brand", brBrandName);
+    brUrl = brUrl.append("ssiteID", "BR_JP");
+    var productRedirectUrl = URLUtils.sessionRedirect(brHostName, brUrl).toString();
+    productRedirectUrl = decodeURIComponent(productRedirectUrl.split('url=')[1]);
+    return productRedirectUrl;
+}
+
+function orderRemorseDate(orderCreationDate) {
+    var remorsePeriodDuration = Site.getCustomPreferenceValue('remorsePeriodDuration'); // minutes
+    var remorseDeadline = new Calendar(new Date(orderCreationDate));
+    remorseDeadline.add(Calendar.MINUTE, remorsePeriodDuration);
+    return remorseDeadline.getTime() < new Date(); 
+}
 /**
  * Returns the payment card details for the order
  * @param {Object} order - order detail
@@ -409,7 +415,6 @@ function getOrderDetails(req) {
     //API includes
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
-    var OrderMgr = require("dw/order/OrderMgr");
     var linkedOrderID = [];
 
     var orderModel = {
@@ -456,6 +461,7 @@ function getOrderDetails(req) {
 
         detailsDate.setTimeZone(Site.timezone);
         orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
+        orderModel.creationTimeStamp = orderCreatedDate;
         orderModel.shipping = [];
 
         //billing
@@ -505,6 +511,7 @@ function getOrderDetails(req) {
         var paidPrice; 
         var returnShippingFee = 0;         
         var returingAmount = [];
+        var hideOrderCancelCTA = true;
         var returnItemsSummaryDetails = orderDetails.returnItemsSummary;
         returnItemsSummaryDetails ? returnItemsSummaryDetails.amountBreakdown.forEach((amount) => {
             amount.charges.forEach((charge) => {
@@ -515,6 +522,13 @@ function getOrderDetails(req) {
         var orderDetailslineItems = Array.from(orderDetails.lineItems);
         for (let z= 0; z < orderDetailslineItems.length; z++) {
             var unitStatuse = orderDetailslineItems[z].unitStatuses;
+
+            orderDetailslineItems[z].hideCancel = unitStatuse[0].status !== "ORDER_PLACED";
+
+            // show full-order cancel checkbox if at least one line is NOT awaiting cancellation
+            if (!orderDetailslineItems[z].hideCancel) {
+                hideOrderCancelCTA = false;
+            }
             if (unitStatuse[0].status == "RETURNED") {
                 paidPrice = orderDetailslineItems[z].linePriceBreakdown.pricing.paidPrice;
             }
@@ -551,6 +565,13 @@ function getOrderDetails(req) {
         orderModel.itemPrice = returingAmount || [];
         orderModel.returnedOrderNum = returnedOrderNum;
         orderModel.showReturnCTA = showReturnCTA;
+        orderModel.hideOrderCancelCTA = hideOrderCancelCTA;
+        var allCancelled = orderDetails.lineItems.length > 0 &&
+        orderDetails.lineItems.every(function (lineItem) {
+            var status = lineItem.unitStatuses && lineItem.unitStatuses[0] && lineItem.unitStatuses[0].status;
+            return status === "CANCELLED" || status !== "ORDER_PLACED";
+        });
+        orderModel.isAllCancelled = allCancelled;
     } catch (error) {
         Logger.error("Error while building order model for the order details page. Error message {0}. Stack {1}", error.message, error.stack);
     }
@@ -564,5 +585,6 @@ function getStatusDescription(unitStatus) {
 
 module.exports = Object.assign(module.superModule, {
     getOrders: getOrders,
-    getOrderDetails: getOrderDetails
+    getOrderDetails: getOrderDetails,
+    orderRemorseDate: orderRemorseDate
 });

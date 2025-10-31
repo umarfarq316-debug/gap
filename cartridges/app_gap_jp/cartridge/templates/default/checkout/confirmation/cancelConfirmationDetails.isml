@@ -1,0 +1,59 @@
+<div class="confirm-details card-summary col-12">
+    <div class="card">
+        <div class="card-body order-history-card-body order-history-card-body-cancel ">
+
+            <isif condition="${pdict.order.isOrderDetailsPage}">
+                <div class="card-section card-info-group pt-2 cancel">
+                    <div class="order-number card-info-text m-0">
+                        <span class="card-info-text card-info-title">
+                            <isprint value="${Resource.msg("order.details.order.number", "order", null)}" encoding="off" />
+                        </span>
+                        <span class="card-info-text">
+                            <isprint value="${pdict.order.orderNo}" encoding="on" />
+                        </span>
+                    </div>
+                    <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> ${Resource.msg('text.final.canceltop.page.new', 'confirmation', null)}</div>
+                </div>
+            </isif>
+            <isinclude template="account/order/orderProductCancelDetails" />
+        </div>
+    </div>
+</div>
+
+<div class="text-start mt-2 text-center">
+    <a href="#" id="toggleCancelModeBtn" class="btn btn-secondary w-100 self-cancel-btn">
+        <isprint value="${Resource.msg('final.cancel.button.text.new', 'confirmation', null)}" encoding="on" />
+    </a>
+</div>
+
+<div class="order-cancel text-center">
+    <a href="${URLUtils.https('Order-Details','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
+        <isprint value="${Resource.msg('final.cancel.back.link.new','confirmation',null)}" encoding="on" />
+    </a>
+</div>
+
+<!-- Modal -->
+<div class="modal fade confirmationCancelModal"  id="confirmationCancelModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel"><isprint value="${Resource.msg('final.cancel.button.text.confirm', 'confirmation', null)}" encoding="on" /></h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class=""> <isprint value="${Resource.msg('final.cancel.button.text.confirm.body', 'confirmation', null)}" encoding="on" /></div>
+        <div class="text-start mt-2 text-center">
+            <a href="#"  class="btn btn-secondary w-100 final-cancel-button" data-action="${URLUtils.url("OrderCancel-Submit", "orderNo", pdict.order.orderNo, 'email', pdict.email)}">
+                <isprint value="${Resource.msg('final.cancel.button.text', 'confirmation', null)}" encoding="on" />
+            </a>
+        </div>
+
+        <div class="order-cancel text-center">
+            <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}"  title="${Resource.msg('link.order.cancel','order',null)}" aria-label="${Resource.msg('link.order.cancel','order',null)}">
+                <isprint value="${Resource.msg('final.cancel.back.link.cancel.modal','confirmation',null)}" encoding="on" />
+            </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

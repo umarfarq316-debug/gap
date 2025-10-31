@@ -1,0 +1,94 @@
+
+<isscript>
+    var assets = require("*/cartridge/scripts/assets.js");
+    assets.addJs("/js/orderHistory.js");
+</isscript>
+<div class="prod-cancel-wrap">
+        <isif condition="${!pdict.order.hideOrderCancelCTA}">
+            <div class="full-cancel-wrap">
+                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> <isprint value="${Resource.msg('final.order.cancel.confirmation','confirmation',null)}" encoding="on" /> </label>
+            </div>
+        </isif>
+        
+        <isloop items="${pdict.order.shipping}" var="shippingModel">
+            <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
+                <div class="package order-product-details order-product-cancel-details">
+                    <div class="order-details-content">
+                        <div class="line-items card-section pt-2">
+                            <isloop items="${package.items}" var="item" status="loopstatus">
+                                <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                   <isif condition="${!item.hideCancelCTA}">
+                                        <input type="checkbox" class="cancel-checkbox me-2" name="cancelItem" value="${item.lineNumber}" data-quantity="${item.qty}"/>
+                                    </isif>
+                                    <div class="item-image d-flex">
+                                        <img class="product-image"
+                                            src="${item.images['hi-res'][0].url}"
+                                            alt="${item.images['hi-res'][0].alt}"
+                                            title="${item.images['hi-res'][0].title}"/>
+                                    </div>
+                                    <div class="item-attributes">
+                                        <div class="product-name pb-1">
+                                            <isprint value="${item.name}" encoding="on" />
+                                        </div>
+
+                                        <isif condition="${item.color}">
+                                            <div class="product-color">
+                                                <span class="attribute-name">
+                                                    <isprint value="${Resource.msgf("order.product.color", "order", null)}" encoding="on" />
+                                                </span>
+                                                <span>
+                                                    <isprint value="${item.color}" encoding="on" />
+                                                </span>
+                                            </div>
+                                        </isif>
+
+                                        <isif condition="${item.size}">
+                                            <div class="product-size">
+                                                <span class="attribute-name">
+                                                    <isprint value="${Resource.msgf("order.product.size", "order", null)}" encoding="on" />
+                                                </span>
+                                                <span>
+                                                    <isprint value="${item.size}" encoding="on" />
+                                                </span>
+                                            </div>
+                                        </isif>
+                                        <div class="product-quantity">
+                                            <span class="attribute-name">
+                                                <isprint value="${Resource.msgf("order.product.qty", "order", null)}" encoding="on" />
+                                            </span>
+                                            <span class="attribute-value">
+                                                <isprint value="${item.qty.toFixed()}" encoding="on" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                 <isif condition="${!item.hideCancelCTA}">
+                                    <div class="mt-2">
+                                        <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
+                                            <option value="">${Resource.msg("cancel.reason.new", "order", null)}</option>
+                                            <isloop items="${pdict.cancelReasons}" var="reason">
+                                                <option value="${reason.code}">${reason.label}</option>
+                                            </isloop>
+                                        </select>
+                                    </div>
+                                </isif>
+                            </isloop>
+                            
+                            <isif condition="${package.trackingNumberMap.link}">
+                                <div class="order-status col-lg-12 product-container order-details-section">
+                                    <div class="package-tracking-details">
+                                        <span class="card-info-text card-info-title">
+                                            <isprint value="${Resource.msg("package.shipping.track.parcel", "order", null)}" encoding="on" />
+                                        </span>
+                                        <a href="${package.trackingNumberMap.link}" class="tracking-link">
+                                            <isprint value="${package.trackingNumberMap.trackingNumber}" encoding="on" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </isloop>
+        </isloop>
+</div>
