@@ -286,14 +286,7 @@ function preparePackages(orderDetails) {
             item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
 
             var styleId = itemDetail.product.sku.substring(0, 9);
-            var productRedirectUrl;
-
-            if (itemDetail.product.skuBrand === "BR") {
-                productRedirectUrl = generateProductURL(styleId);
-            } else {
-                productRedirectUrl = URLUtils.url("Product-Show", "pid", styleId);
-            }
-            item.productURL = productRedirectUrl
+            item.productURL = generateProductURL(styleId, itemDetail.product.skuBrand);
             item.lineNumber = itemDetail.lineNumber;
             item.hideCancelCTA = itemDetail.unitStatuses[0].status === "ORDER_PLACED" ? false : true;
 
@@ -315,6 +308,7 @@ function preparePackages(orderDetails) {
             packageObj.trackingNumberMap = {};
             packageObj.status = getStatusDescription(unitStatus);
             packageObj.itemSku = lineProduct.sku;
+            packageObj.hideCancelPackageSKU = item.hideCancelCTA;
 
             var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
 
@@ -334,16 +328,31 @@ function preparePackages(orderDetails) {
     return packages;
 }
 
-function generateProductURL(styleId) {
+function generateProductURL(styleId, brand) {
     var Site = require("dw/system/Site");
     var Resource = require("dw/web/Resource");
-    var brHostName = Site.current.preferences.custom.brHostName;
+    var BrandHelper = require("*/cartridge/scripts/helpers/brand");
     var brBrandName = Resource.msg("global.brand.bananarepublic", "common", null);
-    var brUrl = URLUtils.url("Product-Show", "pid", styleId);
-    brUrl.append("brand", brBrandName);
-    brUrl = brUrl.append("ssiteID", "BR_JP");
-    var productRedirectUrl = URLUtils.sessionRedirect(brHostName, brUrl).toString();
-    productRedirectUrl = decodeURIComponent(productRedirectUrl.split('url=')[1]);
+    var gapBrandName = Resource.msg("global.brand.gap", "common", null);
+    var activeBrandID = BrandHelper.getActiveBrandId();
+    var isGapBrand = activeBrandID === gapBrandName;
+    var productRedirectUrl;
+    if (activeBrandID.toUpperCase() === brand) {
+        return URLUtils.url("Product-Show", "pid", styleId);
+    } else if (brand === brBrandName.toUpperCase() && isGapBrand) {
+        var brHostName = Site.current.preferences.custom.brHostName;
+        var brUrl = URLUtils.url("Product-Show", "pid", styleId);
+        brUrl.append("brand", brBrandName);
+        brUrl = brUrl.append("ssiteID", "BR_JP");
+        productRedirectUrl = URLUtils.sessionRedirect(brHostName, brUrl).toString();
+    } else {
+        var gapHostName = Site.current.preferences.custom.gapHostName;
+        var gapUrl = URLUtils.url("Product-Show", "pid", styleId);
+        gapUrl.append("brand", gapBrandName);
+        gapUrl = gapUrl.append("ssiteID", "GAP_JP");
+        productRedirectUrl = URLUtils.sessionRedirect(gapHostName, gapUrl).toString();
+    }
+    productRedirectUrl = productRedirectUrl.split('url=')[1] ? decodeURIComponent(productRedirectUrl.split('url=')[1]) : URLUtils.url("Product-Show", "pid", styleId);
     return productRedirectUrl;
 }
 

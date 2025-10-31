@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <div class="confirm-details card-summary col-12">
     <div class="card">
         <div class="card-body order-history-card-body order-history-card-body-cancel ">
@@ -12,7 +13,11 @@
                             <isprint value="${pdict.order.orderNo}" encoding="on" />
                         </span>
                     </div>
-                    <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}  <a href=""> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> ${Resource.msg('text.final.canceltop.page.new', 'confirmation', null)}</div>
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}   <a href="${URLUtils.url('CustomerService-ShowContent','cid', 'order-and-delivery-topic-5', 'fid', 'customerServiceContentGap','csid', 'contact-us-section-gap')}"> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> ${Resource.msg('text.final.canceltop.page.new', 'confirmation', null)}</div>
+                    <iselse>
+                        <div class="heading-text mt-1">${Resource.msg('text.final.cancel.page', 'confirmation', null)}   <a href="${URLUtils.url('CustomerService-ShowContent','cid', 'order-and-delivery-topic-5','fid', 'customerServiceContentGap', 'csid', 'contact-us-section-br')}"> ${Resource.msg('text.final.cancel.page.link', 'confirmation', null)} </a> ${Resource.msg('text.final.canceltop.page.new', 'confirmation', null)}</div>
+                    </isif>
                 </div>
             </isif>
             <isinclude template="account/order/orderProductCancelDetails" />
