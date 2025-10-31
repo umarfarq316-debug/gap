@@ -1,25 +1,22 @@
-
 <isscript>
     var assets = require("*/cartridge/scripts/assets.js");
     assets.addJs("/js/orderHistory.js");
 </isscript>
 <div class="prod-cancel-wrap">
-        <isif condition="${!pdict.order.hideOrderCancelCTA}">
-            <div class="full-cancel-wrap">
-                <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> <isprint value="${Resource.msg('final.order.cancel.confirmation','confirmation',null)}" encoding="on" /> </label>
-            </div>
-        </isif>
-        
-        <isloop items="${pdict.order.shipping}" var="shippingModel">
-            <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
+    <isif condition="${!pdict.order.hideOrderCancelCTA}">
+        <div class="full-cancel-wrap">
+            <input type="checkbox" class="fullCancel-checkbox me-2 " name="fullCancel"/> <label for="fullCancel"> <isprint value="${Resource.msg('final.order.cancel.confirmation','confirmation',null)}" encoding="on" /> </label>
+        </div>
+    </isif>
+    <isloop items="${pdict.order.shipping}" var="shippingModel">
+        <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
+            <isif condition="${!package.hideCancelPackageSKU}">
                 <div class="package order-product-details order-product-cancel-details">
                     <div class="order-details-content">
                         <div class="line-items card-section pt-2">
                             <isloop items="${package.items}" var="item" status="loopstatus">
                                 <div class="col-lg-12 d-flex flex-row product-container pb-1">
-                                   <isif condition="${!item.hideCancelCTA}">
-                                        <input type="checkbox" class="cancel-checkbox me-2" name="cancelItem" value="${item.lineNumber}" data-quantity="${item.qty}"/>
-                                    </isif>
+                                    <input type="checkbox" class="cancel-checkbox me-2" name="cancelItem" value="${item.lineNumber}" data-quantity="${item.qty}"/>
                                     <div class="item-image d-flex">
                                         <img class="product-image"
                                             src="${item.images['hi-res'][0].url}"
@@ -62,7 +59,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                 <isif condition="${!item.hideCancelCTA}">
+                                <isif condition="${!item.hideCancelCTA}">
                                     <div class="mt-2">
                                         <select name="cancelReason-${item.UUID}" class="form-select cancel-reason-dropdown">
                                             <option value="">${Resource.msg("cancel.reason.new", "order", null)}</option>
@@ -89,6 +86,7 @@
                         </div>
                     </div>
                 </div>
-            </isloop>
+            </isif>
         </isloop>
+    </isloop>
 </div>
