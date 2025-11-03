@@ -1,23 +1,27 @@
 <div class="bopis-stores" data-brand="${pdict.brand}">
   <isif condition="${!pdict.stores || pdict.stores.length == 0}">
-    <div class="bopis-stores__empty">No pickup stores available.</div>
+    <div class="bopis-stores__empty">${Resource.msg("bopis.label.no.pickup.store", "cart", null)}</div>
   <iselse>
     <div class="bopis-storelocation">
       <isloop items="${pdict.stores}" var="s">
-        <div class="bopis-selectstore" data-store-id="${s.id}">
-          <div class="storetxt">
-              <p class="mb-0 storetextone">${s.name}</p>
-              <p class="mb-0 storetexttwo">
-                <isif condition="${s.distanceKm != null}">
-                  ${s.distanceKm} km away
-                <iselse />
-                  Distance unknown
-                </isif>
-              </p>
+        <div class="bopis-selectstore-container">
+          <div class="bopis-selectstore" data-store-id="${s.id}">
+            <div class="storetxt">
+                <p class="mb-0 storetextone">${s.name}</p>
+                <p class="mb-0 storetexttwo">
+                  <isif condition="${s.distanceKm != null}">
+                    ${s.distanceKm} km
+                  <iselse>
+                    ${Resource.msg("bopis.label.distance.unknown", "cart", null)}
+                  </isif>
+                </p>
+            </div>
+            <div class="storebtn">
+              <button class="js-bopis-check-inventory">${Resource.msg("bopis.label.check.stock", "cart", null)}</button>
+              <button class="btn-primary text-white js-bopis-select-store d-none">${Resource.msg("bopis.label.select.store", "cart", null)}</button>
+            </div>
           </div>
-          <div class="storebtn">
-            <button>在庫を確認</button>
-          </div>
+          <p class="js-inventory-available-message"></p>
         </div>
       </isloop>
     </div>
