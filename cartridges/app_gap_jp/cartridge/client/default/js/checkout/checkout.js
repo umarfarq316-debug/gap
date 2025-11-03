@@ -750,12 +750,12 @@ var address = require("../components/address");
                     if ($(this).hasClass("expanded") && !isPromoTextEvent) {
                         $arrows.addClass("down-arrow").removeClass("up-arrow expanded");
                         $(".summary").hide();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
+                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "14.6rem").removeClass("expanded");
                         checkoutContainerLeft.show();
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
+                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "14.6rem").removeClass("expanded");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text

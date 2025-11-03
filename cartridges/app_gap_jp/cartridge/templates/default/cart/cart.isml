@@ -38,7 +38,7 @@
                                         <h5 class="mb-0">
                                             <a data-bs-toggle="collapse" href="#bopis-collapse" aria-expanded="false" aria-controls="bopis-collapse" class="text-left bopisTabCart tablinks mobile-collapsible">
                                             <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" style="    margin-right: 16px; margin-top: -3px;"/>
-                                            <img alt="" src="gap/pdp/d_package.svg?$staticlink$" title="" />受け取り可能店舗を選択
+                                            受け取り可能店舗を選択
                                             </a>
                                         </h5>
                                     </div>

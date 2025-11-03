@@ -51,7 +51,7 @@ header {
 }
 
 
-.sticky-simplified-header {
+.sticky-simplified-header { 
     @include media-breakpoint-down(sm) {
         position: fixed !important;
         top: 0;
@@ -172,11 +172,19 @@ header {
             }
 
             .promos-coupons {
-                border: 0;
-                padding-bottom: 0;
+                border: 0; 
+                border-radius: 0;
+                border-bottom: 1px solid #dedede;
+                margin: 0 16px;
+                padding: 0 0 8px 0;
 
                 .coupons-and-promos {
                     margin-top: 0;
+                }
+                .promo-heading {
+                    font-size: 16px;
+                    font-weight: 500;
+                    line-height: 22px;
                 }
             }
         }
@@ -255,12 +263,6 @@ header {
                     background-color: $lavender-gray;
                 }
             }
-
-            .product-line-item {
-                &::before {
-                    border-bottom: rem-calc(1) solid $athens-gray;
-                }
-            }
         }
 
         .checkout-coupon-block {
@@ -308,7 +310,8 @@ header {
 
             .item-image {
                 margin-right: rem-calc(8);
-                width: 9.6rem;
+                width: 80px;
+                height: auto;
             }
 
             .item-attributes {
@@ -324,7 +327,7 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: 33%;
+                    width: 50px;
                     display: inline-block;
                     margin-right: 0;
                 }
@@ -371,7 +374,7 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: 33%;
+                    width: 50px;
                     margin-right: 0;
                     text-transform: capitalize;
                 }
@@ -391,7 +394,7 @@ header {
                     color: $davy;
                     font-size: rem-calc(12);
                     line-height: rem-calc(16);
-                    width: 33%;
+                    width: 50px;
                     margin-right: 0;
                 }
 
@@ -781,3 +784,33 @@ header {
     position: absolute;
     bottom: 27px;
 }
+.delivery-type-header, .pickup-in-store-block .store-name {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    font-weight: normal;
+    color: $nero
+}
+.delivery-type-header {
+    display: block;
+    margin-bottom: rem-calc(16);
+    &.pickup{
+        margin-top: rem-calc(16);
+    }
+}
+
+.pickup-in-store-block {
+    padding-bottom: rem-calc(16);
+    .store-img {
+        margin-right: 8px;
+    }
+}
+.product-line-item + .product-line-item::before,
+.multi-shipping + .product-line-item::before {
+    border-bottom: 0;
+    margin: 0;
+}
+.delivery-type-block {
+    padding-bottom: 16px;
+    box-shadow: 0 -1px 0 0 #E6E9EF inset;
+}
+
