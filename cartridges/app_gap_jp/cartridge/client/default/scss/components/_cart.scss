@@ -2169,4 +2169,85 @@
             }
         }
     }
+    .delivery-options {
+        border-radius: 6px;
+        padding-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-family: 'Helvetica Neue', sans-serif;
+        font-size: 15px;
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Hide native radio */
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        /* Base circle */
+        .custom-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #C5C5C5;
+            border-radius: 50%;
+            display: inline-block;
+            background-color: #fff;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        /* Checked state with tick image */
+        .option input[type="radio"]:checked + .custom-radio {
+            background-color: #2B2B2B;
+            border-color: #2B2B2B;
+            background-image: url("../../images/bopis-tik.svg");
+        }
+
+        /* Text beside radio */
+        .text {
+            color: #111;
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .option.disabled {
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+          
+          /* Disabled radio button */
+        .option.disabled .custom-radio {
+            border: 2px solid #CFCFCF;
+            border-radius: 50%;
+            background-color: #F8F8F8;
+            background-image: url("../../images/bopis-dis.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 16px;
+        }
+          
+          /* Disabled text */
+        .option.disabled .text {
+            color: #999999;
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        /* Optional hover effect */
+        .option:hover .custom-radio {
+            border-color: #000;
+        }
+    }
 }

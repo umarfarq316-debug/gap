@@ -21,8 +21,6 @@
         <iselse>
             <isinclude template="cart/productCard/cartProductCard" />
             <!-- NEW -->
-            <isinclude template="cart/components/pliFulfillmentLinks">
-            </isinclude>
         </isif>
     </isif>
 </isloop>

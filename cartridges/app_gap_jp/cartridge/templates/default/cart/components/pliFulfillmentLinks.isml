@@ -1,6 +1,6 @@
 <isset name="pUUID" value="${lineItem.UUID}" scope="page" />
 <isset name="pid" value="${lineItem.id}" scope="page" />
-<div class="pli-fulfillment mt-2">
+<div class="pli-fulfillment mt-2 d-none">
     <isif condition="${pid != '7792240062804'}">
         <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
             pickup
@@ -12,4 +12,26 @@
     <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
         Deliveryy
     </a>
+</div>
+
+<div class="pli-fulfillment mt-2 delivery-options d-none">
+  <label class="option">
+    <input type="radio" name="delivery" checked>
+    <span class="custom-radio"></span>
+    <isif condition="${pid != '7792240062804'}">
+        <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
+            配送
+        </a>
+    <iselse>
+        <span class="text-muted">Pick-Up Unavailable</span>
+    </isif>
+  </label>
+
+  <label class="option">
+    <input type="radio" name="delivery">
+    <span class="custom-radio"></span>
+    <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
+        Gapストア新宿フラッグス店で受け取り
+    </a>
+  </label>
 </div>
