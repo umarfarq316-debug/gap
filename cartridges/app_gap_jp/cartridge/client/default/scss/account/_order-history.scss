@@ -269,3 +269,12 @@
     }
 }
 
+.product-container.has-gap, .product-container.has-br {
+    position: relative;
+}
+
+.has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
+    display: block !important;
+    position: absolute;
+    bottom: 8px;
+}

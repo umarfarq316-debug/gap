@@ -771,3 +771,13 @@ header {
 .order-summary-step-4 {
     padding-bottom: 16px !important;
 }
+
+.product-line-item.has-gap, .product-line-item.has-br {
+    position: relative;
+}
+
+.has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
+    display: block !important;
+    position: absolute;
+    bottom: 27px;
+}
