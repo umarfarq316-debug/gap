@@ -401,6 +401,16 @@ function updateCouponsList(data) {
     }
 }
 
+//checks if cart is having mixed brand product and shows/hide multibrand store selection dropdown
+function showMultiBrandStoreSelectOption() {
+    var gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
+    var brProductCount = $('.card-product-info-wrapper').find('.has-br').length;
+
+    if(gapProductCount < 1 || brProductCount < 1) {
+        $('#bopis-brand-select-container').addClass('d-none');
+    }
+}
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -1253,6 +1263,7 @@ module.exports = function () {
                 }
 
                 $("body").trigger("cart:update", data);
+                showMultiBrandStoreSelectOption();
 
                 $.spinner().stop();
             },
@@ -1516,6 +1527,7 @@ module.exports = function () {
     });
 
     $(document).ready(function () {
+        showMultiBrandStoreSelectOption();
         var bopisStoreListContainer = $('#bopis-storelocation-list-container');
         var bopisStoreListActionUrl = $('#bopis-collapse').data('action');
 
@@ -1590,6 +1602,8 @@ $(window).on('load', function() {
         var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
         return match ? match[2] : null;
     }
+
+    $('#use-my-currnet-lolcation').trigger('click');
 
 
 });
