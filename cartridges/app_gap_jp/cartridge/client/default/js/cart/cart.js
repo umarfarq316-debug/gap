@@ -1547,8 +1547,8 @@ module.exports = function () {
 
             navigator.geolocation.getCurrentPosition(function (position) {
                 var locationParams = {
-                    lat: position.coords.latitude,
-                    long: position.coords.longitude,
+                    lat: 35.6762,
+                    long: 139.6503,
                     ...params
                 };
                 fetchStoreLocations(locationParams);
