@@ -43,23 +43,25 @@
                                         </h5>
                                     </div>
                                     <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
-                                        ブランドを選択して下さい。
-                                        <div class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
-                                            <select id="regionSelectBopis"
-                                                name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
-                                                class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1">
-                                                <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
-                                                <option>GAP</option>
-                                                <option>BR</option>
-                                            </select>
-                                            <label class="form-control-label form-con-store storebopislabel" for="storeInventory">
-                                                対象店舗
-                                            </label>
+                                        <div id="bopis-brand-select-container">
+                                            ${Resource.msg("bopis.label.select.brand", "cart", null)}
+                                            <div id="bopis-brand-select" class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
+                                                <select id="regionSelectBopis"
+                                                    name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
+                                                    class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1">
+                                                    <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
+                                                    <option>GAP</option>
+                                                    <option>BR</option>
+                                                </select>
+                                                <label class="form-control-label form-con-store storebopislabel" for="storeInventory">
+                                                    ${Resource.msg("bopis.label.target.store", "cart", null)}
+                                                </label>
+                                            </div>
                                         </div>
                                         <div id="bopis-geolocation" class="bopis-geolocation mb-1">
-                                            <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation" href="">現在地を使用</a>
+                                            <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation" href="">${Resource.msg("bopis.label.use.current.location", "cart", null)}</a>
                                         </div>
-                                        <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container"></div>
+                                        <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container" data-check-inventory="${URLUtils.url('Stores-CheckBopisInventory')}" data-select-store="${URLUtils.url('Stores-SelectBopisStore')}"></div>
                                     </div>
                                 </div>
                             </div>
