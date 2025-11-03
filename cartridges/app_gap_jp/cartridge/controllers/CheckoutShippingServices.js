@@ -46,57 +46,57 @@ server.append("SubmitShipping", function (req, res, next) {
     var addressFields = shippingForm.shippingAddress.addressFields;
 
     // validating whether the Bluefin Library URL has loaded
-    if (req.form && req.form.bluefinLibraryURL === "false") {
-        var isExternal = session.customer.externalProfiles && !session.customer.externalProfiles.empty;
-        var custId = isExternal ? session.customer.externalProfiles[0].externalID : session.customer.ID;
-        var custIdText = isExternal ? "external custId-" : "guest user custId-";
-        Logger.error("The URL for Bluefin Library is not loaded for this customer: " + custIdText + custId);
-        res.json({
-            error: true,
-            invalidAddressMessage: Resource.msg("bluefin.technical.error", "checkout", null),
-            cartError: false,
-            fieldErrors: [],
-            serverErrors: []
-        });
-        return next(); 
-    }
+    // if (req.form && req.form.bluefinLibraryURL === "false") {
+    //     var isExternal = session.customer.externalProfiles && !session.customer.externalProfiles.empty;
+    //     var custId = isExternal ? session.customer.externalProfiles[0].externalID : session.customer.ID;
+    //     var custIdText = isExternal ? "external custId-" : "guest user custId-";
+    //     Logger.error("The URL for Bluefin Library is not loaded for this customer: " + custIdText + custId);
+    //     res.json({
+    //         error: true,
+    //         invalidAddressMessage: Resource.msg("bluefin.technical.error", "checkout", null),
+    //         cartError: false,
+    //         fieldErrors: [],
+    //         serverErrors: []
+    //     });
+    //     return next(); 
+    // }
    
-    if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
-        res.json({
-            error: true,
-            invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
-            cartError: false,
-            fieldErrors: [],
-            serverErrors: []
-        });
-        return next();
-    }
+    // if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
+    //     res.json({
+    //         error: true,
+    //         invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
+    //         cartError: false,
+    //         fieldErrors: [],
+    //         serverErrors: []
+    //     });
+    //     return next();
+    // }
 
-    if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
-        var addressVerifiedStatus = addressFields.verified
-            && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+    // if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
+    //     var addressVerifiedStatus = addressFields.verified
+    //         && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
 
-        // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
-        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
+    //     // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
+    //     var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
 
-        if (!addressResponse.valid) {
-            res.json(addressResponse);
+    //     if (!addressResponse.valid) {
+    //         res.json(addressResponse);
 
-            return next();
-        }
-    }
+    //         return next();
+    //     }
+    // }
 
-    var viewData = res.getViewData();
-    var address = viewData.address;
+    // var viewData = res.getViewData();
+    // var address = viewData.address;
 
-    // set address verification status
-    if (address) {
-        address.verified = addressFields.verified && addressFields.verified.checked;
-        viewData.address = address;
-        filterAddressFields.sanitizeAddressFields(address);
-    }
+    // // set address verification status
+    // if (address) {
+    //     address.verified = addressFields.verified && addressFields.verified.checked;
+    //     viewData.address = address;
+    //     filterAddressFields.sanitizeAddressFields(address);
+    // }
 
-    res.setViewData(viewData);
+    // res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");

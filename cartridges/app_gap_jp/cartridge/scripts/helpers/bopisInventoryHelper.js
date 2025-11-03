@@ -242,9 +242,59 @@ function clearSelectionIfNoPickup(basket) {
     });
 }
 
+function getBopisFlags(basket) {
+    if (!basket) return { purePickup:false, mixed:false, pureShip:true };
+    var ship=0, pick=0;
+    basket.getAllProductLineItems().toArray().forEach(function (pli) {
+        var ft = (pli.custom && String(pli.custom.fulfillmentType)) || "ship";
+        if (ft === "pickup") pick++; else ship++;
+    });
+    return {
+        purePickup: pick > 0 && ship === 0,
+        mixed:      pick > 0 && ship > 0,
+        pureShip:   pick === 0
+    };
+}
+
+
+/**
+ * If basket is pure pickup, stamp default shipment shippingAddress with store address.
+ * Otherwise, leave customer-entered shipping address untouched.
+*/
+function ensureShippingStoreAddress(basket) {
+    var storeAddr   = require("*/cartridge/scripts/helpers/storeHelpers.js");
+    if (!basket) return;
+
+    var state = getBopisFlags(basket);
+    var shipment = basket.getDefaultShipment && basket.getDefaultShipment();
+    if (!shipment) return;
+
+    if (state.purePickup) {
+        var storeId = basket.custom && basket.custom.bopisSelectedStoreId;
+        var addrVal = storeAddr.buildFromStore(storeId);
+        if (!addrVal) return;
+
+        Transaction.wrap(function () {
+            var addr = shipment.shippingAddress || shipment.createShippingAddress();
+            addr.setFirstName(addrVal.firstName);
+            addr.setLastName(addrVal.lastName);
+            addr.setAddress1(addrVal.address1);
+            addr.setAddress2(addrVal.address2);
+            addr.setCity(addrVal.city);
+            addr.setPostalCode(addrVal.postalCode);
+            addr.setStateCode(addrVal.stateCode);
+            addr.setCountryCode(addrVal.countryCode);
+            addr.setPhone(addrVal.phone);
+        });
+    }
+    // mixed/pure-ship: do nothing (keep user shipping address)
+}
+
 module.exports = {
     checkBasketInventory: checkBasketInventory,
     setBopisSelection: setBopisSelection,
     applyBopisAvailabilityToPLIs: applyBopisAvailabilityToPLIs,
     clearSelectionIfNoPickup: clearSelectionIfNoPickup,
+    getBopisFlags: getBopisFlags,
+    ensureShippingStoreAddress: ensureShippingStoreAddress
 };

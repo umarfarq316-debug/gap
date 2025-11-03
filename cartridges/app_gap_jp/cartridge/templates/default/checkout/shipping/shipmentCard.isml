@@ -21,9 +21,9 @@
                 </fieldset>
             </isif>
 
-            <fieldset class="shipping-address-block">
+            <iscomment> <fieldset class="shipping-address-block">
                 <isinclude template="checkout/shipping/shippingAddress" />
-            </fieldset>
+            </fieldset> </iscomment>
 
             <iscomment>
                 * Due for the next phase

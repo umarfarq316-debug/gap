@@ -163,7 +163,8 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
         Transaction.wrap(function () {
             invHelper.setBopisSelection(basket, storeId, brand);
             invHelper.applyBopisAvailabilityToPLIs(basket, summary);
-
+            
+            invHelper.ensureShippingStoreAddress(basket);
             //just in case, recalculate basket
             basketCalculationHelpers.calculateTotals(basket);
             cartHelpers.setShippingMethod();

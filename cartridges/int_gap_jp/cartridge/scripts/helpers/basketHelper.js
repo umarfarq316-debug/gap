@@ -27,7 +27,7 @@ function hasBasketChanged(basket) {
         cartStateString +=
             basket.defaultShipment.shippingAddress.stateCode +
             "|" +
-            basket.defaultShipment.shippingAddress.city.toLowerCase() +
+            basket.defaultShipment.shippingAddress.city +
             "|" +
             basket.defaultShipment.shippingAddress.countryCode +
             "|" +
