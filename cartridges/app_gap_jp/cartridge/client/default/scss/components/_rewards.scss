@@ -1,6 +1,6 @@
 .rewards-section {
     background: $white;
-    padding: rem-calc(16) 0;
+    padding: rem-calc(16) 0 0 0;
     margin-bottom: rem-calc(0);
 
     @include media-breakpoint-down(lg) {
@@ -10,7 +10,7 @@
     .rewards-heading {
         font-style: normal;
         font-weight: 500;
-        font-size: rem-calc(1);
+        font-size: rem-calc(16);
         line-height: rem-calc(22);
         color: $tundora;
         gap: rem-calc(10);

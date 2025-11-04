@@ -243,7 +243,7 @@ header {
         }
 
         .product-summary-block {
-            margin: rem-calc(0 0 16);
+            margin: rem-calc(0);
 
             .shipment-block {
                 max-height: 425px;
@@ -261,6 +261,12 @@ header {
                     border-radius: rem-calc(10);
                     height: 176px;
                     background-color: $lavender-gray;
+                }
+                .product-line-item {
+                    margin-bottom: rem-calc(16);
+                    &:last-child{
+                        margin-bottom: 0;
+                    }
                 }
             }
         }
@@ -319,23 +325,27 @@ header {
 
                 .line-item-name {
                     color: $nero;
-                    line-height: rem-calc(20);
+                    line-height: rem-calc(22);
                     white-space: normal;
+                    font-size: rem-calc(16);
+                    font-weight: 700;
                 }
 
                 .attribute-name {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
                     width: 50px;
                     display: inline-block;
                     margin-right: 0;
+                    font-weight: 300;
                 }
 
                 .attribute-value {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                 }
 
                 .line-item-divider {
@@ -381,9 +391,9 @@ header {
 
                 .qty-card-quantity-count {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    font-weight: normal;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                 }
             }
 
@@ -392,8 +402,8 @@ header {
 
                 .line-item-price-info {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
                     width: 50px;
                     margin-right: 0;
                 }
@@ -441,9 +451,9 @@ header {
 
                 .line-item-total-text {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    font-weight: normal;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                     text-transform: capitalize;
                 }
 
@@ -457,7 +467,8 @@ header {
                     color: $nero;
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
-                    font-weight: 500;
+                    font-weight: normal;
+                    letter-spacing: 0.42px;
                 }
             }
         }
@@ -784,24 +795,29 @@ header {
     position: absolute;
     bottom: 27px;
 }
-.delivery-type-header, .pickup-in-store-block .store-name {
+.delivery-type-header {
     font-size: rem-calc(16);
     line-height: rem-calc(24);
     font-weight: normal;
-    color: $nero
-}
-.delivery-type-header {
+    color: $nero;
     display: block;
     margin-bottom: rem-calc(16);
     &.pickup{
         margin-top: rem-calc(16);
     }
 }
+.pickup-in-store-block .store-name {
+    font-size: rem-calc(14);
+    line-height: rem-calc(20);
+    font-weight: 400; 
+}
 
 .pickup-in-store-block {
     padding-bottom: rem-calc(16);
-    .store-img {
-        margin-right: 8px;
+    box-shadow: 0 -1px 0 0 #E6E9EF inset;
+    .store-info {
+        display: flex;
+        gap: 8px
     }
 }
 .product-line-item + .product-line-item::before,
