@@ -157,7 +157,10 @@ function findNearestBopisStores(options) {
             id: s.ID,
             name: s.name,
             city: s.city,
-            distanceKm: hasGeo ? distanceKm(lat, lon, s.latitude, s.longitude) : null
+            distanceKm: hasGeo ? distanceKm(lat, lon, s.latitude, s.longitude) : null,
+            address1: s.address1,
+            address2: s.address2,
+            storeHours: s.storeHours
         };
     });
 

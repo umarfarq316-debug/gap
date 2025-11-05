@@ -102,13 +102,13 @@ function checkBasketInventory(storeId, brand) {
     }
 
     if (!store.custom || store.custom.isBopisEnabled !== true) {
-        return { ok: false, error: "store_not_bopis_enabled" };
+        return { ok: false, error: "この店舗では在庫がありません" };
     }
 
     // The store’s inventory list ID = storeId
     var invList = ProductInventoryMgr.getInventoryList(storeId);
     if (!invList) {
-        return { ok: false, error: "inventory_list_not_found", listId: storeId };
+        return { ok: false, error: "この店舗では在庫がありません", listId: storeId };
     }
 
     var basket = BasketMgr.getCurrentBasket();
