@@ -11,6 +11,9 @@
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
         <div class="col-sm-12 col-md-7 mx-auto">
+            <div class="orderErrorModal p-2 d-none">
+                 <p class="mb-0"><img src="${URLUtils.staticURL('/images/cancleerroricon.png')}" style="margin-top: -4px; margin-right: 8px;"><isprint value="${Resource.msg('final.cancel.back.link.cancel.error','confirmation',null)}" encoding="on" /></p>
+            </div>
             <div class="order-history-head">
                 <h1 class="account-main-title">
                     <isprint value="${Resource.msg('heading.online.order.details','order',null)}" encoding="on" />
@@ -70,6 +73,19 @@
                         </isif>
                     </div>
                 </isif>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="orderCancleModal" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header d-none">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0"><img src="${URLUtils.staticURL('/images/notificationIcons.svg')}" style="margin-top: -4px; margin-right: 8px;"><isprint value="${Resource.msg('final.cancel.back.link.cancel','confirmation',null)}" encoding="on" /></p>
+                </div>
             </div>
         </div>
     </div>
