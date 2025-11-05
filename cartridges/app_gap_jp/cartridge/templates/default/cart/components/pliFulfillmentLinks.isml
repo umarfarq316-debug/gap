@@ -1,18 +1,5 @@
 <isset name="pUUID" value="${lineItem.UUID}" scope="page" />
 <isset name="pid" value="${lineItem.id}" scope="page" />
-<div class="pli-fulfillment mt-2 d-none">
-    <isif condition="${pid != '7792240062804'}">
-        <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
-            pickup
-        </a>
-    <iselse>
-        <span class="text-muted">pickup unavailable</span>
-    </isif>
-    &nbsp;|&nbsp;
-    <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
-        Deliveryy
-    </a>
-</div>
 
 <div class="pli-fulfillment mt-2 delivery-options d-none">
   <label class="option">
@@ -34,4 +21,8 @@
         ${Resource.msg("bopis.cart.instoreavaible", "cart", null)}
     </a>
   </label>
+</div>
+
+<div class="bopiserrortext">
+    <p class="mb-0">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
 </div>

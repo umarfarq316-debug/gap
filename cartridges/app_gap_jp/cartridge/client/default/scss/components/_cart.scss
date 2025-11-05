@@ -2202,6 +2202,16 @@
             text-decoration: none;
         }
 
+        .bopiserrortext p {
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 20px; /* 166.667% */
+            color: #D00000;
+            margin-top: 10px;
+            margin-bottom: 8px !important;
+        }
+        
         /* Base circle */
         .custom-radio {
             width: 20px;
