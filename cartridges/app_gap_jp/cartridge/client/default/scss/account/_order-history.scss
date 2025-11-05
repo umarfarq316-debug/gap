@@ -269,3 +269,180 @@
     }
 }
 
+.card-summary .card-section.cancel-page {
+    margin: 0 40px ;
+    @include media-breakpoint-down(sm) {
+        margin: 0 8px;
+    }
+}
+
+.full-cancel-wrap {
+    padding: 16px 0;
+    border-bottom: 1px solid #e6e9ef;
+    label {
+        color: #404040;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px; 
+    }
+}
+
+.cancel-reason-dropdown {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px 4.8rem 10px 1.6rem;
+    background-size: 28px 18px;
+    background-position: right 14px center;
+}
+
+.prod-cancel-wrap {
+    padding: 0 40px;
+
+    @include media-breakpoint-down(sm) {
+        padding: 0 8px;
+    }
+}
+
+.order-product-cancel-details {
+    .card-section{
+        margin: 0;
+    }
+    &:last-child {
+        .card-section {
+            box-shadow: none;
+        }
+    }
+}
+ 
+.final-cancel-button {
+    width: 356px !important ;
+    @include media-breakpoint-down(sm) {
+        width: 100% !important ;
+    }
+}
+
+.order-cancel {
+    padding-top: 16px;
+    a {
+        line-height: 24px;
+        display: inline-block;
+    }
+}
+
+.order-history-card-body-cancel {
+    .card-section.cancel {
+        margin: 0 40px;
+        @include media-breakpoint-down(sm) {
+            margin: 0 8px;
+        }
+    }
+}
+
+.order-list-container  .order-product-cancel-details .item-attributes {
+    box-shadow: none;
+}
+
+.confirmationCancelModal {
+    .modal-content {
+        border-radius: 4px;
+    }
+    .final-cancel-button {
+        color: $white !important;
+    }
+    .modal-body {
+        box-shadow: none;
+    }
+    .modal-dialog {
+        top: 40%;
+         @include media-breakpoint-down(sm) {
+            top: initial;
+            bottom: 0;
+            position: absolute;
+            width: 100%;
+            margin: 0;
+         }
+    }
+    .final-cancel-button {
+        width: 100% !important ;
+        @include media-breakpoint-down(sm) {
+            width: 100% !important ;
+        }
+    }
+}
+
+#orderCancleModal {
+    color: #000;
+    font-size: 18.051px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+    .modal-body {
+        padding: 16px;
+    }
+    .modal-header {
+        background-color: white;
+        border: none;
+    }
+    .modal-content {
+        border-radius: 6px;
+        background: var(--Color-Structural-neutral-dark, #333);
+        box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.30);
+        color: white;
+    }
+    .modal-dialog { 
+            position: fixed;
+            z-index: 2; 
+            bottom: 0;
+            width: 100%;
+            margin: auto;
+            display: block;
+            left: 0;
+            right: 0;
+    }
+}
+
+.orderErrorModal {
+    color: #000;
+    font-size: 18.051px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    border-radius: 2px;
+    background: #FFF9F9;
+    color: black;
+}
+
+.self-cancel-btn {
+    width: 356px !important ;
+    @include media-breakpoint-down(sm) { 
+        width: 100% !important;
+    }
+}
+
+.cancel-error.full-error.text-danger {
+    margin-top: 8px;
+    padding: 16px 16px 16px 48px;
+    color: #000 !important;
+    font-size: 12px;
+    background: url("../../images/error-cross.svg") no-repeat #FFF9F9 16px 16px; 
+}
+
+.heading-text {
+    font-size: 16px;
+}
+
+.line-item-error {
+    margin-top: 4px;
+}
+.text-danger.line-item-error {
+    color: #d00000 !important;
+}
+.cancel-reason-dropdown.invalid {
+    border-color: #d00000 !important;
+}
+
+.no-underline {
+    text-decoration: none;
+}
