@@ -578,7 +578,7 @@ function getOrderDetails(req) {
         var allCancelled = orderDetails.lineItems.length > 0 &&
         orderDetails.lineItems.every(function (lineItem) {
             var status = lineItem.unitStatuses && lineItem.unitStatuses[0] && lineItem.unitStatuses[0].status;
-            return status === "CANCELLED" || status !== "ORDER_PLACED";
+            return status === "CANCELLED";
         });
         orderModel.isAllCancelled = allCancelled;
     } catch (error) {
