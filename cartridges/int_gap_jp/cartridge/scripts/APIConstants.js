@@ -31,8 +31,7 @@ module.exports = {
     CRM_PROFILE_SERVICE: "gaptech.crm.https.all",
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
-    MARIGOLD_SERVICE: "marigold.auth.https.post",
-    MARIGOLD_OFFERS_SERVICE: "marigold.api.offers.get",
+    ORDER_CANCEL_PATCH_SERVICE: "gaptech.order.cancel.patch",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
