@@ -23,6 +23,6 @@
   </label>
 </div>
 
-<div class="bopiserrortext">
+<div class="bopiserrortext d-none">
     <p class="mb-0">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
 </div>
