@@ -88,6 +88,19 @@ function createProductLineItemsObject(allLineItems, view) {
         };
         var newLineItem = ProductFactory.get(params);
         newLineItem.bonusProducts = bonusProducts;
+
+        var fulfillmentType = (item.custom && String(item.custom.fulfillmentType)) || 'ship';
+        var storeId = item.custom && item.custom.storeId ? String(item.custom.storeId) : null;
+        if (!empty(storeId)) {
+            newLineItem.bopis = {
+                fulfillmentType: fulfillmentType,
+                storeId: storeId,
+                brand: item.product && item.product.brand ? String(item.product.brand) : null
+            };
+        } else {
+            newLineItem.bopis = {};
+        }
+
         if (isPLEnabled && "productPageMaxQuantity" in item.product.custom && !empty(item.product.custom.productPageMaxQuantity) && item.product.custom.productPageMaxQuantity > 0) {
             if (item.quantity.value > item.product.custom.productPageMaxQuantity) {
                 newLineItem.minicart_MaximumLimit = (!empty(item.quantity.value)) ? item.quantity.value : preferences.maxOrderQty;
