@@ -2076,6 +2076,7 @@
     }
     .bopisgeolocation {
         color: #002554;
+        text-decoration: none;
     }
     .linebopis {
         .line-item-divider {
@@ -2195,6 +2196,10 @@
         /* Hide native radio */
         .option input[type="radio"] {
             display: none;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         /* Base circle */

@@ -20,10 +20,10 @@
     <span class="custom-radio"></span>
     <isif condition="${pid != '7792240062804'}">
         <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
-            配送
+            ${Resource.msg("bopis.cart.instore", "cart", null)}
         </a>
     <iselse>
-        <span class="text-muted">Pick-Up Unavailable</span>
+        <span class="text-muted">${Resource.msg("bopis.cart.instorenotavaible", "cart", null)}</span>
     </isif>
   </label>
 
@@ -31,7 +31,7 @@
     <input type="radio" name="delivery">
     <span class="custom-radio"></span>
     <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
-        Gapストア新宿フラッグス店で受け取り
+        ${Resource.msg("bopis.cart.instoreavaible", "cart", null)}
     </a>
   </label>
 </div>
