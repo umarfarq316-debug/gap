@@ -2076,6 +2076,7 @@
     }
     .bopisgeolocation {
         color: #002554;
+        text-decoration: none;
     }
     .linebopis {
         .line-item-divider {
@@ -2197,6 +2198,19 @@
             display: none;
         }
 
+        a {
+            text-decoration: none;
+        }
+
+        .bopiserrortext p {
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 20px;
+            color: #D00000;
+            margin-top: 10px;
+        }
+        
         /* Base circle */
         .custom-radio {
             width: 20px;
