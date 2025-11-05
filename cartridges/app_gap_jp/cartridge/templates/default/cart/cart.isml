@@ -66,6 +66,40 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="bopis-selected-store-details js-bopis-selected-store-details d-none">
+                            <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <div id="selected-store-name"></div>
+                                    </div>
+                                    <div class="right-header">店舗詳細</div>
+                                </div>
+                            </a>
+                            <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
+                            </div>
+                            <div class="selected-store-details">
+                                <div id="selected-store-distance"></div>
+                                <div id="selected-store-inventory-info" class="my-2"></div>
+                                <div id="selected-store-address" class="d-none">
+                                    <span id="store-address-1"></span>
+                                    <span id="store-address-2"></span>
+                                    <span id="store-city"></span>
+                                    <div id="store-open-hours-details" class="store-open-hours-details">
+                                        <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <div id="selected-store-name">営業時間 </div>
+                                                </div>
+                                                <div class="right-header" id="current-day-opening-time"></div>
+                                            </div>
+                                        </a>
+                                        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material"></div>
+                                    </div>
+                                    <div id="today-hours"></div>
+                                </div>
+                            </div>
+                        </div>
                         <!---product cards--->
                         <div class="products-card-wrapper">
                             <div class="card-product-info-wrapper">
@@ -182,23 +216,6 @@
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
         <isset name="selectedBrand" value="${'gap'}" scope="page" />
-
-        <div class="bopis-storelocation">
-            <div class="bopis-selectstore">
-                <div class="storetxt">
-                    <p class="mb-0 storetextone">Gapストア新宿フラッグス</p>
-                    <p class="mb-0 storetexttwo">0.54KM</p>
-                </div>
-                <div class="storebtn">
-                    <a href="${URLUtils.url('Stores-CheckBopisInventory','storeId','3616','brand',selectedBrand)}">Check store inv</a>
-                    <a href="${URLUtils.url('Stores-SelectBopisStore','storeId','3616','brand',selectedBrand)}">select store</a>
-                </div>
-            </div>
-
-            <div class="bopis-summary mt-2">
-                <isinclude url="${URLUtils.url('Stores-CheckBopisInventory','storeId','3616','brand',selectedBrand)}" />
-            </div>
-        </div>
 
         <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventory', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>

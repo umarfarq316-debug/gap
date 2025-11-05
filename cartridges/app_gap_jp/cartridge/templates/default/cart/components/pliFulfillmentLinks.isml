@@ -1,25 +1,20 @@
 <isset name="pUUID" value="${lineItem.UUID}" scope="page" />
 <isset name="pid" value="${lineItem.id}" scope="page" />
-
-<div class="pli-fulfillment mt-2 delivery-options d-none">
+<div class="pli-fulfillment mt-2 delivery-options d-none" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
   <label class="option">
-    <input type="radio" name="delivery" checked>
+    <input type="radio" name="cart-delivery-type-${pid}" value="ship">
     <span class="custom-radio"></span>
     <isif condition="${pid != '7792240062804'}">
-        <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
-            ${Resource.msg("bopis.cart.instore", "cart", null)}
-        </a>
+        <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
     <iselse>
         <span class="text-muted">${Resource.msg("bopis.cart.instorenotavaible", "cart", null)}</span>
     </isif>
   </label>
 
   <label class="option">
-    <input type="radio" name="delivery">
+    <input type="radio" value="pickup" name="cart-delivery-type-${pid}" checked/>
     <span class="custom-radio"></span>
-    <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
-        ${Resource.msg("bopis.cart.instoreavaible", "cart", null)}
-    </a>
+    <span><isprint value="${Resource.msg("bopis.cart.instoreavaible", "cart", null)}" encoding="off" /></span>
   </label>
 </div>
 

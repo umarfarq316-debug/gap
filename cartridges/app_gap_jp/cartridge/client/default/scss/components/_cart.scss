@@ -1590,6 +1590,30 @@
     z-index: 1 !important;
 }
 
+.selected-store-details {
+    .success-box-round {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: $success-green;
+        margin-right: 4px;
+    }
+}
+
+.store-open-hours-details {
+    .right-header {
+        padding-right: 32px;
+    }
+}
+
+.bopis-slected-store-opening-hour-collapse {
+    .office-hours {
+        display: block;
+        padding: 0.8rem 0 0;
+        color: $nero;
+    }
+}
+
 .pdp-decision-box.gapbox {
     padding-bottom: 12px;
 
@@ -1956,6 +1980,19 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
+                min-width: rem-calc(102);
+            }
+        }
+
+        .success-box-round {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: $success-green;
+            margin-right: 4px;
+
+            &.invalid-box-round {
+                background-color: $invalid-grey;
             }
         }
     }
@@ -2164,6 +2201,15 @@
             background-repeat: no-repeat;
             background-size: 16px;
             background-position: 97.6%;
+
+            &.mobile-store-detail-collapsible {
+                background-size: 12px;
+                background-position: 97.6% 20%;
+
+                .right-header {
+                    padding-right: 40px;
+                }
+            }
 
             &[aria-expanded="false"] {
                 background-image: url($icon-arrow-down);
