@@ -202,9 +202,10 @@ module.exports = {
         //payments
         var payments = fvReqBody.payments = {};
 
+        var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
         var payment = {};
-        if (basket.custom.applePayOrder === "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
-            payments.apple_pay = authApplePayInfo;     
+        if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+            payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
             payment.type = order.paymentInstrument.paymentMethod;
             payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
@@ -239,7 +240,7 @@ module.exports = {
         // gaptech.customer.fraud.status.get service is disabled in Prod
         customerObj.internal_fraud_status = "B";
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (basket.custom.applePayOrder === "yes") {
+        if (isApplePayOrder) {
             customerObj.id = session.custom.externalCustomerId;
             customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
         } else {
@@ -253,7 +254,7 @@ module.exports = {
         //clientInfo
         var clientInfo = customerObj.client_info = {};
         if (empty(resultRedirect)) {
-            if (basket.custom.applePayOrder === "yes") {
+            if (isApplePayOrder) {
                 if (basket && basket.custom.blackboxdeviceid) {
                     clientInfo.black_box_id = basket.custom.blackboxdeviceid;
                 } else {

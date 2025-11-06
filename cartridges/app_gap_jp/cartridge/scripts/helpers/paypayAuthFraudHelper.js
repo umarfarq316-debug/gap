@@ -34,8 +34,8 @@ function setPayPayFraudStatusCode(payment_Instrument, fraudValidationCode, order
             // payment_Instrument.paymentTransaction.custom.fraudValidationCode = fraudValidationCode;
             //when fraud validation code is ACCEPT that mean, CC Auth is SUCCESS. Because fraud call is made only when CC Auth is success.
             //So when Auth is SUCCESS and Fraud validation status is ACCEPT, we set the payment status to paid
-            if (fraudValidationCode && fraudValidationCode === "NOT_ELIGIBLE") {
-                payment_Instrument.paymentTransaction.custom.fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.Accept;
+            if (fraudValidationCode && fraudValidationCode === Enums.PAYPAY_FRAUD_VALIDATION_CODE.NotEligible) {
+                payment_Instrument.paymentTransaction.custom.fraudValidationCode = Enums.PAYPAY_FRAUD_VALIDATION_CODE.Accept;
                 order.setPaymentStatus(Order.PAYMENT_STATUS_PAID);
             }
         });
@@ -80,7 +80,7 @@ function processPayPayAuthFraud(order, currentBasket, redirectResult) {
         );
 
         var paypayAuthFraudResponse = authFraudHelper.getCCAuthFraudService().send({
-            body: paypayAuthFraudRequestBody
+            "body": paypayAuthFraudRequestBody
         });
 
         paypayAuthFraudResponse = paypayAuthFraudResponse && paypayAuthFraudResponse.response

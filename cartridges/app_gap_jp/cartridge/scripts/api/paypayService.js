@@ -8,8 +8,9 @@ var AuthHelper = require("*/cartridge/scripts/login/auth");
 var brandHelper = require("*/cartridge/scripts/helpers/brand");
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 
-function initiateToken(currentBasket) {
+function initiateToken(order) {
     var headers = {
         "Content-Type": APIConstants.CONTENT_TYPE_JSON,
         "Accept": APIConstants.CONTENT_TYPE_JSON
@@ -18,12 +19,7 @@ function initiateToken(currentBasket) {
     var accessToken = AuthHelper.getOAuthAccessToken();
 
     if (!accessToken) {
-        var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
-        if (!anonymousAccessToken) {
-            Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
-        } else {
-            headers.Authorization  = "Bearer " + anonymousAccessToken;
-        }
+        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
     } else {
         headers.Authorization = "Bearer " + accessToken;
         Logger.info("access Token: {0}", headers.Authorization);
@@ -39,18 +35,18 @@ function initiateToken(currentBasket) {
                     channel: PaymentApiConst.CHANNEL,
                     currency: PaymentApiConst.CURRENCY,
                     market_code: paymentApiAttributes.marketCode,
-                    payment_mode: currentBasket.paymentInstrument.paymentMethod
+                    payment_mode: order.paymentInstrument.paymentMethod
                 },
                 merchant: {
-                    redirect_confirm_url: URLUtils.https("PayPay-Callback").toString(),
-                    redirect_cancel_url: URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true").toString()  
+                    redirect_confirm_url: URLUtils.https("PayPay-Callback", "orderNo", order.orderNo).toString(),
+                    redirect_cancel_url: URLUtils.https("Cart-Show").toString()  
                 },
                 order_details: {
-                    order_total: currentBasket.totalGrossPrice.value
+                    order_total: order.totalGrossPrice.value
                 },
                 customer_details: {
-                    id: currentBasket.customer.ID,
-                    email_address: currentBasket.customerEmail
+                    id: paymentRequestDataHelper.getExternalCustomerID(order.customer),
+                    email_address: order.customerEmail
                 },
                 audit_data: {
                     client_app: paymentApiAttributes.clientApp,

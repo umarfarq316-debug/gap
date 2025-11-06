@@ -67,6 +67,12 @@ module.exports = {
         Challenge: "CHALLENGE",
         NotValidated: "NOT_VALIDATED"
     },
+    PAYPAY_FRAUD_VALIDATION_CODE: {
+        Accept: "ACCEPT",
+        Deny: "DENY",
+        NotEligible: "NOT_ELIGIBLE",
+        NotValidated: "NOT_VALIDATED"
+    },
     AVS_STATUS: {
         Verified: "VERIFIED",
         NotVerified: "NOT_VERIFIED",

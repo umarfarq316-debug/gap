@@ -15,6 +15,7 @@ var preferences = require("*/cartridge/scripts/helpers/preference");
 var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
 var PayPayAuthFraudHelper = require("*/cartridge/scripts/helpers/paypayAuthFraudHelper")
 var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
 
 /**
  * Initiates PayPay session and redirects user to PayPay
@@ -23,16 +24,44 @@ server.get("Initiate", function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
 
     if (!currentBasket) {
-        res.setStatusCode(500);
-        res.json(
-            { 
-                error: true, 
-                message: "No basket found" 
-            });
+        res.redirect(URLUtils.url("Cart-Show"));
         return next();
     }
     
-    var tokenResponse = payPayService.initiateToken(currentBasket);
+    var validatedProducts = validationHelpers.validateProducts(currentBasket);
+    if (validatedProducts.error) {
+        res.json({
+            error: true,
+            cartError: true,
+            fieldErrors: [],
+            serverErrors: [],
+            redirectUrl: URLUtils.url("Cart-Show").toString()
+        });
+        return next();
+    }
+
+    var validationOrderStatus = hooksHelper("app.validate.order", "validateOrder", currentBasket, require("*/cartridge/scripts/hooks/validateOrder").validateOrder);
+    if (validationOrderStatus.error) {
+        res.json({
+            error: true,
+            errorMessage: validationOrderStatus.message,
+            errorType: "ooserror",
+            OOSerrorMessage: Resource.msgf("error.outOfStock.message", "checkout", null, URLUtils.https("Cart-Show").toString())
+        });
+        return next();
+    }
+    
+    var order = COHelpers.createOrder(currentBasket);
+    if (!order) {
+        res.json({
+            error: true,
+            errorType: "technical",
+            errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+        });
+        return next();
+    }
+
+    var tokenResponse = payPayService.initiateToken(order);
 
     if (tokenResponse) {
         res.json({
@@ -55,15 +84,15 @@ server.get("Initiate", function (req, res, next) {
  */
 server.get("Callback", function (req, res, next) {
     try {
-        var currentBasket = BasketMgr.getCurrentBasket();
+        var orderNo = req.querystring.orderNo;
 
-        if (!currentBasket) {
-            Logger.error("PayPay Callback: No active basket found");
+        if (!orderNo) {
+            Logger.error("PayPay Callback: No order number found");
             res.redirect(URLUtils.https("Cart-Show"));
             return next();
         }
 
-        var order = COHelpers.createOrder(currentBasket);
+        var order = OrderMgr.getOrder(orderNo);
         if (!order) {
             res.json({
                 error: true,
@@ -80,7 +109,7 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
-        var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, currentBasket, redirectResult);
+        var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, null, redirectResult);
 
         if (paypayAuthFraudResponseResult.error) {
             Transaction.wrap(function () {
@@ -121,9 +150,6 @@ server.get("Callback", function (req, res, next) {
                 && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
                 COHelpers.sendConfirmationEmail(order);
             }
-
-            // Reset usingMultiShip after successful order placement
-            req.session.privacyCache.set("usingMultiShipping", false);
 
             // CRM coupon redemption
             if (preferences.getBrandValueFromJson("isCRMEnabled")) {

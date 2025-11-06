@@ -116,7 +116,7 @@
         <password/>
     </service-credential>
 
-    <service-credential service-credential-id="gaptech.opm.token.post.credentials">
+    <service-credential service-credential-id="gaptech.payment.paypay.initiate.post.credentials">
         <url>https://stage.api.gap.com/payment_initiations/v1/tokens</url>
         <user-id/>
         <password/>
@@ -463,7 +463,7 @@
         <cb-millis>0</cb-millis>
     </service-profile>
 
-    <service-profile service-profile-id="gaptech.opm.token.post.profile">
+    <service-profile service-profile-id="gaptech.payment.paypay.initiate.post.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
         <rate-limit-calls>0</rate-limit-calls>
@@ -1009,15 +1009,15 @@
         <credential-id>geptech.llsi.session.credential</credential-id>
     </service>
 
-    <service service-id="gaptech.opm.token.post">
+    <service service-id="gaptech.payment.paypay.initiate.post">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
         <log-prefix>GAPTECHOPM</log-prefix>
         <comm-log-enabled>true</comm-log-enabled>
         <force-prd-enabled>false</force-prd-enabled>
         <mock-mode-enabled>false</mock-mode-enabled>
-        <profile-id>gaptech.opm.token.post.profile</profile-id>
-        <credential-id>gaptech.opm.token.post.credentials</credential-id>
+        <profile-id>gaptech.payment.paypay.initiate.post.profile</profile-id>
+        <credential-id>gaptech.payment.paypay.initiate.post.credentials</credential-id>
     </service>
 
     <service-credential service-credential-id="gaptech.order.cancel.patch.credential">
