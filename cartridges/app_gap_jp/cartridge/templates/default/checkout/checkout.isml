@@ -36,7 +36,7 @@
                     </p>
                 </div>
                 <p class="merchant-total">
-                    <isprint value="${pdict.order.totals.subTotal}" />
+                    <isprint value="${pdict.order.totals.grandTotal}" />
                 </p>
                 <p class="add-promo-code">${Resource.msg("cart.add.promo.code", "cart", null)}</p>
                 <div class="svg-icon svg-bg-icon-arrow-black down-arrow toggle-arrow"></div>

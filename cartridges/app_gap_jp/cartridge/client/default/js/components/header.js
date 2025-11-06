@@ -166,6 +166,12 @@ module.exports = function () {
             });
         }
 
+        // Hide App download banner 
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('sourceApp') === 'nativeAppLogin') {
+            $('.header-inner-msg').removeClass('d-flex').hide();
+        }
+
     });
 
     $("body").on("blur", ".saved-payment-security-code", function () {
@@ -241,10 +247,32 @@ module.exports = function () {
         }
     });
 
+    // ==== In the first page ====
+    $(document).ready(function () {
+        if (localStorage.getItem("showCancelPopup") === "1") {
+            // show popup
+            $("#orderCancleModal").modal("show");
+    
+            // auto dismiss after 6s
+            setTimeout(function () {
+                $("#orderCancleModal").modal("hide");
+            }, 6000);
+    
+            // clear flag so refresh won't show again
+            localStorage.removeItem("showCancelPopup");
+        }
+
+        // Error popup
+        if (localStorage.getItem("showErrorPopup") === "1") {
+            $(".orderErrorModal").removeClass("d-none");
+            localStorage.removeItem("showErrorPopup");
+        }
+    });
+
     $("body").on("click", ".searchbarpdp", function () {
         $(this).focus();
     });
-     //  ------ search new improvements ------ //
+    //  ------ search new improvements ------ //
 
     $(".header-desktop-search .header-search-input").on('input', function() {
         var inputLength = $(this).val().length;

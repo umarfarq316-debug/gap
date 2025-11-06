@@ -15,7 +15,8 @@ module.exports = {
         SHIPPING_METHOD_STANDARD: "standardShipping",
         SHIPPING_METHOD_ID_STANDARD: "STANDARD", 
         LINE_OF_BUSINESS_NAME:"LINE_OF_BUSINESS",
-        CLIENT: "cx-japan-ecom-team"
+        CLIENT: "cx-japan-ecom-team",
+        Requested_By: "Self"   
     },
     Pricing: {
         CHARGE_CATEGORY_SHIP_AND_HANDLE: "ShipAndHandle",

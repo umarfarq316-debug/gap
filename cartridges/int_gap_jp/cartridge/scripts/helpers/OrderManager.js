@@ -113,6 +113,25 @@ OrderManager.prototype = {
                 this.logger.error(errorMessage);
 
                 return {
+                    error: "firstname and lastname are required in the shipping address",
+                };
+            }
+            // Validate first name and last name in billing address
+            if (!orderData.billingAddress ||!orderData.billingAddress.firstName || !orderData.billingAddress.lastName) {
+                return {
+                    error: "firstname and lastname are required in the billing address",
+                };
+            }
+
+            // Validate country code in shipping address
+            if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
+                this.logger.error("Order export failed due to invalid country code in shipping address");
+                return {
+                    error: "Order export failed due to invalid country code in shipping address"
+                };
+            }
+
+            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
                     error: {
                         name: "OrderValidationError",
                         message: errorMessage,

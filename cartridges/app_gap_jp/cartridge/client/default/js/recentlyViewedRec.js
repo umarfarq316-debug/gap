@@ -7,36 +7,40 @@ var recommender = $container.data("recommender");
 var recommendationUrl = $container.data("recommendation-url");
 var tileUrl = $container.data("tile-url");
 
-// Fetch recommendations
-$.ajax({
-    url: recommendationUrl,
-    method: "GET",
-    data: { recommender: recommender },
-    success: function (data) {
-        if (data.recommendations && !data.recommendations.error) {
-            $.each(data.recommendations.recs, function (index, rec) {
-                // Fetch and append product tile for each recommendation
-                $.ajax({
-                    url: tileUrl,
-                    method: "GET",
-                    data: { pid: rec.id },
-                    success: function (html) {
-                        $container.append(html);
-                        setTimeout(function () {
-                            glideSlider();
-                        }, 2000);
-                    },
-                    error: function () {
-                        console.error("Error fetching product tile");
-                    }
+if (recommendationUrl == undefined || tileUrl == undefined) {
+    //skip if no recommender is set
+} else {
+    // Fetch recommendations
+    $.ajax({
+        url: recommendationUrl,
+        method: "GET",
+        data: { recommender: recommender },
+        success: function (data) {
+            if (data.recommendations && !data.recommendations.error) {
+                $.each(data.recommendations.recs, function (index, rec) {
+                    // Fetch and append product tile for each recommendation
+                    $.ajax({
+                        url: tileUrl,
+                        method: "GET",
+                        data: { pid: rec.id },
+                        success: function (html) {
+                            $container.append(html);
+                            setTimeout(function () {
+                                glideSlider();
+                            }, 2000);
+                        },
+                        error: function () {
+                            console.error("Error fetching product tile");
+                        }
+                    });
                 });
-            });
+            }
+        },
+        error: function () {
+            console.error("Error fetching recommendations");
         }
-    },
-    error: function () {
-        console.error("Error fetching recommendations");
-    }
-});
+    });
+}
 
 
 function glideSlider() {
