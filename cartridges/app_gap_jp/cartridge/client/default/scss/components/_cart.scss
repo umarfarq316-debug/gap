@@ -1966,6 +1966,10 @@
         overflow: auto;
         margin: 0 -12px -12px;
         border-radius: rem-calc(4);
+        overflow: hidden;
+    }
+    .bopis-selectstore-container:last-of-type {
+        margin-bottom: 12px;
     }
     .bopis-selectstore-container {
         background: white;
@@ -2015,6 +2019,17 @@
         border: 1px solid black;
         background: transparent;
         padding: 15px;
+    }
+    .cart-page picture.picture {
+        display: table;
+    }
+    .store-open-hours-details {
+        .bopisTabCart {
+            padding-left: 0 !important;
+        }
+    }
+    .bopis-selected-store-details.js-bopis-selected-store-details {
+        padding-left: 16px;
     }
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
@@ -2222,6 +2237,14 @@
             }
         }
     }
+    .bopiserrortextnew {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        color: #D00000;
+        margin-top: 10px;
+    }
     .delivery-options {
         border-radius: 6px;
         padding-top: 4px;
@@ -2247,17 +2270,6 @@
         a {
             text-decoration: none;
         }
-
-        .bopiserrortext p {
-            font-size: 12px;
-            font-style: normal;
-            font-weight: 700;
-            line-height: 20px;
-            color: #D00000;
-            margin-top: 10px;
-        }
-        
-        /* Base circle */
         .custom-radio {
             width: 20px;
             height: 20px;

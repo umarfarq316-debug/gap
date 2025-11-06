@@ -25,7 +25,7 @@
               <button class="btn-primary text-white js-bopis-select-store d-none">${Resource.msg("bopis.label.select.store", "cart", null)}</button>
             </div>
           </div>
-          <p class="js-inventory-available-message"></p>
+          <p class="js-inventory-available-message mb-0"></p>
         </div>
       </isloop>
     </div>
