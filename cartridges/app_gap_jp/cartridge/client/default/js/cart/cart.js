@@ -1666,6 +1666,7 @@ module.exports = function () {
                 $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
                 $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
                 todaysStoreOpeningHourCart();
+                $('input[name^="cart-delivery-type-"]:checked').trigger('change');
             },
             complete: function () {
                 $.spinner().stop();
@@ -1697,7 +1698,7 @@ module.exports = function () {
                 $.spinner().stop();
             }
         });
-     });
+    });
 };
 
 $(window).on('load', function() {

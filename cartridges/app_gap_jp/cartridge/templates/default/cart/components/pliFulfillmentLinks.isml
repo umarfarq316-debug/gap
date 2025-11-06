@@ -2,17 +2,13 @@
 <isset name="pid" value="${lineItem.id}" scope="page" />
 <div class="pli-fulfillment mt-2 delivery-options d-none" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
   <label class="option">
-    <input type="radio" name="cart-delivery-type-${pid}" value="ship">
+    <input type="radio" name="cart-delivery-type-${pid}" value="ship" ${lineItem.bopis.fulfillmentType ==='pickup' ? '' : 'checked'} />
     <span class="custom-radio"></span>
-    <isif condition="${pid != '7792240062804'}">
-        <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
-    <iselse>
-        <span class="text-muted">${Resource.msg("bopis.cart.instorenotavaible", "cart", null)}</span>
-    </isif>
+    <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
   </label>
 
-  <label class="option">
-    <input type="radio" value="pickup" name="cart-delivery-type-${pid}" checked/>
+  <label class="option ${lineItem.bopis.fulfillmentType === 'pickup' ? '' : 'disabled'}">
+    <input type="radio" value="pickup" name="cart-delivery-type-${pid}" ${lineItem.bopis.fulfillmentType === 'pickup' ? 'checked' : 'disabled'} />
     <span class="custom-radio"></span>
     <span><isprint value="${Resource.msg("bopis.cart.instoreavaible", "cart", null)}" encoding="off" /></span>
   </label>
