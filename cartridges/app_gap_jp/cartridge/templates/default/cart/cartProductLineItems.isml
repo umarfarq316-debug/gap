@@ -5,18 +5,6 @@
 <input type="hidden"  class="isLineItemAvailable" value="${pdict.isLineItemAvailable ? true : false}">
 <input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isloop items="${pdict.items}" var="lineItem">
-    <isif condition="${lineItem.bopis.fulfillmentType === 'pickup'}">
-            <p class="fulfillment-type pickup-type">
-            <isprint value="${lineItem.bopis.fulfillmentType}" encoding="on" />
-            </p>
-    <iselse/>
-            <p class="fulfillment-type ship-type">
-            <isprint value="${lineItem.bopis.fulfillmentType}" encoding="on" />
-            </p>      
-    </isif>
-    <p class="fulfillment-type ship-type">
-            <isprint value="${lineItem.bopis.brand}" encoding="on" />
-    </p>
 
     <isif condition="${lineItem.productType === 'bundle'}">
         <isinclude template="cart/productCard/cartBundleCard" />
