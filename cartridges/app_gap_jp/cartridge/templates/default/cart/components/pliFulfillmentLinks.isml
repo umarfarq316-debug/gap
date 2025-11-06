@@ -15,5 +15,5 @@
 </div>
 
 <div class="bopiserrortext d-none">
-    <p class="mb-0">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
+    <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
 </div>
