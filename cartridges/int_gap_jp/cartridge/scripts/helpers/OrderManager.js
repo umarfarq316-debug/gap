@@ -27,6 +27,7 @@ var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
 var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
+var Enums = require("*/cartridge/scripts/helpers/enum");
 /**
  * @function getAuthValidationCode
  *
@@ -51,7 +52,6 @@ function getAuthValidationCode(transactionDetails) {
  * @returns {OrderManager}
  */
 function OrderManager(order) {
-    var Enums = require("*/cartridge/scripts/helpers/enum");
     var PaymentAPIConstants = require("*/cartridge/scripts/PaymentAPIConstants");
     var PaymentAPIAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     var brandCodeMap = preferences.getValue("brandCodeMap");
@@ -113,25 +113,6 @@ OrderManager.prototype = {
                 this.logger.error(errorMessage);
 
                 return {
-                    error: "firstname and lastname are required in the shipping address",
-                };
-            }
-            // Validate first name and last name in billing address
-            if (!orderData.billingAddress ||!orderData.billingAddress.firstName || !orderData.billingAddress.lastName) {
-                return {
-                    error: "firstname and lastname are required in the billing address",
-                };
-            }
-
-            // Validate country code in shipping address
-            if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
-                this.logger.error("Order export failed due to invalid country code in shipping address");
-                return {
-                    error: "Order export failed due to invalid country code in shipping address"
-                };
-            }
-
-            return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData);
                     error: {
                         name: "OrderValidationError",
                         message: errorMessage,
@@ -144,6 +125,14 @@ OrderManager.prototype = {
             }
             var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
             var orderData = this.createOrderData();
+
+            // Validate country code in shipping address
+            if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
+                this.logger.error("Order export failed due to invalid country code in shipping address");
+                return {
+                    error: "Order export failed due to invalid country code in shipping address"
+                };
+            }
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
@@ -160,11 +149,12 @@ OrderManager.prototype = {
      * @returns {Object} orderData
      */
     createOrderData: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
         var paymentInstrument = this.dwOrder.paymentInstruments[0];
         var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
-        var authResult = (authResponseStr && JSON.parse(authResponseStr).auth_response && JSON.parse(authResponseStr).auth_response.result) ? JSON.parse(authResponseStr).auth_response.result : JSON.parse(authResponseStr).status;
+        var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
+        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
+
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -182,7 +172,7 @@ OrderManager.prototype = {
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
             payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
-            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : [],
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : null,
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
@@ -208,7 +198,6 @@ OrderManager.prototype = {
 
 
     getCustomerDetails: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var customer = this.dwOrder.customer;
         var profile = customer.profile;
 
@@ -227,6 +216,9 @@ OrderManager.prototype = {
 
         var last_name = profile ? profile.lastName : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.lastName) ? this.dwOrder.billingAddress.lastName
         : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.lastName : '');
+
+        var phoneNumber = profile && !empty(profile.phoneHome) ? profile.phoneHome : (this.dwOrder.billingAddress && this.dwOrder.billingAddress.phone) ? this.dwOrder.billingAddress.phone
+        : (this.dwOrder.defaultShipment && this.dwOrder.defaultShipment.shippingAddress ? this.dwOrder.defaultShipment.shippingAddress.phone : '');
        
         var email = profile ? profile.email : this.customerEmail;
 
@@ -250,9 +242,9 @@ OrderManager.prototype = {
             customer_type: customer.isRegistered() ? Enums.Customer.ACCOUNT_OMS_TYPE_MEMBER : Enums.Customer.ACCOUNT_OMS_TYPE_GUEST,
             first_name: first_name,
             last_name: last_name,
-            business_name: this.orderAttrs.LINE_OF_BUSINESS,
+            business_name: "",
             email: email,
-            phone_number: profile ? profile.phoneHome : ""
+            phone_number: phoneNumber
         };
     },
 
@@ -268,12 +260,10 @@ OrderManager.prototype = {
                 interaction_mode: this.orderAttrs.ORIGINATING_DEVICE_INTERACTION
             },
             ip_address: request.getHttpRemoteAddress(),
-            additional_attributes: [
-                {
-                    "name": this.orderAttrs.LINE_OF_BUSINESS_NAME,
-                    "value": this.orderAttrs.LINE_OF_BUSINESS,
-                }
-            ],
+            additional_attributes: [{
+                "name": this.orderAttrs.LINE_OF_BUSINESS_NAME,
+                "value": this.orderAttrs.LINE_OF_BUSINESS,
+            }]
         };
     },
 
@@ -285,7 +275,6 @@ OrderManager.prototype = {
      * @returns {Array} productLines
      */
     getProductLines: function () {
-        var Enums = require("*/cartridge/scripts/helpers/enum");
         var productLines = [];
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var line_number = 1; //initial value
@@ -304,7 +293,7 @@ OrderManager.prototype = {
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
                 productLine.fulfillment_preference_id = defaultShipment.UUID; 
-                productLine.gift_preference_id = this.dwOrder.getOrderNo();
+                productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
 
@@ -338,7 +327,7 @@ OrderManager.prototype = {
                         unit_tax_amount: formatUtil.formatMoneyValue(taxAmount),  // Ensure it's a number
                         unit_taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
                     }],
-                    discounts: discountPromos
+                    discounts: proratedLineCharge.lineCharges
                 };
                 productLines.push(productLine);
                 line_number++;
@@ -389,7 +378,7 @@ OrderManager.prototype = {
                 descriptions: [
                     {
                         locale: "ja_JP" || this.dwOrder.getCustomerLocaleID(),
-                        description: lineDesc
+                        description: !empty(lineDesc) ? lineDesc : lineProduct.name
                     }
                 ],
                 color_descriptions: [
@@ -407,7 +396,7 @@ OrderManager.prototype = {
                 style_descriptions: [
                     {
                         locale: this.dwOrder.getCustomerLocaleID(),
-                        description: lineDesc
+                        description: lineProduct.name
                     }
                 ],
                 tax_code: pli.getTaxClassID(),
@@ -466,6 +455,9 @@ OrderManager.prototype = {
                 currentPriceValue = unitSalePrice.value - discounts[0].amount_per_unit;
             } else {
                 currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
+            }
+            if (currentPriceValue < 0) {
+                currentPriceValue = proratedLineCharge.currentPrice;
             }
             var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
@@ -531,7 +523,7 @@ OrderManager.prototype = {
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
                      
-                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
@@ -656,16 +648,17 @@ OrderManager.prototype = {
                 }
 
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
-                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID : promotionID;
 
-                lineCharge.chargeCategory = chargeCategory;
-                lineCharge.chargeId = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
-                lineCharge.chargeName = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
-                lineCharge.chargeDesc = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
+                lineCharge.category = chargeCategory;
+                lineCharge.code = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.id = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
+                lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
                     ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
-                lineCharge.awardId = awardId;
+                lineCharge.award_id = awardId;
+                lineCharge.amount = Math.abs(lineChargePerUnit.value);
                 lineCharge.amount_per_unit = Math.abs(lineChargePerUnit.value);
-                lineCharge.discountType = discountType;
+                lineCharge.type = discountType;
 
                 unitProratedPrice.lineCharges.push(lineCharge);
             }
@@ -691,24 +684,12 @@ OrderManager.prototype = {
             var orderPriceAdjustments = this.dwOrder.getPriceAdjustments().toArray();
             var shippingPriceAdjustments = this.dwOrder.getAllShippingPriceAdjustments().toArray();
 
-            // order level promotions
-            for (var orderPriceAdjust of orderPriceAdjustments) {
-                this.getPromotionData(orderPriceAdjust, promotionMap);
-            }
 
             // shipping level promotions
             for (var shippingPriceAdjust of shippingPriceAdjustments) {
                 this.getPromotionData(shippingPriceAdjust, promotionMap);
             }
 
-            // product level promotions
-            for (var lineItem of this.dwAllProductLines) {
-                var lineItemPriceAdjustments = lineItem.getPriceAdjustments().toArray();
-
-                for (var linePriceAdjust of lineItemPriceAdjustments) {
-                    this.getPromotionData(linePriceAdjust, promotionMap);
-                }
-            }
 
             var promotionList = promotionMap.values();
 
@@ -734,6 +715,7 @@ OrderManager.prototype = {
         try {
             var promoID = priceAdjustment.promotionID;
             var promotion = priceAdjustment.getPromotion();
+            var promotionID = priceAdjustment.getPromotionID() || "";
 
             // checks if the promotion already in the map, if so then increment award amount
             if (promotionMap.containsKey(promoID)) {
@@ -749,10 +731,13 @@ OrderManager.prototype = {
                     var proratedLineCharges = this.getProratedLineCharges(pli);
                 }
                 var amount_perunit;
+                var chargeCategory = "";
                 if (promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
-                    amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;  
+                    amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
                 } else {
                     amount_perunit = Math.abs(priceAdjustment.getPriceValue());
+                    chargeCategory = this.pricingAttr.CHARGE_CATEGORY_DISCOUNT;
                 }
         
                 var awardType = "";
@@ -764,11 +749,11 @@ OrderManager.prototype = {
                         case Discount.TYPE_PERCENTAGE:
                         case Discount.TYPE_PERCENTAGE_OFF_OPTIONS:
                         case Discount.TYPE_FREE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PERCENT_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_PCTOFF;
                             break;
                         case Discount.TYPE_AMOUNT:
                         case Discount.TYPE_TOTAL_FIXED_PRICE:
-                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLAR_OFF;
+                            awardType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
                             break;
                         case Discount.TYPE_FIXED_PRICE:
                         case Discount.TYPE_PRICEBOOK_PRICE:
@@ -786,15 +771,17 @@ OrderManager.prototype = {
                 }
 
                 var callOutMessage = promotion ? promotion.getCalloutMsg() : "";
+                var awardId = !empty(promotion) && "awardID" in promotion.custom
+                    && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
 
                 // Awards/Discounts applied
                 var promos = {
                     award_id: promotion && promotion.custom && promotion.custom.awardID 
-                        ? promotion.custom.awardID.toString() 
+                        ? promotion.custom.awardID
                         : promoID,
-                    id: promoID,
+                    id: awardId.length > 9 ? awardId.substring(0, 9) : awardId,
                     code: promoID,
-                    category: "",
+                    category: chargeCategory,
                     type: awardType,
                     description: callOutMessage ? callOutMessage.toString() : "",
                     amount : Math.abs(priceAdjustment.getPriceValue()),
@@ -840,7 +827,7 @@ OrderManager.prototype = {
         var discountPromos = this.getPromotions();
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
+            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email"),
         };
 
         var priceBreakdown = [{
@@ -876,22 +863,70 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getPaymentInfo: function () {
-            var paymentInfo = [];
+        var paymentInfo = [];
+        try {
+            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
-                paymentInfo = [];
+                // Handle Apple Pay Instruments
+                var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();
+                if (applePayPaymentInst.length > 0) {
+                    for (var currentPaymentInstrument of applePayPaymentInst) {
+                        var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                        var paymentGatewayResponse = paymentTransaction.custom && "ccAuthResponse" in paymentTransaction.custom ? JSONHelper.parse(paymentTransaction.custom.ccAuthResponse) : null;
+                            paymentGatewayResponse= paymentGatewayResponse && "auth_response" in paymentGatewayResponse && "authorizations" in paymentGatewayResponse.auth_response && 
+                                "apple_pay" in paymentGatewayResponse.auth_response.authorizations  ? paymentGatewayResponse.auth_response.authorizations.apple_pay || null: null;
+                        
+                        var applePayExpiryDate, applePayData;
+                        if (!empty(this.dwOrder.custom.customPaymentData)) {
+                            var decodedJson = StringUtils.decodeBase64(this.dwOrder.custom.customPaymentData);
+                            applePayData = JSON.parse(decodedJson);
+                            applePayExpiryDate = StringUtils.formatNumber(applePayData.expiry_month, "00") + "/" + applePayData.expiry_year;
+                        }
+                        var identifierformat = applePayData.identifier_format ? applePayData.identifier_format : require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT;
+                        var identifier = applePayData.identifier ? applePayData.identifier : "";
+                        var amount = applePayData.amount ? applePayData.amount : this.dwOrder.merchandizeTotalGrossPrice.value;
+                        var expiry = applePayExpiryDate ? applePayExpiryDate : StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
+                            "/" + currentPaymentInstrument.creditCardExpirationYear;
+                
+                        if (!empty(paymentGatewayResponse)) {
+                            paymentInfo.push({
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
+                                mode: Enums.PaymentMethod.mode,
+                                identifier_format: identifierformat,
+                                identifier_type: paymentGatewayResponse.card_type,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
+                                display_number: paymentGatewayResponse.last_four,
+                                address: address
+                            });
+                        } else {
+                            // In case of timeout or missing response, return minimal Apple Pay info
+                            paymentInfo.push({
+                                status: Enums.PlaceOrderStatus.SOFTDECLINE,
+                                mode: Enums.PaymentMethod.mode,
+                                identifier_format: identifierformat,
+                                identifier: identifier,
+                                amount: amount,
+                                expiry: expiry,
+                                display_number: currentPaymentInstrument.creditCardNumberLastDigits,
+                                address: address
+                            });
+                        }
+                    }
+                }
             } else {
-            try {
-                // CC Payment Instrument
+                // Handle Credit Card Instruments
                 var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
-                var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
                 for (var currentPaymentInstrument of ccPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
     
                     var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
-                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "status" in paymentAuthorization ? paymentAuthorization.status : "SOFTDECLINE";
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
                     paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
-                    var payment_status = paymentAuthorization.status || this.paymentStatus.ERROR;
+                    var payment_status = paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE;
+                    payment_status == Enums.PaymentStatus.SOFTDECLINE ? Enums.PlaceOrderStatus.SOFTDECLINE : payment_status;
                     var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
                     var expiryDate =
                         StringUtils.formatNumber(currentPaymentInstrument.creditCardExpirationMonth, "00") +
@@ -906,9 +941,10 @@ OrderManager.prototype = {
                             identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
+                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
-                            address: address,
+                            address: address
                         });
                     } else {
                         paymentInfo.push({
@@ -918,16 +954,15 @@ OrderManager.prototype = {
                             identifier_format: paymentAuthorization.payment_identifier_format,
                             identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
                             amount: this.dwOrder.merchandizeTotalGrossPrice.value,
-                            identifier_pin: currentPaymentInstrument.creditCardNumberLastDigits,
                             expiry: expiryDate,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
-                            address: address,
+                            address: address
                         });
                     }
                 }
-            } catch (error) {
-                this.logger.error(error);
             }
+        } catch (error) {
+            this.logger.error("getPaymentInfo method " + error);
         }
         return paymentInfo;
     },
@@ -1043,7 +1078,6 @@ OrderManager.prototype = {
      */
     getGuestCustomerId: function () {
         try {
-            var Enums = require("*/cartridge/scripts/helpers/enum");
             var AuthHelper = require("*/cartridge/scripts/login/auth");
             var guestInfo = {
                 emailAddress: this.customerEmail,

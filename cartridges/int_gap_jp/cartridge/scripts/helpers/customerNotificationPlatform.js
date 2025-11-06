@@ -202,7 +202,9 @@ function getPayments(order) {
     var paymentData;
 
     try {
-        order.paymentInstruments.forEach(function (paymentInstrument) {
+        var paymentInstruments = order.getPaymentInstruments().iterator();
+        while (paymentInstruments.hasNext()) {
+            var paymentInstrument = paymentInstruments.next();
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
             if (paymentInstrument.paymentMethod === "PAYPAY") {
                 authResponseString = paymentTransaction.custom.ccAuthResponse;
@@ -215,20 +217,25 @@ function getPayments(order) {
             } else {
                 if (order.custom.applePayOrder == "yes") {
                     authResponseString = paymentTransaction.custom.ccAuthResponse;
-                    paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
-                    lastFour = paymentData.last_four;
-                    paymentMode = paymentData.payment_mode;
+                    authResponseString = JSON.parse(authResponseString);
+                    if (!empty(authResponseString) && "auth_response" in authResponseString) {
+                        var paymentData = authResponseString.auth_response.authorizations.apple_pay;
+                        lastFour = paymentData.last_four;
+                        paymentMode = paymentData.payment_mode;
+                    } else {
+                        paymentMode = Enums.PaymentMethod.mode;
+                        lastFour = paymentInstrument.creditCardNumberLastDigits;
+                    }
                 }
                 var paymentCard = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
                 var cardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
-
                 payments.push({
                     Method: cardType,
                     DisplayCardNumber: paymentMode == "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + lastFour : paymentInstrument.maskedCreditCardNumber,
                     PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
                 });
             }
-        });
+        };
     } catch (error) {
         Logger.error(error.stack + " : " + error.message);
     }

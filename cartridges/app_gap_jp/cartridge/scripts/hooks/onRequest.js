@@ -4,7 +4,14 @@ var Transaction = require("dw/system/Transaction");
 
 exports.onRequest = function () {
     var userAgent = request.httpUserAgent;
-    if (!isSafari(userAgent)) {
+    var referer = request.httpReferer ? request.httpReferer : '';
+
+    var isExternalRedirect = (referer && (
+        referer.includes("placeOrder") ||
+        referer.includes("adyen") ||
+        referer.includes("threedsnotification") ||
+        referer.includes("challengenotification")));
+    if (!isSafari(userAgent) && !isExternalRedirect) {
         // This means it's Chrome or any non-Safari browser
         var basket = BasketMgr.getCurrentOrNewBasket();
         if (basket && basket.custom.applePayOrder == "yes") {

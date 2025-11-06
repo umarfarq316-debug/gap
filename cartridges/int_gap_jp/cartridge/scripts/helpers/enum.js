@@ -48,6 +48,9 @@ module.exports = {
         ERROR: "ERROR",
         SOFTDECLINE: "SOFTDECLINE"
     },
+    PlaceOrderStatus: {
+        SOFTDECLINE: "SOFT_DECLINE"
+    },
     Brand: {
         BRAND_CODE_DEFAULT: "GP",
         MARKET_CODE_DEFAULT: "JP",
@@ -100,5 +103,8 @@ module.exports = {
         messageType: "CReq",
         cres: "U",
         threeDSCompInd: "N"
+    },
+    PaymentMethod: {
+        mode: "APPLE_PAY"
     }
 };
