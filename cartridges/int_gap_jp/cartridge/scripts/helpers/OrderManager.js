@@ -823,9 +823,15 @@ OrderManager.prototype = {
         var formattedMaxDeliverDate = maxDeliverDate.toISOString();
         var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
+        var addressData;
+        // if ("need to update condition to check flag for BOPIS Order") {
+        //     addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwBillingAddress, this.customerEmail, "email")
+        // } else{
+            addressData =paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwShippingAddress, this.customerEmail, "email")
+        //}
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email"),
+           addresses: addressData
         };
 
         var priceBreakdown = [{
