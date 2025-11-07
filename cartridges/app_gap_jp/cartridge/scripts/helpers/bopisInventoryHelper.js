@@ -242,9 +242,24 @@ function clearSelectionIfNoPickup(basket) {
     });
 }
 
+function getBopisFlags(basket) {
+    if (!basket) return { purePickup:false, mixed:false, pureShip:true };
+    var ship=0, pick=0;
+    basket.getAllProductLineItems().toArray().forEach(function (pli) {
+        var ft = (pli.custom && String(pli.custom.fulfillmentType)) || "ship";
+        if (ft === "pickup") pick++; else ship++;
+    });
+    return {
+        purePickup: pick > 0 && ship === 0,
+        mixed:      pick > 0 && ship > 0,
+        pureShip:   pick === 0
+    };
+}
+
 module.exports = {
     checkBasketInventory: checkBasketInventory,
     setBopisSelection: setBopisSelection,
     applyBopisAvailabilityToPLIs: applyBopisAvailabilityToPLIs,
     clearSelectionIfNoPickup: clearSelectionIfNoPickup,
+    getBopisFlags: getBopisFlags
 };

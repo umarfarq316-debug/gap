@@ -802,6 +802,7 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getShipmentPreference: function () {
+        var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
         var shipmentPreferencesData = [];
@@ -824,11 +825,12 @@ OrderManager.prototype = {
         var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
         var addressData;
-        // if ("need to update condition to check flag for BOPIS Order") {
-        //     addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwBillingAddress, this.customerEmail, "email")
-        // } else{
+        var isBopis = invHelper.getBopisFlags(this.dwOrder);
+        if (isBopis.purePickup || isBopis.mixed) {
+            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwBillingAddress, this.customerEmail, "email")
+        } else{
             addressData =paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwShippingAddress, this.customerEmail, "email")
-        //}
+        }
 
         var shipInfo = {
            addresses: addressData
