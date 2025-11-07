@@ -557,6 +557,7 @@ server.replace(
     function (req, res, next) {
         var Transaction = require("dw/system/Transaction");
         var CustomerMgr = require("dw/customer/CustomerMgr");
+        var Logger = require("dw/system/Logger");
         var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
         var formErrors = require("*/cartridge/scripts/formErrors");
@@ -635,13 +636,25 @@ server.replace(
                         registrationForm.valid = false;
                     }
 
-                    // if (!crmAccountStatus.error) {
-                    //     var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                    //     var authResponse = marigold.getOAuthMarigoldAPI();
-                    //     if (authResponse && authResponse.access_token) {
-                    //         var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, memberID, authResponse.access_token);
-                    //     }
-                    // }
+                    if (!crmAccountStatus.error) {
+                        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                        var authResponse = marigold.getOAuthMarigoldAPI();
+                        if (authResponse && authResponse.access_token) {
+                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, memberID, authResponse.access_token);
+
+                            if (marigoldAccount && marigoldAccount.data) {
+                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
+
+                                if (profileUpdateResponse.error) {
+                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                                }
+                            } else {
+                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
+                            }
+                        } else {
+                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        }
+                    }
                 } else {
                     registrationForm.valid = true;
                 }
