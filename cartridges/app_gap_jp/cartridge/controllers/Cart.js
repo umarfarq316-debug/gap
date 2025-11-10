@@ -193,6 +193,9 @@ server.prepend("Show", function (req, res, next) {
     // require('dw/system/Transaction').wrap(function () {
     //     currentBasket.custom.blackboxdeviceid = "asdasd";
     // });
+
+    var summary = req.querystring.summary ? req.querystring.summary : null;
+    viewData.summaryData=!empty(summary)?summary:"no";
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
@@ -208,6 +211,7 @@ server.append("Show", function (req, res, next) {
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     seoHelper.getSeoPageTitle(req.pageMetaData, "cart.show");
 
     var currentCustomer = req.currentCustomer.raw;
