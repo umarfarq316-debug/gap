@@ -1666,6 +1666,7 @@ module.exports = function () {
                 $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
                 $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
                 todaysStoreOpeningHourCart();
+                localStorage.setItem('bopisSelectedStoreId', storeId);
                 $('input[name^="cart-delivery-type-"]:checked').trigger('change');
             },
             complete: function () {
@@ -1682,9 +1683,14 @@ module.exports = function () {
         var url = $('.pli-fulfillment').data('action');
         var selectedProductPli = $(this).closest('.pli-fulfillment').data('puuid');
         var selectedDeliveryType = $(this).val();
+        var selectedProductCard = $(this).closest('.product-info');
+        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var storeId = localStorage.getItem('bopisSelectedStoreId');
         var urlParams = {
             pliUUID: selectedProductPli,
-            type: selectedDeliveryType
+            type: selectedDeliveryType,
+            storeId: storeId,
+            brand: brand
         };
         url = appendToUrl(url, urlParams);
         $.spinner().start();

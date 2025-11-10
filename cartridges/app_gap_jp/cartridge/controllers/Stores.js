@@ -170,7 +170,7 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
         });
     }
 
-    res.redirect(URLUtils.url('Cart-Show', 'summary', JSON.stringify(summary)));
+    res.redirect(URLUtils.url('Cart-Show'));
     return next();
 });
 

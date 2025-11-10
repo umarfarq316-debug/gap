@@ -78,6 +78,8 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     var basket = BasketMgr.getCurrentBasket();
     var pliUUID = req.querystring.pliUUID;
     var type    = (req.querystring.type || '').toLowerCase();
+    var storeId = req.querystring.storeId || '';
+    var brand = (req.querystring.brand || '').toLowerCase();
 
     if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
         res.redirect(URLUtils.url('Cart-Show'));
@@ -112,7 +114,13 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
         });
     }
 
-    res.redirect(URLUtils.url('Cart-Show'));
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        summary = !empty(summary) ? summary : null;
+        res.redirect(URLUtils.url('Cart-Show', 'summary', JSON.stringify(summary)));
+    } else {
+        res.redirect(URLUtils.url('Cart-Show'));
+    }
     return next();
 });
 
@@ -194,8 +202,6 @@ server.prepend("Show", function (req, res, next) {
     //     currentBasket.custom.blackboxdeviceid = "asdasd";
     // });
 
-    var summary = req.querystring.summary ? req.querystring.summary : null;
-    viewData.summaryData=!empty(summary)?summary:"no";
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
