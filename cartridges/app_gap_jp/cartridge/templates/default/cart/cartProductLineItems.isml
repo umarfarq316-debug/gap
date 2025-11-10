@@ -6,7 +6,6 @@
 <input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isloop items="${pdict.items}" var="lineItem">
 
-    
     <isif condition="${lineItem.productType === 'bundle'}">
         <isinclude template="cart/productCard/cartBundleCard" />
         <!-- NEW: per-line fulfillment links -->

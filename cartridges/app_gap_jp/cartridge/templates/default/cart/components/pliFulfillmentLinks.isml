@@ -1,37 +1,19 @@
 <isset name="pUUID" value="${lineItem.UUID}" scope="page" />
 <isset name="pid" value="${lineItem.id}" scope="page" />
-<div class="pli-fulfillment mt-2 d-none">
-    <isif condition="${pid != '7792240062804'}">
-        <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
-            pickup
-        </a>
-    <iselse>
-        <span class="text-muted">pickup unavailable</span>
-    </isif>
-    &nbsp;|&nbsp;
-    <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
-        Deliveryy
-    </a>
+<div class="pli-fulfillment mt-2 delivery-options d-none" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
+  <label class="option">
+    <input type="radio" name="cart-delivery-type-${pid}" value="ship" ${lineItem.bopis.fulfillmentType ==='pickup' ? '' : 'checked'} />
+    <span class="custom-radio"></span>
+    <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
+  </label>
+
+  <label class="option ${lineItem.bopis.fulfillmentType === 'pickup' ? '' : 'disabled'}">
+    <input type="radio" value="pickup" name="cart-delivery-type-${pid}" ${lineItem.bopis.fulfillmentType === 'pickup' ? 'checked' : 'disabled'} />
+    <span class="custom-radio"></span>
+    <span><isprint value="${Resource.msg("bopis.cart.instoreavaible", "cart", null)}" encoding="off" /></span>
+  </label>
 </div>
 
-<div class="pli-fulfillment mt-2 delivery-options d-none">
-  <label class="option">
-    <input type="radio" name="delivery" checked>
-    <span class="custom-radio"></span>
-    <isif condition="${pid != '7792240062804'}">
-        <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','pickup')}">
-            配送
-        </a>
-    <iselse>
-        <span class="text-muted">Pick-Up Unavailable</span>
-    </isif>
-  </label>
-
-  <label class="option">
-    <input type="radio" name="delivery">
-    <span class="custom-radio"></span>
-    <a href="${URLUtils.url('Cart-SetFulfillmentType','pliUUID', pUUID, 'type','ship')}">
-        Gapストア新宿フラッグス店で受け取り
-    </a>
-  </label>
+<div class="bopiserrortext d-none">
+    <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
 </div>

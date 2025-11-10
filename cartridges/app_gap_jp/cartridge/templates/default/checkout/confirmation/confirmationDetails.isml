@@ -2,7 +2,13 @@
     <div class="card">
         <div class="card-body order-history-card-body">
             <div class="card-header card-order-number">
-                <h5 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h5>
+                <h5 class="card-header-custom">
+                    <isif condition="${pdict.order.isAllCancelled}">
+                        ${Resource.msg('order.status.cancelled', 'order', null)}
+                    <iselse/> 
+                        ${Resource.msg('title.receipt', 'confirmation', null)}
+                    </isif>
+                </h5>
             </div>
 
             <isif condition="${pdict.order.isOrderDetailsPage}">
@@ -23,6 +29,14 @@
                             <isprint value="${Resource.msg(pdict.order.orderDate)}" encoding="on" />
                         </span>
                     </div>
+                    <isif condition="${pdict.showCancelButton}">
+                        <div class="text-start mt-2">
+                            <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}" class="btn btn-secondary w-100">
+                                <isprint value="${Resource.msg('text.cancel.button', 'confirmation', null)}" encoding="on" />
+                            </a>
+                        </div>
+                        <p class="mt-1 mb-0">${Resource.msg('text.static.cancel.new', 'confirmation', null)}</p>
+                    </isif>
                 </div>
             </isif>
             <isif condition="${!pdict.isComingFromOrderTrack}">

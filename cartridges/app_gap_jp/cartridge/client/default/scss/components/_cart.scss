@@ -1590,6 +1590,30 @@
     z-index: 1 !important;
 }
 
+.selected-store-details {
+    .success-box-round {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: $success-green;
+        margin-right: 4px;
+    }
+}
+
+.store-open-hours-details {
+    .right-header {
+        padding-right: 32px;
+    }
+}
+
+.bopis-slected-store-opening-hour-collapse {
+    .office-hours {
+        display: block;
+        padding: 0.8rem 0 0;
+        color: $nero;
+    }
+}
+
 .pdp-decision-box.gapbox {
     padding-bottom: 12px;
 
@@ -1942,6 +1966,10 @@
         overflow: auto;
         margin: 0 -12px -12px;
         border-radius: rem-calc(4);
+        overflow: hidden;
+    }
+    .bopis-selectstore-container:last-of-type {
+        margin-bottom: 12px;
     }
     .bopis-selectstore-container {
         background: white;
@@ -1956,6 +1984,19 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
+                min-width: rem-calc(102);
+            }
+        }
+
+        .success-box-round {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: $success-green;
+            margin-right: 4px;
+
+            &.invalid-box-round {
+                background-color: $invalid-grey;
             }
         }
     }
@@ -1978,6 +2019,17 @@
         border: 1px solid black;
         background: transparent;
         padding: 15px;
+    }
+    .cart-page picture.picture {
+        display: table;
+    }
+    .store-open-hours-details {
+        .bopisTabCart {
+            padding-left: 0 !important;
+        }
+    }
+    .bopis-selected-store-details.js-bopis-selected-store-details {
+        padding-left: 16px;
     }
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
@@ -2076,6 +2128,7 @@
     }
     .bopisgeolocation {
         color: #002554;
+        text-decoration: none;
     }
     .linebopis {
         .line-item-divider {
@@ -2164,6 +2217,15 @@
             background-size: 16px;
             background-position: 97.6%;
 
+            &.mobile-store-detail-collapsible {
+                background-size: 12px;
+                background-position: 97.6% 20%;
+
+                .right-header {
+                    padding-right: 40px;
+                }
+            }
+
             &[aria-expanded="false"] {
                 background-image: url($icon-arrow-down);
             }
@@ -2174,6 +2236,14 @@
                 border-radius: 6px 6px 0 0;
             }
         }
+    }
+    .bopiserrortextnew {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        color: #D00000;
+        margin-top: 10px;
     }
     .delivery-options {
         border-radius: 6px;
@@ -2197,7 +2267,9 @@
             display: none;
         }
 
-        /* Base circle */
+        a {
+            text-decoration: none;
+        }
         .custom-radio {
             width: 20px;
             height: 20px;

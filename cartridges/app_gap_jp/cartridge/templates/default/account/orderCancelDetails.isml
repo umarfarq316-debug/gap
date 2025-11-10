@@ -1,0 +1,32 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        assets.addCss("/css/account/orderTrack.css");
+
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+
+    <div class="container account-page receipt order-details-page ${pdict.order.shipping && pdict.order.shipping.length > 1 ? 'multi-ship' : ''}">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="col-sm-12 col-md-7 mx-auto">
+            <div class="order-history-head">
+                <h1 class="account-main-title">
+                    <isprint value="${Resource.msg('heading.cancel.order','order',null)}" encoding="on" />
+                </h1>
+            </div>
+            <div class="row justify-content-center">
+                <isif condition="${pdict.order.errorMsg}">
+                    <div class="error-message">
+                        <isprint value="${pdict.order.errorMsg}" encoding="off" />
+                    </div>
+                <iselse>
+                    <div class="container order-list-container">
+                        <isinclude template="checkout/confirmation/cancelConfirmationDetails" />
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isdecorate>

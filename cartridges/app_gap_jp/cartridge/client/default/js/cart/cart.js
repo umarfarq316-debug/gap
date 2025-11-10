@@ -411,6 +411,23 @@ function showMultiBrandStoreSelectOption() {
     }
 }
 
+function todaysStoreOpeningHourCart () {
+    const days = [
+        { class: "sun", label: "日" },
+        { class: "mon", label: "月" },
+        { class: "tue", label: "火" },
+        { class: "wed", label: "水" },
+        { class: "thu", label: "木" },
+        { class: "fri", label: "金" },
+        { class: "sat", label: "土" }
+    ];
+    const today = new Date();
+    const todayIndex = today.getDay();
+    const todayInfo = days[todayIndex];
+    const todayHoursText = $('.office-hours.' + todayInfo.class).text();
+    $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+}
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -1572,11 +1589,114 @@ module.exports = function () {
             if (brand !== 'エリア') {
                 getStoreLocationAndFetch({ brand });
             }
+            $('.js-bopis-selected-store-details').addClass('d-none');
+            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
         });
 
         $(document).on('click', '#use-my-currnet-lolcation', function (e) {
             e.preventDefault();
             getStoreLocationAndFetch();
+            $('.js-bopis-selected-store-details').addClass('d-none');
+            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+        });
+    });
+
+    $(document).on('click', '.js-bopis-check-inventory', function () {
+        var selecteStore = $(this).closest('.bopis-selectstore');
+        var storeId = selecteStore.data('store-id');
+        var url = $('#bopis-storelocation-list-container').data('check-inventory');
+
+        var urlParams = {
+            storeId: storeId,
+            brand: 'GAP'
+        };
+
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'html',
+            success: function (response) {
+                var selectedStoreInventoryInfo = selecteStore.parent().find('.js-inventory-available-message');
+                selectedStoreInventoryInfo.html(response);
+                if(!selectedStoreInventoryInfo.find('.js-bopis-inventory-error').length > 0) {
+                    selecteStore.find('.js-bopis-check-inventory').addClass('d-none');
+                    selecteStore.find('.js-bopis-select-store').removeClass('d-none');
+                }
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
+        });
+    });
+
+    $(document).on('click', '.js-bopis-select-store', function () {
+        var selecteStore = $(this).closest('.bopis-selectstore');
+        var storeId = selecteStore.data('store-id');
+        var url = $('#bopis-storelocation-list-container').data('select-store');
+        var cartProductCard = $('.card.product-info');
+        var selecteStoreContainer = $(this).closest('.bopis-selectstore-container');
+        var storeAddressContainer = $('#selected-store-address');
+
+        var urlParams = {
+            storeId: storeId,
+            brand: 'GAP'
+        };
+
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'html',
+            success: function (response) {
+                cartProductCard.find('.pli-fulfillment').removeClass('d-none');
+                $('.mobile-collapsible').attr('aria-expanded','false');
+                $('#bopis-collapse').removeClass('show');
+                $('.js-bopis-selected-store-details').removeClass('d-none');
+                $('#selected-store-name').html(selecteStoreContainer.find('.storetxt .storetextone').html());
+                $('#selected-store-distance').html(selecteStoreContainer.find('.storetxt .storetexttwo').html());
+                $('#selected-store-inventory-info').html(selecteStoreContainer.find('.js-inventory-available-message').html());
+                storeAddressContainer.find('#store-address-1').html(selecteStoreContainer.find('input[name="store-address1"]').val());
+                storeAddressContainer.find('#store-address-2').html(selecteStoreContainer.find('input[name="store-address2"]').val());
+                storeAddressContainer.find('#store-city').html(selecteStoreContainer.find('input[name="store-city"]').val());
+                storeAddressContainer.find('#bopis-slected-store-opening-hour-collapse').html(selecteStoreContainer.find('input[name="store-open-hours"]').val());
+                $('.cart-card-pli-radio-storename').html(selecteStore.find('.storetextone').text());
+                $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
+                $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
+                todaysStoreOpeningHourCart();
+                $('input[name^="cart-delivery-type-"]:checked').trigger('change');
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
+        });
+    });
+
+    $(document).on('click','.mobile-store-detail-collapsible', function () {
+        $(this).hasClass('collapsed') ? $('#selected-store-address').addClass('d-none') : $('#selected-store-address').removeClass('d-none');
+    });
+
+    $(document).on('change', 'input[name^="cart-delivery-type-"]', function () {
+        var url = $('.pli-fulfillment').data('action');
+        var selectedProductPli = $(this).closest('.pli-fulfillment').data('puuid');
+        var selectedDeliveryType = $(this).val();
+        var urlParams = {
+            pliUUID: selectedProductPli,
+            type: selectedDeliveryType
+        };
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'JSON',
+            success: function () {
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
         });
     });
 };
