@@ -79,7 +79,7 @@
                 <p class="rewards-coupon-text mb-0">
                     <isprint value="${Resource.msg('label.coupons.available','cart',null)}" />
                 </p>
-                <p class="rewards-redeem-text mb-1">
+                <p class="rewards-redeem-text mb-0">
                     <span class="login-link-text">
                         <a href="${URLUtils.url("Login-Show","action","crm_upgrade","sign_in","true")}" target="_blank" rel="noopener">
                             <isprint value="${Resource.msg('label.coupons.membership','cart',null)}" />
