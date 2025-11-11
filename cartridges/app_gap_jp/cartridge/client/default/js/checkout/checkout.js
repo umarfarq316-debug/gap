@@ -136,6 +136,84 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
+
+            $(document).on('change', 'input[name="payment-method"]', function () {
+                if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
+                    // Show credit card section
+                    $('.credit-card-selection-new').removeClass('d-none');
+                    $('.paypay-supplement-text').addClass('d-none');    
+                    $(".paypay-option-wrap").removeClass("active");
+                    $(".credit-card-new-wrap").addClass("active");
+                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment');
+                } else {
+                    // Hide credit card section
+                    $('.credit-card-selection-new').addClass('d-none');
+                    $('.paypay-supplement-text').removeClass('d-none');
+                    $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
+                    $(".credit-card-new-wrap").removeClass("active");
+                    $(".paypay-option-wrap").addClass("active");
+                }
+            });
+
+            $(document).off("click", ".paypay-button").on("click", ".paypay-button", function () {
+                var url = $(this).attr("href");
+            
+                $.spinner().start();
+                // Add custom text below the spinner
+                if ($(".custom-spinner-text").length === 0) {
+                    $("body").append(`
+                        <div class="custom-spinner-text">
+                            PayPayに移行しています。 画面を閉じたり、リフレッシュしたりしないでください。
+                        </div>
+                    `);
+                }
+                $.ajax({
+                    url: url,
+                    method: "GET",
+                    dataType : "json",
+                    success: function (data) {
+                        if (data.redirectUrl) {
+                            window.location.href = data.redirectUrl;
+                        }
+                    },
+                    error: function () {
+                        console.error("Failed to update selected payment method");
+                    },
+                    complete: function () {
+                        $.spinner().stop();
+                        $(".custom-spinner-text").remove();
+                    }
+                });
+            });
+
+            var stage = checkoutStages[members.currentStage];
+            if (stage === "placeOrder") {
+                $(".next-step-button-payment.next-step-second").addClass('with-step4');
+                $(".paypay-button").removeClass('d-none');
+            } else {
+                $(".next-step-button-payment.next-step-second").removeClass('with-step4');
+            }
+
+            if (stage === "payment") { 
+                $(".next-step-button-payment.next-step-second").addClass('with-step3');
+                $(".paypay-button").addClass('d-none');
+            } else {
+                $(".next-step-button-payment.next-step-second").removeClass('with-step3');
+            }
+        });
+
+        $(document).on("click", ".pay-pay-option-label", function () {
+            if ($(".next-step-button").hasClass("d-none")) {
+                $(".js-address-validate").addClass("d-none");
+                $(".next-step-button-payment").removeClass("d-none");
+                $(".js-place-order").addClass("d-none");
+            }
+        });
+
+        $(document).on("click", ".credit-card-section-input", function () {
+            if ($(".paypay-button").length > 0) {
+                $(".paypay-button").empty();
+            }
         });
 
 
@@ -378,7 +456,77 @@ var address = require("../components/address");
                     //
                     // Submit the Billing Address Form
                     //
+                    var paymentMethodMap = {
+                        creditCardSection: "CREDIT_CARD",
+                        payPaySection: "PAYPAY"
+                    };
+
+                    var selectedInput = $("input[name=payment-method]:checked");
+                    var selectedId = selectedInput.attr("id");
+                    var selectedPI = paymentMethodMap[selectedId] || null;
+
+                    if (!selectedPI) {
+                        console.error("Unknown payment method selected:", selectedId);
+                        defer.reject();
+                        return defer;
+                    }
+
+                    $("body").trigger("checkout:disableButton", ".next-step-button button");
+
+                    if (selectedPI !== "CREDIT_CARD") {
+                        defer.resolve();
+                        // Background call to SubmitPayment to update basket
+                        var csrfToken = $("input[name=csrf_token]").val();
+                        $.ajax({
+                            url: $("#dwfrm_billing").attr("action"), // CheckoutServices-SubmitPayment
+                            method: "POST",
+                            data: {
+                                paymentMethod: selectedPI,
+                                csrf_token: csrfToken
+                            },
+                            success: function (data) {
+                                if (!data.error) {
+                                    $(".payment-details").hide();
+                                    $(".place-order").hide();
+                                    if ($(".paypay-logo-image").length === 0) {
+                                        $(".paypay-logo-placeholder").html(
+                                            '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
+                                        );
+                                    }
+
+                                    if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
+                                        $(".paypay-button").remove();
+                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
+                                                <img src="${data.paypayImageUrl}" 
+                                                    alt="Pay with PayPay" class="paypay-img" 
+                                                />
+                                            </a>`;
+                                        $("#threedsContainer").after(payPayButtonHTML);
+                                    }
+                                    $("body").trigger("checkout:updateCheckoutView", {
+                                        order: data.order,
+                                        customer: data.customer,
+                                        currentStage: "payment"
+                                    });
+                                    //$(".paypay-logo-image").attr("src", data.renderedPaypayInstrument);
+                                    
+                                } else {
+                                    console.error("PayPay SubmitPayment error:", data);
+                                }
+                            },
+                            error: function (err) {
+                                console.error("PayPay SubmitPayment AJAX error:", err);
+                            }
+                        });
+
+                        $("body").trigger("checkout:enableButton", ".next-step-button button");
+                        return defer;
+                    }
+                    
                     $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
+                        if ($(".paypay-logo-image").length > 0) {
+                            $(".paypay-logo-placeholder").empty();
+                        }
                         if (creditCardData) {
                             var values = creditCardData.values;
                             var dataToken = values.length ? values[0].value : "";
@@ -471,6 +619,8 @@ var address = require("../components/address");
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
                                 //clear invalid-feedback div if any previous errors
                                 formHelpers.clearPreviousErrors(".payment-form");
+                                $(".js-place-order").css("display", "").show();
+                                $(".js-place-order").removeClass("d-none");
                                 // look for field validation errors
                                 if (data.error) {
                                     if (data.fieldErrors.length) {
@@ -538,7 +688,7 @@ var address = require("../components/address");
                 } else if (stage === "placeOrder") {
                     // disable the placeOrder button here
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
-                    
+
                     $("body").trigger("checkout:disableButton", ".order-review-actions .sticky-place-order-btn");
                     $.spinner().start();
                     const browserInfo = getBrowserInfo();
@@ -966,6 +1116,21 @@ var address = require("../components/address");
 
                 // Set the next stage on the DOM
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
+                var stage = checkoutStages[members.currentStage];
+                if (stage === "placeOrder") {
+                    $(".next-step-button-payment.next-step-second").addClass('with-step4');
+                    $(".paypay-button").removeClass('d-none');
+                } else {
+                    $(".next-step-button-payment.next-step-second").removeClass('with-step4');
+                }
+
+                if (stage === "payment") { 
+                    $(".next-step-button-payment.next-step-second").addClass('with-step3');
+                    $(".paypay-button").addClass('d-none');
+                } else {
+                    $(".next-step-button-payment.next-step-second").removeClass('with-step3');
+                }
+                
                 $("body").trigger("checkout:newstage");
             },
 
@@ -1049,6 +1214,22 @@ var exports = {
                 data.options
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
+            var instruments = data.order.billing.payment.selectedPaymentInstruments || [];
+            var selectedMethod = instruments.length ? instruments[0].paymentMethod : data.paymentMethod;
+            setTimeout(function () {
+                if (selectedMethod === "PAYPAY") {
+                    $(".paypay-button").show();
+				    $(".paypay-logo-image").show();
+                    $(".payment-details").hide();
+                } else if (selectedMethod === "CREDIT_CARD") {
+                    $(".paypay-button").hide();
+				    $(".paypay-logo-image").hide();
+                    $(".payment-details").show();
+                } else {
+                    $(".paypay-button").hide();
+                    $(".paypay-logo-image").hide();
+                }
+            }, 300);
             summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options, data.currentStage);
         });
     },

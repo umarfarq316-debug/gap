@@ -185,7 +185,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -202,10 +202,16 @@ module.exports = {
         //payments
         var payments = fvReqBody.payments = {};
 
+        var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
         var payment = {};
-        if (basket.custom.applePayOrder === "yes" && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
-            payments.apple_pay = authApplePayInfo;     
-
+        if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+            payments.apple_pay = authApplePayInfo;
+        } else if (!empty(resultRedirect)) {
+            payment.type = order.paymentInstrument.paymentMethod;
+            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.extended_elements = {};
+            payment.identifier = resultRedirect;
+            payments.wallet = payment;
         } else {
             var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
             var server = require("server");
@@ -234,7 +240,7 @@ module.exports = {
         // gaptech.customer.fraud.status.get service is disabled in Prod
         customerObj.internal_fraud_status = "B";
         customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (basket.custom.applePayOrder === "yes") {
+        if (isApplePayOrder) {
             customerObj.id = session.custom.externalCustomerId;
             customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
         } else {
@@ -247,15 +253,17 @@ module.exports = {
 
         //clientInfo
         var clientInfo = customerObj.client_info = {};
-        if (basket.custom.applePayOrder === "yes") {
-            if (basket && basket.custom.blackboxdeviceid) {
-                clientInfo.black_box_id = basket.custom.blackboxdeviceid;
+        if (empty(resultRedirect)) {
+            if (isApplePayOrder) {
+                if (basket && basket.custom.blackboxdeviceid) {
+                    clientInfo.black_box_id = basket.custom.blackboxdeviceid;
+                } else {
+                    clientInfo.black_box_id = "";
+                }
             } else {
-                clientInfo.black_box_id = "";
+                var blackboxForm = server.forms.getForm("blackbox");//breaking
+                clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
             }
-        } else {
-            var blackboxForm = server.forms.getForm("blackbox");//breaking
-            clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
         }
         clientInfo.ip_address = request.getHttpRemoteAddress();
         //orderInfo

@@ -32,6 +32,7 @@ module.exports = {
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
     ORDER_CANCEL_PATCH_SERVICE: "gaptech.order.cancel.patch",
+    PAYPAY_TOKEN_SERVICE: "gaptech.payment.paypay.initiate.post",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
