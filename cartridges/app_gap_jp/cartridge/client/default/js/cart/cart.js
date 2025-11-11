@@ -1708,7 +1708,6 @@ module.exports = function () {
                     if ($decodedURIJson.lineItems.hasOwnProperty($puuid)) {
                         var $item = $decodedURIJson.lineItems[$puuid];
                         var $fulfillment = $item.suggestedFulfillment;
-                        console.log('PUUID:', $puuid, '| suggestedFulfillment:', $fulfillment);
                         if ($fulfillment === 'pickup') {
                             $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('checked', true);
                         } else {
