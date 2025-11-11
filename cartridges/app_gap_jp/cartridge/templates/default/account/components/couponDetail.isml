@@ -40,10 +40,10 @@
                         <isprint value="${Resource.msg("msg.coupon.single.hint", "account" , null)}" encoding="on" />
                     </div>
                 </isif>
-                <div class="card-body w-100 d-flex flex-column align-items-center justify-content-center mb-2">
-                    <a href="${URLUtils.url("Account-RedeemInStoreCoupons", "rewardId", reward.id)}" class="sqrc-link-btn btn btn-outline-primary w-100"
+                <div class="card-body w-100 d-flex flex-column align-items-center justify-content-center mb-2 sqrc-img">
+                    <a href="${URLUtils.url("Account-RedeemInStoreCoupons", "rewardId", reward.offerResponseId)}" class="sqrc-link-btn btn btn-outline-primary w-100"
                         aria-label="${Resource.msg("label.button.qr.show","account",null)}"
-                        data-coupon-id="${reward.id}"
+                        data-coupon-id="${reward.offerResponseId}"
                     >
                         <span class="available">
                             <isprint value="${Resource.msg("label.button.qr.show","account",null)}" />
@@ -52,18 +52,6 @@
                             <isprint value="${Resource.msg("label.button.qr.applied","account",null)}" />
                         </span>
                     </a>
-                    <isif condition="${reward.qrImg}">
-                        <div class="coupon-qrc-img text-center d-none">
-                            <p class="sqrc-help mb-2">
-                                <isprint value="${Resource.msg("msg.sqrc.display.hint","account",null)}" />
-                            </p>
-                            <img src="${reward.qrImg}" alt="${reward.couponCode}">
-                        </div>
-                    <iselse>
-                        <div class="sqrc-error mt-2 d-none">
-                            <isprint value="${Resource.msg("msg.sqrc.error.msg","account",null)}" />
-                        </div>
-                    </isif>
                 </div>
             </isif>
         </div>
