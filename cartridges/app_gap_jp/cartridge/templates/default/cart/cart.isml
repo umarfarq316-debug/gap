@@ -31,6 +31,12 @@
             <div class="container cart cart-page" data-promo-callout-length="${pdict.promoCalloutLength}">
                 <div class="grid-rows">
                     <div class="cart-wrapper justify-content-md-left">
+                        <div class="errorqty-text d-none">
+                            <div class="d-flex">
+                                <img src="${URLUtils.staticURL('/images/_Notification Icons.png')}" style="    margin-right: 16px; margin-top: 4px;     height: fit-content;"/>
+                                <p class="mb-0">${Resource.msg("bopis.cart.twentyerror", "cart", null)}</p>
+                            </div>
+                        </div>
                         <div class="bopisTabCartTop">
                             <div id="content" class="tabs-br" role="tablist">
                                 <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">

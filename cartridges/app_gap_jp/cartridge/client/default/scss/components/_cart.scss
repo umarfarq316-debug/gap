@@ -1935,6 +1935,16 @@
 }
 
 .page[data-action=Cart-Show] {
+    .errorqty-text {
+        background-color: #FFFBE3;
+        padding: 8px;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        margin-bottom: 16px;
+        min-height: 32px;
+    }
     .cart-page-title {
         font-size: 32px;
         font-style: normal;
@@ -1967,6 +1977,9 @@
         margin: 0 -12px -12px;
         border-radius: rem-calc(4);
         overflow: hidden;
+        margin-bottom: 2px;
+        min-height: 200px;
+        overflow-y: scroll;
     }
     .bopis-selectstore-container:last-of-type {
         margin-bottom: 12px;
@@ -2027,9 +2040,6 @@
         .bopisTabCart {
             padding-left: 0 !important;
         }
-    }
-    .bopis-selected-store-details.js-bopis-selected-store-details {
-        padding-left: 16px;
     }
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
@@ -2223,6 +2233,10 @@
 
                 .right-header {
                     padding-right: 40px;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 300;
+                    line-height: 14px;
                 }
             }
 
