@@ -1998,6 +1998,7 @@
             .js-bopis-select-store {
                 background-color: $prussian-blue;
                 min-width: rem-calc(102);
+                color: white !important;
             }
         }
 
@@ -2032,6 +2033,11 @@
         border: 1px solid black;
         background: transparent;
         padding: 15px;
+        color: $disabled-grey !important;
+
+        &:disabled {
+            opacity: 0.4 !important;
+        }
     }
     .cart-page picture.picture {
         display: table;
