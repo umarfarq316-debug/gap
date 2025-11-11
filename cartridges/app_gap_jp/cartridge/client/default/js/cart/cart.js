@@ -1700,7 +1700,8 @@ module.exports = function () {
             dataType: 'JSON',
             success: function () {
             },
-            complete: function () {
+            complete: function (response) {
+                var summary = response.responseJSON.summary;
                 $.spinner().stop();
             }
         });
