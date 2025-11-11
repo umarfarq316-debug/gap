@@ -117,9 +117,9 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     if (!empty(storeId && !empty(brand))) {
         var summary = invHelper.checkBasketInventory(storeId, brand);
         summary = !empty(summary) ? summary : null;
-        res.redirect(URLUtils.url('Cart-Show', 'summary', JSON.stringify(summary)));
-    } else {
-        res.redirect(URLUtils.url('Cart-Show'));
+        res.json({
+            summary: encodeURIComponent(JSON.stringify(summary))
+        });
     }
     return next();
 });
