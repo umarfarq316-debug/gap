@@ -1623,6 +1623,8 @@ module.exports = function () {
                 if(!selectedStoreInventoryInfo.find('.js-bopis-inventory-error').length > 0) {
                     selecteStore.find('.js-bopis-check-inventory').addClass('d-none');
                     selecteStore.find('.js-bopis-select-store').removeClass('d-none');
+                } else {
+                    selecteStore.find('.js-bopis-check-inventory').attr('disabled', true);
                 }
             },
             complete: function () {
@@ -1698,7 +1700,22 @@ module.exports = function () {
             url: url,
             type: 'GET',
             dataType: 'JSON',
-            success: function () {
+            success: function (response) {
+                var $decodedURI = decodeURIComponent(response.summary);
+                var $decodedURIJson = JSON.parse($decodedURI);
+                $('.card.product-info .pli-fulfillment').each(function () {
+                    var $puuid = $(this).attr('data-puuid');
+                    if ($decodedURIJson.lineItems.hasOwnProperty($puuid)) {
+                        var $item = $decodedURIJson.lineItems[$puuid];
+                        var $fulfillment = $item.suggestedFulfillment;
+                        if ($fulfillment === 'pickup') {
+                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('checked', true);
+                        } else {
+                            $(this).find('input[name^="cart-delivery-type-"][value="ship"]').attr('checked', true);
+                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('disabled', true).parent('.option').addClass('disabled');
+                        }
+                    }
+                });
             },
             complete: function () {
                 $.spinner().stop();
