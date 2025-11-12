@@ -513,7 +513,30 @@ function getFMOrderData(orderModel) {
  */
 function sendConfirmationEmail(order) {
     var customerNotifications  = require("*/cartridge/scripts/helpers/customerNotificationPlatform");
-    return customerNotifications.sendOrderConfirmationEmail(order);
+    var customerNotificationsBopis = require("*/cartridge/scripts/helpers/customerNotificationPlatformBopis");
+
+    var hasBopisPli = false;
+    var hasShipPli = false;
+    var shipments = order.getShipments().toArray();
+
+    shipments.forEach(function (shipment) {
+        shipment.productLineItems.toArray().forEach(function (pli) {
+            if (pli.custom.fulfillmentType === "pickup") {
+                hasBopisPli = true;
+            } else {
+                hasShipPli = true;
+            }
+        });
+    });
+
+    var isPureBopis = hasBopisPli && !hasShipPli;
+    var isMixed = hasBopisPli && hasShipPli;
+
+    if (isPureBopis || isMixed) {
+        return customerNotificationsBopis.sendBopisOrderConfirmationEmail(order);
+    } else {
+        return customerNotifications.sendOrderConfirmationEmail(order);
+    }
 }
 
 /**
