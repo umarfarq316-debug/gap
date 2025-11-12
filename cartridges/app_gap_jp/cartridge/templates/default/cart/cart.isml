@@ -37,8 +37,6 @@
                                 <p class="mb-0">${Resource.msg("bopis.cart.twentyerror", "cart", null)}</p>
                             </div>
                         </div>
-                        ${pdict.totalCartItems} - totalCartItems
-                        ${pdict.bopisMaxQTYPerOrder} - bopisMaxQTYPerOrder
                         <div class="bopisTabCartTop">
                             <div id="content" class="tabs-br" role="tablist">
                                 <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">

@@ -247,14 +247,6 @@ server.append("Show", function (req, res, next) {
     viewData.brandCode = 'gap';    // or 'br' / derive from basket
     viewData.lat= "";           // e.g., from a cookie if you store it
     viewData.long= "";
-
-    var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
-    var productLineItemsModel = new ProductLineItemsModel(currentBasket.productLineItems, 'basket');
-    var numItems = productLineItemsModel.totalQuantity;
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
-    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
-    viewData.totalCartItems = numItems;
-    viewData.bopisMaxQTYPerOrder=bopisMaxQTYPerOrder;
     
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
