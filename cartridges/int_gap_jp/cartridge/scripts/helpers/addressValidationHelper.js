@@ -24,6 +24,24 @@ module.exports = {
         var Enums = require("*/cartridge/scripts/helpers/enum");
 
         var addressForm = addressHelper.getSubmittedForm(formType);
+        // Skip validation for pure BOPIS or mixed baskets (for SHIPPING form only)
+        if (formType === AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING) {
+            var BasketMgr = require('dw/order/BasketMgr');
+            var basket = BasketMgr.getCurrentBasket();
+            var bopisInventoryHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+            var bopisFlags = bopisInventoryHelper.getBopisFlags(basket);
+            var skipShippingValidation = bopisFlags && (bopisFlags.purePickup || bopisFlags.mixed);
+            if (skipShippingValidation) {
+                var addressObj = this.getAddressObj(addressForm);
+
+                return {
+                    valid: true,
+                    skippedValidation: true,
+                    originalAddress: addressObj,
+                    addressVerifiedStatus: Enums.AVS_STATUS.Verified
+                };
+            }
+        }
 
         // Checks if the form is valid
         if (!addressForm.valid) {

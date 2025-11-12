@@ -827,9 +827,9 @@ OrderManager.prototype = {
         var addressData;
         var isBopis = invHelper.getBopisFlags(this.dwOrder);
         if (isBopis.purePickup || isBopis.mixed) {
-            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwBillingAddress, this.customerEmail, "email")
+            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder,this.dwBillingAddress, this.customerEmail, "email");
         } else{
-            addressData =paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwShippingAddress, this.customerEmail, "email")
+            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder,this.dwShippingAddress, this.customerEmail, "email")
         }
 
         var shipInfo = {
