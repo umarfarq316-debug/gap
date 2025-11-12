@@ -411,6 +411,23 @@ function showMultiBrandStoreSelectOption() {
     }
 }
 
+function todaysStoreOpeningHourCart () {
+    const days = [
+        { class: "sun", label: "日" },
+        { class: "mon", label: "月" },
+        { class: "tue", label: "火" },
+        { class: "wed", label: "水" },
+        { class: "thu", label: "木" },
+        { class: "fri", label: "金" },
+        { class: "sat", label: "土" }
+    ];
+    const today = new Date();
+    const todayIndex = today.getDay();
+    const todayInfo = days[todayIndex];
+    const todayHoursText = $('.office-hours.' + todayInfo.class).text();
+    $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+}
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -1057,6 +1074,7 @@ module.exports = function () {
         } else {
             $(".free-shipping-qualified").removeClass("d-none");
         }
+             toggleStoreSection(data);
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");
@@ -1342,11 +1360,15 @@ module.exports = function () {
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
-
+        var selectedProductCard = $(this).closest('.product-info');
+        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var storeId = localStorage.getItem('bopisSelectedStoreId');
         var urlParams = {
             pid: productID,
             quantity: quantity,
-            uuid: uuid
+            uuid: uuid,
+            storeId: storeId,
+            brand: brand
         };
         url = appendToUrl(url, urlParams);
         if (quantity <= stock) {
@@ -1368,6 +1390,7 @@ module.exports = function () {
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                         freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
+                        updateBopisAvailability(data.summary);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         updateAvailability(data, uuid);
                         validateBasket(data);
@@ -1403,6 +1426,88 @@ module.exports = function () {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
     });
+
+    /**
+ * Enables/disables pickup option and toggles error message based on inventory
+ */
+    function updateBopisAvailability(bopisSummary) {
+        if (!bopisSummary || !bopisSummary.lineItems) {
+            $('.pli-fulfillment').each(function () {
+                const $pickupOption = $(this).find('input[value="pickup"]');
+                const $pickupLabel = $pickupOption.closest('label');
+                $pickupOption.prop('disabled', true);
+                $pickupLabel.addClass('disabled');
+            });
+            return;
+        }
+
+        Object.entries(bopisSummary.lineItems).forEach(([uuid, item]) => {
+            const { requestedQty, availableQty, inStock, suggestedFulfillment } = item;
+
+            const $pliSection = $(`.pli-fulfillment[data-puuid='${uuid}']`);
+            const $pickupOption = $pliSection.find('input[value="pickup"]');
+            const $shipOption = $pliSection.find('input[value="ship"]');
+            const $pickupLabel = $pickupOption.closest('label');
+            const $errorText = $(`.uuid-${uuid} .bopiserrortext`);
+
+            const canPickup = inStock && availableQty >= requestedQty;
+
+            // Identify what fulfillment should be active
+            const desiredValue = (suggestedFulfillment === 'pickup' && canPickup)
+                ? 'pickup'
+                : 'ship';
+            const currentValue = $pliSection.find('input:checked').val();
+
+            // Control pickup enable/disable based on both canPickup & desired fulfillment ---
+            if (canPickup && desiredValue === 'pickup') {
+                $pickupOption.prop('disabled', false);
+                $pickupLabel.removeClass('disabled');
+                $errorText.addClass('d-none');
+            } else {
+                $pickupOption.prop('disabled', true);
+                $pickupLabel.addClass('disabled');
+                if (!canPickup) $errorText.removeClass('d-none');
+            }
+
+            //  Only update selection if it differs
+            if (currentValue !== desiredValue) {
+                if (desiredValue === 'pickup') {
+                    $pickupOption.prop('checked', true).trigger('change');
+                    $shipOption.prop('checked', false);
+                } else {
+                    $shipOption.prop('checked', true).trigger('change');
+                    $pickupOption.prop('checked', false);
+                }
+            }
+        });
+    }
+
+    function toggleStoreSection(data) {
+        if (!data || !data.summary) {
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+            return;
+        }
+
+        var totalQty = Number(data.totalCartItems) || 0;
+        var maxQty = Number(data.bopisMaxQTYPerOrder) || 20; // fallback
+
+        if (isNaN(totalQty) || isNaN(maxQty)) {
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+            return;
+        }
+
+        if (totalQty <= maxQty) {
+            // BOPIS is available
+            $('.bopisTabCartTop, .bopis-selected-store-details').removeClass('d-none');
+            $('.errorqty-text').addClass('d-none');
+        } else {
+            // BOPIS not available incase of limit exceeds 
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+        }
+    }
     
     $(document).on("click", ".minus-btn", function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
@@ -1572,11 +1677,137 @@ module.exports = function () {
             if (brand !== 'エリア') {
                 getStoreLocationAndFetch({ brand });
             }
+            $('.js-bopis-selected-store-details').addClass('d-none');
+            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
         });
 
         $(document).on('click', '#use-my-currnet-lolcation', function (e) {
             e.preventDefault();
             getStoreLocationAndFetch();
+            $('.js-bopis-selected-store-details').addClass('d-none');
+            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+        });
+    });
+
+    $(document).on('click', '.js-bopis-check-inventory', function () {
+        var selecteStore = $(this).closest('.bopis-selectstore');
+        var storeId = selecteStore.data('store-id');
+        var url = $('#bopis-storelocation-list-container').data('check-inventory');
+
+        var urlParams = {
+            storeId: storeId,
+            brand: 'GAP'
+        };
+
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'html',
+            success: function (response) {
+                var selectedStoreInventoryInfo = selecteStore.parent().find('.js-inventory-available-message');
+                selectedStoreInventoryInfo.html(response);
+                if(!selectedStoreInventoryInfo.find('.js-bopis-inventory-error').length > 0) {
+                    selecteStore.find('.js-bopis-check-inventory').addClass('d-none');
+                    selecteStore.find('.js-bopis-select-store').removeClass('d-none');
+                } else {
+                    selecteStore.find('.js-bopis-check-inventory').attr('disabled', true);
+                }
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
+        });
+    });
+
+    $(document).on('click', '.js-bopis-select-store', function () {
+        var selecteStore = $(this).closest('.bopis-selectstore');
+        var storeId = selecteStore.data('store-id');
+        var url = $('#bopis-storelocation-list-container').data('select-store');
+        var cartProductCard = $('.card.product-info');
+        var selecteStoreContainer = $(this).closest('.bopis-selectstore-container');
+        var storeAddressContainer = $('#selected-store-address');
+
+        var urlParams = {
+            storeId: storeId,
+            brand: 'GAP'
+        };
+
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'html',
+            success: function (response) {
+                cartProductCard.find('.pli-fulfillment').removeClass('d-none');
+                $('.mobile-collapsible').attr('aria-expanded','false');
+                $('#bopis-collapse').removeClass('show');
+                $('.js-bopis-selected-store-details').removeClass('d-none');
+                $('#selected-store-name').html(selecteStoreContainer.find('.storetxt .storetextone').html());
+                $('#selected-store-distance').html(selecteStoreContainer.find('.storetxt .storetexttwo').html());
+                $('#selected-store-inventory-info').html(selecteStoreContainer.find('.js-inventory-available-message').html());
+                storeAddressContainer.find('#store-address-1').html(selecteStoreContainer.find('input[name="store-address1"]').val());
+                storeAddressContainer.find('#store-address-2').html(selecteStoreContainer.find('input[name="store-address2"]').val());
+                storeAddressContainer.find('#store-city').html(selecteStoreContainer.find('input[name="store-city"]').val());
+                storeAddressContainer.find('#bopis-slected-store-opening-hour-collapse').html(selecteStoreContainer.find('input[name="store-open-hours"]').val());
+                $('.cart-card-pli-radio-storename').html(selecteStore.find('.storetextone').text());
+                $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
+                $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
+                todaysStoreOpeningHourCart();
+                localStorage.setItem('bopisSelectedStoreId', storeId);
+                $('input[name^="cart-delivery-type-"]:checked').trigger('change');
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
+        });
+    });
+
+    $(document).on('click','.mobile-store-detail-collapsible', function () {
+        $(this).hasClass('collapsed') ? $('#selected-store-address').addClass('d-none') : $('#selected-store-address').removeClass('d-none');
+    });
+
+    $(document).on('change', 'input[name^="cart-delivery-type-"]', function () {
+        var url = $('.pli-fulfillment').data('action');
+        var selectedProductPli = $(this).closest('.pli-fulfillment').data('puuid');
+        var selectedDeliveryType = $(this).val();
+        var selectedProductCard = $(this).closest('.product-info');
+        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var storeId = localStorage.getItem('bopisSelectedStoreId');
+        var urlParams = {
+            pliUUID: selectedProductPli,
+            type: selectedDeliveryType,
+            storeId: storeId,
+            brand: brand
+        };
+        url = appendToUrl(url, urlParams);
+        $.spinner().start();
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'JSON',
+            success: function (response) {
+                var $decodedURI = decodeURIComponent(response.summary);
+                var $decodedURIJson = JSON.parse($decodedURI);
+                $('.card.product-info .pli-fulfillment').each(function () {
+                    var $puuid = $(this).attr('data-puuid');
+                    if ($decodedURIJson.lineItems.hasOwnProperty($puuid)) {
+                        var $item = $decodedURIJson.lineItems[$puuid];
+                        var $fulfillment = $item.suggestedFulfillment;
+                        if ($fulfillment === 'pickup') {
+                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('checked', true);
+                        } else {
+                            $(this).find('input[name^="cart-delivery-type-"][value="ship"]').attr('checked', true);
+                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('disabled', true).parent('.option').addClass('disabled');
+                        }
+                    }
+                });
+            },
+            complete: function () {
+                $.spinner().stop();
+            }
         });
     });
 };

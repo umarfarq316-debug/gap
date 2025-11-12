@@ -15,13 +15,17 @@
                     ${Resource.msg("bopis.label.distance.unknown", "cart", null)}
                   </isif>
                 </p>
+                <input type="hidden" name="store-address1" value="${s.address1}"/>
+                <input type="hidden" name="store-address2" value="${s.address2}"/>
+                <input type="hidden" name="store-city" value="${s.city}"/>
+                <input type="hidden" name="store-open-hours" value="${s.storeHours}"/>
             </div>
             <div class="storebtn">
               <button class="js-bopis-check-inventory">${Resource.msg("bopis.label.check.stock", "cart", null)}</button>
               <button class="btn-primary text-white js-bopis-select-store d-none">${Resource.msg("bopis.label.select.store", "cart", null)}</button>
             </div>
           </div>
-          <p class="js-inventory-available-message"></p>
+          <p class="js-inventory-available-message mb-0"></p>
         </div>
       </isloop>
     </div>

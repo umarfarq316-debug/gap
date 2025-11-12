@@ -1590,6 +1590,30 @@
     z-index: 1 !important;
 }
 
+.selected-store-details {
+    .success-box-round {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: $success-green;
+        margin-right: 4px;
+    }
+}
+
+.store-open-hours-details {
+    .right-header {
+        padding-right: 32px;
+    }
+}
+
+.bopis-slected-store-opening-hour-collapse {
+    .office-hours {
+        display: block;
+        padding: 0.8rem 0 0;
+        color: $nero;
+    }
+}
+
 .pdp-decision-box.gapbox {
     padding-bottom: 12px;
 
@@ -1911,6 +1935,16 @@
 }
 
 .page[data-action=Cart-Show] {
+    .errorqty-text {
+        background-color: #FFFBE3;
+        padding: 8px;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        margin-bottom: 16px;
+        min-height: 32px;
+    }
     .cart-page-title {
         font-size: 32px;
         font-style: normal;
@@ -1942,6 +1976,13 @@
         overflow: auto;
         margin: 0 -12px -12px;
         border-radius: rem-calc(4);
+        overflow: hidden;
+        margin-bottom: 2px;
+        min-height: 200px;
+        overflow-y: scroll;
+    }
+    .bopis-selectstore-container:last-of-type {
+        margin-bottom: 12px;
     }
     .bopis-selectstore-container {
         background: white;
@@ -1956,6 +1997,20 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
+                min-width: rem-calc(102);
+                color: white !important;
+            }
+        }
+
+        .success-box-round {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: $success-green;
+            margin-right: 4px;
+
+            &.invalid-box-round {
+                background-color: $invalid-grey;
             }
         }
     }
@@ -1978,6 +2033,19 @@
         border: 1px solid black;
         background: transparent;
         padding: 15px;
+        color: $disabled-grey !important;
+
+        &:disabled {
+            opacity: 0.4 !important;
+        }
+    }
+    .cart-page picture.picture {
+        display: table;
+    }
+    .store-open-hours-details {
+        .bopisTabCart {
+            padding-left: 0 !important;
+        }
     }
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
@@ -2165,6 +2233,19 @@
             background-size: 16px;
             background-position: 97.6%;
 
+            &.mobile-store-detail-collapsible {
+                background-size: 12px;
+                background-position: 97.6% 20%;
+
+                .right-header {
+                    padding-right: 40px;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 300;
+                    line-height: 14px;
+                }
+            }
+
             &[aria-expanded="false"] {
                 background-image: url($icon-arrow-down);
             }
@@ -2175,6 +2256,14 @@
                 border-radius: 6px 6px 0 0;
             }
         }
+    }
+    .bopiserrortextnew {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        color: #D00000;
+        margin-top: 10px;
     }
     .delivery-options {
         border-radius: 6px;
@@ -2201,17 +2290,6 @@
         a {
             text-decoration: none;
         }
-
-        .bopiserrortext p {
-            font-size: 12px;
-            font-style: normal;
-            font-weight: 700;
-            line-height: 20px;
-            color: #D00000;
-            margin-top: 10px;
-        }
-        
-        /* Base circle */
         .custom-radio {
             width: 20px;
             height: 20px;

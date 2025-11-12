@@ -123,6 +123,8 @@ OrderManager.prototype = {
                     }
                 };
             }
+            var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
+            var orderData = this.createOrderData();
 
             // Validate country code in shipping address
             if (orderData.shippingAddress && orderData.shippingAddress.countryCode !== "JP") {
@@ -131,8 +133,6 @@ OrderManager.prototype = {
                     error: "Order export failed due to invalid country code in shipping address"
                 };
             }
-            var OMSService = require("*/cartridge/scripts/services/OrderManagementService");
-            var orderData = this.createOrderData();
             return OMSService.postOrder(this.dwOrder.getOrderNo(), orderData, isOrderPlaceRetry);
         } catch (error) {
             this.logger.error(error);
@@ -521,7 +521,7 @@ OrderManager.prototype = {
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
                      
-                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
@@ -802,6 +802,7 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getShipmentPreference: function () {
+        var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
         var shipmentPreferencesData = [];
@@ -823,9 +824,16 @@ OrderManager.prototype = {
         var formattedMaxDeliverDate = maxDeliverDate.toISOString();
         var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
+        var addressData;
+        var isBopis = invHelper.getBopisFlags(this.dwOrder);
+        if (isBopis.purePickup || isBopis.mixed) {
+            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwBillingAddress, this.customerEmail, "email")
+        } else{
+            addressData =paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwShippingAddress, this.customerEmail, "email")
+        }
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwShippingAddress, this.customerEmail, "email"),
+           addresses: addressData
         };
 
         var priceBreakdown = [{
@@ -863,7 +871,7 @@ OrderManager.prototype = {
     getPaymentInfo: function () {
         var paymentInfo = [];
         try {
-            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwBillingAddress, this.customerEmail, "email");
+            var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
                 // Handle Apple Pay Instruments
                 var applePayPaymentInst = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_DW_APPLE_PAY).toArray();

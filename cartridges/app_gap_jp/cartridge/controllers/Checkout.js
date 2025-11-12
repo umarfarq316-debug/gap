@@ -222,7 +222,7 @@ server.replace(
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
 
-        res.render("checkout/checkout", {
+        res.render("checkout/checkout-BOPIS", {
             order: orderModel,
             customer: accountModel,
             isCRMCustomer: isCRMCustomer,

@@ -6,16 +6,6 @@
 <input type="hidden"  class="isAllSaveLater" value="${pdict.isAllSaveLater}">
 <isloop items="${pdict.items}" var="lineItem">
 
-    <isif condition="${lineItem.custom.fulfillmentType === 'pickup'}">
-            <p class="fulfillment-type pickup-type">
-            <isprint value="${lineItem.custom.fulfillmentType}" encoding="on" />
-            </p>
-    <iselse/>
-            <p class="fulfillment-type ship-type">
-            <isprint value="${lineItem.custom.fulfillmentType}" encoding="on" />
-            </p>
-    </isif>
-
     <isif condition="${lineItem.productType === 'bundle'}">
         <isinclude template="cart/productCard/cartBundleCard" />
         <!-- NEW: per-line fulfillment links -->

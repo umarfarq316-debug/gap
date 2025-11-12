@@ -78,6 +78,8 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     var basket = BasketMgr.getCurrentBasket();
     var pliUUID = req.querystring.pliUUID;
     var type    = (req.querystring.type || '').toLowerCase();
+    var storeId = req.querystring.storeId || '';
+    var brand = (req.querystring.brand || '').toLowerCase();
 
     if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
         res.redirect(URLUtils.url('Cart-Show'));
@@ -112,7 +114,13 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
         });
     }
 
-    res.redirect(URLUtils.url('Cart-Show'));
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        summary = !empty(summary) ? summary : null;
+        res.json({
+            summary: encodeURIComponent(JSON.stringify(summary))
+        });
+    }
     return next();
 });
 
@@ -193,6 +201,7 @@ server.prepend("Show", function (req, res, next) {
     // require('dw/system/Transaction').wrap(function () {
     //     currentBasket.custom.blackboxdeviceid = "asdasd";
     // });
+
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
@@ -208,6 +217,7 @@ server.append("Show", function (req, res, next) {
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     seoHelper.getSeoPageTitle(req.pageMetaData, "cart.show");
 
     var currentCustomer = req.currentCustomer.raw;
@@ -237,6 +247,7 @@ server.append("Show", function (req, res, next) {
     viewData.brandCode = 'gap';    // or 'br' / derive from basket
     viewData.lat= "";           // e.g., from a cookie if you store it
     viewData.long= "";
+    
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
         var CouponListModel = new CRMCouponsList();
@@ -754,6 +765,7 @@ server.append("UpdateQuantity", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var Transaction = require("dw/system/Transaction");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -766,7 +778,19 @@ server.append("UpdateQuantity", function (req, res, next) {
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
-
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        viewData.summary = summary;
+    }
+    var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
+    var productLineItemsModel = new ProductLineItemsModel(currentBasket.productLineItems, 'basket');
+    var numItems = productLineItemsModel.totalQuantity;
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
+    viewData.totalCartItems = numItems;
+    viewData.bopisMaxQTYPerOrder=bopisMaxQTYPerOrder;
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     var result = {};
     if (isPLEnabled === true) {
