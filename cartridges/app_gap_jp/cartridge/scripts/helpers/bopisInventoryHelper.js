@@ -12,6 +12,7 @@ var StoreMgr = require("dw/catalog/StoreMgr");
 var ProductInventoryMgr = require("dw/catalog/ProductInventoryMgr");
 var Calendar = require("dw/util/Calendar");
 var Transaction = require("dw/system/Transaction");
+var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
 
 function lower(v) {
     return (v && String(v).toLowerCase()) || "";
@@ -149,7 +150,10 @@ function checkBasketInventory(storeId, brand) {
 
     var lineItems = {};
     var inStockCount = 0;
-
+    var productLineItemsModel = new ProductLineItemsModel(basket.productLineItems, 'basket');
+    var numItems = productLineItemsModel.totalQuantity;
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
     candidates.forEach(function (pli) {
         var productId = String(pli.productID);
         var requestedQty = getRequestedQty(pli);
@@ -164,7 +168,8 @@ function checkBasketInventory(storeId, brand) {
             requestedQty: requestedQty,
             availableQty: result.perpetual ? "perpetual" : availableQty,
             inStock: inStock,
-            suggestedFulfillment: inStock ? "pickup" : "ship"
+           // suggestedFulfillment: inStock ? "pickup" : "ship"
+           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock ? "pickup" : "ship")
         };
     });
 
