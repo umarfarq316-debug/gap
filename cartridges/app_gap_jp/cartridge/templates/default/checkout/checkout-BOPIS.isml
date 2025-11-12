@@ -85,7 +85,7 @@
                 </iscomment>
 
                 <!-- Step 2: Shipping -->
-                <isinclude template="checkout/shipping/shipping" />
+                <isinclude template="checkout/shipping/shipping-BOPIS" />
                 <div class="card shipping-summary card-summary">
                     <div class="card-header d-flex align-items-center justify-content-between">
                         <h2 class="card-header-custom  email-title">
@@ -97,6 +97,17 @@
                     </div>
                     <div class="card-body email-card">
                         <isinclude template="checkout/shipping/shippingSummary" />
+
+                        <div class="BOPIS-store-info-summary">
+                            <div class="store-info-header-summary">
+                                店舗受け取り先
+                            </div>
+                            <div class="store-info-wrap-summary ">
+                                <div class="store-name-summary">
+                                    Gapストア 新宿フラッグス店
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

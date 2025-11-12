@@ -731,8 +731,87 @@ header {
             margin-right: 0;
         }
     }
+    .BOPIS-store-info-summary {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #E6E9EF;
+        .store-info-header-summary {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 24px; 
+            margin-bottom: 8px;
+        }
+        .store-name-summary {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+    }
+    .shipping-store-info {
+        margin-top: 16px;
+    }
+    .store-info-header {
+        padding-top: 16px;
+        border-top: 1px solid #E6E9EF;
+        margin-bottom: 16px;
+    }
+    .notification-bar.d-flex.align-items-center {
+        background: #FFFBE3;
+        padding: 8px;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .notification-text {
+        font-size: 12px;
+        color: $black;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing:0;
+    }
+    .store-info-wrap {
+        .store-address {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .change-store-link {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 24px;
+            letter-spacing: 0.28px;
+            text-decoration-line: underline;
+            color: #2b2b2b;
+        }
+        .store-address-wrap, .store-business-hours {
+            display: flex;
+            width: 100%;
+            gap: 4px;
+        }
+        .store-address-wrap {
+            margin-bottom: 8px;
+        }
+        .store-address-label, .store-business-hours-label {
+            width: 80px;
+        }
+        .store-address-details {
+            p{
+                margin-bottom: 0;
+            }
+        }
+    }
 }
 
+.product-summary-block {
+    picture.picture {
+        position: relative;
+    }
+    .has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
+        bottom: 0;
+    }
+}
 .address-selector-block {
     .custom-select {
         background-image: url($icon-arrow-down);
