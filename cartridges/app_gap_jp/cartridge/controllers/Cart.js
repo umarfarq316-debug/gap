@@ -247,6 +247,15 @@ server.append("Show", function (req, res, next) {
     viewData.brandCode = 'gap';    // or 'br' / derive from basket
     viewData.lat= "";           // e.g., from a cookie if you store it
     viewData.long= "";
+
+    var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
+    var productLineItemsModel = new ProductLineItemsModel(currentBasket.productLineItems, 'basket');
+    var numItems = productLineItemsModel.totalQuantity;
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
+    viewData.totalCartItems = numItems;
+    viewData.bopisMaxQTYPerOrder=bopisMaxQTYPerOrder;
+    
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
         var CouponListModel = new CRMCouponsList();
@@ -764,6 +773,7 @@ server.append("UpdateQuantity", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var Transaction = require("dw/system/Transaction");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -776,7 +786,19 @@ server.append("UpdateQuantity", function (req, res, next) {
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
-
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        viewData.summary = summary;
+    }
+    var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
+    var productLineItemsModel = new ProductLineItemsModel(currentBasket.productLineItems, 'basket');
+    var numItems = productLineItemsModel.totalQuantity;
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
+    viewData.totalCartItems = numItems;
+    viewData.bopisMaxQTYPerOrder=bopisMaxQTYPerOrder;
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     var result = {};
     if (isPLEnabled === true) {

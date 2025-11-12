@@ -1074,6 +1074,7 @@ module.exports = function () {
         } else {
             $(".free-shipping-qualified").removeClass("d-none");
         }
+             toggleStoreSection(data);
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");
@@ -1359,11 +1360,15 @@ module.exports = function () {
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
-
+        var selectedProductCard = $(this).closest('.product-info');
+        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var storeId = localStorage.getItem('bopisSelectedStoreId');
         var urlParams = {
             pid: productID,
             quantity: quantity,
-            uuid: uuid
+            uuid: uuid,
+            storeId: storeId,
+            brand: brand
         };
         url = appendToUrl(url, urlParams);
         if (quantity <= stock) {
@@ -1385,6 +1390,7 @@ module.exports = function () {
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
                         freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
+                        updateBopisAvailability(data.summary);
                         updateApproachingDiscounts(data.approachingDiscounts);
                         updateAvailability(data, uuid);
                         validateBasket(data);
@@ -1420,6 +1426,88 @@ module.exports = function () {
             $(".checkout-submit a, .sticky-footer .proceed-checkout a").addClass("disabled");
         }
     });
+
+    /**
+ * Enables/disables pickup option and toggles error message based on inventory
+ */
+    function updateBopisAvailability(bopisSummary) {
+        if (!bopisSummary || !bopisSummary.lineItems) {
+            $('.pli-fulfillment').each(function () {
+                const $pickupOption = $(this).find('input[value="pickup"]');
+                const $pickupLabel = $pickupOption.closest('label');
+                $pickupOption.prop('disabled', true);
+                $pickupLabel.addClass('disabled');
+            });
+            return;
+        }
+
+        Object.entries(bopisSummary.lineItems).forEach(([uuid, item]) => {
+            const { requestedQty, availableQty, inStock, suggestedFulfillment } = item;
+
+            const $pliSection = $(`.pli-fulfillment[data-puuid='${uuid}']`);
+            const $pickupOption = $pliSection.find('input[value="pickup"]');
+            const $shipOption = $pliSection.find('input[value="ship"]');
+            const $pickupLabel = $pickupOption.closest('label');
+            const $errorText = $(`.uuid-${uuid} .bopiserrortext`);
+
+            const canPickup = inStock && availableQty >= requestedQty;
+
+            // Identify what fulfillment should be active
+            const desiredValue = (suggestedFulfillment === 'pickup' && canPickup)
+                ? 'pickup'
+                : 'ship';
+            const currentValue = $pliSection.find('input:checked').val();
+
+            // Control pickup enable/disable based on both canPickup & desired fulfillment ---
+            if (canPickup && desiredValue === 'pickup') {
+                $pickupOption.prop('disabled', false);
+                $pickupLabel.removeClass('disabled');
+                $errorText.addClass('d-none');
+            } else {
+                $pickupOption.prop('disabled', true);
+                $pickupLabel.addClass('disabled');
+                if (!canPickup) $errorText.removeClass('d-none');
+            }
+
+            //  Only update selection if it differs
+            if (currentValue !== desiredValue) {
+                if (desiredValue === 'pickup') {
+                    $pickupOption.prop('checked', true).trigger('change');
+                    $shipOption.prop('checked', false);
+                } else {
+                    $shipOption.prop('checked', true).trigger('change');
+                    $pickupOption.prop('checked', false);
+                }
+            }
+        });
+    }
+
+    function toggleStoreSection(data) {
+        if (!data || !data.summary) {
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+            return;
+        }
+
+        var totalQty = Number(data.totalCartItems) || 0;
+        var maxQty = Number(data.bopisMaxQTYPerOrder) || 20; // fallback
+
+        if (isNaN(totalQty) || isNaN(maxQty)) {
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+            return;
+        }
+
+        if (totalQty <= maxQty) {
+            // BOPIS is available
+            $('.bopisTabCartTop, .bopis-selected-store-details').removeClass('d-none');
+            $('.errorqty-text').addClass('d-none');
+        } else {
+            // BOPIS not available incase of limit exceeds 
+            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
+            $('.errorqty-text').removeClass('d-none');
+        }
+    }
     
     $(document).on("click", ".minus-btn", function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
