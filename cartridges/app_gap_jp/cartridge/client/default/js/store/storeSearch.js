@@ -115,15 +115,15 @@ function generateStoreHtml(store) {
                              ${store.name}
                         </button>
                     </h2>
-                    <div class="mb-2 storeClassTop ${(statusClass == "in-stock" && bopisBadge) ? "d-flex" : "d-none"}">
-                        <div class="storeClassBottom"></div>
-                        ${bopisBadge}
-                    </div>
                     <div class="storeGroupStatus mt-1 ${statusClass}">
                         <div class="d-flex">
                              <div class="status-icon"></div>
                             <span class="ml-2" style="padding-left: 15px;">${statusText}</span>
                         </div>
+                    </div>
+                    <div class="mt-2 storeClassTop ${((statusClass == "in-stock" || statusClass == "low-stock") && bopisBadge) ? "d-flex" : "d-none"}">
+                        <div class="storeClassBottom"></div>
+                        ${bopisBadge}
                     </div>
                     <div id="collapseOne" class="collapseOne-${store.ID} accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                         <div class="accordion-body px-0">
