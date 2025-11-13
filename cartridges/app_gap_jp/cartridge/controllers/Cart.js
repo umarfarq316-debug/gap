@@ -794,13 +794,6 @@ server.append("UpdateQuantity", function (req, res, next) {
         var summary = invHelper.checkBasketInventory(storeId, brand);
         viewData.summary = summary;
     }
-    var ProductLineItemsModel = require('*/cartridge/models/productLineItems');
-    var productLineItemsModel = new ProductLineItemsModel(currentBasket.productLineItems, 'basket');
-    var numItems = productLineItemsModel.totalQuantity;
-    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
-    var bopisMaxQTYPerOrder = preferenceHelper.getValue("maxBopisQty");
-    viewData.totalCartItems = numItems;
-    viewData.bopisMaxQTYPerOrder=bopisMaxQTYPerOrder;
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     var result = {};
     if (isPLEnabled === true) {

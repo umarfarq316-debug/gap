@@ -21,6 +21,31 @@ function appendToUrl(url, params) {
 
     return newUrl;
 }
+
+/**
+ * Shows or hides the store Lookup section based on the number of items in the basket.
+ * If the number of items exceeds the maximum allowed BOPIS quantity, displays an error message.
+ *
+ * @param {number|string} numOfItems - The number of items currently in the basket
+ */
+function toggleStoreSection(numOfItems) {
+        numOfItems = parseInt(numOfItems, 10) || 0;
+        // Get max BOPIS qty from hidden input
+        var bopisMaxInput = document.getElementById('bopisMaxQty');
+        var maxBopisQty = bopisMaxInput ? parseInt(bopisMaxInput.value, 10) : 20;
+        var $bopisSections = $('.bopisTabCartTop, .bopis-selected-store-details');
+        var $errorText = $('.errorqty-text');
+        if ($bopisSections.length && $errorText.length) {
+            if (numOfItems <= maxBopisQty) {
+                $bopisSections.removeClass('d-none');
+                $errorText.addClass('d-none');
+            } else {
+                $bopisSections.addClass('d-none');
+                $errorText.removeClass('d-none');
+            }
+        }
+    }
+
 /**
  * Checks whether the basket is valid. if invalid displays error message and disables
  * checkout button
@@ -55,6 +80,11 @@ function validateBasket(data) {
         $(".checkout-btn").addClass("disabled");
     } else {
         $(".checkout-btn").removeClass("disabled");
+    }
+    // To show / hide the Store Lookup modal in cart page.
+    var numOfItems = data?.numItems ?? data?.basket?.numItems;
+    if (numOfItems !== undefined && numOfItems !== null) {
+        toggleStoreSection(numOfItems);
     }
 }
 
@@ -1074,7 +1104,6 @@ module.exports = function () {
         } else {
             $(".free-shipping-qualified").removeClass("d-none");
         }
-             toggleStoreSection(data);
 
         //To handle Free Shipping countdown after user changes quantity
         var subTotal = data.totals ? data.totals.subTotal.substring(1).split(",").join("") : data.basket.totals.subTotal.substring(1).split(",").join("");
@@ -1481,33 +1510,6 @@ module.exports = function () {
             }
         });
     }
-
-    function toggleStoreSection(data) {
-        if (!data || !data.summary) {
-            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
-            $('.errorqty-text').removeClass('d-none');
-            return;
-        }
-
-        var totalQty = Number(data.totalCartItems) || 0;
-        var maxQty = Number(data.bopisMaxQTYPerOrder) || 20; // fallback
-
-        if (isNaN(totalQty) || isNaN(maxQty)) {
-            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
-            $('.errorqty-text').removeClass('d-none');
-            return;
-        }
-
-        if (totalQty <= maxQty) {
-            // BOPIS is available
-            $('.bopisTabCartTop, .bopis-selected-store-details').removeClass('d-none');
-            $('.errorqty-text').addClass('d-none');
-        } else {
-            // BOPIS not available incase of limit exceeds 
-            $('.bopisTabCartTop, .bopis-selected-store-details').addClass('d-none');
-            $('.errorqty-text').removeClass('d-none');
-        }
-    }
     
     $(document).on("click", ".minus-btn", function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
@@ -1801,6 +1803,11 @@ module.exports = function () {
                         } else {
                             $(this).find('input[name^="cart-delivery-type-"][value="ship"]').attr('checked', true);
                             $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('disabled', true).parent('.option').addClass('disabled');
+                        }
+                        if ($item.requestedQty > $item.availableQty) {
+                            $(this).find('.bopiserrortext').removeClass('d-none');
+                        } else {
+                            $(this).find('.bopiserrortext').addClass('d-none');
                         }
                     }
                 });

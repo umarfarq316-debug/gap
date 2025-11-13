@@ -145,6 +145,8 @@
                         <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>
                     <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+                    <isset name="bopisMaxQty" value="${preferences.getValue('mxbopisqty') != null ? preferences.getValue('mxbopisqty') : 20}" scope="page" />
+                    <input type="hidden" id="bopisMaxQty" value="${bopisMaxQty}" />
                     <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
                     <div class="cart-recommended-section">
                         <!---recently wiewed section--->
