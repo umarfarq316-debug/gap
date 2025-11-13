@@ -76,7 +76,7 @@
                     <div class="store-business-hours-label" > 営業時間  </div>
                     <div class="store-timmings-details">
                         <span>本日の営業時間:</span>
-                        <span>日 10:00-21:00</span> <span class="down-arrow"></span>
+                        <span>日 10:00-21:00</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
                     </div>
                 </div>
             </div>
