@@ -260,10 +260,20 @@ server.append("Show", function (req, res, next) {
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
-            viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            viewData.merchandizeTotalPrice = merchandizeTotalPrice;
             freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
-            viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
+            var Flag = invHelper.getBopisFlags(currentBasket);
+            if (Flag.purePickup) {
+                viewData.shippingPrice = 0;
+            } else {
+                if (merchandizeTotalPrice < freeShippingAmount) {
+                    viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
+                } else {
+                    viewData.shippingPrice = 0;
+                }
+            }
         }
         res.setViewData(viewData);
     }
