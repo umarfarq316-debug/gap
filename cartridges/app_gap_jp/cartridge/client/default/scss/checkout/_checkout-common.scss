@@ -771,6 +771,7 @@ header {
         letter-spacing:0;
     }
     .store-info-wrap {
+        color: #2b2b2b;
         .store-address {
             display: flex;
             justify-content: space-between;
@@ -795,10 +796,35 @@ header {
         }
         .store-address-label, .store-business-hours-label {
             width: 80px;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
         }
         .store-address-details {
             p{
                 margin-bottom: 0;
+            }
+        }
+        .store-name {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .store-address-details, .store-timmings-details {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .store-timmings-details {
+            .down-arrow {
+                margin-left: 8px;
+                transform: rotate(180deg);
+                position: relative;
+                top: 6px;
+                cursor: pointer;
             }
         }
     }
