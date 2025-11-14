@@ -39,11 +39,11 @@
                 店舗受け取り
             </div>
             <div class="store-info-wrap ">
-                <div class="form-group col-12 col-md-6 field-standard ">
+                <div class="form-group col-12 col-md-6  ">
                     <input
                         type="text"
                         class="form-control"
-                        id="registration-form-fname"
+                        id="shipping-fname-lname"
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                         aria-describedby="form-store-name-error"
                         placeholder="姓名"
