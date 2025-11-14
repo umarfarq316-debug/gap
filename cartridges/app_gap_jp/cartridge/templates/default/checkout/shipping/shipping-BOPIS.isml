@@ -29,58 +29,9 @@
 
             <div class="shipping-error"></div>
 
-            <isinclude template="checkout/shipping/shipmentCard" />
+            <isinclude template="checkout/shipping/shipmentCard-BOPIS" />
         </div>
-            <iscomment>
-        BOPIS - Store info
-    </iscomment>
-        <div class="shipping-store-info shipping-content">
-            <div class="store-info-header">
-                店舗受け取り
-            </div>
-            <div class="store-info-wrap ">
-                <div class="form-group col-12 col-md-6  ">
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="shipping-fname-lname"
-                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
-                        aria-describedby="form-store-name-error"
-                        placeholder="姓名"
-                        value=" ">
-                    <label class="form-control-label" for="registration-form-fname">
-                        姓名
-                    </label>
-                    <div class="invalid-feedback" id="form-store-name-error"></div>
-                </div>
-
-                <div class="notification-bar d-flex align-items-center">
-                    <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
-                    <span class="notification-text">
-                    午後2時までのご注文で最短本日中の受取りが可能（確定メール受領後にご来店ください）
-                    </span>
-
-                </div>
-                <div class="store-address  ">
-                    <div class="store-name" > Gapストア 新宿フラッグス店 </div>
-                    <div class="change-store-link"> 店舗を変更する </div>
-                </div>
-                <div class="store-address-wrap  ">
-                    <div class="store-address-label" > 住所 </div>
-                    <div class="store-address-details">
-                        <p>〒160-0022</p>
-                        <p>東京都 新宿区 新宿3-37-1 新宿フラッグス1F/B1F</p>
-                    </div>
-                </div>
-                <div class="store-business-hours  ">
-                    <div class="store-business-hours-label" > 営業時間  </div>
-                    <div class="store-timmings-details">
-                        <span>本日の営業時間:</span>
-                        <span>日 10:00-21:00</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            
         <div class="invalid-address-err-message msg2 bluefin-error-message">
             ${Resource.msg("address.service.invalid.address.error","address",null)}
         </div>
