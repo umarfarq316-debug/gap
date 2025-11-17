@@ -247,6 +247,19 @@ module.exports = function () {
         }
     });
 
+    
+    // $('.onlybr').each(function () {
+    //     if ($(this).find('.has-br').length === 0) {
+    //         $(this).hide();
+    //     }
+    // });
+
+    // $('.onlygap').each(function () {
+    //     if ($(this).find('.has-gap').length === 0) {
+    //         $(this).hide();
+    //     }
+    // });
+
     // ==== In the first page ====
     $(document).ready(function () {
         if (localStorage.getItem("showCancelPopup") === "1") {
