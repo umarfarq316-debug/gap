@@ -109,6 +109,9 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
 
             // Clear basket store/brand if no pickup items remain
             invHelper.clearSelectionIfNoPickup(basket);
+            // Rebuild shipments so pickup PLIs live in the pickup shipment and get the 'express' method
+            // invHelper.ensureShipments(basket);
+            cartHelpers.syncShipmentsForBopis(basket);
             //just in case, recalculate basket
             basketCalculationHelpers.calculateTotals(basket);
         });
@@ -177,11 +180,20 @@ server.prepend("Show", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    cartHelper.setShippingMethod();
+    // cartHelper.setShippingMethod();
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
     var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
     var BasketMgr = require("dw/order/BasketMgr");
     var currentBasket = BasketMgr.getCurrentBasket();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+        // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     if (session.custom.couponLineItemValid === false) {
         session.custom.couponLineItemValid = true;
     }
