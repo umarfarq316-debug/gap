@@ -63,7 +63,15 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+        // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
@@ -168,7 +176,15 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+    // normal GAP/BR order – to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     if (!currentBasket) {
         res.json({
             error: true,

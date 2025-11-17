@@ -60,6 +60,11 @@ server.replace(
 
         var currentBasket = BasketMgr.getCurrentBasket();
         cartHelper.setShippingMethod();
+
+        if (currentBasket) {
+            cartHelper.syncShipmentsForBopis(currentBasket);  // keep BOPIS structure
+        }
+
         if (!currentBasket) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();

@@ -56,14 +56,14 @@ module.exports = {
                 // response object from AVS service call
                 validationResult = this.getValidationResult(addressObj);
             } else {
-                var tempshipment = basket.getDefaultShipment && basket.getDefaultShipment();
+                // var tempshipment = basket.getDefaultShipment && basket.getDefaultShipment();
                 addressObj = {
                     addressLine1 : shipment.shippingAddress.address1 || "",
                     addressLine2 : shipment.shippingAddress.address2 || "",
                     cityName : shipment.shippingAddress.city || "",
                     postalCode : shipment.shippingAddress.postalCode || "",
                     stateCode : shipment.shippingAddress.stateCode || "",
-                    countryCode : shipment.shippingAddress.countryCode || ""
+                    countryCode : shipment.shippingAddress.countryCode.value || ""
                 };
                 //shipping form case for bopis
                 // if (false) {
