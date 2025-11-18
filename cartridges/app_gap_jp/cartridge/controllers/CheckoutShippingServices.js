@@ -39,7 +39,10 @@ server.append("SubmitShipping", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
-
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var BasketMgr = require("dw/order/BasketMgr");
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var bopisFlag = invHelper.getBopisFlags(currentBasket);
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
     var saveAddressType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -88,6 +91,12 @@ server.append("SubmitShipping", function (req, res, next) {
 
     var viewData = res.getViewData();
     var address = viewData.address;
+
+    viewData.bopisFlag = bopisFlag;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
 
     // set address verification status
     if (address) {

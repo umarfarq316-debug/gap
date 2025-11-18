@@ -96,18 +96,22 @@
                         <button class="edit-button" aria-label="${Resource.msg("action.edit.step.msg.shipping", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
                     </div>
                     <div class="card-body email-card">
-                        <isinclude template="checkout/shipping/shippingSummary" />
+                        <isif condition="${pdict.bopisFlag.mixed||pdict.bopisFlag.pureShip}">
+                            <isinclude template="checkout/shipping/shippingSummary" />
+                        </isif>
 
-                        <div class="BOPIS-store-info-summary">
-                            <div class="store-info-header-summary">
-                                店舗受け取り先
-                            </div>
-                            <div class="store-info-wrap-summary ">
-                                <div class="store-name-summary">
-                                    Gapストア 新宿フラッグス店
+                        <isif condition="${pdict.bopisFlag.mixed||pdict.bopisFlag.purePickup}">
+                            <div class="BOPIS-store-info-summary">
+                                <div class="store-info-header-summary">
+                                    店舗受け取り先
+                                </div>
+                                <div class="store-info-wrap-summary ">
+                                    <div class="store-name-summary">
+                                        Gapストア 新宿フラッグス店
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </isif>
                     </div>
                 </div>
 

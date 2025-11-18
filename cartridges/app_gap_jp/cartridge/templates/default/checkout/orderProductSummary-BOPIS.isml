@@ -14,9 +14,43 @@
                 <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
             </h4>
             <iscomment>  DEELIVERY prods list </iscomment>
-            <span class="delivery-type-header"> 配送(1) </span>
-            <isloop items="${pdict.order.shipping}" var="shippingModel">
-                <div class="shipment-block delivery-type-block">
+            <isif condition="${pdict.bopisFlag.mixed || pdict.bopisFlag.pureShip}">
+                <span class="delivery-type-header">
+                    <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, pdict.order.items.items.length)}" />
+                </span>
+                <isloop items="${pdict.order.shipping}" var="shippingModel">
+                    <div class="shipment-block delivery-type-block">
+                        <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                            <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                    <div class="card-body">
+                                        <isinclude template="checkout/productCard/bonusProductCard" />
+                                    </div>
+                                </div>
+                            <iselse>
+                                <isinclude template="checkout/productCard/summaryProductCard" />
+                            </isif>
+                        </isloop>
+
+                        <isif condition="${pdict.order.shipping.length > 1}">
+                            <isinclude template="checkout/shipping/shippingCard" />
+                        </isif>
+                    </div>
+                </isloop>
+            </isif>
+        </div>
+        <iscomment>  In store prods list </iscomment>
+        <isif condition="${pdict.bopisFlag.mixed || pdict.bopisFlag.purePickup}">
+            <span class="delivery-type-header pickup">
+                <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pdict.order.items.items.length)}" />
+            </span>
+            <iscomment>  PLEASE ADD PICK UP IN STORE PRO'S BELOW  FROM BACKEND</iscomment>
+            <div class="pickup-in-store-block">
+                <div class="store-info">
+                    <span class="store-img"> <img  alt="store icon" src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}"/></span>
+                    <span class="store-name"> Gap Outlet 三井アウトレットパーク　ジャズドリーム長島</span>
+                </div>
+                <isloop items="${pdict.order.shipping}" var="shippingModel">
                     <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
@@ -25,25 +59,11 @@
                                 </div>
                             </div>
                         <iselse>
-                            <isinclude template="checkout/productCard/summaryProductCard" />
+                            <isinclude template="checkout/productCard/summaryProductCardBopis" />
                         </isif>
                     </isloop>
-
-                    <isif condition="${pdict.order.shipping.length > 1}">
-                        <isinclude template="checkout/shipping/shippingCard" />
-                    </isif>
-                </div>
-            </isloop>
-            <iscomment>  In store prods list </iscomment>
-            <span class="delivery-type-header pickup"> 店舗受け取り(3) </span> 
-            <iscomment>  PLEASE ADD PICK UP IN STORE PRO'S BELOW  FROM BACKEND</iscomment>
-            <div class="pickup-in-store-block">
-                <div class="store-info">
-                    <span class="store-img"> <img  alt="store icon" src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}"/></span>
-                    <span class="store-name"> Gap Outlet 三井アウトレットパーク　ジャズドリーム長島</span>
-                </div>
+                </isloop>
             </div>
-                 
-        </div>
+        </isif>
     </div>
 </div>

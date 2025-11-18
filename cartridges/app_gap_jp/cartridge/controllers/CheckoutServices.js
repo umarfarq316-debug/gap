@@ -51,8 +51,10 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
  */
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
     var billingForm = server.forms.getForm("billing");
     var viewData = res.getViewData();
@@ -63,6 +65,7 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
+    var bopisFlag = invHelper.getBopisFlags(currentBasket);
     cartHelper.setShippingMethod();
     var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
@@ -76,6 +79,13 @@ server.append("SubmitPayment", function (req, res, next) {
     if (viewData.address) {
         filterAddressFields.sanitizeBillingAddressFields(viewData.address);
     }
+
+    viewData.bopisFlag = bopisFlag;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
+    
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function () {
