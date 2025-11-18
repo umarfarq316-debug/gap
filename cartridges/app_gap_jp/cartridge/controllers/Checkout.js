@@ -8,6 +8,7 @@ var server = require("server");
 
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
 server.extend(module.superModule);
 /**
@@ -138,6 +139,7 @@ server.replace(
 
         // Loop through all shipments and make sure all are valid
         var allValid = COHelpers.ensureValidShipments(currentBasket);
+        var bopisFlag = invHelper.getBopisFlags(currentBasket);
 
         var orderModel = new OrderModel(
             currentBasket,
@@ -243,6 +245,7 @@ server.replace(
             currentStage: currentStage,
             reportingURLs: reportingURLs,
             oAuthReentryEndpoint: 2,
+            bopisFlag: bopisFlag,
             actionUrls: {
                 submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
                 shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")

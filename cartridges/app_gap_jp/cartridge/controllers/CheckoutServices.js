@@ -51,6 +51,7 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
  */
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
 
@@ -84,6 +85,13 @@ server.append("SubmitPayment", function (req, res, next) {
     if (viewData.address) {
         filterAddressFields.sanitizeBillingAddressFields(viewData.address);
     }
+
+    viewData.bopisFlag = flags;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
+    
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function () {
