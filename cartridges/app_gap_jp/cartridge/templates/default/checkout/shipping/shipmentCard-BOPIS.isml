@@ -60,7 +60,7 @@
                 店舗受け取り
             </div>
             <div class="store-info-wrap ">
-                <div class="form-group col-12 col-md-6  ">
+                <div class="form-group col-12 col-md-6 ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
                     <input
                         type="text"
                         class="form-control"
@@ -68,9 +68,9 @@
                         data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                         aria-describedby="form-store-name-error"
                         placeholder="姓名"
-                        value=" ">
+                        <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
                     <label class="form-control-label" for="registration-form-fname">
-                        姓名
+                        ${Resource.msg('label.input.pickupflName.profile','forms',null)}
                     </label>
                     <div class="invalid-feedback" id="form-store-name-error"></div>
                 </div>
