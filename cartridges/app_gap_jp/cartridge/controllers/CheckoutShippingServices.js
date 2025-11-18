@@ -96,11 +96,11 @@ server.append("SubmitShipping", function (req, res, next) {
         viewData.address.firstName = ((addressFields.pickupflName.value || "").trim().split(" "))[0] || "";
         viewData.address.lastName = ((addressFields.pickupflName.value || "").trim().split(" ").length > 1
         ? (addressFields.pickupflName.value || "").trim().split(" ").slice(1).join(" ") : "");
+
+        cartHelpers.syncShipmentsForBopis(currentBasket);
     }
    
     var address = viewData.address;
-    var basket = BasketMgr.getCurrentBasket();
-    cartHelpers.syncShipmentsForBopis(basket);
 
     viewData.bopisFlag = bopisFlag;
     viewData.resources = {
