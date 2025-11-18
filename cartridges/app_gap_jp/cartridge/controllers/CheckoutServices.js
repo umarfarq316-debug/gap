@@ -54,7 +54,6 @@ server.append("SubmitPayment", function (req, res, next) {
     var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
-    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
     var billingForm = server.forms.getForm("billing");
     var viewData = res.getViewData();
@@ -87,7 +86,7 @@ server.append("SubmitPayment", function (req, res, next) {
         filterAddressFields.sanitizeBillingAddressFields(viewData.address);
     }
 
-    viewData.bopisFlag = bopisFlag;
+    viewData.bopisFlag = flags;
     viewData.resources = {
         headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
         headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
