@@ -22,41 +22,72 @@ module.exports = {
      */
     validateAddress: function (formType) {
         var Enums = require("*/cartridge/scripts/helpers/enum");
+        var BasketMgr = require('dw/order/BasketMgr');
+        var validationResult;
+        var basket = BasketMgr.getCurrentBasket();
+        var bopisFlags = require('*/cartridge/scripts/helpers/bopisInventoryHelper').getBopisFlags(basket);
+        if (bopisFlags.purePickup) {
+            var shipment = basket.getDefaultShipment && basket.getDefaultShipment();
+            if (formType === AddressValidatorConfig.ADDRESS_FORM_TYPE.BILLING) {
+                var addressForm = addressHelper.getSubmittedForm(formType);
 
-        var addressForm = addressHelper.getSubmittedForm(formType);
-        // Skip validation for pure BOPIS or mixed baskets (for SHIPPING form only)
-        if (formType === AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING) {
-            var BasketMgr = require('dw/order/BasketMgr');
-            var basket = BasketMgr.getCurrentBasket();
-            var bopisInventoryHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
-            var bopisFlags = bopisInventoryHelper.getBopisFlags(basket);
-            var skipShippingValidation = bopisFlags && (bopisFlags.purePickup || bopisFlags.mixed);
-            if (skipShippingValidation) {
+                // Checks if the form is valid
+                if (!addressForm.valid) {
+                    return { validForm: false };
+                }
+
+                // address object to send to AVS service call
                 var addressObj = this.getAddressObj(addressForm);
-
-                return {
-                    valid: true,
-                    skippedValidation: true,
-                    originalAddress: addressObj,
-                    addressVerifiedStatus: Enums.AVS_STATUS.Verified
+                require("dw/system/Transaction").wrap(function () {
+                    var addr = shipment.shippingAddress || shipment.createShippingAddress();
+                    addr.setFirstName(addressForm.firstName.htmlValue || "");
+                    addr.setLastName(addressForm.lastName.htmlValue || "");
+                    addr.setAddress1(addressObj.addressLine1);
+                    addr.setAddress2(addressObj.addressLine2);
+                    addr.setCity(addressObj.cityName);
+                    addr.setPostalCode(addressObj.postalCode);
+                    addr.setStateCode(addressObj.stateCode);
+                    addr.setCountryCode(addressObj.countryCode);
+                    addr.setPhone(addressForm.phone.htmlValue || "");
+                });
+                if (!addressObj.stateCode) {
+                    return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
+                }
+                // response object from AVS service call
+                validationResult = this.getValidationResult(addressObj);
+            } else {
+                // var tempshipment = basket.getDefaultShipment && basket.getDefaultShipment();
+                addressObj = {
+                    addressLine1 : shipment.shippingAddress.address1 || "",
+                    addressLine2 : shipment.shippingAddress.address2 || "",
+                    cityName : shipment.shippingAddress.city || "",
+                    postalCode : shipment.shippingAddress.postalCode || "",
+                    stateCode : shipment.shippingAddress.stateCode || "",
+                    countryCode : shipment.shippingAddress.countryCode.value || ""
                 };
+                //shipping form case for bopis
+                // if (false) {
+                // skip shipping AVS, or validate using store address
+                validationResult = this.getValidationResult(addressObj);
             }
+        } else {
+            // run normal shipping AVS
+            var addressForm = addressHelper.getSubmittedForm(formType);
+
+            // Checks if the form is valid
+            if (!addressForm.valid) {
+                return { validForm: false };
+            }
+
+            // address object to send to AVS service call
+            var addressObj = this.getAddressObj(addressForm);
+
+            if (!addressObj.stateCode) {
+                return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
+            }
+            // response object from AVS service call
+            validationResult = this.getValidationResult(addressObj);
         }
-
-        // Checks if the form is valid
-        if (!addressForm.valid) {
-            return { validForm: false };
-        }
-
-        // address object to send to AVS service call
-        var addressObj = this.getAddressObj(addressForm);
-
-        if (!addressObj.stateCode) {
-            return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
-        }
-
-        // response object from AVS service call
-        var validationResult = this.getValidationResult(addressObj);
 
         var resultObj = validationResult.error == null ? validationResult.parseJSON() : validationResult;
         var matchAccuracy = !empty(resultObj) ? resultObj.matchAccuracy : "";

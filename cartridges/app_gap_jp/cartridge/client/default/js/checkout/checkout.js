@@ -136,6 +136,32 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
+
+            function updateNameFromSelect() {
+                const $select = $("#shipmentSelector-default");
+                const $selected = $select.find("option:selected");
+
+                // Get values from data attributes
+                const firstName = $selected.data("first-name") || "";
+                const lastName  = $selected.data("last-name") || "";
+
+                // Combine (trim removes extra spaces if any is empty)
+                const fullName = `${lastName} ${firstName} `.trim();
+
+                // Clear and apply
+                $("#shipping-fname-lname").val("");  
+                $("#shipping-fname-lname").val(fullName);
+            }
+
+            // Run on page load
+            $(document).ready(function () {
+                updateNameFromSelect();
+            });
+
+            // Run on change
+            $("#shipmentSelector-default").on("change", function () {
+                updateNameFromSelect();
+            });
         });
 
 

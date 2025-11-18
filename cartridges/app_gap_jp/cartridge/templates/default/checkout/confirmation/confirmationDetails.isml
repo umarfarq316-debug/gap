@@ -1,11 +1,45 @@
 <div class="confirm-details card-summary col-12">
     <div class="card">
-        <div class="card-body order-history-card-body">
+        <div class="col-12 onlygap">
+            <div class="card">
+                <div class="card-body p-2">
+                    <isinclude template="checkout/orderProductSummary" />
+                    <div class="order-status">
+                        <div class="row">
+                            <div class="col-6 text-left">
+                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                            </div>
+                            <div class="col-6 text-right">
+                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 onlybr mt-2 d-none">
+            <div class="card">
+                <div class="card-body p-2">
+                    <isinclude template="checkout/orderProductSummary" />
+                    <div class="order-status">
+                        <div class="row">
+                            <div class="col-6 text-left">
+                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                            </div>
+                            <div class="col-6 text-right">
+                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body order-history-card-body mt-2">
             <div class="card-header card-order-number">
                 <h5 class="card-header-custom">
                     <isif condition="${pdict.order.isAllCancelled}">
                         ${Resource.msg('order.status.cancelled', 'order', null)}
-                    <iselse/> 
+                    <iselse/>
                         ${Resource.msg('title.receipt', 'confirmation', null)}
                     </isif>
                 </h5>
@@ -43,6 +77,12 @@
                 <isinclude template="checkout/shipping/shippingSummary" />
                 <isinclude template="checkout/billing/orderBillingSummary" />
             </isif>
+            <hr class="total-divider">
+            <div class="checkout-order-total-summary">
+                <div class="order-total-summary">
+                    <isinclude template="checkout/orderTotalSummary" />
+                </div>
+            </div>
         </div>
     </div>
 </div>

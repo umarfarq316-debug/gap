@@ -175,7 +175,30 @@ function findNearestBopisStores(options) {
     return limit > 0 ? minimal.slice(0, limit) : minimal;
 }
 
+/** Build a standard SFCC address object (values only) from a BM store */
+function buildFromStore(storeId) {
+    if (!storeId) return null;
+
+    var StoreMgr = require("dw/catalog/StoreMgr");
+    var s = StoreMgr.getStore(String(storeId));
+    
+    if (!s) return null;
+
+    return {
+        firstName:  s.name || 'Store',
+        lastName:   '',
+        address1:   s.address1 || '',
+        address2:   s.address2 || '',
+        city:       s.city || '',
+        stateCode:  s.stateCode || '',
+        postalCode: s.postalCode || '',
+        countryCode: s.countryCode || 'JP',
+        phone:      s.phone || ''
+    };
+}
+
 module.exports = {
     findNearestBopisStores: findNearestBopisStores,
+    buildFromStore: buildFromStore,
     base: base
 };
