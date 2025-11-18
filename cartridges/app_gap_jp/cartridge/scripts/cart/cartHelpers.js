@@ -674,8 +674,8 @@ base.syncShipmentsForBopis = function (basket) {
         if (!store) return;
 
         var addr = shipment.shippingAddress || shipment.createShippingAddress();
-        addr.setFirstName(store.name || 'Store');
-        addr.setLastName('');
+        addr.setFirstName(shipment && shipment.shippingAddress && "firstName" in shipment.shippingAddress ? shipment.shippingAddress.firstName : store.name);
+        addr.setLastName(shipment && shipment.shippingAddress && "lastName" in shipment.shippingAddress ? shipment.shippingAddress.lastName: "");
         addr.setAddress1(store.address1 || '');
         addr.setAddress2(store.address2 || '');
         addr.setCity(store.city || '');
