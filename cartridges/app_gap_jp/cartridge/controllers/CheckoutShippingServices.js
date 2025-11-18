@@ -40,8 +40,10 @@ server.append("SubmitShipping", function (req, res, next) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
     var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var BasketMgr = require("dw/order/BasketMgr");
-    var bopisFlags = require('*/cartridge/scripts/helpers/bopisInventoryHelper').getBopisFlags(basket);    
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var bopisFlag = invHelper.getBopisFlags(currentBasket);
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -90,7 +92,7 @@ server.append("SubmitShipping", function (req, res, next) {
     }
 
     var viewData = res.getViewData();
-    if (bopisFlags.purePickup) {
+    if (bopisFlag.purePickup) {
         viewData.address.firstName = ((addressFields.pickupflName.value || "").trim().split(" "))[0] || "";
         viewData.address.lastName = ((addressFields.pickupflName.value || "").trim().split(" ").length > 1
         ? (addressFields.pickupflName.value || "").trim().split(" ").slice(1).join(" ") : "");
@@ -99,6 +101,12 @@ server.append("SubmitShipping", function (req, res, next) {
     var address = viewData.address;
     var basket = BasketMgr.getCurrentBasket();
     cartHelpers.syncShipmentsForBopis(basket);
+
+    viewData.bopisFlag = bopisFlag;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
 
     // set address verification status
     if (address) {

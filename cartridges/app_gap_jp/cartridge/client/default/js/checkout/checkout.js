@@ -378,6 +378,26 @@ var address = require("../components/address");
                                         errorMessage: data.customer.paymentCardListError
                                     });
                                 }
+
+                                if (data.bopisFlag.mixed || data.bopisFlag.pureShip) {
+                                    var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
+                                            data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
+                                        "</span>";
+                                    $
+                                    (".product-summary-block").prepend(deliveryTypeHeader);
+                                } 
+                                
+                                if (data.bopisFlag.mixed || data.bopisFlag.purePickup) {
+                                    var pickupTypeHeader = "<span class=\"delivery-type-header pickup\">"+
+                                            data.resources.headingOrderSummaryPickup.replace("{0}", data.order.items.items.length) +
+                                        "</span>";
+                                    if ($(".delivery-type-header").length) {
+                                        $(".delivery-type-header").after(pickupTypeHeader);
+                                    } else {
+                                        $(".product-summary-block").prepend(pickupTypeHeader);
+                                    }
+                                }
+
                                 // clear any coupon error message
                                 if ($(".coupon-expire-error-message").length) {
                                     $(".coupon-expire-error-message").hide();
@@ -542,6 +562,25 @@ var address = require("../components/address");
                                         && data.customer.customerPaymentInstruments.length
                                     ) {
                                         $(".cancel-new-payment").removeClass("checkout-hidden");
+                                    }
+
+                                    if (data.bopisFlag.mixed || data.bopisFlag.pureShip) {
+                                        var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
+                                                data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
+                                            "</span>";
+                                        $
+                                        (".product-summary-block").prepend(deliveryTypeHeader);
+                                    } 
+                                    
+                                    if (data.bopisFlag.mixed || data.bopisFlag.purePickup) {
+                                        var pickupTypeHeader = "<span class=\"delivery-type-header pickup\">"+
+                                                data.resources.headingOrderSummaryPickup.replace("{0}", data.order.items.items.length) +
+                                            "</span>";
+                                        if ($(".delivery-type-header").length) {
+                                            $(".delivery-type-header").after(pickupTypeHeader);
+                                        } else {
+                                            $(".product-summary-block").prepend(pickupTypeHeader);
+                                        }
                                     }
 
                                     scrollAnimate();
