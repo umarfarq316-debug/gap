@@ -19,6 +19,34 @@
                     <isprint value="${Resource.msg('heading.online.order.details','order',null)}" encoding="on" />
                 </h1>
             </div>
+            <isif condition="${pdict.order.isOrderDetailsPage}">
+                <div class="card-section card-info-group new-order-history mb-2">
+                    <div class="order-number card-info-text">
+                        <span class="card-info-text card-info-title">
+                            <isprint value="${Resource.msg("order.details.order.number", "order", null)}" encoding="off" />
+                        </span>
+                        <span class="card-info-text">
+                            <isprint value="${pdict.order.orderNo}" encoding="on" />
+                        </span>
+                    </div>
+                    <div class="order-date m-0">
+                        <span class="card-info-text card-info-title">
+                            <isprint value="${Resource.msg("order.details.order.date", "order", null)}" encoding="on" />
+                        </span>
+                        <span class="card-info-text">
+                            <isprint value="${Resource.msg(pdict.order.orderDate)}" encoding="on" />
+                        </span>
+                    </div>
+                    <isif condition="${pdict.showCancelButton}">
+                        <div class="text-start mt-2">
+                            <a href="${URLUtils.https('OrderCancel-Show','orderID', pdict.order.orderNo,'email', pdict.email)}" class="btn btn-secondary w-100">
+                                <isprint value="${Resource.msg('text.cancel.button', 'confirmation', null)}" encoding="on" />
+                            </a>
+                        </div>
+                        <p class="mt-1 mb-2">${Resource.msg('text.static.cancel.new', 'confirmation', null)}</p>
+                    </isif>
+                </div>
+            </isif>
             <div class="row justify-content-center">
                 <isif condition="${pdict.order.errorMsg}">
                     <div class="error-message">
@@ -26,8 +54,9 @@
                     </div>
                 <iselse>
                     <div class="container order-list-container">
-                        <isinclude template="checkout/confirmation/confirmationDetails" />
-                        <isinclude template="account/order/orderProductDetails" />
+                        <isinclude template="checkout/confirmation/BOPISOrderDetails" />
+                        <isinclude template="checkout/confirmation/shipToHomeOrderDetails" />
+                        <isinclude template="checkout/confirmation/newOrderConfirmationDetails" />
                         <isif condition="${session.customer.authenticated}">
                             <isif condition="${pdict.order.showReturnCTA}">
                                 <isset name="returnPortalUrl" value="${require("dw/system/Site").getCurrent().getCustomPreferenceValue("returnPortalUrl")}" scope="page" />
@@ -44,7 +73,7 @@
                                 <isinclude template="account/order/returnOrderReceipt" />
                             </isif>
                             <div class="row justify-content-center">
-                                <div class="col-12 col-lg-6">
+                                <div class="col-12 col-lg-12">
                                     <div class="row">
                                         <div class="col text-center">
                                             <a href="${URLUtils.url('Order-History')}" class="w-100 btn btn-outline-primary mt-3" aria-label="${Resource.msg('link.orderdetails.orderhistory','account',null)}">
