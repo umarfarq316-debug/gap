@@ -1,6 +1,6 @@
 <div class="confirm-details card-summary col-12">
     <div class="card">
-        <div class="col-12 onlygap">
+        <div class="col-12 onlybopis">
             <div class="card">
                 <div class="card-body p-2">
                     <isinclude template="checkout/orderProductSummary" />
@@ -17,10 +17,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 onlybr mt-2 d-none">
+        <div class="col-12 onlyshipttohome mt-2">
             <div class="card">
                 <div class="card-body p-2">
-                    <isinclude template="checkout/orderProductSummary" />
+                    <isinclude template="checkout/orderProductSummaryShipToHome" />
                     <div class="order-status">
                         <div class="row">
                             <div class="col-6 text-left">
