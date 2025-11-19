@@ -60,11 +60,16 @@ server.replace(
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
 
         var currentBasket = BasketMgr.getCurrentBasket();
-        cartHelper.setShippingMethod();
-
         if (currentBasket) {
             cartHelper.syncShipmentsForBopis(currentBasket);  // keep BOPIS structure
         }
+        var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+        var flags = bopisHelper.getBopisFlags(currentBasket);
+        if (flags.pureShip) {
+            // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+            cartHelper.setShippingMethod();
+        }
+
 
         if (!currentBasket) {
             res.redirect(URLUtils.url("Cart-Show"));
