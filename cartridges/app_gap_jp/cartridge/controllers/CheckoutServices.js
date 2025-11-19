@@ -35,6 +35,7 @@ server.replace(
         var Resource = require("dw/web/Resource");
         var Transaction = require("dw/system/Transaction");
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var Locale = require("dw/util/Locale");
 
         var viewData = {};
         var currentBasket = BasketMgr.getCurrentBasket();
@@ -59,10 +60,24 @@ server.replace(
                 currentBasket.createPaymentInstrument(selectedPaymentMethod, currentBasket.totalGrossPrice);
             });
 
+            var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
+            if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
+                req.session.privacyCache.set("usingMultiShipping", false);
+                usingMultiShipping = false;
+            }
+
+            var currentLocale = Locale.getLocale(req.locale.id);
+
+            var basketModel = new OrderModel(
+                currentBasket,
+                { usingMultiShipping: usingMultiShipping, countryCode: currentLocale.country, containerView: "basket" }
+            );
+
             res.json({
                 renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
                 paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
                 paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
+                order: basketModel,
                 error: false
             });
         }
