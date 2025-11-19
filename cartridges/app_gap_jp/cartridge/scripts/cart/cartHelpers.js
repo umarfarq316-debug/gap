@@ -732,53 +732,53 @@ base.syncShipmentsForBopis = function (basket) {
         }
 
         // --- MIXED: need two shipments (default + pickup/express) ---
+        if (flags.mixed) {
+            var pickupPLIs = [];
+            var shipPLIs   = [];
 
-        var pickupPLIs = [];
-        var shipPLIs   = [];
+            for (var j = 0; j < allPLIs.length; j++) {
+                var pli = allPLIs[j];
+                var ft  = (pli.custom && String(pli.custom.fulfillmentType)) || 'ship';
+                if (ft === 'pickup') pickupPLIs.push(pli);
+                else if (ft === 'ship') shipPLIs.push(pli);
+            }
 
-        for (var j = 0; j < allPLIs.length; j++) {
-            var pli = allPLIs[j];
-            var ft  = (pli.custom && String(pli.custom.fulfillmentType)) || 'ship';
-            if (ft === 'pickup') pickupPLIs.push(pli);
-            else                 shipPLIs.push(pli);
-        }
+            // ensure pickup shipment exists
+            var pickupShipment = findOrCreateShipment(basket, PICKUP_SHIPMENT_ID);
 
-        // ensure pickup shipment exists
-        var pickupShipment = findOrCreateShipment(basket, PICKUP_SHIPMENT_ID);
+            // move pickup lines
+            for (var k = 0; k < pickupPLIs.length; k++) {
+                pickupPLIs[k].setShipment(pickupShipment);
+            }
+            //need to set deafalt shipment id again
+            shippingHelper.selectShippingMethod(defaultShipment, 'standardShipping');
+            // move ship lines to default shipment
+            for (var m = 0; m < shipPLIs.length; m++) {
+                shipPLIs[m].setShipment(defaultShipment);
+            }
 
-        // move pickup lines
-        for (var k = 0; k < pickupPLIs.length; k++) {
-            pickupPLIs[k].setShipment(pickupShipment);
-        }
-        //need to set deafalt shipment id again
-        shippingHelper.selectShippingMethod(defaultShipment, 'standardShipping');
-        // move ship lines to default shipment
-        for (var m = 0; m < shipPLIs.length; m++) {
-            shipPLIs[m].setShipment(defaultShipment);
-        }
+            // express on pickup shipment only
+            shippingHelper.selectShippingMethod(pickupShipment, EXPRESS_METHOD_ID);
 
-        // express on pickup shipment only
-        shippingHelper.selectShippingMethod(pickupShipment, EXPRESS_METHOD_ID);
+            // store info on pickup shipment
+            try {
+                if (storeId) pickupShipment.custom.fromStoreId = String(storeId);
+            } catch (e2) {}
+            if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
+            // if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
+            // make sure default shipment still has a valid method (GAP/BR standard logic)
+            shippingHelper.ensureShipmentHasMethod(defaultShipment);
 
-        // store info on pickup shipment
-        try {
-            if (storeId) pickupShipment.custom.fromStoreId = String(storeId);
-        } catch (e2) {}
-        if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
-        // if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
-        // make sure default shipment still has a valid method (GAP/BR standard logic)
-        shippingHelper.ensureShipmentHasMethod(defaultShipment);
-
-        // clean other empty non-default shipments
-        var allShipments = basket.getShipments().toArray();
-        for (var x = 0; x < allShipments.length; x++) {
-            var s2 = allShipments[x];
-            if (!s2.default && s2 !== pickupShipment && s2.productLineItems.length === 0) {
-                basket.removeShipment(s2);
+            // clean other empty non-default shipments
+            var allShipments = basket.getShipments().toArray();
+            for (var x = 0; x < allShipments.length; x++) {
+                var s2 = allShipments[x];
+                if (!s2.default && s2 !== pickupShipment && s2.productLineItems.length === 0) {
+                    basket.removeShipment(s2);
+                }
             }
         }
     });
-
 };
 
 module.exports = base;
