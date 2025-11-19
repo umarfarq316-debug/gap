@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="card-body email-card">
+                    <div class="card-body email-card js-billing-summary">
                         <isinclude template="checkout/billing/billingSummary" />
                     </div>
                 </div>
