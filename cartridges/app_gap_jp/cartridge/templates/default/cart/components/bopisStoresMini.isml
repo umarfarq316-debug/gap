@@ -5,7 +5,7 @@
     <div class="bopis-storelocation">
       <isloop items="${pdict.stores}" var="s">
         <div class="bopis-selectstore-container">
-          <div class="bopis-selectstore" data-store-id="${s.id}">
+          <div class="bopis-selectstore" data-store-id="${s.id}" data-store-brandname="${s.storeBrand}">
             <div class="storetxt">
                 <p class="mb-0 storetextone">${s.name}</p>
                 <p class="mb-0 storetexttwo">

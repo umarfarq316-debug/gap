@@ -144,10 +144,10 @@ function findNearestBopisStores(options) {
         if (s.custom && empty(s.custom.isBopisEnabled) && s.custom.isBopisEnabled !== true) return false;
 
         // Optional brand filter — uncomment if you store brand on store.custom.brand
-        // if (brandCode) {
-        //     var sb = s.custom.brand ? lower(s.custom.brand) : "";
-        //     if (sb && sb !== brandCode) return false;
-        // }
+        if (brandCode) {
+            var sb = s.custom.brand ? lower(s.custom.brand) : "";
+            if (sb && sb !== brandCode) return false;
+        }
         return true;
     });
 
@@ -160,7 +160,8 @@ function findNearestBopisStores(options) {
             distanceKm: hasGeo ? distanceKm(lat, lon, s.latitude, s.longitude) : null,
             address1: s.address1,
             address2: s.address2,
-            storeHours: s.storeHours
+            storeHours: s.storeHours,
+            storeBrand: s.custom.brand
         };
     });
 
