@@ -65,29 +65,30 @@ server.append("SubmitShipping", function (req, res, next) {
         });
         return next(); 
     }
-   
-    if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
-        res.json({
-            error: true,
-            invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
-            cartError: false,
-            fieldErrors: [],
-            serverErrors: []
-        });
-        return next();
-    }
-
-    if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
-        var addressVerifiedStatus = addressFields.verified
-            && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
-
-        // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
-        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
-
-        if (!addressResponse.valid) {
-            res.json(addressResponse);
-
+    if (!bopisFlag.purePickup) {
+        if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
+            res.json({
+                error: true,
+                invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
+                cartError: false,
+                fieldErrors: [],
+                serverErrors: []
+            });
             return next();
+        }
+
+        if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
+            var addressVerifiedStatus = addressFields.verified
+                && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+
+            // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
+            var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
+
+            if (!addressResponse.valid) {
+                res.json(addressResponse);
+
+                return next();
+            }
         }
     }
 
