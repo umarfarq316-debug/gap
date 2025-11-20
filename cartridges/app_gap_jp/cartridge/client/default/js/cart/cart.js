@@ -433,6 +433,21 @@ function updateCouponsList(data) {
     }
 }
 
+function updateBopisSelection(brand) {
+    // choose container based on brand
+    var container = (brand === 'br') ? '.has-br' : '.has-gap';
+    // Inside the correct container:
+    $(container).find('.pli-fulfillment').each(function () {
+        // Select pickup radio
+        $(this).find('input[value="pickup"]')
+               .prop('checked', true)
+               .prop('disabled', false);
+        // Unselect ship radio
+        $(this).find('input[value="ship"]')
+               .prop('checked', false);
+    });
+}
+
 //checks if cart is having mixed brand product and shows/hide multibrand store selection dropdown
 function showMultiBrandStoreSelectOption() {
     var gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
@@ -1758,6 +1773,7 @@ module.exports = function () {
         var cartProductCard = $('.card.product-info');
         var selecteStoreContainer = $(this).closest('.bopis-selectstore-container');
         var storeAddressContainer = $('#selected-store-address');
+        var brand = $(this).closest('.bopis-selectstore').data('store-brandname');
 
         var urlParams = {
             storeId: storeId,
@@ -1791,6 +1807,7 @@ module.exports = function () {
                 todaysStoreOpeningHourCart();
                 localStorage.setItem('bopisSelectedStoreId', storeId);
                 $('input[name^="cart-delivery-type-"]:checked').trigger('change');
+                updateBopisSelection(brand);
             },
             complete: function () {
                 $.spinner().stop();
