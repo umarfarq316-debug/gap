@@ -6,6 +6,8 @@
 var base = require("../product/base");
 var focusHelper = require("base/components/focus");
 var toggleElement = require("../components/toggleElement");
+var frontendUtils = require("../util/frontendUtils");
+
 /**
  * appends params to a url
  * @param {string} url - Original url
@@ -1635,59 +1637,84 @@ module.exports = function () {
 
     $(document).ready(function () {
         showMultiBrandStoreSelectOption();
-        var bopisStoreListContainer = $('#bopis-storelocation-list-container');
-        var bopisStoreListActionUrl = $('#bopis-collapse').data('action');
-
-        function fetchStoreLocations(params) {
-            var url = appendToUrl(bopisStoreListActionUrl, params);
-            $.spinner().start();
-
-            $.ajax({
-                url: url,
-                type: 'GET',
-                dataType: 'html',
-                success: function (response) {
-                    bopisStoreListContainer.empty().append(response);
-                },
-                error: function () {
-                    console.error('Failed to fetch store locations.');
-                },
-                complete: function () {
-                    $.spinner().stop();
-                }
-            });
-        }
-
-        function getStoreLocationAndFetch(params = {}) {
+        $(document).on('change','#regionSelectBopis', function () {
+            var url = $('#bopis-collapse').data('action');
+            var brand = $(this).find(':selected').val();
             if (!navigator.geolocation) {
                 $.spinner().stop();
                 return;
             }
-
-            navigator.geolocation.getCurrentPosition(function (position) {
-                var locationParams = {
-                    lat: 35.6762,
-                    long: 139.6503,
-                    ...params
-                };
-                fetchStoreLocations(locationParams);
-            });
-        }
-
-        $(document).on('change', '#regionSelectBopis', function () {
-            var brand = $(this).find(':selected').val();
             if (brand !== 'エリア') {
-                getStoreLocationAndFetch({ brand });
+                $.spinner().start();
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    var urlParams = {
+                        lat: 35.6762,
+                        long: 139.6503,
+                        brand: brand
+                    };
+                    url = appendToUrl(url, urlParams);
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        dataType: 'html',
+                        success: function (response) {
+                            $('#bopis-storelocation-list-container').empty().append(response);
+                            $('.js-bopis-selected-store-details').addClass('d-none');
+                            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+                        },
+                        error: function () {
+                            console.error('Failed to fetch store locations.');
+                        },
+                        complete: function () {
+                            $.spinner().stop();
+                        }
+                    });
+                });
             }
-            $('.js-bopis-selected-store-details').addClass('d-none');
-            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
         });
 
-        $(document).on('click', '#use-my-currnet-lolcation', function (e) {
+        $(document).on('click','#use-my-currnet-lolcation', function (e) {
             e.preventDefault();
-            getStoreLocationAndFetch();
-            $('.js-bopis-selected-store-details').addClass('d-none');
-            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+            var url = $('#bopis-collapse').data('action');
+            var selectedBopisStore = JSON.parse(frontendUtils.getCookie('bopisSelectedStoreandBrand'));
+            var urlParams;
+            $.spinner().start();
+            if (!navigator.geolocation) {
+                $.spinner().stop();
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(function (position) {
+                if(selectedBopisStore) {
+                    urlParams = {
+                        lat: 35.6762,
+                        long: 139.6503,
+                        storeId: selectedBopisStore.storeId,
+                        brand: selectedBopisStore.brand
+                    };
+                } else {
+                    urlParams = {
+                        lat: 35.6762,
+                        long: 139.6503
+                    };
+                }
+                url = appendToUrl(url, urlParams);
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    dataType: 'html',
+                    success: function (response) {
+                        $('#bopis-storelocation-list-container').empty().append(response);
+                        $('.js-bopis-selected-store-details').addClass('d-none');
+                        $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+                    },
+                    error: function () {
+                        console.error('Failed to fetch store locations.');
+                    },
+                    complete: function () {
+                        $.spinner().stop();
+                    }
+                });
+            });
         });
     });
 
@@ -1726,6 +1753,7 @@ module.exports = function () {
     $(document).on('click', '.js-bopis-select-store', function () {
         var selecteStore = $(this).closest('.bopis-selectstore');
         var storeId = selecteStore.data('store-id');
+        var storeBrand = selecteStore.data('store-brandname');
         var url = $('#bopis-storelocation-list-container').data('select-store');
         var cartProductCard = $('.card.product-info');
         var selecteStoreContainer = $(this).closest('.bopis-selectstore-container');
@@ -1733,7 +1761,7 @@ module.exports = function () {
 
         var urlParams = {
             storeId: storeId,
-            brand: 'GAP'
+            brand: storeBrand
         };
 
         url = appendToUrl(url, urlParams);
@@ -1743,6 +1771,9 @@ module.exports = function () {
             type: 'GET',
             dataType: 'html',
             success: function (response) {
+                frontendUtils.setCookie('bopisSelectedStoreandBrand',
+                    JSON.stringify(urlParams)
+                );
                 cartProductCard.find('.pli-fulfillment').removeClass('d-none');
                 $('.mobile-collapsible').attr('aria-expanded','false');
                 $('#bopis-collapse').removeClass('show');
@@ -1778,6 +1809,10 @@ module.exports = function () {
         var selectedProductCard = $(this).closest('.product-info');
         var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
         var storeId = localStorage.getItem('bopisSelectedStoreId');
+        var selectedStoreIdBrand = JSON.parse(frontendUtils.getCookie('bopisSelectedStoreandBrand'));
+        if(selectedStoreIdBrand) {
+            var selectedStoreBrand = selectedStoreIdBrand.brand;
+        }
         var urlParams = {
             pliUUID: selectedProductPli,
             type: selectedDeliveryType,
