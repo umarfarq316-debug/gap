@@ -15,7 +15,7 @@
         <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
         <input name="bluefinLibraryURL" type="hidden" value="${true}"/>
         <isif condition="${!pdict.bopisFlag.purePickup}">
-            <div class="shipping-address ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
+            <div class="shipping-address">
                 <isif condition="${pdict.customer.registeredUser}">
                     <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
                         <isinclude template="checkout/shipping/shipmentSelector" />
@@ -56,7 +56,7 @@
         <iscomment>
         BOPIS - Store info
     </iscomment>
-        <isif condition="${pdict.bopisFlag.purePickup}">
+        <isif condition="${pdict.bopisFlag.purePickup || pdict.bopisFlag.mixed}">
             <div class="shipping-store-info ">
                 <div class="store-info-header">
                     店舗受け取り
