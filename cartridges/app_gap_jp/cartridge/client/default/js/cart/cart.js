@@ -1691,7 +1691,10 @@ module.exports = function () {
         $(document).on('click','#use-my-currnet-lolcation', function (e) {
             e.preventDefault();
             var url = $('#bopis-collapse').data('action');
-            var selectedBopisStore = JSON.parse(frontendUtils.getCookie('bopisSelectedStoreandBrand'));
+            var selectedBopisStore = frontendUtils.getCookie('bopisSelectedStoreandBrand');
+            if (selectedBopisStore) {
+                var parseSelectedBopisStore = JSON.parse(selectedBopisStore);
+            }
             var urlParams;
             $.spinner().start();
             if (!navigator.geolocation) {
@@ -1703,8 +1706,8 @@ module.exports = function () {
                     urlParams = {
                         lat: 35.6762,
                         long: 139.6503,
-                        storeId: selectedBopisStore.storeId,
-                        brand: selectedBopisStore.brand
+                        storeId: parseSelectedBopisStore.storeId,
+                        brand: parseSelectedBopisStore.brand
                     };
                 } else {
                     urlParams = {
@@ -1826,9 +1829,10 @@ module.exports = function () {
         var selectedProductCard = $(this).closest('.product-info');
         var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
         var storeId = localStorage.getItem('bopisSelectedStoreId');
-        var selectedStoreIdBrand = JSON.parse(frontendUtils.getCookie('bopisSelectedStoreandBrand'));
-        if(selectedStoreIdBrand) {
-            var selectedStoreBrand = selectedStoreIdBrand.brand;
+        var selectedStoreIdBrand = frontendUtils.getCookie('bopisSelectedStoreandBrand');
+        if (selectedStoreIdBrand) {
+            var parseselectedStoreIdBrand = JSON.parse(selectedStoreIdBrand);
+            var selectedStoreBrand = parseselectedStoreIdBrand.brand;
         }
         var urlParams = {
             pliUUID: selectedProductPli,
