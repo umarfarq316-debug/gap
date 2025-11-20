@@ -233,36 +233,67 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
-
-        res.render("checkout/checkout-BOPIS", {
-            order: orderModel,
-            customer: accountModel,
-            isCRMCustomer: isCRMCustomer,
-            rewards: rewards,
-            CouponListModel: CouponListModel,
-            forms: {
-                guestCustomerForm: guestCustomerForm,
-                registeredCustomerForm: registeredCustomerForm,
-                shippingForm: shippingForm,
-                billingForm: billingForm
-            },
-            expirationYears: creditCardExpirationYears,
-            currentStage: currentStage,
-            reportingURLs: reportingURLs,
-            oAuthReentryEndpoint: 2,
-            bopisFlag: bopisFlag,
-            actionUrls: {
-                submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
-                shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
-            },
-            totals: totalsModel,
-            addressList: addressList,
-            totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
-            ACIFraudScript: ACIFraudScript,
-            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
-            stage : pageId,
-            errMsg : errMsg
-        });
+        if(bopisFlag.pureShip) {
+            res.render("checkout/checkout", {
+                order: orderModel,
+                customer: accountModel,
+                isCRMCustomer: isCRMCustomer,
+                rewards: rewards,
+                CouponListModel: CouponListModel,
+                forms: {
+                    guestCustomerForm: guestCustomerForm,
+                    registeredCustomerForm: registeredCustomerForm,
+                    shippingForm: shippingForm,
+                    billingForm: billingForm
+                },
+                expirationYears: creditCardExpirationYears,
+                currentStage: currentStage,
+                reportingURLs: reportingURLs,
+                oAuthReentryEndpoint: 2,
+                bopisFlag: bopisFlag,
+                actionUrls: {
+                    submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
+                    shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
+                },
+                totals: totalsModel,
+                addressList: addressList,
+                totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                ACIFraudScript: ACIFraudScript,
+                serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+                stage : pageId,
+                errMsg : errMsg
+            });
+        } else {
+            res.render("checkout/checkout-BOPIS", {
+                order: orderModel,
+                customer: accountModel,
+                isCRMCustomer: isCRMCustomer,
+                rewards: rewards,
+                CouponListModel: CouponListModel,
+                forms: {
+                    guestCustomerForm: guestCustomerForm,
+                    registeredCustomerForm: registeredCustomerForm,
+                    shippingForm: shippingForm,
+                    billingForm: billingForm
+                },
+                expirationYears: creditCardExpirationYears,
+                currentStage: currentStage,
+                reportingURLs: reportingURLs,
+                oAuthReentryEndpoint: 2,
+                bopisFlag: bopisFlag,
+                actionUrls: {
+                    submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
+                    shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
+                },
+                totals: totalsModel,
+                addressList: addressList,
+                totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                ACIFraudScript: ACIFraudScript,
+                serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+                stage : pageId,
+                errMsg : errMsg
+            });
+        }
 
         return next();
     }

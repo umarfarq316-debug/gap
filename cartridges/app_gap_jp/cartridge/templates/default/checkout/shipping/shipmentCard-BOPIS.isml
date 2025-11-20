@@ -14,36 +14,37 @@
         <input name="originalShipmentUUID" type="hidden" value="${shippingModel.UUID}" />
         <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
         <input name="bluefinLibraryURL" type="hidden" value="${true}"/>
+        <isif condition="${!pdict.bopisFlag.purePickup}">
+            <div class="shipping-address ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
+                <isif condition="${pdict.customer.registeredUser}">
+                    <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
+                        <isinclude template="checkout/shipping/shipmentSelector" />
+                    </fieldset>
+                </isif>
 
-        <div class="shipping-address ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
-            <isif condition="${pdict.customer.registeredUser}">
-                <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
-                    <isinclude template="checkout/shipping/shipmentSelector" />
-                </fieldset>
-            </isif>
-
-            <fieldset class="shipping-address-block">
-                <isinclude template="checkout/shipping/shippingAddress" />
-            </fieldset>
-
-            <iscomment>
-                * Due for the next phase
-                <fieldset class="shipping-method-block">
-                    <h3>${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
-
-                    <isinclude template="checkout/shipping/shippingMethod" />
+                <fieldset class="shipping-address-block">
+                    <isinclude template="checkout/shipping/shippingAddress" />
                 </fieldset>
 
+                <iscomment>
+                    * Due for the next phase
+                    <fieldset class="shipping-method-block">
+                        <h3>${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
 
-                <fieldset class="gift-message-block">
-                    <isinclude template="checkout/shipping/isGift" />
-                </fieldset>
-            </iscomment>
-        </div>
+                        <isinclude template="checkout/shipping/shippingMethod" />
+                    </fieldset>
 
-        <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
-            <isinclude template="checkout/shipping/shippingCard" />
-        </div>
+
+                    <fieldset class="gift-message-block">
+                        <isinclude template="checkout/shipping/isGift" />
+                    </fieldset>
+                </iscomment>
+            </div>
+
+            <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
+                <isinclude template="checkout/shipping/shippingCard" />
+            </div>
+        </isif>
 
         <iscomment>
             OOS
