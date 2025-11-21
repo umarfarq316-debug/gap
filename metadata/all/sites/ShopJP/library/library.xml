@@ -13346,6 +13346,15 @@ Burlington, MA 01803, USA&lt;br /&gt;&#13;
             <custom-attribute attribute-id="body" xml:lang="ja-JP">割引後の合計金額が&lt;span class=&quot;free_shipping_value_popup&quot;&gt;&#13; &lt;/span&gt;&#13;円(税込) 以下の場合、全国一律 525円 (税込) でお届けします。</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="paypay-icon-info">
+        <display-name xml:lang="x-default">PayPay Icon Info</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p data-pm-slice="1 1 [&amp;quot;bulletList&amp;quot;,null,&amp;quot;listItem&amp;quot;,null]" data-prosemirror-content-type="node" data-prosemirror-node-block="true" data-prosemirror-node-name="paragraph"&gt;PayPayでのお支払い方法については&lt;u data-prosemirror-content-type="mark" data-prosemirror-mark-name="underline"&gt;こちら&lt;/u&gt;&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
     <content content-id="password-guidelines">
         <display-name xml:lang="x-default">password-guidelines</display-name>
         <description xml:lang="x-default">Password guidelines</description>
