@@ -116,7 +116,7 @@ function getOrderHeader(order) {
         shipments.forEach(function (eachShipment) {
             var plis = eachShipment.getProductLineItems().toArray();
             plis.forEach(function (pli) {
-                var isBopis = pli.custom && pli.custom.fulfillmentType === "pickup" ? true : false;
+                isBopis = pli.custom && pli.custom.fulfillmentType === "pickup" ? true : false;
                 if (isBopis) {
                     hasBOPIS = true;
                     var storeId = pli.custom.storeId;
