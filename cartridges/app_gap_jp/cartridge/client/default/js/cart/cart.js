@@ -48,6 +48,48 @@ function toggleStoreSection(numOfItems) {
         }
     }
 
+
+function getEffectiveStock($element) {
+    // Find the PLI container
+    var puuid = $element.data("uuid");
+    var $fulfillmentRadio = $(`.pli-fulfillment[data-puuid='${puuid}'] input[name^='cart-delivery-type']:checked`);
+
+    // Check if pickup is selected
+    var isPickup = $fulfillmentRadio.val() === "pickup";
+
+    if (isPickup) {
+        var bopisStock = $element.data("item-bopis-stock-level");
+        if (bopisStock != null) {
+            return parseInt(bopisStock);
+        }
+    }
+    // Otherwise use normal online stock
+    return parseInt($element.data("item-stock-level"));
+}
+
+function addBopisStockForLineItems(bopisData) {
+    if (!bopisData || !bopisData.lineItems) return;
+
+    const storeId = bopisData.storeId;
+    const storeKey = `data-item-bopis-stock-level`;
+    const storeIdKey = `data-bopis-store-id`;
+
+    Object.keys(bopisData.lineItems).forEach(uuid => {
+        const lineItem = bopisData.lineItems[uuid];
+
+        // Desktop + mobile: minus/plus buttons and input/select
+        const minusBtns = document.querySelectorAll(`.minus-btn[data-uuid='${uuid}']`);
+        const plusBtns = document.querySelectorAll(`.plus-btn[data-uuid='${uuid}']`);
+        const qtyInputs = document.querySelectorAll(`.q-input[data-uuid='${uuid}']`);
+        const qtySelects = document.querySelectorAll(`select[data-uuid='${uuid}']`);
+
+        [...minusBtns, ...plusBtns, ...qtyInputs, ...qtySelects].forEach(el => {
+            el.setAttribute(storeKey, lineItem.availableQty);
+            el.setAttribute(storeIdKey, storeId);
+        });
+    });
+}
+
 /**
  * Checks whether the basket is valid. if invalid displays error message and disables
  * checkout button

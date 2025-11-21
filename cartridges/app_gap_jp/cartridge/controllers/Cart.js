@@ -259,6 +259,14 @@ server.append("Show", function (req, res, next) {
     viewData.brandCode = 'gap';    // or 'br' / derive from basket
     viewData.lat= "";           // e.g., from a cookie if you store it
     viewData.long= "";
+
+    if (currentBasket) {
+        var pickupInfo = invHelper.getPickupStoreInfo(currentBasket);
+        if (pickupInfo.storeId && pickupInfo.brand) {
+            var summary = invHelper.checkBasketInventory(pickupInfo.storeId, pickupInfo.brand);
+            viewData.summary = summary;
+        }
+    }
     
     if (isCRMEnabled && isCRMCustomer) {
         var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
@@ -765,6 +773,136 @@ server.append("MiniCartShow", function (req, res, next) {
     viewData.EnableWasPriceMarkdown = preferences.getValueFromBrandSpecificJson("EnableWasPriceMarkdown");
     res.setViewData(viewData);
 
+    return next();
+});
+
+/**
+ * Cart-UpdateQuantity : The Cart-UpdateQuantity endpoint handles updating the quantity of a product line item in the basket
+ * @name Base/Cart-UpdateQuantity
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - quantity - the quantity to be updated for the line item
+ * @param {querystringparameter} -  uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
+server.replace('UpdateQuantity', function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var Resource = require('dw/web/Resource');
+    var Transaction = require('dw/system/Transaction');
+    var URLUtils = require('dw/web/URLUtils');
+    var CartModel = require('*/cartridge/models/cart');
+    var collections = require('*/cartridge/scripts/util/collections');
+    var cartHelper = require('*/cartridge/scripts/cart/cartHelpers');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');   
+    var ProductInventoryMgr = require("dw/catalog/ProductInventoryMgr"); 
+    var currentBasket = BasketMgr.getCurrentBasket();
+
+    if (!currentBasket) {
+        res.setStatusCode(500);
+        res.json({
+            error: true,
+            redirectUrl: URLUtils.url('Cart-Show').toString()
+        });
+
+        return next();
+    }
+
+    var productId = req.querystring.pid;
+    var updateQuantity = parseInt(req.querystring.quantity, 10);
+    var uuid = req.querystring.uuid;
+    var productLineItems = currentBasket.productLineItems;
+    var matchingLineItem = collections.find(productLineItems, function (item) {
+        return item.productID === productId && item.UUID === uuid;
+    });
+    var availableToSell = 0;
+
+    var totalQtyRequested = 0;
+    var qtyAlreadyInCart = 0;
+    var minOrderQuantity = 0;
+    var perpetual = false;
+    var canBeUpdated = false;
+    var bundleItems;
+    var bonusDiscountLineItemCount = currentBasket.bonusDiscountLineItems.length;
+
+    if (matchingLineItem) {
+        if (matchingLineItem.product.bundle) {
+            bundleItems = matchingLineItem.bundledProductLineItems;
+            canBeUpdated = collections.every(bundleItems, function (item) {
+                var quantityToUpdate = updateQuantity *
+                    matchingLineItem.product.getBundledProductQuantity(item.product).value;
+                qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
+                    item.productID,
+                    productLineItems,
+                    item.UUID
+                );
+                totalQtyRequested = quantityToUpdate + qtyAlreadyInCart;
+                availableToSell = item.product.availabilityModel.inventoryRecord.ATS.value;
+                perpetual = item.product.availabilityModel.inventoryRecord.perpetual;
+                minOrderQuantity = item.product.minOrderQuantity.value;
+                return (totalQtyRequested <= availableToSell || perpetual) &&
+                    (quantityToUpdate >= minOrderQuantity);
+            });
+        } else {
+            if(matchingLineItem.custom.fulfillmentType =='pickup' && matchingLineItem.custom.storeId)
+            {
+                var invList = ProductInventoryMgr.getInventoryList(matchingLineItem.custom.storeId);
+                var result = invHelper.availabilityForProduct(invList, productId);
+                availableToSell = result.perpetual ? Number.MAX_SAFE_INTEGER : result.ats;
+                perpetual = result.perpetual ;
+            }
+            else{
+                availableToSell = matchingLineItem.product.availabilityModel.inventoryRecord.ATS.value;
+                perpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
+            }
+            
+            qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
+                productId,
+                productLineItems,
+                matchingLineItem.UUID
+            );
+            totalQtyRequested = updateQuantity + qtyAlreadyInCart;
+            minOrderQuantity = matchingLineItem.product.minOrderQuantity.value;
+            canBeUpdated = (totalQtyRequested <= availableToSell || perpetual) &&
+                (updateQuantity >= minOrderQuantity);
+        }
+    }
+
+    if (canBeUpdated) {
+        Transaction.wrap(function () {
+            matchingLineItem.setQuantityValue(updateQuantity);
+
+            var previousBounsDiscountLineItems = collections.map(currentBasket.bonusDiscountLineItems, function (bonusDiscountLineItem) {
+                return bonusDiscountLineItem.UUID;
+            });
+
+            basketCalculationHelpers.calculateTotals(currentBasket);
+            if (currentBasket.bonusDiscountLineItems.length > bonusDiscountLineItemCount) {
+                var prevItems = JSON.stringify(previousBounsDiscountLineItems);
+
+                collections.forEach(currentBasket.bonusDiscountLineItems, function (bonusDiscountLineItem) {
+                    if (prevItems.indexOf(bonusDiscountLineItem.UUID) < 0) {
+                        bonusDiscountLineItem.custom.bonusProductLineItemUUID = matchingLineItem.UUID; // eslint-disable-line no-param-reassign
+                        matchingLineItem.custom.bonusProductLineItemUUID = 'bonus';
+                        matchingLineItem.custom.preOrderUUID = matchingLineItem.UUID;
+                    }
+                });
+            }
+        });
+    }
+
+    if (matchingLineItem && canBeUpdated) {
+        var basketModel = new CartModel(currentBasket);
+        res.json(basketModel);
+    } else {
+        res.setStatusCode(500);
+        res.json({
+            errorMessage: Resource.msg('error.cannot.update.product.quantity', 'cart', null)
+        });
+    }
     return next();
 });
 
