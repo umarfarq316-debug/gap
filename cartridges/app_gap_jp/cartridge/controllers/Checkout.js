@@ -77,7 +77,7 @@ server.replace(
         }
 
         var validatedProducts = validationHelpers.validateProducts(currentBasket);
-        if (validatedProducts.error) {
+        if (validatedProducts.error || !validatedProducts.hasInventory) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
         }

@@ -261,6 +261,51 @@ function getBopisFlags(basket) {
     };
 }
 
+function getPickupStoreInfo(currentBasket) {
+    if (!currentBasket) {
+        return {
+            storeId: null,
+            brand: null
+        };
+    }
+
+    var flags = getBopisFlags(currentBasket);
+    var storeId = null;
+
+    // PURE PICKUP - use default shipment's fromStoreId
+    if (flags.purePickup === true) {
+        var defaultShip = currentBasket.defaultShipment;
+        if (defaultShip && defaultShip.custom && defaultShip.custom.fromStoreId) {
+            storeId = defaultShip.custom.fromStoreId;
+        }
+    }
+
+    // MIXED - use pickup shipment: getShipment("pickup")
+    if (flags.mixed === true) {
+        var pickupShipment = currentBasket.getShipment("pickup");
+        if (pickupShipment && pickupShipment.custom && pickupShipment.custom.fromStoreId) {
+            storeId = pickupShipment.custom.fromStoreId;
+        }
+    }
+
+    // If no storeId - return null
+    if (!storeId) {
+        return {
+            storeId: null,
+            brand: null
+        };
+    }
+
+    var store = StoreMgr.getStore(storeId);
+    var brand = store && store.custom && store.custom.brand ? store.custom.brand : null;
+
+    return {
+        storeId: storeId,
+        brand: brand
+    };
+}
+
+
 
 /**
  * If basket is pure pickup, stamp default shipment shippingAddress with store address.
@@ -301,5 +346,7 @@ module.exports = {
     applyBopisAvailabilityToPLIs: applyBopisAvailabilityToPLIs,
     clearSelectionIfNoPickup: clearSelectionIfNoPickup,
     getBopisFlags: getBopisFlags,
-    ensureShippingStoreAddress: ensureShippingStoreAddress
+    ensureShippingStoreAddress: ensureShippingStoreAddress,
+    availabilityForProduct: availabilityForProduct,
+    getPickupStoreInfo: getPickupStoreInfo
 };
