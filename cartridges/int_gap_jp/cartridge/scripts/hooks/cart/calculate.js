@@ -26,7 +26,8 @@ var Status = require("dw/system/Status");
  */
 base.calculateTax = function (basket) {
     if (!basket) return new Status(Status.OK);
-
+    var ShippingLineItem = require("dw/order/ShippingLineItem");
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var taxes = basketCalculationHelpers.calculateTaxes(basket);
 
     var taxesMap = {};
