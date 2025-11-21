@@ -25,71 +25,60 @@ var Status = require("dw/system/Status");
  * @param {dw.order.Basket} basket The basket containing the elements for which taxes need to be calculated
  */
 base.calculateTax = function (basket) {
-    var isbasketChanged = require("~/cartridge/scripts/helpers/basketHelper.js").hasBasketChanged(basket);
+    if (!basket) return new Status(Status.OK);
 
-    // Calculate tax only if basket changes
-    if (isbasketChanged) {
-        var ShippingLineItem = require("dw/order/ShippingLineItem");
-        var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var taxes = basketCalculationHelpers.calculateTaxes(basket);
 
-        var taxes = basketCalculationHelpers.calculateTaxes(basket);
+    var taxesMap = {};
+    taxes.taxes.forEach(function (item) {
+        taxesMap[item.uuid] = { value: item.value, amount: item.amount };
+    });
 
-        // convert taxes into hashmap for performance.
-        var taxesMap = {};
+    var lineItems = basket.getAllLineItems();
 
-        taxes.taxes.forEach(function (item) {
-            taxesMap[item.uuid] = { value: item.value, amount: item.amount };
-        });
-
-        var lineItems = basket.getAllLineItems();
-
-        var totalShippingGrossPrice = 0; // eslint-disable-line
-        var totalShippingNetPrice = 0; // eslint-disable-line
-
-        // update taxes for all line items
-        collections.forEach(lineItems, function (lineItem) {
-            var tax = taxesMap[lineItem.UUID];
-
-            if (tax) {
-                if (tax.amount) {
-                    lineItem.updateTaxAmount(tax.value);
-                    if (lineItem instanceof ShippingLineItem) {
-                        totalShippingGrossPrice += lineItem.getAdjustedGrossPrice();
-                        totalShippingNetPrice += lineItem.getAdjustedNetPrice();
-                    }
-                } else {
-                    lineItem.updateTax(tax.value);
-                }
+    collections.forEach(lineItems, function (lineItem) {
+        var tax = taxesMap[lineItem.UUID];
+        if (tax) {
+            if (tax.amount) {
+                lineItem.updateTaxAmount(tax.value);
             } else {
-                if (lineItem.taxClassID === TaxMgr.customRateTaxClassID) {
-                    // do not touch tax rate for fix rate items
-                    lineItem.updateTax(lineItem.taxRate);
-                } else {
-                    // otherwise reset taxes to null
-                    lineItem.updateTax(null);
-                }
+                lineItem.updateTax(tax.value);
             }
-        });
-
-        // besides shipment line items, we need to calculate tax for possible order-level price adjustments
-        // this includes order-level shipping price adjustments
-        if (!basket.getPriceAdjustments().empty || !basket.getShippingPriceAdjustments().empty) {
-            if (collections.first(basket.getPriceAdjustments(), function (priceAdjustment) {
-                return taxesMap[priceAdjustment.UUID] === null;
-            }) || collections.first(basket.getShippingPriceAdjustments(), function (shippingPriceAdjustment) {
-                return taxesMap[shippingPriceAdjustment.UUID] === null;
-            })) {
-                basket.updateOrderLevelPriceAdjustmentTax();
+        }
+        else {
+            // Custom rate? keep or force 0.0
+            if (lineItem.taxClassID === TaxMgr.customRateTaxClassID && lineItem.taxRate != null) {
+                lineItem.updateTax(lineItem.taxRate);
+            } else {
+                // very important!
+                lineItem.updateTax(0.0);
             }
         }
 
-        // if hook returned custom properties attach them to the order model
-        if (taxes.custom) {
-            Object.keys(taxes.custom).forEach(function (key) {
-                basket.custom[key] = taxes.custom[key];
-            });
+        if (lineItem instanceof ShippingLineItem) {
+            if (!lineItem.adjustedNetPrice.available) {
+                lineItem.updateTax(0.0);
+            }
+            if (!lineItem.adjustedGrossPrice.available) {
+                // force a 0 gross shipping price instead of leaving N/A
+                lineItem.setPriceValue(0.0);
+            }
         }
+    });
+
+    // Recalculate price adjustments tax if needed
+    if (!basket.getPriceAdjustments().empty || !basket.getShippingPriceAdjustments().empty) {
+        basket.updateOrderLevelPriceAdjustmentTax();
     }
+
+    // Copy any helper custom attributes
+    if (taxes.custom) {
+        Object.keys(taxes.custom).forEach(function (key) {
+            basket.custom[key] = taxes.custom[key];
+        });
+    }
+
+    basket.updateTotals();
 
     return new Status(Status.OK);
 };

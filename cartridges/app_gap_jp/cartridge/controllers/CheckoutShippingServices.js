@@ -99,6 +99,18 @@ server.append("SubmitShipping", function (req, res, next) {
         ? (addressFields.pickupflName.value || "").trim().split(" ").slice(1).join(" ") : "");
 
         cartHelpers.syncShipmentsForBopis(currentBasket);
+    } else if (bopisFlag.mixed) {
+        currentBasket.getShipments().toArray().forEach(function (shipment) {
+            if (shipment.shippingMethodID == "express") {
+                require('dw/system/Transaction').wrap(function () {
+                    var shippingAddress = shipment.getShippingAddress();
+                    shippingAddress.setFirstName(((addressFields.pickupflName.htmlValue || "").trim().split(" "))[0] || "");
+                    shippingAddress.setLastName(((addressFields.pickupflName.htmlValue || "").trim().split(" ").length > 1
+                        ? (addressFields.pickupflName.htmlValue || "").trim().split(" ").slice(1).join(" ") : ""));
+                });
+            }
+        });
+        cartHelpers.syncShipmentsForBopis(currentBasket);  
     }
    
     var address = viewData.address;
