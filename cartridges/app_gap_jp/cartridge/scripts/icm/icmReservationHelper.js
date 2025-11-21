@@ -114,8 +114,8 @@ function applyToOrder(order, icmResponse) {
         var data = byRef[String(pli.UUID)];
         if (!data) return;
 
-        if (data.id)        pli.custom.bopisReservationId   = String(data.id);
-        if (data.expire_at) pli.custom.bopisReserveExpireAt = String(data.expire_at);
+        // if (data.id)        pli.custom.bopisReservationId   = String(data.id);
+        // if (data.expire_at) pli.custom.bopisReserveExpireAt = String(data.expire_at);
     });
 }
 

@@ -292,6 +292,7 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
+                productLine.reservation_id = "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId) ? String(pli.custom.bopisReservationId) : null;
                 productLine.fulfillment_preference_id = defaultShipment.UUID; 
                 productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
@@ -795,6 +796,18 @@ OrderManager.prototype = {
         }
     },
 
+    getPickupInfo: function (order) {
+        var pickup_info = {
+            "first_name": order.defaultShipment.shippingAddress.firstName,
+            "last_name": order.defaultShipment.shippingAddress.lastName,
+            "phone_number": order.defaultShipment.shippingAddress.phone,
+            "store_number": order.defaultShipment.custom.fromStoreId || "",
+            "store_brand": "GAP",
+            "instructions": []
+        };
+        return pickup_info;
+    },
+
     /**
      * @method getShipmentPreference
      *
@@ -811,7 +824,7 @@ OrderManager.prototype = {
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
         var shipmentSetting = shipmentSettings[shippingMethodID] || {};
         var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
-        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
+        var minDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
         var method = shipmentSetting ? shipmentSetting.method : "";
         var type = shipmentSetting ? shipmentSetting.type : "";
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
@@ -819,11 +832,12 @@ OrderManager.prototype = {
         var currentDate = new Date();
         var maxDeliverDate = new Date(currentDate);
         var minDeliverDate = new Date(currentDate);
-        maxDeliverDate.setDate(currentDate.getDate() + 15);
-        minDeliverDate.setDate(currentDate.getDate() + 2);  
+        maxDeliverDate.setDate(currentDate.getDate() + maxDaysToDeliver);
+        minDeliverDate.setDate(currentDate.getDate() + minDaysToDeliver);
         var formattedMaxDeliverDate = maxDeliverDate.toISOString();
         var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
+        var taxes = this.getTaxesInfo();
         var addressData;
         var isBopis = invHelper.getBopisFlags(this.dwOrder);
         if (isBopis.purePickup || isBopis.mixed) {
@@ -840,11 +854,11 @@ OrderManager.prototype = {
             name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
-            taxes: this.getTaxesInfo(),
+            taxes: taxes,
             discounts:  discountPromos
         }];
 
-        var shipData = {
+        var shipFulfillment = {
             id: defaultShipment.UUID,
             type: type,
             business_day: inBusinessDays,
@@ -852,13 +866,56 @@ OrderManager.prototype = {
             min_deliver_date: formattedMinDeliverDate,
             max_days_to_deliver: maxDaysToDeliver,
             method: method,
-            min_days_to_deliver: MinDaysToDeliver,
+            min_days_to_deliver: minDaysToDeliver,
             within_cutoff: within_cutoff,
             ship_info: shipInfo,
             price_breakdown: priceBreakdown
         };
 
-        shipmentPreferencesData.push(shipData);
+        if (isBopis.pureShip) {
+            shipmentPreferencesData.push(shipFulfillment);
+        }
+
+        if (isBopis.purePickup || isBopis.mixed) {
+            var pickupData = this.getPickupInfo(this.dwOrder); 
+            var pickupFulfillment = {
+                id: defaultShipment.UUID,
+                type: "PICK_UP",
+                method: "EXPRESS",
+                max_deliver_date: formattedMaxDeliverDate,
+                min_deliver_date: formattedMinDeliverDate,
+                max_days_to_deliver: maxDaysToDeliver,
+                min_days_to_deliver: minDaysToDeliver,
+                business_day: inBusinessDays,
+                within_cutoff: within_cutoff,
+                pickup_info: pickupData,
+                ship_info: {
+                    carrier: "UPS",
+                    reason: "SHIP",
+                    addresses: addressData,
+                    instructions: []
+                },
+                price_breakdown: [{
+                    name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                    category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                    amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
+                    taxes: taxes,
+                    discounts: discountPromos
+                }]
+            };
+            // PURE BOPIS → ONLY PICKUP FULFILLMENT
+            if (isBopis.purePickup) {
+                shipmentPreferencesData.push(pickupFulfillment);
+                return shipmentPreferencesData;
+            }
+
+            // MIXED → SHIP + PICKUP
+            if (isBopis.mixed) {
+                shipmentPreferencesData.push(shipFulfillment);
+                shipmentPreferencesData.push(pickupFulfillment);
+                return shipmentPreferencesData;
+            }
+        }
         return shipmentPreferencesData;
     },
 

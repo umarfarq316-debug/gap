@@ -363,10 +363,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             }
             // we will look reserve part later in terms of containing
 
-            // Transaction.wrap(function () {
-            //     ICMReservationHelper.applyToOrder(order, icmRes.response);
-            //     order.custom.icmReserved = true;
-            // });
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(order, icmRes.response);
+                // order.custom.icmReserved = true;
+            });
         }
     }
 

@@ -5175,6 +5175,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="bopisReservationId">
+                <display-name xml:lang="x-default">bopisReservationId</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="fromStoreId">
                 <display-name xml:lang="x-default">From Store ID</display-name>
                 <description xml:lang="x-default">Links the store to the product line item for grouping shipments in the checkout process.</description>
