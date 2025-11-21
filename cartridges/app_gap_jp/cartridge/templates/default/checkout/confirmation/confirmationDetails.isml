@@ -3,7 +3,7 @@
         <div class="col-12 onlybopis">
             <div class="card">
                 <div class="card-body p-2">
-                    <isinclude template="checkout/orderProductSummary" />
+                    <isinclude template="checkout/orderProductSummaryBopisConfirmation" />
                     <div class="order-status">
                         <div class="row">
                             <div class="col-6 text-left">
