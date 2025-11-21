@@ -1,4 +1,16 @@
 <isset name="miniCart" value="${false}" scope="page" />
+<isset name="shippingCount" value="${0}" scope="page" />
+<isset name="pickupCount" value="${0}" scope="page" />
+<isloop items="${pdict.order.shipping}" var="shippingModel">
+    <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+        <isif condition="${!empty(lineItem.bopis) && lineItem.bopis.fulfillmentType == 'pickup'}">
+            <isset name="pickupCount" value="${pickupCount + 1}" scope="page" />
+        <iselse>
+            <isset name="shippingCount" value="${shippingCount + 1}" scope="page" />
+        </isif>
+
+    </isloop>
+</isloop>
 <div class="card order-product-summary">
     <div class="card-body">
         <div class="row leading-lines d-none">
@@ -16,7 +28,7 @@
             <iscomment>  DEELIVERY prods list </iscomment>
             <isif condition="${pdict.bopisFlag.mixed || pdict.bopisFlag.pureShip}">
                 <span class="delivery-type-header">
-                    <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, pdict.order.items.items.length)}" />
+                    <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, shippingCount)}" />
                 </span>
                 <isloop items="${pdict.order.shipping}" var="shippingModel">
                     <div class="shipment-block delivery-type-block">
@@ -42,7 +54,7 @@
         <iscomment>  In store prods list </iscomment>
         <isif condition="${pdict.bopisFlag.mixed || pdict.bopisFlag.purePickup}">
             <span class="delivery-type-header pickup">
-                <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pdict.order.items.items.length)}" />
+                <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pickupCount)}" />
             </span>
             <iscomment>  PLEASE ADD PICK UP IN STORE PRO'S BELOW  FROM BACKEND</iscomment>
             <div class="pickup-in-store-block">
@@ -52,14 +64,16 @@
                 </div>
                 <isloop items="${pdict.order.shipping}" var="shippingModel">
                     <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
-                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
-                            <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
-                                <div class="card-body">
-                                    <isinclude template="checkout/productCard/bonusProductCard" />
+                        <isif condition="${!empty(lineItem.bopis) && lineItem.bopis.fulfillmentType === "pickup"}">
+                            <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                    <div class="card-body">
+                                        <isinclude template="checkout/productCard/bonusProductCard" />
+                                    </div>
                                 </div>
-                            </div>
-                        <iselse>
-                            <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            <iselse>
+                                <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            </isif>
                         </isif>
                     </isloop>
                 </isloop>

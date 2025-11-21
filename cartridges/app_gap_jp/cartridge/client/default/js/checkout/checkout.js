@@ -383,19 +383,7 @@ var address = require("../components/address");
                                     var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
                                             data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
                                         "</span>";
-                                    $
-                                    (".product-summary-block").prepend(deliveryTypeHeader);
-                                } 
-                                
-                                if (data.bopisFlag.mixed || data.bopisFlag.purePickup) {
-                                    var pickupTypeHeader = "<span class=\"delivery-type-header pickup\">"+
-                                            data.resources.headingOrderSummaryPickup.replace("{0}", data.order.items.items.length) +
-                                        "</span>";
-                                    if ($(".delivery-type-header").length) {
-                                        $(".delivery-type-header").after(pickupTypeHeader);
-                                    } else {
-                                        $(".product-summary-block").prepend(pickupTypeHeader);
-                                    }
+                                    $(".product-summary-block").prepend(deliveryTypeHeader);
                                 }
 
                                 // clear any coupon error message
@@ -568,19 +556,7 @@ var address = require("../components/address");
                                         var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
                                                 data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
                                             "</span>";
-                                        $
-                                        (".product-summary-block").prepend(deliveryTypeHeader);
-                                    } 
-                                    
-                                    if (data.bopisFlag.mixed || data.bopisFlag.purePickup) {
-                                        var pickupTypeHeader = "<span class=\"delivery-type-header pickup\">"+
-                                                data.resources.headingOrderSummaryPickup.replace("{0}", data.order.items.items.length) +
-                                            "</span>";
-                                        if ($(".delivery-type-header").length) {
-                                            $(".delivery-type-header").after(pickupTypeHeader);
-                                        } else {
-                                            $(".product-summary-block").prepend(pickupTypeHeader);
-                                        }
+                                        $(".product-summary-block").prepend(deliveryTypeHeader);
                                     }
 
                                     scrollAnimate();
