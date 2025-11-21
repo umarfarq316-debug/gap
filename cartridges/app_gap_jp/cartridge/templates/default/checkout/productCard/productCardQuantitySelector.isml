@@ -78,7 +78,12 @@
         </div>
     </isif>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div> 
-        <isif condition="${maxQuantity > stock}"> 
+    <isif condition="${lineItem.bopis.fulfillmentType == 'pickup'}">
+        <isvar name="availableQty" value="${bopisAvailableQty}" />
+    <iselse/>
+        <isvar name="availableQty" value="${stock}" />
+    </isif>
+        <isif condition="${maxQuantity > availableQty}"> 
             <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
         </isif>
     </div>
