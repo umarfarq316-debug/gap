@@ -80,7 +80,7 @@ function getOrderNewAPILines(orderLines, order) {
         lineItemObj.line_total = lineItem.getAdjustedGrossPrice().getDecimalValue().round(2).toString();
         lineItemObj.net_price = lineItem.getAdjustedNetPrice().getDecimalValue().round(2).toString();
         lineItemObj.ordered_quantity = lineItem.getQuantityValue();
-        lineItemObj.pickup_type = pickupType;
+        lineItemObj.pickup_type = lineItem.custom.fulfillmentType && lineItem.custom.fulfillmentType == "pickup" ? "BOPIS" : pickupType;
         lineItemObj.ship_node = "";
 
         orderLines.push(lineItemObj);
