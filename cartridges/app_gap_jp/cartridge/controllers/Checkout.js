@@ -264,6 +264,8 @@ server.replace(
                 errMsg : errMsg
             });
         } else {
+            var StoreMgr = require("dw/catalog/StoreMgr");
+            var storeDetails = StoreMgr.getStore(String(currentBasket.custom.bopisSelectedStoreId));
             res.render("checkout/checkout-BOPIS", {
                 order: orderModel,
                 customer: accountModel,
@@ -291,7 +293,8 @@ server.replace(
                 ACIFraudScript: ACIFraudScript,
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
-                errMsg : errMsg
+                errMsg : errMsg,
+                storeDetails: storeDetails
             });
         }
 
