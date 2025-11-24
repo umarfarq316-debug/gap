@@ -446,7 +446,13 @@ server.append("Confirm", function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var Money = require("dw/value/Money");
+    var StoreMgr = require("dw/catalog/StoreMgr");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
+    var isStoreLineItem = false;
+    var isShipLineItem = false;
+    var pickupCount = 0;
+    var shippingCount = 0;
+    var store;
 
     var viewData = res.getViewData();
     var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
@@ -455,6 +461,27 @@ server.append("Confirm", function (req, res, next) {
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
     viewData.fmOrderData = JSON.stringify(COHelpers.getFMOrderData(viewData.order));
+    for (var i = 0; i < viewData.order.shipping.length; i++) {
+        var shippingLineItemData = viewData.order.shipping[i];
+        for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+            var lineItem = shippingLineItemData.productLineItems.items[j];
+            if (lineItem.bopis.fulfillmentType === "pickup") {
+                isStoreLineItem = true;
+                pickupCount = pickupCount + 1;
+                store = StoreMgr.getStore(lineItem.bopis.storeId);
+            } else {
+                isShipLineItem = true;
+                shippingCount = shippingCount + 1;
+            }
+        }
+    }
+    viewData.isStoreLineItem = isStoreLineItem;
+    viewData.isShipLineItem = isShipLineItem;
+    viewData.hasMixedCart = isStoreLineItem && isShipLineItem;
+    viewData.pickupCount = pickupCount;
+    viewData.shippingCount = shippingCount;
+    viewData.store = !empty(store) ? store : null;
+
     res.setViewData(viewData);
 
     next();
