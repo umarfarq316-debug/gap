@@ -72,12 +72,12 @@
                                 </div>
                             </div>
                         </div>
-
-                        <div class="bopis-selected-store-details js-bopis-selected-store-details d-none">
+                        <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}
+ ">
                             <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <div id="selected-store-name"></div>
+                                        <div id="selected-store-name"> ${pdict.summary.storeInfo.name}</div>
                                     </div>
                                     <div class="right-header">店舗詳細</div>
                                 </div>
@@ -86,11 +86,22 @@
                             </div>
                             <div class="selected-store-details">
                                 <div id="selected-store-distance"></div>
-                                <div id="selected-store-inventory-info" class="my-2"></div>
+                                <div id="selected-store-inventory-info" class="my-2">
+                                    <div class="bopis-inv-summary">
+                                        <span class="d-flex">
+                                        <span class="d-inline-flex align-self-center success-box-round ">
+                                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
+                                        </span>
+                                    </div>
+                                </div>
                                 <div id="selected-store-address" class="d-none">
-                                    <span id="store-address-1"></span>
-                                    <span id="store-address-2"></span>
-                                    <span id="store-city"></span>
+                                    <span id="store-address-1">${pdict.summary.storeInfo.address1}</span>
+                                    <span id="store-address-2">${pdict.summary.storeInfo.address2}</span>
+                                    <span id="store-city">${pdict.summary.storeInfo.city}</span>
                                     <div id="store-open-hours-details" class="store-open-hours-details">
                                         <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
                                             <div class="d-flex justify-content-between">
@@ -100,7 +111,9 @@
                                                 <div class="right-header" id="current-day-opening-time"></div>
                                             </div>
                                         </a>
-                                        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material"></div>
+                                        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                                             <isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/>
+                                        </div>
                                     </div>
                                     <div id="today-hours"></div>
                                 </div>

@@ -154,6 +154,7 @@ function checkBasketInventory(storeId, brand) {
             name: store.name || "",
             address1: store.address1 || "",
             address2: store.address2 || "",
+            city: store.city || "",
             storeHours: store.storeHours || "",
             storeBrand: store.custom && store.custom.brand ? store.custom.brand : ""
         };
@@ -164,6 +165,7 @@ function checkBasketInventory(storeId, brand) {
             name: "",
             address1: "",
             address2: "",
+            city: "",
             storeHours: "",
             storeBrand: ""
         };
