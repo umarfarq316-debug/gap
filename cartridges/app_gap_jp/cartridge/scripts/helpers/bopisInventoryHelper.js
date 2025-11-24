@@ -116,7 +116,6 @@ function checkBasketInventory(storeId, brand) {
     if (!basket) {
         return { ok: false, error: "empty_basket" };
     }
-
     var allPLIs = basket.getAllProductLineItems().toArray();
     var selectedBrand = lower(brand || "");
     var candidates = [];
@@ -147,7 +146,28 @@ function checkBasketInventory(storeId, brand) {
             message: "no_bopis_candidates"
         };
     }
+    var storeInfo = null;
 
+    if (store) {
+        storeInfo = {
+            id: store.ID || null,
+            name: store.name || "",
+            address1: store.address1 || "",
+            address2: store.address2 || "",
+            storeHours: store.storeHours || "",
+            storeBrand: store.custom && store.custom.brand ? store.custom.brand : ""
+        };
+    } else {
+        // Fallback values if store object is missing
+        storeInfo = {
+            id: storeId || null,
+            name: "",
+            address1: "",
+            address2: "",
+            storeHours: "",
+            storeBrand: ""
+        };
+    }
     var lineItems = {};
     var inStockCount = 0;
     var productLineItemsModel = new ProductLineItemsModel(basket.productLineItems, 'basket');
@@ -176,6 +196,7 @@ function checkBasketInventory(storeId, brand) {
     return {
         ok: true,
         storeId: storeId,
+        storeInfo: storeInfo,
         brand: selectedBrand,
         totalSkus: candidates.length,
         inStockCount: inStockCount,
