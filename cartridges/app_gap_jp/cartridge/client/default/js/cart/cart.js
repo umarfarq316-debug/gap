@@ -1864,6 +1864,7 @@ module.exports = function () {
             },
             complete: function () {
                 $.spinner().stop();
+                location.reload();
             }
         });
     });
