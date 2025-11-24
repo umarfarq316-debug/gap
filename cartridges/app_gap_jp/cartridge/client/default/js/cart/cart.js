@@ -1390,7 +1390,8 @@ module.exports = function () {
     $(document).on("input", "input[name='quantity']", function () {
         var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var errorMessageTwo = $(this).parents(".new-quantity").find(".no-quantity-message");
-        var stock = $(this).data("item-stock-level");  
+        // var stock = $(this).data("item-stock-level");  
+        var stock = getEffectiveStock($(this));
         var quantity = parseInt($(this).val());
         var maxValue = parseInt($(this).data("max-quantity"));
         var minValue = parseInt($(this).data("min-quantity"));
@@ -1440,7 +1441,8 @@ module.exports = function () {
 
     $(document).on("change", ".minus-btn, .plus-btn, input[name='quantity']", function () {
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
-        var stock = $(this).data("item-stock-level");
+       // var stock = $(this).data("item-stock-level");
+       var stock = getEffectiveStock($(this));
         var maxValue = parseInt($(this).data("max-quantity"));
         
         var preSelectQty = $(this).data("pre-select-qty");
@@ -1574,7 +1576,8 @@ module.exports = function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
         var minValue = parseInt($(this).data("min-quantity"));
-        var stock = $(this).data("item-stock-level");  
+        // var stock = $(this).data("item-stock-level");  
+        var stock = getEffectiveStock($(this));
         var maxValue = parseInt($(this).data("max-quantity"));
         var errorMessageTwo = $(this).parents(".new-quantity").find(".no-quantity-message");
         
@@ -1617,7 +1620,8 @@ module.exports = function () {
     $(document).on("click", ".plus-btn", function () {
         var errorMessage = $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
-        var stock = $(this).data("item-stock-level");  
+       // var stock = $(this).data("item-stock-level");  
+       var stock = getEffectiveStock($(this));
         var maxValue = parseInt($(this).data("max-quantity"));
 
         if (quantity < stock) {
@@ -1717,7 +1721,7 @@ module.exports = function () {
                         success: function (response) {
                             $('#bopis-storelocation-list-container').empty().append(response);
                             $('.js-bopis-selected-store-details').addClass('d-none');
-                            $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+                          //  $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                         },
                         error: function () {
                             console.error('Failed to fetch store locations.');
@@ -1765,7 +1769,7 @@ module.exports = function () {
                     success: function (response) {
                         $('#bopis-storelocation-list-container').empty().append(response);
                         $('.js-bopis-selected-store-details').addClass('d-none');
-                        $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
+                       // $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                     },
                     error: function () {
                         console.error('Failed to fetch store locations.');
