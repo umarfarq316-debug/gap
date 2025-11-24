@@ -64,10 +64,21 @@ server.get("Initiate", function (req, res, next) {
     var tokenResponse = payPayService.initiateToken(order);
 
     if (tokenResponse) {
-        res.json({
-            success: true,
-            redirectUrl: tokenResponse.redirect_checkout_url
-        });
+        if (tokenResponse.redirect_checkout_url) {
+            res.json({
+                success: true,
+                redirectUrl: tokenResponse.redirect_checkout_url
+            });
+        } else {
+            Transaction.wrap(function () {
+                OrderMgr.failOrder(order, true);
+            });
+
+            res.json({
+                error: true,
+                redirectUrl: URLUtils.url("Cart-Show").toString(),
+            });
+        }
     } else {
         res.json({
             success: false,
