@@ -196,6 +196,9 @@
                                     </span>
                                     <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                                 </span>
+                        <div class="icon-hover-info">
+                            <iscontentasset aid="paypay-icon-info" />
+                        </div>
                     </div>
                     <div class="alert alert-danger service-error-message d-none" role="alert">
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />

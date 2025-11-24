@@ -176,8 +176,10 @@ var address = require("../components/address");
                             window.location.href = data.redirectUrl;
                         }
                     },
-                    error: function () {
-                        console.error("Failed to update selected payment method");
+                    error: function (data) {
+                        if (data.error) {
+                            window.location.href = data.redirectUrl;
+                        }
                     },
                     complete: function () {
                         $.spinner().stop();
