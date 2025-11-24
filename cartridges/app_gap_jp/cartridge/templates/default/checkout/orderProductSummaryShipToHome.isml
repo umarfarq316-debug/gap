@@ -14,7 +14,7 @@
                 <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
             </h4>
             <div class="new-card-header">
-                お届けの商品（<span class="prod-count"> 1 </span> 点）
+                <span class="prod-count">${Resource.msgf('heading.order.confirmation.shipping', 'checkout', null, pdict.shippingCount)}</span>
             </div>
             <isif condition="${!pdict.isComingFromOrderTrack}">
                 <isinclude template="checkout/shipping/shippingSummary" />

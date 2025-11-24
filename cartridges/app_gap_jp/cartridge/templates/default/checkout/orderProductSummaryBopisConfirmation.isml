@@ -14,24 +14,24 @@
                 <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
             </h4>
             <div class="new-card-header">
-                店舗受け取り（<span class="prod-count"> 3 </span> 点）
+                <span class="prod-count">${Resource.msgf('heading.order.confirmation.pickup', 'checkout', null, pdict.pickupCount)}</span>
             </div>
             <div class="store-info-wrap"> 
                 <div class="store-address">
-                    <div class="store-name" > Gapストア 新宿フラッグス店 </div>
+                    <div class="store-name" >${pdict.store.name}</div>
                 </div>
                 <div class="store-address-wrap  ">
-                    <div class="store-address-label" > 住所 </div>
+                    <div class="store-address-label" >${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
                     <div class="store-address-details">
-                        <p>〒160-0022</p>
-                        <p>東京都 新宿区 新宿3-37-1 新宿フラッグス1F/B1F</p>
+                        <p>${pdict.store.postalCode}</p>
+                        <p>${pdict.store.address1}</p>
                     </div>
                 </div>
                 <div class="store-business-hours  ">
-                    <div class="store-business-hours-label" > 営業時間  </div>
+                    <div class="store-business-hours-label" >${Resource.msg('heading.store.hours.label', 'checkout', null)}</div>
                     <div class="store-timmings-details">
-                        <span>本日の営業時間:</span>
-                        <span>日 10:00-21:00</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                        <span>${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</span>
+                        <span>${pdict.store.storeHours}</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
                     </div>
                 </div>
                 <div class="notification-bar d-flex align-items-center">
