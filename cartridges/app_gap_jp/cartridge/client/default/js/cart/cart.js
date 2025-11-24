@@ -48,23 +48,27 @@ function toggleStoreSection(numOfItems) {
         }
     }
 
-
+/*
+* Returns the effective available stock for a product, using max(BOPIS, delivery)
+*/
 function getEffectiveStock($element) {
-    // Find the PLI container
-    var puuid = $element.data("uuid");
-    var $fulfillmentRadio = $(`.pli-fulfillment[data-puuid='${puuid}'] input[name^='cart-delivery-type']:checked`);
+    var bopisStock = parseInt($element.data("item-bopis-stock-level"));
+    var deliveryStock = parseInt($element.data("item-stock-level"));
 
-    // Check if pickup is selected
-    var isPickup = $fulfillmentRadio.val() === "pickup";
+    var hasBopis = !isNaN(bopisStock);
+    var hasDelivery = !isNaN(deliveryStock);
 
-    if (isPickup) {
-        var bopisStock = $element.data("item-bopis-stock-level");
-        if (bopisStock != null) {
-            return parseInt(bopisStock);
-        }
+    if (hasBopis && hasDelivery) {
+        return Math.max(bopisStock, deliveryStock);
     }
-    // Otherwise use normal online stock
-    return parseInt($element.data("item-stock-level"));
+    if (hasBopis) {
+        return bopisStock;
+    }
+    if (hasDelivery) {
+        return deliveryStock;
+    }
+
+    return 0;
 }
 
 function addBopisStockForLineItems(bopisData) {

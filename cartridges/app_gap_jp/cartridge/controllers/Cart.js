@@ -847,17 +847,26 @@ server.replace('UpdateQuantity', function (req, res, next) {
                     (quantityToUpdate >= minOrderQuantity);
             });
         } else {
-            if(matchingLineItem.custom.fulfillmentType =='pickup' && matchingLineItem.custom.storeId)
-            {
-                var invList = ProductInventoryMgr.getInventoryList(matchingLineItem.custom.storeId);
-                var result = invHelper.availabilityForProduct(invList, productId);
-                availableToSell = result.perpetual ? Number.MAX_SAFE_INTEGER : result.ats;
-                perpetual = result.perpetual ;
+            var storeATS = null;
+            var shippingATS = null;
+            var isStorePerpetual = false;
+            var isShippingPerpetual = false;
+            // To get Delivery ATS 
+            shippingATS = matchingLineItem.product.availabilityModel.inventoryRecord.ATS.value;
+            isShippingPerpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
+            var storeId = req.querystring.storeId || '';
+            if (storeId) {
+                var invList = ProductInventoryMgr.getInventoryList(storeId);
+                if (invList) {
+                    var result = invHelper.availabilityForProduct(invList, productId);
+                    storeATS = result.ats;
+                    isStorePerpetual = result.perpetual;
+                }
             }
-            else{
-                availableToSell = matchingLineItem.product.availabilityModel.inventoryRecord.ATS.value;
-                perpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
-            }
+            var storeVal = isStorePerpetual ? Number.MAX_SAFE_INTEGER : (storeATS !== null ? storeATS : 0);
+            var shippingVal = isShippingPerpetual ? Number.MAX_SAFE_INTEGER : (shippingATS !== null ? shippingATS : 0);
+            availableToSell = Math.max(storeVal, shippingVal);
+            perpetual = isStorePerpetual || isShippingPerpetual;
             
             qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
                 productId,

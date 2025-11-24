@@ -287,6 +287,15 @@ function getPickupStoreInfo(currentBasket) {
             storeId = pickupShipment.custom.fromStoreId;
         }
     }
+    if (!storeId) {
+        var shipments = currentBasket.getShipments();
+        for each(var ship in shipments) {
+            if (ship.custom && ship.custom.fromStoreId) {
+                storeId = ship.custom.fromStoreId;
+                break;
+            }
+        }
+    }
 
     // If no storeId - return null
     if (!storeId) {

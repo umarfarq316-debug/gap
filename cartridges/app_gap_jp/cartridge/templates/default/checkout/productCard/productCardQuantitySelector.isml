@@ -4,7 +4,7 @@
         var uuid = lineItem.UUID;
         var summaryItem = pdict.summary.lineItems[uuid]; // summary for this line item
         var storeId = !empty(pdict.summary.storeId) ? pdict.summary.storeId : null;
-      var bopisAvailableQty = summaryItem && summaryItem.availableQty != null ? summaryItem.availableQty: 0;
+        var bopisAvailableQty = (summaryItem && summaryItem.availableQty === "perpetual") ? 999 : (summaryItem && summaryItem.availableQty != null ? summaryItem.availableQty : 0);
     </isscript>
     <isset name="preferencemaxOrderQty" value="${ 10}" scope="page" />
     <isset name="maxQuantity" value="${(!empty(lineItem.minicart_MaximumLimit) && preferences.getValue("enablePurchaseLimit")) ? lineItem.minicart_MaximumLimit : lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
