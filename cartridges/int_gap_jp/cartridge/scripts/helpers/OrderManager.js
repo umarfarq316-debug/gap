@@ -292,7 +292,6 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
-                productLine.reservation_id = "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId) ? String(pli.custom.bopisReservationId) : null;
                 productLine.fulfillment_preference_id = defaultShipment.UUID; 
                 productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
@@ -330,6 +329,7 @@ OrderManager.prototype = {
                     }],
                     discounts: proratedLineCharge.lineCharges
                 };
+                productLine.reservation_id = "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId) ? String(pli.custom.bopisReservationId) : null;
                 productLines.push(productLine);
                 line_number++;
             }
@@ -802,7 +802,7 @@ OrderManager.prototype = {
             "last_name": order.defaultShipment.shippingAddress.lastName,
             "phone_number": order.defaultShipment.shippingAddress.phone,
             "store_number": order.defaultShipment.custom.fromStoreId || "",
-            "store_brand": "GAP",
+            "store_brand": order.custom.brandCode,
             "instructions": []
         };
         return pickup_info;
