@@ -39,7 +39,7 @@ function toggleStoreSection(numOfItems) {
         var $errorText = $('.errorqty-text');
         if ($bopisSections.length && $errorText.length) {
             if (numOfItems <= maxBopisQty) {
-                $bopisSections.removeClass('d-none');
+                // $bopisSections.removeClass('d-none');
                 $errorText.addClass('d-none');
             } else {
                 $bopisSections.addClass('d-none');
@@ -1724,7 +1724,7 @@ module.exports = function () {
                         dataType: 'html',
                         success: function (response) {
                             $('#bopis-storelocation-list-container').empty().append(response);
-                            $('.js-bopis-selected-store-details').addClass('d-none');
+                            //$('.js-bopis-selected-store-details').addClass('d-none');
                           //  $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                         },
                         error: function () {
@@ -1772,7 +1772,7 @@ module.exports = function () {
                     dataType: 'html',
                     success: function (response) {
                         $('#bopis-storelocation-list-container').empty().append(response);
-                        $('.js-bopis-selected-store-details').addClass('d-none');
+                        //$('.js-bopis-selected-store-details').addClass('d-none');
                        // $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                     },
                     error: function () {
@@ -1843,10 +1843,12 @@ module.exports = function () {
                 frontendUtils.setCookie('bopisSelectedStoreandBrand',
                     JSON.stringify(urlParams)
                 );
+                localStorage.setItem('bopisSelectedStoreId', storeId);
+                location.reload();
                 cartProductCard.find('.pli-fulfillment').removeClass('d-none');
                 $('.mobile-collapsible').attr('aria-expanded','false');
                 $('#bopis-collapse').removeClass('show');
-                $('.js-bopis-selected-store-details').removeClass('d-none');
+                //$('.js-bopis-selected-store-details').removeClass('d-none');
                 $('#selected-store-name').html(selecteStoreContainer.find('.storetxt .storetextone').html());
                 $('#selected-store-distance').html(selecteStoreContainer.find('.storetxt .storetexttwo').html());
                 $('#selected-store-inventory-info').html(selecteStoreContainer.find('.js-inventory-available-message').html());
@@ -1858,13 +1860,11 @@ module.exports = function () {
                 $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
                 $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
                 todaysStoreOpeningHourCart();
-                localStorage.setItem('bopisSelectedStoreId', storeId);
                 $('input[name^="cart-delivery-type-"]:checked').trigger('change');
                 updateBopisSelection(brand);
             },
             complete: function () {
                 $.spinner().stop();
-                location.reload();
             }
         });
     });
