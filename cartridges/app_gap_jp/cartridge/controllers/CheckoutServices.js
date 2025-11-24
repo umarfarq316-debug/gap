@@ -35,6 +35,7 @@ server.replace(
         var Resource = require("dw/web/Resource");
         var Transaction = require("dw/system/Transaction");
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var AccountModel = require("*/cartridge/models/account");
         var Locale = require("dw/util/Locale");
 
         var viewData = {};
@@ -72,14 +73,17 @@ server.replace(
                 currentBasket,
                 { usingMultiShipping: usingMultiShipping, countryCode: currentLocale.country, containerView: "basket" }
             );
+            var accountModel = new AccountModel(req.currentCustomer);
 
             res.json({
                 renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
                 paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
                 paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
                 order: basketModel,
+                customer: accountModel,
                 error: false
             });
+            return next();
         }
 
         if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
