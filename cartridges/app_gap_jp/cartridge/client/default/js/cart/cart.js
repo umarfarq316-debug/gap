@@ -39,10 +39,8 @@ function toggleStoreSection(numOfItems) {
         var $errorText = $('.errorqty-text');
         if ($bopisSections.length && $errorText.length) {
             if (numOfItems <= maxBopisQty) {
-                // $bopisSections.removeClass('d-none');
                 $errorText.addClass('d-none');
             } else {
-                $bopisSections.addClass('d-none');
                 $errorText.removeClass('d-none');
             }
         }
@@ -1724,8 +1722,6 @@ module.exports = function () {
                         dataType: 'html',
                         success: function (response) {
                             $('#bopis-storelocation-list-container').empty().append(response);
-                            //$('.js-bopis-selected-store-details').addClass('d-none');
-                          //  $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                         },
                         error: function () {
                             console.error('Failed to fetch store locations.');
@@ -1772,8 +1768,6 @@ module.exports = function () {
                     dataType: 'html',
                     success: function (response) {
                         $('#bopis-storelocation-list-container').empty().append(response);
-                        //$('.js-bopis-selected-store-details').addClass('d-none');
-                       // $('.card.product-info').find('.pli-fulfillment').addClass('d-none');
                     },
                     error: function () {
                         console.error('Failed to fetch store locations.');
@@ -1848,7 +1842,6 @@ module.exports = function () {
                 cartProductCard.find('.pli-fulfillment').removeClass('d-none');
                 $('.mobile-collapsible').attr('aria-expanded','false');
                 $('#bopis-collapse').removeClass('show');
-                //$('.js-bopis-selected-store-details').removeClass('d-none');
                 $('#selected-store-name').html(selecteStoreContainer.find('.storetxt .storetextone').html());
                 $('#selected-store-distance').html(selecteStoreContainer.find('.storetxt .storetexttwo').html());
                 $('#selected-store-inventory-info').html(selecteStoreContainer.find('.js-inventory-available-message').html());
