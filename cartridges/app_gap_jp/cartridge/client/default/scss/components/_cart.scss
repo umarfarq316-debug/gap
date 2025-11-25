@@ -2349,3 +2349,12 @@
         }
     }
 }
+header.gap ~ #maincontent {
+    .cart-page .totals .card .cart-summary-header, .promos-coupons.shadow-sm, .rewards-section.shadow-sm, .cart-page .totals .membership-banner {
+        box-shadow: none !important;
+    }
+}
+
+.promos-coupons .promo-heading {
+    font-size: 19px !important;
+}
