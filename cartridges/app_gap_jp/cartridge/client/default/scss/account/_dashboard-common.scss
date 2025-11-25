@@ -337,6 +337,19 @@
     }
 }
 
+.account-customer-name-kana {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    padding: rem-calc(16 0 8 0);
+    font-weight: 700;
+    color: var(--Text-Black-100, #2B2B2B);
+
+    @include media-breakpoint-up(md) {
+        font-size: rem-calc(19);
+        padding: rem-calc(16 0);
+    }
+}
+
 .card-summary {
     background-color: $white;
     box-shadow: 0 2px 10px $bright-gray;
