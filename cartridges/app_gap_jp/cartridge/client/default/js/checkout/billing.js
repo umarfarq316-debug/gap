@@ -165,8 +165,50 @@ function clearBillingAddressFormValues() {
  */
 function updateBillingAddressSummary(order) {
     // update billing address summary
-    addressHelpers.methods.populateAddressSummary(".billing .address-summary",
-        order.billing.billingAddress.address);
+    if ($(".billing .address-summary").length > 0) {
+        addressHelpers.methods.populateAddressSummary(".billing .address-summary",
+            order.billing.billingAddress.address);
+    } else {
+        if (order.billing.payment.selectedPaymentInstruments.length > 0) {
+            for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
+                var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
+                if (paymentInstrument.paymentMethod === "CREDIT_CARD") {
+                    var addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
+                        "<span class=\"summary-section-label billing-addr-label card-info-title d-block pb-1\">" + order.resources.billingAddressHeader + "</span>" +
+                        "<div class =\"address-summary\">" +
+                            "<div>" +
+                                "<span class=\"lastName\">" +
+                                    order.billing.billingAddress.address.lastName +
+                                " </span>" +
+                                "<span class=\"firstName\">"+
+                                    order.billing.billingAddress.address.firstName +
+                                "</span>" +
+                                "<span class=\"postalCode postal-code d-block\">"+
+                                    order.billing.billingAddress.address.postalCode +
+                                "</span>" +
+                                "<span class=\"stateCode state-code\">"+
+                                    order.billing.billingAddress.address.stateCode +
+                                "</span>" +
+                                "<span class=\"city\">"+
+                                    order.billing.billingAddress.address.city +
+                                "</span>" +
+                                "<span class=\"address1\">"+
+                                    order.billing.billingAddress.address.address1 +
+                                "</span>" +
+                                "<span class=\"address2\">"+
+                                    order.billing.billingAddress.address.address2 +
+                                "</span>" +
+                            "</div>" +
+                        "</div>" +
+                    "</div>" +
+                    "<div class=\"billing-phone\">" +
+                        order.billing.billingAddress.address.phone + 
+                    "</div>";
+                    $(".card-summary .js-billing-summary").append(addressSummary);
+                }
+            }
+        }
+    }
 
     // update billing parts of order summary
     $(".order-summary-email").text(order.orderEmail);
@@ -203,14 +245,19 @@ function updatePaymentInformation(order) {
 
     if (order.billing.payment && order.billing.payment.selectedPaymentInstruments
         && order.billing.payment.selectedPaymentInstruments.length > 0) {
-        htmlToAppend += "<div class='credit-card-number'><span class ='d-inline-block card-type " +order.billing.payment.selectedPaymentInstruments[0].type.toLowerCase()
+        for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
+            var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
+            if (paymentInstrument && paymentInstrument.type) {
+                htmlToAppend += "<div class='credit-card-number'><span class ='d-inline-block card-type " +paymentInstrument.type.toLowerCase()
             + "'" + "></span><span id='cardNumber'>" + order.resources.lastFour + " "
-            + order.billing.payment.selectedPaymentInstruments[0].lastFour
+            + paymentInstrument.lastFour
             + "</span></div><div class='credit-card-expiration-date'><span>"
             + order.resources.cardEnding + " "
-            + order.billing.payment.selectedPaymentInstruments[0].expirationMonth
-            + "/" + order.billing.payment.selectedPaymentInstruments[0].expirationYear
+            + paymentInstrument.expirationMonth
+            + "/" + paymentInstrument.expirationYear
             + "</span></div>";
+            }
+        }
     }
 
     $paymentSummary.empty().append(htmlToAppend);

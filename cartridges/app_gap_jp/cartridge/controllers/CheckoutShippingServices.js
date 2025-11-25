@@ -10,6 +10,8 @@ server.extend(module.superModule);
 
 var Resource = require('dw/web/Resource');
 var Logger = require("dw/system/Logger");
+var BasketMgr = require("dw/order/BasketMgr");
+var Transaction = require("dw/system/Transaction");
 
 /**
  * CheckoutShippingServices-SubmitShipping : The CheckoutShippingServices-SubmitShipping endpoint submits the shopper's shipping addresse(s) and shipping method(s) and saves them to the basket
@@ -44,6 +46,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var currentBasket = BasketMgr.getCurrentBasket();
     var bopisFlag = invHelper.getBopisFlags(currentBasket);
+    var collections = require("*/cartridge/scripts/util/collections");
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -132,7 +135,37 @@ server.append("SubmitShipping", function (req, res, next) {
 
     this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var OrderModel = require("*/cartridge/models/order");
+        var Locale = require("dw/util/Locale");
 
+        var currentBasket = BasketMgr.getCurrentBasket();
+        if (currentBasket) {
+            if (!empty(currentBasket.paymentInstrument)) {
+                Transaction.wrap(function () {
+                    var paymentInstruments = currentBasket.getPaymentInstruments();
+                    collections.forEach(paymentInstruments, function (item) {
+                        currentBasket.removePaymentInstrument(item);
+                    });
+                });
+            }        
+        }
+        var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
+        if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
+            req.session.privacyCache.set("usingMultiShipping", false);
+            usingMultiShipping = false;
+        }
+
+        var currentLocale = Locale.getLocale(req.locale.id);
+        var basketModel = new OrderModel(
+            currentBasket,
+            {
+                usingMultiShipping: usingMultiShipping,
+                shippable: true,
+                countryCode: currentLocale.country,
+                containerView: "basket"
+            }
+        );
+        
         var _viewData = _res.getViewData();
         var accountModel = _viewData.customer;
 
@@ -143,6 +176,7 @@ server.append("SubmitShipping", function (req, res, next) {
 
         _viewData.renderedPaymentInstruments = renderedStoredPaymentInstrument;
         _viewData.customer = accountModel;
+        _viewData.order = basketModel;
 
         _res.setViewData(_viewData);
     });

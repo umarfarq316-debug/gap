@@ -498,7 +498,7 @@ OrderManager.prototype = {
             if (applePayPaymentInst.length > 0) {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : (this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).length > 0 ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray(): this.dwOrder.getPaymentInstruments().toArray());
             }
     
             for (var currentPaymentInstrument of ccPaymentInstruments) {
@@ -514,6 +514,8 @@ OrderManager.prototype = {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
+                    } else if (paymentGatewayResponse.auth_response.authorizations.wallet) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.wallet;
                     }
 
                     paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
