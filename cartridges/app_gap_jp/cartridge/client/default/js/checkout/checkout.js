@@ -145,12 +145,11 @@ var address = require("../components/address");
                 const firstName = $selected.data("first-name") || "";
                 const lastName  = $selected.data("last-name") || "";
 
-                // Combine (trim removes extra spaces if any is empty)
-                const fullName = `${lastName} ${firstName} `.trim();
-
                 // Clear and apply
-                $("#shipping-fname-lname").val("");  
-                $("#shipping-fname-lname").val(fullName);
+                $("#shipping-fname").val("");  
+                $("#shipping-fname").val(firstName);
+                $("#shipping-lname").val("");
+                $("#shipping-lname").val(lastName);
             }
 
             // Run on page load

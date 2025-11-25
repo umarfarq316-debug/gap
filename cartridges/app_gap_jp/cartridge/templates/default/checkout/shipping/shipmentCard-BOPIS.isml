@@ -66,13 +66,28 @@
                         <input
                             type="text"
                             class="form-control"
-                            id="shipping-fname-lname"
+                            id="shipping-fname"
                             data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                             aria-describedby="form-store-name-error"
                             placeholder="姓名"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
                         <label class="form-control-label" for="registration-form-fname">
-                            ${Resource.msg('label.input.pickupflName.profile','forms',null)}
+                            ${Resource.msg('label.input.pickupfName.profile','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-store-name-error"></div>
+                    </div>
+
+                    <div class="form-group col-12 col-md-6 mt-2 ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="shipping-lname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            aria-describedby="form-store-lname-error"
+                            placeholder="姓名"
+                            <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
+                        <label class="form-control-label" for="registration-form-fname">
+                            ${Resource.msg('label.input.pickuplName.profile','forms',null)}
                         </label>
                         <div class="invalid-feedback" id="form-store-name-error"></div>
                     </div>
