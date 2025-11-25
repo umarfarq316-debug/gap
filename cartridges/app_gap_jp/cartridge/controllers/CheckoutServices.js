@@ -52,7 +52,7 @@ server.replace(
 
         var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
         
-        if (!empty(selectedPaymentMethod)) {
+        if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments();
                 collections.forEach(paymentInstruments, function (item) {
@@ -81,15 +81,8 @@ server.replace(
                 paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
                 order: basketModel,
                 customer: accountModel,
+                paymentMethod: selectedPaymentMethod,
                 error: false
-            });
-            return next();
-        }
-
-        if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
-            res.json({
-                error: false,
-                paymentMethod: selectedPaymentMethod
             });
             return next();
         } else {
