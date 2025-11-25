@@ -80,4 +80,126 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     return distance.toFixed(2);
 }
 
-module.exports = base;
+
+function toArray(dwCollection) {
+    if (!dwCollection) return [];
+    try {
+        if (typeof dwCollection.toArray === "function") return dwCollection.toArray();
+        if (typeof dwCollection.iterator === "function") {
+            var it = dwCollection.iterator();
+            var arr = [];
+            while (it.hasNext && it.hasNext()) arr.push(it.next());
+            return arr;
+        }
+    } catch (e) { /* ignore */ }
+    return [];
+}
+
+function distanceKm(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    function toRad(d){ return (d * Math.PI) / 180; }
+    var dLat = toRad(lat2 - lat1);
+    var dLon = toRad(lon2 - lon1);
+    var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+    return Number((R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2));
+}
+
+function lower(v){ return (v && String(v).toLowerCase()) || ""; }
+
+/**
+ * @param {Object} options
+ * @param {String=} options.brand        // 'gap' | 'br' (optional)
+ * @param {Number=} options.lat          // fallback Tokyo if not provided
+ * @param {Number=} options.long         // fallback Tokyo if not provided
+ * @param {Number=} options.radius       // km (default 10)
+ * @param {Number=} options.limit        // default 3
+ * @returns {Array<{id:string,name:string,city:string,distanceKm:number|null}>}
+ */
+function findNearestBopisStores(options) {
+    var StoreMgr = require("dw/catalog/StoreMgr");
+
+    var brandCode = options && options.brand ? String(options.brand).toLowerCase() : "";
+    var lat = (options && typeof options.lat === "number") ? options.lat : 35.6762;
+    var lon = (options && typeof options.long === "number") ? options.long : 139.6503;
+    var radius = (options && typeof options.radius === "number") ? options.radius : 10;
+    var limit = (options && typeof options.limit === "number") ? options.limit : 3;
+
+    var distanceUnit = "km";
+    var searchResult = null;
+    try {
+        searchResult = StoreMgr.searchStoresByCoordinates(lat, lon, distanceUnit, radius);
+    } catch (e) {
+        searchResult = null;
+    }
+
+    var stores = (searchResult && typeof searchResult.keySet === "function")
+        ? toArray(searchResult.keySet())
+        : [];
+
+    var filtered = stores.filter(function (s) {
+        if (!s || !s.custom) return false;
+        // Only BOPIS-enabled stores
+        if (s.custom && empty(s.custom.isBopisEnabled) && s.custom.isBopisEnabled !== true) return false;
+
+        // Optional brand filter — uncomment if you store brand on store.custom.brand
+        if (brandCode) {
+            var sb = s.custom.brand ? lower(s.custom.brand) : "";
+            if (sb && sb !== brandCode) return false;
+        }
+        return true;
+    });
+
+    var minimal = filtered.map(function (s) {
+        var hasGeo = typeof s.latitude === "number" && typeof s.longitude === "number";
+        return {
+            id: s.ID,
+            name: s.name,
+            city: s.city,
+            distanceKm: hasGeo ? distanceKm(lat, lon, s.latitude, s.longitude) : null,
+            address1: s.address1,
+            address2: s.address2,
+            storeHours: s.storeHours,
+            storeBrand: s.custom.brand
+        };
+    });
+
+    minimal.sort(function (a, b) {
+        if (a.distanceKm == null && b.distanceKm == null) return a.name.localeCompare(b.name);
+        if (a.distanceKm == null) return 1;
+        if (b.distanceKm == null) return -1;
+        if (a.distanceKm === b.distanceKm) return a.name.localeCompare(b.name);
+        return a.distanceKm - b.distanceKm;
+    });
+
+    return limit > 0 ? minimal.slice(0, limit) : minimal;
+}
+
+/** Build a standard SFCC address object (values only) from a BM store */
+function buildFromStore(storeId) {
+    if (!storeId) return null;
+
+    var StoreMgr = require("dw/catalog/StoreMgr");
+    var s = StoreMgr.getStore(String(storeId));
+    
+    if (!s) return null;
+
+    return {
+        firstName:  s.name || 'Store',
+        lastName:   '',
+        address1:   s.address1 || '',
+        address2:   s.address2 || '',
+        city:       s.city || '',
+        stateCode:  s.stateCode || '',
+        postalCode: s.postalCode || '',
+        countryCode: s.countryCode || 'JP',
+        phone:      s.phone || ''
+    };
+}
+
+module.exports = {
+    findNearestBopisStores: findNearestBopisStores,
+    buildFromStore: buildFromStore,
+    base: base
+};

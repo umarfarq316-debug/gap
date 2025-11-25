@@ -136,6 +136,32 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
+
+            function updateNameFromSelect() {
+                const $select = $("#shipmentSelector-default");
+                const $selected = $select.find("option:selected");
+
+                // Get values from data attributes
+                const firstName = $selected.data("first-name") || "";
+                const lastName  = $selected.data("last-name") || "";
+
+                // Combine (trim removes extra spaces if any is empty)
+                const fullName = `${lastName} ${firstName} `.trim();
+
+                // Clear and apply
+                $("#shipping-fname-lname").val("");  
+                $("#shipping-fname-lname").val(fullName);
+            }
+
+            // Run on page load
+            $(document).ready(function () {
+                updateNameFromSelect();
+            });
+
+            // Run on change
+            $("#shipmentSelector-default").on("change", function () {
+                updateNameFromSelect();
+            });
         });
 
 
@@ -352,6 +378,14 @@ var address = require("../components/address");
                                         errorMessage: data.customer.paymentCardListError
                                     });
                                 }
+
+                                if (data.bopisFlag.mixed || data.bopisFlag.pureShip) {
+                                    var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
+                                            data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
+                                        "</span>";
+                                    $(".product-summary-block").prepend(deliveryTypeHeader);
+                                }
+
                                 // clear any coupon error message
                                 if ($(".coupon-expire-error-message").length) {
                                     $(".coupon-expire-error-message").hide();
@@ -516,6 +550,13 @@ var address = require("../components/address");
                                         && data.customer.customerPaymentInstruments.length
                                     ) {
                                         $(".cancel-new-payment").removeClass("checkout-hidden");
+                                    }
+
+                                    if (data.bopisFlag.mixed || data.bopisFlag.pureShip) {
+                                        var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
+                                                data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
+                                            "</span>";
+                                        $(".product-summary-block").prepend(deliveryTypeHeader);
                                     }
 
                                     scrollAnimate();
@@ -750,12 +791,12 @@ var address = require("../components/address");
                     if ($(this).hasClass("expanded") && !isPromoTextEvent) {
                         $arrows.addClass("down-arrow").removeClass("up-arrow expanded");
                         $(".summary").hide();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
+                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "14.6rem").removeClass("expanded");
                         checkoutContainerLeft.show();
                     } else {
                         $arrows.removeClass("down-arrow").addClass("up-arrow expanded");
                         $(".summary").show();
-                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "15rem").removeClass("expanded");
+                        $(".order-review:visible").length ? $(".summary").css("padding-top", "0").addClass("expanded") : $(".summary").css("padding-top", "14.6rem").removeClass("expanded");
                         checkoutContainerLeft.hide();
 
                         // focus the promotion/coupon form if the target element is promotion text

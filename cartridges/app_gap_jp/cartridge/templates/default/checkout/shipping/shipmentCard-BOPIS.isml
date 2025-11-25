@@ -1,0 +1,120 @@
+
+<div class="card-body shipping-content">
+    <form class="shipping-form" autocomplete="on" novalidate
+        action="${shipmentLoopState
+            ? URLUtils.url('CheckoutAddressServices-AddNewAddress')
+            : URLUtils.url('CheckoutShippingServices-SubmitShipping')}"
+        data-address-mode="${shippingModel.matchingAddressId ? 'edit' : 'new'}"
+        <isprint value=${pdict.forms.shippingForm.attributes} encoding="off"/>
+    >
+        <isif condition="${lineItem}">
+            <input name="productLineItemUUID" type="hidden" value="${lineItem.UUID}" />
+        </isif>
+
+        <input name="originalShipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="bluefinLibraryURL" type="hidden" value="${true}"/>
+        <isif condition="${!pdict.bopisFlag.purePickup}">
+            <div class="shipping-address">
+                <isif condition="${pdict.customer.registeredUser}">
+                    <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
+                        <isinclude template="checkout/shipping/shipmentSelector" />
+                    </fieldset>
+                </isif>
+
+                <fieldset class="shipping-address-block">
+                    <isinclude template="checkout/shipping/shippingAddress" />
+                </fieldset>
+
+                <iscomment>
+                    * Due for the next phase
+                    <fieldset class="shipping-method-block">
+                        <h3>${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
+
+                        <isinclude template="checkout/shipping/shippingMethod" />
+                    </fieldset>
+
+
+                    <fieldset class="gift-message-block">
+                        <isinclude template="checkout/shipping/isGift" />
+                    </fieldset>
+                </iscomment>
+            </div>
+
+            <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
+                <isinclude template="checkout/shipping/shippingCard" />
+            </div>
+        </isif>
+
+        <iscomment>
+            OOS
+            <isinclude template="checkout/shipping/multiShippingButtons" />
+        </iscomment>
+
+        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+        <iscomment>
+        BOPIS - Store info
+    </iscomment>
+        <isif condition="${pdict.bopisFlag.purePickup || pdict.bopisFlag.mixed}">
+            <div class="shipping-store-info ">
+                <div class="store-info-header">
+                    <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />
+                </div>
+                <div class="store-info-wrap ">
+                    <div class="form-group col-12 col-md-6 ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="shipping-fname-lname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            aria-describedby="form-store-name-error"
+                            placeholder="姓名"
+                            <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
+                        <label class="form-control-label" for="registration-form-fname">
+                            ${Resource.msg('label.input.pickupflName.profile','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-store-name-error"></div>
+                    </div>
+
+                    <div class="notification-bar d-flex align-items-center">
+                        <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
+                        <span class="notification-text">
+                            <isprint value="${Resource.msg("store.pickup.message","storeLocator",null)}" encoding="on" />
+                        </span>
+                    </div>
+                    <div class="store-address  ">
+                        <div class="store-name" >${pdict.storeDetails.name}</div>
+                        <div class="change-store-link">
+                            <a href="${URLUtils.url('Cart-Show')}" class="change-store">
+                                <isprint value="${Resource.msg('store.change','storeLocator',null)}" encoding="on" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="store-address-wrap  ">
+                        <div class="store-address-label" >
+                            <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
+                        </div>
+                        <div class="store-address-details">
+                            <p>${pdict.storeDetails.postalCode}</p>
+                            <p>${pdict.storeDetails.stateCode}</p>
+                            <p>${pdict.storeDetails.city}</p>
+                            <p>${pdict.storeDetails.address1}</p>
+                            <p>${pdict.storeDetails.address2}</p>
+                        </div>
+                    </div>
+                    <div class="store-business-hours  ">
+                        <div class="store-business-hours-label" >
+                            <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
+                        </div>
+                        <div class="store-timmings-details">
+                            <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
+                            <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
+                            <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+    </form>
+</div>

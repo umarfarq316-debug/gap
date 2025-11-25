@@ -31,6 +31,94 @@
             <div class="container cart cart-page" data-promo-callout-length="${pdict.promoCalloutLength}">
                 <div class="grid-rows">
                     <div class="cart-wrapper justify-content-md-left">
+                        <div class="errorqty-text d-none">
+                            <div class="d-flex">
+                                <img src="${URLUtils.staticURL('/images/_Notification Icons.png')}" style="    margin-right: 16px; margin-top: 4px;     height: fit-content;"/>
+                                <p class="mb-0">${Resource.msg("bopis.cart.twentyerror", "cart", null)}</p>
+                            </div>
+                        </div>
+                        <div class="bopisTabCartTop">
+                            <div id="content" class="tabs-br" role="tablist">
+                                <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                                    <div class="card-header" role="tab" id="heading-material">
+                                        <h5 class="mb-0">
+                                            <a data-bs-toggle="collapse" href="#bopis-collapse" aria-expanded="false" aria-controls="bopis-collapse" class="text-left bopisTabCart tablinks mobile-collapsible">
+                                                <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" style="    margin-right: 16px; margin-top: -3px;"/>
+                                                ${Resource.msg("bopis.cart.header", "cart", null)}
+                                            </a>
+                                        </h5>
+                                    </div>
+                                    <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
+                                        <div id="bopis-brand-select-container">
+                                            ${Resource.msg("bopis.label.select.brand", "cart", null)}
+                                            <div id="bopis-brand-select" class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
+                                                <select id="regionSelectBopis"
+                                                    name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
+                                                    class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1">
+                                                    <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
+                                                    <option>GAP</option>
+                                                    <option>BR</option>
+                                                </select>
+                                                <label class="form-control-label form-con-store storebopislabel" for="storeInventory">
+                                                    ${Resource.msg("bopis.label.target.store", "cart", null)}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div id="bopis-geolocation" class="bopis-geolocation mb-1">
+                                            <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation" href="">${Resource.msg("bopis.label.use.current.location", "cart", null)}</a>
+                                        </div>
+                                        <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container" data-check-inventory="${URLUtils.url('Stores-CheckBopisInventory')}" data-select-store="${URLUtils.url('Stores-SelectBopisStore')}"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}
+ ">
+                            <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <div id="selected-store-name"> ${pdict.summary.storeInfo.name}</div>
+                                    </div>
+                                    <div class="right-header">店舗詳細</div>
+                                </div>
+                            </a>
+                            <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
+                            </div>
+                            <div class="selected-store-details">
+                                <div id="selected-store-distance"></div>
+                                <div id="selected-store-inventory-info" class="my-2">
+                                    <div class="bopis-inv-summary">
+                                        <span class="d-flex">
+                                        <span class="d-inline-flex align-self-center success-box-round ">
+                                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                        <span>${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="selected-store-address" class="d-none">
+                                    <span id="store-address-1">${pdict.summary.storeInfo.address1}</span>
+                                    <span id="store-address-2">${pdict.summary.storeInfo.address2}</span>
+                                    <span id="store-city">${pdict.summary.storeInfo.city}</span>
+                                    <div id="store-open-hours-details" class="store-open-hours-details">
+                                        <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <div id="selected-store-name">営業時間 </div>
+                                                </div>
+                                                <div class="right-header" id="current-day-opening-time"></div>
+                                            </div>
+                                        </a>
+                                        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                                             <isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/>
+                                        </div>
+                                    </div>
+                                    <div id="today-hours"></div>
+                                </div>
+                            </div>
+                        </div>
                         <!---product cards--->
                         <div class="products-card-wrapper">
                             <div class="card-product-info-wrapper">
@@ -39,6 +127,13 @@
                             <isinclude template="cart/cartApproachingDiscount" />
                         </div>
                     </div>
+                    <isset name="brandCode" value="${pdict.brandCode}" scope="page" />
+                    <isset name="lat" value="${pdict.lat}" scope="page" />
+                    <isset name="long" value="${pdict.long}" scope="page" />
+
+                    <iscomment> <div class="col-5 store-locator-container-right">
+                        <isinclude template="storeLocator/bopisStoreLocatorNoDecorator" />
+                    </div> </iscomment>
 
                     <!---totals, and checkout actions--->
                     <div class="totals">
@@ -63,6 +158,8 @@
                         <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>
                     <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+                    <isset name="bopisMaxQty" value="${preferences.getValue('mxbopisqty') != null ? preferences.getValue('mxbopisqty') : 20}" scope="page" />
+                    <input type="hidden" id="bopisMaxQty" value="${bopisMaxQty}" />
                     <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
                     <div class="cart-recommended-section">
                         <!---recently wiewed section--->
@@ -139,6 +236,8 @@
 
             <isinclude template="cart/cartRemoveCouponModal"/>
         </isif>
+        <isset name="selectedBrand" value="${'gap'}" scope="page" />
 
+        <iscomment> <isinclude url="${URLUtils.url('Stores-CheckBopisInventory', 'storeId', '3616', 'brand', 'gap')}" /> </iscomment>
     </div>
 </isdecorate>

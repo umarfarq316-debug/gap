@@ -1,0 +1,23 @@
+<isif condition="${!pdict || !pdict.api.ok || (pdict.api && pdict.api.inStockCount == 0)}">
+    <div class="js-bopis-inventory-error bopis-inv-error">
+      <span class="d-flex">
+        <span class="d-inline-flex align-self-center success-box-round invalid-box-round">
+          <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8" fill="none">
+            <path d="M0.510315 0.000223042C0.374352 0.000282311 0.244077 0.0546344 0.148412 0.151189C0.0527517 0.247744 -0.000412413 0.378552 0.000772586 0.514463C0.0018987 0.650433 0.0573157 0.780245 0.15464 0.875141L3.27812 3.9988L0.15464 7.12215C0.0566693 7.21728 0.000954614 7.34774 1.38977e-05 7.4843C-0.000993685 7.62087 0.052823 7.75215 0.149372 7.84871C0.245922 7.94527 0.377208 7.99909 0.513763 7.99808C0.650319 7.99713 0.780775 7.94142 0.875894 7.84345L3.99907 4.71979L7.12255 7.84345C7.2175 7.94225 7.34819 7.99867 7.48522 7.99998C7.62224 8.00128 7.754 7.94746 7.85085 7.85049C7.9477 7.75358 8.00145 7.6217 7.99997 7.48473C7.99855 7.34769 7.94201 7.21699 7.84308 7.12215L4.71991 3.9988L7.84308 0.875144C7.94177 0.779065 7.99736 0.647129 7.99724 0.509428C7.99712 0.37168 7.94129 0.239852 7.84243 0.143954C7.74363 0.0480521 7.61021 -0.00381163 7.47253 0.000218498C7.34024 0.00424894 7.21478 0.0596099 7.12256 0.154565L3.99907 3.27792L0.875895 0.154565C0.77988 0.055818 0.647999 0.000157804 0.510321 0.000218498L0.510315 0.000223042Z" fill="white"/>
+          </svg>
+        </span>
+        <isprint value="${pdict && pdict.api.error ? pdict.api.error : Resource.msg('bopis.label.stock.unavailability.message', 'cart', null)}" />
+      </span>
+    </div>
+<iselse/>
+    <div class="bopis-inv-summary">
+        <span class="d-flex">
+          <span class="d-inline-flex align-self-center success-box-round ">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.api.totalSkus, pdict.api.inStockCount)}</span>
+        </span>
+    </div>
+</isif>

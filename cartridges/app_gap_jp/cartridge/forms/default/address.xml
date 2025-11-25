@@ -16,6 +16,9 @@
     <field formid="city" label="label.input.city" type="string" mandatory="true" binding="city"
            max-length="30" missing-error="address.city.missing" range-error="error.message.30orless"/>
 
+    <field formid="pickupflName" label="label.input.pickupflName.profile" type="string" mandatory="true" binding="pickupflName"
+           max-length="30" missing-error="address.firstname.missing" range-error="error.message.30orless"/>
+           
     <!--  postal code -->
     <field formid="postalCode" label="label.input.zipcode" type="string" mandatory="true" min-length="8" max-length="8"
            regexp="(^([0-9]){3}-([0-9]){4}$)"

@@ -1,5 +1,5 @@
 .checkout-page {
-    background: $light-bg;
+    background: $white;
 
     @include media-breakpoint-down(lg) {
         min-height: 100vh;
@@ -168,7 +168,7 @@
     }
 
     .email-card {
-        padding: rem-calc(24 0 32 48);
+        padding: rem-calc(24 48 32 48);
     }
 
     .summary-section-label,

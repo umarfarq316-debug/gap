@@ -60,7 +60,7 @@
             padding: 1.6rem 0 !important;
 
             @include media-breakpoint-up(lg) {
-                padding: 2.4rem 0 !important;
+                padding: 16px 0 !important;
             }
         }
     }
@@ -212,6 +212,7 @@
 
         .item-image {
             max-width: 35%;
+            margin-right: 8px;
 
             @include media-breakpoint-up(lg) {
                 max-width: 8rem;
@@ -243,7 +244,7 @@
             .line-item-pricing-info,
             .line-item-total-text {
                 display: inline-block;
-                width: 33%;
+                margin-right: 8px;
             }
 
             .promo-text {
@@ -439,3 +440,142 @@
     font-size: 16px;
     line-height: 30px;
 }
+
+.confirm-details.card-summary.col-12 .card-body.p-2 {
+    padding: 32px 48px !important;
+}
+
+
+.order-confirmation-page {
+    .product-line-item .line-item-total-price-amount {
+        position: absolute;
+        right: 0;
+    }
+    .order-product-summary .product-summary-block .item-image .product-image {
+        height: 106px !important;
+    }
+    .product-line-item {
+        box-shadow: none;
+    }
+    .product-line-item.has-gap, .product-line-item.has-br {
+        padding-bottom: 0;
+        padding-top: 0;
+    }
+    .order-status {
+        padding-bottom: 0 !important;
+        display: none;
+    }
+    .product-line-item.has-gap ~ .order-status, .product-line-item.has-br ~ .order-status {
+        display: block !important;
+        box-shadow: none !important;
+    }
+    .order-history-card-body {
+        padding-bottom: 32px !important;
+    }
+    .order-history-card-body .card-header {
+        padding-bottom: 16px;
+    }
+    .order-total-summary .total-value {
+        font-size: 16px !important;
+    }
+    .product-summary-block .title {
+        box-shadow: none;
+    }
+    .order-total-summary .grand-total {
+        font-size: 19px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.57px;
+    }
+    .onlybopis, .onlyshipttohome, .order-history-card-body {
+        border: 1px solid #E6E9EF;
+        border-radius: 4px;
+    }
+    .card {
+        box-shadow: none;
+    }
+    .new-card-header {
+        color: #404040;
+        font-size: 19px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 32px;
+        -webkit-box-shadow: 0 -1px 0 0 #E6E9EF inset;
+        box-shadow: 0 -1px 0 0 #E6E9EF inset;
+        padding-bottom: 16px;
+    }
+    .card-section.card-items-shipping {
+        margin-top: 10px;
+    }
+}
+.store-info-wrap {
+    color: #2b2b2b;
+    padding-top: 16px;
+    .store-address {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+    .change-store-link {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0.28px;
+        text-decoration-line: underline;
+        color: #2b2b2b;
+    }
+    .store-address-wrap, .store-business-hours {
+        display: flex;
+        width: 100%;
+        gap: 4px;
+    }
+    .store-address-wrap {
+        margin-bottom: 8px;
+    }
+    .store-address-label, .store-business-hours-label {
+        width: 80px;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px;
+    }
+    .store-address-details {
+        p{
+            margin-bottom: 0;
+        }
+    }
+    .store-name {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+    }
+    .store-address-details, .store-timmings-details {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+    }
+    .store-timmings-details {
+        .down-arrow {
+            margin-left: 8px;
+            transform: rotate(180deg);
+            position: relative;
+            top: 3px;
+            cursor: pointer;
+            height: 16px;
+        }
+    }
+}
+.notification-bar.d-flex.align-items-center {
+    background: #FFFBE3;
+    padding: 8px;
+    gap: 8px;
+    margin: 16px 0;
+}
+/*
+.order-confirmation-page .confirm-details .onlygap .has-br, .order-confirmation-page .confirm-details .onlybr .has-gap {
+    display: none !important;
+} */

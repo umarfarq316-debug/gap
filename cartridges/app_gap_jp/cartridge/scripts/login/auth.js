@@ -170,7 +170,7 @@ module.exports = {
                     body: {
                         code: this.getOAuthAnonymousCode(),
                         grant_type: ApiConstants.OAUTH_TOKEN_GRANT_TYPE,
-                        redirect_uri: URLUtils.https("Login-OAuthAnonyReentry").toString()
+                        redirect_uri: request.httpPath ? URLUtils.https("Login-OAuthAnonyReentry").toString() : preferences.getValue("OAuthAnony_redirecturi"),
                     }
                 });
                 if (responseObj && responseObj.response) {
@@ -212,7 +212,7 @@ module.exports = {
         var UrlsHelper = require("*/cartridge/scripts/helpers/url.js");
         var queryParams = {
             client_id: preferences.getValue("gapApigeeAnonymousApiKey"),
-            redirect_uri: URLUtils.https("Login-OAuthAnonyReentry").toString(),
+            redirect_uri: request.httpPath ? URLUtils.https("Login-OAuthAnonyReentry").toString() : preferences.getValue("OAuthAnony_redirecturi"),
             response_type: "code",
             scope: "openid profile",
             response_mode: "form_post"

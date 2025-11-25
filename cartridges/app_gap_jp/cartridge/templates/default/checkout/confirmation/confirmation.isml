@@ -112,7 +112,7 @@
                         </isif>
                     </div>
                     <div class="col right">
-                        <div class="col-12 d-none d-lg-block">
+                        <div class="col-12 d-none">
                             <div class="card">
                                 <div class="card-body p-2">
                                     <isinclude template="checkout/orderProductSummary" />
