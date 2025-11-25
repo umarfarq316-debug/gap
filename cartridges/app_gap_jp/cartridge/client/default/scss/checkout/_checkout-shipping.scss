@@ -58,6 +58,26 @@
         border-bottom: solid rem-calc(1) $athens-gray;
     }
 
+    .bopis-summary-container {
+        .delivery-type-header,
+        .delivery-type-block {
+            display: none;
+        }
+    }
+
+    .non-bopis-summary-container {
+        .delivery-type-header,
+        .pickup-in-store-block {
+            display: none;
+        }
+
+    }
+
+    .order-review-pricing-breakup {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
+    }
+
     .summary-header {
         &.collapsed {
             .section-title {
@@ -123,6 +143,10 @@
             margin-top: 0;
         }
     }
+}
+
+.data-checkout-stage .bopis-summary-container .order-product-summary .product-summary-block .shipment-block.delivery-type-block {
+    display: none !important;
 }
 
 .checkout-page,
