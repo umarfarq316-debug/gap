@@ -103,11 +103,11 @@
                         <isif condition="${pdict.bopisFlag.mixed||pdict.bopisFlag.purePickup}">
                             <div class="BOPIS-store-info-summary">
                                 <div class="store-info-header-summary">
-                                    店舗受け取り先
+                                    ${Resource.msg("heading.store.info.label","checkout",null)}
                                 </div>
                                 <div class="store-info-wrap-summary ">
                                     <div class="store-name-summary">
-                                        Gapストア 新宿フラッグス店
+                                        ${pdict.storeDetails.name}
                                     </div>
                                 </div>
                             </div>

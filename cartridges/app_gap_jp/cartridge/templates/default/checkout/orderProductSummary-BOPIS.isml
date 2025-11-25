@@ -60,7 +60,7 @@
             <div class="pickup-in-store-block">
                 <div class="store-info">
                     <span class="store-img"> <img  alt="store icon" src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}"/></span>
-                    <span class="store-name"> Gap Outlet 三井アウトレットパーク　ジャズドリーム長島</span>
+                    <span class="store-name">${pdict.storeDetails.name}</span>
                 </div>
                 <isloop items="${pdict.order.shipping}" var="shippingModel">
                     <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
