@@ -97,9 +97,14 @@ server.append("SubmitShipping", function (req, res, next) {
 
     var viewData = res.getViewData();
     if (bopisFlag.purePickup) {
-        viewData.address.firstName = ((addressFields.pickupflName.value || "").trim().split(" "))[0] || "";
-        viewData.address.lastName = ((addressFields.pickupflName.value || "").trim().split(" ").length > 1
-        ? (addressFields.pickupflName.value || "").trim().split(" ").slice(1).join(" ") : "");
+        if (viewData.address) {
+            viewData.address.firstName = addressFields.pickupflName.value || "";
+            viewData.address.lastName = addressFields.pickuplName.value || "";
+        } else {
+            viewData.address = {};
+            viewData.address.firstName = addressFields.pickupflName.value || "";
+            viewData.address.lastName = addressFields.pickuplName.value || "";
+        }
 
         cartHelpers.syncShipmentsForBopis(currentBasket);
     } else if (bopisFlag.mixed) {
@@ -107,9 +112,8 @@ server.append("SubmitShipping", function (req, res, next) {
             if (shipment.shippingMethodID == "express") {
                 require('dw/system/Transaction').wrap(function () {
                     var shippingAddress = shipment.getShippingAddress();
-                    shippingAddress.setFirstName(((addressFields.pickupflName.htmlValue || "").trim().split(" "))[0] || "");
-                    shippingAddress.setLastName(((addressFields.pickupflName.htmlValue || "").trim().split(" ").length > 1
-                        ? (addressFields.pickupflName.htmlValue || "").trim().split(" ").slice(1).join(" ") : ""));
+                    shippingAddress.setFirstName(addressFields.pickupflName.htmlValue || "");
+                    shippingAddress.setLastName(addressFields.pickuplName.htmlValue || "");
                 });
             }
         });

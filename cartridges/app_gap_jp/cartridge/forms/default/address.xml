@@ -18,6 +18,9 @@
 
     <field formid="pickupflName" label="label.input.pickupflName.profile" type="string" mandatory="true" binding="pickupflName"
            max-length="30" missing-error="address.firstname.missing" range-error="error.message.30orless"/>
+
+    <field formid="pickuplName" label="label.input.pickuplName.profile" type="string" mandatory="true" binding="pickuplName"
+           max-length="30" missing-error="address.lastname.missing" range-error="error.message.30orless"/>
            
     <!--  postal code -->
     <field formid="postalCode" label="label.input.zipcode" type="string" mandatory="true" min-length="8" max-length="8"
