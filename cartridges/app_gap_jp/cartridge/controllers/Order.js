@@ -178,6 +178,7 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
 
         var breadcrumbs = [
@@ -200,11 +201,13 @@ server.replace(
             var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.creationTimeStamp);
             var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
             showCancelButton = customer.profile ? showCancelButton : false;
+            var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 email: req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null,
-                showCancelButton: showCancelButton
+                showCancelButton: showCancelButton,
+                storeDetails: storeDetails
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));
