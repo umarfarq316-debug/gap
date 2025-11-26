@@ -454,7 +454,8 @@ function getOrderDetails(req) {
                         var shipAddrDetails = shipDetails.shipInfo.addresses[j];
                         shippingModel.shippingAddress = populateAddress(shipAddrDetails || {});
                     }
-                } else if (shipDetails.pickupInfo && "storeNumber" in shipDetails.pickupInfo) {
+                } 
+                if (shipDetails.pickupInfo && "storeNumber" in shipDetails.pickupInfo) {
                     orderModel.storeNumber= shipDetails.pickupInfo.storeNumber;
                 }
             }
