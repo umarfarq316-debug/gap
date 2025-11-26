@@ -276,7 +276,6 @@ OrderManager.prototype = {
      */
     getProductLines: function () {
         var productLines = [];
-        var defaultShipment = this.dwOrder.getDefaultShipment();
         var line_number = 1; //initial value
 
         for (var pli of this.dwAllProductLines) {
@@ -292,7 +291,7 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
-                productLine.fulfillment_preference_id = defaultShipment.UUID; 
+                productLine.fulfillment_preference_id = pli.shipment.UUID; 
                 productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
@@ -799,11 +798,17 @@ OrderManager.prototype = {
     },
 
     getPickupInfo: function (order) {
+        var address = order.defaultShipment.shippingAddress;
+        var pickupShipment;
+        var shipments = this.dwOrder.getShipments().toArray();
+        shipments.forEach(function (shipment) {
+            pickupShipment = shipment.ID === 'pickup' ? shipment : null;
+        });
         var pickup_info = {
-            "first_name": order.defaultShipment.shippingAddress.firstName,
-            "last_name": order.defaultShipment.shippingAddress.lastName,
-            "phone_number": order.defaultShipment.shippingAddress.phone,
-            "store_number": order.defaultShipment.custom.fromStoreId || "",
+            "first_name": address.firstName,
+            "last_name": address.lastName,
+            "phone_number": address.phone,
+            "store_number": pickupShipment.custom.fromStoreId || "",
             "store_brand": order.custom.brandCode,
             "instructions": []
         };
