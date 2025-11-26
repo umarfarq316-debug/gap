@@ -516,7 +516,9 @@ function todaysStoreOpeningHourCart () {
     const todayIndex = today.getDay();
     const todayInfo = days[todayIndex];
     const todayHoursText = $('.office-hours.' + todayInfo.class).text();
-    $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+    if(todayHoursText) {
+        $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+    }
 }
 
 module.exports = function () {
@@ -1940,8 +1942,6 @@ $(window).on('load', function() {
         var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
         return match ? match[2] : null;
     }
-
+    todaysStoreOpeningHourCart();
     $('#use-my-currnet-lolcation').trigger('click');
-
-
 });

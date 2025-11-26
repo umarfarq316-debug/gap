@@ -104,7 +104,7 @@ function generateStoreHtml(store) {
     }
 
     var bopisBadge = store.isBopisEnabled
-        ? "店舗で受け取りサービス可能"
+        ? "店舗受け取り可能"
         : "";
 
     return ` 
