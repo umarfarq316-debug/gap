@@ -22,20 +22,18 @@
             <isloop items="${pdict.order.shipping}" var="shippingModel">
                 <div class="shipment-block">
                     <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
-                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
-                            <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
-                                <div class="card-body">
-                                    <isinclude template="checkout/productCard/bonusProductCard" />
+                        <isif condition="${lineItem.bopis.fulfillmentType !== "pickup"}">
+                            <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                    <div class="card-body">
+                                        <isinclude template="checkout/productCard/bonusProductCard" />
+                                    </div>
                                 </div>
-                            </div>
-                        <iselse>
-                            <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            <iselse>
+                                <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            </isif>
                         </isif>
                     </isloop>
-
-                    <isif condition="${pdict.order.shipping.length > 1}">
-                        <isinclude template="checkout/shipping/shippingCard" />
-                    </isif>
                 </div>
             </isloop>
         </div>

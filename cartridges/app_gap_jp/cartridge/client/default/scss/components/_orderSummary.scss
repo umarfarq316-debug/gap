@@ -582,3 +582,21 @@
 .order-confirmation-page .confirm-details .onlygap .has-br, .order-confirmation-page .confirm-details .onlybr .has-gap {
     display: none !important;
 } */
+
+.bopisTabCart {
+    &.mobile-collapsible {
+        display: block;
+        background-repeat: no-repeat;
+        background-size: rem-calc(10);
+        background-position: 99%;
+    
+        &[aria-expanded="false"] {
+            background-image: url($icon-arrow-down);
+        }
+    
+        &[aria-expanded="true"] {
+            background-image: url($icon-arrow-black);
+            box-shadow: none;
+        }
+    }
+}

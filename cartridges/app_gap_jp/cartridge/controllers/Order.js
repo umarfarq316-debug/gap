@@ -537,7 +537,7 @@ server.append("Confirm", function (req, res, next) {
             if (lineItem.bopis.fulfillmentType === "pickup") {
                 isStoreLineItem = true;
                 pickupCount = pickupCount + 1;
-                store = StoreMgr.getStore(lineItem.bopis.storeId);
+                store = StoreMgr.getStore(String(lineItem.bopis.storeId));
             } else {
                 isShipLineItem = true;
                 shippingCount = shippingCount + 1;
