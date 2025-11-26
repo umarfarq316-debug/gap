@@ -7,7 +7,7 @@
     
     <div class="store-info-wrap">
         <div class="store-address">
-            <div class="store-name" >${storeDetails.name} </div>
+            <div class="store-name"><isprint value="${storeDetails.name}" encoding="on" /></div>
         </div>
         <div class="store-address-wrap  ">
             <div class="store-address-label" >
