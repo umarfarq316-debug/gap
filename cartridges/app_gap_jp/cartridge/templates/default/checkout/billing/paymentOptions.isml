@@ -17,7 +17,7 @@
     </div>
 </div>
 <div class="credit-card-selection-new d-none" >
-    <div class="select-credit-card-text"> ${Resource.msg('text.select.credit.card', 'common', null)}  </div>
+    <div class="select-credit-card-text"> ${pdict.customer.customerPaymentInstruments && pdict.customer.customerPaymentInstruments.length > 0 ? Resource.msg('text.select.credit.card', 'common', null) : ''}  </div>
     <div class="tab-content">
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsContent" />
     </div>
