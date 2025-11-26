@@ -33,6 +33,7 @@
                         <isprint value="${Resource.msg('dashboard.favourites.title','account',null)}" encoding="off"/>
                     </isif>
                 </h2>
+                <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
                 <isif condition="${pdict.wishlistCount != 0}">
                     <a href="${URLUtils.url('Wishlist-Show')}" class="pull-right">
                         <isprint value="${Resource.msg('link.view','account',null)}" encoding="off"/>
