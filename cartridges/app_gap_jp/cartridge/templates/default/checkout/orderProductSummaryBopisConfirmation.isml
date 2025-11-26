@@ -27,11 +27,24 @@
                         <p>${pdict.store.address1}</p>
                     </div>
                 </div>
-                <div class="store-business-hours  ">
+                <div class="store-business-hours  d-none">
                     <div class="store-business-hours-label" >${Resource.msg('heading.store.hours.label', 'checkout', null)}</div>
                     <div class="store-timmings-details">
                         <span>${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</span>
                         <span>${pdict.store.storeHours}</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                    </div>
+                </div>
+                <div id="store-open-hours-details" class="store-open-hours-details">
+                    <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <div id="selected-store-name">${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</div>
+                            </div>
+                            <div class="right-header" id="current-day-opening-time"></div>
+                        </div>
+                    </a>
+                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                        <isprint value="${pdict.store.storeHours}" encoding="off"/>
                     </div>
                 </div>
                 <div class="notification-bar d-flex align-items-center">
@@ -44,20 +57,18 @@
             <isloop items="${pdict.order.shipping}" var="shippingModel">
                 <div class="shipment-block">
                     <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
-                        <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
-                            <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
-                                <div class="card-body">
-                                    <isinclude template="checkout/productCard/bonusProductCard" />
+                        <isif condition="${lineItem.bopis.fulfillmentType === "pickup"}">
+                            <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                    <div class="card-body">
+                                        <isinclude template="checkout/productCard/bonusProductCard" />
+                                    </div>
                                 </div>
-                            </div>
-                        <iselse>
-                            <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            <iselse>
+                                <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            </isif>
                         </isif>
                     </isloop>
-
-                    <isif condition="${pdict.order.shipping.length > 1}">
-                        <isinclude template="checkout/shipping/shippingCard" />
-                    </isif>
                 </div>
             </isloop>
         </div>
