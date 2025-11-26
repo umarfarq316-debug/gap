@@ -879,9 +879,14 @@ OrderManager.prototype = {
         }
 
         if (isBopis.purePickup || isBopis.mixed) {
+            var isPickupShipment;
+            var shipments = this.dwOrder.getShipments().toArray();
+            shipments.forEach(function (shipment) {
+                isPickupShipment = shipment.ID === 'pickup' ? shipment : null;
+            });
             var pickupData = this.getPickupInfo(this.dwOrder); 
             var pickupFulfillment = {
-                id: defaultShipment.UUID,
+                id: isPickupShipment ? isPickupShipment.UUID : defaultShipment.UUID,
                 type: "PICK_UP",
                 method: "EXPRESS",
                 max_deliver_date: formattedMaxDeliverDate,
@@ -1047,13 +1052,14 @@ OrderManager.prototype = {
                         taxBasisAmount = shippingLineItem.adjustedNetPrice;
                         taxAmount = shippingLineItem.tax;
                     }
-                    
-                    preferencesTaxes.push({
-                        name: this.pricingAttr.TAX_TYPE_VAT,
-                        percentage: 0.00, // ?
-                        amount: formatUtil.formatMoneyValue(taxAmount),
-                        taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
-                    });
+                    if (taxAmount.value !== 0 || taxBasisAmount.value !== 0) {
+                        preferencesTaxes.push({
+                            name: this.pricingAttr.TAX_TYPE_VAT,
+                            percentage: 0.00, // ?
+                            amount: formatUtil.formatMoneyValue(taxAmount),
+                            taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                        });
+                    }
                 }
             }
         } catch (error) {

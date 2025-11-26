@@ -1,30 +1,37 @@
 
 <div class="new-card BOPIS-order-details">
     <div class="new-card-header">
-        店舗受け取り（<span class="prod-count"> 3 </span> 点）
+        <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />（<span class="prod-count"> 3 </span> 点）
     </div>
+    <isset name="storeDetails" value="${pdict.storeDetails}" scope="page" />
+    
     <div class="store-info-wrap">
         <div class="store-address">
-            <div class="store-name" > Gapストア 新宿フラッグス店 </div>
+            <div class="store-name" >${storeDetails.name} </div>
         </div>
         <div class="store-address-wrap  ">
-            <div class="store-address-label" > 住所 </div>
+            <div class="store-address-label" >
+                <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" /> </div>
             <div class="store-address-details">
-                <p>〒160-0022</p>
-                <p>東京都 新宿区 新宿3-37-1 新宿フラッグス1F/B1F</p>
+                <isprint value="${storeDetails.postalCode}" encoding="on" />
+                <isprint value="${storeDetails.stateCode}" encoding="on" />
+                <isprint value="${storeDetails.city}" encoding="on" />
+                <isprint value="${storeDetails.address1}" encoding="on" />
+                <isprint value="${storeDetails.address2}" encoding="on" />
             </div>
         </div>
         <div class="store-business-hours  ">
-            <div class="store-business-hours-label" > 営業時間  </div>
+            <div class="store-business-hours-label" >
+                <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" /> </div>
             <div class="store-timmings-details">
-                <span>本日の営業時間:</span>
-                <span>日 10:00-21:00</span> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
+                <isprint value="${storeDetails.storeHours}" encoding="off"/> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
             </div>
         </div>
         <div class="notification-bar d-flex align-items-center">
             <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
             <span class="notification-text">
-            午後2時までのご注文で最短本日中の受取りが可能（確定メール受領後にご来店ください）
+                <isprint value="${Resource.msg("store.pickup.message","storeLocator",null)}" encoding="on" />
             </span>
         </div>
     </div>
