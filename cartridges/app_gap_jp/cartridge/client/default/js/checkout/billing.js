@@ -165,14 +165,12 @@ function clearBillingAddressFormValues() {
  */
 function updateBillingAddressSummary(order) {
     // update billing address summary
-    if ($(".billing .address-summary").length > 0) {
-        addressHelpers.methods.populateAddressSummary(".billing .address-summary",
-            order.billing.billingAddress.address);
-    } else {
-        if (order.billing.payment.selectedPaymentInstruments.length > 0) {
-            for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
-                var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
-                if (paymentInstrument.paymentMethod === "CREDIT_CARD") {
+    
+    if (order.billing.payment.selectedPaymentInstruments.length > 0) {
+        for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
+            var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
+            if (paymentInstrument.paymentMethod === "CREDIT_CARD") {
+                if ($(".billing .address-summary").length === 0) {
                     var addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
                         "<span class=\"summary-section-label billing-addr-label card-info-title d-block pb-1\">" + order.resources.billingAddressHeader + "</span>" +
                         "<div class =\"address-summary\">" +
@@ -206,6 +204,9 @@ function updateBillingAddressSummary(order) {
                     "</div>";
                     $(".card-summary .js-billing-summary").append(addressSummary);
                 }
+            } else {
+                $(".billing").empty();
+                $(".billing-phone").empty();
             }
         }
     }
