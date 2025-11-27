@@ -54,8 +54,12 @@
                     </div>
                 <iselse>
                     <div class="container order-list-container">
-                        <isinclude template="checkout/confirmation/BOPISOrderDetails" />
-                        <isinclude template="checkout/confirmation/shipToHomeOrderDetails" />
+                        <isif condition="${pdict.order.pickupItems.length > 0}">
+                            <isinclude template="checkout/confirmation/BOPISOrderDetails" />
+                        </isif>
+                        <isif condition="${pdict.order.shipItems.length > 0}">
+                            <isinclude template="checkout/confirmation/shipToHomeOrderDetails" />
+                        </isif>
                         <isinclude template="checkout/confirmation/newOrderConfirmationDetails" />
                         <isif condition="${session.customer.authenticated}">
                             <isif condition="${pdict.order.showReturnCTA}">
