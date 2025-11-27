@@ -69,7 +69,7 @@
                             id="shipping-fname"
                             data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                             aria-describedby="form-store-name-error"
-                            placeholder="姓名"
+                            placeholder="来店する方のお名前"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
                         <label class="form-control-label" for="registration-form-fname">
                             ${Resource.msg('label.input.pickupfName.profile','forms',null)}
@@ -84,7 +84,7 @@
                             id="shipping-lname"
                             data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                             aria-describedby="form-store-lname-error"
-                            placeholder="姓名"
+                            placeholder="来店する方のお名前"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.attributes}" encoding="off"/>>
                         <label class="form-control-label" for="registration-form-fname">
                             ${Resource.msg('label.input.pickuplName.profile','forms',null)}

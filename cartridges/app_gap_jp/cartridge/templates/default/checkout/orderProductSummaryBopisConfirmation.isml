@@ -50,7 +50,7 @@
                 <div class="notification-bar d-flex align-items-center">
                     <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
                     <span class="notification-text">
-                    午後2時までのご注文で最短本日中の受取りが可能（確定メール受領後にご来店ください）
+                        <span>${Resource.msg('confirmation.pickup.notify.msg', 'confirmation', null)}</span>
                     </span>
                 </div>
             </div>
