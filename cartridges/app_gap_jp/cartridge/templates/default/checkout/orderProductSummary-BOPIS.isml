@@ -43,10 +43,6 @@
                                 <isinclude template="checkout/productCard/summaryProductCard" />
                             </isif>
                         </isloop>
-
-                        <isif condition="${pdict.order.shipping.length > 1}">
-                            <isinclude template="checkout/shipping/shippingCard" />
-                        </isif>
                     </div>
                 </isloop>
             </isif>

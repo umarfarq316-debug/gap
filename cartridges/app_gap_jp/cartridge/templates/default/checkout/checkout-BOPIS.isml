@@ -289,7 +289,7 @@
             <!----------------------------------------------------------------------------------->
             <!-- Order Totals, Details and Summary -->
             <!----------------------------------------------------------------------------------->
-            <div class="col-lg-4 summary">
+            <div class="col-lg-4 summary bopis-order-summary-wrap">
 
                 <div class="card">
                     <div class="card-header order-summary-heading">

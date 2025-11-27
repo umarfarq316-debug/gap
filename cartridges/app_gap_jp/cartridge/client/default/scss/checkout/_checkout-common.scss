@@ -981,3 +981,9 @@ header {
     .store-timmings-details .right-header {
         padding-right: 32px;
     }
+
+    .bopis-order-summary-wrap{
+        .multi-shipping {
+            display: none;
+        }
+    }
