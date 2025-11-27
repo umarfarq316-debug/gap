@@ -937,3 +937,47 @@ header {
     box-shadow: 0 -1px 0 0 #E6E9EF inset;
 }
 
+.bopisTabCart {
+        border-radius: 6px;
+        margin-bottom: 16px;
+        width: 100%;
+        display: block;
+        color: #000;
+        font-size: 14px;
+        font-style: normal; 
+        line-height: 135%;
+        text-decoration: none;
+
+        &.mobile-collapsible {
+            display: block;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            background-position: 97.6%;
+
+            &.mobile-store-detail-collapsible {
+                background-size: 12px;
+                background-position: 97.6% 20%;
+
+                .right-header {
+                    padding-right: 40px;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 300;
+                    line-height: 14px;
+                }
+            }
+
+            &[aria-expanded="false"] {
+                background-image: url($icon-arrow-down);
+            }
+
+            &[aria-expanded="true"] {
+                background-image: url($icon-arrow-black);
+                box-shadow: none;
+                border-radius: 6px 6px 0 0;
+            }
+        }
+    }
+    .store-timmings-details .right-header {
+        padding-right: 32px;
+    }
