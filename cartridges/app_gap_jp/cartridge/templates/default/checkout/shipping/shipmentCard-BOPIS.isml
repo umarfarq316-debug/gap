@@ -123,10 +123,18 @@
                             <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
                         </div>
                         <div class="store-timmings-details">
-                            <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
-                            <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
-                            <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
+                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <div id="selected-store-name"><isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" /> </div>
+                                    </div>
+                                    <div class="right-header" id="current-day-opening-time"></div>
+                                </div>
+                            </a>
                         </div>
+                    </div>
+                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                        <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
                     </div>
                 </div>
             </div>
