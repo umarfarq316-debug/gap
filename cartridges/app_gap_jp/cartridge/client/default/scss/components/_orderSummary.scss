@@ -589,6 +589,7 @@
         background-repeat: no-repeat;
         background-size: rem-calc(10);
         background-position: 99%;
+        text-decoration: none;
     
         &[aria-expanded="false"] {
             background-image: url($icon-arrow-down);
@@ -600,3 +601,7 @@
         }
     }
 }
+
+.store-timmings-details .right-header {
+        padding-right: 32px;
+    }

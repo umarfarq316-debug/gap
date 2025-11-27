@@ -125,9 +125,6 @@
                         <div class="store-timmings-details">
                             <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
                                 <div class="d-flex justify-content-between">
-                                    <div>
-                                        <div id="selected-store-name"><isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" /> </div>
-                                    </div>
                                     <div class="right-header" id="current-day-opening-time"></div>
                                 </div>
                             </a>

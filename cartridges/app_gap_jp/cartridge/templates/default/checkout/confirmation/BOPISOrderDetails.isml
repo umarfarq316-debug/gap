@@ -20,14 +20,23 @@
                 <isprint value="${storeDetails.address2}" encoding="on" />
             </div>
         </div>
-        <div class="store-business-hours  ">
+        <div class="store-business-hours">
             <div class="store-business-hours-label" >
                 <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" /> </div>
-            <div class="store-timmings-details">
-                <isprint value="${Resource.msg("store.details.business.hours.today","storeLocator",null)}" encoding="on" />
-                <isprint value="${storeDetails.storeHours}" encoding="off"/> <div class="svg-icon svg-bg-icon-arrow-black down-arrow"></div>
-            </div>
+            
+                <div class="store-timmings-details">
+                    <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                        <div class="d-flex justify-content-between">
+                            <div class="right-header" id="current-day-opening-time"></div>
+                        </div>
+                    </a>
+                </div>
+                     
+                
         </div>
+        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                    <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
+                </div>
         <div class="notification-bar d-flex align-items-center">
             <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
             <span class="notification-text">
@@ -37,7 +46,7 @@
     </div>
     <isloop items="${pdict.order.shipping}" var="shippingModel">
         <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
-            @1<isif condition="${package.pick == true}">
+            <isif condition="${package.pick == true}">
                 <div class="package order-product-details">
                     <div class="order-details-content">
                         <div class="line-items card-section pt-2">
