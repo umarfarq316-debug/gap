@@ -304,3 +304,30 @@ body {
         bottom: 9px;
     }
 }
+
+//Custom tooltip
+.custom-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltiptext {
+    visibility: hidden;
+    background-color: $tooltip-bg-grey;
+    color: $white;
+    padding: 1rem;
+    position: absolute;
+    z-index: 1000;
+    top: 36px;
+    left: 0;
+    border-radius: 0.3rem;
+    min-width: 320px;
+    max-width: 480px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.custom-tooltip:hover .tooltiptext {
+  visibility: visible;
+}

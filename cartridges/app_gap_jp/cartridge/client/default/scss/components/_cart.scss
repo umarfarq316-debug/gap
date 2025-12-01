@@ -2358,3 +2358,13 @@ header.gap ~ #maincontent {
 .promos-coupons .promo-heading {
     font-size: 19px !important;
 }
+
+.bopis-selected-store-details  {
+    .stock-availability-message {
+        line-height: 24px;
+    }
+    .custom-tooltip {
+        position: static;
+        margin-left: 4px;
+    }
+}
