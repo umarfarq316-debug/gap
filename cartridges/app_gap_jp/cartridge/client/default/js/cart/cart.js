@@ -1864,6 +1864,33 @@ module.exports = function () {
         });
     });
 
+    $(document).ready(function () {
+        var $selectedStoreId = $('#selected-store-name').data('storeid');
+        var $urlParams;
+        if($selectedStoreId) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+                var $url = $('#selected-store-distance').data('action');
+                $urlParams = {
+                    lat: position.coords.latitude,
+                    long: position.coords.longitude,
+                    storeId: $selectedStoreId
+                }
+                $url = appendToUrl($url, $urlParams);
+
+                $.ajax({
+                    url: $url,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+                        if(response.success) {
+                            $('#selected-store-distance').html(response.distance + ' km');
+                        }
+                    }
+                });
+            });
+        }
+    });
+
     $(document).on('click','.mobile-store-detail-collapsible', function () {
         $(this).hasClass('collapsed') ? $('#selected-store-address').addClass('d-none') : $('#selected-store-address').removeClass('d-none');
     });

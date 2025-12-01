@@ -201,5 +201,6 @@ function buildFromStore(storeId) {
 module.exports = {
     findNearestBopisStores: findNearestBopisStores,
     buildFromStore: buildFromStore,
+    calculateDistance: calculateDistance,
     base: base
 };
