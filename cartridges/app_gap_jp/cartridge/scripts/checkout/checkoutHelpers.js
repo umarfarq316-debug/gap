@@ -53,6 +53,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
+        var isReserved = order.custom.icmReserved;
         var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
@@ -76,7 +77,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj
+                            browserInfoObj,
+                            isReserved
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
