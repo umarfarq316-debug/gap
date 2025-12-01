@@ -173,4 +173,36 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
     return next();
 });
 
+server.get("GetStoreDistance", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BopisStores");
+    var StoreMgr = require('dw/catalog/StoreMgr');
+    var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+    var qs = req.querystring || {};
+    try {
+        var customerLat = parseFloat(qs.lat);
+        var customerLong = parseFloat(qs.long);
+        var storeId=qs.storeId ? String(qs.storeId) : "";
+        if (isNaN(customerLat) || isNaN(customerLong)) {
+            throw new Error("Invalid customer coordinates");
+        }
+        var store = StoreMgr.getStore(storeId);
+        if (!store) {
+            throw new Error("Store not found");
+        }
+        var storeLat = parseFloat(store.latitude);
+        var storeLong = parseFloat(store.longitude);
+        if (isNaN(storeLat) || isNaN(storeLong)) {
+            throw new Error("Store coordinates missing");
+        }
+        var distance = storeHelper.calculateDistance(customerLat, customerLong, storeLat, storeLong);
+        res.json({ success: true, storeId: storeId, distance: distance });
+    } catch (e) {
+        Logger.error("Stores-GetStoreDistance failed: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to fetch the distance." });
+        return next();
+    }
+    next();
+});
+
 module.exports = server.exports();

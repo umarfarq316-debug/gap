@@ -77,7 +77,7 @@
                             <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
                                 <div class="d-flex justify-content-between">
                                     <div>
-                                        <div id="selected-store-name"> ${pdict.summary.storeInfo.name}</div>
+                                        <div id="selected-store-name" data-storeid="${pdict.summary.storeInfo.id}"> ${pdict.summary.storeInfo.name}</div>
                                     </div>
                                     <div class="right-header">店舗詳細</div>
                                 </div>
@@ -85,7 +85,7 @@
                             <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
                             </div>
                             <div class="selected-store-details">
-                                <div id="selected-store-distance"></div>
+                                <div id="selected-store-distance" data-action="${URLUtils.url('Stores-GetStoreDistance')}"></div>
                                 <div id="selected-store-inventory-info" class="my-2">
                                     <div class="bopis-inv-summary position-relative">
                                         <span class="d-flex">
