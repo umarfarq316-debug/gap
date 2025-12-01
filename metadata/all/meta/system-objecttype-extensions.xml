@@ -2606,6 +2606,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="icmReserved">
+                <display-name xml:lang="x-default">icmReserved</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="isSyntheticOrder">
                 <display-name xml:lang="x-default">isSyntheticOrder</display-name>
                 <type>boolean</type>
@@ -2662,6 +2668,7 @@
                 <attribute attribute-id="threeDSReqData"/>
                 <attribute attribute-id="applePayOrder"/>
                 <attribute attribute-id="customPaymentData"/>
+                <attribute attribute-id="icmReserved"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

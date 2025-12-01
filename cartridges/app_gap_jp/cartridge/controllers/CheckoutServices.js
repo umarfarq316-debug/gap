@@ -694,15 +694,29 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
                     error: true,
                     stage: "payment",
                     step: "placeOrder",
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
                     icm: { reservedAll: false, raw: icmRes.response || {} }
                 });
                 return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0) {
+                        res.json({
+                            error: true,
+                            stage: "payment",
+                            step: "placeOrder",
+                            errorMessage: Resource.msg("error.technical.payment", "checkout", null),
+                            icm: { reservedAll: false, raw: icmRes.response || {} }
+                        });
+                        return next();
+                    }
+                }
             }
             // we will look reserve part later in terms of containing
 
             Transaction.wrap(function () {
                 ICMReservationHelper.applyToOrder(order, icmRes.response);
-                // order.custom.icmReserved = true;
+                order.custom.icmReserved = true;
             });
         }
     }
