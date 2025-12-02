@@ -1569,11 +1569,6 @@
         width: 50% !important;
     }
 
-    .sticky-footer {
-        .dw-apple-pay-button{
-            margin-left: 8px !important;
-         }
-    }
     .apple-pay-section {
         display: block ;
         background-size: 48.3px 20.1px !important;
@@ -1581,8 +1576,9 @@
 
      
     .applePay-rendered {
+        gap:8px;
         .disableapplepayinchrome , .showAppleDevice {
-            width: 48.5%!important;
+            flex: 1;
         }
     }
 }
