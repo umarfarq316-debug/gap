@@ -155,7 +155,8 @@ var address = require("../components/address");
                 }
             });
 
-            $(document).off("click", ".paypay-button").on("click", ".paypay-button", function () {
+            $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
+                e.preventDefault();
                 var url = $(this).attr("href");
             
                 $.spinner().start();
