@@ -176,6 +176,62 @@ function findNearestBopisStores(options) {
     return limit > 0 ? minimal.slice(0, limit) : minimal;
 }
 
+/**
+ * @param {Object} options
+ * @param {String=} options.brand        // 'gap' | 'br' (optional)
+ * @returns {Array<{id:string,name:string,city:string,distanceKm:number|null}>}
+ */
+function getAllBopisEnabledStores(options) {
+    var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+    var stores = [];
+    var brandCode = options && options.brand ? options.brand : "";
+
+    try {
+        var query;
+        var storeList;
+
+        if (brandCode) {
+            // BOPIS-enabled + brand filter
+            query = "custom.isBopisEnabled = {0} AND custom.brand like {1}";
+            storeList = SystemObjectMgr.querySystemObjects("Store", query, null, true, brandCode);
+        } else {
+            // Only BOPIS-enabled
+            query = "custom.isBopisEnabled = {0}";
+            storeList = SystemObjectMgr.querySystemObjects("Store", query, 'city asc', true);
+        }
+
+        while (storeList.hasNext()) {
+            var s = storeList.next();
+
+            if (!s || !s.custom || !s.custom.isBopisEnabled) {
+                continue;
+            }
+
+            if (brandCode) {
+                var storeBrand = s.custom.brand ? s.custom.brand : "";
+                if (storeBrand != brandCode) {
+                    continue;
+                }
+            }
+
+            stores.push({
+                id: s.ID,
+                name: s.name,
+                city: s.city,
+                distanceKm: null,
+                address1: s.address1,
+                address2: s.address2,
+                storeHours: s.storeHours,
+                storeBrand: s.custom.brand
+            });
+        }
+        storeList.close();
+    } catch (e) {
+        stores = [];
+    }
+    return stores;
+}
+
 /** Build a standard SFCC address object (values only) from a BM store */
 function buildFromStore(storeId) {
     if (!storeId) return null;
@@ -200,6 +256,7 @@ function buildFromStore(storeId) {
 
 module.exports = {
     findNearestBopisStores: findNearestBopisStores,
+    getAllBopisEnabledStores: getAllBopisEnabledStores,
     buildFromStore: buildFromStore,
     calculateDistance: calculateDistance,
     base: base
