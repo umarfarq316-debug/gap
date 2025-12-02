@@ -103,21 +103,29 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
     var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
 
     try {
-        //hard coding pin location tokyo for now
-        var TOKYO_LAT = 35.6762;
-        var TOKYO_LONG = 139.6503;
 
         var qs = req.querystring || {};
         var brandCode = (qs.brand || "").toLowerCase();
-        var options = {
-            brand: brandCode,
-            lat: (qs.lat != null &&  !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : TOKYO_LAT,
-            long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : TOKYO_LONG,
-            radius: qs.radius ? parseInt(qs.radius, 10) : 10,  //radius is hard coded for now, it should be coming from custom preference
-            limit: qs.limit ? parseInt(qs.limit, 10) : 3
-        };
+        // Check if valid coordinates were provided
+        var options;
+        var hasValidCoordinates = (qs.lat != null && !isNaN(qs.lat) && !empty(qs.lat)) && (qs.long != null && !isNaN(qs.long) && !empty(qs.long));
+        if (hasValidCoordinates) {
+             options = {
+                brand: brandCode,
+                lat: (qs.lat != null && !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : null,
+                long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : null,
+                radius: qs.radius ? parseInt(qs.radius, 10) : 10,  //radius is hard coded for now, it should be coming from custom preference
+                limit: qs.limit ? parseInt(qs.limit, 10) : 3
+            };
 
-        var stores = storeHelper.findNearestBopisStores(options);
+            var stores = storeHelper.findNearestBopisStores(options);
+        } else {
+             options = {
+                brand: qs.brand ? qs.brand : ""
+            };
+
+            stores = storeHelper.getAllBopisEnabledStores(options);
+        }
 
         res.render("cart/components/bopisStoresMini", {
             brand: brandCode || "all",
