@@ -4,8 +4,11 @@
         <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />（<span class="prod-count"> ${pdict.order.pickupItems.length.toFixed(0)} </span> 点）
     </div>
     <isset name="storeDetails" value="${pdict.storeDetails}" scope="page" />
-    
     <div class="store-info-wrap">
+        <div class="store-name-label" >
+            <isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> 
+            <isprint value="${pdict.order.pickupFirstName + ' ' + pdict.order.pickupLastName}" encoding="on" /> 
+        </div>
         <div class="store-address">
             <div class="store-name"><isprint value="${storeDetails.name}" encoding="on" /></div>
         </div>

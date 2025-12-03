@@ -518,6 +518,8 @@ function getOrderDetails(req) {
                 } 
                 if (shipDetails.pickupInfo && "storeNumber" in shipDetails.pickupInfo) {
                     orderModel.storeNumber= shipDetails.pickupInfo.storeNumber;
+                    orderModel.pickupFirstName = shipDetails.pickupInfo.firstName || "";
+                    orderModel.pickupLastName = shipDetails.pickupInfo.lastName || "";
                 }
             }
         }
