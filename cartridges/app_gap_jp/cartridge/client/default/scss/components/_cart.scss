@@ -527,6 +527,21 @@
             flex-direction: column;
         }
 
+        .promos-coupons {
+            .coupon-main {
+                .promo-code-input {
+                    .coupon-code-field {
+                        z-index: 1;
+                        background: unset;
+
+                        &:focus {
+                            z-index: 0;
+                        }
+                    }
+                }
+            }
+        }
+
         .card {
             margin: 0;
             border: 0;
