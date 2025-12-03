@@ -486,6 +486,9 @@ base.getWishlistProducts = function (req) {
 };
 
 base.sortedVariationAttributes = function (variationAttributes) {
+    if (empty(variationAttributes) || variationAttributes.length == 0) {
+        return variationAttributes;
+    }   
     var Resource = require("dw/web/Resource");
 
     var variationAttrOrder = preferences.getValue("variationAttrOrder") || Resource.msg("product.variation.attributes.order", "product", null);
