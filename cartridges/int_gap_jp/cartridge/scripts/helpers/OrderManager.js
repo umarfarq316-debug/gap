@@ -798,17 +798,18 @@ OrderManager.prototype = {
     },
 
     getPickupInfo: function (order) {
-        var address = order.defaultShipment.shippingAddress;
+        var defaultShipment = order.defaultShipment;
+        var address = defaultShipment.shippingAddress;
         var pickupShipment;
         var shipments = this.dwOrder.getShipments().toArray();
         shipments.forEach(function (shipment) {
-            pickupShipment = shipment.ID === 'pickup' ? shipment : null;
+            pickupShipment = shipment.shippingMethodID === 'express' ? shipment : null;
         });
         var pickup_info = {
             "first_name": address.firstName,
             "last_name": address.lastName,
             "phone_number": address.phone,
-            "store_number": pickupShipment.custom.fromStoreId || "",
+            "store_number": pickupShipment ? pickupShipment.custom.fromStoreId : "fromStoreId" in defaultShipment.custom ? defaultShipment.custom.fromStoreId : "",
             "store_brand": order.custom.brandCode,
             "instructions": []
         };
@@ -846,15 +847,34 @@ OrderManager.prototype = {
         var discountPromos = this.getPromotions();
         var taxes = this.getTaxesInfo();
         var addressData;
+        var pickupAddressData;
+        var shipToHomeAddressData;
         var isBopis = invHelper.getBopisFlags(this.dwOrder);
         if (isBopis.purePickup || isBopis.mixed) {
-            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwOrder.defaultShipment.shippingAddress, this.customerEmail, "email");
-        } else{
-            addressData =paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder,this.dwShippingAddress, this.customerEmail, "email")
+            var pickupShipment = null;
+            var shipShipment = null;
+
+            this.dwOrder.getShipments().toArray().forEach(function (shipment) {
+                if (shipment.shippingMethodID === "express") {
+                    pickupShipment = shipment;
+                } else {
+                    shipShipment = shipment;
+                }
+            });
+
+            if (pickupShipment) {
+                pickupAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, pickupShipment.shippingAddress, this.customerEmail, "email");
+            }
+
+            if (shipShipment) {
+                shipToHomeAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, shipShipment.shippingAddress, this.customerEmail, "email");
+            }
+        } else {
+            addressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email");
         }
 
         var shipInfo = {
-           addresses: addressData
+            addresses: shipToHomeAddressData || addressData
         };
 
         var priceBreakdown = [{
@@ -903,8 +923,8 @@ OrderManager.prototype = {
                 pickup_info: pickupData,
                 ship_info: {
                     carrier: "UPS",
-                    reason: "SHIP",
-                    addresses: addressData,
+                    reason: "PICKUP",
+                    addresses: pickupAddressData ? pickupAddressData : [],
                     instructions: []
                 },
                 price_breakdown: [{

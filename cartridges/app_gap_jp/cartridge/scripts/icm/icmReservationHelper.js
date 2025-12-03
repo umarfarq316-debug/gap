@@ -64,9 +64,7 @@ function buildFromOrder(order) {
         var type = "pickup"; // JP: force pickup for testing
         if (type !== "pickup") return;
 
-        //
-        // var storeId = pli.custom && pli.custom.storeId ? String(pli.custom.storeId) : "";
-        var storeId = "3616"; // JP fixed storeId for ICM testing
+        var storeId = pli.custom && pli.custom.storeId ? String(pli.custom.storeId) : "";
         if (!storeId) return;
 
         var brandCode = getBrandCodeForPLI(pli);
