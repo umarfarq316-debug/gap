@@ -184,7 +184,7 @@ function findNearestBopisStores(options) {
 function getAllBopisEnabledStores(options) {
     var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var stores = [];
-    var brandCode = options && options.brand ? options.brand : "";
+    var brandCode = options && options.brand ? String(options.brand).toLowerCase() : "";
 
     try {
         var query;
@@ -192,12 +192,12 @@ function getAllBopisEnabledStores(options) {
 
         if (brandCode) {
             // BOPIS-enabled + brand filter
-            query = "custom.isBopisEnabled = {0} AND custom.brand like {1}";
+            query = "custom.isBopisEnabled = {0} AND custom.brand ILIKE {1}";
             storeList = SystemObjectMgr.querySystemObjects("Store", query, null, true, brandCode);
         } else {
             // Only BOPIS-enabled
             query = "custom.isBopisEnabled = {0}";
-            storeList = SystemObjectMgr.querySystemObjects("Store", query, 'city asc', true);
+            storeList = SystemObjectMgr.querySystemObjects("Store", query, null, true);
         }
 
         while (storeList.hasNext()) {
@@ -208,7 +208,7 @@ function getAllBopisEnabledStores(options) {
             }
 
             if (brandCode) {
-                var storeBrand = s.custom.brand ? s.custom.brand : "";
+                var storeBrand = s.custom.brand ? lower(s.custom.brand): "";
                 if (storeBrand != brandCode) {
                     continue;
                 }

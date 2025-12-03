@@ -121,7 +121,7 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
             var stores = storeHelper.findNearestBopisStores(options);
         } else {
              options = {
-                brand: qs.brand ? qs.brand : ""
+                brand: brandCode
             };
 
             stores = storeHelper.getAllBopisEnabledStores(options);
