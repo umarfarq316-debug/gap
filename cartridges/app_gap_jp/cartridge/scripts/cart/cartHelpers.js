@@ -630,7 +630,7 @@ base.removeInvalidCouponLineItem = function (currentBasket, viewData) {
  * - Default shipment shipping method is ensured but NOT overridden with brand logic here
  */
 base.syncShipmentsForBopis = function (basket) {
-    // cartHelpers.js (relevant part)
+
     if (!basket) return;
     var collections    = require('*/cartridge/scripts/util/collections');
     var shippingHelper = require('*/cartridge/scripts/checkout/shippingHelpers');
@@ -640,7 +640,6 @@ base.syncShipmentsForBopis = function (basket) {
     var EXPRESS_METHOD_ID  = 'express';   // BM shipping method id
     var PICKUP_SHIPMENT_ID = 'pickup';    // internal id for pickup shipment (mixed case)
 
-    /** Small helper: count ship vs pickup PLIs */
     function getBopisFlags(basket) {
         if (!basket) return { purePickup: false, mixed: false, pureShip: true };
 
@@ -693,7 +692,7 @@ base.syncShipmentsForBopis = function (basket) {
 
         var defaultShipment = basket.getDefaultShipment();
         var flags = getBopisFlags(basket);
-        var storeId = basket.custom && basket.custom.bopisSelectedStoreId;
+        var storeId = basket.getDefaultShipment() && basket.getDefaultShipment().custom.fromStoreId;
 
         // --- PURE SHIP: nothing special, just clean stray empty pickup shipment ---
         if (flags.pureShip) {
@@ -706,7 +705,7 @@ base.syncShipmentsForBopis = function (basket) {
 
         // --- PURE PICKUP: keep ONE shipment = default, change method to express ---
         if (flags.purePickup) {
-            // 1) put ALL PLIs on the default shipment
+
             for (var i = 0; i < allPLIs.length; i++) {
                 allPLIs[i].setShipment(defaultShipment);
             }
@@ -736,6 +735,8 @@ base.syncShipmentsForBopis = function (basket) {
             var pickupPLIs = [];
             var shipPLIs   = [];
 
+            base.setShippingMethod();
+            defaultShipment = basket.getDefaultShipment();
             for (var j = 0; j < allPLIs.length; j++) {
                 var pli = allPLIs[j];
                 var ft  = (pli.custom && String(pli.custom.fulfillmentType)) || 'ship';
@@ -751,7 +752,7 @@ base.syncShipmentsForBopis = function (basket) {
                 pickupPLIs[k].setShipment(pickupShipment);
             }
             //need to set deafalt shipment id again
-            shippingHelper.selectShippingMethod(defaultShipment, 'standardShipping');
+            shippingHelper.selectShippingMethod(defaultShipment, defaultShipment.shippingMethod.ID);
             // move ship lines to default shipment
             for (var m = 0; m < shipPLIs.length; m++) {
                 shipPLIs[m].setShipment(defaultShipment);
