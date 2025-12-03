@@ -7,12 +7,12 @@
         <div class="bopis-selectstore-container">
           <div class="bopis-selectstore" data-store-id="${s.id}" data-store-brandname="${s.storeBrand}">
             <div class="storetxt">
-                <p class="mb-0 storetextone">${s.name}</p>
+                <p class="mb-0 storetextone"><isprint value="${s.name}" encoding="off" /></p>
                 <p class="mb-0 storetexttwo">
                   <isif condition="${s.distanceKm != null}">
                     ${s.distanceKm} km
                   <iselse>
-                    ${Resource.msg("bopis.label.distance.unknown", "cart", null)}
+                    <span class="distance-unknown">${Resource.msg("bopis.label.distance.unknown", "cart", null)}</span>
                   </isif>
                 </p>
                 <input type="hidden" name="store-address1" value="${s.address1}"/>

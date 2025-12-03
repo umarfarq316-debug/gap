@@ -521,6 +521,22 @@ function todaysStoreOpeningHourCart () {
     }
 }
 
+function getBopisStoresWithoutLocation () {
+    var $url = $('#bopis-collapse').data('action');
+    $.ajax({
+        url: $url,
+        type: 'GET',
+        dataType: 'html',
+        success: function (response) {
+            $('#bopis-storelocation-list-container').empty().append(response);
+            $('.distance-unknown').html('');
+        },
+        complete: function () {
+            $.spinner().stop();
+        }
+    });
+}
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -1713,8 +1729,8 @@ module.exports = function () {
                 $.spinner().start();
                 navigator.geolocation.getCurrentPosition(function (position) {
                     var urlParams = {
-                        lat: 35.6762,
-                        long: 139.6503,
+                        lat: position.coords.latitude,
+                        long: position.coords.longitude,
                         brand: brand
                     };
                     url = appendToUrl(url, urlParams);
@@ -1752,15 +1768,15 @@ module.exports = function () {
             navigator.geolocation.getCurrentPosition(function (position) {
                 if(selectedBopisStore) {
                     urlParams = {
-                        lat: 35.6762,
-                        long: 139.6503,
+                        lat: position.coords.latitude,
+                        long: position.coords.longitude,
                         storeId: parseSelectedBopisStore.storeId,
                         brand: parseSelectedBopisStore.brand
                     };
                 } else {
                     urlParams = {
-                        lat: 35.6762,
-                        long: 139.6503
+                        lat: position.coords.latitude,
+                        long: position.coords.longitude
                     };
                 }
                 url = appendToUrl(url, urlParams);
@@ -1891,6 +1907,40 @@ module.exports = function () {
         }
     });
 
+    $(document).ready(function () {
+        var $selectedStoreId = $('#selected-store-name').data('storeid');
+        function getBopisStoreWithLocation() {
+            $('#use-my-currnet-lolcation').trigger('click');
+        }
+        // If no store selected → fall back immediately
+        if (!$selectedStoreId) {
+            getBopisStoresWithoutLocation();
+            return;
+        }
+        // Check if Permissions API supports geolocation
+        if (navigator.permissions) {
+            navigator.permissions.query({ name: "geolocation" })
+                .then(result => {
+                    if (result.state === "granted") {
+                        getBopisStoreWithLocation();
+                    } else {
+                        // Permission is denied or prompt → do fallback
+                        getBopisStoresWithoutLocation();
+                    }
+                })
+                .catch(() => {
+                    // If permissions API fails, fall back
+                    getBopisStoresWithoutLocation();
+                });
+        } else {
+            // Safari fallback: try requesting location
+            navigator.geolocation.getCurrentPosition(
+                () => getBopisStoreWithLocation(),
+                () => getBopisStoresWithoutLocation()
+            );
+        }
+    });
+
     $(document).on('click','.mobile-store-detail-collapsible', function () {
         $(this).hasClass('collapsed') ? $('#selected-store-address').addClass('d-none') : $('#selected-store-address').removeClass('d-none');
     });
@@ -1970,5 +2020,4 @@ $(window).on('load', function() {
         return match ? match[2] : null;
     }
     todaysStoreOpeningHourCart();
-    $('#use-my-currnet-lolcation').trigger('click');
 });
