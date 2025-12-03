@@ -207,7 +207,7 @@ module.exports = {
         if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
-            payment.type = order.paymentInstrument.paymentMethod;
+            payment.type = order.paymentInstruments[0].paymentMethod;
             payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
             payment.extended_elements = {};
             payment.identifier = resultRedirect;

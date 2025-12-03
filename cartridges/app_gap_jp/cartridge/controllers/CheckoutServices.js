@@ -51,8 +51,8 @@ server.replace(
         }
 
         var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
-        
-        if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
+
+        if (!empty(selectedPaymentMethod)) {
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments();
                 collections.forEach(paymentInstruments, function (item) {
@@ -60,7 +60,9 @@ server.replace(
                 });
                 currentBasket.createPaymentInstrument(selectedPaymentMethod, currentBasket.totalGrossPrice);
             });
-
+        }
+        
+        if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
             var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
             if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
                 req.session.privacyCache.set("usingMultiShipping", false);
