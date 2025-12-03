@@ -160,6 +160,16 @@
     font-weight: 400;
 }
 
+.account-customer-name-kana {
+    line-height: rem-calc(22);
+    font-family: $font-helvetica-neue;
+    color: var(--Brand-Accent-B1-000, #000);
+
+    @include media-breakpoint-up(md) {
+        line-height: rem-calc(24);
+    }
+}
+
 .card-header-custom,
 .profile-detail {
     color: $onyx;
@@ -183,10 +193,6 @@
     .returns-label {
         font-weight: 600;
         color: $onyx;
-
-        .reload-icon-section {
-            background-color: $ivory;
-        }
     }
 
     .return-static-text {

@@ -337,6 +337,19 @@
     }
 }
 
+.account-customer-name-kana {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    padding: rem-calc(16 0 8 0);
+    font-weight: 700;
+    color: var(--Text-Black-100, #2B2B2B);
+
+    @include media-breakpoint-up(md) {
+        font-size: rem-calc(19);
+        padding: rem-calc(16 0);
+    }
+}
+
 .card-summary {
     background-color: $white;
     box-shadow: 0 2px 10px $bright-gray;
@@ -369,6 +382,25 @@
 
             &.svg-icon-heart-white {
                 line-height: rem-calc(30);
+            }
+
+            &.svg-icon-coupon,
+            &.svg-icon-profile,
+            &.svg-icon-chevron-down,
+            &.svg-icon-password,
+            &.svg-icon-address,
+            &.svg-icon-card,
+            &.svg-icon-heart-white,
+            &.svg-icon-orders,
+            &.svg-bg-icon-refresh {
+                background-color: transparent;
+            }
+
+            &.svg-icon-chevron-down{
+                height: 24px;
+                flex-shrink: 0;
+                margin-right: 0;
+                transform: rotate(-90deg);
             }
         }
     }
@@ -659,7 +691,7 @@
         display: flex;
 
         .reload-icon-section {
-            background-color: $prussian-blue;
+            background-color: transparent;
             border-radius: rem-calc(100);
             padding-top: rem-calc(6);
             padding-left: rem-calc(5);
@@ -667,7 +699,7 @@
             height: rem-calc(32);
             margin-right: rem-calc(8);
             -webkit-transform: rotate(260deg);
-            transform: scaleX(-1);
+            transform: scaleY(1);
 
             .svg-bg-icon-refresh {
                 width: rem-calc(26);
