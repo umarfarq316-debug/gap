@@ -514,7 +514,7 @@
         text-decoration-line: underline;
         color: #2b2b2b;
     }
-    .store-address-wrap, .store-business-hours {
+    .store-address-wrap, .store-business-hours, .store-pickup-person {
         display: flex;
         width: 100%;
         gap: 4px;
@@ -522,7 +522,7 @@
     .store-address-wrap {
         margin-bottom: 8px;
     }
-    .store-address-label, .store-business-hours-label {
+    .store-address-label, .store-business-hours-label, .store-pickup-person-label {
         width: 80px;
         font-size: 14px;
         font-style: normal;
@@ -540,7 +540,7 @@
         font-weight: 400;
         line-height: 20px;
     }
-    .store-address-details, .store-timmings-details {
+    .store-address-details, .store-timmings-details, .store-pickup-person-name {
         font-size: 14px;
         font-style: normal;
         font-weight: 400;

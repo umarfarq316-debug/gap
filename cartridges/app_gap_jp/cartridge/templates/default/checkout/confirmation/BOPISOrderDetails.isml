@@ -5,15 +5,15 @@
     </div>
     <isset name="storeDetails" value="${pdict.storeDetails}" scope="page" />
     <div class="store-info-wrap">
-        <div class="store-name-label" >
-            <isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> 
-            <isprint value="${pdict.order.pickupFirstName + ' ' + pdict.order.pickupLastName}" encoding="on" /> 
+        <div class="store-pickup-person mb-1">
+            <div class="store-pickup-person-label"><isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> </div>
+            <div class="store-pickup-person-name"><isprint value="${pdict.order.pickupFirstName + ' ' + pdict.order.pickupLastName}" encoding="on" /> </div>
         </div>
         <div class="store-address">
             <div class="store-name"><isprint value="${storeDetails.name}" encoding="on" /></div>
         </div>
-        <div class="store-address-wrap  ">
-            <div class="store-address-label" >
+        <div class="store-address-wrap">
+            <div class="store-address-label">
                 <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" /> </div>
             <div class="store-address-details">
                 <isprint value="${storeDetails.postalCode}" encoding="on" />

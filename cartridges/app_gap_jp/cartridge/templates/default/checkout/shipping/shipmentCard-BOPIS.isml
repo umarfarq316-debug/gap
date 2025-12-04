@@ -41,6 +41,8 @@
                 </iscomment>
             </div>
 
+            <hr class="divider" />
+
             <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
                 <isinclude template="checkout/shipping/shippingCard" />
             </div>
