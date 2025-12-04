@@ -106,26 +106,14 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
 
         var qs = req.querystring || {};
         var brandCode = (qs.brand || "").toLowerCase();
-        // Check if valid coordinates were provided
-        var options;
-        var hasValidCoordinates = (qs.lat != null && !isNaN(qs.lat) && !empty(qs.lat)) && (qs.long != null && !isNaN(qs.long) && !empty(qs.long));
-        if (hasValidCoordinates) {
+        var options,stores;
              options = {
                 brand: brandCode,
                 lat: (qs.lat != null && !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : null,
-                long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : null,
-                radius: qs.radius ? parseInt(qs.radius, 10) : 10,  //radius is hard coded for now, it should be coming from custom preference
-                limit: qs.limit ? parseInt(qs.limit, 10) : 3
-            };
-
-            var stores = storeHelper.findNearestBopisStores(options);
-        } else {
-             options = {
-                brand: brandCode
-            };
-
+                long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : null
+             };
+            
             stores = storeHelper.getAllBopisEnabledStores(options);
-        }
 
         res.render("cart/components/bopisStoresMini", {
             brand: brandCode || "all",
