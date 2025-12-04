@@ -185,7 +185,8 @@ function getAllBopisEnabledStores(options) {
     var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var stores = [];
     var brandCode = options && options.brand ? String(options.brand).toLowerCase() : "";
-
+    var lat = (options && typeof options.lat === "number") ? options.lat : null;
+    var lon = (options && typeof options.long === "number") ? options.long : null;
     try {
         var query;
         var storeList;
@@ -213,12 +214,14 @@ function getAllBopisEnabledStores(options) {
                     continue;
                 }
             }
+            var hasGeo = typeof s.latitude === "number" && typeof s.longitude === "number";
+            var distance = (lat !== null && lon !== null && hasGeo) ? distanceKm(lat, lon, s.latitude, s.longitude) : null;
 
             stores.push({
                 id: s.ID,
                 name: s.name,
                 city: s.city,
-                distanceKm: null,
+                distanceKm: distance,
                 address1: s.address1,
                 address2: s.address2,
                 storeHours: s.storeHours,
@@ -226,6 +229,15 @@ function getAllBopisEnabledStores(options) {
             });
         }
         storeList.close();
+        if (lat !== null && lon !== null){
+            stores.sort(function (a, b) {
+                if (a.distanceKm == null && b.distanceKm == null) return a.name.localeCompare(b.name);
+                if (a.distanceKm == null) return 1;
+                if (b.distanceKm == null) return -1;
+                if (a.distanceKm === b.distanceKm) return a.name.localeCompare(b.name);
+                return a.distanceKm - b.distanceKm;
+            });
+        }
     } catch (e) {
         stores = [];
     }
