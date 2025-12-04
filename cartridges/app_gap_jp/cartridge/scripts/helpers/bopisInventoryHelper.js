@@ -214,8 +214,7 @@ function setBopisSelection(basket, storeId, brand) {
     if (!basket) return;
     Transaction.wrap(function () {
         if (!basket.custom) basket.custom = {};
-        basket.custom.bopisSelectedStoreId = String(storeId || '');
-        basket.custom.bopisSelectedBrand   = String((brand || '').toLowerCase());
+        basket.defaultShipment.custom.fromStoreId = String(storeId || '');
     });
 }
 
@@ -265,8 +264,7 @@ function clearSelectionIfNoPickup(basket) {
 
     Transaction.wrap(function () {
         if (!basket.custom) basket.custom = {};
-        basket.custom.bopisSelectedStoreId = null;
-        basket.custom.bopisSelectedBrand   = null;
+        basket.defaultShipment.custom.fromStoreId = null;
     });
 }
 
@@ -352,7 +350,7 @@ function ensureShippingStoreAddress(basket) {
     if (!shipment) return;
 
     if (state.purePickup) {
-        var storeId = basket.custom && basket.custom.bopisSelectedStoreId;
+        var storeId = basket.defaultShipment.custom.fromStoreId;
         var addrVal = storeAddr.buildFromStore(storeId);
         if (!addrVal) return;
 

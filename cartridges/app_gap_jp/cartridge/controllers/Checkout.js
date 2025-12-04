@@ -265,7 +265,7 @@ server.replace(
             });
         } else {
             var StoreMgr = require("dw/catalog/StoreMgr");
-            var storeDetails = StoreMgr.getStore(String(currentBasket.custom.bopisSelectedStoreId));
+            var storeDetails = StoreMgr.getStore(String(currentBasket.getDefaultShipment().custom.fromStoreId));
             res.render("checkout/checkout-BOPIS", {
                 order: orderModel,
                 customer: accountModel,

@@ -93,7 +93,7 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     if (target) {
         Transaction.wrap(function () {
             if (type === 'pickup') {
-                var storeId = basket.custom && basket.custom.bopisSelectedStoreId;
+                var storeId = basket.getDefaultShipment() && basket.getDefaultShipment().custom.fromStoreId;
                 if (storeId) {
                     target.custom.fulfillmentType = 'pickup';
                     target.custom.storeId = String(storeId);
