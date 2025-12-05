@@ -1,0 +1,48 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId(); 
+        assets.addCss("/css/account/points.css");
+
+        var pageContext = { // eslint-disable-line no-unused-vars
+            title: "Points",
+            type: "Points",
+            ns: "points"
+        };
+    </isscript>
+
+    <div class="container account-page points-page">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="col-sm-12 col-md-7 mx-auto">
+            <div class="order-history-head">
+                <h2 class="account-main-title">
+                    <isprint value="${Resource.msg('label.orderhistory','account',null)}" />
+                </h2>
+            </div>
+
+
+             
+            <div class="row justify-content-center">
+                <div class="container order-list-container">
+                     
+                </div>
+            </div>
+            <div class="row justify-content-center order-footer-cta-wrapper">
+                <isif condition="${pdict.orders.length > 0 && pdict.hasNextPage && pdict.nextPageLink}">
+                    <div class="col-sm-8 col-md-12 text-center load-more-wrapper">
+                        <a href="" class="normal next-page-link no-underline text-uppercase btn btn-outline-primary no-radius">
+                            <isprint value="${Resource.msg('link.load.more','account',null)}" encoding="on" />
+                        </a>
+                    </div>
+                </isif>
+
+                <div class="col-sm-8 col-md-12 text-center back-to-account-wrapper">
+                    <a href="${URLUtils.url('Account-Show')}" class="normal">
+                        <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="on" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>
