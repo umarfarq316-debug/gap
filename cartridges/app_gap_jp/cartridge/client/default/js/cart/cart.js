@@ -521,6 +521,16 @@ function todaysStoreOpeningHourCart () {
     }
 }
 
+function handleSpinnerWithNoGeolocationPermission() {
+    navigator.permissions.query({ name: 'geolocation' })
+        .then(function (p) {
+            if(p.state !== 'granted') {
+                $.spinner().stop();
+            }
+        }
+    );
+}
+
 function getBopisStoresWithoutLocation () {
     var $url = $('#bopis-collapse').data('action');
     $.ajax({
@@ -1727,6 +1737,7 @@ module.exports = function () {
             }
             if (brand !== 'エリア') {
                 $.spinner().start();
+                handleSpinnerWithNoGeolocationPermission();
                 navigator.geolocation.getCurrentPosition(function (position) {
                     var urlParams = {
                         lat: position.coords.latitude,
@@ -1765,6 +1776,7 @@ module.exports = function () {
                 $.spinner().stop();
                 return;
             }
+            handleSpinnerWithNoGeolocationPermission();
             navigator.geolocation.getCurrentPosition(function (position) {
                 if(selectedBopisStore) {
                     urlParams = {
