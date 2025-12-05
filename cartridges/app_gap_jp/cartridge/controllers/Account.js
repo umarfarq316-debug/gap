@@ -64,8 +64,8 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var productListHelper = require("*/cartridge/scripts/productList/productListHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var profileHelper = require("*/cartridge/scripts/helpers/profile");
-    var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
     var AuthHelper = require("*/cartridge/scripts/login/auth");
+    var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
 
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
@@ -104,13 +104,12 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             CRMProfile = null;
         }
 
-        var CouponListModel = new CRMCouponsList();
+        var CouponListModel = new MarigoldCouponsList();
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
 
-        var sortedCoupons = CouponListModel.getSortedCouponList();
-        var activeCoupons = CouponListModel.activeCoupons;
+        var activeCoupons = CouponListModel.getSortedCouponList();
         var moreCoupons = false;
-        var totalCoupons = sortedCoupons && activeCoupons ? activeCoupons.length : 0;
+        var totalCoupons = activeCoupons ? activeCoupons.length : 0;
 
         if (totalCoupons >= 3) {
             activeCoupons = activeCoupons.slice(0, 2);
@@ -163,7 +162,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             rewards : rewards,
             membershipWithdrawalUrl : URLUtils.url("Account-Withdrawal").toString(),
             upgradeInfoBanner: brandHelper.getContentId("upgrade-information-banner"),
-            customerCareUrl: URLUtils.url("CustomerService-HelpPage", "fid", "customerServiceContentGap", "cid", cid)
+            customerCareUrl: URLUtils.url("CustomerService-HelpPage", "fid", "customerServiceContentGap", "cid", cid),
         });
     }
 
@@ -201,13 +200,18 @@ server.replace(
         var formErrors = require("*/cartridge/scripts/formErrors");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
+        var profileHelpers = require("*/cartridge/scripts/helpers/profileHelper");
+        var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+        var AuthHelper = require("*/cartridge/scripts/login/auth");
 
         var isCRMEnabled = preferenceHelper.getBrandValueFromJson("isCRMEnabled");
         var formName = isCRMEnabled ? "registration" : "profile";
         var registrationForm = server.forms.getForm(formName);
         var upgradeOnly = req.form.CRMUpgrade || false;
         var crmMemberID = "";
-
+        var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
+        var redirectEvent = "success";
         try {
             // form validation
             if (CRMProfileHelper.isValidForm(registrationForm, upgradeOnly)) {
@@ -218,6 +222,10 @@ server.replace(
                 var registrationFormObj = {
                     firstName: registrationForm.customer.firstname.value,
                     lastName: registrationForm.customer.lastname.value,
+                    firstNameKatakana: registrationForm.customer.firstnameKana.htmlValue,
+                    lastNameKatakana: registrationForm.customer.lastnameKana.htmlValue,
+                    gender: registrationForm.customer.gender.htmlValue,
+                    birthDate: registrationForm.customer.birthday.htmlValue,
                     email: registrationForm.customer.email.value,
                     postalCode: postalCodeForm.postalCode.value,
                     password: passwordForm.password.value,
@@ -232,13 +240,9 @@ server.replace(
                     registrationFormObj.form.login.passwordconfirm.valid = false;
                     registrationFormObj.form.login.passwordconfirm.error = Resource.msg("error.password.mismatch", "account", null);
                 }
-
-                var redirectEvent = "success";
-
                 // checks the account registration form is valid and password matches the password constraints
                 // and creates the customer account in GAP external system
                 if (registrationFormObj.validForm && !upgradeOnly) {
-                    var AuthHelper = require("*/cartridge/scripts/login/auth");
                     var apiResponse = AuthHelper.createCustomerAccount(registrationFormObj);
 
                     if (apiResponse.error) {
@@ -266,18 +270,54 @@ server.replace(
                         var apiProfile = apiResponse.parseJSON();
                         crmMemberID = apiProfile.externalCustomerId;
                     }
+                } else if (registrationFormObj.validForm && upgradeOnly) {
+                    // Update user profile in GapTech
+                    var profileResult = profileHelpers.updateUserProfile(registrationFormObj);
+
+                    if (empty(profileResult) || !profileResult.valid) {
+                        Logger.error("Error updating user profile");
+                        res.json({
+                            success: false,
+                            invalidFields: !empty(profileResult) ? profileResult.invalidFields : [],
+                            errorMessage: Resource.msg("edit.profile.service.error", "account", null),
+                            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                        });
+                    }
                 }
 
                 var currentCustomer = req.currentCustomer.raw;
                 var isCRMCustomer = profileHelper.getCustomAttribute(currentCustomer.profile, "isCRMCustomer");
 
                 if (isCRMEnabled && registrationForm.valid) {
+                    crmMemberID = empty(crmMemberID) ? AuthHelper.getExternalCustomerID() : crmMemberID;
+                    if (customer.authenticated && empty(crmMemberID)) {
+                        crmMemberID = customer.profile && customer.profile.credentials.externalID ? customer.profile.credentials.externalID : "";
+                    }
                     var crmAccountStatus = CRMProfileHelper.createProfile(registrationForm, crmMemberID);
                     var crmAccountRes = crmAccountStatus.parseJSON();
 
                     if (crmAccountStatus.error) {
                         registrationForm.error = crmAccountStatus.error;
                         redirectEvent = "failure";
+                    }
+                    if (!crmAccountStatus.error) {
+                        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                        var authResponse = marigold.getOAuthMarigoldAPI();
+                        if (authResponse && authResponse.access_token) {
+                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, crmMemberID, authResponse.access_token);
+
+                            if (marigoldAccount && marigoldAccount.data) {
+                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
+
+                                if (profileUpdateResponse.error) {
+                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                                }
+                            } else {
+                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
+                            }
+                        } else {
+                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        }
                     }
 
                     if (currentCustomer.authenticated && !isCRMCustomer) {
@@ -291,25 +331,33 @@ server.replace(
                     registrationForm.clear();
                 }
             }
-
-            if (registrationForm.valid) {
-                var target = req.querystring.rurl || 1;
-                res.json({
-                    success: true,
-                    redirectUrl: URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString()
-                });
-
-                return next();
-            }
         } catch (e) {
             Logger.error(e.toString());
         }
 
-        var contentHelper = require("*/cartridge/scripts/helpers/content");
-        res.json({
-            fields: formErrors.getFormErrors(registrationForm),
-            serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
-        });
+        try {
+            if (registrationForm.valid) {
+                var target = req.querystring.rurl || 1;
+                var redirectUrl;
+                if (sourceApp) {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target, "sourceApp", sourceApp).toString()
+                } else {
+                    redirectUrl = URLUtils.url("Login-Show", "action", redirectEvent, "upgrade_profile", upgradeOnly, "rurl", target).toString();
+                }
+                res.json({
+                    success: true,
+                    redirectUrl: redirectUrl
+                });
+                return next();
+            } else {
+                res.json({
+                    fields: formErrors.getFormErrors(registrationForm),
+                    serviceErrorMessage: contentHelper.getUnavailableServiceErrorMessage()
+                });
+            }
+        } catch (e) {
+            Logger.error(e.toString());
+        }
 
         return next();
     }
@@ -371,6 +419,10 @@ server.replace(
         profileForm.customer.lastname.value = accountModel.profile.lastName;
         profileForm.customer.email.value = accountModel.profile.emailAddress;
         profileForm.customer.postalCode.value = accountModel.profile.zipCode;
+        profileForm.customer.firstnameKana.value = !empty(accountModel.profile.firstNameKatakana) ? accountModel.profile.firstNameKatakana: '';
+        profileForm.customer.lastnameKana.value = !empty(accountModel.profile.lastNameKatakana) ? accountModel.profile.lastNameKatakana : '';
+        profileForm.customer.gender.value = !empty(accountModel.profile.gender)? accountModel.profile.gender: '';
+        profileForm.customer.birthdate.value = !empty(accountModel.profile.dateOfBirth) ? accountModel.profile.dateOfBirth: '';
 
         // Get membership link
         var externalLinks = CRMProfileHelper.getExternalLinks();
@@ -398,14 +450,15 @@ server.replace(
                 customerBirthDate = customerProfile.formattedBirthDate;
 
                 registrationForm.customer.firstname.value = customerProfile.firstName;
-                registrationForm.customer.firstnameKana.value = customerProfile.firstNameKana;
+                registrationForm.customer.firstnameKana.value = !empty(accountModel.profile.firstNameKatakana) ? accountModel.profile.firstNameKatakana : '';
                 registrationForm.customer.lastname.value = customerProfile.lastName;
-                registrationForm.customer.lastnameKana.value = customerProfile.lastNameKana;
+                registrationForm.customer.lastnameKana.value = !empty(accountModel.profile.lastNameKatakana) ? accountModel.profile.lastNameKatakana : '';
                 registrationForm.customer.email.value = customerProfile.email;
-                registrationForm.customer.birthday.value = customerProfile.birthDate;
+                registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth ? accountModel.profile.dateOfBirth : '';
                 registrationForm.customer.dmsubscription.checked = customerProfile.dmSubscribed;
+                var genderValue = (!empty(accountModel.profile.gender) && accountModel.profile.gender !== "null" && accountModel.profile.gender !== undefined) ? accountModel.profile.gender : '';
                 registrationForm.customer.gender.options.forEach(function (gender) {
-                    if (gender.value === customerProfile.gender) {
+                    if (gender.value === genderValue) {
                         gender.checked = true;
                         registrationForm.customer.gender.selectedOption = gender;
                     }
@@ -504,6 +557,7 @@ server.replace(
     function (req, res, next) {
         var Transaction = require("dw/system/Transaction");
         var CustomerMgr = require("dw/customer/CustomerMgr");
+        var Logger = require("dw/system/Logger");
         var profileHelper = require("*/cartridge/scripts/helpers/profileHelper");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
         var formErrors = require("*/cartridge/scripts/formErrors");
@@ -520,6 +574,10 @@ server.replace(
             profileForm.customer.lastname.value = registrationForm.customer.lastname.value;
             profileForm.customer.email.value = registrationForm.customer.email.value;
             profileForm.customer.postalCode.value = registrationForm.customer.address.postalCode.value;
+            profileForm.customer.firstnameKana.value = registrationForm.customer.firstnameKana.value;
+            profileForm.customer.lastnameKana.value = registrationForm.customer.lastnameKana.value;
+            profileForm.customer.gender.value = registrationForm.customer.gender.value;
+            profileForm.customer.birthdate.value = registrationForm.customer.birthday.value;
         }
 
         var result = {
@@ -527,6 +585,10 @@ server.replace(
             lastName: profileForm.customer.lastname.value,
             emailAddress: profileForm.customer.email.value,
             zipCode: profileForm.customer.postalCode.value,
+            firstNameKatakana: profileForm.customer.firstnameKana.htmlValue,
+            lastNameKatakana: profileForm.customer.lastnameKana.htmlValue,
+            gender: profileForm.customer.gender.htmlValue,
+            birthDate: profileForm.customer.birthdate.htmlValue,
             profileForm: profileForm
         };
 
@@ -572,6 +634,26 @@ server.replace(
                     if (crmAccountStatus.error) {
                         registrationForm.error = crmAccountStatus.error;
                         registrationForm.valid = false;
+                    }
+
+                    if (!crmAccountStatus.error) {
+                        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                        var authResponse = marigold.getOAuthMarigoldAPI();
+                        if (authResponse && authResponse.access_token) {
+                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, memberID, authResponse.access_token);
+
+                            if (marigoldAccount && marigoldAccount.data) {
+                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
+
+                                if (profileUpdateResponse.error) {
+                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                                }
+                            } else {
+                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
+                            }
+                        } else {
+                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        }
                     }
                 } else {
                     registrationForm.valid = true;
@@ -629,7 +711,6 @@ server.replace(
     function (req, res, next) {
 
         var formErrors = require("*/cartridge/scripts/formErrors");
-
         var profileForm = server.forms.getForm("profile");
         var newPasswords = profileForm.login.newpasswords;
 
@@ -674,7 +755,6 @@ server.replace(
                             fields: formErrors.getFormErrors(profileForm)
                         });
                     }
-                    
                     
                     delete formInfo.currentPassword;
                     delete formInfo.newPassword;
@@ -959,10 +1039,10 @@ server.get(
     server.middleware.https,
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
-        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+        var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
         var contentHelper = require("*/cartridge/scripts/helpers/content");
 
-        var CouponListModel = new CRMCouponsList();
+        var CouponListModel = new MarigoldCouponsList();
         var rewards = CouponListModel.getSortedCouponList();
 
         res.render("account/rewards", {
@@ -1006,8 +1086,9 @@ server.get(
         var HashMap = require("dw/util/HashMap");
 
         var contentHelper = require("*/cartridge/scripts/helpers/content");
-        var CRMCouponModel = require("*/cartridge/scripts/helpers/CRMCoupon");
-        var coupon = new CRMCouponModel();
+
+        var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCouponDetails");
+        var coupon = new marigoldCouponModel();
 
         var model = new HashMap();
         model.coupon = coupon.getCoupon(req.querystring.couponID);
@@ -1148,6 +1229,10 @@ server.post(
                         "lastName": gapProfile.lastName,
                         "zipCode": gapProfile.zipCode,
                         "emailAddress": gapProfile.emailAddress,
+                        "firstNameKatakana": gapProfile.firstNameKatakana,
+                        "lastNameKatakana": gapProfile.lastNameKatakana,
+                        "gender": gapProfile.gender,
+                        "dateOfBirth": gapProfile.dateOfBirth,
                         "active": false
                     };
                     var deactivateResponse = gapProfileHelper.updateUserProfile(gapProfileData);
@@ -1229,7 +1314,21 @@ server.get(
         var contentHelper = require("*/cartridge/scripts/helpers/content");
         var profileHelper = require("*/cartridge/scripts/helpers/profile");
 
+        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var marigoldMemberProfile = require("*/cartridge/scripts/helpers/marigoldProfile");
+
         model.CRMProfile = profileHelper.getCRMProfileData(null, true);
+        var ssoTokenResponse = marigold.refreshSSOToken(null);
+        if (ssoTokenResponse) {
+            var marigoldProfileRes = marigold.getMemberProfile(ssoTokenResponse);
+            if (marigoldProfileRes && marigoldProfileRes.error && (marigoldProfileRes.error.message.name)) {
+                var newSSOToken = marigold.refreshSSOToken(marigoldProfileRes.error.message.name);
+                if (newSSOToken && newSSOToken.access_token) {
+                    marigoldProfileRes = marigold.getMemberProfile(newSSOToken.access_token);
+                }
+            }
+        }
+        model.marigoldProfile = ((marigoldProfileRes && marigoldProfileRes.success) ? marigoldMemberProfile.GetMembershipDetail(marigoldProfileRes) : null);
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
         var content = new Template("account/components/membershipDetail").render(model).text;
@@ -1265,8 +1364,25 @@ server.post(
         var externalCustomerID = AuthHelper.getExternalCustomerID();
         var result = CRMProfileHelper.redeemCoupon(externalCustomerID, req.querystring.rewardId);
 
+        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var ssoTokenResponse = marigold.refreshSSOToken(null);
+            
+        if (ssoTokenResponse) {
+            var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse, req.querystring.rewardId);
+            if (couponRedemptionStatus && couponRedemptionStatus.error && (couponRedemptionStatus.error.message.name)
+            ) {
+                var newSSOToken = marigold.refreshSSOToken(couponRedemptionStatus.name);
+                if (newSSOToken && newSSOToken.access_token) {
+                    couponRedemptionStatus = marigold.redeemCoupon(newSSOToken.access_token);
+                }
+            }
+        }
+    
         res.json({
-            success: !result.error
+            success: !result.error,
+            sqrcImageUrl: result.message ? result.message.sqrcImageUrl : null,
+            sqrcHint: Resource.msg("msg.sqrc.display.hint", "account", null),
+            sqrcErrorText: Resource.msg("msg.sqrc.error.msg", "account", null)
         });
 
         next();

@@ -12,6 +12,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var AuthHelper = require("*/cartridge/scripts/login/auth");
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
 
 /**
  * Login-Show : This endpoint is called to load the login page
@@ -39,15 +40,42 @@ server.replace(
         var brandHelper = require("*/cartridge/scripts/helpers/brand");
         var marketingBannerContentID = brandHelper.getContentId("membership-marketing-banner");
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
+        var accountHelpers = require("*/cartridge/scripts/account/accountHelpers");
+        var preferences = require("*/cartridge/scripts/helpers/preference");
+        var JSONHelper = require("*/cartridge/scripts/helpers/json");
+        var Enums = require("*/cartridge/scripts/helpers/enum");
+        var Logger = require("dw/system/Logger");
+        var profileLog = Logger.getLogger("PTJE-2684", "PTJE-2684");
+        var activeBrandID = brandHelper.getActiveBrandId();
 
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "login.show");
+
+        var brandurl = preferences.getValue("CRMExternalLinkUrls");
+        var app = JSONHelper.parse(brandurl);
+        var baseURL = app[activeBrandID] || null;
+        var sourceApp = !empty(req.querystring.sourceApp) ? req.querystring.sourceApp : null;
+        var action = req.querystring.action === "crm_upgrade" ? "crm_upgrade" : null;
+        if (!empty(sourceApp)) {
+            var sourceAppMapping = {
+                nativeAppLogin: "nativeRedirectLink",
+                crmLogin: "crmRedirectLink",
+                lineAppLogin: "crmRedirectLink"
+            };
+
+            if (sourceAppMapping[sourceApp]) {
+                session.custom.nativeURL = baseURL[sourceAppMapping[sourceApp]];
+                session.custom.sourceApp = sourceApp;
+            }
+        } else if (empty(action)) {
+            session.custom.nativeURL = null;
+        }
 
         var target = req.querystring.rurl || 1;
 
         var userName = "";
         var actionUrl = URLUtils.url("Account-Login", "rurl", target);
-        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW").relative().toString();
+        var createAccountUrl = URLUtils.url("Account-SubmitRegistration", "rurl", target, "mlink", "JP_REGISTER_NEW","sourceApp", session.custom.sourceApp).relative().toString();
         var continueLoginUrl = !empty(reentryRedirectUrls[target]) ? reentryRedirectUrls[target] : "Login-Show";
         var navTabValue = req.querystring.action;
         var profileDeactivated =  req.querystring.profileDeactivated;
@@ -66,34 +94,56 @@ server.replace(
 
         var profileForm = server.forms.getForm("profile");
         var registrationForm = server.forms.getForm("registration");
+        var accountModel = accountHelpers.getAccountModel(req);
+        if (accountModel && accountModel.profile && empty(accountModel.profile.dateOfBirth)) {
+            var customerNo = customer.profile && customer.profile.customerNo ? customer.profile.customerNo : ""
+            profileLog.info("dateOfBirth is empty for profile: " + customerNo);
+        }
+        if(!empty(accountModel && accountModel.profile && accountModel.profile.firstNameKatakana && accountModel.profile.lastNameKatakana)) {
+            registrationForm.customer.firstnameKana.value = accountModel.profile.firstNameKatakana;
+            registrationForm.customer.lastnameKana.value = accountModel.profile.lastNameKatakana;
+            registrationForm.customer.birthday.value = accountModel.profile.dateOfBirth;
+            registrationForm.customer.gender.options.forEach(function (gender) {
+            if (gender.value === accountModel.profile.gender) {
+                    gender.checked = true;
+                    registrationForm.customer.gender.selectedOption = gender;
+                }
+            });
+        };
 
         session.custom.oauthRedirect = req.querystring.rurl || URLUtils.url("Account-Show", "sign_in", true).toString();
 
-        var clicks = session.getClickStream().getClicks();
-        var url;
-        for (var i = clicks.length -1; i >= 0; i--) {
-            var pipelineName = clicks[i].pipelineName;
-            if (pipelineName == "Product-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Search-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Cart-Show") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Checkout-Begin") {
-                url = clicks[i].url;
-                break;
-            } else if (pipelineName == "Home-Show" || pipelineName == "Default-Start") {
-                url = clicks[i].url;
-                break;
+        if (navTabValue === "failure") {
+            if (req.currentCustomer.raw && req.currentCustomer.raw.authenticated) {
+                session.custom.login_url = URLUtils.url("Account-Show").toString();
             }
-        }
-        var redirectUrl = url ? url : "";
+        } else {
+            var clicks = session.getClickStream().getClicks();
+            var url;
+            for (var i = clicks.length -1; i >= 0; i--) {
+                var pipelineName = clicks[i].pipelineName;
+                if (pipelineName == "Product-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Search-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Cart-Show") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Checkout-Begin") {
+                    url = clicks[i].url;
+                    break;
+                } else if (pipelineName == "Home-Show" || pipelineName == "Default-Start") {
+                    url = clicks[i].url;
+                    break;
+                }
+            }
+            var redirectUrl = url ? url : "";
 
-        if (!empty(redirectUrl)) {
-            session.custom.login_url = redirectUrl;
+            if (!empty(redirectUrl)) {
+                session.custom.login_url = redirectUrl;
+            }
         }
 
         var externalCRMLinks = CRMProfileHelper.getExternalLinks();
@@ -119,7 +169,9 @@ server.replace(
             crmProfileUpgrade: req.querystring.upgrade_profile == "true",
             membershipTermsGap: externalCRMLinks.membershipTermsGAP,
             membershipTermsBr: externalCRMLinks.membershipTermsBR,
-            integrationUrl: URLUtils.url("Login-CRMLogin")
+            integrationUrl: URLUtils.url("Login-CRMLogin"),
+            sourceApp: sourceApp,
+            linkRedirectUrl: session.custom.nativeURL || null
         });
 
         next();
@@ -339,6 +391,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
                 var profileHelper = require("*/cartridge/scripts/helpers/profile");
                 var CRMProfile = profileHelper.getCRMProfileData(userID, false);
 
+
                 Transaction.wrap(function () {
                     authenticatedCustomerProfile.custom.isCRMCustomer = !CRMProfile.empty && CRMProfile.active;
                     req.session.privacyCache.set("CRMProfileDeactivated", !CRMProfile.empty && !CRMProfile.active);
@@ -359,6 +412,40 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
             }
 
             req.session.privacyCache.set("isGuestCheckout", false);
+
+            // Sync receive_reward_brands from CRM to Marigold if missing
+            var authResponse = marigold.getOAuthMarigoldAPI();
+            if (authResponse && authResponse.access_token) {
+                var marigoldAccount = marigold.createMarigoldMemberSSO(null, userID, authResponse.access_token);
+                if (marigoldAccount && marigoldAccount.data) {
+                    var marigoldProfileRes = marigold.getMemberProfile(marigoldAccount.data.access_token);
+                    var rewardsBrandsValue = marigoldProfileRes.data.receive_reward_brands;
+                    if (empty(rewardsBrandsValue)) {
+                        var crmProfileData = CRMProfileHelper.getCustomerProfile(userID, false);
+                        var crmProfileDataResponse = crmProfileData.error == null && crmProfileData.response ?
+                            JSONHelper.parse(crmProfileData.response) : null;
+                        var profileData = crmProfileDataResponse != null && crmProfileDataResponse.message ? crmProfileDataResponse.message : null;
+                        if (profileData && profileData.receiveRewardBrands) {
+                            var rewardsBrandsArray = profileData.receiveRewardBrands;
+                            var rewardsBrandsValueArray = [];
+                            for (var i = 0; i < rewardsBrandsArray.length; i++) {
+                                rewardsBrandsValueArray.push(rewardsBrandsArray[i]);
+                            }
+                            rewardsBrandsValue = rewardsBrandsValueArray.join(",");
+                            var profileDataObject = {
+                                customer: {
+                                    brandpreference: rewardsBrandsValue
+                                }
+                            };
+
+                            var profileUpdateResponse = marigold.updateProfile(profileDataObject, marigoldAccount.data.access_token);
+                            if (profileUpdateResponse.error) {
+                                Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                            }
+                        }
+                    }
+                }
+            }
 
             // renders success page after login successfully
             res.render("/login/success", {

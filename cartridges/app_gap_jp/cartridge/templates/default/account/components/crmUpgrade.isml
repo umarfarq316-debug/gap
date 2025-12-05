@@ -10,21 +10,6 @@
                 <div class="upgrade-benefits">
                     <iscontentasset aid="${brandHelper.getContentId('upgrade-benefits')}" />
                 </div>
-                <iscontentasset aid="${brandHelper.getContentId('account-upgrade-title')}" />
-                <div class="d-flex flex-row upgrade-account-options gap-4">
-                    <div class="d-flex align-items-center custom-radio">
-                        <input type="radio" class="invisible" id="crm-login-link" data-id="membership-upgrade" name="upgrade-account" value="yes" />
-                        <label for="crm-login-link">
-                            <isprint value="${Resource.msg("label.account.crm.promp.yes", "account", null)}" encoding="off" />
-                        </label>
-                    </div>
-                    <div class="d-flex align-items-center custom-radio">
-                        <input type="radio" class="invisible" id="crm-create-account" data-id="membership-form" name="upgrade-account"  value="no" />
-                        <label for="crm-create-account">
-                            <isprint value="${Resource.msg("label.account.crm.promp.no", "account", null)}" encoding="off" />
-                        </label>
-                    </div>
-                </div>
                 <div id="membership-upgrade" class="create-account-container d-none">
                     <div class="row">
                         <div class="col">
@@ -54,15 +39,7 @@
                     </div>
                 </div>
                 <div class="service-error"></div>
-                <div id="membership-form" class="create-account-container mt-4 d-none">
-                    <div class="info-text">
-                        <p class="info-content">
-                            <isprint value="${Resource.msg("label.info.upgrade.fields.fill", "account", null)}" encoding="off" />
-                        </p>
-                        <a href="${URLUtils.url('Account-Show')}">
-                            <isprint value="${Resource.msg("label.crm.upgrade.later", "account", null)}" encoding="off" />
-                        </a>
-                    </div>
+                <div id="membership-form" class="create-account-container">
                     <isinclude template="account/components/crmProfileEditForm" />
                 </div>
             </div>

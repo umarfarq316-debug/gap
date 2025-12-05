@@ -1,5 +1,6 @@
 <div class="card card-summary">
     <isset name="profileAttribute" value="${pdict.CRMProfile}" scope="page" />
+    <isset name="genderInfo" value="${(!empty(pdict.account.profile.gender) && pdict.account.profile.gender != "null") ? pdict.account.profile.gender : ''}" scope="page"/>
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="card-header-custom email-title">
             <isinlinesvg svg_src="icon-profile" svg_width="32" />
@@ -24,15 +25,17 @@
                             <isprint value="${profileAttribute.firstName}" />
                         </span>
                     </div>
-                    <div class="profile-detail">
-                        <span class="profile-label kana-label">
-                            <isprint value="${Resource.msg('label.profile.name.Katakana','account',null)}" encoding="off" />
-                        </span>
-                        <span>
-                            <isprint value="${profileAttribute.lastNameKana}" />
-                            <isprint value="${profileAttribute.firstNameKana}" />
-                        </span>
-                    </div>
+                    <isif condition="${(!empty(pdict.account.profile.lastNameKatakana) && pdict.account.profile.lastNameKatakana != 'null') || (!empty(pdict.account.profile.firstNameKatakana) && pdict.account.profile.firstNameKatakana != 'null')}">
+                        <div class="profile-detail">
+                            <span class="profile-label kana-label">
+                                <isprint value="${Resource.msg('label.profile.name.Katakana','account',null)}" encoding="off" />
+                            </span>
+                            <span>
+                                <isprint value="${(!empty(pdict.account.profile.lastNameKatakana) && pdict.account.profile.lastNameKatakana != "null") ? pdict.account.profile.lastNameKatakana : ''}" />
+                                <isprint value="${(!empty(pdict.account.profile.firstNameKatakana) && pdict.account.profile.firstNameKatakana != "null") ? pdict.account.profile.firstNameKatakana : ''}" />
+                            </span>
+                        </div>
+                    </isif>
                 <iselse>
                     <div class="profile-detail">
                         <span class="profile-label">${Resource.msg('label.profile.lastname','account',null)}</span>
@@ -73,21 +76,23 @@
                                     <isprint value="${Resource.msg('label.profile.gender','account',null)}" />
                                 </span>
                                 <span>
-                                    <isif condition="${!profileAttribute.gender.includes("other")}">
-                                        <isprint value="${Resource.msg('profile.'+profileAttribute.gender+'.gender.display','account',null)}" encoding="on" />
+                                    <isif condition="${!empty(genderInfo) && !genderInfo.includes("other")}">
+                                        <isprint value="${Resource.msg('profile.'+genderInfo+'.gender.display','account',null)}" encoding="on" />
                                     <iselse>
                                         <isprint value="${Resource.msg('profile.other.gender.display','account',null)}" encoding="on" />
                                     </isif>
                                 </span>
                             </div>
-                            <div class="profile-detail">
-                                <span class="profile-label">
-                                    <isprint value="${Resource.msg('label.profile.birthday','account',null)}" />
-                                </span>
-                                <span>
-                                    <isprint value="${profileAttribute.formattedBirthDate}" encoding="on" />
-                                </span>
-                            </div>
+                            <isif condition="${!empty(pdict.account.profile.dateOfBirth) && pdict.account.profile.dateOfBirth != 'null'}">
+                                <div class="profile-detail">
+                                    <span class="profile-label">
+                                        <isprint value="${Resource.msg('label.profile.birthday','account',null)}" />
+                                    </span>
+                                    <span>
+                                        <isprint value="${(!empty(pdict.account.profile.dateOfBirth) && pdict.account.profile.dateOfBirth != "null") ? Resource.msgf("profile.birthdate.format", "account", null, pdict.account.profile.dateOfBirth.split("-")) : ''}" encoding="on" />
+                                    </span>
+                                </div>
+                            </isif>
                             <isif condition="${!empty(profileAttribute.phone)}">
                                 <div class="profile-detail">
                                     <span class="profile-label">

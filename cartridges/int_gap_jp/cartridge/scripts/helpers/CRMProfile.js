@@ -110,6 +110,7 @@ CRMProfile.prototype.init = function () {
             }
 
             this.getMembershipDetails(customerProfile);
+            this.getMembershipDetail(customerProfile);
         }
     } catch (error) {
         Logger.error("Error in CRMProfile.init: {0}", error);

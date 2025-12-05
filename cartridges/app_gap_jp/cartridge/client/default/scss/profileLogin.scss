@@ -1,0 +1,22 @@
+
+.crm-edit-profile-form {
+  .form-group {
+    .birthday-selector {
+      &.custom-select {
+        padding: 1.2rem 0.8rem;
+        -webkit-appearance: none;
+        border-radius: 0;
+        border-color: #c5c7d0;
+        width: 9.8rem;
+        height: 4.8rem;
+      }
+    }
+
+    .form-control-label {
+      visibility: visible;
+      position: absolute;
+      top: -0.8rem;
+      left: 0.8rem;
+    }
+  }
+}
