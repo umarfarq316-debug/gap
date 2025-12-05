@@ -191,7 +191,7 @@
             <isprint value="${pdict.registrationForm.customer.birthday.label}" encoding="htmlcontent" />
             <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
         </div>
-        <isif condition="${(isProfileEditForm || pdict.navTabValue === 'crm_upgrade') && !empty(pdict.registrationForm.customer.birthday.value)}">
+        <isif condition="${!empty(pdict.registrationForm.customer.birthday.value) && (pdict.registrationForm.customer.birthday.value !== "undefined")}">
             <span class="birth-date d-block">
                 <isprint value="${Resource.msgf("profile.birthdate.format", "account", null, pdict.registrationForm.customer.birthday.value.split("-"))}" encoding="on" />
             </span>
