@@ -105,15 +105,13 @@
                                     <hr class="line-header-divider">
                                 </isif>
                                 <div class="add-to-cart-modal-carousel">
-                                    <isif condition="${!empty(pdict) && pdict.action != 'Product-ShowQuickView'}">
-                                        <div class="recommend" id="modal-recomm">
-                                            <isif condition="${brandHelper.isGAPBrand()}">
-                                                <isslot id="popupmodal-gap" context="global" description="Recommendation" />
-                                            <iselse>
-                                                <isslot id="popupmodal-br" context="global" description="Recommendation" />
-                                            </isif>
-                                        </div>
-                                    </isif>
+                                    <div class="recommend" id="modal-recomm">
+                                        <isif condition="${brandHelper.isGAPBrand()}">
+                                            <isslot id="popupmodal-gap" context="global" description="Recommendation" />
+                                        <iselse>
+                                            <isslot id="popupmodal-br" context="global" description="Recommendation" />
+                                        </isif>
+                                    </div>
                                     <isloop items="${pdict.items}" var="lineItem">
                                         <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
                                             <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
