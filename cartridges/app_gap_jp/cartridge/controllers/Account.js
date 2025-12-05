@@ -1273,4 +1273,9 @@ server.post(
     }
 );
 
+server.get("ShowPoints", function (req, res, next) {
+    res.render("account/points", {});
+    next();
+});
+
 module.exports = server.exports();

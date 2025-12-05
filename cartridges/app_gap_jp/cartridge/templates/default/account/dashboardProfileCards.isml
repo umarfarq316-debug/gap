@@ -8,7 +8,9 @@
         <!---Rewards--->
         <isinclude template="account/rewardsCard"/>
         <div class="points-page pb-2">
-            <div class="link-to-point-page"> Points page</div>
+            <div class="link-to-point-page">
+                <a href="${URLUtils.url('Account-ShowPoints')}">Points page</a>
+            </div>
         </div>
         <!---Profile--->
         <isinclude template="account/profileCard"/>
