@@ -183,6 +183,7 @@ function findNearestBopisStores(options) {
  */
 function getAllBopisEnabledStores(options) {
     var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+    var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var stores = [];
     var brandCode = options && options.brand ? String(options.brand).toLowerCase() : "";
     var lat = (options && typeof options.lat === "number") ? options.lat : null;
@@ -225,18 +226,38 @@ function getAllBopisEnabledStores(options) {
                 address1: s.address1,
                 address2: s.address2,
                 storeHours: s.storeHours,
-                storeBrand: s.custom.brand
+                storeBrand: s.custom.brand,
+                storeRegion: s.custom.region
             });
         }
         storeList.close();
-        if (lat !== null && lon !== null){
-            stores.sort(function (a, b) {
-                if (a.distanceKm == null && b.distanceKm == null) return a.name.localeCompare(b.name);
-                if (a.distanceKm == null) return 1;
-                if (b.distanceKm == null) return -1;
-                if (a.distanceKm === b.distanceKm) return a.name.localeCompare(b.name);
-                return a.distanceKm - b.distanceKm;
-            });
+        if (Array.isArray(stores) && stores.length > 0) {
+            if (lat !== null && lon !== null) {
+                stores.sort(function (a, b) {
+                    if (a.distanceKm == null && b.distanceKm == null) return a.name.localeCompare(b.name);
+                    if (a.distanceKm == null) return 1;
+                    if (b.distanceKm == null) return -1;
+                    if (a.distanceKm === b.distanceKm) return a.name.localeCompare(b.name);
+                    return a.distanceKm - b.distanceKm;
+                });
+            } else {
+                var regionOrder = preferenceHelper.getValue("bopisRegionOrderObj") || {};
+                if (typeof regionOrder === "string") {
+                    regionOrder = JSON.parse(regionOrder);
+                }
+                stores.sort(function (a, b) {
+                    const regionA = regionOrder[a.storeRegion] || 999;
+                    const regionB = regionOrder[b.storeRegion] || 999;
+
+                    // Sort by region order
+                    if (regionA !== regionB) {
+                        return regionA - regionB;
+                    }
+
+                    // If same region, sort by store ID
+                    return Number(a.id) - Number(b.id);
+                });
+            }
         }
     } catch (e) {
         stores = [];
