@@ -4,7 +4,9 @@
             <isinlinesvg svg_src="icon-coupon" svg_width="32" />
             <isprint value="${Resource.msgf('label.coupons','account',null, pdict.rewards.totalCoupons)}" encoding="on" />
         </h2>
-        <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
+        <a href="${URLUtils.https('Account-Rewards')}">
+            <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
+        </a>
     </div>
     <isset name="couponsEmpty" value="${false}" scope="page"/>
     <isif condition="${!!pdict.rewards.serviceErrorMessage}">

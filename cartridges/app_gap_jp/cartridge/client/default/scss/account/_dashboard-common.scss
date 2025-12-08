@@ -352,8 +352,8 @@
 
 .card-summary {
     background-color: $white;
-    box-shadow: 0 2px 10px $bright-gray;
-    border: 0;
+    border: 1px solid $gallery-silver;
+    border-radius: 4px;
 
     @include media-breakpoint-down(md) {
         margin: 0 rem-calc(16 16);
@@ -392,7 +392,9 @@
             &.svg-icon-card,
             &.svg-icon-heart-white,
             &.svg-icon-orders,
-            &.svg-bg-icon-refresh {
+            &.svg-bg-icon-refresh,
+            &.svg-icon-refresh,
+            &.svg-icon-points {
                 background-color: transparent;
             }
 
@@ -400,7 +402,7 @@
                 height: 24px;
                 flex-shrink: 0;
                 margin-right: 0;
-                transform: rotate(-90deg);
+                cursor: pointer;
             }
         }
     }
@@ -611,14 +613,9 @@
 
 .toggle-area {
     width: 100%;
-    background-image: url($icon-arrow-up-black);
     background-repeat: no-repeat;
     background-position: right;
     background-size: rem-calc(16);
-
-    &.collapsed {
-        background-image: url($icon-arrow-down);
-    }
 }
 
 .credit-card-info {
@@ -674,7 +671,7 @@
 }
 
 .return-portal {
-    padding: rem-calc(24);
+    // padding: rem-calc(24);
     background-color: $white;
 
     @include media-breakpoint-down(lg) {
@@ -748,6 +745,10 @@
         line-height: rem-calc(24);
         color: $nero;
         padding: rem-calc(16 0 10);
+    }
+
+    .return-item-btn {
+        padding-bottom: 24px !important;
     }
 
     .return-item-btn a {
@@ -888,5 +889,52 @@
                 color: $nero;
             }
         }
+    }
+}
+
+.card.card-summary > .card-header.card-summary-custom {
+    box-shadow: 0 0;
+}
+
+.point-card-body {
+    .click-me {
+        display: flex;
+        height: 48px;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 0;
+        background-color: #fff;
+        color: #2b2b2b;
+
+        &:hover {
+            color: black;
+            background-color: #fff;
+        }
+    }
+
+    .point-count {
+        color: var(--Text-Black-100, #2B2B2B);
+        text-align: center;
+        // font-family: "Gap Sans";
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.72px;
+    }
+
+    .point-text {
+        color: var(--Text-Black-100, #2B2B2B);
+        // font-family: "Heisei Kaku Gothic Std";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+    }
+
+    .point-expire {
+        padding-right: 8px;
     }
 }

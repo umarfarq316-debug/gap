@@ -1,0 +1,23 @@
+<div class="card card-summary mb-2">
+    <div class="card-header d-flex align-items-center justify-content-between pb-2">
+        <h2 class="card-header-custom email-title">
+            <isinlinesvg svg_src="icon-points" svg_width="20" />
+            <isprint value="${Resource.msg('label.points','account',null)}" encoding="on" />
+        </h2>
+        <a href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">${Resource.msg('link.history','account',null)}</a>
+    </div>
+    <div class="card-body point-card-body p-2">
+        <div class="d-flex align-items-center justify-content-between pb-2">
+            <div>
+                <isprint value=" ${Resource.msgf('points.label', 'account', null, (pdict.points && pdict.points.count) || 0)}" encoding="off" />
+            </div>
+            <div class="d-flex">
+                <span class="point-expire"> <isprint value="${Resource.msg('label.expiration', 'account', null)}" encoding="on" /> </span>
+                <span> <isprint value="${'2025/05/29'}" encoding="on" /> </span>
+            </div>
+        </div>
+        <a class="card-link btn no-sign click-me" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">
+            <isprint value="${Resource.msg("label.click.me","account",null)}" />
+        </a>
+    </div>
+</div>

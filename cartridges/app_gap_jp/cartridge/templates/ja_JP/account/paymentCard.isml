@@ -1,30 +1,13 @@
 <div class="card card-summary mt-2 payment-card">
-    <div class="card-header payments-header d-flex align-items-center justify-content-start flex-column no-border py-0 toggled-card">
+    <div class="card-header d-flex align-items-center justify-content-start flex-column no-border py-0 toggled-card card-summary-custom">
         <h2 class="card-header-custom email-title text-start w-100">
-            <a data-bs-toggle="collapse" class="toggle-area collapsed" href="#paymentsCard" role="button" aria-expanded="false" aria-controls="paymentsCard">
+            <div class="toggle-area">
                 <isinlinesvg svg_src="icon-card" svg_width="32" />
                 <isprint value="${Resource.msg('label.payment','account',null)}" encoding="off" />
+            </div>
+            <a href="${pdict.viewSavedPaymentsUrl}">
+                <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
             </a>
         </h2>
-    </div>
-    <div class="collapse card-body email-card" id="paymentsCard">
-        <div class="empty-list-card d-none">
-            <isprint value="${Resource.msg('info.msg.saved.cards.unavailable','payment',null)}" encoding="off" />
-        </div>
-        <div class="service-error-card d-none">
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-            </div>
-        </div>
-    </div>
-    <div class="d-lg-flex justify-content-start card-body email-card card-buttons">
-        <a href="${pdict.viewSavedPaymentsUrl}"  class="card-link btn plus-sign no-sign view-payments me-1"
-            aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}"
-            >
-            <isprint value="${Resource.msg('link.view.payments','account',null)}" encoding="off" />
-        </a>
-        <a href="${pdict.addPaymentUrl}" class="card-link btn plus-sign add-payment-link ms-0" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">
-            <isprint value="${Resource.msg('link.add.payments','account',null)}" encoding="off" />
-        </a>
     </div>
 </div>
