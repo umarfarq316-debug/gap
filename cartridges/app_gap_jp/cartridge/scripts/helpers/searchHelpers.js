@@ -479,6 +479,8 @@ base.search = function (req, res) {
 base.getFilteredSuggestions = function (popularSuggestions, regex) {
     var filteredPopularSuggestions = [];
     var phrases = (popularSuggestions && popularSuggestions.phrases) || [];
+    // Limit number of suggestions
+    var maxFilteredPopularSuggestions = preferences.getValue("maxFilteredPopularSuggestions");
 
     if (!phrases.length) {
         filteredPopularSuggestions.available = false;
@@ -486,19 +488,17 @@ base.getFilteredSuggestions = function (popularSuggestions, regex) {
     }
 
     for (var i = 0; i < phrases.length; i++) {
-        var p_suggestion = phrases[i];
-        if (regex.test(p_suggestion.value)) {
-            // Limit number of suggestions
-            var maxFilteredPopularSuggestions = preferences.getValue("maxFilteredPopularSuggestions");
+        var popularSuggestion = phrases[i];
+        if (regex.test(popularSuggestion.value)) {
             if (filteredPopularSuggestions.length >= maxFilteredPopularSuggestions) {
                 break;
             }
+            var parts = popularSuggestion.value.split(regex);
             // Highlight once
-            var parts = p_suggestion.value.split(regex);
-            p_suggestion.value = parts.map(part => {
+            popularSuggestion.value = parts.map(part => {
                 return regex.test(part) ? part : `<b>${part}</b>`;
             }).join("");
-            filteredPopularSuggestions.push(p_suggestion);
+            filteredPopularSuggestions.push(popularSuggestion);
         }
     }
 
