@@ -7751,6 +7751,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>20</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="bopisRegionOrderObj">
+                <display-name xml:lang="x-default">Bopis Region Order Object</display-name>
+                <description xml:lang="x-default">Controls the BOPIS store display order based on the region sequence set in this configuration.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="maxOrderQty">
                 <display-name xml:lang="x-default">MaximumOrderQuantity</display-name>
                 <type>text</type>
@@ -7991,7 +7998,6 @@
                 <attribute attribute-id="overlayBadgeColor"/>
                 <attribute attribute-id="remorsePeriodDuration"/>
                 <attribute attribute-id="enableLoginAndAccountSection"/>
-                <attribute attribute-id="maxBopisQty"/>
             </attribute-group>
             <attribute-group group-id="Optimizely">
                 <display-name xml:lang="x-default">Optimizely Configurations</display-name>
@@ -8237,6 +8243,11 @@
             <attribute-group group-id="FindMine">
                 <display-name xml:lang="x-default">FindMine Configuration</display-name>
                 <attribute attribute-id="fmConfiguration"/>
+            </attribute-group>
+            <attribute-group group-id="BOPIS Configurations">
+                <display-name xml:lang="x-default">BOPIS Configurations</display-name>
+                <attribute attribute-id="bopisRegionOrderObj"/>
+                <attribute attribute-id="maxBopisQty"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
