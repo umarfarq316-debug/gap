@@ -9,6 +9,7 @@
 @import "account-modals";
 @import "order-history";
 @import "coupons";
+@import "points";
 @import "../br/variables";
 
 .account-dashboard-container {
@@ -567,5 +568,14 @@
                 }
             }
         }
+    }
+}
+
+.points-tabs-section {
+    .nav-tabs .nav-link {
+        border: 0;
+    }
+    .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+        box-shadow: 0 -4px 0 0 #000 inset;
     }
 }
