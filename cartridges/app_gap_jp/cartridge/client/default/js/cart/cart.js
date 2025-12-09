@@ -531,20 +531,64 @@ function handleSpinnerWithNoGeolocationPermission() {
     );
 }
 
-function getBopisStoresWithoutLocation () {
-    var $url = $('#bopis-collapse').data('action');
+function getBopisStoreList (url) {
     $.ajax({
-        url: $url,
+        url: url,
         type: 'GET',
         dataType: 'html',
         success: function (response) {
             $('#bopis-storelocation-list-container').empty().append(response);
-            $('.distance-unknown').html('');
+        },
+        error: function () {
+            console.error('Failed to fetch store locations.');
         },
         complete: function () {
             $.spinner().stop();
         }
     });
+}
+
+function getBopisStoresWithoutLocation () {
+    var $url = $('#bopis-collapse').data('action');
+    var $gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
+    var $brProductCount = $('.card-product-info-wrapper').find('.has-br').length;
+    var $brand;
+    if ($gapProductCount === 0) {
+        $brand = "BR";
+    } else if ($brProductCount === 0) {
+        $brand = "GAP";
+    }
+    var $urlParams = {
+        brand: $brand
+    };
+    $url = appendToUrl($url, $urlParams);
+    if($brand) {
+        getBopisStoreList($url);
+    }
+}
+
+function getBopisStoreWithLocation () {
+    var gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
+    var brProductCount = $('.card-product-info-wrapper').find('.has-br').length;
+    var brand;
+    if (gapProductCount === 0) {
+        brand = "BR";
+    } else if (brProductCount === 0) {
+        brand = "GAP";
+    }
+    if (brand) {
+        navigator.geolocation.getCurrentPosition(function (position) {
+            var url = $('#bopis-collapse').data('action');
+            var urlParams;
+            urlParams = {
+                lat: position.coords.latitude,
+                long: position.coords.longitude,
+                brand: brand
+            };
+            url = appendToUrl(url, urlParams);
+            getBopisStoreList(url);
+        });
+    }
 }
 
 module.exports = function () {
@@ -1735,9 +1779,20 @@ module.exports = function () {
                 $.spinner().stop();
                 return;
             }
-            if (brand !== 'エリア') {
+            if (brand === 'GAP' || brand === 'BR') {
                 $.spinner().start();
                 handleSpinnerWithNoGeolocationPermission();
+                navigator.permissions.query({ name: 'geolocation' })
+                    .then(function (p) {
+                        console.log("===" + p.state);
+                        if(p.state !== 'granted') {
+                            var urlParams = {
+                                brand: brand
+                            };
+                            url = appendToUrl(url, urlParams);
+                            getBopisStoreList(url);
+                        }
+                    });
                 navigator.geolocation.getCurrentPosition(function (position) {
                     var urlParams = {
                         lat: position.coords.latitude,
@@ -1745,20 +1800,7 @@ module.exports = function () {
                         brand: brand
                     };
                     url = appendToUrl(url, urlParams);
-                    $.ajax({
-                        url: url,
-                        type: 'GET',
-                        dataType: 'html',
-                        success: function (response) {
-                            $('#bopis-storelocation-list-container').empty().append(response);
-                        },
-                        error: function () {
-                            console.error('Failed to fetch store locations.');
-                        },
-                        complete: function () {
-                            $.spinner().stop();
-                        }
-                    });
+                    getBopisStoreList(url);
                 });
             }
         });
@@ -1766,9 +1808,15 @@ module.exports = function () {
         $(document).on('click','#use-my-currnet-lolcation', function (e) {
             e.preventDefault();
             var url = $('#bopis-collapse').data('action');
-            var selectedBopisStore = frontendUtils.getCookie('bopisSelectedStoreandBrand');
-            if (selectedBopisStore) {
-                var parseSelectedBopisStore = JSON.parse(selectedBopisStore);
+            var gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
+            var brProductCount = $('.card-product-info-wrapper').find('.has-br').length;
+            var storeBrand;
+            if (gapProductCount === 0) {
+                storeBrand = 'BR';
+            } else if (brProductCount === 0) {
+                storeBrand = 'GAP';
+            } else if (gapProductCount !== 0 && brProductCount !== 0) {
+                storeBrand = $('#regionSelectBopis').find(':selected').val();
             }
             var urlParams;
             $.spinner().start();
@@ -1778,34 +1826,16 @@ module.exports = function () {
             }
             handleSpinnerWithNoGeolocationPermission();
             navigator.geolocation.getCurrentPosition(function (position) {
-                if(selectedBopisStore) {
-                    urlParams = {
-                        lat: position.coords.latitude,
-                        long: position.coords.longitude,
-                        storeId: parseSelectedBopisStore.storeId,
-                        brand: parseSelectedBopisStore.brand
-                    };
-                } else {
-                    urlParams = {
-                        lat: position.coords.latitude,
-                        long: position.coords.longitude
-                    };
-                }
+                urlParams = {
+                    lat: position.coords.latitude,
+                    long: position.coords.longitude,
+                    brand: storeBrand
+                };
                 url = appendToUrl(url, urlParams);
-                $.ajax({
-                    url: url,
-                    type: 'GET',
-                    dataType: 'html',
-                    success: function (response) {
-                        $('#bopis-storelocation-list-container').empty().append(response);
-                    },
-                    error: function () {
-                        console.error('Failed to fetch store locations.');
-                    },
-                    complete: function () {
-                        $.spinner().stop();
-                    }
-                });
+                if (storeBrand && (storeBrand === 'GAP' || storeBrand === 'BR')) {
+                    getBopisStoreList(url);
+                }
+                $.spinner().stop();
             });
         });
     });
@@ -1921,9 +1951,6 @@ module.exports = function () {
 
     $(document).ready(function () {
         var $selectedStoreId = $('#selected-store-name').data('storeid');
-        function getBopisStoreWithLocation() {
-            $('#use-my-currnet-lolcation').trigger('click');
-        }
         // If no store selected → fall back immediately
         if (!$selectedStoreId) {
             getBopisStoresWithoutLocation();
