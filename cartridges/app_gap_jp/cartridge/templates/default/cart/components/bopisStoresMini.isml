@@ -12,7 +12,7 @@
                   <isif condition="${s.distanceKm != null}">
                     ${s.distanceKm} km
                   <iselse>
-                    <span class="distance-unknown">${Resource.msg("bopis.label.distance.unknown", "cart", null)}</span>
+                    <span class="distance-unknown"></span>
                   </isif>
                 </p>
                 <input type="hidden" name="store-address1" value="${s.address1}"/>
