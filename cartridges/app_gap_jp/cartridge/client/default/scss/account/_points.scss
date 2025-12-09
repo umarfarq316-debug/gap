@@ -1,0 +1,138 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.points-page {
+    color: $tundora;
+}
+.points-header-section {
+    .points-header-title {
+        color: $onyx;
+        font-size: 23px; 
+        font-weight: 400;
+        line-height: 32px;
+    }
+
+}
+.points-count-details {
+    color: #2B2B2B;
+    .available-text {
+        font-size: 12px;  
+        font-weight: 300;
+        line-height: 16px;
+    }
+    .points-count {
+        font-size: 23px; 
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.69px;
+    }
+    .point-label {
+        font-size: 12px; 
+        font-weight: 700;
+        line-height: 16px;
+    }
+}
+.points-details-section {
+    border-radius: 4px;
+    border: 1px solid $gallery-silver;
+    padding: rem-calc(16);
+}
+
+.points-tabs-section {
+    .nav-tabs{
+        display: flex;
+        .nav-item {
+            flex: 1;
+        }
+    }
+    .nav-tabs .nav-link {
+        border: 0;
+        padding: 16px 24px;
+        width: 100%;
+        font-size: 14px; 
+        font-weight: 700;
+        line-height: 24px;
+        color: #6B6B6B;
+    }
+    .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+        box-shadow: 0 -4px 0 0 #002554 inset;
+        color: #2B2B2B;
+    }
+
+    .points-messages {
+        margin-top: 10px;
+        font-size: 12px; 
+        font-weight: 400;
+        line-height: 20px; 
+        color: #6B6B6B;
+    }
+}
+
+.static-msg {
+    font-size: 14px; 
+    font-weight: 300;
+    line-height: 24px; 
+}
+.points-tabs-section {
+    margin-top: 10px;
+}
+.points-history-row  {
+    border-bottom: 1px solid $gallery-silver;
+    padding-bottom: 16px;
+    margin: 10px 0;
+    &:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+    }
+    .points-history-header {
+        padding-bottom: 16px;
+        .points-history-header-text {
+            color:   #2B2B2B;
+            font-size: 16px; 
+            font-weight: 700;
+            line-height: 22px;
+        }
+        .points-history-logo {
+            width: 25px;
+        }
+    }
+    .points-history-details{ 
+        font-size: 16px; 
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.48px;
+    }
+    .points-history-badge{
+        padding: 8px;
+        background-color: #F7F7F8;
+        font-size: 9px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 12px; 
+        color: #2B2B2B;
+    }
+}
+
+.see-more-wrap{
+    margin: 16px 0;
+    .see-more-btn { 
+        height: 48px;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #2B2B2B;
+        color: #2B2B2B;
+        font-size: 14px; 
+        font-weight: 400;
+        line-height: 24px;  
+        letter-spacing: 0.28px;
+        text-align: center;
+    }
+}
+.return-to-account {
+    padding: 8px 16px;
+    text-align: center;
+    margin-bottom: 80px;
+}

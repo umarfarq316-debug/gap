@@ -1,47 +1,144 @@
 <isdecorate template="common/layout/page">
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
-        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId(); 
-        assets.addCss("/css/account/points.css");
-
-        var pageContext = { // eslint-disable-line no-unused-vars
-            title: "Points",
-            type: "Points",
-            ns: "points"
-        };
+         var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+         assets.addCss("/css/account/dashboard-" + brandID + ".css");
+         
     </isscript>
 
     <div class="container account-page points-page">
         <!---Breadcrumbs--->
-        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
-        <div class="col-sm-12 col-md-7 mx-auto">
-            <div class="order-history-head">
-                <h2 class="account-main-title">
-                    <isprint value="${Resource.msg('label.orderhistory','account',null)}" />
-                </h2>
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+        <div class="col-sm-12 col-md-6 mx-auto">
+            <div class="d-flex points-header-section justify-content-between align-items-center mb-4">
+                <div class="points-header-title">ポイント </div>
+                <div class="points-count-details"> <span class="available-text"> 利用可能 </span> <span class="points-count"> 245 </span> <span class="point-label">ポイント </span></div>
             </div>
 
+            <div class="points-details-section">
+                <div class="static-msg mb-2">ポイント有効期限 <span>2025/05/29 </span></div>
+                <div class="static-msg">ポイントは、各種クーポンに交換してご使用いただけます。詳細は  こちら </div>
 
-             
-            <div class="row justify-content-center">
-                <div class="container order-list-container">
-                     
-                </div>
-            </div>
-            <div class="row justify-content-center order-footer-cta-wrapper">
-                <isif condition="${pdict.orders.length > 0 && pdict.hasNextPage && pdict.nextPageLink}">
-                    <div class="col-sm-8 col-md-12 text-center load-more-wrapper">
-                        <a href="" class="normal next-page-link no-underline text-uppercase btn btn-outline-primary no-radius">
-                            <isprint value="${Resource.msg('link.load.more','account',null)}" encoding="on" />
-                        </a>
+                <div class="points-tabs-section">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">ポイントを使う</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">ポイント履歴</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">points tabs 1</div>
+                        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                            <div class="points-messages">
+                                <p>※ポイントはご購入の翌日以降に付与されます。</p>
+                                <p>※直近24ヶ月分のポイント履歴を表示しています。</p>
+                            </div>
+                            <div class="points-history-wrapper">
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">返品</div>
+                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">新宿店でご購入</div>
+                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">オンラインでご購入</div>
+                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">オンラインでご購入</div>
+                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">入会特典500円OFF</div>
+                                        <div class="points-history-badge">クーポン</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                                <div class="points-history-row ">
+                                    <div class="points-history-header d-flex justify-content-between">
+                                        <div class="points-history-header-text">アプリダウンロード</div>
+                                        <div class="points-history-badge">ボーナスポイント </div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label">獲得ポイント</div>
+                                        <div class="points-history-points-value">+250</div>
+                                    </div>
+                                    <div class="points-history-details d-flex justify-content-between">
+                                        <div class="points-history-label date">付与日</div>
+                                        <div class="points-history-points-value">2024/05/29</div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
-                </isif>
-
-                <div class="col-sm-8 col-md-12 text-center back-to-account-wrapper">
-                    <a href="${URLUtils.url('Account-Show')}" class="normal">
-                        <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="on" />
-                    </a>
                 </div>
+            </div>
+
+            <div class="see-more-wrap">
+                <div class="see-more-btn"> もっと見る </div>
+            </div>
+            <div class="return-to-account">
+                <a href="${URLUtils.url('Account-Show')}" class="text-center back-to-account-link m-0" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
+                    <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="off" />
+                </a>
             </div>
         </div>
     </div>
