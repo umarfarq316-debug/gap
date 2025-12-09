@@ -77,8 +77,8 @@
     }
 
     .coupons-block-container {
-        padding-bottom: 0;
-        padding-top: 0;
+        // padding-bottom: 0;
+        // padding-top: 0;
 
         .card-body {
             padding-bottom: rem-calc(16);
@@ -93,6 +93,10 @@
             @include media-breakpoint-up(lg) {
                 padding-left: rem-calc(24);
             }
+        }
+
+        .email-card{
+            padding: rem-calc(0 16 8) !important;
         }
     }
 
