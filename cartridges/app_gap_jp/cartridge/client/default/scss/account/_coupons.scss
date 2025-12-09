@@ -658,9 +658,9 @@
     }
 
     .member-card {
-        padding: rem-calc(16 0 16 16);
-        border: rem-calc(1) solid $lavender-gray;
-        border-radius: rem-calc(6);
+        padding: 0;
+        border: none;
+        border-radius: 0;
 
         .barcode-container {
             margin-top: rem-calc(-10);
@@ -724,5 +724,55 @@
                 }
             }
         }
+    }
+}
+
+.member-detail {
+    .bardetails {
+        display: flex;
+        justify-content: space-between;
+    }
+    .modal-content .modal-title {
+        font-size: 19px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 32px;
+    }
+    .barcode-number {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 20px;
+    }
+    .titlelabel {
+        margin-top: -6px;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 11.489px;
+    }
+    .memberqrc-img {
+        text-align: center;
+    }
+    .member-card .barcode-container {
+        margin-top: 0 !important;
+        padding: 0;
+    }
+    .modal-body {
+        padding-bottom: 24px;
+    }
+    .membshipImage {
+        width: 100%;
+        text-align: center;
+        padding: 20px;
+    }
+    .mambernametitle {
+        padding-right: 8px;
+    }
+    .modal-content {
+        border-radius: 4px;
+    }
+    .modal-content .modal-footer {
+        display: none;
     }
 }
