@@ -418,6 +418,17 @@
             }
         }
     }
+
+    .bopis-shipping-address-block {
+        .recipient-block {
+            padding-top: 8px;
+            h6 {
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 24px;
+            }
+        }
+    }
 }
 
 .next-step-button-payment {
