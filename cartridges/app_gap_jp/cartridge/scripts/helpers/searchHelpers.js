@@ -475,34 +475,32 @@ base.search = function (req, res) {
     return result;
 };
 
-// Filter popular suggestions based on regex
 base.getFilteredSuggestions = function (popularSuggestions, regex) {
     var filteredPopularSuggestions = [];
-    var phrases = (popularSuggestions && popularSuggestions.phrases) || [];
-    // Limit number of suggestions
-    var maxFilteredPopularSuggestions = preferences.getValue("maxFilteredPopularSuggestions");
-
-    if (!phrases.length) {
-        filteredPopularSuggestions.available = false;
-        return filteredPopularSuggestions;
-    }
-
-    for (var i = 0; i < phrases.length; i++) {
-        var popularSuggestion = phrases[i];
-        if (regex.test(popularSuggestion.value)) {
-            if (filteredPopularSuggestions.length >= maxFilteredPopularSuggestions) {
-                break;
+    filteredPopularSuggestions.available = true;
+    for (var i = 0; i < popularSuggestions.phrases.length; i++) {
+        var p_suggestion = popularSuggestions.phrases[i];
+        let parts = p_suggestion.value.split(regex);
+        parts.map(part => {
+            if (part.match(regex)) {
+                filteredPopularSuggestions.push(p_suggestion);
             }
-            var parts = popularSuggestion.value.split(regex);
-            // Highlight once
-            popularSuggestion.value = parts.map(part => {
-                return regex.test(part) ? part : `<b>${part}</b>`;
-            }).join("");
-            filteredPopularSuggestions.push(popularSuggestion);
-        }
+        });
     }
 
-    filteredPopularSuggestions.available = filteredPopularSuggestions.length > 0;
+    filteredPopularSuggestions.forEach(popular => {
+        // Wrap the unmatched parts with <b> tags
+        let parts = popular.value.split(regex);
+        popular.value = parts.map(part => {
+            // If the part matches the search terms, leave it unbolded
+            if (part.match(regex)) {
+                return part;
+            }
+            // Otherwise, wrap it in <b> tags
+            return `<b>${part}</b>`;
+        }).join('');
+    });
+
     return filteredPopularSuggestions;
 };
 
