@@ -451,10 +451,19 @@
         }
 
         .icon-title {
-            width: 270px;
+            width: rem-calc(270);
             font-family: "Helvetica Neue";
             font-size: 19px;
             line-height: 32px;
+
+            @media (max-width: 768px) {
+                width: revert;
+            }
+
+            span {
+                font-weight: 400;
+            }
+
         }
 
         .icon-link {
@@ -501,7 +510,10 @@
         .point-text { font-weight: 700; }
         .point-expire { padding-right: 8px; }
 
-        .point-date { font-family: "Gap Sans"; }
+        .point-date {
+            font-family: "Gap Sans";
+            line-height: 20px;
+        }
     }
 
 }

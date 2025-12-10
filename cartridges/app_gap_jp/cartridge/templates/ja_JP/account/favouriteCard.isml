@@ -6,7 +6,7 @@
                     <isinlinesvg svg_src="icon-heart-white" svg_width="20" />
                 </div>
                 <span class="icon-title">
-                    <isprint value="${Resource.msgf('dashboard.favourites.count.title', 'account', null, pdict.wishlistCount)}" encoding="off" />
+                    <isprint value="${Resource.msg('dashboard.favourites.count.title', 'account', null)}" encoding="off" />
                 </span>
             <iselse/>
                 <div class="icon-header">

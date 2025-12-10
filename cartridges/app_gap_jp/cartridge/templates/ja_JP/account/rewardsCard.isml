@@ -5,7 +5,8 @@
                 <isinlinesvg svg_src="icon-coupon" svg_width="20" />
             </div>
             <span class="icon-title">
-                <isprint value="${Resource.msgf('label.coupons','account',null, pdict.rewards.totalCoupons)}" encoding="on" />
+                <isprint value="${Resource.msg('label.coupons','account',null)}" encoding="off" />
+                <span><isprint value="${Resource.msgf('label.coupons.count', 'account', null, pdict.rewards.totalCoupons)}" encoding="on" /> </span>
             </span>
         </h2>
         <a href="${URLUtils.https('Account-Rewards')}">
@@ -26,7 +27,7 @@
                     <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${reward.brandID}" class="coupon-image" />
                     <div class="coupon-items ${!!reward.couponCode && !reward.inStore && 'd-flex flex-column justify-content-center'}">
                         <div class="coupon-name">
-                            <span class=""> <isprint value="${reward.name}" /> </span>
+                            <isprint value="${reward.name}" />
                         </div>
                         <isif condition="${!!reward.couponCode && !reward.inStore}">
                             <div class="coupon-code d-flex flex-column">
