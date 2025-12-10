@@ -20,7 +20,7 @@
                     <span class="checkout-step-mark">
                         ${Resource.msg('checkout.shipping.mark', 'checkout', null)}
                     </span>
-                    <isprint value="${Resource.msg('checkout.shipping.title', 'checkout', null)}" />
+                    <isprint value="${Resource.msg('bopis.checkout.shipping.title', 'checkout', null)}" />
                 </h2>
                 <div class="pull-left">
                     <isprint value="${Resource.msg('label.mandatory.mark.message', 'checkout', null)}" />
@@ -31,7 +31,7 @@
 
             <isinclude template="checkout/shipping/shipmentCard-BOPIS" />
         </div>
-            
+
         <div class="invalid-address-err-message msg2 bluefin-error-message">
             ${Resource.msg("address.service.invalid.address.error","address",null)}
         </div>
