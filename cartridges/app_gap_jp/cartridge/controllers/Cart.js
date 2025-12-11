@@ -186,7 +186,7 @@ server.prepend("Show", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    // cartHelper.setShippingMethod();
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
     var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
     var BasketMgr = require("dw/order/BasketMgr");
@@ -216,10 +216,12 @@ server.prepend("Show", function (req, res, next) {
         viewData.isAllSaveLater = currentBasket.getAllProductLineItems().length == 0 && !empty(anonymousList) ? true : false;
         viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length == 0 ? false : true;
     }
-    // require('dw/system/Transaction').wrap(function () {
-    //     currentBasket.custom.blackboxdeviceid = "asdasd";
-    // });
-
+    var bopisEnabled = preferences.isEnabled("enableBOPIS");
+    if (!bopisEnabled) {
+        invHelper.resetPickupForAllShipments(currentBasket, bopisEnabled);
+        cartHelper.setShippingMethod();
+    }
+    viewData.isBopisFeatureEnabled = bopisEnabled;
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
@@ -230,7 +232,8 @@ server.append("Show", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var URLUtils = require("dw/web/URLUtils");
     var ShippingMgr = require("dw/order/ShippingMgr");
-
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");

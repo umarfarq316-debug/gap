@@ -98,6 +98,13 @@ server.replace(
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;
 
+        var bopisEnabled = preferences.isEnabled("enableBOPIS");
+        if (!bopisEnabled) {
+            invHelper.resetPickupForAllShipments(currentBasket, bopisEnabled);
+            cartHelper.setShippingMethod();
+        }
+        viewData.isBopisFeatureEnabled = bopisEnabled;
+
         // only true if customer is registered
         if (req.currentCustomer.addressBook && req.currentCustomer.addressBook.preferredAddress) {
             var shipments = currentBasket.shipments;

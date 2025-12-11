@@ -101,11 +101,14 @@ server.get("CheckBopisInventory", server.middleware.https, function (req, res, n
 server.get("BopisStores", server.middleware.https, function (req, res, next) {
     var Logger = require("dw/system/Logger").getLogger("BopisStores");
     var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
 
     try {
 
         var qs = req.querystring || {};
         var brandCode = (qs.brand || "").toLowerCase();
+        var bopisEnabled = preferences.isEnabled("enableBOPIS");
+        var isBopisFeatureEnabled = bopisEnabled;
         var options,stores;
              options = {
                 brand: brandCode,
@@ -116,6 +119,7 @@ server.get("BopisStores", server.middleware.https, function (req, res, next) {
             stores = storeHelper.getAllBopisEnabledStores(options);
 
         res.render("cart/components/bopisStoresMini", {
+            isBopisFeatureEnabled: isBopisFeatureEnabled,
             brand: brandCode || "all",
             stores: stores,
             baseLatitude: options.lat,
@@ -160,8 +164,6 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
             invHelper.setBopisSelection(basket, storeId, brand);
             invHelper.applyBopisAvailabilityToPLIs(basket, summary);
             cartHelpers.syncShipmentsForBopis(basket);
-            // invHelper.ensureShippingStoreAddress(basket);
-            //just in case, recalculate basket
             basketCalculationHelpers.calculateTotals(basket);
         });
     }

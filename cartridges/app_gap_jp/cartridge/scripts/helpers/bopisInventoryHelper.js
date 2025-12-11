@@ -268,6 +268,42 @@ function clearSelectionIfNoPickup(basket) {
     });
 }
 
+/**
+ * Resets ALL pickup selections across ALL shipments if BOPIS feature is disabled.
+ *
+ * @param {dw.order.Basket} basket - current basket
+ * @param {boolean} bopisEnabled - feature flag from custom preference
+ */
+function resetPickupForAllShipments(basket, bopisEnabled) {
+    
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+
+    if (!basket || bopisEnabled) return;
+
+    Transaction.wrap(function () {
+
+        // Loop all shipments
+        var shipments = basket.getShipments().toArray();
+
+        shipments.forEach(function (shipment) {
+            if (shipment.custom) {
+                if ('fromStoreId' in shipment.custom) shipment.custom.fromStoreId = null;
+            }
+        });
+        var plis = basket.getAllProductLineItems().toArray();
+        plis.forEach(function (pli) {
+
+            if (pli.custom && pli.custom.fulfillmentType === 'pickup') {
+                pli.custom.fulfillmentType = 'ship';
+                if ('storeId' in pli.custom) pli.custom.storeId = null;
+            }
+        });
+    });
+    cartHelpers.syncShipmentsForBopis(basket);
+}
+
+
 function getBopisFlags(basket) {
     if (!basket) return { purePickup:false, mixed:false, pureShip:true };
     var ship=0, pick=0;
@@ -378,5 +414,6 @@ module.exports = {
     getBopisFlags: getBopisFlags,
     ensureShippingStoreAddress: ensureShippingStoreAddress,
     availabilityForProduct: availabilityForProduct,
-    getPickupStoreInfo: getPickupStoreInfo
+    getPickupStoreInfo: getPickupStoreInfo,
+    resetPickupForAllShipments: resetPickupForAllShipments
 };
