@@ -1,15 +1,16 @@
-<div class="card card-summary">
+<div class="card card-summary mb-2">
     <isif condition="${pdict.accountlanding}">
-        <div class="card-header d-flex align-items-center justify-content-between">
+        <div class="card-header card-summary-custom d-flex align-items-center justify-content-between">
             <h2 class="card-header-custom email-title">
-                <isinlinesvg svg_src="icon-orders" svg_width="32" />
-                <isprint value="${Resource.msg('label.orderhistory','account',null)}" encoding="on" />
+                <div class="icon-header">
+                    <isinlinesvg svg_src="icon-orders" svg_width="20" />
+                </div>
+                <span class="icon-title">
+                    <isprint value="${Resource.msg('label.orderhistory','account',null)}" encoding="on" />
+                </span>
             </h2>
-            <a href="${URLUtils.url('Order-History')}" class="pull-right"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">${Resource.msg('link.view','account',null)}</a>
-        </div>
-        <div class="card-body email-card empty-card">
-            <a href="${URLUtils.url('Order-History')}" class="card-link btn plus-sign arrow-sign">
-                <isprint value="${Resource.msg('dashboard.orders.view.link','account',null)}" encoding="on" />
+            <a href="${URLUtils.url('Order-History')}" class="pull-right"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">
+                <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
             </a>
         </div>
     <iselse>

@@ -38,6 +38,85 @@
         right: 0;
         top: 0;
     }
+
+    .view-all-coupon {
+        display: flex;
+        height: 48px;
+        padding: 0 16px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .view-all-coupon .coupon-link {
+        font-family: "Helvetica Neue";
+        letter-spacing: 0.28px;
+        text-underline-position: from-font;
+    }
+}
+
+.account-dashboard-container .saved-coupons-list {
+
+    .card-header {
+        margin-right: rem-calc(16);
+        margin-bottom: rem-calc(8);
+    }
+
+    .coupons-block-container {
+        height: 128px;
+        padding-right: 16px;
+        align-items: center;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    .coupon-card {
+        box-shadow:
+        inset 0 1px 0 #e6e9ef,
+        inset 0 -1px 0 #e6e9ef,
+        inset 1px 0 0 #e6e9ef,
+        inset -1px 0 0 #e6e9ef;
+    }
+
+    .coupon-image {
+        height: 128px;
+    }
+
+    .coupon-items {
+        padding: rem-calc(8 16);
+        width: 100%;
+        gap: 4px;
+
+        .coupon-name {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            align-self: stretch;
+
+            overflow: hidden;
+            color: var(--Text-Black-100, #2B2B2B);
+            text-overflow: ellipsis;
+            font-family: "Heisei Kaku Gothic Std";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 21px;
+        }
+
+        .coupon-code {
+            gap: 2px !important;
+        }
+
+        .c-lable {
+            font-family: "Heisei Kaku Gothic Std";
+            font-size: 12px;
+            line-height: 16px;
+        }
+
+        .c-value {
+            font-family: "Gap Sans";
+            font-size: 12px;
+        }
+    }
 }
 
 .coupon-info-card {
@@ -231,7 +310,7 @@
             display: flex;
             align-items: flex-start;
 
-            .coupon-name {
+            .coupon-items {
                 color: $nero;
                 font-size: rem-calc(14);
                 line-height: rem-calc(20);
@@ -479,7 +558,7 @@
             display: flex;
             align-items: flex-start;
 
-            .coupon-name {
+            .coupon-items {
                 color: $nero;
                 font-size: rem-calc(14);
                 line-height: rem-calc(20);

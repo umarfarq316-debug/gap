@@ -12,6 +12,6 @@
 <isset name="svg_width" value="${!empty(pdict.svg_width) ? pdict.svg_width + 'px' : '20px'}" scope="page" />
 <isset name="svg_data_attrs" value="${pdict.svg_data_attrs || ''}" scope="page"/>
 
-<span class="svg-icon icon svg-wrapper svg-${svg_src}" style="width:${svg_width};" ${svg_data_attrs}>
+<span class="svg-icon icon svg-wrapper svg-${svg_src} icon-20" style="width:${svg_width};" ${svg_data_attrs}>
     <isprint value="${require('~/cartridge/scripts/svgicons').getIcon(svg_src)}" encoding="off" />
 </span>

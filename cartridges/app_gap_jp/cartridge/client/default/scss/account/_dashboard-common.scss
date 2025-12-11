@@ -77,8 +77,8 @@
     }
 
     .coupons-block-container {
-        padding-bottom: 0;
-        padding-top: 0;
+        // padding-bottom: 0;
+        // padding-top: 0;
 
         .card-body {
             padding-bottom: rem-calc(16);
@@ -93,6 +93,10 @@
             @include media-breakpoint-up(lg) {
                 padding-left: rem-calc(24);
             }
+        }
+
+        .email-card{
+            padding: rem-calc(0 16 8) !important;
         }
     }
 
@@ -352,8 +356,8 @@
 
 .card-summary {
     background-color: $white;
-    box-shadow: 0 2px 10px $bright-gray;
-    border: 0;
+    border: 1px solid $gallery-silver;
+    border-radius: 4px;
 
     @include media-breakpoint-down(md) {
         margin: 0 rem-calc(16 16);
@@ -368,8 +372,8 @@
         box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
 
         @include media-breakpoint-up(lg) {
-            padding: rem-calc(24 0 16);
-            margin: 0 rem-calc(24);
+            padding: rem-calc(16 0);
+            margin: 0 rem-calc(16);
         }
 
         .svg-icon {
@@ -392,7 +396,9 @@
             &.svg-icon-card,
             &.svg-icon-heart-white,
             &.svg-icon-orders,
-            &.svg-bg-icon-refresh {
+            &.svg-bg-icon-refresh,
+            &.svg-icon-refresh,
+            &.svg-icon-points {
                 background-color: transparent;
             }
 
@@ -400,7 +406,11 @@
                 height: 24px;
                 flex-shrink: 0;
                 margin-right: 0;
-                transform: rotate(-90deg);
+                cursor: pointer;
+            }
+
+            &.svg-icon-refresh {
+                height: 24px !important;
             }
         }
     }
@@ -419,6 +429,106 @@
         .error-text,
         .contact-link {
             color: $red;
+        }
+    }
+
+    .card-header {
+        .icon-header {
+            display: flex;
+            width: 32px;
+            height: 32px;
+            padding: 4px;
+            justify-content: center;
+            align-items: center;
+            margin-right: 8px;
+
+            .icon-20 {
+                height: 20px;
+                flex-shrink: 0;
+                margin-right: 0;
+                line-height: 0;
+            }
+        }
+
+        .icon-title {
+            font-family: "Helvetica Neue";
+            font-size: 19px;
+            line-height: 32px;
+
+            @media (max-width: 768px) {
+                width: revert;
+            }
+
+            span {
+                font-weight: 400;
+            }
+
+        }
+
+        .icon-link {
+            font-family: "heisei-kaku-gothic-std";
+        }
+    }
+
+    .btn {
+        font-family: "Helvetica Neue";
+        border: 1px solid var(--Text-Black-100, #2B2B2B);
+    }
+
+    .point-card-body {
+        font-family: "Gap Sans";
+
+        .click-me {
+            display: flex;
+            height: 48px;
+            padding: 8px 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            border-radius: 0;
+            background-color: #fff;
+            color: #2b2b2b;
+
+            &:hover {
+                color: black;
+                background-color: #fff;
+            }
+        }
+
+        .point-count {
+            color: var(--Text-Black-100, #2B2B2B);
+            font-size: 24px;
+            letter-spacing: 0.72px;
+            font-family: $font-lynstone;
+            line-height: normal;
+        }
+
+        .point-text,
+        .point-expire {
+            font-family: "Heisei Kaku Gothic Std";
+        }
+
+        .point-text { font-weight: 700; }
+        .point-expire { padding-right: 8px; }
+
+        .point-date {
+            font-family: "Gap Sans";
+            line-height: 20px;
+        }
+    }
+
+    .coupons-block-container {
+
+        .image-wrapper {
+            position: relative;
+            flex-shrink: 0 !important;
+        }
+
+        .brand-image {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
         }
     }
 }
@@ -611,14 +721,9 @@
 
 .toggle-area {
     width: 100%;
-    background-image: url($icon-arrow-up-black);
     background-repeat: no-repeat;
     background-position: right;
     background-size: rem-calc(16);
-
-    &.collapsed {
-        background-image: url($icon-arrow-down);
-    }
 }
 
 .credit-card-info {
@@ -674,7 +779,7 @@
 }
 
 .return-portal {
-    padding: rem-calc(24);
+    // padding: rem-calc(24);
     background-color: $white;
 
     @include media-breakpoint-down(lg) {
@@ -748,6 +853,10 @@
         line-height: rem-calc(24);
         color: $nero;
         padding: rem-calc(16 0 10);
+    }
+
+    .return-item-btn {
+        padding-bottom: 24px !important;
     }
 
     .return-item-btn a {
@@ -889,4 +998,8 @@
             }
         }
     }
+}
+
+.card.card-summary > .card-header.card-summary-custom {
+    box-shadow: 0 0;
 }

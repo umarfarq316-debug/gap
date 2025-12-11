@@ -1,24 +1,15 @@
-<div class="card card-summary mt-2">
-    <div class="card-header d-flex align-items-center justify-content-between no-border py-0 toggled-card">
-        <h2 class="card-header-custom email-title w-100">
-            <a data-bs-toggle="collapse" class="toggle-area collapsed btn-get-default-address" href="#addressCard" role="button" aria-expanded="false" data-action="${pdict.getDefaultAddressUrl}" aria-controls="addressCard">
-                <isinlinesvg svg_src="icon-address" svg_width="32" />
+<div class="card card-summary mb-2">
+    <div class="card-header d-flex align-items-center justify-content-between card-summary-custom">
+        <h2 class="card-header-custom email-title">
+            <div class="icon-header">
+                <isinlinesvg svg_src="icon-address" svg_width="20" />
+            </div>
+            <span class="icon-title">
                 <isprint value="${Resource.msg("label.addressbook","account",null)}" />
-            </a>
+            </span>
         </h2>
-    </div>
-
-    <div class="default-address collapse card-body" id="addressCard">
-        <div class="default-address-error d-none">
-            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-        </div>
-    </div>
-    <div class="d-flex justify-content-start email-card card-buttons address-card">
-        <a href="${URLUtils.url("Address-List")}" class="btn plus-sign no-sign card-link address-list-button me-1" aria-label="${Resource.msg("label.addressbook.viewaddress","account",null)}">
-            <isprint value="${Resource.msg("link.view", "account", null)}" />
-        </a>
-        <a href="${URLUtils.url("Address-AddAddress")}" class="btn plus-sign card-link ms-0" aria-label="${Resource.msg("label.addressbook.addnewaddress","account",null)}">
-            <isprint value="${Resource.msg("link.addnew", "account", null)}" />
+        <a href="${URLUtils.url("Address-List")}">
+            <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
         </a>
     </div>
 </div>

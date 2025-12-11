@@ -1390,7 +1390,8 @@ server.post(
 );
 
 server.get("ShowPoints", function (req, res, next) {
-    res.render("account/points", {});
+    var tab = req.querystring.tab;
+    res.render("account/points", {tab: tab});
     next();
 });
 

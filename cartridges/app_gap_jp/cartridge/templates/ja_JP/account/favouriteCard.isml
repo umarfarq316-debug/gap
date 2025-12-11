@@ -1,0 +1,24 @@
+<div class="card card-summary mb-2">
+    <div class="card-header card-summary-custom d-flex align-items-center justify-content-between">
+        <h2 class="card-header-custom email-title">
+            <isif condition="${pdict.wishlistCount != 0}">
+                <div class="icon-header">
+                    <isinlinesvg svg_src="icon-heart-white" svg_width="20" />
+                </div>
+                <span class="icon-title">
+                    <isprint value="${Resource.msg('dashboard.favourites.count.title', 'account', null)}" encoding="off" />
+                </span>
+            <iselse/>
+                <div class="icon-header">
+                    <isinlinesvg svg_src="icon-heart-white" svg_width="320" />
+                </div>
+                <span class="icon-title">
+                    <isprint value="${Resource.msg('dashboard.favourites.title', 'account', null)}" encoding="off" />
+                </span>
+            </isif>
+        </h2>
+        <a href="${URLUtils.url('Wishlist-Show')}" class="pull-right">
+            <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
+        </a>
+    </div>
+</div>

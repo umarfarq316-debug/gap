@@ -1,16 +1,15 @@
-<div class="card return-portal mt-2 mb-2 card-summary">
-    <div class="returns-label bxsh-bottom">
-        <div class="reload-icon-section">
-            <i class="svg-icon svg-bg-icon-refresh"></i>
-        </div>
-        <isprint value="${Resource.msg('label.returns','account',null)}" encoding="on" />
-    </div>
-    <div class="card-body return-static-text">
-        <isprint value="${Resource.msg('return.static.text','account',null)}" encoding="on" />
-    </div>
-    <div class="return-item-btn">
-        <a href="${pdict.returnLink}" class="card-link btn plus-sign arrow-sign">
-            <isprint value="${Resource.msg('return.item.button','account',null)}" encoding="on"/>
+<div class="card card-summary mb-2">
+    <div class="card-header card-summary-custom d-flex align-items-center justify-content-between">
+        <h2 class="card-header-custom email-title">
+            <div class="icon-header">
+                <isinlinesvg svg_src="icon-refresh" svg_width="24" />
+            </div>
+            <span class="icon-title">
+                <isprint value="${Resource.msg('label.returns','account',null)}" encoding="on" />
+            </span>
+        </h2>
+        <a href="${pdict.returnLink}">
+            <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
         </a>
     </div>
 </div>

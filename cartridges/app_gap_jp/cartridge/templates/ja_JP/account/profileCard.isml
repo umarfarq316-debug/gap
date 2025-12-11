@@ -3,10 +3,14 @@
     <isset name="genderInfo" value="${(!empty(pdict.account.profile.gender) && pdict.account.profile.gender != "null") ? pdict.account.profile.gender : ''}" scope="page"/>
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="card-header-custom email-title">
-            <isinlinesvg svg_src="icon-profile" svg_width="32" />
-            ${Resource.msg('label.profile','account',null)}
+            <div class="icon-header">
+                <isinlinesvg svg_src="icon-profile" svg_width="20" />
+            </div>
+            <span class="icon-title">
+                <isprint value="${Resource.msg('label.profile','account',null)}" encoding="on" />
+            </span>
         </h2>
-        <a href="${URLUtils.url('Account-EditProfile')}" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
+        <a class="icon-link" href="${URLUtils.url('Account-EditProfile')}" aria-label="${Resource.msg('label.profile.edit','account',null)}">${Resource.msg('link.edit','account',null)}</a>
     </div>
     <isif condition="${profileAttribute && profileAttribute.empty}">
         <div class="alert alert-danger alert-dismissible fade show m-2" role="alert">
