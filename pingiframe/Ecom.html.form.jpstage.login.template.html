@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- version: SFCC_JP_11_15_2023 -->
+<!-- version: SFCC_JP_12_02_2025 -->
 #*
 The server renders this HTML page in an end-user's browser when
 needed authentication credentials may be obtained via HTTP Basic
@@ -121,7 +121,7 @@ is not recommended as it may interfere with expected server behavior.
                     #if($showMyDeviceCheckbox)
                     <div class="ping-checkbox-container stacked consent-checkbox">
                         <label class="my-computer">
-                            <input id="myDevice" type="checkbox" name="$myDevice" $myDeviceChecked />
+                            <input id="myDevice" type="checkbox" name="$myDevice" $myDeviceChecked checked/>
                                                    $templateMessages.getMessage($EcomJPmessageKeyPrefix, "myDeviceTitle")
                         </label>
                         

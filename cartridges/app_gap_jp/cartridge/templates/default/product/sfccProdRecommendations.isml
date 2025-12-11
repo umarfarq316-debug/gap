@@ -3,9 +3,7 @@
         <isset name="PDPRecommendations" value="${require("*/cartridge/scripts/helpers/productHelpers").getProductRecommendations(product.id)}" scope="page" />
         <isloop items="${PDPRecommendations}" var="productRec" begin="0" end="${PDPRecommendations.length}">
             <div class="glide-slide">
-                <isobject object="${productRec}" view="recommendation">
-                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', productRec, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
-                </isobject>
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', productRec, 'swatches', true, 'ratings', true, 'showQuickView', false)}" />
             </div>
         </isloop>
     </isif>
