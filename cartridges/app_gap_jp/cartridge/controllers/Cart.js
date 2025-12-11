@@ -114,6 +114,12 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 });
 
 server.prepend("Show", function (req, res, next) {
+    if (req.httpMethod === "POST") {
+        res.setStatusCode(200);
+        res.json({ success: true });
+        this.emit("route:Complete", req, res);
+        return;
+    }
     var Resource = require("dw/web/Resource");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
