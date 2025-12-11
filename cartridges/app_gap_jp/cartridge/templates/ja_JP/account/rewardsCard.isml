@@ -21,7 +21,7 @@
     <iselseif condition="${pdict.rewards && pdict.rewards.totalCoupons > 0}">
         <isloop items="${pdict.rewards.coupons}" var="reward" status="loopstatus">
             <div class="card-body email-card coupons-block-container mb-1">
-                <div class="coupon-card d-flex">
+                <div class="coupon-card d-flex w-100 h-100">
                     <isset name="isGapBrand" value="${reward.brandID == Resource.msg('label.input.brand.gap', 'forms', null) ? true: false}" scope="page" />
                     <isset name="couponBrandID" value="${reward.brandID.toLowerCase() +'-coupon'}" scope="page" />
                     <div class="image-wrapper d-flex">
