@@ -6643,6 +6643,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableBOPIS">
+                <display-name xml:lang="x-default">to enable/disable Bopsi feature for site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enable3DSFeature">
                 <display-name xml:lang="x-default">Enable_3DS_Feature</display-name>
                 <type>boolean</type>
@@ -7991,6 +7998,7 @@
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
                 <attribute attribute-id="enableApplePay"/>
+                <attribute attribute-id="enableBOPIS"/>
                 <attribute attribute-id="cookieDomain"/>
                 <attribute attribute-id="enable3DSFeature"/>
                 <attribute attribute-id="3DSTimeoutSetting"/>
