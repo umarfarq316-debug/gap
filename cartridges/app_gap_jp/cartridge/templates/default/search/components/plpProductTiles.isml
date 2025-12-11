@@ -1,5 +1,5 @@
 <isset name="showOnPLPPageValue" value="${pdict.enableSwatch && pdict.enableSwatch.showOnPLPPage ? pdict.enableSwatch.showOnPLPPage : false }" scope="page" />
-<isset name="showOnPLPPage" value="${showOnPLPPageValue !== false && (pdict.action == "Search-Show" || pdict.action == "Search-ShowAjax") }" scope="page" />
+<isset name="showOnPLPPage" value="${showOnPLPPageValue !== false && (pdict.action == "Search-Show" || pdict.action == "Search-ShowAjax" || pdict.action == "Search-UpdateGrid")}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="cartHelper" value="${require("*/cartridge/scripts/cart/cartHelpers")}" scope="page" />
 <isset name="currentSiteTime" value="${require("dw/system/Site").getCalendar().getTime()}" scope="page" />
