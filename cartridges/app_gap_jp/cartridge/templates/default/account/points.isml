@@ -3,7 +3,6 @@
         var assets = require("*/cartridge/scripts/assets.js");
          var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
          assets.addCss("/css/account/dashboard-" + brandID + ".css");
-         
     </isscript>
 
     <div class="container account-page points-page">
@@ -19,18 +18,20 @@
                 <div class="static-msg mb-2">ポイント有効期限 <span>2025/05/29 </span></div>
                 <div class="static-msg">ポイントは、各種クーポンに交換してご使用いただけます。詳細は  こちら </div>
 
+                <isset name="isProfileTab" value="${pdict.tab === 'profile'}" scope="page" />
+
                 <div class="points-tabs-section">
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">ポイントを使う</button>
+                            <button class="nav-link ${!isProfileTab ? 'active' : ''} " id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">ポイントを使う</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">ポイント履歴</button>
+                            <button class="nav-link ${isProfileTab ? 'active' : ''}" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">ポイント履歴</button>
                         </li>
                     </ul>
                     <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">points tabs 1</div>
-                        <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                        <div class="tab-pane fade  ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">points tabs 1</div>
+                        <div class="tab-pane fade ${isProfileTab ? 'show active' : ''}" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                             <div class="points-messages">
                                 <p>※ポイントはご購入の翌日以降に付与されます。</p>
                                 <p>※直近24ヶ月分のポイント履歴を表示しています。</p>

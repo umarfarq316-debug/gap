@@ -24,7 +24,10 @@
                 <div class="coupon-card d-flex">
                     <isset name="isGapBrand" value="${reward.brandID == Resource.msg('label.input.brand.gap', 'forms', null) ? true: false}" scope="page" />
                     <isset name="couponBrandID" value="${reward.brandID.toLowerCase() +'-coupon'}" scope="page" />
-                    <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${reward.brandID}" class="coupon-image" />
+                    <div class="image-wrapper d-flex">
+                        <img src="${URLUtils.staticURL('/images/brand/coupon-img-1.png')}" alt="${reward.image}" class="main-image" />
+                        <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${reward.brandID}" class="brand-image" />
+                    </div>
                     <div class="coupon-items ${!!reward.couponCode && !reward.inStore && 'd-flex flex-column justify-content-center'}">
                         <div class="coupon-name">
                             <isprint value="${reward.name}" />

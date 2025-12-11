@@ -451,7 +451,6 @@
         }
 
         .icon-title {
-            width: rem-calc(270);
             font-family: "Helvetica Neue";
             font-size: 19px;
             line-height: 32px;
@@ -500,6 +499,8 @@
             color: var(--Text-Black-100, #2B2B2B);
             font-size: 24px;
             letter-spacing: 0.72px;
+            font-family: $font-lynstone;
+            line-height: normal;
         }
 
         .point-text,
@@ -516,6 +517,20 @@
         }
     }
 
+    .coupons-block-container {
+
+        .image-wrapper {
+            position: relative;
+            flex-shrink: 0 !important;
+        }
+
+        .brand-image {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+        }
+    }
 }
 
 .page[data-action="Wishlist-Show"] {
