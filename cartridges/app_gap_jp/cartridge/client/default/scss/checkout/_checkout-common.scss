@@ -540,6 +540,23 @@ header {
         @include media-breakpoint-down(lg) {
             flex-direction: column-reverse;
         }
+
+        .summary {
+            .promos-coupons {
+                .coupon-main {
+                    .promo-code-input {
+                        .coupon-code-field {
+                            z-index: 1;
+                            background: unset;
+
+                            &:focus {
+                                z-index: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

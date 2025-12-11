@@ -87,8 +87,6 @@ module.exports.render = function (context, modelIn) {
 
     if (recommender) {
         model.recommender = recommender.value;
-    } else {
-        throw new Error(Resource.msg('pd.no.prods.error', 'error', null));
     }
 
     model.productLoadUrl = URLUtils.abs('EinsteinCarousel-Load');
