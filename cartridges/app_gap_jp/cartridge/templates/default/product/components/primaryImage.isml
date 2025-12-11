@@ -1,3 +1,5 @@
-<div class="item-image">
-    <img class="product-image" src="${pdict.primaryImageUrl}" alt="${pdict.primaryImageUrl}">
-</div>
+<isif condition="${pdict.primaryImageUrl !=null}">
+    <div class="item-image">
+        <img class="product-image" src="${pdict.primaryImageUrl}" alt="${pdict.primaryImageUrl}">
+    </div>
+</isif>

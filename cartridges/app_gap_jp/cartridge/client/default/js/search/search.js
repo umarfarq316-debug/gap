@@ -919,16 +919,18 @@ $(document).ready(function () {
 
     // to remove the second EBB banner if search page has the same content asset 
 
-    var $stickyElement = $(".search-applied-container");  
-    var stickyTop = $stickyElement.offset().top; 
-    $(window).on('scroll', function () {
-        if($stickyElement.length > 0) {
-            if ($(window).scrollTop() >= stickyTop) {
-                $stickyElement.addClass('scrolled-sticky');  
-            } else {
-                $stickyElement.removeClass('scrolled-sticky');  
+    var $stickyElement = $(".search-applied-container"); 
+    if ($stickyElement.length > 0) { 
+        var stickyTop = $stickyElement.offset().top; 
+        $(window).on('scroll', function () {
+            if($stickyElement.length > 0) {
+                if ($(window).scrollTop() >= stickyTop) {
+                    $stickyElement.addClass('scrolled-sticky');  
+                } else {
+                    $stickyElement.removeClass('scrolled-sticky');  
+                }
             }
-        }
-    });
+        });
+    }
 });
 module.exports = search;

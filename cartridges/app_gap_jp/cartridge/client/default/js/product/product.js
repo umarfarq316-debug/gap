@@ -21,9 +21,11 @@ function productAttributes() {
 
 function scrollToReviewsSection() {
     //On click of rating stars on PDP, scroll to reviews section
-    document.getElementById("pr-reviewsnippet").onclick = function () {
-        document.getElementById("pr-reviewdisplay").scrollIntoView();
-    };
+    if (document.getElementById("pr-reviewsnippet")) {
+        document.getElementById("pr-reviewsnippet").onclick = function () {
+            document.getElementById("pr-reviewdisplay").scrollIntoView();
+        };
+    }
 }
 
 module.exports = function () {
