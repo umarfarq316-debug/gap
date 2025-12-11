@@ -7,13 +7,14 @@ function isCollabCategory(lineItem) {
     var collabCategory = false;
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var collabCatIds = preferences.getValue("collabCategoryIds");
-    var collabCatArrID = collabCatIds.split(",");
-    
-    if (!empty(collabCatIds)) {
-        if (collabCatArrID.indexOf(lineItem.catID) > -1) {
-            collabCategory = true;
-        }
-    } 
+    if (collabCatIds) {
+        var collabCatArrID = collabCatIds.split(",");
+        if (!empty(collabCatIds)) {
+            if (collabCatArrID.indexOf(lineItem.catID) > -1) {
+                collabCategory = true;
+            }
+        } 
+    }
     
     return collabCategory;
 }
