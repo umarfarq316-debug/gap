@@ -108,3 +108,49 @@
         }
     }
 }
+
+.rewards-block {
+    padding: 16px;
+}
+.no-coupon-icon {
+    text-align: center;
+    img {
+        width: rem-calc(72);
+        margin-bottom: 8px;
+    }
+}
+.no-coupon-text {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 22px; 
+    color: #808080;
+}
+.link-to-points-page {
+    .btn {
+        width: rem-calc(280);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 24px;
+        color: #2b2b2b;
+    }
+    margin-bottom: 16px;
+}
+.rewards-header {
+    font-size: 23px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 32px;
+    color: #404040;
+    margin-bottom: 10px;
+    margin-top: 16px;
+}
+.header-text {
+    color: #404040;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 16px; 
+}

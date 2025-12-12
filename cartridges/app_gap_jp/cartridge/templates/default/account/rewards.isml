@@ -19,59 +19,74 @@
         </div>
         <div class="saved-coupons-list saved-instruments">
             <div class="col-sm-12 col-lg-7 mx-auto">
-                <div class="card card-summary coupons-block-container mt-2">
-                    <div class="card-header d-flex align-items-center justify-content-start flex-column">
-                        <h2 class="card-header-custom email-title text-start w-100">
-                            <isinlinesvg svg_src="${'icon-rewards-' + brandID}" svg_width="32" />
-                            <isprint value="${Resource.msgf("label.coupons", "account", null, pdict.CouponListModel.activeCoupons.length)}" />
-                        </h2>
-                    </div>
+                
+                <div class="rewards-header"><isprint value="${Resource.msgf("label.coupons", "account", null)}" /> (0) </div>
+
+                <div class="header-text">クーポンを追加するには<a  href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}"> ポイントを使う</a>から行えます。</di>
+                <div class="coupons-block-container mt-2">
+                     
                     <!-- Rows for coupons in the Coupons List Page -->
                     <isif condition="${pdict.CouponListModel.empty && !!pdict.CouponListModel.serviceErrorMessage}">
-                        <div class="alert alert-danger alert-dismissible fade show m-2" role="alert">
-                            <isprint value="${pdict.CouponListModel.serviceErrorMessage}" encoding="off" />
+                        <div class="card card-summary rewards-block">
+                            <div class="empty-rewards-block">
+                                <div class="no-coupon-icon">
+                                    <img src="${URLUtils.staticURL('/images/no-coupon.svg')}" alt="no coupon" />
+                                    <div class="no-coupon-text">使用可能なクーポンがありません</div>
+                                </div>
+                                <div class="link-to-points-page text-center">
+                                    <a href="${URLUtils.url('Account-ShowPoints')}" class="btn inverted" aria-label="${Resource.msg('label.points.use','account',null)}">
+                                        クーポンを追加する
+                                    </a>
+                                </div>
+                            </div>
+                            <!--  commented as per requested by client - if there is service error message then show the message
+                            <div class="alert alert-danger alert-dismissible fade show m-2" role="alert">
+                                <isprint value="${pdict.CouponListModel.serviceErrorMessage}" encoding="off" />
+                            </div> -->
                         </div>
                     <iselse>
                         <isloop items="${pdict.rewards}" var="reward" status="loopstatus">
-                            <div class="justify-content-center coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
-                                <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
-                                <div class="card-header-small align-items-center justify-content-start flex-column other-address-title mb-2 mx-2">
-                                    <h2 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
-                                        <span>
-                                            <isprint value="${reward.name}" />
-                                        </span>
-                                        <span class="brand-icon position-absolute">
-                                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
-                                        </span>
-                                    </h2>
-                                </div>
-                                <div class="card-body email-card">
-                                    <ul class="coupon-info instrument-info">
-                                        <isif condition="${!!reward.couponCode && !reward.inStore}">
+                            <div class="card card-summary rewards-block">
+                                <div class="justify-content-center coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
+                                    <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
+                                    <div class="card-header-small align-items-center justify-content-start flex-column other-address-title mb-2 mx-2">
+                                        <h2 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
+                                            <span>
+                                                <isprint value="${reward.name}" />
+                                            </span>
+                                            <span class="brand-icon position-absolute">
+                                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                                            </span>
+                                        </h2>
+                                    </div>
+                                    <div class="card-body email-card">
+                                        <ul class="coupon-info instrument-info">
+                                            <isif condition="${!!reward.couponCode && !reward.inStore}">
+                                                <li class="coupon-info-item">
+                                                    <isprint value="${Resource.msgf("label.coupons.code", "account", null, reward.couponCode)}" />
+                                                </li>
+                                            </isif>
                                             <li class="coupon-info-item">
-                                                <isprint value="${Resource.msgf("label.coupons.code", "account", null, reward.couponCode)}" />
+                                                <isprint value="${reward.type}" />
                                             </li>
-                                        </isif>
-                                        <li class="coupon-info-item">
-                                            <isprint value="${reward.type}" />
-                                        </li>
-                                        <li class="coupon-info-item expiry-date mb-2">
-                                            <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
-                                        </li>
-                                        <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
-                                            <isprint value="${Resource.msgf('label.coupons.usesleft', 'account', null, reward.usesLeft)}" />
-                                        </isif>
-                                    </ul>
+                                            <li class="coupon-info-item expiry-date mb-2">
+                                                <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
+                                            </li>
+                                            <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
+                                                <isprint value="${Resource.msgf('label.coupons.usesleft', 'account', null, reward.usesLeft)}" />
+                                            </isif>
+                                        </ul>
 
-                                    <div class="w-100 d-flex align-items-center">
-                                        <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId)}"
-                                            class="coupon-detail-link overlay-click-disabled btn ${reward.expired ? 'link coupon-details': 'inverted'}"
-                                            aria-label="${Resource.msg("label.coupons.view","account",null)}"
-                                            data-title="${Resource.msg('label.coupon.detail','account',null)}"
-                                            data-coupon-id="${reward.offerResponseId}"
-                                        >
-                                            <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
-                                        </a>
+                                        <div class="w-100 d-flex align-items-center">
+                                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId)}"
+                                                class="coupon-detail-link overlay-click-disabled btn ${reward.expired ? 'link coupon-details': 'inverted'}"
+                                                aria-label="${Resource.msg("label.coupons.view","account",null)}"
+                                                data-title="${Resource.msg('label.coupon.detail','account',null)}"
+                                                data-coupon-id="${reward.offerResponseId}"
+                                            >
+                                                <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
