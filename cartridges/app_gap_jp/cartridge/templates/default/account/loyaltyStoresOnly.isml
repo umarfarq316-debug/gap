@@ -1,0 +1,86 @@
+<div class="loyaltyCouponsSection">
+    <div class="container py-4 storesonly pt-0">
+        <!-- Coupon Card -->
+        <div class="card p-0 border-0 shadow-sm borderloyal" style="background:#ffffff;">
+            <div class="row g-3 borderwdthloyal">
+                <!-- Image Section -->
+                <div class="col-md-5 p-0 mt-1">
+                    <div class="coupon-banner-img mb-2">
+                        <img src="${reward.bannerImg}" alt="${reward.id}" class="w-100">
+                    </div>
+                </div>
+                <!-- Text Section -->
+                <div class="col-md-7 p-0 mt-0">
+                    <!-- Row: Title + Brand Icons -->
+                    <div class="d-flex justify-content-between align-items-start">
+                        <!-- Title -->
+                        <h5 class="fw-bold mb-1 copontext">
+                            パーソナルスタイリングサービスパーソナルスタイリングサービス
+                        </h5>
+                        <!-- Brand Icons -->
+                        <div class="newlogogbrgap">
+                            <img src="${URLUtils.staticURL('/images/brnewlogo.svg')}" alt="gap logo" style="margin-right: 7px;"/>
+                            <img src="${URLUtils.staticURL('/images/gaplogoNew.svg')}" alt="gap logo" style="margin-right: 0px;"/>
+                        </div>
+                    </div>
+                    <!-- Usage info -->
+                    <div class="mb-2 small text-muted">
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">利用店舗：</span>
+                            <span class="ullistcoponbot"> 店舗名 </span>
+                        </div>
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">使用可能回数：</span>
+                            <span class="ullistcoponbot">1回</span>
+                        </div>
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">有効期限：</span>
+                            <span class="ullistcoponbot">2026/01/31</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="line-header-divider" />
+            <p class="basitextloyal mb-2">
+                クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
+                クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
+            </p>
+            <div class="">
+                <p class="text-danger fw-bold small mb-1">
+                    必ず店舗到着前にスタッフのサポートのもとでタップしてください。
+                    こちらをタップするとクーポンが使用済みとなります。
+                </p>
+                <!-- Button -->
+                <button class="btn btn-outline-dark w-100 mb-2 btnloyal">
+                    店舗でQRコードを表示
+                </button>
+                <!-- Description -->
+                <div class="fw-bold mb-1 d-flex align-items-center p-1" style="font-size:14px; background:#FFFBE3;">
+                    <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />
+                    <p class="mb-0 ml-1 notifutext">必ずお読みください。</p>
+                </div>
+                <div class="pdp-attributes-section">
+                    <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                        <div class="card-header p-0" role="tab" id="heading-material">
+                            <h5 class="mb-0">
+                                <a data-bs-toggle="collapse" href="#collapse-materialone" aria-expanded="true" aria-controls="collapse-materialone" class="text-left tablinks mobile-collapsible">
+                                オンラインストアでのご使用について
+                                </a>
+                            </h5>
+                        </div>
+                        <div id="collapse-materialone" class="collapse-content collapse show" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                            <p class="mb-0 pt-1" style="font-size:13px; line-height:1.6;">
+                                . オンラインストアでのご使用についての説明文が入ります。<br>
+                                . クーポンコードをチェックアウトの際にご入力ください。<br>
+                                . その他のクーポンやプロモーションとは併用できない場合があります。<br>
+                                . ご利用条件を必ずご確認ください。<br>
+                                . スタッフにお声がけいただく場合があります。ご了承ください。<br>
+                                . 画面スクリーンショットのご使用はできません。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
