@@ -182,6 +182,7 @@ function checkBasketInventory(storeId, brand) {
         var result = availabilityForProduct(invList, productId);
         var availableQty = result.perpetual ? Number.MAX_SAFE_INTEGER : result.ats;
         var inStock = availableQty >= requestedQty;
+        var productBrand = pli.product.brand;
 
         if (inStock) inStockCount++;
 
@@ -191,7 +192,8 @@ function checkBasketInventory(storeId, brand) {
             availableQty: result.perpetual ? "perpetual" : availableQty,
             inStock: inStock,
            // suggestedFulfillment: inStock ? "pickup" : "ship"
-           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock ? "pickup" : "ship")
+           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock ? "pickup" : "ship"),
+           productBrand: productBrand
         };
     });
 

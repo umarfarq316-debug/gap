@@ -1356,10 +1356,15 @@ module.exports = function () {
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
+        var selectedProductCard = $(this).closest('.product-info');
+        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var storeId = $('#selected-store-name').data('storeid');
 
         var urlParams = {
             pid: productID,
-            uuid: uuid
+            uuid: uuid,
+            brand: brand,
+            storeId:storeId
         };
 
         if ($(this).data("savelater") != undefined) {
@@ -1441,6 +1446,7 @@ module.exports = function () {
                     $(document).trigger("utag:savedForLater", productID);
                     $(document).trigger("utag:afterSavedForLater", productID);
                 }
+                $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
 
                 $("body").trigger("cart:update", data);
                 showMultiBrandStoreSelectOption();
@@ -2011,24 +2017,6 @@ module.exports = function () {
             success: function (response) {
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
-                $('.card.product-info .pli-fulfillment').each(function () {
-                    var $puuid = $(this).attr('data-puuid');
-                    if ($decodedURIJson.lineItems.hasOwnProperty($puuid)) {
-                        var $item = $decodedURIJson.lineItems[$puuid];
-                        var $fulfillment = $item.suggestedFulfillment;
-                        if ($fulfillment === 'pickup') {
-                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('checked', true);
-                        } else {
-                            $(this).find('input[name^="cart-delivery-type-"][value="ship"]').attr('checked', true);
-                            $(this).find('input[name^="cart-delivery-type-"][value="pickup"]').attr('disabled', true).parent('.option').addClass('disabled');
-                        }
-                        if ($item.requestedQty > $item.availableQty) {
-                            $(this).find('.bopiserrortext').removeClass('d-none');
-                        } else {
-                            $(this).find('.bopiserrortext').addClass('d-none');
-                        }
-                    }
-                });
             },
             complete: function () {
                 $.spinner().stop();

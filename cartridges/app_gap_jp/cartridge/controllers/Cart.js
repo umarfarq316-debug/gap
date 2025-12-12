@@ -153,6 +153,7 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var CartModel = require("*/cartridge/models/cart");
     var StringUtils = require("dw/util/StringUtils");
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var currentBasket = BasketMgr.getCurrentBasket();
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     cartHelper.setShippingMethod();
@@ -161,6 +162,11 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     });
     var basketModel = new CartModel(currentBasket);
     var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+    }
     res.json({
         message:toastMessage,
         isSaveLater : isSaveLater,
@@ -169,7 +175,8 @@ server.append("RemoveProductLineItem", function (req, res, next) {
         success: true,
         basket: basketModel,
         freeShippingAmount : freeShippingAmount,
-        freeShippingAmountFormatted : StringUtils.formatInteger(freeShippingAmount)
+        freeShippingAmountFormatted : StringUtils.formatInteger(freeShippingAmount),
+        summary : summary
     });
 
     return next();
