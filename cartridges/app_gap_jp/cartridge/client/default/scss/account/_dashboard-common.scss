@@ -77,9 +77,6 @@
     }
 
     .coupons-block-container {
-        // padding-bottom: 0;
-        // padding-top: 0;
-
         .card-body {
             padding-bottom: rem-calc(16);
             margin-bottom: rem-calc(16);
@@ -346,7 +343,7 @@
     line-height: rem-calc(24);
     padding: rem-calc(16 0 8 0);
     font-weight: 700;
-    color: var(--Text-Black-100, #2B2B2B);
+    color: #2B2B2B;
 
     @include media-breakpoint-up(md) {
         font-size: rem-calc(19);
@@ -514,6 +511,12 @@
         .point-date {
             font-family: "Gap Sans";
             line-height: 20px;
+        }
+
+        @media (max-width: 667px) and (max-height: 375px) {
+            .fs-12-xs {
+                font-size: rem-calc(12);
+            }
         }
     }
 
@@ -779,7 +782,6 @@
 }
 
 .return-portal {
-    // padding: rem-calc(24);
     background-color: $white;
 
     @include media-breakpoint-down(lg) {
