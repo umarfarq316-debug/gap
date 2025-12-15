@@ -11,7 +11,7 @@
         <a class="icon-link" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">${Resource.msg('link.history','account',null)}</a>
     </div>
     <div class="card-body point-card-body p-2">
-        <div class="d-flex align-items-center justify-content-between pb-2">
+        <div class="d-flex align-items-center justify-content-between pb-2 fs-12-xs">
             <div class='point-label'>
                 <span class="point-count">1454</span>
                 <span class="point-text">
