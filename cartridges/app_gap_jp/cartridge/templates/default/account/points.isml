@@ -31,7 +31,175 @@
                         </li>
                     </ul>
                     <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade  ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">points tabs 1</div>
+                        <div class="tab-pane fade ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">
+                            <div class="pt-1">※交換したクーポンは<a href="${#}">使用可能なクーポン</a>から確認できます。</div>
+
+                            <div class="d-flex custom-my-10 pb-2">
+                                <div class="points-image flex-shrink-0 me-2">
+                                    <img class="h-100" src="${URLUtils.staticURL('/images/brand/gap-points.jpg')}" alt="coupon image">
+                                </div>
+                                <div class="points-body">
+                                    <div class="d-flex mb-1">
+                                        <div class="me-2">
+                                            <div class="points-title mb-1">
+                                                <span class="fs-6 fw-bold">
+                                                    入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
+                                                    パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
+                                                </span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between custom-pb-1">
+                                                <span class="points-label">利用店舗</span>
+                                                <span class="points-value">オンラインストア & 店舗</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span class="points-used-label">利用ポイント</span>
+                                                <span class="points-value">50 ポイント</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="points-badge flex-shrink-0">
+                                            <iscomment> <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus"> </iscomment>
+                                                <iscomment> <isset name="pointsBrandID" value="${brandsID.toLowerCase() +'-coupon'}" scope="page" /> </iscomment>
+                                                <isset name="pointsBrandID" value="${'gap-coupon'}" scope="page" />
+                                                <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}">
+                                            <iscomment> </isloop> </iscomment>
+                                        </div>
+                                    </div>
+                                    <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
+                                        <div class="mb-1">
+                                            <span class="points-error">ポイントが不足しています </span>
+                                        </div>
+                                    </isif>
+                                    <button class="btn btn-primary w-100 points-btn">交換に進む</button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex custom-my-10 pb-2">
+                                <div class="points-image flex-shrink-0 me-2">
+                                    <img class="h-100" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="coupon image">
+                                </div>
+                                <div class="points-body">
+                                    <div class="d-flex mb-1">
+                                        <div class="me-2">
+                                            <div class="points-title mb-1">
+                                                <span class="fs-6 fw-bold">
+                                                    入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
+                                                    パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
+                                                </span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between custom-pb-1">
+                                                <span class="points-label">利用店舗</span>
+                                                <span class="points-value">オンラインストア & 店舗</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span class="points-used-label">利用ポイント</span>
+                                                <span class="points-value">50 ポイント</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="points-badge flex-shrink-0">
+                                            <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus">
+                                                <isset name="pointsBrandID" value="${brandsID + '-coupon'}" scope="page" />
+                                                <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}">
+                                            </isloop>
+                                        </div>
+                                    </div>
+                                    <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
+                                        <div class="mb-1">
+                                            <span class="points-error">ポイントが不足しています </span>
+                                        </div>
+                                    </isif>
+                                    <button class="btn btn-primary w-100 points-btn">交換に進む</button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex custom-my-10 pb-2">
+                                <div class="points-image flex-shrink-0 me-2">
+                                    <img class="h-100" src="${URLUtils.staticURL('/images/brand/gap-points-1.jpg')}" alt="coupon image">
+                                </div>
+                                <div class="points-body">
+                                    <div class="d-flex mb-1">
+                                        <div class="me-2">
+                                            <div class="points-title mb-1">
+                                                <span class="fs-6 fw-bold">
+                                                    入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
+                                                    パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
+                                                </span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between custom-pb-1">
+                                                <span class="points-label">利用店舗</span>
+                                                <span class="points-value">オンラインストア & 店舗</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span class="points-used-label">利用ポイント</span>
+                                                <span class="points-value">50 ポイント</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="points-badge flex-shrink-0">
+                                            <iscomment> <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus"> </iscomment>
+                                                <isset name="pointsBrandID" value="${'br-coupon'}" scope="page" />
+                                                <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}">
+                                            <iscomment> </isloop> </iscomment>
+                                        </div>
+                                    </div>
+                                    <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
+                                        <div class="mb-1">
+                                            <span class="points-error">ポイントが不足しています </span>
+                                        </div>
+                                    </isif>
+                                    <button class="btn btn-primary w-100 points-btn">交換に進む</button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex custom-my-10 pb-2">
+                                <div class="points-image flex-shrink-0 me-2">
+                                    <img class="h-100" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="coupon image">
+                                </div>
+                                <div class="points-body">
+                                    <div class="d-flex mb-1">
+                                        <div class="me-2">
+                                            <div class="points-title mb-1">
+                                                <span class="fs-6 fw-bold">
+                                                    入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
+                                                    パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
+                                                </span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between custom-pb-1">
+                                                <span class="points-label">利用店舗</span>
+                                                <span class="points-value">オンラインストア & 店舗</span>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span class="points-used-label">利用ポイント</span>
+                                                <span class="points-value">50 ポイント</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="points-badge flex-shrink-0">
+                                            <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus">
+                                                <isset name="pointsBrandID" value="${brandsID.toLowerCase() +'-coupon'}" scope="page" />
+                                                <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}">
+                                            </isloop>
+                                        </div>
+                                    </div>
+                                    <isif condition="${'in-sufficient-points'}"> <!-- value related to 'in-sufficient-points' -->
+                                        <div class="mb-1">
+                                            <span class="points-error">ポイントが不足しています </span>
+                                        </div>
+                                    </isif>
+                                    <button class="btn btn-primary w-100 points-btn">交換に進む</button>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="tab-pane fade ${isProfileTab ? 'show active' : ''}" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                             <div class="points-messages">
                                 <p>※ポイントはご購入の翌日以降に付与されます。</p>
