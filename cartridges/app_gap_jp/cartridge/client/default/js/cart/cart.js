@@ -1364,7 +1364,7 @@ module.exports = function () {
             pid: productID,
             uuid: uuid,
             brand: brand,
-            storeId:storeId
+            storeId: storeId
         };
 
         if ($(this).data("savelater") != undefined) {
