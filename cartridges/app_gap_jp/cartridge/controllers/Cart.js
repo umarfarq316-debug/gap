@@ -108,7 +108,7 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
             }
 
             // Clear basket store/brand if no pickup items remain
-            invHelper.clearSelectionIfNoPickup(basket);
+            // invHelper.clearSelectionIfNoPickup(basket);
             // Rebuild shipments so pickup PLIs live in the pickup shipment and get the 'express' method
             // invHelper.ensureShipments(basket);
             cartHelpers.syncShipmentsForBopis(basket);

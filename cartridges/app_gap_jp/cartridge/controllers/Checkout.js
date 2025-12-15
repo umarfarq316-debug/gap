@@ -68,6 +68,7 @@ server.replace(
         if (flags.pureShip) {
             // normal GAP/BR order – OK to set standardShipping / standardShippingBR
             cartHelper.setShippingMethod();
+            cartHelper.syncShipmentsForBopis(currentBasket);
         }
 
 

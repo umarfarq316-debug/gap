@@ -694,12 +694,24 @@ base.syncShipmentsForBopis = function (basket) {
         var flags = getBopisFlags(basket);
         var storeId = basket.getDefaultShipment() && basket.getDefaultShipment().custom.fromStoreId;
 
-        // --- PURE SHIP: nothing special, just clean stray empty pickup shipment ---
+        // --- PURE SHIP: move everything to default & remove pickup shipment ---
         if (flags.pureShip) {
-            var strayPickup = basket.getShipments().toArray().filter(function (s) {
-                return s.ID === PICKUP_SHIPMENT_ID && s.productLineItems.length === 0;
-            })[0];
-            if (strayPickup) basket.removeShipment(strayPickup);
+            var shipments = basket.getShipments().toArray();
+            var pickupShipment = null;
+
+            for (var i = 0; i < shipments.length; i++) {
+                if (shipments[i].ID === PICKUP_SHIPMENT_ID) {
+                    pickupShipment = shipments[i];
+                    break;
+                }
+            }
+            for (var j = 0; j < allPLIs.length; j++) {
+                allPLIs[j].setShipment(defaultShipment);
+            }
+            shippingHelper.ensureShipmentHasMethod(defaultShipment);
+            if (pickupShipment) {
+                basket.removeShipment(pickupShipment);
+            }
             return;
         }
 
