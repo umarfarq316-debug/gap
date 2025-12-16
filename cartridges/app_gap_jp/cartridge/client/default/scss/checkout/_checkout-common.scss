@@ -435,14 +435,9 @@ header {
                 display: flex;
                 flex-direction: row;
 
-                .line-item-price-info.attribute-name {
-                    &::after {
-                        content: ":";
-                    }
-                }
-
                 .saving-amount {
                     font-size: rem-calc(14);
+                    line-height: rem-calc(20);
                 }
             }
 
