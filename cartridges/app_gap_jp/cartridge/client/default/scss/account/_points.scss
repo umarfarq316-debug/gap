@@ -150,8 +150,8 @@
             line-height: rem-calc(22);
         }
 
-        .custom-pb-1 {
-            margin-bottom: rem-calc(4);
+        .points-label {
+            width: rem-calc(100);
         }
 
         .points-label, .points-value {
@@ -161,6 +161,10 @@
         .points-badge-icon {
             width: rem-calc(25);
             max-width: revert;
+        }
+
+        .points-badge {
+            gap: rem-calc(3.06);
         }
 
         .points-error {
@@ -173,10 +177,76 @@
             letter-spacing: rem-calc(0.28);
             height: rem-calc(48);
         }
+
+        .points-store {
+            margin-bottom: rem-calc(4);
+        }
     }
 
     .custom-my-10 {
         margin-top: rem-calc(10);
         margin-bottom: rem-cacl(10);
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $gallery-silver;
+        }
+
+        @media screen and (width: 1024px) {
+            .col-lg-6 {
+                width: 30%;
+            }
+
+            .points-label {
+                width: 9rem;
+            }
+
+            .info-block {
+                margin-right: revert !important;
+            }
+        }
+        .points-store, .points-count {
+            font-size: rem-calc(12);
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .custom-my-10 {
+            margin-top: revert;
+        }
+
+        .custom-my-10 .brand-image {
+            margin-bottom: rem-calc(8);
+        }
+
+        .points-body .info-block {
+            margin-right: revert !important;
+        }
+
+        .points-body .points-label {
+            width: 8rem;
+        }
+        
+        .info-block .points-store,
+        .points-count {
+            font-size: rem-calc(12);
+        }
+    }
+
+    // @media (max-width: 767.98px) {    --> xs device
+
+    //     .points-body .points-label {
+    //         width: 9rem;
+    //     }
+
+    //     .info-block .points-store,
+    //     .points-count {
+    //         font-size: rem-calc(10);
+    //     }
+    // }
+
+    @media (max-width: 767.98px) and (orientation: portrait) {
+        .custom-my-10 .brand-image {
+            margin-right: revert !important;
+        }
     }
 }
