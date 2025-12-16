@@ -46,35 +46,42 @@
                         </div>
                     <iselse>
                         <isloop items="${pdict.rewards}" var="reward" status="loopstatus">
-                            <div class="card card-summary rewards-block">
-                                <div class="justify-content-center coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
+                            <div class="card card-summary rewards-block coupons-list">
+                                <div class="coupon-img-block">   <!--  please add image from backend if the coupon has any img if not don't display below div-->
+                                    <img src="/on/demandware.static/Sites-ShopJP-Site/-/default/dw1a4b3f6b/images/coupons/coupon-info-banner.svg" alt="coupon-info-banner">
+                                </div>
+                                <div class=" coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
                                     <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
                                     <div class="card-header-small align-items-center justify-content-start flex-column other-address-title mb-2 mx-2">
                                         <h2 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
                                             <span>
                                                 <isprint value="${reward.name}" />
                                             </span>
-                                            <span class="brand-icon position-absolute">
-                                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
-                                            </span>
                                         </h2>
                                     </div>
+                                    <span class="brand-icon position-absolute">
+                                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                                            </span>
                                     <div class="card-body email-card">
                                         <ul class="coupon-info instrument-info">
                                             <isif condition="${!!reward.couponCode && !reward.inStore}">
                                                 <li class="coupon-info-item">
-                                                    <isprint value="${Resource.msgf("label.coupons.code", "account", null, reward.couponCode)}" />
+                                                    <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.code.text", "account")}" /></span>
+                                                    <isprint value=" ${reward.couponCode}" />
                                                 </li>
                                             </isif>
                                             <li class="coupon-info-item">
                                                 <isprint value="${reward.type}" />
                                             </li>
-                                            <li class="coupon-info-item expiry-date mb-2">
-                                                <isprint value="${Resource.msgf("label.coupons.validity", "account", null, reward.expiryDate)}" />
-                                            </li>
+                                            
                                             <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
-                                                <isprint value="${Resource.msgf('label.coupons.usesleft', 'account', null, reward.usesLeft)}" />
+                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.usesleft.text", "account")}" /></span>
+                                                    <isprint value=" ${reward.usesLeft}" />
                                             </isif>
+                                            <li class="coupon-info-item expiry-date mb-2">
+                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.validity.text", "account")}" /></span>
+                                                <isprint value=" ${reward.expiryDate}" />
+                                            </li>
                                         </ul>
 
                                         <div class="w-100 d-flex align-items-center">
@@ -84,7 +91,7 @@
                                                 data-title="${Resource.msg('label.coupon.detail','account',null)}"
                                                 data-coupon-id="${reward.offerResponseId}"
                                             >
-                                                <isprint value="${Resource.msg("label.coupons.view","account",null)}" />
+                                                <isprint value="${Resource.msg("label.coupons.view.text","account",null)}" /> 
                                             </a>
                                         </div>
                                     </div>
