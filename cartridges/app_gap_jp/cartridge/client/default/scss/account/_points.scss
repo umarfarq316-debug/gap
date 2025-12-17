@@ -18,15 +18,27 @@
         }
     }
 
-    @media (width: 853px) {
+    @media (min-width: 853px) and (max-width: 912px) {
         .points-section-container.col-md-6 {
             width: 89% !important;
+        }
+    }
+
+    @media (min-width: 1180px) and (max-width: 1366px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 85% !important;
         }
     }
 
     @media (width: 1024px) {
         .points-section-container.col-md-6 {
             width: 80% !important;
+        }
+    }
+
+    @media (width: 1368px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
         }
     }
 
@@ -217,7 +229,16 @@
         .points-btn {
             letter-spacing: rem-calc(0.28);
             height: rem-calc(48);
-            background-color: $prussian-blue
+        }
+
+        .btn-bg-color-blue {
+            background-color: $prussian-blue;
+            color: $white;
+        }
+
+        .btn-bg-color-white {
+            color: $nero;
+            background-color: $white;
         }
 
         .points-store {
@@ -239,18 +260,6 @@
             }
         }
     }
-
-    // @media (min-width: 768px) and (max-width: 1023px) {
-    //     .custom-my-10 .brand-image {
-    //         width: 100%
-    //     }
-    // }
-
-    // @media (min-width: 1024px) {
-    //     .custom-my-10 .brand-image {
-    //         height: rem-calc(175);
-    //     }
-    // }
 
     @media (max-width: 767.98px) {
         .custom-my-10 {
