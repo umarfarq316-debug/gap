@@ -102,6 +102,10 @@ function writePromotion(csvWriter, promotion, campaigns) {
         return;
     }
 
+    if (promotion.ID.includes("TEST") || promotion.ID.includes("test")) {
+        return;
+    }
+     
     // EC_PMOTN_ID
     //var promotionID = promotion.ID;
     var promotionID = promotion.custom.awardID;
@@ -156,6 +160,27 @@ function writePromotion(csvWriter, promotion, campaigns) {
 
     // PMOTN_CRT_SRC_CD
     line.push(GapImpexConstants.PMOTN_CRT_SRC_CD_VALUE);
+
+    var promotionBrand = "";
+    var hasBR = promotion.ID.includes("BR_");
+    var hasGAP = promotion.ID.includes("GAP_");
+
+    if (hasBR && hasGAP) {
+        promotionBrand = "GAP/BR";  // or 'BR, GAP'
+    } else if (hasBR) {
+        promotionBrand = "BR";
+    } else if (hasGAP) {
+        promotionBrand = "GAP";
+    }
+    
+    //BRAND
+    line.push(promotionBrand);
+
+    //MARKET
+    line.push("JP");
+
+    //CHANNEL
+    line.push("ONLINE");
 
     // Leaving blank as per design
     // LGL_TRM_TXT
