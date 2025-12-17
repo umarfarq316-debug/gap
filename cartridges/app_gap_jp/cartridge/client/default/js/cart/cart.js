@@ -591,6 +591,19 @@ function getBopisStoreWithLocation () {
     }
 }
 
+function checkIfBopisSelectedandHideApplepay() {
+    var $applePayButton = $('.dw-apple-pay-cart.dw-apple-pay-button');
+    var $mobileApplePayRenderedBlock = $('.applePay-rendered .btn-block');
+    if ($('input[name^="cart-delivery-type-"][value="pickup"]:checked').length > 0) {
+        $applePayButton.addClass('d-none');
+        $mobileApplePayRenderedBlock.removeClass('showAppleDevice');
+    } else {
+        $applePayButton.removeClass('d-none');
+        $mobileApplePayRenderedBlock.addClass('showAppleDevice');
+    }
+}
+
+
 module.exports = function () {
     // Add ellipsis to promo message if promo message exceeds 17 full width letters
     $(".call-out-message, .coupon-promotion-relationship li, .order-level-callout p").each(function () {
@@ -1450,6 +1463,7 @@ module.exports = function () {
 
                 $("body").trigger("cart:update", data);
                 showMultiBrandStoreSelectOption();
+                checkIfBopisSelectedandHideApplepay();
 
                 $.spinner().stop();
             },
@@ -1565,6 +1579,7 @@ module.exports = function () {
                         updateAvailability(data, uuid);
                         validateBasket(data);
                         updatePromoCallOutMessage(data);
+                        checkIfBopisSelectedandHideApplepay();
                         $(this).data("pre-select-qty", quantity);
 
                         $("body").trigger("cart:update", data);
@@ -2015,6 +2030,7 @@ module.exports = function () {
             type: 'GET',
             dataType: 'JSON',
             success: function (response) {
+                checkIfBopisSelectedandHideApplepay();
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
             },
@@ -2047,4 +2063,5 @@ $(window).on('load', function() {
         return match ? match[2] : null;
     }
     todaysStoreOpeningHourCart();
+    checkIfBopisSelectedandHideApplepay();
 });
