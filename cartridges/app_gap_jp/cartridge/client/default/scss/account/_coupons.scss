@@ -851,6 +851,7 @@
     }
     .borderloyal {
         padding: 16px ! IMPORTANT;
+        box-shadow: none !important;
     }
     .pdp-attributes-section .tablinks {
         &.mobile-collapsible {
@@ -916,6 +917,19 @@
     }
     .newlogogbrgap {
         display: contents;
+    }
+    #memberCardModal {
+        .modal-dialog {
+            justify-content: center;
+        }
+        .barcodeafterloy {
+            color: #D00000;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 20px;
+            margin-top: 24px;
+        }
     }
 }
 .loyaltyCouponsSection {

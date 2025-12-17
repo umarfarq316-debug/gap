@@ -350,6 +350,10 @@ module.exports = function () {
         }
     });
 
+    $("body").on("click", ".btnloyal", function () {
+        $("#memberCardModal").modal("show");
+    });
+
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
         event.preventDefault();
         if ($("body").find("#announcement-overlay").length !== 0) {
