@@ -146,18 +146,11 @@
 
 .coupon-info-card {
     .card-body {
-        box-shadow: inset 0 rem-calc(-1) 0 $bright-gray;
+        box-shadow: none;
+        margin: 0;
 
         .expiry-coupon-item {
             color: $gray42;
-        }
-    }
-
-    &:nth-child(2) {
-        .card-header-small {
-            @include media-breakpoint-up(lg) {
-                margin-top: rem-calc(24);
-            }
         }
     }
 
@@ -212,10 +205,6 @@
         .coupon-title {
             padding-left: 0;
 
-            @include media-breakpoint-up(md) {
-                padding-left: rem-calc(32);
-            }
-
             span {
                 max-width: calc(100% - 4.8rem);
                 word-break: break-all;
@@ -224,7 +213,7 @@
 
         .brand-icon {
             @include media-breakpoint-up(md) {
-                right: rem-calc(32);
+                right: rem-calc(0);
             }
         }
 
