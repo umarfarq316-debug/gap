@@ -5,7 +5,44 @@
 
 .points-page {
     color: $tundora;
+
+    @media (max-height: 430px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 820px) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (width: 853px) {
+        .points-section-container.col-md-6 {
+            width: 89% !important;
+        }
+    }
+
+    @media (width: 1024px) {
+        .points-section-container.col-md-6 {
+            width: 80% !important;
+        }
+    }
+
+    @media (width: 1280px) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
+        }
+    }
+
+    @media (width: 1440px) {
+        .points-section-container.col-md-6 {
+            width: 52% !important;
+        }
+    }
 }
+
 .points-header-section {
     .points-header-title {
         color: $onyx;
@@ -142,6 +179,10 @@
     .points-body {
         font-family: "Helvetica Neue";
 
+        .fs-16 {
+            font-size: 1.6rem;
+        }
+
         .points-title span {
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -176,6 +217,7 @@
         .points-btn {
             letter-spacing: rem-calc(0.28);
             height: rem-calc(48);
+            background-color: $prussian-blue
         }
 
         .points-store {
@@ -191,23 +233,24 @@
             border-bottom: 1px solid $gallery-silver;
         }
 
-        @media screen and (width: 1024px) {
-            .col-lg-6 {
-                width: 30%;
+        @media (min-width: 768px) {
+            .brand-image {
+                height: rem-calc(175);
             }
-
-            .points-label {
-                width: 9rem;
-            }
-
-            .info-block {
-                margin-right: revert !important;
-            }
-        }
-        .points-store, .points-count {
-            font-size: rem-calc(12);
         }
     }
+
+    // @media (min-width: 768px) and (max-width: 1023px) {
+    //     .custom-my-10 .brand-image {
+    //         width: 100%
+    //     }
+    // }
+
+    // @media (min-width: 1024px) {
+    //     .custom-my-10 .brand-image {
+    //         height: rem-calc(175);
+    //     }
+    // }
 
     @media (max-width: 767.98px) {
         .custom-my-10 {
@@ -222,31 +265,23 @@
             margin-right: revert !important;
         }
 
-        .points-body .points-label {
-            width: 8rem;
-        }
-        
-        .info-block .points-store,
-        .points-count {
-            font-size: rem-calc(12);
-        }
     }
-
-    // @media (max-width: 767.98px) {    --> xs device
-
-    //     .points-body .points-label {
-    //         width: 9rem;
-    //     }
-
-    //     .info-block .points-store,
-    //     .points-count {
-    //         font-size: rem-calc(10);
-    //     }
-    // }
 
     @media (max-width: 767.98px) and (orientation: portrait) {
         .custom-my-10 .brand-image {
             margin-right: revert !important;
         }
     }
+
+    /* Reduced the font size to adjust the text (For IPhone SE) */
+    @media (max-width: 667px) and (orientation: landscape) {
+        .points-body .points-label {
+            width: 8rem;
+        }
+
+        .info-block .points-store,
+        .points-count {
+            font-size: rem-calc(12);
+        }
+    } /* End */
 }

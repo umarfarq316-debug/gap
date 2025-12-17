@@ -9,7 +9,7 @@
     <div class="container account-page points-page">
         <!---Breadcrumbs--->
         <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
-        <div class="col-sm-12 col-md-6 mx-auto">
+        <div class="col-sm-12 col-md-6 mx-auto points-section-container">
             <div class="d-flex points-header-section justify-content-between align-items-center mb-4">
                 <div class="points-header-title">ポイント </div>
                 <div class="points-count-details"> <span class="available-text"> 利用可能 </span> <span class="points-count"> 245 </span> <span class="point-label">ポイント </span></div>
@@ -35,12 +35,12 @@
                             <div class="points-note py-2">※交換したクーポンは<a href="${#}">使用可能なクーポン</a>から確認できます。</div>
 
                             <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
-                                <img class="brand-image col-lg-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points.jpg')}" alt="points image" />
+                                <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points.jpg')}" alt="points image" />
                                 <div class="points-body w-100">
                                     <div class="d-flex mb-1 align-items-start">
                                         <div class="info-block me-2">
                                             <div class="points-title mb-1">
-                                                <span class="fs-6 fw-bold">
+                                                <span class="fs-16 fw-bold">
                                                     入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
                                                     パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
                                                 </span>
@@ -74,12 +74,12 @@
                             </div>
 
                             <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
-                                <img class="brand-image col-lg-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
+                                <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
                                 <div class="points-body w-100">
                                     <div class="d-flex mb-1 align-items-start">
                                         <div class="info-block me-2">
                                             <div class="points-title mb-1">
-                                                <span class="fs-6 fw-bold">
+                                                <span class="fs-16 fw-bold">
                                                     入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
                                                     パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
                                                 </span>
@@ -113,12 +113,12 @@
                             </div>
 
                             <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
-                                <img class="brand-image col-lg-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points-1.jpg')}" alt="points image" />
+                                <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points-1.jpg')}" alt="points image" />
                                 <div class="points-body w-100">
                                     <div class="d-flex mb-1 align-items-start">
                                         <div class="info-block me-2">
                                             <div class="points-title mb-1">
-                                                <span class="fs-6 fw-bold">
+                                                <span class="fs-16 fw-bold">
                                                     入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
                                                     パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
                                                 </span>
@@ -152,12 +152,12 @@
                             </div>
 
                             <div class="d-flex custom-my-10 flex-column flex-sm-row pt-3">
-                                <img class="brand-image col-lg-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
+                                <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
                                 <div class="points-body w-100">
                                     <div class="d-flex mb-1 align-items-start">
                                         <div class="info-block me-2">
                                             <div class="points-title mb-1">
-                                                <span class="fs-6 fw-bold">
+                                                <span class="fs-16 fw-bold">
                                                     入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
                                                     パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
                                                 </span>
