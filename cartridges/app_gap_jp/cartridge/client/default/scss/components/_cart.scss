@@ -325,6 +325,10 @@
 
         .saving-amount {
             font-size: rem-calc(16);
+
+            @include media-breakpoint-down(sm) {
+                margin-right: rem-calc(15);
+            }
         }
 
         .total-promotion-price-item {
@@ -2081,7 +2085,7 @@
 
         @include media-breakpoint-down(sm) {
             min-width: 90px;
-            min-height: 116px;
+            height: auto;
         }
     }
     .cart-page .product-info .item-image {
@@ -2151,7 +2155,7 @@
         display: none !important;
     }
     .cart-page .product-info .line-item-total-price-inner {
-        padding-bottom: 12px;
+        padding-bottom: 10px;
     }
     .bopislineiteamsec {
         display: flex;

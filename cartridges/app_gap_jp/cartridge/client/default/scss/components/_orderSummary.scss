@@ -241,13 +241,18 @@
                 display: none;
             }
 
-            .attribute-name,
             .qty-card-quantity-label,
             .line-item-price-info,
             .line-item-pricing-info,
             .line-item-total-text {
                 display: inline-block;
                 margin-right: 8px;
+            }
+
+            .attribute-name {
+                width: 50px;
+                display: inline-block;
+                margin-right: 0;
             }
 
             .promo-text {
