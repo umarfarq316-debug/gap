@@ -1,3 +1,4 @@
+<isset name="profile" value="${pdict.CRMProfile}" scope="page" />
 <div class="loyaltyCouponsSection">
     <div class="container py-4 storesonly pt-0">
         <!-- Coupon Card -->
@@ -45,7 +46,7 @@
                 クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
                 クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
             </p>
-            <div class="">
+            <div class="member-detail">
                 <p class="text-danger fw-bold small mb-1">
                     必ず店舗到着前にスタッフのサポートのもとでタップしてください。
                     こちらをタップするとクーポンが使用済みとなります。
@@ -54,6 +55,67 @@
                 <button class="btn btn-outline-dark w-100 mb-2 btnloyal">
                     店舗でQRコードを表示
                 </button>
+
+                <div class="modal fade" id="memberCardModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+
+                            <!-- Modal Header -->
+                            <div class="modal-header">
+                                <h5 class="modal-title">店舗で使用する</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <!-- Modal Body -->
+                            <div class="modal-body">
+
+                                <!-- YOUR CODE STARTS -->
+                                <div class="full-name-kana mb-2">
+                                   
+                                </div>
+
+                                <div class="bardetailss">
+                                    <div class="barcode-number">
+                                        <span class="mambernametitle">会員番号</span>
+                                        <isprint value="${profile.formattedMemberID}" encoding="on" />
+                                    </div>
+
+                                    <div class="titlelabels">
+                                        <span class="mambernametitle">クーポンID</span>
+                                        
+                                    </div>
+                                </div>
+
+                                <div class="member-card">
+                                    <div class="flex-row justify-content-between">
+                                        <div class="d-flex mt-2 gap-2">
+                                            <isloop items="${mariGoldProfile}" var="memberShip">
+                                                <div class="d-none">
+                                                    <img src="${memberShip.memberLogo}" alt="${memberShip.brandID}" />
+                                                </div>
+                                            </isloop>
+                                        </div>
+
+                                        <div class="memberqrc-img">
+                                            <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
+                                        </div>
+                                    </div>
+
+                                    <div class="barcode-container text-center">
+                                        <svg id="member-barcode" class="w-100"></svg>
+                                    </div>
+                                </div>
+                                <div class="text-center barcodeafterloy">
+                                    <p class="mb-0">スタッフがQRを読み取るまでウィンドウ を閉じないで下さい。</p>
+                                </div>
+                                <!-- YOUR CODE ENDS -->
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Description -->
                 <div class="fw-bold mb-1 d-flex align-items-center p-1" style="font-size:14px; background:#FFFBE3;">
                     <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />
