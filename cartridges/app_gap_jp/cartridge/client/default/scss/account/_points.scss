@@ -5,7 +5,56 @@
 
 .points-page {
     color: $tundora;
+
+    @media (max-height: 430px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 820px) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (min-width: 853px) and (max-width: 912px) {
+        .points-section-container.col-md-6 {
+            width: 89% !important;
+        }
+    }
+
+    @media (min-width: 1180px) and (max-width: 1366px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 85% !important;
+        }
+    }
+
+    @media (width: 1024px) {
+        .points-section-container.col-md-6 {
+            width: 80% !important;
+        }
+    }
+
+    @media (width: 1368px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
+        }
+    }
+
+    @media (width: 1280px) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
+        }
+    }
+
+    @media (width: 1440px) {
+        .points-section-container.col-md-6 {
+            width: 52% !important;
+        }
+    }
 }
+
 .points-header-section {
     .points-header-title {
         color: $onyx;
@@ -135,4 +184,113 @@
     padding: 8px 16px;
     text-align: center;
     margin-bottom: 80px;
+}
+
+.points-tabs-section {
+
+    .points-body {
+        font-family: "Helvetica Neue";
+
+        .fs-16 {
+            font-size: 1.6rem;
+        }
+
+        .points-title span {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            line-height: rem-calc(22);
+        }
+
+        .points-label {
+            width: rem-calc(100);
+        }
+
+        .points-label, .points-value {
+            line-height: rem-calc(20);
+        }
+
+        .points-badge-icon {
+            width: rem-calc(25);
+            max-width: revert;
+        }
+
+        .points-badge {
+            gap: rem-calc(3.06);
+        }
+
+        .points-error {
+            color: var(--Color-Type-Error, #D00000);
+            font-size: rem-calc(12);
+            line-height: rem-calc(20);
+        }
+
+        .points-btn {
+            letter-spacing: rem-calc(0.28);
+            height: rem-calc(48);
+        }
+
+        .btn-bg-color-blue {
+            background-color: $prussian-blue;
+            color: $white;
+        }
+
+        .btn-bg-color-white {
+            color: $nero;
+            background-color: $white;
+        }
+
+        .points-store {
+            margin-bottom: rem-calc(4);
+        }
+    }
+
+    .custom-my-10 {
+        margin-top: rem-calc(10);
+        margin-bottom: rem-cacl(10);
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $gallery-silver;
+        }
+
+        @media (min-width: 768px) {
+            .brand-image {
+                height: rem-calc(175);
+            }
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .custom-my-10 {
+            margin-top: revert;
+        }
+
+        .custom-my-10 .brand-image {
+            margin-bottom: rem-calc(8);
+        }
+
+        .points-body .info-block {
+            margin-right: revert !important;
+        }
+
+    }
+
+    @media (max-width: 767.98px) and (orientation: portrait) {
+        .custom-my-10 .brand-image {
+            margin-right: revert !important;
+        }
+    }
+
+    /* Reduced the font size to adjust the text (For IPhone SE) */
+    @media (max-width: 667px) and (orientation: landscape) {
+        .points-body .points-label {
+            width: 8rem;
+        }
+
+        .info-block .points-store,
+        .points-count {
+            font-size: rem-calc(12);
+        }
+    } /* End */
 }
