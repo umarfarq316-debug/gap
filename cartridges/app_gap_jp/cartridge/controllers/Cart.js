@@ -597,6 +597,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var ProductLineItemsModel = require("*/cartridge/models/productLineItems");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
     currentBasket = BasketMgr.getCurrentOrNewBasket();
     var previousBonusDiscountLineItems = currentBasket.getBonusDiscountLineItems();
@@ -655,6 +656,30 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
                 });
             }
             if (!result.error) {
+                var bopisEnabled = preferences.isEnabled("enableBOPIS");
+
+                if (bopisEnabled && result.uuid) {
+
+                    var selectedStoreId = currentBasket.defaultShipment && currentBasket.defaultShipment.custom && currentBasket.defaultShipment.custom.fromStoreId;
+                    if (selectedStoreId) {
+
+                        var brand = null;
+                        try {
+                            var addedPLI = currentBasket.getProductLineItem(result.uuid);
+                            if (addedPLI && addedPLI.product && addedPLI.product.custom) {
+                                brand = addedPLI.product.custom.brand || null;
+                            }
+                        } catch (e) {}
+
+                        // Runnning inventory check for selected store
+                        var summary = invHelper.checkBasketInventory(selectedStoreId, brand);
+
+                        if (summary && summary.ok) {
+                            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary);
+                            cartHelper.syncShipmentsForBopis(currentBasket);
+                        }
+                    }
+                }
                 cartHelper.ensureAllShipmentsHaveMethods(currentBasket);
                 basketCalculationHelpers.calculateTotals(currentBasket);
             }
