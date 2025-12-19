@@ -12,13 +12,12 @@
     <span class="custom-radio"></span>
     <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
   </label>
-
-  <label class="option ${summaryItem.requestedQty < bopisAvailableQty ? '' :'disabled'}">
-    <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${summaryItem.requestedQty < bopisAvailableQty ? '' :'disabled'} />
+  <label class="option ${summaryItem.requestedQty <= bopisAvailableQty ? '' :'disabled'}">
+    <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${summaryItem.requestedQty <= bopisAvailableQty ? '' :'disabled'} />
     <span class="custom-radio"></span>
     <span><isprint value="${Resource.msgf("bopis.cart.instoreavaible", "cart", null, pdict.summary.storeInfo.name)}" /></span>
   </label>
-  <div class="bopiserrortext ${summaryItem.requestedQty < bopisAvailableQty ? 'd-none' :''}">
+  <div class="bopiserrortext ${summaryItem.requestedQty > bopisAvailableQty ? '' :'d-none'}">
     <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
   </div>
 </div>
