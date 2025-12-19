@@ -1465,6 +1465,33 @@ module.exports = function () {
                 showMultiBrandStoreSelectOption();
                 checkIfBopisSelectedandHideApplepay();
 
+                var $gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
+                var $brProductCount = $('.card-product-info-wrapper').find('.has-br').length;
+                var $storeBrand;
+                if ($gapProductCount === 0) {
+                    $storeBrand = 'BR';
+                } else if ($brProductCount === 0) {
+                    $storeBrand = 'GAP';
+                }
+
+                if($storeBrand && ($storeBrand === 'GAP' || $storeBrand === 'BR')) {
+                    var $url = $('#bopis-collapse').data('action');
+                    var $urlParams;
+                    if (!navigator.geolocation) {
+                        $.spinner().stop();
+                        return;
+                    }
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        $urlParams = {
+                            lat: position.coords.latitude,
+                            long: position.coords.longitude,
+                            brand: $storeBrand
+                        };
+                        $url = appendToUrl($url, $urlParams);
+                        getBopisStoreList($url);
+                    });
+	            }
+
                 $.spinner().stop();
             },
             error: function (err) {
