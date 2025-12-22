@@ -792,7 +792,7 @@
         width: 100px;
     }
     .borderwdthloyal {
-        padding: 16px !important;
+        padding: 24px !important;
         padding-bottom: 0 !important;
     }
     .barcodeloyal {
@@ -923,4 +923,8 @@
 }
 .loyaltyCouponsSection {
     border: 1px solid #EBEBEB;
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+    }
 }
