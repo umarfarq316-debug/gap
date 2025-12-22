@@ -21,8 +21,8 @@ function lower(v) {
 function getBrandFromPLI(pli) {
     try {
         if (pli.custom && pli.custom.brand) return lower(pli.custom.brand);
-        if (pli.product && pli.product.custom && pli.product.custom.brand)
-            return lower(pli.product.custom.brand);
+        if (pli.product && pli.product.brand)
+            return lower(pli.product.brand);
     } catch (e) {}
     return "";
 }
