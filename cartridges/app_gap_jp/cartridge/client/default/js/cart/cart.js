@@ -1484,6 +1484,18 @@ module.exports = function () {
                         $.spinner().stop();
                         return;
                     }
+
+                    navigator.permissions.query({ name: 'geolocation' })
+                    .then(function (p) {
+                        if(p.state !== 'granted') {
+                            $urlParams = {
+                                brand: $storeBrand
+                            };
+                            $url = appendToUrl($url, $urlParams);
+                            getBopisStoreList($url);
+                        }
+                    });
+
                     navigator.geolocation.getCurrentPosition(function (position) {
                         $urlParams = {
                             lat: position.coords.latitude,
