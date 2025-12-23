@@ -27,7 +27,7 @@
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
             <div class="product-image-container d-md-flex">
                 <div class="br-carousel main-images pdp-images ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''}">
-                    <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                    <iscomment> <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
                         <div class="product-image col-12" id="img-container">
                             <ispicture
                                 p_img_class="${'d-block img-fluid'}"
@@ -37,7 +37,7 @@
                                 p_data_attrs="${'ref=' + carouselObject.url}"
                             />
                         </div>
-                    </isloop>
+                    </isloop> </iscomment>
                 </div>
             </div>
         </div>
