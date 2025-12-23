@@ -473,12 +473,6 @@ server.replace(
                 collection.toUpperCaseArray(customerProfile.receiveRewardBrands);
                 collection.toUpperCaseArray(customerProfile.news);
 
-                registrationForm.customer.brandpreference.options.forEach(function (pref) {
-                    if ((customerProfile.receiveRewardBrands || []).indexOf(pref.value.toUpperCase()) != -1) {
-                        pref.checked = true;
-                        pref.value == "GAP" ? isGapMembership = true : isBrMembership = true;
-                    }
-                });
 
                 registrationForm.customer.emailsubscription.options.forEach(function (subscription) {
                     if ((customerProfile.news || []).indexOf(subscription.label.toUpperCase()) != -1) {
