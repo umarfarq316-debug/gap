@@ -115,17 +115,6 @@
 			</options>
 		</field>
 
-        <field formid="brandpreference"
-            label="label.input.brandpreference"
-            type="string"
-            missing-error="error.message.required"
-            mandatory="true">
-			<options>
-				<option value="GAP" label="label.input.brand.gap" optionid="1">GAP</option>
-				<option value="BANANA REPUBLIC" label="label.input.brand.br" optionid="2">BANANA REPUBLIC</option>
-			</options>
-		</field>
-
         <field formid="emailsubscription"
             label="label.input.emailsubscription"
             type="string"
