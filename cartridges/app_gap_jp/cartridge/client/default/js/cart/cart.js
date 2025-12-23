@@ -35,13 +35,16 @@ function toggleStoreSection(numOfItems) {
         // Get max BOPIS qty from hidden input
         var bopisMaxInput = document.getElementById('bopisMaxQty');
         var maxBopisQty = bopisMaxInput ? parseInt(bopisMaxInput.value, 10) : 20;
+        var $bopisStoreSelectorContainer = $('.bopisTabCartTop');
         var $bopisSections = $('.bopisTabCartTop, .bopis-selected-store-details');
         var $errorText = $('.errorqty-text');
         if ($bopisSections.length && $errorText.length) {
             if (numOfItems <= maxBopisQty) {
                 $errorText.addClass('d-none');
+                $bopisStoreSelectorContainer.removeClass('d-none');
             } else {
                 $errorText.removeClass('d-none');
+                $bopisStoreSelectorContainer.addClass('d-none');
             }
         }
     }
