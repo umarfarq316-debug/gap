@@ -278,7 +278,16 @@
                             <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
-                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between">
+                                <isif condition="${!brandHelper.isGAPBrand()}">
+                                    <div class="pricing-rating-container">
+                                        <div class="prices">
+                                            <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                                            <isset name="brand" value="${product.brand}" scope="page" />
+                                            <isinclude template="product/components/pricing/main" />
+                                        </div>
+                                    </div>
+                                </isif>
                                 <isinclude template="product/components/pidRating" />
                             </div>
                             <div>

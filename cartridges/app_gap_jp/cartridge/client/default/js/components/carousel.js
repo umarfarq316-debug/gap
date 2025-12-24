@@ -211,7 +211,7 @@ function initProductImageSliders() {
 
     if (!$thumbs.hasClass('slick-initialized')) {
         $thumbs.slick({
-            slidesToShow: 5,
+            slidesToShow: 7,
             slidesToScroll: 1,
             arrows: true,
             infinite: true,

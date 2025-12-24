@@ -248,8 +248,8 @@
         .swatch-circle {
             border: 0;
             border-radius: 50%;
-            height: 3.8rem;
-            width: 3.8rem;
+            height: 3rem;
+            width: 3rem;
         }
     }
 
@@ -272,6 +272,27 @@
             }
         }
     }
+}
+
+.product-details-block {
+    .review-section{
+        span.price-value {
+            font-size: 19px;
+            font-weight: 350;
+        }
+    }
+}
+
+li.swatches__color.has-selected {
+    margin-top: -3px;
+}
+
+.pdp-color-swatches .color-attribute .swatch-circle.selected {
+    padding: 0.4rem;
+}
+
+.swatches__scroll.pdp-color-swatches {
+    padding-bottom: rem-calc(16);
 }
 
 .page[data-action="Product-Show"] {
@@ -429,6 +450,8 @@
     padding-left: 0;
 }
 
+
+
 .br-carousel {
     @include media-breakpoint-down(lg) {
         // max-width: 95%;
@@ -436,6 +459,18 @@
 
         .product-video {
             height: rem-calc(53);
+        }
+
+        // .video-play-button {
+        //     height: fit-content;
+        // }
+
+        .product-image .video-play-button {
+            height: fit-content;
+            .video-play-icon {
+                padding: 3.84px;
+                height: 24px;
+            }
         }
 
         .slick-thumbnail {
@@ -465,8 +500,8 @@
         .video-play-button {
             display: block;
             position: relative;
-            left: -15px;
-            top: 30px;
+            left: -3px;
+            top: 43px;
 
             .video-play-icon {
                 box-shadow: revert;
@@ -717,6 +752,7 @@
     }
     .pdp-color-swatches .color-attribute {
         margin-right: 0;
+        margin-top: rem-calc(-2);
     }
     .attribute-selector-button.selectable {
         // background: transparent;
@@ -732,6 +768,7 @@
     }
     .swatch-circle.swatch-value, .pdp-color-swatches .color-attribute .swatch-circle.selected {
         border-radius: 0 !important;
+        margin-right: 0px;
     }
     // .review-section {
     //     justify-content: center;
@@ -789,12 +826,13 @@
         text-decoration: none;
     }
     .color-value.swatch-circle.swatch-value.selected.unselectable {
-        border: 0 !important;
-        border-bottom: 2px solid black !important;
+        // border: 0 !important;
+        // border-bottom: 2px solid black !important;
         background: transparent !important;
-        height: 50px;
-        padding-bottom: 10px;
-        margin-top: -1px;
+        // height: 50px;
+        // padding-bottom: 10px;
+        // padding: 0px;
+        // margin-top: -1px;
     }
     .color-attribute {
         background: transparent !important;
@@ -813,8 +851,8 @@
         background: transparent;
     }
     .swatches__color {
-        border: 1px solid black;
-        height: 40px;
+        // border: 1px solid black;
+        height: 0px;
     }
     .product-number-rating .ratings {
         background: transparent;
