@@ -1463,6 +1463,7 @@ module.exports = function () {
                     $(document).trigger("utag:afterSavedForLater", productID);
                 }
                 $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
+                updateBopisAvailability(data.summary);
 
                 $("body").trigger("cart:update", data);
                 showMultiBrandStoreSelectOption();
@@ -1704,6 +1705,8 @@ module.exports = function () {
                 } else {
                     $shipOption.prop('checked', true).trigger('change');
                     $pickupOption.prop('checked', false);
+                    $pickupLabel.addClass('disabled');
+                    $pickupOption.prop('disabled', true);
                 }
             }
         });

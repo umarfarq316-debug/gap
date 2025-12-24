@@ -83,8 +83,8 @@
     <iselse/>
         <isset name="availableQty" value="${stock}" scope="page" />
     </isif>
-        <isif condition="${maxQuantity > availableQty}"> 
-            <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
+        <isif condition="${maxQuantity > availableQty}">
+            <div class="no-quantity-message" data-maxqtycount="${maxQuantity}"> ${Resource.msg('order.noQuantity','cart',null)} </div>
         </isif>
     </div>
 </div>
