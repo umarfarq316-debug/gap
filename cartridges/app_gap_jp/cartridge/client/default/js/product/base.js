@@ -1306,6 +1306,9 @@ module.exports = {
             var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
             tokenValue  = $(".api-true.tracking-consent").attr("data-token");
+            var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
+            var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+            var storeId = $('#selected-store-name').data('storeid');
 
             var form = {
                 pid: pid,
@@ -1313,7 +1316,9 @@ module.exports = {
                 childProducts: getChildProducts(),
                 quantity: getQuantitySelected($(this)),
                 isSaveLater : isSaveLater,
-                csrf_token: tokenValue 
+                csrf_token: tokenValue,
+                sotreId: storeId,
+                brand: brand
             };
 
             if (!$(".bundle-item").length) {
@@ -1428,7 +1433,9 @@ module.exports = {
                                     $(".add-to-cart-modal").trigger("click");
                                     $(".add-to-cart-modal-container").appendTo("body");
                                 }
-                                
+                                if (isSaveLater) {
+                                    location.reload();
+                                }
                             }
                         },
                         error: function (data) {
@@ -1438,10 +1445,10 @@ module.exports = {
                             }
                         }
                     });
-                    var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");  
-                    var recom_slider_content = $("#quickview-recommend-addtocart-modal");                      
+                    var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");
+                    var recom_slider_content = $("#quickview-recommend-addtocart-modal");
                     $("#addToCartSuccess").on("shown.bs.modal", function () {
-                        
+
                         $("#modal-recomm").append(recom_slider_content);
                         $("#quickview-recommend-addtocart-modal").removeAttr("hidden");
                         $(window).resize();
@@ -1465,13 +1472,13 @@ module.exports = {
                         });
                         $slider.slick("refresh");
                         $(".prices-add-to-cart-actions").removeClass("sticky-bottom");
-                    });    
+                    });
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
                         $(".prices-add-to-cart-actions").addClass("sticky-bottom");
-                    });         
+                    });
                 }
-            }    
+            }
         });
     },
     selectBonusProduct: function () {
