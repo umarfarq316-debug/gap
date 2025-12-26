@@ -1061,6 +1061,63 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     }
 };
 
+/**
+ * Enables/disables pickup option and toggles error message based on inventory
+ */
+function updateBopisAvailability(bopisSummary) {
+    if (!bopisSummary || !bopisSummary.lineItems) {
+        $('.pli-fulfillment').each(function () {
+            const $pickupOption = $(this).find('input[value="pickup"]');
+            const $pickupLabel = $pickupOption.closest('label');
+            $pickupOption.prop('disabled', true);
+            $pickupLabel.addClass('disabled');
+        });
+        return;
+    }
+
+    Object.entries(bopisSummary.lineItems).forEach(([uuid, item]) => {
+        const { requestedQty, availableQty, inStock, suggestedFulfillment } = item;
+
+        const $pliSection = $(`.pli-fulfillment[data-puuid='${uuid}']`);
+        const $pickupOption = $pliSection.find('input[value="pickup"]');
+        const $shipOption = $pliSection.find('input[value="ship"]');
+        const $pickupLabel = $pickupOption.closest('label');
+        const $errorText = $(`.uuid-${uuid} .bopiserrortext`);
+
+        const canPickup = inStock && availableQty >= requestedQty;
+
+        // Identify what fulfillment should be active
+        const desiredValue = (suggestedFulfillment === 'pickup' && canPickup)
+            ? 'pickup'
+            : 'ship';
+        const currentValue = $pliSection.find('input:checked').val();
+
+        // Control pickup enable/disable based on both canPickup & desired fulfillment ---
+        if (canPickup && desiredValue === 'pickup') {
+            $pickupOption.prop('disabled', false);
+            $pickupLabel.removeClass('disabled');
+            $errorText.addClass('d-none');
+        } else {
+            $pickupOption.prop('disabled', true);
+            $pickupLabel.addClass('disabled');
+            if (!canPickup) $errorText.removeClass('d-none');
+        }
+
+        //  Only update selection if it differs
+        if (currentValue !== desiredValue) {
+            if (desiredValue === 'pickup') {
+                $pickupOption.prop('checked', true).trigger('change');
+                $shipOption.prop('checked', false);
+            } else {
+                $shipOption.prop('checked', true).trigger('change');
+                $pickupOption.prop('checked', false);
+                $pickupLabel.addClass('disabled');
+                $pickupOption.prop('disabled', true);
+            }
+        }
+    });
+}
+
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
@@ -1317,7 +1374,7 @@ module.exports = {
                 quantity: getQuantitySelected($(this)),
                 isSaveLater : isSaveLater,
                 csrf_token: tokenValue,
-                sotreId: storeId,
+                storeId: storeId,
                 brand: brand
             };
 
@@ -1433,8 +1490,18 @@ module.exports = {
                                     $(".add-to-cart-modal").trigger("click");
                                     $(".add-to-cart-modal-container").appendTo("body");
                                 }
-                                if (isSaveLater) {
-                                    location.reload();
+
+                                if(data.summary && data.summary.storeId) {
+                                    var maxQuantityErrorMsg = $('.no-quantity-message');
+                                    $('.pli-fulfillment.delivery-options').removeClass('d-none');
+                                    updateBopisAvailability(data.summary);
+                                    $('.pli-radio-pickup-store-name').text(`${data.summary.storeInfo.name} 店で受け取り`);
+                                    var currentProduct = Object.values(data.summary.lineItems).find(item => item.productId == pid);
+                                    var availableQty = currentProduct ? currentProduct.availableQty : null;
+                                    var maxQtyCount = maxQuantityErrorMsg.data('maxqtycount');
+                                    if (maxQtyCount <= availableQty) {
+                                        maxQuantityErrorMsg.addClass('d-none');
+                                    }
                                 }
                             }
                         },

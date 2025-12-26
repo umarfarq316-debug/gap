@@ -619,13 +619,6 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
         result = cartHelper.validateProductLimit(req.form.pidsObj, productId, currentBasket, req);
     }
 
-    var storeId = req.querystring.storeId || '';
-    var brand   = (req.querystring.brand || '').toLowerCase();
-    if (!empty(storeId && !empty(brand))) {
-        var summary = invHelper.checkBasketInventory(storeId, brand);
-        viewData.summary = summary;
-    }
-    
     if (currentBasket && !result.error) {
         Transaction.wrap(function () {
             if (!req.form.pidsObj) {
@@ -703,6 +696,12 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             viewData.balance_amount = StringUtils.formatInteger(freeShippingAmount - merchandizeTotalPrice);
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
         }
+    }
+    var storeId = req.form.storeId || '';
+    var brand   = (req.form.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        viewData.summary = summary;
     }
     res.setViewData(viewData);
 
