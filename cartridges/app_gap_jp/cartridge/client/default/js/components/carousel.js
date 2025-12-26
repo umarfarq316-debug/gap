@@ -184,7 +184,7 @@ function destroySliders() {
 }
 
 // Initializes the PDP image slick slider
-function initProductImageSliders() {
+function initBRProductImageSliders() {
 
     var $main = $('.slick-slider-main');
     var $thumbs = $('.slick-slider-thumbnails');
@@ -238,6 +238,50 @@ function initProductImageSliders() {
         });
 }
 
+function initProductImageSliders(isModal) {
+    var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
+
+    var $brSlider, $slider, $mainSlider;
+
+    if (isModal) {
+        $brSlider = $("#pdp-carousel-modal .pdp-images");
+        $slider = $("#pdp-carousel-modal .carousel-indicators");
+        $mainSlider = $("#pdp-carousel-modal .pdp-main-carousel");
+
+        // Slider number position captions
+        [$brSlider, $mainSlider].forEach(function ($el) {
+            $el.on("afterChange init", function (event, slick, currentSlide) {
+                var $sliderCount = $("#pdp-carousel-modal .slider-count");
+                if (!$sliderCount.length) {
+                    $sliderCount = "<span class=\"slider-count w-100\"></div>";
+                    $("#pdp-carousel-modal .close").before($sliderCount);
+                }
+                $(".slider-count").text((currentSlide ? currentSlide + 1 : 1) +  " / " + slick.$slides.length);
+            });
+        });
+    } else {
+        $brSlider = $(".product-details-section .pdp-images");
+        $slider = $(".product-details-section .pdp-carousels .carousel-indicators");
+        $mainSlider = $(".product-wrapper .product-details-section .pdp-main-carousel");
+    }
+
+    // slider events
+    addImageSliderEvents($brSlider);
+
+    // initialize slick
+    if ($mainSlider.children().length > 1) {
+        $mainSlider.slick(getMainSliderConfig());
+    }
+
+    if ($slider.children().length > 1) {
+        $slider.slick(getThumbnailSliderConfig());
+    }
+
+    if (isMobileDevice && $brSlider.length && $brSlider.find(".product-image").length > 1) {
+        $brSlider.slick(getBrSliderConfig(isModal));
+    }
+}
+
 
 module.exports = function () {
     $(".slick-carousel").each(function () {
@@ -274,7 +318,11 @@ module.exports = function () {
 
         // Initializes the slider for PDP image modal
         $(".product-detail").on("slick:InitPDPImageSlides", function (e, data) {
-            initProductImageSliders(data.isModal);
+            if ($('.product-detail').find('.br-carousel').length > 0) {
+                initBRProductImageSliders();
+            } else {
+                initProductImageSliders(data.isModal);
+            }
         });
 
         $(".product-detail").trigger("slick:ClearPDPImageSlides");

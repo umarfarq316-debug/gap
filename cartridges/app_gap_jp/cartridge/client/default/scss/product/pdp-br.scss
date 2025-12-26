@@ -488,7 +488,7 @@ li.swatches__color.has-selected {
         }
 
         video.product-video {
-            max-width: max-content;
+            max-width: rem-calc(40);
         }
 
         // .slick-slide.slick-current.slick-active {
@@ -672,7 +672,7 @@ li.swatches__color.has-selected {
         position: absolute;
         width: 5.365rem;
         height: 0;
-        left: -0.5rem;
+        left: -1.7rem !important;
         top: 1.8rem;
         background: #fff;
         border: 1px solid #404040;
@@ -742,14 +742,33 @@ li.swatches__color.has-selected {
         text-align: center;
         display: block !important;
     }
-    .attribute-selector-button.not-available::after {
-        content: "";
-        width: 30px !important;
-        left: 0 !important;
-        right: 0;
-        margin: auto;
-        transform: rotate(0) !important;
+
+    .size-block {
+        .attribute-selector-button.not-available::after{
+            left: rem-calc(-5);
+        }
     }
+
+    .attribute-selector-button.not-available {
+        min-width: 40px;
+        height: 40px;
+        border-radius: 0;
+
+        ::after {
+            content: "";
+            // width: 30px !important;
+            // left: 0 !important;
+            // right: 0;
+            // margin: auto;
+            // transform: rotate(0) !important;
+            
+            top: 50% !important;
+            left: 25% !important;
+            width: 50% !important;
+            transform: rotate(-45deg) !important;
+        }
+    }
+
     .pdp-color-swatches .color-attribute {
         margin-right: 0;
         margin-top: rem-calc(-2);
