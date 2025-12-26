@@ -1095,12 +1095,10 @@ server.get(
         model.isCartPage = req.querystring.isCart == "true";
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-        var content = new Template("account/components/couponDetail").render(model).text;
-        res.json({
-            markup: content
-        });
+         
+        res.render("account/components/couponDetail");
 
-        next();
+        next(); 
     }
 );
 
