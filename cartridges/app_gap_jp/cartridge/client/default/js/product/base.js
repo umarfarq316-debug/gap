@@ -1482,8 +1482,18 @@ module.exports = {
                                     var totalPrice = data.merchandizeTotalPrice;
                                     $(".free_shipping_value_popup").text(data.freeShippingAmount); 
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
+
+                                    data.cart.items.forEach(item => {
+                                        const grossPromotionPrice = item?.priceTotal?.grossPromotionPrice;
+                                        if (grossPromotionPrice) {
+                                            const className = `total-promotion-price-${item.UUID}`;
+                                            const promoEl = document.querySelector(`.${className}`);
+                                            if (promoEl) {
+                                                promoEl.classList.remove('d-none');
+                                            }
+                                        }
+                                    });
                                 }
-                                
                                 if ($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
                                     $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
@@ -1494,6 +1504,7 @@ module.exports = {
                                 if(data.summary && data.summary.storeId) {
                                     var maxQuantityErrorMsg = $('.no-quantity-message');
                                     $('.pli-fulfillment.delivery-options').removeClass('d-none');
+                                    $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
                                     updateBopisAvailability(data.summary);
                                     $('.pli-radio-pickup-store-name').text(`${data.summary.storeInfo.name} 店で受け取り`);
                                     var currentProduct = Object.values(data.summary.lineItems).find(item => item.productId == pid);

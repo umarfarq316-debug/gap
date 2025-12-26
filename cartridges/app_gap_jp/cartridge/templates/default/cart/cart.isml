@@ -77,15 +77,15 @@
                                 <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
                                     <div class="d-flex justify-content-between">
                                         <div>
-                                            <div id="selected-store-name" data-storeid="${pdict.summary.storeInfo.id}"> ${pdict.summary.storeInfo.name}</div>
+                                            <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}"> ${pdict.summary.storeInfo.name}</div>
                                         </div>
-                                        <div class="right-header">店舗詳細</div>
+                                        <div class="right-header text-black-90">店舗詳細</div>
                                     </div>
                                 </a>
                                 <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
                                 </div>
                                 <div class="selected-store-details">
-                                    <div id="selected-store-distance" data-action="${URLUtils.url('Stores-GetStoreDistance')}"></div>
+                                    <div id="selected-store-distance" class="text-subtitle-12 text-black-80" data-action="${URLUtils.url('Stores-GetStoreDistance')}"></div>
                                     <div id="selected-store-inventory-info" class="my-2">
                                         <div class="bopis-inv-summary position-relative">
                                             <span class="d-flex">
@@ -94,7 +94,7 @@
                                                     <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
                                                     </svg>
                                                 </span>
-                                                <span class="stock-availability-message">${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
+                                                <span class="stock-availability-message text-subtitle-14 text-black-100">${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
                                                 <span class="d-inline-flex align-self-center custom-tooltip">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                                         <path fill-rule="evenodd" clip-rule="evenodd" d="M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z" stroke="#6B6B6B" stroke-linecap="round" stroke-linejoin="round"/>

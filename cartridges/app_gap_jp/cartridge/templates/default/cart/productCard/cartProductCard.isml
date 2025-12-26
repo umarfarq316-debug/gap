@@ -65,9 +65,9 @@
                         <div class="promo-message-wrapper promo-message-container-${lineItem.UUID}">
                             <div class="promo-main d-flex <isif condition="${empty(lineItem.appliedPromotions)}">d-none</isif>"
                                 >
-                                <p class="promo-label">
+                                <div class="promo-label">
                                     <isprint value="${Resource.msg('label.item.promo','cart',null)}" encoding="off"/>
-                                </p>
+                                </div>
                                 <div class="promotion-callout">
                                     <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
                                         <p class="call-out-message attribute-value ${appliedPromotion.name}">
@@ -79,6 +79,14 @@
                             <isif condition="${(isCollabCat === true) && (!empty(pdict.isStaticMsgEnabled) && (pdict.isStaticMsgEnabled.enable))}">
                                 <iscontentasset aid="collab_product_msg" />
                             </isif>
+                        </div>
+                        <div class="line-item-attributes lineitem-attributes-promotion-price total-promotion-price-${lineItem.UUID} mb-1 d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
+                            <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
+                                <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
+                            </div>
+                            <div class="text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
+                                <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
+                            </div>
                         </div>
                         <isloop items="${lineItem.options}" var="option">
                             <isif condition="${!!option}" />
