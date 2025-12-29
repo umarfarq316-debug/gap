@@ -128,6 +128,7 @@
 
         .line-item-name {
             @extend %ellipsis;
+            line-clamp: 2;
             -webkit-line-clamp: 2;
             color: $nero;
             font-weight: 700;
@@ -152,15 +153,9 @@
             padding-right: rem-calc(20);
 
             .attribute-name {
-                width: rem-calc(60);
+                width: rem-calc(50);
                 display: inline-block;
-                margin-right: rem-calc(16);
-            }
-        }
-
-        .promo-label {
-            &::after {
-                content: ":";
+                margin-right: rem-calc(8);
             }
         }
 
@@ -173,10 +168,6 @@
                     margin-bottom: rem-calc(4);
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
-
-                    &::after {
-                        content: ":";
-                    }
                 }
 
                 .unit-price {
@@ -277,10 +268,10 @@
             }
 
             .call-out-message {
-                margin-left: rem-calc(30);
+                margin-left: rem-calc(12);
                 margin-bottom: rem-calc(4);
                 line-height: rem-calc(20);
-                color: $nero;
+                color: $davy;
                 white-space: inherit;
                 overflow: hidden;
 
@@ -288,14 +279,15 @@
                     width: 100%;
                     word-break: break-all;
                     padding-right: rem-calc(20);
+                    margin-left: rem-calc(20);
                 }
             }
 
             .promo-label {
                 color: $davy;
                 line-height: rem-calc(20);
-                min-width: rem-calc(46);
                 display: flex;
+                width: rem-calc(50);
             }
         }
 
@@ -324,8 +316,6 @@
         }
 
         .saving-amount {
-            font-size: rem-calc(16);
-
             @include media-breakpoint-down(sm) {
                 margin-right: rem-calc(15);
             }
@@ -1592,7 +1582,7 @@
         background-size: 48.3px 20.1px !important;
     }
 
-     
+
     .applePay-rendered {
         gap:8px;
         .disableapplepayinchrome , .showAppleDevice {
@@ -1611,7 +1601,7 @@
         height: 16px;
         border-radius: 50%;
         background-color: $success-green;
-        margin-right: 4px;
+        margin-right: 8px;
 
         svg {
             margin-left: 2px;
@@ -1916,7 +1906,7 @@
 }
 
 .container.cart.cart-page .line-item-name a {
-    text-decoration: none;   
+    text-decoration: none;
 }
 
 .cart-page {
@@ -1945,9 +1935,6 @@
         }
     }
     @include media-breakpoint-down(sm) {
-        .product-info .line-item-attributes .attribute-name {
-            width: auto;
-        }
         .product-info .item-attributes .product-price .price-block {
             margin-left: 0 !important;
         }
@@ -2003,6 +1990,9 @@
     }
     .bopis-selectstore-container:last-of-type {
         margin-bottom: 12px;
+    }
+    .selected-store-name {
+        margin-bottom: 4px;
     }
     .bopis-selectstore-container {
         background: white;
@@ -2091,9 +2081,6 @@
     .cart-page .product-info .item-image {
         margin-right: 0;
     }
-    .cart-page .product-info .line-item-attributes {
-        font-size: 12px;
-    }
     .cart-page .product-info .promo-message-wrapper {
         padding-bottom: 0;
     }
@@ -2106,20 +2093,22 @@
         }
     }
     .cart-page .product-info .item-attributes .product-price .line-item-price-info {
-        font-size: 12px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
+        width: rem-calc(50);
+        margin-right: 8px;
+        margin-bottom: 4px;
     }
     .cart-page .product-info .product-card-footer .line-item-total-price {
         position: initial;
         width: 100%;
     }
     .cart-page .product-info .product-card-footer .line-item-total-price .line-item-price-info {
-        font-size: 12px;
+        font-size: 14px;
         font-style: normal;
-        font-weight: 400;
-        line-height: 16px;
+        font-weight: 300;
+        line-height: 20px;
     }
     .cart-page .product-info .product-card-footer .line-item-total-price .line-item-total-price-amount {
         font-size: 14px;
@@ -2136,7 +2125,6 @@
         position: initial;
     }
     .cart-page .product-info .price-block {
-        font-size: 12px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
@@ -2145,11 +2133,7 @@
         margin-left: 0;
     }
     .cart-page .product-info .item-attributes .product-price .unit-price {
-        margin-left: 8px;
-    }
-    .cart-page .product-info .line-item-attributes .attribute-name {
-        width: auto;
-        margin-right: 8px;
+        margin-left: 4px;
     }
     .line-item-pricing-info.quantity-label {
         display: none !important;
@@ -2271,8 +2255,8 @@
                     padding-right: 40px;
                     font-size: 14px;
                     font-style: normal;
-                    font-weight: 300;
-                    line-height: 14px;
+                    font-weight: 400;
+                    line-height: 20px;
                 }
             }
 
@@ -2390,9 +2374,6 @@ header.gap ~ #maincontent {
 }
 
 .bopis-selected-store-details  {
-    .stock-availability-message {
-        line-height: 24px;
-    }
     .custom-tooltip {
         position: static;
         margin-left: 4px;
