@@ -192,8 +192,7 @@ function checkBasketInventory(storeId, brand) {
             availableQty: result.perpetual ? "perpetual" : availableQty,
             inStock: inStock,
            // suggestedFulfillment: inStock ? "pickup" : "ship"
-           //suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock && pli.custom.fulfillmentType == "pickup" ? "pickup" : "ship"),
-           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock ? "pickup" : "ship"),
+           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock && pli.custom.fulfillmentType == "pickup" ? "pickup" : "ship"),
            productBrand: productBrand
         };
     });
