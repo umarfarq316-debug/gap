@@ -340,19 +340,16 @@ body {
 
 .text-subtitle-12 {
     font-size: 12px;
-    font-weight: 400;
     line-height: 14px;
 }
 
 .text-subtitle-14 {
     font-size: 14px;
-    font-weight: 400;
     line-height: 20px;
 }
 
 .text-subtitle-16 {
     font-size: 16px;
-    font-weight: 400;
     line-height: 24px;
 }
 
@@ -366,4 +363,12 @@ body {
 
 .text-black-100 {
     color: $disabled-grey;
+}
+
+.font-weight-400 {
+    font-weight: 400;
+}
+
+.font-weight-500 {
+    font-weight: 500;
 }

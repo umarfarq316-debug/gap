@@ -79,7 +79,7 @@
                                         <div>
                                             <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}"> ${pdict.summary.storeInfo.name}</div>
                                         </div>
-                                        <div class="right-header text-black-90">店舗詳細</div>
+                                        <div class="right-header text-black-90">${Resource.msg("bopis.selected.store.details.label", "cart", null)}</div>
                                     </div>
                                 </a>
                                 <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
@@ -109,16 +109,21 @@
                                         </div>
                                     </div>
                                     <div id="selected-store-address" class="d-none">
-                                        <span id="store-address-1">${pdict.summary.storeInfo.address1}</span>
-                                        <span id="store-address-2">${pdict.summary.storeInfo.address2}</span>
-                                        <span id="store-city">${pdict.summary.storeInfo.city}</span>
+                                        <div class="row text-subtitle-14 text-black-100">
+                                            <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
+                                            <div class="col-9">
+                                                <div id="store-address-1" class="store-address-line-1">${pdict.summary.storeInfo.address1}</div>
+                                                <div class="store-address-line-2">
+                                                    <span id="store-address-2">${pdict.summary.storeInfo.address2}</span>
+                                                    <span id="store-city">${pdict.summary.storeInfo.city}</span>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div id="store-open-hours-details" class="store-open-hours-details">
-                                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
-                                                <div class="d-flex justify-content-between">
-                                                    <div>
-                                                        <div id="selected-store-name">営業時間 </div>
-                                                    </div>
-                                                    <div class="right-header" id="current-day-opening-time"></div>
+                                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible opening-hour-collapsible mb-0">
+                                                <div class="row text-subtitle-14 text-black-100">
+                                                    <div class="col-3 store-opening-hour font-weight-500">${Resource.msg("bopis.selected.store.opening-hour", "cart", null)}</div>
+                                                    <div class="col-9 today-store-opening-hour right-header font-weight-400" id="current-day-opening-time"></div>
                                                 </div>
                                             </a>
                                             <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
