@@ -356,7 +356,6 @@
                     width: 50%;
                     position: relative;
                     right: -25px;
-                    margin-top: 6px;
                 }
 
                 .line-item-price-info {
@@ -1621,6 +1620,9 @@
         display: block;
         padding: 0.8rem 0 0;
         color: $nero;
+        &:first-child {
+            padding: 0;
+        }
     }
 }
 
@@ -1982,7 +1984,6 @@
         max-height: rem-calc(272);
         overflow: auto;
         margin: 0 -12px -12px;
-        border-radius: rem-calc(4);
         overflow: hidden;
         margin-bottom: 2px;
         min-height: 200px;
@@ -2007,7 +2008,7 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
-                min-width: rem-calc(102);
+                min-width: rem-calc(76);
                 color: white !important;
             }
         }
@@ -2047,13 +2048,17 @@
         font-weight: 400;
         line-height: 110%;
         color: #555;
+        margin-top: 4px;
     }
     .storebtn button {
         border-radius: 0;
         border: 1px solid black;
         background: transparent;
-        padding: 15px;
+        padding: 15px 12px;
         color: $disabled-grey !important;
+        font-size: 13px;
+        line-height: 14px;
+        font-weight: 700;
 
         &:disabled {
             opacity: 0.4 !important;
@@ -2223,7 +2228,7 @@
             background-image: url($icon-store-location);
             background-repeat: no-repeat;
             background-size: rem-calc(18);
-            margin-right: rem-calc(10);
+            margin-right: rem-calc(4);
             color: #002554;
         }
     }
@@ -2246,6 +2251,13 @@
             background-repeat: no-repeat;
             background-size: 16px;
             background-position: 97.6%;
+
+            &.opening-hour-collapsible {
+                background-position: 55%;
+                @include media-breakpoint-down(sm) {
+                    background-position: 81%;
+                }
+            }
 
             &.mobile-store-detail-collapsible {
                 background-size: 12px;

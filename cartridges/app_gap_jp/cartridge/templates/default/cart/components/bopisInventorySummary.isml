@@ -17,7 +17,7 @@
             <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
             </svg>
           </span>
-          <span>${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.api.totalSkus, pdict.api.inStockCount)}</span>
+          <span class="text-black-100">${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.api.totalSkus, pdict.api.inStockCount)}</span>
         </span>
     </div>
 </isif>
