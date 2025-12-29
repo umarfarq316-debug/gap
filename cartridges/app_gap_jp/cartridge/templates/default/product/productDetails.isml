@@ -278,7 +278,7 @@
                             <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
-                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between">
+                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between align-items-md-start">
                                 <isif condition="${!brandHelper.isGAPBrand()}">
                                     <div class="pricing-rating-container">
                                         <div class="prices">

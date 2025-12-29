@@ -54,12 +54,12 @@
         }
 
         .recommendations-title , .title {
-            font-family: 'Banana';
+            // font-family: 'Banana';
             color: $black;
             padding: 2.5rem 0px 2rem;
             text-align: center;
             text-transform: uppercase;
-            font-size: rem-calc(20);
+            font-size: rem-calc(16);
             position: relative;
             overflow: hidden;
             span {
@@ -196,6 +196,22 @@
 
     .variation-attribute-label::after {
         content: none;
+    }
+
+    @media (min-width: 769px) {
+        .br-search-carousel .product-tile .image-container .quickview {
+            top: revert !important;
+            padding: rem-calc(8);
+            right: 0;
+            bottom: 0%;
+        }
+    }
+
+    @media (max-width: 543.98px) {
+        &.product-wrapper .product-carousel.recommendations.recently-viewed .quickview.hidden-sm-down {
+            top: revert !important;
+            bottom: 0%;
+        }
     }
 }
 
@@ -514,6 +530,11 @@ li.swatches__color.has-selected {
 
         }
     }
+    .slick-slide.slick-current {
+        img, video {
+            border: 1px solid black;
+        }
+    }
 }
 
 // .slick-slider-thumbnails .slick-slide.slick-current {
@@ -592,6 +613,17 @@ li.swatches__color.has-selected {
     }
 }
 
+.product-container-grid {
+    display: grid; // your existing grid
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+
+    // First 8 children stack vertically
+    > :nth-child(-n + 8) {
+        grid-column: 1 / -1; // full width
+    }
+}
+
 .brPDP {
     .is-sticky {
         max-width: 460px;
@@ -642,7 +674,7 @@ li.swatches__color.has-selected {
         display: none;
     }
     .product-name {
-        text-align: center;
+        // text-align: center;
         margin-bottom: 0;
         font-family: 'Banana';
         margin-top: 25px;
@@ -657,7 +689,7 @@ li.swatches__color.has-selected {
         background: transparent;
         color: black;
         border: 0;
-        border-bottom: 2px solid black !important;
+        border: 1px solid black !important;
         border-radius: 0;
         min-width: 40px;
         height: 40px;
@@ -924,7 +956,6 @@ li.swatches__color.has-selected {
     .marketing-flags {
         flex-direction: row;
         justify-content: center;
-        text-align: center;
     }
     .textRed .price-value {
         color: $dark-red !important;

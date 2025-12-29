@@ -283,9 +283,14 @@ function processNonSwatchValues(attr, $productContainer, shopTheLook) {
         }
         $attrValue.removeClass("not-available");
 
+        if (attrValue.selectable) {
+            $attrValue.addClass('selectable');
+        }
+
         if (!attrValue.selectable) {
             $attrValue.attr("disabled", true);
             $attrValue.addClass("not-available");
+            $attrValue.removeClass('selectable');
         }
 
         $attrValue.removeClass("selected");
@@ -434,7 +439,7 @@ function createCarousel(imgs, $productContainer) {
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
-    brCarousel.prev('.product-image-tile').length !== 0 ? brCarousel.prev('.product-image-tile').empty() : 's';
+    brCarousel.prev('.product-image-tile').empty();
     if($productContainer.hasClass("js-shoplook-popup")) {
         gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /><div class=\" soldout-plp  \">SOLD OUT</div></div>");
     } else {
@@ -489,7 +494,7 @@ function createCarousel(imgs, $productContainer) {
     // Check if it's desktop or mobile
     var isDesktop = $(window).width() >= 991;
     $(".product-container-grid").empty();
-    if (products.length > 2 && isDesktop) {
+    if (products.length > 8 && isDesktop) {
         if (products.length % 2 === 0) {
             // Even number of products
             var splitIndex = 2;

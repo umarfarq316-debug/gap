@@ -76,15 +76,17 @@ function initPdpImageEvents() {
 
         // mobile slider image modal
         var touchtime = 0;
-        $(".main-images").on("click", "img", function () {
+        $(".main-images, .product-image-tile").on("click", "img", function () {
             if (touchtime == 0) {
                 touchtime = new Date().getTime();
             } else {
                 if (((new Date().getTime()) - touchtime) < 800) {
                     $(".product-detail").trigger("slick:ClearPDPImageSlides");
+                    var $clonedCarousel = $("[id^=\"pdpCarousel-\"]").clone();
+                    $clonedCarousel.find('.slick-slider-thumbnails').remove();
                     modal.open({
                         id: "pdp-carousel-modal",
-                        content: $("[id^=\"pdpCarousel-\"]").clone()
+                        content: $clonedCarousel
                     });
                     $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: true});
                     touchtime = 0;
@@ -94,7 +96,7 @@ function initPdpImageEvents() {
             }
         });
 
-        $(document).on("click", "#pdp-carousel-modal button.close", function () {
+        $(document).on("click", "#pdp-carousel-modal button.close, #pdp-carousel-modal i.svg-bg-icon-close", function () {
             // destroy modal carousel before closes and init pdp carousel
             $(".product-detail").trigger("slick:ClearPDPImageSlides");
             $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
