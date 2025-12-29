@@ -121,7 +121,8 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
         var summary = invHelper.checkBasketInventory(storeId, brand);
         summary = !empty(summary) ? summary : null;
         res.json({
-            summary: encodeURIComponent(JSON.stringify(summary))
+            summary: encodeURIComponent(JSON.stringify(summary)),
+            currentBasket: basket
         });
     }
     return next();
