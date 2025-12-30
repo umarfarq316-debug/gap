@@ -433,7 +433,8 @@ server.get(
                 fmOrderData: fmOrderData,
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
-                hasMixedCart: isStoreLineItem && isShipLineItem
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount
             });
         } else {
             res.render('checkout/confirmation/confirmation', {
@@ -447,7 +448,8 @@ server.get(
                 fmOrderData: fmOrderData,
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
-                hasMixedCart: isStoreLineItem && isShipLineItem
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount
             });
         }
         // Clean the session object
