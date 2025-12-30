@@ -79,8 +79,8 @@
                         
                      
                         <isinclude template="checkout/confirmation/confirmationDetails" />
-                            <isif condition="${pdict.hasMixedCart || pdict.isShipLineItem}">
-                                <div class="col-12 onlyshipttohome mt-2">
+                        <isif condition="${pdict.hasMixedCart || pdict.isShipLineItem}">
+                            <div class="col-12 onlyshipttohome mt-2">
                                 <div class="card">
                                     <div class="card-body p-2">
                                         <div class="order-status">
@@ -100,8 +100,8 @@
                                         </div>
                                     </div>
                                 </div>
-                            </isif>
-                        </div>
+                            </div>
+                        </isif>
                         <isif condition="${brandHelper.isGAPBrand()}">
                             <div class="col-12">
                                 <isslot id="order-confirmation-recommendation-gap" context="global" description="Reccommended products for GAP order confirmation page" />
