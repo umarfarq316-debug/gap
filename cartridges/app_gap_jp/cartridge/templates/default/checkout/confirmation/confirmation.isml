@@ -79,27 +79,29 @@
                         
                      
                         <isinclude template="checkout/confirmation/confirmationDetails" />
-                        <div class="col-12 d-lg-none">
-                            <div class="card">
-                                <div class="card-body p-2">
-                                    <isinclude template="checkout/orderProductSummary" />
-                                    <div class="order-status">
-                                        <div class="row">
-                                            <div class="col-6 text-left">
-                                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
-                                            </div>
-                                            <div class="col-6 text-right">
-                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                            <isif condition="${pdict.hasMixedCart || pdict.isShipLineItem}">
+                                <div class="col-12 onlyshipttohome mt-2">
+                                <div class="card">
+                                    <div class="card-body p-2">
+                                        <isinclude template="checkout/orderProductSummaryShipToHome" />
+                                        <div class="order-status">
+                                            <div class="row">
+                                                <div class="col-6 text-left">
+                                                    <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
+                                                </div>
+                                                <div class="col-6 text-right">
+                                                    <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="checkout-order-total-summary">
-                                        <div class="order-total-summary">
-                                            <isinclude template="checkout/orderTotalSummary" />
+                                        <div class="checkout-order-total-summary">
+                                            <div class="order-total-summary">
+                                                <isinclude template="checkout/orderTotalSummary" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </isif>
                         </div>
                         <isif condition="${brandHelper.isGAPBrand()}">
                             <div class="col-12">

@@ -359,8 +359,14 @@ server.get(
         var Locale = require('dw/util/Locale');
         var Money = require("dw/value/Money");
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var StoreMgr = require("dw/catalog/StoreMgr");
 
         var order;
+        var isStoreLineItem = false;
+        var isShipLineItem = false;
+        var pickupCount = 0;
+        var shippingCount = 0;
+        var store;
 
         order = OrderMgr.getOrder(req.querystring.orderID, req.querystring.orderToken);
 
@@ -398,6 +404,20 @@ server.get(
         var gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(orderModel));
         var totals = orderModel.totals;
         var fmOrderData = JSON.stringify(COHelpers.getFMOrderData(orderModel));
+        for (var i = 0; i < orderModel.shipping.length; i++) {
+            var shippingLineItemData = orderModel.shipping[i];
+            for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+                var lineItem = shippingLineItemData.productLineItems.items[j];
+                if (lineItem.bopis.fulfillmentType === "pickup") {
+                    isStoreLineItem = true;
+                    pickupCount = pickupCount + 1;
+                    store = StoreMgr.getStore(String(lineItem.bopis.storeId));
+                } else {
+                    isShipLineItem = true;
+                    shippingCount = shippingCount + 1;
+                }
+            }
+        }
         if (!req.currentCustomer.profile) {
             passwordForm = server.forms.getForm('newPasswords');
             passwordForm.clear();
@@ -410,7 +430,10 @@ server.get(
                 totalShippingCost: totalShippingCost,
                 gaiaxOrderData: gaiaxOrderData,
                 totals: totals,
-                fmOrderData: fmOrderData
+                fmOrderData: fmOrderData,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem
             });
         } else {
             res.render('checkout/confirmation/confirmation', {
@@ -421,7 +444,10 @@ server.get(
                 totalShippingCost: totalShippingCost,
                 gaiaxOrderData: gaiaxOrderData,
                 totals: totals,
-                fmOrderData: fmOrderData
+                fmOrderData: fmOrderData,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem
             });
         }
         // Clean the session object
