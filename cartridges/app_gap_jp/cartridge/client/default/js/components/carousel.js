@@ -210,7 +210,7 @@ function initBRProductImageSliders(isModal) {
         $main.slick({
             slidesToShow: 1,
             slidesToScroll: 1,
-            arrows: true,
+            arrows: false,
             dots: false,
             asNavFor: isModal ? '' : '.slick-slider-thumbnails',
             adaptiveHeight: true,

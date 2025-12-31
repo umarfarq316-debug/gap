@@ -76,7 +76,14 @@ function initPdpImageEvents() {
 
         // mobile slider image modal
         var touchtime = 0;
-        $(".main-images, .product-image-tile").on("click", "img", function () {
+        $(".main-images, .product-image-tile").on("click", "img", function (e) {
+
+            if ($(this).closest('.br-carousel').hasClass("slick-slider-thumbnails")) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+
             if (touchtime == 0) {
                 touchtime = new Date().getTime();
             } else {
