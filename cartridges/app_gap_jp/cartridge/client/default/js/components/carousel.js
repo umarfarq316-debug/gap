@@ -229,22 +229,6 @@ function initBRProductImageSliders(isModal) {
             focusOnSelect: true,
         });
     }
-
-    // var filtered = false;
-
-    // $('.js-filter')
-    //     .off('click.slickFilter')
-    //     .on('click.slickFilter', function () {
-    //         var $both = $main.add($thumbs);
-
-    //         if (!filtered) {
-    //             $both.slick('slickFilter', '.filter');
-    //             filtered = true;
-    //         } else {
-    //             $both.slick('slickUnfilter');
-    //             filtered = false;
-    //         }
-    //     });
 }
 
 function initProductImageSliders(isModal) {

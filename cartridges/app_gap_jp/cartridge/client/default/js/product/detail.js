@@ -65,53 +65,65 @@ function zoomEvents() {
 
 function initPdpImageEvents() {
     var breakpointSize  = breakpointUtil.breakpoints.lg;
-    var windowWidth = $(window).width();
-    var IsMobile = windowWidth < breakpointSize;
+    var isMobile = $(window).width() < breakpointSize;
 
-    // remove the previously attached event, if any
-    $(".main-images").off("click");
+    if (!isMobile) return;
 
-    if (IsMobile) {
-        var modal = require("../components/modal");
+    var modal = require("../components/modal");
+    var touchtime = 0;
+    var isPdpModalOpen = false;
+    var $mainContainers = $(".main-images, .product-image-tile");
 
-        // mobile slider image modal
-        var touchtime = 0;
-        $(".main-images, .product-image-tile").on("click", "img", function (e) {
+    $mainContainers.off("click.pdpImage");
 
-            if ($(this).closest('.br-carousel').hasClass("slick-slider-thumbnails")) {
-                e.preventDefault();
-                e.stopPropagation();
-                return;
-            }
+    $mainContainers.on("click.pdpImage", "img, video", function (e) {
+        var $this = $(this);
 
-            if (touchtime == 0) {
-                touchtime = new Date().getTime();
-            } else {
-                if (((new Date().getTime()) - touchtime) < 800) {
-                    $(".product-detail").trigger("slick:ClearPDPImageSlides");
-                    var $clonedCarousel = $("[id^=\"pdpCarousel-\"]").clone();
-                    $clonedCarousel.find('.slick-slider-thumbnails').remove();
-                    modal.open({
-                        id: "pdp-carousel-modal",
-                        content: $clonedCarousel
-                    });
-                    $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: true});
-                    touchtime = 0;
-                } else {
-                    touchtime = new Date().getTime();
-                }
-            }
-        });
+        if ($this.closest(".br-carousel").hasClass("slick-slider-thumbnails")) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
 
-        $(document).on("click", "#pdp-carousel-modal button.close, #pdp-carousel-modal i.svg-bg-icon-close", function () {
-            // destroy modal carousel before closes and init pdp carousel
+        if (isPdpModalOpen) return;
+
+        if (touchtime === 0) {
+            touchtime = Date.now();
+            return;
+        }
+
+        if ((Date.now() - touchtime) < 800) {
+            isPdpModalOpen = true;
+
             $(".product-detail").trigger("slick:ClearPDPImageSlides");
-            $(".product-detail").trigger("slick:InitPDPImageSlides", {isModal: false});
 
-            // remove modal content
-            $("#pdp-carousel-modal").remove();
-        });
-    }
+            var $clonedCarousel = $("[id^='pdpCarousel-']").clone(false);
+            $clonedCarousel.find(".slick-slider-thumbnails").remove();
+
+            modal.open({
+                id: "pdp-carousel-modal",
+                content: $clonedCarousel
+            });
+
+            $(".product-detail").trigger("slick:InitPDPImageSlides", { isModal: true });
+
+            $(document).one("shown.bs.modal", "#pdp-carousel-modal", function () {
+                $("#pdp-carousel-modal .slick-slider").slick("setPosition");
+            });
+
+            touchtime = 0;
+        } else {
+            touchtime = Date.now();
+        }
+    });
+
+    $(document).off("click.pdpModalClose").on("click.pdpModalClose", "#pdp-carousel-modal button.close, #pdp-carousel-modal i.svg-bg-icon-close", function () {
+        isPdpModalOpen = false;
+        $("#pdp-carousel-modal").remove();
+
+        $(".product-detail").trigger("slick:ClearPDPImageSlides");
+        $(".product-detail").trigger("slick:InitPDPImageSlides", { isModal: false });
+    });
 }
 
 function initCarousel() {
