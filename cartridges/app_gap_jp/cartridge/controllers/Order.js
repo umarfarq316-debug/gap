@@ -434,7 +434,8 @@ server.get(
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
-                shippingCount: shippingCount
+                shippingCount: shippingCount,
+                store: !empty(store) ? store : null
             });
         } else {
             res.render('checkout/confirmation/confirmation', {
@@ -449,7 +450,8 @@ server.get(
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
-                shippingCount: shippingCount
+                shippingCount: shippingCount,
+                store: !empty(store) ? store : null
             });
         }
         // Clean the session object
@@ -470,8 +472,13 @@ server.get(
         var Locale = require("dw/util/Locale");
         var OrderModel = require("*/cartridge/models/order");
         var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
-
+        var StoreMgr = require("dw/catalog/StoreMgr");
         var order;
+        var isStoreLineItem = false;
+        var isShipLineItem = false;
+        var pickupCount = 0;
+        var shippingCount = 0;
+        var store;
 
         order = OrderMgr.getOrder(req.querystring.orderID, req.querystring.orderToken);
 
@@ -499,6 +506,22 @@ server.get(
             order,
             { config: config, countryCode: currentLocale.country, containerView: "order" }
         );
+
+        for (var i = 0; i < orderModel.shipping.length; i++) {
+            var shippingLineItemData = orderModel.shipping[i];
+            for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+                var lineItem = shippingLineItemData.productLineItems.items[j];
+                if (lineItem.bopis.fulfillmentType === "pickup") {
+                    isStoreLineItem = true;
+                    pickupCount = pickupCount + 1;
+                    store = StoreMgr.getStore(String(lineItem.bopis.storeId));
+                } else {
+                    isShipLineItem = true;
+                    shippingCount = shippingCount + 1;
+                }
+            }
+        }
+
         var passwordForm;
 
         var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
@@ -511,14 +534,24 @@ server.get(
                 returningCustomer: false,
                 passwordForm: passwordForm,
                 reportingURLs: reportingURLs,
-                orderUUID: order.getUUID()
+                orderUUID: order.getUUID(),
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                store: !empty(store) ? store : null
             });
         } else {
             res.render("checkout/confirmation/confirmation", {
                 order: orderModel,
                 returningCustomer: true,
                 reportingURLs: reportingURLs,
-                orderUUID: order.getUUID()
+                orderUUID: order.getUUID(),
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                store: !empty(store) ? store : null
             });
         }
         

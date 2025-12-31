@@ -1077,7 +1077,8 @@ OrderManager.prototype = {
                         taxBasisAmount = shippingLineItem.adjustedNetPrice;
                         taxAmount = shippingLineItem.tax;
                     }
-                    if (taxAmount.value !== 0 || taxBasisAmount.value !== 0) {
+                    var  isBopisShipment= shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
+                    if (taxAmount.value !== 0 || taxBasisAmount.value !== 0 || isBopisShipment) {
                         preferencesTaxes.push({
                             name: this.pricingAttr.TAX_TYPE_VAT,
                             percentage: 0.00, // ?
