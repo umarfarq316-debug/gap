@@ -165,7 +165,10 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var storeId = req.querystring.storeId || '';
     var brand   = (req.querystring.brand || '').toLowerCase();
     if (!empty(storeId && !empty(brand))) {
-        var summary = invHelper.checkBasketInventory(storeId, brand);
+        var summary = invHelper.checkBasketInventory(storeId, brand, false);
+        if (summary && summary.ok) {
+            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode: 'remove'});
+        }
     }
     res.json({
         message:toastMessage,
@@ -598,6 +601,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var selectedStoreId = null;
 
     currentBasket = BasketMgr.getCurrentOrNewBasket();
     var previousBonusDiscountLineItems = currentBasket.getBonusDiscountLineItems();
@@ -660,7 +664,7 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
 
                 if (bopisEnabled && result.uuid) {
 
-                    var selectedStoreId = currentBasket.defaultShipment && currentBasket.defaultShipment.custom && currentBasket.defaultShipment.custom.fromStoreId;
+                    selectedStoreId = currentBasket.defaultShipment && currentBasket.defaultShipment.custom && currentBasket.defaultShipment.custom.fromStoreId;
                     if (selectedStoreId) {
 
                         var brand = null;
@@ -672,11 +676,11 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
                         } catch (e) {}
 
                         // Runnning inventory check for selected store
-                        var summary = invHelper.checkBasketInventory(selectedStoreId, brand);
+                        var summary = invHelper.checkBasketInventory(selectedStoreId, brand, true, {targetUUID: result.uuid});
 
                         if (summary && summary.ok) {
-                            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary);
-                            cartHelper.syncShipmentsForBopis(currentBasket);
+                            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode : "add", targetUUID: result.uuid});
+                            // cartHelper.syncShipmentsForBopis(currentBasket);
                         }
                     }
                 }
@@ -697,10 +701,10 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
         }
     }
-    var storeId = req.form.storeId || '';
+    var storeId = req.form.storeId || selectedStoreId;
     var brand   = (req.form.brand || '').toLowerCase();
     if (!empty(storeId && !empty(brand))) {
-        var summary = invHelper.checkBasketInventory(storeId, brand);
+        var summary = invHelper.checkBasketInventory(storeId, brand, true, {targetUUID: result.uuid});
         viewData.summary = summary;
     }
     res.setViewData(viewData);
@@ -997,7 +1001,8 @@ server.append("UpdateQuantity", function (req, res, next) {
     var storeId = req.querystring.storeId || '';
     var brand   = (req.querystring.brand || '').toLowerCase();
     if (!empty(storeId && !empty(brand))) {
-        var summary = invHelper.checkBasketInventory(storeId, brand);
+        var updatedUUID = req.querystring.uuid;
+        var summary = invHelper.checkBasketInventory(storeId, brand, true, updatedUUID);
         viewData.summary = summary;
     }
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
