@@ -28,7 +28,6 @@
     .product-name-mobile {
         .marketing-flag {
             padding-bottom: rem-calc(16);
-            // padding-top: rem-calc(6);
             color: $black !important;
             line-height: rem-calc(16);
             font-size: rem-calc(12);
@@ -54,7 +53,6 @@
         }
 
         .recommendations-title , .title {
-            // font-family: 'Banana';
             color: $black;
             padding: 2.5rem 0px 2rem;
             text-align: center;
@@ -436,7 +434,6 @@ li.swatches__color.has-selected {
 
     .selected-color-name {
         color: $onyx;
-        // text-align: center !important;
     }
 }
 
@@ -470,16 +467,10 @@ li.swatches__color.has-selected {
 
 .br-carousel {
     @include media-breakpoint-down(lg) {
-        // max-width: 95%;
-        // left: 10px;
 
         .product-video {
             height: rem-calc(53);
         }
-
-        // .video-play-button {
-        //     height: fit-content;
-        // }
 
         .product-image .video-play-button {
             height: fit-content;
@@ -507,12 +498,6 @@ li.swatches__color.has-selected {
             max-width: rem-calc(40);
         }
 
-        // .slick-slide.slick-current.slick-active {
-        //     img.img-fluid {
-        //     border: 2px solid black;
-        //     }
-        // }
-
         .video-play-button {
             display: block;
             position: relative;
@@ -536,10 +521,6 @@ li.swatches__color.has-selected {
         }
     }
 }
-
-// .slick-slider-thumbnails .slick-slide.slick-current {
-//     border: 2px solid black;
-// }
 
 .product-image-tile .slick-list.draggable{
     max-height: rem-calc(500);
@@ -614,13 +595,12 @@ li.swatches__color.has-selected {
 }
 
 .product-container-grid {
-    display: grid; // your existing grid
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
 
-    // First 8 children stack vertically
     > :nth-child(-n + 8) {
-        grid-column: 1 / -1; // full width
+        grid-column: 1 / -1;
     }
 }
 
@@ -674,7 +654,6 @@ li.swatches__color.has-selected {
         display: none;
     }
     .product-name {
-        // text-align: center;
         margin-bottom: 0;
         font-family: 'Banana';
         margin-top: 25px;
@@ -756,7 +735,6 @@ li.swatches__color.has-selected {
         margin-bottom: 4px !important;
         margin-top: 20px !important;
         color: #000;
-        // text-align: center;
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
@@ -788,12 +766,6 @@ li.swatches__color.has-selected {
 
         ::after {
             content: "";
-            // width: 30px !important;
-            // left: 0 !important;
-            // right: 0;
-            // margin: auto;
-            // transform: rotate(0) !important;
-            
             top: 50% !important;
             left: 25% !important;
             width: 50% !important;
@@ -806,9 +778,7 @@ li.swatches__color.has-selected {
         margin-top: rem-calc(-2);
     }
     .attribute-selector-button.selectable {
-        // background: transparent;
         color: black;
-        // border: 0 !important;
         min-width: 40px;
         height: 40px;
 
@@ -821,9 +791,6 @@ li.swatches__color.has-selected {
         border-radius: 0 !important;
         margin-right: 0px;
     }
-    // .review-section {
-    //     justify-content: center;
-    // }
     .p-w-r .pr-snippet-stars-reco-inline div.pr-snippet-stars-container {
         text-align: center;
     }
@@ -877,13 +844,7 @@ li.swatches__color.has-selected {
         text-decoration: none;
     }
     .color-value.swatch-circle.swatch-value.selected.unselectable {
-        // border: 0 !important;
-        // border-bottom: 2px solid black !important;
         background: transparent !important;
-        // height: 50px;
-        // padding-bottom: 10px;
-        // padding: 0px;
-        // margin-top: -1px;
     }
     .color-attribute {
         background: transparent !important;
@@ -902,15 +863,11 @@ li.swatches__color.has-selected {
         background: transparent;
     }
     .swatches__color {
-        // border: 1px solid black;
         height: 0px;
     }
     .product-number-rating .ratings {
         background: transparent;
     }
-    // .pdp-color-swatches .swatches-group-items {
-    //     justify-content: center;
-    // }
 
     .pdp-color-swatches .swatches-group-items {
         display: flex;
@@ -1106,9 +1063,7 @@ li.swatches__color.has-selected {
 .product-name {
     font-family: 'Banana';
 }
-//  .product-detail .product-name-mobile {
-//     text-align: center;
-// }
+
 .marketing-flags .flag-no-borders {
     display: block;
 }

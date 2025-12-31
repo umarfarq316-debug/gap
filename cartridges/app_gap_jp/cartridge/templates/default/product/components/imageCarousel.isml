@@ -37,7 +37,7 @@
                             <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
                                 <div class='carousel-item zoom-box image-video-section <isif condition="${loopStatus.index == 0}">active</isif>'>
                                     <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
-                                        <video class="product-video w-100" id="home-video" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
+                                        <video class="product-video" id="home-video" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
                                             <source src="${carouselObject.url}" type="video/mp4">
                                         </video>
                                         <div class="video-play-button">

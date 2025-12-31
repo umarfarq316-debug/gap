@@ -20,7 +20,6 @@ function generateBrandSwitcherURLs() {
 
     var activeBrandID = BrandHelper.getActiveBrandId();
     var isGapBrand = activeBrandID === gapBrandName;
-try {
 
     var urlAction = new URLAction("Home-Show");
     var gapUrl = URLUtils.url(urlAction);
@@ -50,10 +49,6 @@ try {
         brands: brands,
         isDisplayed: gapHostName && brHostName
     };
-    } catch (error) {
-    var e = error;
-    var x = e;
-}
 }
 
 /**
