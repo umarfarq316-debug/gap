@@ -36,6 +36,9 @@
                             </isif>
                             <li class="coupon-info-item">
                                 <isprint value="${reward.type}" />
+                                <isif condition="${reward.usesLeft === 1 || reward.multiCoupon}">
+                                    (<isprint value="${reward.couponType}" />)
+                                </isif>
                             </li>
                             <li class="coupon-info-item expiry-coupon-item">
                                 <isprint value="${Resource.msgf("reward.expiry.date", "account", null, reward.expiryDate)}" />
