@@ -96,7 +96,7 @@ function availabilityForProduct(invList, productId) {
  * @param {string} brand ("gap" or "br")
  * @returns {Object}
  */
-function checkBasketInventory(storeId, brand) {
+function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
     var store = StoreMgr.getStore(storeId);
     if (!store) {
         return { ok: false, error: "invalid_store" };
@@ -185,6 +185,23 @@ function checkBasketInventory(storeId, brand) {
         var productBrand = pli.product.brand;
 
         if (inStock) inStockCount++;
+        var existingFulfillment = pli.custom.fulfillmentType || "ship";
+        var suggestedFulfillment = existingFulfillment;
+
+        if (QUflag === true) {
+            if (pli.UUID === updatedUUID) {
+
+                if (!inStock || numItems > bopisMaxQTYPerOrder) {
+                    suggestedFulfillment = "ship";
+                } else {
+                    // quantity decreased and pickup allowed again
+                    suggestedFulfillment = "pickup";
+                }
+            }
+        } else {
+            // non-quantity flows store select/reload
+            suggestedFulfillment = numItems > bopisMaxQTYPerOrder ? "ship" : (inStock && existingFulfillment === "pickup" ? "pickup": "ship"); 
+        }
 
         lineItems[pli.UUID] = {
             productId: productId,
@@ -192,7 +209,7 @@ function checkBasketInventory(storeId, brand) {
             availableQty: result.perpetual ? "perpetual" : availableQty,
             inStock: inStock,
            // suggestedFulfillment: inStock ? "pickup" : "ship"
-           suggestedFulfillment: numItems > bopisMaxQTYPerOrder ? "ship" : (inStock && pli.custom.fulfillmentType == "pickup" ? "pickup" : "ship"),
+           suggestedFulfillment: suggestedFulfillment,
            productBrand: productBrand
         };
     });
@@ -224,31 +241,51 @@ function setBopisSelection(basket, storeId, brand) {
  * Apply availability to PLIs (pickup/ship + storeId).
  * summary = { storeId, gatedOutPliUUIDs:[], lineItems:{uuid:{inStock:true|false}} }
  */
-function applyBopisAvailabilityToPLIs(basket, summary) {
+function applyBopisAvailabilityToPLIs(basket, summary, opts) {
     if (!basket || !summary) return;
+
+    opts = opts || {};
+    var mode = opts.mode || 'storeSelect';
+    var targetUUID = opts.targetUUID || null;
 
     var storeId = String(summary.storeId || '');
     var gated   = summary.gatedOutPliUUIDs || [];
-    function isGated(uuid) { return gated.indexOf(uuid) >= 0; }
+
+    function isGated(uuid) {
+        return gated.indexOf(uuid) >= 0;
+    }
 
     Transaction.wrap(function () {
         basket.getAllProductLineItems().toArray().forEach(function (pli) {
             var uuid = String(pli.UUID);
             var row  = summary.lineItems && summary.lineItems[uuid];
 
+            // ADD / QUANTITY → only touch target
+            if (mode === 'add' && uuid !== targetUUID) { return; } 
+            if (mode === 'quantity' && uuid !== targetUUID) { return; }
+            // GATED OR MISSING → ALWAYS SHIP
             if (isGated(uuid) || !row) {
-                // brand-gated or missing -> ship
                 pli.custom.fulfillmentType = 'ship';
                 pli.custom.storeId = null;
                 return;
             }
 
+            if (mode === 'remove') {
+                if (!row.inStock || !row.canPickup) {
+                    pli.custom.fulfillmentType = 'ship';
+                    pli.custom.storeId = null;
+                }
+                return;
+            }
+
             if (row.inStock === true) {
-                pli.custom.fulfillmentType = 'pickup';
-                pli.custom.storeId = storeId;
+                if (mode === 'storeSelect' || mode === 'add' || (mode === 'quantity' && pli.custom.fulfillmentType === 'pickup')) {
+                    pli.custom.fulfillmentType = 'pickup';
+                    pli.custom.storeId = storeId;
+                }
             } else {
-                pli.custom.fulfillmentType = 'ship';
-                pli.custom.storeId = null;
+                    pli.custom.fulfillmentType = 'ship';
+                    pli.custom.storeId = null;
             }
         });
     });

@@ -152,7 +152,7 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
         return next();
     }
 
-    var summary = invHelper.checkBasketInventory(storeId, brand);
+    var summary = invHelper.checkBasketInventory(storeId, brand, false);
     if (!summary || !summary.ok) {
         res.redirect(URLUtils.url('Cart-Show'));
         return next();
@@ -162,7 +162,7 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
     if (basket) {
         Transaction.wrap(function () {
             invHelper.setBopisSelection(basket, storeId, brand);
-            invHelper.applyBopisAvailabilityToPLIs(basket, summary);
+            invHelper.applyBopisAvailabilityToPLIs(basket, summary, { mode: "storeSelect"});
             cartHelpers.syncShipmentsForBopis(basket);
             basketCalculationHelpers.calculateTotals(basket);
         });
