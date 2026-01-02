@@ -27,8 +27,10 @@
         </isif>
 
         <input type="hidden" class="permalink" value="${pdict.productSearch.permalink}" />
-        <isif condition="${pdict.productSearch.category != null && pdict.productSearch.category.id != null}">
-            <input type="hidden" class="category-id" value="${pdict.productSearch.category && pdict.productSearch.category.id}" />
+        <isset name="category" value="${pdict.productSearch.category}" scope="page" />
+        <isset name="cat_ID" value="${'id' in category ? category.id : ('ID' in category ? null : null)}" scope="page" />
+        <isif condition="${category != null && cat_ID != null}">
+            <input type="hidden" class="category-id" value="${category && cat_ID}" />
         </isif>
     </div>
 </isif>

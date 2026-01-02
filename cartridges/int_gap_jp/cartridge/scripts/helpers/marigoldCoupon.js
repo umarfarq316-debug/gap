@@ -77,10 +77,10 @@ MarigoldCoupon.prototype.init = function () {
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
         this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
 
-        var couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
+        this.couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
         var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");
 
-        this.type = Resource.msgf("coupons.type." + typeResource, "account", null, couponType);
+        this.type = Resource.msgf("coupons.type." + typeResource, "account", null);
     } catch (error) {
         Logger.error("Error in MarigoldCoupon.init: {0}", error);
     }
