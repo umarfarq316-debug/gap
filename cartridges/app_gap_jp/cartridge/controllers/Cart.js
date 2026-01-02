@@ -117,11 +117,20 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
         });
     }
 
+    var shippingPrice = 0;
+    basket.shipments.toArray().forEach(function (shipment) {
+        if (shipment.ID !== 'pickup') {
+            shippingPrice += shipment.shippingTotalGrossPrice.value;
+        }
+    });
+
     if (!empty(storeId && !empty(brand))) {
         var summary = invHelper.checkBasketInventory(storeId, brand);
         summary = !empty(summary) ? summary : null;
         res.json({
-            summary: encodeURIComponent(JSON.stringify(summary))
+            summary: encodeURIComponent(JSON.stringify(summary)),
+            shippingPrice: shippingPrice,
+            totalPrice: basket.adjustedMerchandizeTotalGrossPrice.value + shippingPrice
         });
     }
     return next();

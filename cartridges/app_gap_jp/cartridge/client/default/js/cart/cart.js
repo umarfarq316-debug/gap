@@ -2078,6 +2078,19 @@ module.exports = function () {
                 checkIfBopisSelectedandHideApplepay();
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
+                var $shippingDiscountInfo = $(".shipping-discount .info");
+                if (response.shippingPrice) {
+                    $('.shipping-discount .free-shipping-qualified').addClass('d-none');
+                    $shippingDiscountInfo.removeClass('d-none').empty().html(
+                        "<p class=\"text-right label-value\"> ¥ " +
+                            response.shippingPrice +
+                        "</p>"
+                    );
+                } else {
+                    $shippingDiscountInfo.addClass('d-none');
+                    $('.shipping-discount .free-shipping-qualified').removeClass('d-none').text('無料');
+                }
+                $('.cart-total .grand-total').text(`¥ ${response.totalPrice}`);
             },
             complete: function () {
                 $.spinner().stop();
