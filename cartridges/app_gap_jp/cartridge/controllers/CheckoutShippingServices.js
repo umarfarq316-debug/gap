@@ -47,6 +47,7 @@ server.append("SubmitShipping", function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
     var bopisFlag = invHelper.getBopisFlags(currentBasket);
     var collections = require("*/cartridge/scripts/util/collections");
+    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -105,7 +106,16 @@ server.append("SubmitShipping", function (req, res, next) {
             viewData.address.firstName = addressFields.pickupflName.value || "";
             viewData.address.lastName = addressFields.pickuplName.value || "";
         }
-
+        var pickupInfo = invHelper.getPickupStoreInfo(currentBasket);
+        viewData.address.address1 = pickupInfo.store.address1 || '';
+        viewData.address.address2 = pickupInfo.store.address2 || '';
+        viewData.address.city = pickupInfo.store.city || '';
+        viewData.address.stateCode = pickupInfo.store.stateCode || '';
+        viewData.address.postalCode = pickupInfo.store.postalCode || '';
+        viewData.address.countryCode = pickupInfo.store.countryCode || '';
+        viewData.address.phone = pickupInfo.store.phone || '';
+        COHelpers.copyShippingAddressToShipment(viewData, currentBasket.defaultShipment);
+        COHelpers.copyBillingAddressToBasket(currentBasket.defaultShipment.shippingAddress, currentBasket);
         cartHelpers.syncShipmentsForBopis(currentBasket);
     } else if (bopisFlag.mixed) {
         currentBasket.getShipments().toArray().forEach(function (shipment) {

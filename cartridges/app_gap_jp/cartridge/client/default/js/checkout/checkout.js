@@ -1314,6 +1314,7 @@ var exports = {
 				    $(".paypay-logo-image").show();
                     $(".payment-details").hide();
                 } else if (selectedMethod === "CREDIT_CARD") {
+                    $(".place-order").show();
                     $(".paypay-button").hide();
 				    $(".paypay-logo-image").hide();
                     $(".payment-details").show();

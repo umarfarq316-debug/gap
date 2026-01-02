@@ -406,7 +406,8 @@ function getPickupStoreInfo(currentBasket) {
 
     return {
         storeId: storeId,
-        brand: brand
+        brand: brand,
+        store: store
     };
 }
 
