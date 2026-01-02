@@ -186,7 +186,7 @@
     margin-bottom: 80px;
 }
 
-.points-tabs-section {
+.points-tabs-section , .coupon-detail-wrap {
 
     .points-body {
         font-family: "Helvetica Neue";
@@ -253,12 +253,6 @@
         &:not(:last-child) {
             border-bottom: 1px solid $gallery-silver;
         }
-
-        @media (min-width: 768px) {
-            .brand-image {
-                height: rem-calc(175);
-            }
-        }
     }
 
     @media (max-width: 767.98px) {
@@ -294,3 +288,45 @@
         }
     } /* End */
 }
+
+.coupon-detail-wrap {
+    border-bottom: 1px solid $gallery-silver;
+    padding-bottom: rem-calc(16);
+}
+.coupon-error-text {
+    font-size: 12px; 
+    font-weight: 700;
+    line-height: 20px;
+    color: #D00000;
+}
+
+.coupon-static-text {
+    color: #404040;
+    font-size: 14px; 
+    font-weight: 400;
+    line-height: 20px;
+    margin-top: 16px;
+}
+.QR-btn .btn
+{
+    font-size: 14px; 
+    font-weight: 300;
+    line-height: 24px;
+    color: #2B2B2B;
+    background-color: transparent;
+    border: 1px solid #2B2B2B;
+}
+
+ .notification-bar.d-flex.align-items-center {
+        background: #FFFBE3;
+        padding: 8px;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .notification-text {
+        font-size: 12px;
+        color: $black;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing:0;
+    }
