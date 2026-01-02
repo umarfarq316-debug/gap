@@ -232,18 +232,11 @@
             </div>
         <iselse>
             <div class="product-detail product-wrapper" data-pid="${product.id}">
-                <div class="row">
-                    <div class="col-12">
-                        <!--Breadcrumbs-->
-                        <div class="product-breadcrumb">
-                            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
-                        </div>
-                    </div>
-                </div>
+
                 <!-- Product Name -->
                 <div class="row">
-                    <div class="d-lg-none col-sm-12 product-name-mobile ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
-                        <h2 class="product-name">
+                    <div class="d-lg-none col-sm-12 product-name-mobile px-2 ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                        <h2 class="product-name pb-1">
                             <iscomment>The page title will be replaced by Altezza content otherwise will default to SFCC content</iscomment>
                             <isif condition="${!empty(pdict.tzaAttributes) && !empty(pdict.tzaAttributes.h1)}">
                                 <isprint value="${pdict.tzaAttributes.h1}"/>
@@ -251,7 +244,7 @@
                                 <isprint value="${product.productName}"/>
                             </isif>
                         </h2>
-                        <div class="text-center flex-wrap marketing-flag-mobile pdp-flag d-md-none">
+                        <div class="flex-wrap marketing-flag-mobile pdp-flag d-md-none">
                             <isinclude template="product/components/marketingFlags" />
                         </div>
                     </div>
@@ -285,7 +278,16 @@
                             <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
-                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''}">
+                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between align-items-md-start">
+                                <isif condition="${!brandHelper.isGAPBrand()}">
+                                    <div class="pricing-rating-container">
+                                        <div class="prices">
+                                            <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                                            <isset name="brand" value="${product.brand}" scope="page" />
+                                            <isinclude template="product/components/pricing/main" />
+                                        </div>
+                                    </div>
+                                </isif>
                                 <isinclude template="product/components/pidRating" />
                             </div>
                             <div>
@@ -295,7 +297,7 @@
                             </div>
 
 
-                            <div class="attributes px-0 ${brandHelper.isGAPBrand() ? '' : 'text-center'}">
+                            <div class="attributes px-0">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
 
@@ -430,6 +432,15 @@
                 <!-- Rating and Reviews -->
                 <div class="row">
                     <isinclude template="product/components/reviews" />
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <!--Breadcrumbs-->
+                        <div class="product-breadcrumb">
+                            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+                        </div>
+                    </div>
                 </div>
             </div>
         </isif>
