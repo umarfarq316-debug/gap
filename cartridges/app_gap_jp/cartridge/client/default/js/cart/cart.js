@@ -1655,7 +1655,7 @@ module.exports = function () {
         }
     });
 
-    /**
+/**
  * Enables/disables pickup option and toggles error message based on inventory
  */
     function updateBopisAvailability(bopisSummary) {
@@ -1669,6 +1669,16 @@ module.exports = function () {
             return;
         }
 
+        const totalRequestedQty = Object.values(bopisSummary.lineItems)
+            .reduce((total, item) => total + (item.requestedQty || 0), 0);
+
+        const bopisMaxInput = $('#bopisMaxQty');
+        const maxBopisQtyAlllowed = bopisMaxInput.length
+            ? parseInt(bopisMaxInput.val(), 10)
+            : 20;
+
+        const overMaxQty = totalRequestedQty > maxBopisQtyAlllowed;
+
         Object.entries(bopisSummary.lineItems).forEach(([uuid, item]) => {
             const { requestedQty, availableQty, inStock, suggestedFulfillment } = item;
 
@@ -1679,25 +1689,35 @@ module.exports = function () {
             const $errorText = $(`.uuid-${uuid} .bopiserrortext`);
 
             const canPickup = inStock && availableQty >= requestedQty;
+            const desiredValue = suggestedFulfillment === 'pickup' && canPickup ? 'pickup' : 'ship';
 
-            // Identify what fulfillment should be active
-            const desiredValue = (suggestedFulfillment === 'pickup' && canPickup)
-                ? 'pickup'
-                : 'ship';
             const currentValue = $pliSection.find('input:checked').val();
 
-            // Control pickup enable/disable based on both canPickup & desired fulfillment ---
-            if (canPickup && desiredValue === 'pickup') {
+            // Over max BOPIS quantity
+            if (overMaxQty) {
+                $pickupOption.prop('disabled', true);
+                $pickupLabel.addClass('disabled');
+                $errorText.addClass('d-none');
+
+                if (currentValue !== 'ship') {
+                    $shipOption.prop('checked', true).trigger('change');
+                    $pickupOption.prop('checked', false);
+                }
+                return;
+            }
+
+            // Normal availability handling
+            if (canPickup) {
                 $pickupOption.prop('disabled', false);
                 $pickupLabel.removeClass('disabled');
                 $errorText.addClass('d-none');
             } else {
                 $pickupOption.prop('disabled', true);
                 $pickupLabel.addClass('disabled');
-                if (!canPickup) $errorText.removeClass('d-none');
+                $errorText.removeClass('d-none');
             }
 
-            //  Only update selection if it differs
+            // Auto-switch to pickup
             if (currentValue !== desiredValue) {
                 if (desiredValue === 'pickup') {
                     $pickupOption.prop('checked', true).trigger('change');
@@ -1705,13 +1725,11 @@ module.exports = function () {
                 } else {
                     $shipOption.prop('checked', true).trigger('change');
                     $pickupOption.prop('checked', false);
-                    $pickupLabel.addClass('disabled');
-                    $pickupOption.prop('disabled', true);
                 }
             }
         });
     }
-    
+
     $(document).on("click", ".minus-btn", function () {
         var errorMessage =  $(this).parents(".new-quantity").find(".q-error-message");
         var quantity = parseInt($(this).parent().find("input[name='quantity']").val());
