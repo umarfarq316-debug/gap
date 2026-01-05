@@ -7,6 +7,7 @@
 <isset name="topCatComingSoonDetail" value="${pdict.comingSoonDetail}" scope="page" />
 <isset name="catComingSoonStartDate" value="${pdict.catComingSoonStartDate}" scope="page" />
 <isset name="today" value="${require('dw/system/Site').getCalendar().time}" scope="page" />
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
 <iscomment> looping subcategories </iscomment>
 <isloop items="${pdict.productSearchCategories}" var="productSearchCategory" status="loopstatus">
     <isset name="subCategory" value="${productSearchCategory.category}" scope="page" />

@@ -6,15 +6,16 @@
     }
 
     .breadcrumbs-title {
+        font-size: rem-calc(32);
         color: $ivory;
-        text-align: center;
+        // text-align: center;
         line-height: rem-calc(40);
 
         @include media-breakpoint-down(lg) {
             font-size: rem-calc(23);
             line-height: rem-calc(32);
             margin: rem-calc(24 0);
-            text-align: center;
+            // text-align: center;
             width: 100%;
         }
 
