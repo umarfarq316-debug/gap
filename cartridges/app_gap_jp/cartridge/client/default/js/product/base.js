@@ -1366,6 +1366,7 @@ module.exports = {
             var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
             var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
             var storeId = $('#selected-store-name').data('storeid');
+            var isBopisStoreSelected = storeId ? true : false;
 
             var form = {
                 pid: pid,
@@ -1503,9 +1504,9 @@ module.exports = {
 
                                 if(data.summary && data.summary.storeId) {
                                     var maxQuantityErrorMsg = $('.no-quantity-message');
-                                    $('.pli-fulfillment.delivery-options').removeClass('d-none');
+                                    //$('.pli-fulfillment.delivery-options').removeClass('d-none');
                                     $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
-                                    updateBopisAvailability(data.summary);
+                                    // updateBopisAvailability(data.summary);
                                     $('.pli-radio-pickup-store-name').text(`${data.summary.storeInfo.name} 店で受け取り`);
                                     var currentProduct = Object.values(data.summary.lineItems).find(item => item.productId == pid);
                                     var availableQty = currentProduct ? currentProduct.availableQty : null;
@@ -1513,6 +1514,9 @@ module.exports = {
                                     if (maxQtyCount <= availableQty) {
                                         maxQuantityErrorMsg.addClass('d-none');
                                     }
+                                }
+                                if (isSaveLater && isBopisStoreSelected) {
+                                    location.reload();
                                 }
                             }
                         },

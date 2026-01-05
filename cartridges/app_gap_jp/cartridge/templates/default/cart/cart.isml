@@ -10,7 +10,11 @@
             type: "ShoppingBag",
             ns: "shoppingBag"
         };
+        var totalRequestedQty = Object.values(pdict.summary.lineItems)
+            .reduce((total, item) => total + (item.requestedQty || 0), 0);
     </isscript>
+    <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+    <isset name="bopisMaxQty" value="${preferences.getValue('maxBopisQty') != null ? preferences.getValue('maxBopisQty') : 20}" scope="page" />
     <div class="cart-components">
         <iscomment> LLSI Auto Login enablement for Cart Page </iscomment>
         <isif condition="${!pdict.CurrentCustomer.authenticated}">
@@ -38,7 +42,7 @@
                             </div>
                         </div>
                         <isif condition="${pdict.isBopisFeatureEnabled == true}">
-                            <div class="bopisTabCartTop">
+                            <div class="bopisTabCartTop ${totalRequestedQty > bopisMaxQty ? 'd-none' : ''}">
                                 <div id="content" class="tabs-br" role="tablist">
                                     <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
                                         <div class="card-header" role="tab" id="heading-material">
@@ -173,8 +177,6 @@
                         <!---Membership marketing banner--->
                         <isslot id="cart-membership-marketing-banner" context="global" description="Membership Marketing Banner for Cart Page(Desktop)" />
                     </div>
-                    <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
-                    <isset name="bopisMaxQty" value="${preferences.getValue('maxBopisQty') != null ? preferences.getValue('maxBopisQty') : 20}" scope="page" />
                     <input type="hidden" id="bopisMaxQty" value="${bopisMaxQty}" />
                     <isset name="recommendationConfig" value="${JSON.parse(preferences.getValue('recommendationConfig'))}" scope="page" />
                     <div class="cart-recommended-section">
