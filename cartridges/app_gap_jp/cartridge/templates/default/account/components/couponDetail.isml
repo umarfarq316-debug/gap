@@ -9,12 +9,12 @@
     <div class="container account-page points-page">
          <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
         <div class="col-sm-12 col-md-6 mx-auto points-section-container">
-            <div class="d-flex points-header-section justify-content-between align-items-center mb-4">
+            <div class="d-flex points-header-section justify-content-between align-items-center mb-2">
                 <div class="points-header-title">ポイント </div>
                 <div class="points-count-details"> <span class="available-text"> 利用可能 </span> <span class="points-count"> 245 </span> <span class="point-label">ポイント </span></div>
             </div>
 
-             <div class="points-details-section" >
+             <div class="points-details-section mb-8" >
                 <div class="coupon-detail-wrap">
                     <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
                         <img class="brand-image col-sm-6 me-2" src="/on/demandware.static/Sites-ShopJP-Site/-/default/dwfbe3d052/images/brand/gap-points.jpg" alt="points image">
@@ -64,31 +64,32 @@
                     </span>
                 </div>
 
-                <div class="accordion">
-                        <!-- Content assets  -->
-                        <isloop items="${pdict.folders}" var="folder" status="loopstatus">
-                            <isset name="contents" value="${contentMgr.getFolder(folder.folderId).onlineContent}" scope="page" />
-                            <div class="accordion-item">
-                                <h5 data-bs-toggle="collapse" data-bs-target=".${folder.folderId}-content">
-                                    <isprint value="${folder.displayName}" encoding="on" />
-                                    <isinlinesvg svg_src="icon-plus" svg_width="16" />
-                                    <isinlinesvg svg_src="icon-minus" svg_width="16" />
-                                </h5>
-                                <ul class="collapse ${folder.folderId}-content">
-                                    <isloop items="${contents}" var="content" status="loopstatus">
-                                        <li>
-                                            <a href="${URLUtils.url('CustomerService-ShowContent', 'cid', content.ID,'fid', pdict.rootFolderId, 'csid', pdict.contactContentId)}">
-                                                <isprint value="${content.name}" />
-                                            </a>
-                                        </li>
-                                    </isloop>
-                                </ul>
+                <div class="accordion accordion-flush" id="accordionFlushExample">
+                    <div class="accordion-item">
+                        <div class="accordion-header" id="flush-headingOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                            店舗でのご使用について
+                        </button>
+                        </div>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body"> 
+                                オンラインストアクーポンコード
                             </div>
-                        </isloop>
+                        </div>
                     </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" id="flush-headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                            オンラインストアでのご使用について
+                        </button>
+                        </div>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                            <div class="accordion-body"> accordion 2 </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         
     </div>
-  
 </isdecorate>
