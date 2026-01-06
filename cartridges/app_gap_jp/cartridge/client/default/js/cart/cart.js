@@ -480,6 +480,36 @@ function updateCouponsList(data) {
     }
 }
 
+function selectedStoreButtonLabelAsSelected(storeId) {
+    $('.bopis-selectstore').each(function () {
+        var $store = $(this);
+        var $storeContainer = $(this).closest('.bopis-selectstore-container');
+        var $invMessageContainer = $storeContainer.find('.js-inventory-available-message');
+        var $inventoryInfo = $('.stock-availability-message').text();
+        var $inventoryHtml = `<div class="bopis-inv-summary">
+                                <span class="d-flex">
+                                    <span class="d-inline-flex align-self-center success-box-round">
+                                        <svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799"
+                                                stroke="white"
+                                                stroke-width="0.933333"
+                                                stroke-linejoin="round"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="text-black-100"></span>
+                                </span>
+                            </div>`;
+        if ($store.data('store-id').toString() === storeId.toString()) {
+            var $inventoryButton = $store.find('.js-bopis-check-inventory');
+            var $selectButton = $store.find('.js-bopis-select-store');
+            $inventoryButton.addClass('d-none');
+            $selectButton.removeClass('d-none').text('選択中');
+            $invMessageContainer.html($inventoryHtml);
+            $invMessageContainer.find('.text-black-100').text($inventoryInfo);
+        }
+    });
+}
+
 function updateBopisSelection(brand) {
     // choose container based on brand
     var container = (brand === 'br') ? '.has-br' : '.has-gap';
@@ -541,6 +571,10 @@ function getBopisStoreList (url) {
         dataType: 'html',
         success: function (response) {
             $('#bopis-storelocation-list-container').empty().append(response);
+            var storeId = $('#selected-store-name').data('storeid');
+            if (storeId) {
+                selectedStoreButtonLabelAsSelected(storeId);
+            }
         },
         error: function () {
             console.error('Failed to fetch store locations.');
