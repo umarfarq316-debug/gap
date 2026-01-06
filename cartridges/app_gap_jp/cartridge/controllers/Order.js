@@ -435,6 +435,7 @@ server.get(
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
                 shippingCount: shippingCount,
+                pickupCount: pickupCount,
                 store: !empty(store) ? store : null
             });
         } else {
@@ -451,6 +452,7 @@ server.get(
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
                 shippingCount: shippingCount,
+                pickupCount: pickupCount,
                 store: !empty(store) ? store : null
             });
         }
