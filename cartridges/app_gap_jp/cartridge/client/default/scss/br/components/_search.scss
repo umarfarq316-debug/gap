@@ -396,6 +396,7 @@
                 @include media-breakpoint-up(lg) {
                     font-size: rem-calc(14);
                     line-height: 2rem;
+                    padding-bottom: 4px !important;
                 }
 
                 .sales {
@@ -562,11 +563,11 @@
             padding: rem-calc(0 56) !important;
 
             .marketing-banner {
-                padding: rem-calc(12) !important;
+                padding: rem-calc(16) !important;
             }
 
             .plp-category {
-                padding: rem-calc(12 8) !important;
+                padding: rem-calc(16 8) !important;
                 flex: 0 0 auto;
                 width: 33.33333333%;
             }
@@ -582,11 +583,11 @@
             padding: rem-calc(0 56) !important;
 
             .marketing-banner {
-                padding: rem-calc(12) !important;
+                padding: rem-calc(16) !important;
             }
 
             .plp-category {
-                padding: rem-calc(12 8) !important;
+                padding: rem-calc(16 8) !important;
                 flex: 0 0 auto;
                 width: 33.33333333%;
             }
