@@ -7,6 +7,7 @@
 
     .search-filter-section {
         border: 0;
+        padding-bottom: rem-calc(12);
 
         .sort-by {
             border: 0;
@@ -184,11 +185,11 @@
 }
 
 .search-filter-section {
-    margin-left: auto;
+    // margin-left: auto;
 
     .filter-button,
     .sort-by-section {
-        width: fit-content;
+        width: max-content;
     }
 }
 
@@ -201,6 +202,11 @@
 
     .custom-select-wrapper .form-custom-select {
         height: 100%;
+
+        option {
+            position: absolute;
+            top: 20px;
+        }
     }
 
     span.custom-select-wrapper .selected {
@@ -405,15 +411,16 @@
 
 .filter-button .filter-results {
     background-color: transparent;
+    border-radius: 0;
     position: relative;
-    border: none;
+    border: 1px solid #E5E4E4;
     color: black;
     font-family: 'Lynstone-regular';
     display: flex;
     align-items: center;
     gap: 4px;
     line-height: 16px;
-    height: fit-content;
+    height: 4rem;
     padding: 12px;
 
     &::after {
@@ -422,7 +429,6 @@
         right: 0;
         height: calc(100% - 2.4rem);
         top: 1.2rem;
-        border: 1px solid black;
     }
 
     .svg-icon {
@@ -518,6 +524,7 @@
     .sort-by {
         width: fit-content;
         padding-right: 0;
+        border: 1px solid #E5E4E4;
     }
     &.moveUp {
         @include media-breakpoint-down(md) {
@@ -570,11 +577,11 @@
     }
 }
 
-.search-applied-container .applied-filters-chips {
-    @include media-breakpoint-down(lg) {
-        padding-left: 16px;
-    }
-}
+// .search-applied-container .applied-filters-chips {
+//     @include media-breakpoint-down(lg) {
+//         padding-left: 16px;
+//     }
+// }
 
 .applied-filter-chips {
     .close .svg-icon {
@@ -666,6 +673,43 @@
 
 .search-results .tab-content {
     margin-top: 0;
+}
+
+.search-results {
+    .search-applied-container {
+        .selected-refinement.badge {
+            border-radius: 0;
+            min-height: rem-calc(32);
+            min-width: rem-calc(48);
+        }
+
+        .search-filter-section {
+            padding-left: rem-calc(8);
+        }
+
+        @include media-breakpoint-down (sm) {
+            .applied-filter-chips {
+                padding-left: rem-calc(8);
+            }
+
+            .search-filter-section {
+                padding-bottom: 12px;
+            }
+
+        }
+
+        @include media-breakpoint-up(sm) {
+            display: flex;
+            flex-direction: row;
+            gap: 1.2rem;
+        }
+        @include media-breakpoint-up(md) {
+            .applied-filter-chips .applied-filters {
+                    flex-direction: row-reverse;
+                }
+        }
+
+    }
 }
 
 .matching-result-count {
