@@ -176,7 +176,7 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     if (!empty(storeId && !empty(brand))) {
         var summary = invHelper.checkBasketInventory(storeId, brand, false);
         if (summary && summary.ok) {
-            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode: 'remove'});
+            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode: 'remove', targetUUID: req.querystring.uuid});
         }
     }
     res.json({
@@ -689,7 +689,11 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
 
                         if (summary && summary.ok) {
                             invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode : "add", targetUUID: result.uuid});
-                            // cartHelper.syncShipmentsForBopis(currentBasket);
+                            var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+                            var productLineItem = COHelpers.getProductLineItem(currentBasket, result.uuid);
+                            if (productLineItem && productLineItem.custom.fulfillmentType === 'pickup') {
+                                cartHelper.syncShipmentsForBopis(currentBasket);
+                            }
                         }
                     }
                 }
@@ -712,7 +716,8 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     }
     var storeId = req.form.storeId || selectedStoreId;
     var brand   = (req.form.brand || '').toLowerCase();
-    if (!empty(storeId && !empty(brand))) {
+    if (!empty(storeId) && !empty(brand)) {
+        // Only get summary for frontend display, do not update fulfillmentType for other items
         var summary = invHelper.checkBasketInventory(storeId, brand, true, {targetUUID: result.uuid});
         viewData.summary = summary;
     }
