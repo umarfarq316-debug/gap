@@ -103,16 +103,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="bopisSelectorMobile d-md-none">
+                <div class="bopisSelectorMobile d-lg-none">
                     <isinclude template="cart/productCard/cartProductCardProductPrice" />
                 </div>
             </div>
         </div>
-        <div class="col-12 d-lg-none linebopis">
-            <hr class="line-item-divider">
-        </div>
-
-        
         <isif condition="${!lineItem.isBonusProductLineItem}"/>
             <div class="close-btn-container">
                 <isinclude template="components/deleteButton" />

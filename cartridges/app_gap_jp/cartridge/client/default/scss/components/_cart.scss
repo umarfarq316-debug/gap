@@ -109,7 +109,7 @@
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(8);
-            margin-bottom: 0;
+            margin-bottom: 8px;
         }
 
         .product-main {
@@ -2075,8 +2075,7 @@
     .cart-page .product-info .item-image .product-image {
         margin-right: 0;
         margin-left: 0;
-        min-width: 150px;
-        height: 184px;
+        height: auto;
 
         @include media-breakpoint-down(sm) {
             min-width: 90px;
@@ -2093,8 +2092,13 @@
         width: 100%;
         margin-left: 16px;
 
+        @include media-breakpoint-up(lg) {
+            min-height: rem-calc(196);
+        }
+
         @include media-breakpoint-down(sm) {
             margin-left: 8px;
+            min-height: rem-calc(164);
         }
     }
     .cart-page .product-info .item-attributes .product-price .line-item-price-info {
@@ -2186,9 +2190,15 @@
     #regionSelectBopis .disabled-option {
         display: none;
     }
-    .bopisSelectorDesktop .bopislineiteamsec {
-        @include media-breakpoint-down(sm) {
-            display: none;
+    .bopisSelectorDesktop {
+        @include media-breakpoint-up(sm) {
+            padding-right: 2rem;
+        }
+
+        .bopislineiteamsec {
+            @include media-breakpoint-down(lg) {
+                display: none;
+            }
         }
     }
     .storebopislabel {
@@ -2201,7 +2211,7 @@
     }
     .line-header-divider {
         @include media-breakpoint-down(sm) {
-            width: 94%;
+            width: 95%;
         }
     }
     .new-quantity .quantity-btns {
