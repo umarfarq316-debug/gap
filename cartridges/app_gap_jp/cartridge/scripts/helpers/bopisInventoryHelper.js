@@ -265,17 +265,20 @@ function applyBopisAvailabilityToPLIs(basket, summary, opts) {
             if (mode === 'quantity' && uuid !== targetUUID) { return; }
             // GATED OR MISSING → ALWAYS SHIP
             if (isGated(uuid) || !row) {
+                if (mode === 'add' && uuid !== targetUUID) {
+                    return;
+                }
                 pli.custom.fulfillmentType = 'ship';
                 pli.custom.storeId = null;
                 return;
             }
 
             if (mode === 'remove') {
+                if (uuid !== targetUUID) return; // Skip other PLIs
                 if (!row.inStock || !row.canPickup) {
                     pli.custom.fulfillmentType = 'ship';
                     pli.custom.storeId = null;
                 }
-                return;
             }
 
             if (row.inStock === true) {
