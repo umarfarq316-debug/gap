@@ -698,6 +698,10 @@
 
         .search-filter-section {
             padding-left: rem-calc(8);
+
+            span.svg-icon-sliders {
+                transform: rotate(-90deg);
+            }
         }
 
         @include media-breakpoint-down (sm) {
