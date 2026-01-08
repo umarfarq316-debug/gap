@@ -185,8 +185,6 @@
 }
 
 .search-filter-section {
-    // margin-left: auto;
-
     .filter-button,
     .sort-by-section {
         width: max-content;
@@ -597,12 +595,6 @@
         border-radius: rem-calc(100);
     }
 }
-
-// .search-applied-container .applied-filters-chips {
-//     @include media-breakpoint-down(lg) {
-//         padding-left: 16px;
-//     }
-// }
 
 .applied-filter-chips {
     .close .svg-icon {
