@@ -1,4 +1,4 @@
-<div class="applied-filters d-flex align-items-center">
+<div class="applied-filters d-flex ${IsGAPBrand ? 'align-items-center' : ''}">
     <div class="applied-filters-container">
         <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
         <div class="applied-filters-chips d-flex justify-content-start">
