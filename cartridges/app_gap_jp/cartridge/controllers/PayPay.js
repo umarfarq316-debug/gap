@@ -94,6 +94,8 @@ server.get("Initiate", function (req, res, next) {
  * URL: /PayPay-Callback?orderNo=00012345
  */
 server.get("Callback", function (req, res, next) {
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
     try {
         var orderNo = req.querystring.orderNo;
 
@@ -145,6 +147,28 @@ server.get("Callback", function (req, res, next) {
             });
 
             return next();
+        }
+
+        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+            if (!icmRes.ok) {
+                res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+                return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0) {
+                        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+                        return next();
+                    }
+                }
+            }
+
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(order, icmRes.response);
+                order.custom.icmReserved = true;
+            });
         }
 
         if (!empty(paypayAuthFraudResponseResult) && ("paypayAuthFraudResponse" in paypayAuthFraudResponseResult && "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response) && paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS") {
