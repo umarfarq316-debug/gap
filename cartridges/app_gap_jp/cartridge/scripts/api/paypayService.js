@@ -35,6 +35,7 @@ function initiateToken(order) {
                     channel: PaymentApiConst.CHANNEL,
                     currency: PaymentApiConst.CURRENCY,
                     market_code: paymentApiAttributes.marketCode,
+                    order_number: order.orderNo,
                     payment_mode: order.paymentInstrument.paymentMethod
                 },
                 merchant: {
