@@ -703,6 +703,13 @@ Object.assign(search, {
                 },
             });
         });
+        $(".sort-options").each(function (i, el) {
+            // eslint-disable-line
+            if ($(el).attr("selected")) {
+                var sortSelected = $(el).parent().parent().find(".selected");
+                $(sortSelected).html($(el).html());
+            }
+        });
 
         if ($('header').attr('class') === 'br') {
             $('.container').on('click', '#sortByBtn ul a', function (e) {
