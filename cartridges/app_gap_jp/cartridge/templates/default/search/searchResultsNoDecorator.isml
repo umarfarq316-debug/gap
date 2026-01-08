@@ -195,9 +195,22 @@
                 <isif condition="${pdict.productSearch.isCategorySearch}">
                     <div class="top-category-content d-flex flex-column">
                         <isslot id="category-banner" context="category" description="Category Banner " context-object="${pdict.apiProductSearch.category}"/>
-                        <div class="order-1 breadcrumbs-container">
-                            <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
-                        </div>
+
+                        <isset name="isBRBrand" value="${require('*/cartridge/scripts/helpers/brand').getActiveBrandId() === Resource.msg("global.brand.bananarepublic", "common", null)}" scope="page" />
+                        <isset name="listLength" value="${pdict.breadcrumbList ? pdict.breadcrumbList.length : 0 }" scope="page" />
+                        <isset name="breadcrumbName" value="${(pdict.breadcrumbList && pdict.breadcrumbList[listLength-1].split("||")[0]) || ''}" scope="page" />
+                        <isif condition="${isBRBrand}">
+                            <iscomment> dont show title when mainBanner is configured for BR </iscomment>
+                            <isif condition="${pdict.isPageDesigner || (isBRBrand && !categoryCustomAttributes.mainBannerImage)}">
+                                <div class="order-1 breadcrumbs-container">
+                                    <div id="${pdict.id}" class="breadcrumbs">
+                                        <h1 class="d-block breadcrumbs-title mb-0 pb-0">
+                                            <isprint value="${breadcrumbName}" encoding="on" />
+                                        </h1>
+                                    </div>
+                                </div>
+                            </isif>
+                        </isif>
                     </div>
                     <iscomment>  main category banner   </iscomment>
                     <isif condition="${categoryCustomAttributes.mainBannerImage }">
@@ -249,7 +262,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <isset name="refinementsApplied" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
-                        <div class="search-applied-container d-flex ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
+                        <div class="search-applied-container ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
                             <isif condition="${refinementsApplied.length > 0}">
                                 <div class="applied-filter-chips d-lg-flex align-items-center flex-fill ms-0 ps-lg-2">
                                     <isinclude template="search/appliedFilterChips" />
@@ -328,6 +341,14 @@
                         </div>
                     </isif>
                 </div>
+
+                <!-- Breadcrumbs -->
+                <isif condition="${pdict.productSearch.isCategorySearch}">
+                    <div class="order-1 breadcrumbs-container">
+                        <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+                    </div>
+                </isif>
+
                 <iscomment> Content Grid </iscomment>
                 <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
                     <div id="content-search-results" class="content-grid-header"></div>
