@@ -5,8 +5,9 @@ var collections = require('*/cartridge/scripts/util/collections');
 var Resource = require('dw/web/Resource');
 var ProductInventoryMgr = require('dw/catalog/ProductInventoryMgr');
 var StoreMgr = require('dw/catalog/StoreMgr');
+var Transaction = require('dw/system/Transaction');
 
-base.validateProducts = function (basket){
+base.validateProducts = function (basket) {
     var result = {
         error: false,
         hasInventory: true
@@ -24,7 +25,9 @@ base.validateProducts = function (basket){
 
             // storeId must be present
             if (!item.custom.storeId) {
-                result.error = true;
+                Transaction.wrap(function () {
+                    item.custom.fulfillmentType = 'ship';
+                });
                 return;
             }
 
@@ -32,6 +35,9 @@ base.validateProducts = function (basket){
 
             if (!store || !store.custom || !store.custom.isBopisEnabled) {
                 result.error = true;
+                Transaction.wrap(function () {
+                    item.custom.fulfillmentType = 'ship';
+                });
                 return;
             }
 
@@ -40,6 +46,9 @@ base.validateProducts = function (basket){
 
             if (!record || record.ATS.value < item.quantityValue) {
                 result.hasInventory = false;
+                Transaction.wrap(function () {
+                    item.custom.fulfillmentType = 'ship';
+                });
                 result.message = Resource.msg('error.cart.or.checkout.error', 'cart', null);
             }
 
