@@ -921,7 +921,9 @@ server.replace('UpdateQuantity', function (req, res, next) {
             isShippingPerpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
             var storeId = req.querystring.storeId || '';
             if (storeId) {
-                var invList = ProductInventoryMgr.getInventoryList(storeId);
+                var StoreMgr = require('dw/catalog/StoreMgr');
+                var store = StoreMgr.getStore(storeId);
+                var invList = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
                 if (invList) {
                     var result = invHelper.availabilityForProduct(invList, productId);
                     storeATS = result.ats;

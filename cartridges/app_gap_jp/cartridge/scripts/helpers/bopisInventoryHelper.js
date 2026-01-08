@@ -107,7 +107,7 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
     }
 
     // The store’s inventory list ID = storeId
-    var invList = ProductInventoryMgr.getInventoryList(storeId);
+    var invList = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
     if (!invList) {
         return { ok: false, error: "受け取り可能な商品がありません", listId: storeId };
     }
