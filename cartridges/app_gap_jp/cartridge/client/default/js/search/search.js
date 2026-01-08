@@ -669,15 +669,15 @@ Object.assign(search, {
 
     sort: function () {
         // Handle sort order menu selection
-        $('.container').on('click', '#sortByBtn ul a', function (e) {
+        $(".container").on("change", "[name=sort-order]", function (e) {
             e.preventDefault();
             e.stopPropagation();
             $.spinner().start();
-            $(this).trigger("search:sort", this.href);
-            var updateUrl = this.href;
+            $(this).trigger("search:sort", this.value);
+            var updateUrl = this.value;
             $.ajax({
-                url: updateUrl,
-                data: { selectedUrl: updateUrl },
+                url: this.value,
+                data: { selectedUrl: this.value },
                 method: "GET",
                 success: function (response) {
                     showOrHideResetLink(updateUrl, true);
@@ -704,22 +704,58 @@ Object.assign(search, {
             });
         });
 
-        $('.container').on('click', '.sort-by', function (e) {
-            e.stopPropagation();
-            var $sortByBtn = $(this).find('#sortByBtn')
-            $sortByBtn.toggleClass('is-open');
-            $sortByBtn.attr(
-                'aria-expanded',
-                $sortByBtn.hasClass('is-open')
-            );
-        });
+        if ($('header').attr('class') === 'br') {
+            $('.container').on('click', '#sortByBtn ul a', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $.spinner().start();
+                $(this).trigger("search:sort", this.href);
+                var updateUrl = this.href;
+                $.ajax({
+                    url: updateUrl,
+                    data: { selectedUrl: updateUrl },
+                    method: "GET",
+                    success: function (response) {
+                        showOrHideResetLink(updateUrl, true);
+                        parseResults(response, false);
+                        initPriceFilterSlider();
+                        var params = urlParams(updateUrl);
+                        var persistenceUrl = $(".persistence-link").data("persistenceurl");
+                        if (persistenceUrl != null) {
+                            window.router.update({ url: persistenceUrl + "?" + params });
+                        }
+                        var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
+                        $("#maincontent")[containerAction]("no-result-container");
+                        lazyInstance.update();
+                        $(document).trigger("refresh:wishlistIcon");
+                        removeEmptySizeFilters();
+                        applyCustomSelectSort();
+                        $.spinner().stop();
+                        swatchesSlider();
+                        checkArrowsVisibility();
+                    },
+                    error: function () {
+                        $.spinner().stop();
+                    },
+                });
+            });
 
-        $(document).on('click', function () {
-            $('#sortByBtn')
-                .removeClass('is-open')
-                .attr('aria-expanded', 'false');
-        });
+            $('.container').on('click', '.sort-by', function (e) {
+                e.stopPropagation();
+                var $sortByBtn = $(this).find('#sortByBtn')
+                $sortByBtn.toggleClass('is-open');
+                $sortByBtn.attr(
+                    'aria-expanded',
+                    $sortByBtn.hasClass('is-open')
+                );
+            });
 
+            $(document).on('click', function () {
+                $('#sortByBtn')
+                    .removeClass('is-open')
+                    .attr('aria-expanded', 'false');
+            });
+        }
     }
 ,
 
