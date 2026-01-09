@@ -217,7 +217,9 @@
                     </button>
                     <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button d-none">
                         <img src="${URLUtils.staticURL('/images/paypay_button_logo.svg')}"
-                            alt="Pay with PayPay" class="paypay-img" />
+                            alt="Pay with PayPay" class="paypay-img d-none d-md-block" />
+                        <img src="${URLUtils.staticURL('/images/pay_pay_mobile.svg')}"
+                            alt="Pay with PayPay" class="paypay-img d-md-none w-100" />
                     </a>
                 </div>
                 <div class="js-address-validate next-step-second validate-billing-address d-none">
