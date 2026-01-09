@@ -806,9 +806,18 @@ function swatchesSlider() {
                   dots: false,
                   infinite: false,
                   speed: 300,
-                  slidesToShow: 5,
-                  slidesToScroll: 5,
+                  slidesToShow: 13,
+                  slidesToScroll: 13,
                   responsive: [
+                      {
+                          breakpoint: 1024,
+                          settings: {
+                              slidesToShow: 8,
+                              slidesToScroll: 8,
+                              infinite: false,
+                              dots: false,
+                          },
+                      },
                       {
                           breakpoint: 768,
                           settings: {
