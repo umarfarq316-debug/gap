@@ -280,6 +280,7 @@ server.replace(
 
         if (req.form.trackOrderEmail && req.form.trackOrderNumber) {
             var orderModel = orderHelpers.getOrderDetails(req);
+            // Guest users should not see cancel button
             var showCancelButton = false;
             res.render("account/orderDetails", {
                 order: orderModel,
