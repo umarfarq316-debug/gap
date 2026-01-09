@@ -345,6 +345,9 @@
             .clear-control {
                 right: rem-calc(28);
             }
+            #savedPaymentSecurityCodeInvalidMessage {
+                position: static;
+            }
         }
 
         .info-icon {
