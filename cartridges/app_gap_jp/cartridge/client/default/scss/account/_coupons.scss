@@ -774,6 +774,10 @@
 
 
 .loyaltyCouponsSection {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px !important;
+
     .copontext {
         font-size: 16px;
         font-style: normal;
@@ -831,16 +835,29 @@
         border-radius: 0 !important;
         color: #2B2B2B;
         background: white;
+        height: 48px;
+
+        @include media-breakpoint-down(sm) {
+            height: 52px;
+        }
     }
     .notifutext {
         margin-left: 8px;
     }
     .storesonly {
         padding: 0;
+        padding-bottom: 0 !important;
     }
     .borderloyal {
-        padding: 16px ! IMPORTANT;
+        padding: 16px !important;
         box-shadow: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    .btnback {
+        display: inline-block;
+        text-decoration: underline;
     }
     .pdp-attributes-section .tablinks {
         &.mobile-collapsible {
@@ -887,8 +904,8 @@
     .btnclickloyal {
         position: absolute !important;
         right: 10px;
-        width: 43px;
-        height: 24px;
+        width: 75px;
+        height: 40px;
         font-size: 10px;
         font-style: normal;
         font-weight: 400;
@@ -900,12 +917,21 @@
         background: white;
         color: black;
     }
+    .storeandonline, .storesonly, .onlineonly {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 0 !important;
+    }
     .newlogogbrgap img {
         width: 24px;
         height: 24px;
     }
     .newlogogbrgap {
         display: contents;
+
+        @include media-breakpoint-up(lg) {
+            display: block;
+        }
     }
     #memberCardModal {
         .modal-dialog {
@@ -935,4 +961,11 @@
     font-weight: 700;
     line-height: 22px;
     color: #808080;
+}
+.backbtnloyal {
+    margin-bottom: 80px;
+
+    @include media-breakpoint-down(sm) {
+        margin-bottom: 40px;
+    }
 }

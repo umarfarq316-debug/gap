@@ -48,7 +48,7 @@
             <div class="">
                 <div class="mt-0">
                     <label class="form-label fw-bold labelboldloya">オンラインストアクーポンコード</label>
-                    <div class="input-group">
+                    <div class="input-group" style="height: 56px;">
                         <input type="text" id="couponCode" class="form-control" style="background: #F7F7F8;" value="VK9T8TKCQB" readonly>
                         <button class="btn btn-outline-secondary btnclickloyal">コピー</button>
                     </div>
@@ -81,4 +81,7 @@
             </div>
         </div>
     </div>
+</div>
+<div class="backbtnloyal text-center">
+    <p class="mb-0 mt-2 btnback">マイアカウントへ戻る</p>
 </div>
