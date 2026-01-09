@@ -263,12 +263,7 @@
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <isset name="refinementsApplied" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
                         <div class="search-applied-container ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
-                            <isif condition="${refinementsApplied.length > 0}">
-                                <div class="applied-filter-chips d-lg-flex align-items-center flex-fill ms-0 ps-lg-2">
-                                    <isinclude template="search/appliedFilterChips" />
-                                </div>
-                            </isif>
-                            <div class="d-flex search-filter-section">
+                            <div class="d-flex search-filter-section gap-1">
                                 <div class="col-4 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
                                     <button type="button" class="btn btn-primary filter-results col-12">
@@ -319,6 +314,11 @@
                                     </div>
                                 </div>
                             </div>
+                            <isif condition="${refinementsApplied.length > 0}">
+                                <div class="applied-filter-chips d-lg-flex flex-fill ms-0">
+                                    <isinclude template="search/appliedFilterChips" />
+                                </div>
+                            </isif>
                         </div>
                     </isif>
 

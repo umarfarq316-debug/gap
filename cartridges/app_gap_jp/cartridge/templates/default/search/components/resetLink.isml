@@ -21,7 +21,7 @@
 <iselse>
     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
     <isset name="resetLinkCalss" value="${selectedFilters.length > 0 ? "" : "d-none"}" scope="page" />
-    <div class="clear-filters mt-0 mb-0">
+    <div class="clear-filters mt-0 mb-0 align-self-end">
         <div class="${pdict.productSearch.count == 0 ? "text-center no-result-reset-link" : ""}">
             <isif condition="${pdict.productSearch.count == 0}">
                 <isprint value="${Resource.msg('no.matching.results', 'search', null)}" encoding="on" />
