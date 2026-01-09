@@ -146,3 +146,6 @@
         </div>
     </div>
 </div>
+<div class="backbtnloyal text-center">
+    <p class="mb-0 mt-2 btnback">マイアカウントへ戻る</p>
+</div>
