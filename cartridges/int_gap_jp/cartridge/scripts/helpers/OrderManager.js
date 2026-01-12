@@ -450,12 +450,7 @@ OrderManager.prototype = {
                     break;
             }
 
-            var currentPriceValue;
-            if (discounts && discounts[0] && discounts[0].amount_per_unit) {
-                currentPriceValue = unitSalePrice.value - discounts[0].amount_per_unit;
-            } else {
-                currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
-            }
+            var currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
             if (currentPriceValue < 0) {
                 currentPriceValue = proratedLineCharge.currentPrice;
             }
@@ -650,8 +645,14 @@ OrderManager.prototype = {
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
                     && !empty(promotion.custom.awardID) ? promotion.custom.awardID : promotionID;
 
+                // Applied coupons
+                var promotionCode = "";
+                if (priceAdjustment.isBasedOnCoupon()) {
+                    var couponCode = priceAdjustment.couponLineItem.couponCode;
+                    promotionCode = couponCode.length > 19 ? couponCode.substring(0, 19) : couponCode;
+                }
                 lineCharge.category = chargeCategory;
-                lineCharge.code = promotionName.length > 40 ? promotionName.substring(0, 40) : promotionName;
+                lineCharge.code = promotionCode;
                 lineCharge.id = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
                 lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
                     ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
@@ -774,13 +775,19 @@ OrderManager.prototype = {
                 var awardId = !empty(promotion) && "awardID" in promotion.custom
                     && !empty(promotion.custom.awardID) ? promotion.custom.awardID.toString() : promotionID;
 
+                 // Applied coupons
+                var promotionCode = "";
+                if (priceAdjustment.isBasedOnCoupon()) {
+                    var couponCode = priceAdjustment.couponLineItem.couponCode;
+                    promotionCode = couponCode.length > 19 ? couponCode.substring(0, 19) : couponCode;
+                }
                 // Awards/Discounts applied
                 var promos = {
                     award_id: promotion && promotion.custom && promotion.custom.awardID 
                         ? promotion.custom.awardID
                         : promoID,
                     id: awardId.length > 9 ? awardId.substring(0, 9) : awardId,
-                    code: promoID,
+                    code: promotionCode,
                     category: chargeCategory,
                     type: awardType,
                     description: callOutMessage ? callOutMessage.toString() : "",

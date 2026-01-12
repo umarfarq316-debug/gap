@@ -47,7 +47,7 @@ module.exports = {
         }
 
         try {
-            placeOrderResponse = GapServicesManager.post(APIConstants.PLACE_ORDER_SERVICE)
+            placeOrderResponse = GapServicesManager.post(APIConstants.HEADLESS_PLACE_ORDER_SERVICE)
                 .setHeaders(headers)
                 .send({
                     body: orderData
