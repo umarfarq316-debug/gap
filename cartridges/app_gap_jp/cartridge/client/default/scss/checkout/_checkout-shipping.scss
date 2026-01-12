@@ -588,7 +588,7 @@
     margin-bottom: 8px;
 }
 .paypay-supplement-text {
-    padding: 16px 0 16px 0!important;
+    padding: 16px 0 0 0!important;
     border-top: 1px solid #E6E9EF;
     color: #555;
 }
@@ -596,6 +596,7 @@
    .paypay-supplement-text {
     border-top: 0;
     padding-bottom: 0 !important;
+    margin-top: 0;
    }
 }
 .credit-card-new-wrap {
