@@ -474,6 +474,7 @@ server.get(
         var Locale = require("dw/util/Locale");
         var OrderModel = require("*/cartridge/models/order");
         var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+        var Money = require("dw/value/Money");
         var StoreMgr = require("dw/catalog/StoreMgr");
         var order;
         var isStoreLineItem = false;
@@ -525,6 +526,9 @@ server.get(
         }
 
         var passwordForm;
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
 
         var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
 
@@ -537,6 +541,7 @@ server.get(
                 passwordForm: passwordForm,
                 reportingURLs: reportingURLs,
                 orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost,
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
@@ -550,6 +555,7 @@ server.get(
                 returningCustomer: true,
                 reportingURLs: reportingURLs,
                 orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost,
                 isStoreLineItem: isStoreLineItem,
                 isShipLineItem: isShipLineItem,
                 hasMixedCart: isStoreLineItem && isShipLineItem,
