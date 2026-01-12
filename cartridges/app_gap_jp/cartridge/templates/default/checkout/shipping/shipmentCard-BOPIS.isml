@@ -61,7 +61,7 @@
     </iscomment>
         <isif condition="${pdict.bopisFlag.purePickup || pdict.bopisFlag.mixed}">
             <div class="shipping-store-info ">
-                <div class="store-info-header pt-0 text-subtitle-16">
+                <div class="store-info-header pt-0 text-black-100 text-subtitle-16">
                     <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />
                 </div>
                 <div class="notification-bar d-flex align-items-center">
@@ -125,7 +125,7 @@
                             <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
                         </div>
                         <div class="store-timmings-details">
-                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mb-0">
                                 <div class="d-flex justify-content-between">
                                     <div class="right-header" id="current-day-opening-time"></div>
                                 </div>
