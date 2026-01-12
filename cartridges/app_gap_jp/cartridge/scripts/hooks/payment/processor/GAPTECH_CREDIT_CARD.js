@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj, isReserved) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -238,6 +238,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             rescode = ccAuthFraudResBody.responseCode;
             if (rescode !== 400) {
                 error = false;
+            }
+            if (isReserved) {
+                error = true;
+                errorCode = "AuthFailed"
             }
             if (!isApplePayOrder) {
                 var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");

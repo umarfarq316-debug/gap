@@ -1,0 +1,27 @@
+<isset name="pUUID" value="${lineItem.UUID}" scope="page" />
+<isset name="pid" value="${lineItem.id}" scope="page" />
+<isscript>
+    var uuid = lineItem.UUID;
+    var summaryItem = pdict.summary.lineItems[uuid]; // summary for this line item
+    var storeId = !empty(pdict.summary.storeId) ? pdict.summary.storeId : null;
+    var bopisAvailableQty = (summaryItem && summaryItem.availableQty === "perpetual") ? 999 : (summaryItem && summaryItem.availableQty != null ? summaryItem.availableQty : 0);
+    var totalRequestedQty = Object.values(pdict.summary.lineItems)
+            .reduce((total, item) => total + (item.requestedQty || 0), 0);
+</isscript>
+<isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+<isset name="bopisMaxQty" value="${preferences.getValue('maxBopisQty') != null ? preferences.getValue('maxBopisQty') : 20}" scope="page" />
+<div class="pli-fulfillment mt-2 delivery-options ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
+  <label class="option ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}">
+    <input type="radio" name="cart-delivery-type-${pUUID}" value="ship" ${summaryItem.suggestedFulfillment !== 'pickup' ? 'checked' : ''} ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}/>
+    <span class="custom-radio"></span>
+    <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
+  </label>
+  <label class="option ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'}">
+    <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'} />
+    <span class="custom-radio"></span>
+    <span class="pli-radio-pickup-store-name"><isprint value="${Resource.msgf("bopis.cart.instoreavaible", "cart", null, pdict.summary.storeInfo.name)}" /></span>
+  </label>
+  <div class="bopiserrortext ${summaryItem.requestedQty > bopisAvailableQty ? '' :'d-none'}">
+    <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
+  </div>
+</div>

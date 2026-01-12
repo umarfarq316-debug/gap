@@ -66,4 +66,141 @@ server.replace('Find', server.middleware.https, cache.applyDefaultCache, consent
     next();
 });
 
+/**
+ * Stores-CheckBopisInventoryFrag (GET)
+ * Renders an ISML fragment with availability summary for a store/brand.
+ * qs: storeId=3616&brand=gap
+ */
+server.get("CheckBopisInventory", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BOPIS");
+    var helper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+
+    try {
+        var qs = req.querystring || {};
+        var storeId = qs.storeId ? String(qs.storeId) : "";
+        var brand = qs.brand ? String(qs.brand).toLowerCase() : "";
+
+        if (!storeId) {
+            res.setStatusCode(400);
+            res.render("error/generalerror", { Message: "Missing storeId" });
+            return next();
+        }
+
+        var result = helper.checkBasketInventory(storeId, brand);
+
+        res.render("cart/components/bopisInventorySummary", { api: result });
+        return next();
+    } catch (e) {
+        Logger.error("Stores-CheckBopisInventoryFrag failed: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to check inventory." });
+        return next();
+    }
+});
+
+server.get("BopisStores", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BopisStores");
+    var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+
+    try {
+
+        var qs = req.querystring || {};
+        var brandCode = (qs.brand || "").toLowerCase();
+        var bopisEnabled = preferences.isEnabled("enableBOPIS");
+        var isBopisFeatureEnabled = bopisEnabled;
+        var options,stores;
+             options = {
+                brand: brandCode,
+                lat: (qs.lat != null && !isNaN(qs.lat) && !empty(qs.lat)) ? parseFloat(qs.lat) : null,
+                long: (qs.long != null && !isNaN(qs.long) && !empty(qs.long)) ? parseFloat(qs.long) : null
+             };
+            
+            stores = storeHelper.getAllBopisEnabledStores(options);
+
+        res.render("cart/components/bopisStoresMini", {
+            isBopisFeatureEnabled: isBopisFeatureEnabled,
+            brand: brandCode || "all",
+            stores: stores,
+            baseLatitude: options.lat,
+            baseLongitude: options.long
+        });
+        return next();
+    } catch (e) {
+        Logger.error("Stores-BopisStores error: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to load BOPIS stores." });
+        return next();
+    }
+});
+
+server.get('SelectBopisStore', server.middleware.https, function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var URLUtils  = require('dw/web/URLUtils');
+    var Transaction = require('dw/system/Transaction');
+
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    // var invChecker = require('*/cartridge/scripts/helpers/bopisInventory'); // your checker
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers'); // brand method selector (default shipment)
+
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+
+    if (!storeId) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+
+    var summary = invHelper.checkBasketInventory(storeId, brand, false);
+    if (!summary || !summary.ok) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+    // var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+    var basket = BasketMgr.getCurrentBasket();
+    if (basket) {
+        Transaction.wrap(function () {
+            invHelper.setBopisSelection(basket, storeId, brand);
+            invHelper.applyBopisAvailabilityToPLIs(basket, summary, { mode: "storeSelect"});
+            cartHelpers.syncShipmentsForBopis(basket);
+            basketCalculationHelpers.calculateTotals(basket);
+        });
+    }
+    res.redirect(URLUtils.url('Cart-Show'));
+    return next();
+});
+
+server.get("GetStoreDistance", server.middleware.https, function (req, res, next) {
+    var Logger = require("dw/system/Logger").getLogger("BopisStores");
+    var StoreMgr = require('dw/catalog/StoreMgr');
+    var storeHelper = require("*/cartridge/scripts/helpers/storeHelpers");
+    var qs = req.querystring || {};
+    try {
+        var customerLat = parseFloat(qs.lat);
+        var customerLong = parseFloat(qs.long);
+        var storeId=qs.storeId ? String(qs.storeId) : "";
+        if (isNaN(customerLat) || isNaN(customerLong)) {
+            throw new Error("Invalid customer coordinates");
+        }
+        var store = StoreMgr.getStore(storeId);
+        if (!store) {
+            throw new Error("Store not found");
+        }
+        var storeLat = parseFloat(store.latitude);
+        var storeLong = parseFloat(store.longitude);
+        if (isNaN(storeLat) || isNaN(storeLong)) {
+            throw new Error("Store coordinates missing");
+        }
+        var distance = storeHelper.calculateDistance(customerLat, customerLong, storeLat, storeLong);
+        res.json({ success: true, storeId: storeId, distance: distance });
+    } catch (e) {
+        Logger.error("Stores-GetStoreDistance failed: {0}\n{1}", e.message, e.stack);
+        res.setStatusCode(500);
+        res.render("error/generalerror", { Message: "Failed to fetch the distance." });
+        return next();
+    }
+    next();
+});
+
 module.exports = server.exports();

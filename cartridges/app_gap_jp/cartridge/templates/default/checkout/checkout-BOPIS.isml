@@ -1,0 +1,347 @@
+<isdecorate template="common/layout/checkout">
+
+    <!----------------------------------------------------------------------------------->
+    <!-- Load Static Assets -->
+    <!----------------------------------------------------------------------------------->
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+
+        assets.addJs("/js/checkout.js");
+        assets.addCss("/css/checkout-" + brandID + ".css");
+    </isscript>
+
+    <isinclude template="/components/modules" sf-toolkit="off" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <isset name="shippingProductCount" value="${0}" scope="page" />
+    <isset name="pickupProductCount" value="${0}" scope="page" />
+    <isloop items="${pdict.order.shipping}" var="shippingModel">
+        <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+            <isif condition="${!empty(lineItem.bopis) && lineItem.bopis.fulfillmentType == 'pickup'}">
+                <isset name="pickupProductCount" value="${pickupProductCount + 1}" scope="page" />
+            <iselse>
+                <isset name="shippingProductCount" value="${shippingProductCount + 1}" scope="page" />
+            </isif>
+        </isloop>
+    </isloop>
+    <div class="row d-lg-none contain order-summary-header">
+        <div class="col-12 order-summary-main">
+            <div class="col-6 card-header order-summary-title">
+                <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                    <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                </span>
+                <h2 class="card-header-custom">
+                    <isprint value="${Resource.msgf("heading.order.summary.mobile", "checkout", null, pdict.order.items.totalQuantity)}" />
+                </h2>
+            </div>
+            <span class="grand-total-price">
+                <div class="total-heading d-flex align-items-center">
+                    <p class="total-text">
+                        <isprint value="${Resource.msg("checkout.total.text", "checkout", null)}" />
+                    </p>
+                    <p class="tax-text">
+                        <isprint value="${Resource.msg("checkout.total.tax", "checkout", null)}" />
+                    </p>
+                </div>
+                <p class="merchant-total">
+                    <isprint value="${pdict.order.totals.grandTotal}" />
+                </p>
+                <p class="add-promo-code">${Resource.msg("cart.add.promo.code", "cart", null)}</p>
+                <div class="svg-icon svg-bg-icon-arrow-black down-arrow toggle-arrow"></div>
+            </span>
+        </div>
+    </div>
+    <div class="contain container-heading">
+        <h1 class="page-title">
+            <isprint value="${Resource.msg("title.checkout.label","checkout",null)}" />
+        </h1>
+    </div>
+    <div id="checkout-main" class="container contain g-0 data-checkout-stage" data-customer-type="${pdict.customer.registeredUser ? "registered" : "guest"}" data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https("CheckoutServices-Get")}">
+        <div class="row container-main">
+            <div class="col-lg-8 g-0 checkout-container">
+                <!---EFO scripts--->
+                <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
+                <isif condition="${!!preferences.getValue('efoConfigs')}">
+                    <isset name="JSONHelper" value="${require("*/cartridge/scripts/helpers/json")}" scope="page"/>
+                    <input type="hidden" name="efoScripts" value="${JSONHelper.stringify(preferences.getBrandValueFromJson("efoConfigs"))}"
+                        data-is-guest-user="${!pdict.customer.registeredUser}"/>
+                </isif>
+                <!----------------------------------------------------------------------------------->
+                <!-- Checkout Forms: Shipping, Payment, Coupons, Billing, etc -->
+                <!----------------------------------------------------------------------------------->
+
+                <!-- Step 1: Customer -->
+                <iscomment>We only allow edits for non-registered customers</iscomment>
+                <isif condition="${!pdict.customer.registeredUser}">
+                    <isinclude template="checkout/customer/customer" />
+                </isif>
+                <iscomment>
+                <div class="card customer-summary card-summary">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h2 class="card-header-custom email-title">
+                            <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
+                            <isprint value="${Resource.msg("checkout.shipping.address.email", "checkout", null)}" />
+                        </h2>
+                        <isif condition="${!pdict.customer.registeredUser}">
+                            <button class="edit-button" aria-label="${Resource.msg("action.edit.step.msg.customer", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
+                        </isif>
+                    </div>
+                    <div class="card-body email-card">
+                        <isinclude template="checkout/customer/customerSummary" />
+                    </div>
+                </div>
+                </iscomment>
+
+                <!-- Step 2: Shipping -->
+                <isinclude template="checkout/shipping/shipping-BOPIS" />
+                <div class="card shipping-summary card-summary">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h2 class="card-header-custom  email-title">
+                            <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
+                            <isprint value="${Resource.msg("heading.checkout.shipping", "checkout", null)}" />
+                        </h2>
+                        <input type="hidden" name="shippingUrl" value="${pdict.actionUrls.shippingUrl}" id="shippingUrl">
+                        <button class="edit-button" aria-label="${Resource.msg("action.edit.step.msg.shipping", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
+                    </div>
+                    <div class="card-body email-card">
+                        <isinclude template="checkout/shipping/shippingSummary" />
+
+                        <isif condition="${pdict.bopisFlag.mixed||pdict.bopisFlag.purePickup}">
+                            <div class="BOPIS-store-info-summary">
+                                <div class="store-info-header-summary">
+                                    ${Resource.msg("heading.store.info.label","checkout",null)}
+                                </div>
+                                <div class="store-info-wrap-summary ">
+                                    <div class="store-name-summary">
+                                        ${pdict.storeDetails.name}
+                                    </div>
+                                </div>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment and Billing-->
+                <isinclude template="checkout/billing/billing" />
+                <div class="card payment-summary card-summary">
+                    <div class="card-header">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h2 class="card-header-custom email-title">
+                                <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
+                                <isprint value="${Resource.msg("heading.payment.label", "checkout", null)}" />
+                            </h2>
+                            <button class="edit-button pull-right" aria-label="${Resource.msg("action.edit.step.msg.payment", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
+                        </div>
+                        <div class="alert alert-danger error-message mb-0 pb-0 pt-2" role="alert">
+                            <p class="error-message-text  mb-0"></p>
+                        </div>
+                    </div>
+
+                    <div class="card-body email-card js-billing-summary">
+                        <isinclude template="checkout/billing/billingSummary" />
+                    </div>
+                </div>
+                <div class="card payment-summary order-review-step card-summary">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h2 class="card-header-custom email-title">
+                            <span class="checkout-step-mark">
+                                ${Resource.msg('checkout.review.mark', 'checkout', null)}
+                            </span>
+                            <isprint value="${Resource.msg("order.review.label", "checkout", null)}" />
+                        </h2>
+                    </div>
+
+                    <div class="card-body email-card order-summary-step-4">
+                        <div class="summary-container non-bopis-summary-container d-lg-none">
+                            <div class="collapsed summary-header" data-bs-toggle="collapse" href="#ProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
+                                <div class="row d-lg-none accordion-closed">
+                                    <div class="section-title p-2 pl-0 pe-0">
+                                        <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, shippingProductCount)}" />
+                                    </div>
+                                    <div class="product-image-section">
+                                        <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
+                                            <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
+                                                <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType !== "pickup"}">
+                                                    <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                                        <div class="item-image d-flex">
+                                                            <div class="brand-code ${item.brand}">
+                                                            </div>
+                                                            <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
+                                                        </div>
+                                                    </div>
+                                                </isif>
+                                            </isloop>
+                                        </isloop>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="collapse summary-details" id="ProductSummary">
+                                <isinclude template="checkout/orderProductSummary-BOPIS" />
+                            </div>
+                        </div>
+
+                        <div class="summary-container bopis-summary-container d-lg-none">
+                            <div class="collapsed summary-header" data-bs-toggle="collapse" href="#BopisProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
+                                <div class="row d-lg-none accordion-closed">
+                                    <div class="section-title p-2 pl-0 pe-0">
+                                        <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pickupProductCount)}" />
+                                    </div>
+                                    <div class="product-image-section">
+                                        <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
+                                            <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
+                                                <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType === "pickup"}">
+                                                    <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                                        <div class="item-image d-flex">
+                                                            <div class="brand-code ${item.brand}">
+                                                            </div>
+                                                            <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
+                                                        </div>
+                                                    </div>
+                                                </isif>
+                                            </isloop>
+                                        </isloop>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="collapse summary-details" id="BopisProductSummary">
+                                <isinclude template="checkout/orderProductSummary-BOPIS" />
+                            </div>
+                        </div>
+
+                        <div class="summary-container d-lg-none">
+                            <div class="collapsed summary-header" data-bs-toggle="collapse" href="#CouponsandMemberBenefits" role="button" aria-expanded="false" aria-controls="CouponsandMemberBenefits">
+                                <div class="p-2 ps-0 pe-0">
+                                    <div class="row d-lg-none accordion-closed">
+                                        <div class="section-title ">クーポン＆メンバー特典</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="collapse summary-details" id="CouponsandMemberBenefits">
+                                <div class="rewards-section shadow-sm">
+                                    <isinclude template="cart/components/cartCoupons" />
+                                </div>
+                                <div class="promos-coupons">
+                                    <isinclude template="cart/cartPromoCode" />
+                                    <div class="coupons-and-promos">
+                                        <isinclude template="cart/cartCouponDisplay" />
+
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <isinclude template="checkout/billing/bopisOrderReview" sf-toolkit="on" />
+                    </div>
+                </div>
+
+                <!----------------------------------------------------------------------------------->
+                <!-- Checkout Workflow Buttons -->
+                <!----------------------------------------------------------------------------------->
+                <div class="next-step-button next-step-button-payment next-step-second">
+
+                    <div class="alert alert-danger service-error-message d-none" role="alert">
+                        <p>
+                            <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
+                        </p>
+                    </div>
+                    <div class="alert alert-danger error-message technical-error" role="alert">
+                        <p class="error-message-text"></p>
+                    </div>
+                    <button class="btn btn-primary btn-block submitpaymentvalidate w-100" type="submit" name="submit">
+                        <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
+                    </button>
+                    <div id="threedsContainer"></div>
+                    <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+                        type="submit" name="submit" value="place-order"
+                        >
+                        <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
+                    </button>
+                </div>
+                <div class="js-address-validate next-step-second validate-billing-address d-none">
+                    <button class="btn btn-primary btn-block w-100 d-block" type="submit" name="submit"
+                        data-href="${URLUtils.url("Address-Validate", "formType", "BILLING")}"
+                        data-form-id="${pdict.CurrentForms.billing.htmlName}"
+                        >
+                        <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
+                    </button>
+                </div>
+
+                <div class="card ghost-state order-review-step">
+                    <div class="card-header">
+                        <h2 class="card-header-custom">
+                            <span class="checkout-step-mark disabled-state">
+                                ${Resource.msg('checkout.review.mark', 'checkout', null)}
+                            </span>
+                            ${Resource.msg('order.review', 'checkout', null)}
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <!----------------------------------------------------------------------------------->
+            <!-- Order Totals, Details and Summary -->
+            <!----------------------------------------------------------------------------------->
+            <div class="col-lg-4 summary bopis-order-summary-wrap">
+
+                <div class="card">
+                    <div class="card-header order-summary-heading">
+                        <span class="svg-icon icon svg-wrapper svg-bg-icon-bag">
+                            <isinlinesvg svg_src="icon-bag" svg_width="14" />
+                        </span>
+                        <h2 class="card-header-custom">
+                            <isprint value="${Resource.msg("heading.order.summary", "checkout", null)}" />
+                        </h2>
+                    </div>
+
+                    <isinclude template="checkout/orderProductSummary-BOPIS" />
+                    <div class="promos-coupons">
+                        <isinclude template="cart/cartPromoCode" />
+                        <div class="coupons-and-promos">
+                            <isinclude template="cart/cartCouponDisplay" />
+                        </div>
+                    </div>
+                    <div class="rewards-section">
+                        <isinclude template="cart/components/cartCoupons" />
+                    </div>
+                    <hr class="line-item-divider">
+                    <div class="card-body order-total-summary">
+                        <isinclude template="checkout/orderTotalSummary" />
+                    </div>
+                    <div class="col-12 continue-checkout">
+                        <button type="submit" class="btn btn-primary btn-block continue-checkout-btn">
+                            ${Resource.msg('button.continue.checkout','checkout',null)}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="threedsChallengeUrl" value="" id="threedsChallengeUrl">
+    <input type="hidden" name="threedsIdentifyUrl" value="" id="threedsIdentifyUrl">
+    <input type="hidden" name="setCookieUrl" value="${URLUtils.url("CheckoutServices-SetCookie")}" id="setCookieUrl">
+    <div id="responsediv"></div>
+    <isinclude template="checkout/shipping/shippingAddressTemplate" />
+</isdecorate>
+
+<div class="order-review-actions d-lg-none ${pdict.currentStage === "placeOrder" ? "d-block" : "d-none"}">
+    <div>
+        <button class="btn btn-primary btn-block place-order w-100 sticky-place-order-btn" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+            type="submit" name="submit" value="place-order"
+            >
+            <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
+        </button>
+    </div>
+    <div class="user-acknowledgement-text">
+        <isif condition="${IsGAPBrand}">
+            <iscontentasset aid="order-review-user-acknowledgement" />
+        <iselse>
+            <iscontentasset aid="order-review-user-acknowledgement-br" />
+        </isif>
+    </div>
+</div>

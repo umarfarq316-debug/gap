@@ -5,7 +5,7 @@
 @import "../br/variables";
 
 .PDP-page #maincontent {
-    background: $light-gray;
+    background: $white;
     .row {
     --bs-gutter-x: 0;
     }
@@ -1319,5 +1319,55 @@
 #quickViewModal {
     .product-detail .attributes .swatch-circle {
         border-radius: 0;
+    }
+}
+
+.page[data-action="StoreInventorySearch-Show"] {
+    @include media-breakpoint-down(sm) {
+        .productmainstore .product-breadcrumb .breadcrumbs {
+            border: none !important;
+            padding-top: 16px !important;
+            padding-bottom: 16px !important;
+        }
+        .inventorynamestore {
+            padding-top: 16px;
+            margin-bottom: 0;
+        }
+        .product-detail .attributes {
+            margin-top: 0;
+        }
+        .attribute {
+            margin-top: 8px;
+        }
+    }
+    @include media-breakpoint-up(md) {
+        .container.product-detail {
+            margin-top: 0;
+        }
+        .inventorynamestore {
+            margin-top: 16px;
+            margin-bottom: 32px;
+        }
+        .storeinventorymain.result-sec .form-select:disabled, .storeinventorymain.result-sec .custom-select.svg-bg-icon-arrow-down {
+            height: 48px;
+        }
+        .storeinventorymain .go-to-pdp {
+            height: 48px;
+            min-width: 343px;
+        }
+    }
+}
+
+.storeinventorymain {
+    @include media-breakpoint-down(sm) {
+        .result-sec {
+            margin-top: 16px;
+        }
+        .form-group .custom-select.svg-bg-icon-arrow-down {
+            height: 48px;
+        }
+        .result-sec .custom-select.svg-bg-icon-arrow-down:focus {
+            height: 48px;
+        }
     }
 }

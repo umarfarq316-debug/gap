@@ -172,11 +172,17 @@ server.get("GetStores", function (req, res, next) {
     
     var storeList = SystemObjectMgr.querySystemObjects("Store", query, null);
     var storesId = [];
+    var bopisMetaByStore = {}; // storeId -> { isBopisEnabled, bopisInventoryListId }
+    
     var responseBody;
     while (storeList.hasNext()) {
         var store = storeList.next();
         if (store.custom.prefecture) {
             storesId.push(parseInt(store.ID, 10));
+            bopisMetaByStore[store.ID] = {
+                isBopisEnabled: store.custom.isBopisEnabled ? store.custom.isBopisEnabled : false,
+                bopisInventoryListId: store.custom.inventoryListId ? store.custom.inventoryListId : null
+            };
         }
     }
 
@@ -191,6 +197,23 @@ server.get("GetStores", function (req, res, next) {
             responseBody = apiResponse.response ? require("*/cartridge/scripts/helpers/json").parse(apiResponse.response) : null;
             if (apiResponse.responseCode === 200) {
                 var storeInventoryList = (responseBody && responseBody.skus.length > 0) ? storeInventory.getStoreLists(responseBody) : "";
+
+                // Enrich each store row with BOPIS flags from SFCC Store object
+                if (storeInventoryList && storeInventoryList.length) {
+                    storeInventoryList.forEach(function (row) {
+                        // row.storeId should already be in your helper’s model; if different, map accordingly
+                        var idStr = row.ID;
+                        var meta = bopisMetaByStore[idStr];
+                        if (meta) {
+                            row.isBopisEnabled = meta.isBopisEnabled;
+                            row.bopisInventoryListId = meta.bopisInventoryListId;
+                        } else {
+                            row.isBopisEnabled = false;
+                            row.bopisInventoryListId = null;
+                        }
+                    });
+                }
+
                 if (!empty (storeInventoryList) && (storeInventoryList.length > 0)) {
                     res.json(storeInventoryList);
                 } else {

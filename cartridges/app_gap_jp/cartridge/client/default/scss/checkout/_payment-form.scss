@@ -356,7 +356,7 @@
 
     .saved-payment-custom-group {
         position: absolute;
-        display: inline-block;
+        display: none;
         left: rem-calc(25);
     }
 
@@ -482,4 +482,29 @@
 
 .saved-payment-title {
     font-size: rem-calc(16);
+}
+
+.paypay-supplement-text {
+    position: relative;
+    align-items: center;
+    width: 100%;
+}
+
+.icon-hover-info {
+    display: none;
+    position: absolute;
+    top: 75%;
+    left: 0;
+    padding: 1rem;
+    background: #373636;
+    color: #fff;
+    width: 100%;
+    font-size: 0.9rem;
+    text-align: center;
+    z-index: 999;
+}
+
+.info-icon:hover+.icon-hover-info,
+.info-icon:focus+.icon-hover-info {
+    display: block;
 }

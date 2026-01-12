@@ -262,70 +262,131 @@ function getProductImage(productInfo) {
  * @param {Object} orderDetails - object contains shipment related information
  * @returns {Object} packages/item level info
  */
-function preparePackages(orderDetails) {
+function preparePackages(orderDetails, segregatedLineItems) {
     var packages = [];
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var prefTrackingURL = preferenceHelper.getValue("packageTrackingURL");
-    if (orderDetails.lineItems) {
-        orderDetails.lineItems.forEach(function(lineItem, i) {
-            var itemDetail = lineItem;
-            var packageObj = {};
-            var promotion;
-            var item = {};
-            packageObj.items = [];
-            var lineProduct = itemDetail.product;
 
-            item.images = getProductImage(lineProduct);
-            item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
-            item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
-            item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
-            item.qty = itemDetail.unitStatuses[0].quantity;
-            item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
-            item.promotions = [];
-            item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
-            item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+    if (!orderDetails.lineItems) return packages;
 
-            var styleId = itemDetail.product.sku.substring(0, 9);
-            item.productURL = generateProductURL(styleId, itemDetail.product.skuBrand);
-            item.lineNumber = itemDetail.lineNumber;
-            item.hideCancelCTA = itemDetail.unitStatuses[0].status === "ORDER_PLACED" ? false : true;
+    orderDetails.lineItems.forEach(function(lineItem) {
 
-            lineItem.linePriceBreakdown.discounts.forEach(function(promotion) {
-                if (promotion.description) {
-                    item.promotions.push(promotion.description);
-                }
-            });
+        // pickup items
+        if (segregatedLineItems.pickupItems.some(function(p) {
+            return p.product.sku === lineItem.product.sku;
+        })) {
+            packages.push(buildPackage(lineItem, "PICK", prefTrackingURL));
+        }
 
-            var unitStatus = itemDetail.unitStatuses[0];
+        // shipped items (array of objects)
+        if (segregatedLineItems.shipItems.some(function(s) {
+            return s.product.sku === lineItem.product.sku;
+        })) {
+            packages.push(buildPackage(lineItem, "SHIP", prefTrackingURL));
+        }
 
-            if (unitStatus.status === "RETURNED") {
-                item.returnQty = item.qty;
-                item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.qty;
-                item.returnPrice = getFormattedPrice(item.retrnPrice);
-            }
-
-            packageObj.items.push(item);
-            packageObj.trackingNumberMap = {};
-            packageObj.status = getStatusDescription(unitStatus);
-            packageObj.itemSku = lineProduct.sku;
-            packageObj.hideCancelPackageSKU = item.hideCancelCTA;
-
-            var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
-
-            if (trackingNumber) {
-                var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
-                var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
-                packageObj.trackingNumberMap = {
-                    trackingNumber: trackingNumber,
-                    link: fullTrackingURL ? fullTrackingURL : trackingURL
-                };
-            }
-
-            packages.push(packageObj);
-        });
-    }
+    });
 
     return packages;
+}
+
+function buildPackage(lineItem, type, prefTrackingURL) {
+    var result = buildItemObject(lineItem, prefTrackingURL);
+
+    var pkg = {};
+    pkg.items = [result.item];
+    pkg.trackingNumberMap = result.trackingMap;
+    pkg.status = getStatusDescription(result.unitStatus);
+    pkg.itemSku = lineItem.product.sku;
+    pkg.hideCancelPackageSKU = result.item.hideCancelCTA;
+
+    if (type === "PICK") {
+        pkg.pick = true;
+    } else {
+        pkg.ship = true;
+    }
+
+    return pkg;
+}
+
+function buildItemObject(lineItem, prefTrackingURL) {
+    var lineProduct = lineItem.product;
+    var unitStatus = lineItem.unitStatuses[0];
+
+    var item = {};
+
+    item.images = getProductImage(lineProduct);
+    item.name = getProductAttributeDescription(lineProduct.styleDescriptions);
+    item.color = getProductAttributeDescription(lineProduct.colorDescriptions);
+    item.size = getProductAttributeDescription(lineProduct.sizeDescriptions);
+    item.qty = unitStatus.quantity;
+    item.price = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice);
+    item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
+    item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
+    item.promotions = [];
+
+    var styleId = lineProduct.sku.substring(0, 9);
+    item.productURL = generateProductURL(styleId, lineProduct.skuBrand);
+    item.lineNumber = lineItem.lineNumber;
+
+    item.hideCancelCTA = unitStatus.status !== "ORDER_PLACED";
+
+    lineItem.linePriceBreakdown.discounts.forEach(function(promo) {
+        if (promo.description) {
+            item.promotions.push(promo.description);
+        }
+    });
+
+    if (unitStatus.status === "RETURNED") {
+        item.returnQty = item.qty;
+        item.retrnPrice = lineItem.linePriceBreakdown.pricing.paidPrice * item.qty;
+        item.returnPrice = getFormattedPrice(item.retrnPrice);
+    }
+
+    // tracking
+    var trackingMap = {};
+    var trackingNumber = unitStatus.shipment ? unitStatus.shipment.trackingNumber : "";
+    if (trackingNumber) {
+        var trackingURL = Resource.msgf("package.tracking.url", "account", null, trackingNumber);
+        var fullTrackingURL = prefTrackingURL ? prefTrackingURL + trackingNumber : prefTrackingURL;
+        trackingMap = {
+            trackingNumber: trackingNumber,
+            link: fullTrackingURL ? fullTrackingURL : trackingURL
+        };
+    }
+
+    return {
+        item: item,
+        trackingMap: trackingMap,
+        unitStatus: unitStatus
+    };
+}
+
+function segregateLineItems(order) {
+    var shipItems = [];
+    var pickupItems = [];
+
+    // Create a map of fulfillment preference id → type
+    var fulfillmentMap = {};
+    order.fulfillmentPreferences.forEach(function (fp) {
+        fulfillmentMap[fp.id] = fp.type; // SHIP / PICK_UP
+    });
+
+    // Segregate line items
+    order.lineItems.forEach(function (item) {
+        var fpType = fulfillmentMap[item.fulfillmentPreferenceId];
+
+        if (fpType === "PICK_UP") {
+            pickupItems.push(item);
+        } else if (fpType === "SHIP") {
+            shipItems.push(item);
+        }
+    });
+
+    return {
+        shipItems: shipItems,
+        pickupItems: pickupItems
+    };
 }
 
 function generateProductURL(styleId, brand) {
@@ -454,6 +515,11 @@ function getOrderDetails(req) {
                         var shipAddrDetails = shipDetails.shipInfo.addresses[j];
                         shippingModel.shippingAddress = populateAddress(shipAddrDetails || {});
                     }
+                } 
+                if (shipDetails.pickupInfo && "storeNumber" in shipDetails.pickupInfo) {
+                    orderModel.storeNumber= shipDetails.pickupInfo.storeNumber;
+                    orderModel.pickupFirstName = shipDetails.pickupInfo.firstName || "";
+                    orderModel.pickupLastName = shipDetails.pickupInfo.lastName || "";
                 }
             }
         }
@@ -480,8 +546,10 @@ function getOrderDetails(req) {
         var paymentDetails = getOrderPaymentDetails(orderDetails);
         orderModel.billing.payment.selectedPaymentInstruments = paymentDetails;
         orderModel.billing.billingAddress.address = populateBillingAddress(orderDetails.paymentTransactions ? orderDetails.paymentTransactions[0].address: null);
-
-        shippingModel.packages = preparePackages(orderDetails);
+        var lineItems = segregateLineItems(orderDetails);
+        orderModel.pickupItems = lineItems.pickupItems;
+        orderModel.shipItems = lineItems.shipItems;
+        shippingModel.packages = preparePackages(orderDetails, lineItems);
         orderModel.shipping.push(shippingModel);
         var summaryOfCharges = orderDetails.summaryOfCharges || {};
         var adjustedSubTotal = summaryOfCharges.subTotal;

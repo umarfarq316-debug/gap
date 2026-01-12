@@ -1,0 +1,21 @@
+<div class="confirm-details new-card ">
+    <div >
+        <div class="order-history-card-body">
+            <div class="card-header card-order-number">
+                <h5 class="new-card-header">
+                    <isif condition="${pdict.order.isAllCancelled}">
+                        ${Resource.msg('order.status.cancelled', 'order', null)}
+                    <iselse/>
+                        ${Resource.msg('title.receipt', 'confirmation', null)}
+                    </isif>
+                </h5>
+            </div>
+
+            
+            <isif condition="${!pdict.isComingFromOrderTrack}">
+                <isinclude template="checkout/billing/orderBillingSummary" />
+            </isif>
+            <isinclude template="account/order/orderTotalDetails" />
+        </div>
+    </div>
+</div>

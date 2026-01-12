@@ -20,7 +20,346 @@ var StringUtils = require("dw/util/StringUtils");
 var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
 var Logger = require("dw/system/Logger");
 var Enums = require("*/cartridge/scripts/helpers/enum");
+var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var BasketMgr = require("dw/order/BasketMgr");
+var Resource = require("dw/web/Resource");
+var collections = require("*/cartridge/scripts/util/collections");
 
+server.replace(
+    "SubmitPayment",
+    server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    function (req, res, next) {
+        var PaymentManager = require("dw/order/PaymentMgr");
+        var HookManager = require("dw/system/HookMgr");
+        var Resource = require("dw/web/Resource");
+        var Transaction = require("dw/system/Transaction");
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var AccountModel = require("*/cartridge/models/account");
+        var Locale = require("dw/util/Locale");
+
+        var viewData = {};
+        var currentBasket = BasketMgr.getCurrentBasket();
+        
+        if (!currentBasket) {
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Cart-Show").toString()
+            });
+            return next();
+        }
+
+        var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
+
+        if (!empty(selectedPaymentMethod)) {
+            Transaction.wrap(function () {
+                var paymentInstruments = currentBasket.getPaymentInstruments();
+                collections.forEach(paymentInstruments, function (item) {
+                    currentBasket.removePaymentInstrument(item);
+                });
+                currentBasket.createPaymentInstrument(selectedPaymentMethod, currentBasket.totalGrossPrice);
+            });
+        }
+        
+        if (!empty(selectedPaymentMethod) && selectedPaymentMethod !== "CREDIT_CARD") {
+            var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
+            if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
+                req.session.privacyCache.set("usingMultiShipping", false);
+                usingMultiShipping = false;
+            }
+
+            var currentLocale = Locale.getLocale(req.locale.id);
+
+            var basketModel = new OrderModel(
+                currentBasket,
+                { usingMultiShipping: usingMultiShipping, countryCode: currentLocale.country, containerView: "basket" }
+            );
+            var accountModel = new AccountModel(req.currentCustomer);
+
+            res.json({
+                renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
+                paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
+                paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
+                order: basketModel,
+                customer: accountModel,
+                paymentMethod: selectedPaymentMethod,
+                error: false
+            });
+            return next();
+        } else {
+            var paymentForm = server.forms.getForm("billing");
+
+            // verify billing form data
+            var billingFormErrors = COHelpers.validateBillingForm(paymentForm.addressFields);
+            var contactInfoFormErrors = COHelpers.validateFields(paymentForm.contactInfoFields);
+
+            var formFieldErrors = [];
+            if (Object.keys(billingFormErrors).length) {
+                formFieldErrors.push(billingFormErrors);
+            } else {
+                viewData.address = {
+                    firstName: { value: paymentForm.addressFields.firstName.value },
+                    lastName: { value: paymentForm.addressFields.lastName.value },
+                    address1: { value: paymentForm.addressFields.address1.value },
+                    address2: { value: paymentForm.addressFields.address2.value },
+                    city: { value: paymentForm.addressFields.city.value },
+                    postalCode: { value: paymentForm.addressFields.postalCode.value },
+                    countryCode: { value: paymentForm.addressFields.country.value }
+                };
+
+                if (Object.prototype.hasOwnProperty.call(paymentForm.addressFields, 'states')) {
+                    viewData.address.stateCode = { value: paymentForm.addressFields.states.stateCode.value };
+                }
+            }
+
+            if (Object.keys(contactInfoFormErrors).length) {
+                formFieldErrors.push(contactInfoFormErrors);
+            } else {
+                viewData.phone = { value: paymentForm.contactInfoFields.phone.value };
+            }
+
+            var paymentMethodIdValue = paymentForm.paymentMethod.value;
+            if (!PaymentManager.getPaymentMethod(paymentMethodIdValue).paymentProcessor) {
+                throw new Error(Resource.msg(
+                    "error.payment.processor.missing",
+                    "checkout",
+                    null
+                ));
+            }
+
+            var paymentProcessor = PaymentManager.getPaymentMethod(paymentMethodIdValue).getPaymentProcessor();
+
+            var paymentFormResult;
+            if (HookManager.hasHook("app.payment.form.processor." + paymentProcessor.ID.toLowerCase())) {
+                paymentFormResult = HookManager.callHook("app.payment.form.processor." + paymentProcessor.ID.toLowerCase(),
+                    "processForm",
+                    req,
+                    paymentForm,
+                    viewData
+                );
+            } else {
+                paymentFormResult = HookManager.callHook("app.payment.form.processor.default_form_processor", "processForm");
+            }
+
+            if (paymentFormResult.error && paymentFormResult.fieldErrors) {
+                formFieldErrors.push(paymentFormResult.fieldErrors);
+            }
+
+            if (formFieldErrors.length || paymentFormResult.serverErrors) {
+                // respond with form data and errors
+                res.json({
+                    form: paymentForm,
+                    fieldErrors: formFieldErrors,
+                    serverErrors: paymentFormResult.serverErrors ? paymentFormResult.serverErrors : [],
+                    error: true
+                });
+                return next();
+            }
+
+            res.setViewData(paymentFormResult.viewData);
+
+            this.on("route:BeforeComplete", function (req, res) { // eslint-disable-line no-shadow
+                var BasketMgr = require("dw/order/BasketMgr");
+                var HookMgr = require("dw/system/HookMgr");
+                var PaymentMgr = require("dw/order/PaymentMgr");
+                var Transaction = require("dw/system/Transaction");
+                var AccountModel = require("*/cartridge/models/account");
+                var OrderModel = require("*/cartridge/models/order");
+                var URLUtils = require("dw/web/URLUtils");
+                var Locale = require("dw/util/Locale");
+                var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+                var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
+                var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
+
+                var currentBasket = BasketMgr.getCurrentBasket();
+
+                var billingData = res.getViewData();
+
+                if (!currentBasket) {
+                    delete billingData.paymentInformation;
+
+                    res.json({
+                        error: true,
+                        cartError: true,
+                        fieldErrors: [],
+                        serverErrors: [],
+                        redirectUrl: URLUtils.url("Cart-Show").toString()
+                    });
+                    return;
+                }
+
+                var validatedProducts = validationHelpers.validateProducts(currentBasket);
+                if (validatedProducts.error) {
+                    delete billingData.paymentInformation;
+
+                    res.json({
+                        error: true,
+                        cartError: true,
+                        fieldErrors: [],
+                        serverErrors: [],
+                        redirectUrl: URLUtils.url("Cart-Show").toString()
+                    });
+                    return;
+                }
+
+                var billingAddress = currentBasket.billingAddress;
+                var billingForm = server.forms.getForm("billing");
+                var paymentMethodID = billingData.paymentMethod ? billingData.paymentMethod.value : null;
+                var existingPI = currentBasket.getPaymentInstruments();
+                var result;
+
+                billingForm.creditCardFields.cardNumber.htmlValue = " ";
+                billingForm.creditCardFields.securityCode.htmlValue = " ";
+
+                if (!paymentMethodID && existingPI) {
+                    paymentMethodID = existingPI.paymentMethod;
+
+                    // Skip processor/credit card hooks if PI already exists
+                    billingData.paymentInformation = null;
+                }
+                Transaction.wrap(function () {
+                    if (!billingAddress) {
+                        billingAddress = currentBasket.createBillingAddress();
+                    }
+
+                    billingAddress.setFirstName(billingData.address.firstName.value);
+                    billingAddress.setLastName(billingData.address.lastName.value);
+                    billingAddress.setAddress1(billingData.address.address1.value);
+                    billingAddress.setAddress2(billingData.address.address2.value);
+                    billingAddress.setCity(billingData.address.city.value);
+                    billingAddress.setPostalCode(billingData.address.postalCode.value);
+                    if (Object.prototype.hasOwnProperty.call(billingData.address, "stateCode")) {
+                        billingAddress.setStateCode(billingData.address.stateCode.value);
+                    }
+                    billingAddress.setCountryCode(billingData.address.countryCode.value);
+                    billingAddress.setPhone(billingData.phone.value);
+                });
+
+
+                // if there is no selected payment option and balance is greater than zero
+                if (!paymentMethodID && currentBasket.totalGrossPrice.value > 0) {
+                    var noPaymentMethod = {};
+
+                    noPaymentMethod[billingData.paymentMethod.htmlName] =
+                        Resource.msg("error.no.selected.payment.method", "payment", null);
+
+                    delete billingData.paymentInformation;
+
+                    res.json({
+                        form: billingForm,
+                        fieldErrors: [noPaymentMethod],
+                        serverErrors: [],
+                        error: true
+                    });
+                    return;
+                }
+
+                var processor = PaymentMgr.getPaymentMethod(paymentMethodID).getPaymentProcessor();
+
+                // check to make sure there is a payment processor
+                if (!processor) {
+                    throw new Error(Resource.msg(
+                        "error.payment.processor.missing",
+                        "checkout",
+                        null
+                    ));
+                }
+
+                if (billingData.paymentInformation) {
+                    if (HookMgr.hasHook("app.payment.processor." + processor.ID.toLowerCase())) {
+                        result = HookMgr.callHook("app.payment.processor." + processor.ID.toLowerCase(),
+                            "Handle",
+                            currentBasket,
+                            billingData.paymentInformation,
+                            paymentMethodID,
+                            req
+                        );
+                    } else {
+                        result = HookMgr.callHook("app.payment.processor.default", "Handle");
+                    }
+                }
+
+                // need to invalidate credit card fields
+                if (result.error) {
+                    delete billingData.paymentInformation;
+
+                    res.json({
+                        form: billingForm,
+                        fieldErrors: result.fieldErrors,
+                        serverErrors: result.serverErrors,
+                        error: true
+                    });
+                    return;
+                }
+
+                if (HookMgr.hasHook("app.payment.form.processor." + processor.ID.toLowerCase())) {
+                    HookMgr.callHook("app.payment.form.processor." + processor.ID.toLowerCase(),
+                        "savePaymentInformation",
+                        req,
+                        currentBasket,
+                        billingData
+                    );
+                } else {
+                    HookMgr.callHook("app.payment.form.processor.default", "savePaymentInformation");
+                }
+
+                // Calculate the basket
+                Transaction.wrap(function () {
+                    basketCalculationHelpers.calculateTotals(currentBasket);
+                });
+
+                // Re-calculate the payments.
+                var calculatedPaymentTransaction = COHelpers.calculatePaymentTransaction(
+                    currentBasket
+                );
+
+                if (calculatedPaymentTransaction.error) {
+                    res.json({
+                        form: paymentForm,
+                        fieldErrors: [],
+                        serverErrors: [Resource.msg("error.technical", "checkout", null)],
+                        error: true
+                    });
+                    return;
+                }
+
+                var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
+                if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
+                    req.session.privacyCache.set("usingMultiShipping", false);
+                    usingMultiShipping = false;
+                }
+
+                hooksHelper("app.customer.subscription", "subscribeTo", [paymentForm.subscribe.checked, currentBasket.customerEmail], function () {});
+
+                var currentLocale = Locale.getLocale(req.locale.id);
+
+                var basketModel = new OrderModel(
+                    currentBasket,
+                    { usingMultiShipping: usingMultiShipping, countryCode: currentLocale.country, containerView: "basket" }
+                );
+
+                var accountModel = new AccountModel(req.currentCustomer);
+                var renderedStoredPaymentInstrument = COHelpers.getRenderedPaymentInstruments(
+                    req,
+                    accountModel
+                );
+
+                delete billingData.paymentInformation;
+
+                res.json({
+                    renderedPaymentInstruments: renderedStoredPaymentInstrument,
+                    customer: accountModel,
+                    order: basketModel,
+                    form: billingForm,
+                    error: false
+                });
+            });
+
+            return next();
+        }
+    }
+);
 /**
  * CheckoutServices-SubmitPayment : The CheckoutServices-SubmitPayment endpoint will submit the payment information and render the checkout place order page allowing the shopper to confirm and place the order
  * @name Base/CheckoutServices-SubmitPayment
@@ -51,6 +390,7 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
  */
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
 
@@ -63,7 +403,15 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+        // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
@@ -76,6 +424,13 @@ server.append("SubmitPayment", function (req, res, next) {
     if (viewData.address) {
         filterAddressFields.sanitizeBillingAddressFields(viewData.address);
     }
+
+    viewData.bopisFlag = flags;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
+    
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function () {
@@ -168,7 +523,15 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+    // normal GAP/BR order – to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     if (!currentBasket) {
         res.json({
             error: true,
@@ -311,6 +674,54 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
     var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
     browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
+
+    // === ICM Reservation BEFORE payment authorization ===
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
+
+    var isApplePay = order.getPaymentInstruments("DW_APPLE_PAY").length > 0;
+    // var alreadyReserved = order.custom && order.custom.icmReserved === true;
+
+    // if (!isApplePay && !alreadyReserved) {
+    if (!isApplePay) {
+        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+
+            if (!icmRes.ok) {
+                //need to discuss scenarios here
+                // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                res.json({
+                    error: true,
+                    stage: "payment",
+                    step: "placeOrder",
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                    icm: { reservedAll: false, raw: icmRes.response || {} }
+                });
+                return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0) {
+                        res.json({
+                            error: true,
+                            stage: "payment",
+                            step: "placeOrder",
+                            errorMessage: Resource.msg("error.technical.payment", "checkout", null),
+                            icm: { reservedAll: false, raw: icmRes.response || {} }
+                        });
+                        return next();
+                    }
+                }
+            }
+            // we will look reserve part later in terms of containing
+
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(order, icmRes.response);
+                order.custom.icmReserved = true;
+            });
+        }
+    }
 
     // Handles payment authorization
     var handlePaymentResult;

@@ -10,6 +10,8 @@ server.extend(module.superModule);
 
 var Resource = require('dw/web/Resource');
 var Logger = require("dw/system/Logger");
+var BasketMgr = require("dw/order/BasketMgr");
+var Transaction = require("dw/system/Transaction");
 
 /**
  * CheckoutShippingServices-SubmitShipping : The CheckoutShippingServices-SubmitShipping endpoint submits the shopper's shipping addresse(s) and shipping method(s) and saves them to the basket
@@ -39,6 +41,13 @@ server.append("SubmitShipping", function (req, res, next) {
     var profileAddressHelper = require("*/cartridge/scripts/helpers/profileAddressHelper");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var BasketMgr = require("dw/order/BasketMgr");
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var bopisFlag = invHelper.getBopisFlags(currentBasket);
+    var collections = require("*/cartridge/scripts/util/collections");
+    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 
     var shippingForm = server.forms.getForm("shipping");
     var formType = AddressValidatorConfig.ADDRESS_FORM_TYPE.SHIPPING;
@@ -60,34 +69,74 @@ server.append("SubmitShipping", function (req, res, next) {
         });
         return next(); 
     }
-   
-    if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
-        res.json({
-            error: true,
-            invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
-            cartError: false,
-            fieldErrors: [],
-            serverErrors: []
-        });
-        return next();
-    }
-
-    if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
-        var addressVerifiedStatus = addressFields.verified
-            && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
-
-        // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
-        var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
-
-        if (!addressResponse.valid) {
-            res.json(addressResponse);
-
+    if (!bopisFlag.purePickup) {
+        if (empty(addressFields.states) || empty(addressFields.states.stateCode) || empty(addressFields.states.stateCode.htmlValue)) {
+            res.json({
+                error: true,
+                invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null),
+                cartError: false,
+                fieldErrors: [],
+                serverErrors: []
+            });
             return next();
+        }
+
+        if (req.currentCustomer.raw.authenticated && shippingForm.shippingAddress.saveAddress.selected) {
+            var addressVerifiedStatus = addressFields.verified
+                && addressFields.verified.checked ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+
+            // Save the address by calling GAP service API if the customer is not a guest and if the save address checkbox is selected
+            var addressResponse = profileAddressHelper.saveAddress(formType, saveAddressType, req.currentCustomer, addressVerifiedStatus);
+
+            if (!addressResponse.valid) {
+                res.json(addressResponse);
+
+                return next();
+            }
         }
     }
 
     var viewData = res.getViewData();
+    if (bopisFlag.purePickup) {
+        if (viewData.address) {
+            viewData.address.firstName = addressFields.pickupflName.value || "";
+            viewData.address.lastName = addressFields.pickuplName.value || "";
+        } else {
+            viewData.address = {};
+            viewData.address.firstName = addressFields.pickupflName.value || "";
+            viewData.address.lastName = addressFields.pickuplName.value || "";
+        }
+        var pickupInfo = invHelper.getPickupStoreInfo(currentBasket);
+        viewData.address.address1 = pickupInfo.store.address1 || '';
+        viewData.address.address2 = pickupInfo.store.address2 || '';
+        viewData.address.city = pickupInfo.store.city || '';
+        viewData.address.stateCode = pickupInfo.store.stateCode || '';
+        viewData.address.postalCode = pickupInfo.store.postalCode || '';
+        viewData.address.countryCode = pickupInfo.store.countryCode || '';
+        viewData.address.phone = pickupInfo.store.phone || '';
+        COHelpers.copyShippingAddressToShipment(viewData, currentBasket.defaultShipment);
+        COHelpers.copyBillingAddressToBasket(currentBasket.defaultShipment.shippingAddress, currentBasket);
+        cartHelpers.syncShipmentsForBopis(currentBasket);
+    } else if (bopisFlag.mixed) {
+        currentBasket.getShipments().toArray().forEach(function (shipment) {
+            if (shipment.shippingMethodID == "express") {
+                require('dw/system/Transaction').wrap(function () {
+                    var shippingAddress = shipment.getShippingAddress();
+                    shippingAddress.setFirstName(addressFields.pickupflName.htmlValue || "");
+                    shippingAddress.setLastName(addressFields.pickuplName.htmlValue || "");
+                });
+            }
+        });
+        cartHelpers.syncShipmentsForBopis(currentBasket);  
+    }
+   
     var address = viewData.address;
+
+    viewData.bopisFlag = bopisFlag;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
 
     // set address verification status
     if (address) {
@@ -100,7 +149,37 @@ server.append("SubmitShipping", function (req, res, next) {
 
     this.on("route:BeforeComplete", function (_req, _res) { // eslint-disable-line no-shadow
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var OrderModel = require("*/cartridge/models/order");
+        var Locale = require("dw/util/Locale");
 
+        var currentBasket = BasketMgr.getCurrentBasket();
+        if (currentBasket) {
+            if (!empty(currentBasket.paymentInstrument)) {
+                Transaction.wrap(function () {
+                    var paymentInstruments = currentBasket.getPaymentInstruments();
+                    collections.forEach(paymentInstruments, function (item) {
+                        currentBasket.removePaymentInstrument(item);
+                    });
+                });
+            }        
+        }
+        var usingMultiShipping = req.session.privacyCache.get("usingMultiShipping");
+        if (usingMultiShipping === true && currentBasket.shipments.length < 2) {
+            req.session.privacyCache.set("usingMultiShipping", false);
+            usingMultiShipping = false;
+        }
+
+        var currentLocale = Locale.getLocale(req.locale.id);
+        var basketModel = new OrderModel(
+            currentBasket,
+            {
+                usingMultiShipping: usingMultiShipping,
+                shippable: true,
+                countryCode: currentLocale.country,
+                containerView: "basket"
+            }
+        );
+        
         var _viewData = _res.getViewData();
         var accountModel = _viewData.customer;
 
@@ -111,6 +190,7 @@ server.append("SubmitShipping", function (req, res, next) {
 
         _viewData.renderedPaymentInstruments = renderedStoredPaymentInstrument;
         _viewData.customer = accountModel;
+        _viewData.order = basketModel;
 
         _res.setViewData(_viewData);
     });

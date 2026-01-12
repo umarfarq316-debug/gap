@@ -276,7 +276,6 @@ OrderManager.prototype = {
      */
     getProductLines: function () {
         var productLines = [];
-        var defaultShipment = this.dwOrder.getDefaultShipment();
         var line_number = 1; //initial value
 
         for (var pli of this.dwAllProductLines) {
@@ -292,7 +291,7 @@ OrderManager.prototype = {
                 var proratedLineCharge = proratedLineCharges.length > 0 ? proratedLineCharges[i] : null;
                 productLine.line_number = line_number;
                 productLine.quantity = 1;
-                productLine.fulfillment_preference_id = defaultShipment.UUID; 
+                productLine.fulfillment_preference_id = pli.shipment.UUID; 
                 productLine.gift_preference_id = null;
                 productLine.PromotionReasonCode = this.promotionsAttr.PROMO_REASON_CODE_QUALIFIED;
                 productLine.product = this.getProductInfo(pli);
@@ -329,6 +328,7 @@ OrderManager.prototype = {
                     }],
                     discounts: proratedLineCharge.lineCharges
                 };
+                productLine.reservation_id = "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId) ? String(pli.custom.bopisReservationId) : null;
                 productLines.push(productLine);
                 line_number++;
             }
@@ -492,7 +492,7 @@ OrderManager.prototype = {
             if (applePayPaymentInst.length > 0) {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : (this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).length > 0 ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray(): this.dwOrder.getPaymentInstruments().toArray());
             }
     
             for (var currentPaymentInstrument of ccPaymentInstruments) {
@@ -508,6 +508,8 @@ OrderManager.prototype = {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
+                    } else if (paymentGatewayResponse.auth_response.authorizations.wallet) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.wallet;
                     }
 
                     paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
@@ -802,6 +804,25 @@ OrderManager.prototype = {
         }
     },
 
+    getPickupInfo: function (order) {
+        var defaultShipment = order.defaultShipment;
+        var address = defaultShipment.shippingAddress;
+        var pickupShipment;
+        var shipments = this.dwOrder.getShipments().toArray();
+        shipments.forEach(function (shipment) {
+            pickupShipment = shipment.shippingMethodID === 'express' ? shipment : null;
+        });
+        var pickup_info = {
+            "first_name": address.firstName,
+            "last_name": address.lastName,
+            "phone_number": address.phone,
+            "store_number": pickupShipment ? pickupShipment.custom.fromStoreId : "fromStoreId" in defaultShipment.custom ? defaultShipment.custom.fromStoreId : "",
+            "store_brand": order.custom.brandCode,
+            "instructions": []
+        };
+        return pickup_info;
+    },
+
     /**
      * @method getShipmentPreference
      *
@@ -809,6 +830,7 @@ OrderManager.prototype = {
      * @returns {Object}
      */
     getShipmentPreference: function () {
+        var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
         var shipmentPreferencesData = [];
@@ -817,7 +839,7 @@ OrderManager.prototype = {
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
         var shipmentSetting = shipmentSettings[shippingMethodID] || {};
         var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
-        var MinDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
+        var minDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
         var method = shipmentSetting ? shipmentSetting.method : "";
         var type = shipmentSetting ? shipmentSetting.type : "";
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
@@ -825,25 +847,52 @@ OrderManager.prototype = {
         var currentDate = new Date();
         var maxDeliverDate = new Date(currentDate);
         var minDeliverDate = new Date(currentDate);
-        maxDeliverDate.setDate(currentDate.getDate() + 15);
-        minDeliverDate.setDate(currentDate.getDate() + 2);  
+        maxDeliverDate.setDate(currentDate.getDate() + maxDaysToDeliver);
+        minDeliverDate.setDate(currentDate.getDate() + minDaysToDeliver);
         var formattedMaxDeliverDate = maxDeliverDate.toISOString();
         var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
+        var taxes = this.getTaxesInfo();
+        var addressData;
+        var pickupAddressData;
+        var shipToHomeAddressData;
+        var isBopis = invHelper.getBopisFlags(this.dwOrder);
+        if (isBopis.purePickup || isBopis.mixed) {
+            var pickupShipment = null;
+            var shipShipment = null;
+
+            this.dwOrder.getShipments().toArray().forEach(function (shipment) {
+                if (shipment.shippingMethodID === "express") {
+                    pickupShipment = shipment;
+                } else {
+                    shipShipment = shipment;
+                }
+            });
+
+            if (pickupShipment) {
+                pickupAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, pickupShipment.shippingAddress, this.customerEmail, "email");
+            }
+
+            if (shipShipment) {
+                shipToHomeAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, shipShipment.shippingAddress, this.customerEmail, "email");
+            }
+        } else {
+            addressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email");
+        }
 
         var shipInfo = {
-            addresses: paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, this.dwShippingAddress, this.customerEmail, "email"),
+            addresses: shipToHomeAddressData || addressData
         };
 
         var priceBreakdown = [{
             name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
-            taxes: this.getTaxesInfo(),
+            taxes: taxes,
             discounts:  discountPromos
         }];
 
-        var shipData = {
+        var shipFulfillment = {
             id: defaultShipment.UUID,
             type: type,
             business_day: inBusinessDays,
@@ -851,13 +900,61 @@ OrderManager.prototype = {
             min_deliver_date: formattedMinDeliverDate,
             max_days_to_deliver: maxDaysToDeliver,
             method: method,
-            min_days_to_deliver: MinDaysToDeliver,
+            min_days_to_deliver: minDaysToDeliver,
             within_cutoff: within_cutoff,
             ship_info: shipInfo,
             price_breakdown: priceBreakdown
         };
 
-        shipmentPreferencesData.push(shipData);
+        if (isBopis.pureShip) {
+            shipmentPreferencesData.push(shipFulfillment);
+        }
+
+        if (isBopis.purePickup || isBopis.mixed) {
+            var isPickupShipment;
+            var shipments = this.dwOrder.getShipments().toArray();
+            shipments.forEach(function (shipment) {
+                isPickupShipment = shipment.ID === 'pickup' ? shipment : null;
+            });
+            var pickupData = this.getPickupInfo(this.dwOrder); 
+            var pickupFulfillment = {
+                id: isPickupShipment ? isPickupShipment.UUID : defaultShipment.UUID,
+                type: "PICK_UP",
+                method: "EXPRESS",
+                max_deliver_date: formattedMaxDeliverDate,
+                min_deliver_date: formattedMinDeliverDate,
+                max_days_to_deliver: maxDaysToDeliver,
+                min_days_to_deliver: minDaysToDeliver,
+                business_day: inBusinessDays,
+                within_cutoff: within_cutoff,
+                pickup_info: pickupData,
+                ship_info: {
+                    carrier: "UPS",
+                    reason: "PICKUP",
+                    addresses: pickupAddressData ? pickupAddressData : [],
+                    instructions: []
+                },
+                price_breakdown: [{
+                    name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                    category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
+                    amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
+                    taxes: taxes,
+                    discounts: discountPromos
+                }]
+            };
+            // PURE BOPIS → ONLY PICKUP FULFILLMENT
+            if (isBopis.purePickup) {
+                shipmentPreferencesData.push(pickupFulfillment);
+                return shipmentPreferencesData;
+            }
+
+            // MIXED → SHIP + PICKUP
+            if (isBopis.mixed) {
+                shipmentPreferencesData.push(shipFulfillment);
+                shipmentPreferencesData.push(pickupFulfillment);
+                return shipmentPreferencesData;
+            }
+        }
         return shipmentPreferencesData;
     },
 
@@ -987,13 +1084,15 @@ OrderManager.prototype = {
                         taxBasisAmount = shippingLineItem.adjustedNetPrice;
                         taxAmount = shippingLineItem.tax;
                     }
-                    
-                    preferencesTaxes.push({
-                        name: this.pricingAttr.TAX_TYPE_VAT,
-                        percentage: 0.00, // ?
-                        amount: formatUtil.formatMoneyValue(taxAmount),
-                        taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
-                    });
+                    var  isBopisShipment= shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
+                    if (taxAmount.value !== 0 || taxBasisAmount.value !== 0 || isBopisShipment) {
+                        preferencesTaxes.push({
+                            name: this.pricingAttr.TAX_TYPE_VAT,
+                            percentage: 0.00, // ?
+                            amount: formatUtil.formatMoneyValue(taxAmount),
+                            taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                        });
+                    }
                 }
             }
         } catch (error) {
