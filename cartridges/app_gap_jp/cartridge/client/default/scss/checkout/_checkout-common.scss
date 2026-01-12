@@ -935,7 +935,11 @@ header {
     box-shadow: 0 -1px 0 0 #E6E9EF inset;
     .store-info {
         display: flex;
-        gap: 8px
+        gap: 8px;
+
+        .store-img {
+            line-height: 16px;
+        }
     }
 }
 .product-line-item + .product-line-item::before,

@@ -68,7 +68,7 @@
                     <div class="line-item-price-info attribute-name label-saving-${lineItem.UUID}">
                         <isprint value="${Resource.msgf('lineitem.product.discount','common', null)}" encoding="off" />
                     </div>
-                    <div class="fw-bold text-color-red saving-amount gross-saving-${lineItem.UUID}">
+                    <div class="text-color-red saving-amount gross-saving-${lineItem.UUID}">
                         <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
                     </div>
                 </div>
