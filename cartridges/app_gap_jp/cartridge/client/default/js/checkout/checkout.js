@@ -144,7 +144,10 @@ var address = require("../components/address");
                     $('.paypay-supplement-text').addClass('d-none');    
                     $(".paypay-option-wrap").removeClass("active");
                     $(".credit-card-new-wrap").addClass("active");
-                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment');
+                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment'); 
+                    $(".form-control").removeClass("is-invalid");
+                    $(".form-control").removeClass("is-error");
+                    $(".expiry-date-error, .credit-card-form .invalid-feedback").hide();
                 } else {
                     // Hide credit card section
                     $('.credit-card-selection-new').addClass('d-none');

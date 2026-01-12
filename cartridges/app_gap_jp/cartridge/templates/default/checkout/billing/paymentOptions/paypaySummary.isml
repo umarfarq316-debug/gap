@@ -3,12 +3,15 @@
         <img class="paypay-logo-image" src="${URLUtils.staticURL('/images/paypay_1_rgb.svg')}" alt="${Resource.msg('label.paypay.paytext', 'common', null)}">
     </span>
 </div>
-<div class="paypay-supplement-text">
-        <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
-        <span type="button" class="info-icon">
-            <span class="icon">
-                <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
-            </span>
-            <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
-        </span>
-    </div>
+ <div class="paypay-supplement-text">
+            <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
+            <span type="button" class="info-icon">
+                        <span class="icon">
+                            <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+                        </span>
+                        <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
+                    </span>
+            <div class="icon-hover-info">
+                <iscontentasset aid="paypay-icon-info" />
+            </div>
+        </div>
