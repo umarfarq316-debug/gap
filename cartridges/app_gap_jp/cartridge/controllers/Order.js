@@ -439,6 +439,7 @@ server.get(
         var Locale = require("dw/util/Locale");
         var OrderModel = require("*/cartridge/models/order");
         var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+        var Money = require("dw/value/Money");
 
         var order;
 
@@ -469,6 +470,9 @@ server.get(
             { config: config, countryCode: currentLocale.country, containerView: "order" }
         );
         var passwordForm;
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
 
         var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
 
@@ -480,14 +484,16 @@ server.get(
                 returningCustomer: false,
                 passwordForm: passwordForm,
                 reportingURLs: reportingURLs,
-                orderUUID: order.getUUID()
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost
             });
         } else {
             res.render("checkout/confirmation/confirmation", {
                 order: orderModel,
                 returningCustomer: true,
                 reportingURLs: reportingURLs,
-                orderUUID: order.getUUID()
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost
             });
         }
         
