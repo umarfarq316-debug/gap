@@ -857,8 +857,8 @@ OrderManager.prototype = {
         var pickupAddressData;
         var shipToHomeAddressData;
         var isBopis = invHelper.getBopisFlags(this.dwOrder);
+        var pickupShipment = null;
         if (isBopis.purePickup || isBopis.mixed) {
-            var pickupShipment = null;
             var shipShipment = null;
 
             this.dwOrder.getShipments().toArray().forEach(function (shipment) {
@@ -937,8 +937,8 @@ OrderManager.prototype = {
                 price_breakdown: [{
                     name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                     category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-                    amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
-                    taxes: taxes,
+                    amount: pickupShipment.shippingTotalGrossPrice.value,
+                    taxes: this.getPickupTaxesInfo(),
                     discounts: discountPromos
                 }]
             };
@@ -1084,9 +1084,45 @@ OrderManager.prototype = {
                         taxBasisAmount = shippingLineItem.adjustedNetPrice;
                         taxAmount = shippingLineItem.tax;
                     }
-                    var  isBopisShipment= shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
-                    if (taxAmount.value !== 0 || taxBasisAmount.value !== 0 || isBopisShipment) {
-                        preferencesTaxes.push({
+                    var isBopisShipment = shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
+                    if (!isBopisShipment) {
+                        if (taxAmount.value !== 0 || taxBasisAmount.value !== 0) {
+                            preferencesTaxes.push({
+                                name: this.pricingAttr.TAX_TYPE_VAT,
+                                percentage: 0.00, // ?
+                                amount: formatUtil.formatMoneyValue(taxAmount),
+                                taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                            });
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            this.logger.error(error);
+            return [];
+        }
+
+        return preferencesTaxes;
+    },
+
+    getPickupTaxesInfo: function () {
+        try {
+            var apiOrder = this.dwOrder;
+            var pickupTaxes = [];
+
+            for (var shipment of this.dwShipments) {
+                var shippingLineItems = shipment.getShippingLineItems().toArray();
+                for (var shippingLineItem of shippingLineItems) {
+                    var taxBasisAmount = new Money(0, apiOrder.currencyCode);
+                    var taxAmount = new Money(0, apiOrder.currencyCode);
+                    var grossPrice = shippingLineItem.adjustedGrossPrice;
+                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
+                        taxBasisAmount = shippingLineItem.adjustedNetPrice;
+                        taxAmount = shippingLineItem.tax;
+                    }
+                    var isBopisShipment = shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
+                    if (isBopisShipment) {
+                        pickupTaxes.push({
                             name: this.pricingAttr.TAX_TYPE_VAT,
                             percentage: 0.00, // ?
                             amount: formatUtil.formatMoneyValue(taxAmount),
@@ -1100,7 +1136,7 @@ OrderManager.prototype = {
             return [];
         }
 
-        return preferencesTaxes;
+        return pickupTaxes;
     },
 
     // get credit card payment authorization details
