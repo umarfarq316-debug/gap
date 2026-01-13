@@ -55,7 +55,7 @@ function prepareOrderModel(orderResponse) {
         order.email = orderResponse.customerDetails.email;
         var responseDate = new Calendar(new Date(orderResponse.orderDate));
         responseDate.setTimeZone(Site.timezone);
-        order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/YY");
+        order.orderDate = StringUtils.formatCalendar(responseDate, "MM/dd/yy");
         order.purchaseMode = Resource.msg("order.history.purchase.mode", "order", "Online");
         order.totalItems = orderResponse.lineItems.length;
         order.totalOrderValue = getFormattedPrice(orderResponse.summaryOfCharges.total);
@@ -469,7 +469,7 @@ function getOrderDetails(req) {
         }
 
         detailsDate.setTimeZone(Site.timezone);
-        orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/YY");
+        orderModel.orderDate = StringUtils.formatCalendar(detailsDate, "MM/dd/yy");
         orderModel.creationTimeStamp = orderCreatedDate;
         orderModel.shipping = [];
 
