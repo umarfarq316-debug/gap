@@ -4,7 +4,7 @@
     </span>
 </div>
  <div class="paypay-supplement-text">
-            <span>  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
+            <span class="paypay-supplement-text-resorces">  ${Resource.msg("PayPay.supplement.text", "checkout", null)} </span>
             <span type="button" class="info-icon">
                         <span class="icon">
                             <isinlinesvg svg_src="icon-info-3" svg_width="20"/>

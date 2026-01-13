@@ -1340,6 +1340,20 @@ $("select").on("blur", function () {
 
 });
 
+$(".info-icon").on("click", function (e) {
+    e.stopPropagation();
+    var tooltip = $(this).next(".icon-hover-info");
+// Close other open tooltips
+    $(".icon-hover-info.active").not(tooltip).removeClass("active");
+// Toggle current tooltip
+    tooltip.toggleClass("active");
+});
+
+// Close tooltip when clicking outside
+$(document).on("click", function () {
+    $(".icon-hover-info.active").removeClass("active");
+});
+
 // $(document).ready(function () {
 //     applyPayPayStateIfActive();
 // });
