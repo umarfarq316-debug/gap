@@ -911,7 +911,7 @@ header {
 .has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
     display: block !important;
     position: absolute;
-    bottom: 27px;
+    bottom: 0;
 }
 .delivery-type-header {
     font-size: rem-calc(16);
@@ -941,6 +941,12 @@ header {
             line-height: 16px;
         }
     }
+    .item-image {
+        picture.picture {
+            position: relative;
+        }
+    }
+
 }
 .product-line-item + .product-line-item::before,
 .multi-shipping + .product-line-item::before {

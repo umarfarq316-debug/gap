@@ -754,8 +754,15 @@ var address = require("../components/address");
                                     }
 
                                     if (data.bopisFlag.mixed || data.bopisFlag.pureShip) {
+                                        var totalLineitem = data.order.items.items.length;
+                                        var pickupLineitemCount = data.order.items.items.filter(
+                                            item =>
+                                                item.bopis &&
+                                                item.bopis.fulfillmentType === "pickup"
+                                            ).length;
+                                        var shipLineitemCount = totalLineitem - pickupLineitemCount;
                                         var deliveryTypeHeader = "<span class=\"delivery-type-header\">"+
-                                                data.resources.headingOrderSummaryDelivery.replace("{0}", data.order.items.items.length) +
+                                                data.resources.headingOrderSummaryDelivery.replace("{0}", shipLineitemCount) +
                                             "</span>";
                                         $(".product-summary-block").prepend(deliveryTypeHeader);
                                     }
