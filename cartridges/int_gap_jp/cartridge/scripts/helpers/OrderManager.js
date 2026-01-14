@@ -249,11 +249,12 @@ OrderManager.prototype = {
     },
 
     getPointOfSale: function () {
+        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
         return {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
             channel: this.apiAttributes.CHANNEL,
             order_source: {
-                checkout_provider: this.Brand.NAMESPACE.GAP,
+                checkout_provider: isGAPBrand ? this.Brand.NAMESPACE.GAP : this.Brand.NAMESPACE.BANANA_REPUBLIC,
                 location_id: this.orderAttrs.LOCATION_ID
             },
             device: {

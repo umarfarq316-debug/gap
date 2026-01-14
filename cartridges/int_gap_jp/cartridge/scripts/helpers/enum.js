@@ -56,7 +56,7 @@ module.exports = {
         MARKET_CODE_DEFAULT: "JP",
         NAMESPACE: {
             "GAP": "GAP",
-            "BANANA REPUBLIC": "BR"
+            "BANANA_REPUBLIC": "BANANA_REPUBLIC"
         }
     },
     AUTH_RESPONSE_CODE: {
