@@ -52,7 +52,6 @@
                             <div class="card card-summary rewards-block coupons-list">
                                 <div class="coupon-img-block">   <!--  please add image from backend if the coupon has any img if not don't display below div-->
                                     <img src="${reward.bannerImg}" alt="coupon-info-banner">
-                                    ${reward.raw.offer.rank}
                                 </div>
                                 <div class=" coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
                                     <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
