@@ -20,7 +20,10 @@
         <div class="saved-coupons-list saved-instruments">
             <div class="col-sm-12 col-lg-7 mx-auto">
                 
-                <div class="rewards-header"><isprint value="${Resource.msgf("label.coupons", "account", null)}" /> (0) </div>
+                <div class="rewards-header">
+                    <isprint value="${Resource.msgf("label.coupons", "account", null)}" />
+                    <isprint value="${Resource.msgf('label.coupons.count', 'account', null, pdict.CouponListModel.activeCoupons.length)}" encoding="on" /> 
+                </div>
 
                 <div class="header-text">クーポンを追加するには<a  href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}"> ポイントを使う</a>から行えます。</di>
                 <div class="coupons-block-container mt-2">
@@ -48,7 +51,8 @@
                         <isloop items="${pdict.rewards}" var="reward" status="loopstatus">
                             <div class="card card-summary rewards-block coupons-list">
                                 <div class="coupon-img-block">   <!--  please add image from backend if the coupon has any img if not don't display below div-->
-                                    <img src="/on/demandware.static/Sites-ShopJP-Site/-/default/dw1a4b3f6b/images/coupons/coupon-info-banner.svg" alt="coupon-info-banner">
+                                    <img src="${reward.bannerImg}" alt="coupon-info-banner">
+                                    ${reward.raw.offer.rank}
                                 </div>
                                 <div class=" coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
                                     <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
@@ -66,7 +70,7 @@
                                         <ul class="coupon-info instrument-info">
                                             <isif condition="${!!reward.couponCode && !reward.inStore}">
                                                 <li class="coupon-info-item">
-                                                    <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.code.text", "account")}" /></span>
+                                                    <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.code.text", "account", null)}" /></span>
                                                     <isprint value=" ${reward.couponCode}" />
                                                 </li>
                                             </isif>
@@ -75,11 +79,11 @@
                                             </li>
                                             
                                             <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
-                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.usesleft.text", "account")}" /></span>
+                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.usesleft.text", "account", null)}" /></span>
                                                     <isprint value=" ${reward.usesLeft}" />
                                             </isif>
                                             <li class="coupon-info-item expiry-date mb-2">
-                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.validity.text", "account")}" /></span>
+                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupons.validity.text", "account", null)}" /></span>
                                                 <isprint value=" ${reward.expiryDate}" />
                                             </li>
                                         </ul>
