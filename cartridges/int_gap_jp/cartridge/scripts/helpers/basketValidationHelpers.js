@@ -41,17 +41,24 @@ base.validateProducts = function (basket) {
                 return;
             }
 
-            var storeInventory = ProductInventoryMgr.getInventoryList(item.custom.storeId);
-            var record = storeInventory.getRecord(item.productID);
+            var storeInventory = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
+            if (storeInventory) {
+                var record = storeInventory.getRecord(item.productID);
 
-            if (!record || record.ATS.value < item.quantityValue) {
+                if (!record || record.ATS.value < item.quantityValue) {
+                    result.hasInventory = false;
+                    Transaction.wrap(function () {
+                        item.custom.fulfillmentType = 'ship';
+                    });
+                    result.message = Resource.msg('error.cart.or.checkout.error', 'cart', null);
+                }
+            } else {
                 result.hasInventory = false;
                 Transaction.wrap(function () {
                     item.custom.fulfillmentType = 'ship';
                 });
                 result.message = Resource.msg('error.cart.or.checkout.error', 'cart', null);
             }
-
             return;
         }
         // CASE 2: SHIP
