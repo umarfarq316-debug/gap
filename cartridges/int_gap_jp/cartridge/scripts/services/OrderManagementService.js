@@ -54,7 +54,7 @@ module.exports = {
                 });
 
         } catch (error) {
-            var errorMessage = Resource.msgf("error.place.order", "checkout", null, orderNumber, error);
+            var errorMessage = Resource.msgf("error.place.order", "checkout", null, orderNumber, error.message);
 
             Logger.error(errorMessage);
             placeOrderResponse = {
