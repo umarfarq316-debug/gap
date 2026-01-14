@@ -47,14 +47,14 @@ module.exports = {
         }
 
         try {
-            placeOrderResponse = GapServicesManager.post(APIConstants.PLACE_ORDER_SERVICE)
+            placeOrderResponse = GapServicesManager.post(APIConstants.HEADLESS_PLACE_ORDER_SERVICE)
                 .setHeaders(headers)
                 .send({
                     body: orderData
                 });
 
         } catch (error) {
-            var errorMessage = Resource.msgf("error.place.order", "checkout", null, orderNumber, error);
+            var errorMessage = Resource.msgf("error.place.order", "checkout", null, orderNumber, error.message);
 
             Logger.error(errorMessage);
             placeOrderResponse = {

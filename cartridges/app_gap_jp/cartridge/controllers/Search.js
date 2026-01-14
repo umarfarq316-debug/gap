@@ -234,6 +234,9 @@ server.replace("UpdateGrid", function (req, res, next) {
     var comingSoonDetail = "";
     var comingSoonStartDate = "";
     var showComingSoonFlag = false;
+    var viewData = res.getViewData();
+    var preferences = require("*/cartridge/scripts/helpers/preference");
+    viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
     var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
     if (!empty(result.productSearch.category) && result.productSearch.category.parent) {
         showComingSoonFlag = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.showComingSoonProduct ? result.productSearch.category.parent.custom.showComingSoonProduct : false;
