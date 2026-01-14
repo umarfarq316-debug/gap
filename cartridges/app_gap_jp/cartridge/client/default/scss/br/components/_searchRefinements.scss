@@ -491,7 +491,6 @@
     
     .applied-filter-chips {
         @include media-breakpoint-down(lg) {
-            margin: 0;
             padding: 0;
             order: 1;
         }
@@ -708,12 +707,17 @@
             flex-direction: row;
             gap: 1.2rem;
         }
-        @include media-breakpoint-up(md) {
+
+        @include media-breakpoint-up(lg) {
             .applied-filter-chips .applied-filters {
                     flex-direction: row-reverse;
                 }
         }
 
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            justify-content: flex-start;
+            align-items: center;
+        }
     }
 }
 
