@@ -28,6 +28,7 @@ var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
 var pricingHelper = require("*/cartridge/scripts/helpers/pricing");
 var Logger = require("dw/system/Logger").getLogger("Checkout", "OMSOrderManager");
 var Enums = require("*/cartridge/scripts/helpers/enum");
+var ShippingMgr = require('dw/order/ShippingMgr');
 /**
  * @function getAuthValidationCode
  *
@@ -93,6 +94,13 @@ function OrderManager(order) {
     };
 
     return this;
+}
+
+function getShippingCost(shippingMethod, shipment) {
+    var shipmentShippingModel = ShippingMgr.getShipmentShippingModel(shipment);
+    var shippingCost = shipmentShippingModel.getShippingCost(shippingMethod);
+
+    return shippingCost.amount.value;
 }
 
 // extended methods
@@ -834,6 +842,7 @@ OrderManager.prototype = {
         var shipmentPreferences = preferences.getValue("shipmentPreferences");
         var shipmentSettings = JSONHelper.parse(shipmentPreferences) || {};
         var shipmentPreferencesData = [];
+        var shippingCost = 0;
 
         var defaultShipment = this.dwOrder.getDefaultShipment();
         var shippingMethodID = defaultShipment.shippingMethodID || this.orderAttrs.SHIPPING_METHOD_STANDARD;
@@ -872,6 +881,9 @@ OrderManager.prototype = {
             if (pickupShipment) {
                 pickupAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, pickupShipment.shippingAddress, this.customerEmail, "email");
             }
+            
+            var method = pickupShipment.shippingMethod;
+            shippingCost = getShippingCost(method, pickupShipment);
 
             if (shipShipment) {
                 shipToHomeAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, shipShipment.shippingAddress, this.customerEmail, "email");
@@ -937,7 +949,7 @@ OrderManager.prototype = {
                 price_breakdown: [{
                     name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
                     category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-                    amount: pickupShipment.shippingTotalGrossPrice.value,
+                    amount: shippingCost,
                     taxes: this.getPickupTaxesInfo(),
                     discounts: discountPromos
                 }]
@@ -1115,8 +1127,8 @@ OrderManager.prototype = {
                 for (var shippingLineItem of shippingLineItems) {
                     var taxBasisAmount = new Money(0, apiOrder.currencyCode);
                     var taxAmount = new Money(0, apiOrder.currencyCode);
-                    var grossPrice = shippingLineItem.adjustedGrossPrice;
-                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
+                    var shippingCost = getShippingCost(shipment.shippingMethod, shipment);
+                    if (shippingCost != 0) {
                         taxBasisAmount = shippingLineItem.adjustedNetPrice;
                         taxAmount = shippingLineItem.tax;
                     }
