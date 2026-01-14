@@ -1008,3 +1008,28 @@ header {
             display: none;
         }
     }
+.paypay-img {
+    @include media-breakpoint-down(sm) {
+        aspect-ratio: 311 / 52;
+        min-height: 52px;
+    }
+}
+.custom-control-label.credit-card-option {
+    font-size: 14px !important;
+}
+.payment-form {
+    .credit-card-new-wrap {
+        margin-top: 8px;
+    }
+}
+
+.custom-radio.paypay-option-wrap {
+    height: 52px;
+
+    label {
+        display: flex;
+    }
+}
+.payment-form .credit-card-new-wrap {
+    height: 52px;
+}

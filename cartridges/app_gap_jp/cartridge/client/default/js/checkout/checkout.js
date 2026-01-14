@@ -189,7 +189,10 @@ var address = require("../components/address");
                     $('.paypay-supplement-text').addClass('d-none');    
                     $(".paypay-option-wrap").removeClass("active");
                     $(".credit-card-new-wrap").addClass("active");
-                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment');
+                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment'); 
+                    $(".form-control").removeClass("is-invalid");
+                    $(".form-control").removeClass("is-error");
+                    $(".expiry-date-error, .credit-card-form .invalid-feedback").hide();
                 } else {
                     // Hide credit card section
                     $('.credit-card-selection-new').addClass('d-none');
@@ -1411,6 +1414,20 @@ $("select").on("blur", function () {
         $(".past-date-error").hide();
     }
 
+});
+
+$(".info-icon").on("click", function (e) {
+    e.stopPropagation();
+    var tooltip = $(this).next(".icon-hover-info");
+// Close other open tooltips
+    $(".icon-hover-info.active").not(tooltip).removeClass("active");
+// Toggle current tooltip
+    tooltip.toggleClass("active");
+});
+
+// Close tooltip when clicking outside
+$(document).on("click", function () {
+    $(".icon-hover-info.active").removeClass("active");
 });
 
 // $(document).ready(function () {

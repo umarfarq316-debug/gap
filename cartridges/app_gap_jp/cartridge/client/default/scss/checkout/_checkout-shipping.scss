@@ -629,7 +629,7 @@
     margin-bottom: 8px;
 }
 .paypay-supplement-text {
-    padding: 16px 0 16px 0!important;
+    padding: 16px 0 0 0!important;
     border-top: 1px solid #E6E9EF;
     color: #555;
 }
@@ -637,6 +637,13 @@
    .paypay-supplement-text {
     border-top: 0;
     padding-bottom: 0 !important;
+    margin-top: 0;
+   }
+   .paypay-supplement-text-resorces {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
    }
 }
 .credit-card-new-wrap {
@@ -657,5 +664,14 @@
 .with-step4 {
     .paypay-supplement-text { 
         display: none;
+    }
+}
+.icon-hover-info p {
+    margin-bottom: 0;
+}
+
+.icon-hover-info.active {
+    @include media-breakpoint-down(sm) {
+        display: block;
     }
 }
