@@ -249,7 +249,6 @@ OrderManager.prototype = {
     },
 
     getPointOfSale: function (brandCode) {
-        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
         return {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
             channel: this.apiAttributes.CHANNEL,
