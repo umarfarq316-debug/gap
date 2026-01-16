@@ -98,6 +98,7 @@
                 background-image: url("../../images/left_arrow_white.svg");
                 right: rem-calc(8);
                 transform: rotate(180deg) translate(0px, calc(19.5px));
+                filter: invert(1);
         
                 @include media-breakpoint-up(lg) {
                     right: rem-calc(16);
@@ -107,6 +108,7 @@
             &.slick-prev {
                 background-image: url("../../images/left_arrow_white.svg");
                 left: rem-calc(8);
+                filter: invert(1);
         
                 @include media-breakpoint-up(lg) {
                     left: rem-calc(16);
@@ -508,6 +510,10 @@ li.swatches__color.has-selected {
 
         .slick-thumbnail {
             padding: rem-calc(0 4);
+        }
+
+        .slick-list.draggable {
+            padding-left: rem-calc(25);
         }
 
         .slick-arrow.slick-prev,
