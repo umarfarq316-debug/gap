@@ -175,7 +175,7 @@ OrderManager.prototype = {
             fraud_verification_status: this.getFraudStatus(),
             client: this.orderAttrs.CLIENT,
             customer_details: this.getCustomerDetails(),
-            point_of_sale: this.getPointOfSale(),
+            point_of_sale: this.getPointOfSale(this.dwOrder.custom.brandCode),
             line_items: this.getProductLines(),
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
@@ -256,13 +256,12 @@ OrderManager.prototype = {
         };
     },
 
-    getPointOfSale: function () {
-        var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
+    getPointOfSale: function (brandCode) {
         return {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
             channel: this.apiAttributes.CHANNEL,
             order_source: {
-                checkout_provider: isGAPBrand ? this.Brand.NAMESPACE.GAP : this.Brand.NAMESPACE.BANANA_REPUBLIC,
+                checkout_provider: brandCode || Enums.Brand.BRAND_CODE_DEFAULT,
                 location_id: this.orderAttrs.LOCATION_ID
             },
             device: {
