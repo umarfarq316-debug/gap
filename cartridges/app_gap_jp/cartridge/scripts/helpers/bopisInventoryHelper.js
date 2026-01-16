@@ -20,9 +20,9 @@ function lower(v) {
 
 function getBrandFromPLI(pli) {
     try {
-        if (pli.custom && pli.custom.brand) return lower(pli.custom.brand);
-        if (pli.product && pli.product.brand)
+        if (pli.product && pli.product.brand) {
             return lower(pli.product.brand);
+        }
     } catch (e) {}
     return "";
 }
@@ -118,19 +118,30 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
     }
     var allPLIs = basket.getAllProductLineItems().toArray();
     var selectedBrand = lower(brand || "");
-    var candidates = [];
+    var lineItems = {};
     var gatedOut = [];
+    var candidates = [];
 
     allPLIs.forEach(function (pli) {
+        var uuid = String(pli.UUID);
         var pliBrand = getBrandFromPLI(pli);
 
         // brand gating for mix-bag, separately dealing for other brand PLIs
-        if (selectedBrand && pliBrand && pliBrand !== selectedBrand) {
-            gatedOut.push(pli.UUID);
+        // cross-brand gate
+        if ((selectedBrand && pliBrand && pliBrand !== selectedBrand) || isExcludedByWindow(pli)) {
+            gatedOut.push(uuid);
+
+            lineItems[uuid] = {
+                productId: String(pli.productID),
+                requestedQty: getRequestedQty(pli),
+                availableQty: 0,
+                inStock: false,
+                canPickup: false,
+                suggestedFulfillment: "ship",
+                productBrand: pliBrand
+            };
             return;
         }
-        // exclusion window gating
-        if (isExcludedByWindow(pli)) return;
         candidates.push(pli);
     });
 
@@ -185,6 +196,7 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
         var productBrand = pli.product.brand;
 
         if (inStock) inStockCount++;
+        var canPickup = inStock && (numItems <= bopisMaxQTYPerOrder);
         var existingFulfillment = pli.custom.fulfillmentType || "ship";
         var suggestedFulfillment = existingFulfillment;
 
@@ -192,10 +204,10 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
             if (pli.UUID === updatedUUID) {
 
                 if (!inStock || numItems > bopisMaxQTYPerOrder) {
-                    suggestedFulfillment = "ship";
+                    suggestedFulfillment = canPickup ? "pickup" : "ship";
                 } else {
                     // quantity decreased and pickup allowed again
-                    suggestedFulfillment = "pickup";
+                    suggestedFulfillment = (existingFulfillment === "pickup" && canPickup) ? "pickup" : "ship";
                 }
             }
         } else {
@@ -210,7 +222,8 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
             inStock: inStock,
            // suggestedFulfillment: inStock ? "pickup" : "ship"
            suggestedFulfillment: suggestedFulfillment,
-           productBrand: productBrand
+           productBrand: productBrand,
+           canPickup: canPickup
         };
     });
 
@@ -219,7 +232,7 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
         storeId: storeId,
         storeInfo: storeInfo,
         brand: selectedBrand,
-        totalSkus: candidates.length,
+        totalSkus: candidates.length + gatedOut.length,
         inStockCount: inStockCount,
         gatedOutPliUUIDs: gatedOut,
         lineItems: lineItems
