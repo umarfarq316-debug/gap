@@ -408,6 +408,7 @@ OrderManager.prototype = {
                     }
                 ],
                 tax_code: pli.getTaxClassID(),
+                upc_code: lineProduct.UPC ? lineProduct.UPC : "",
                 tags: []   
             };
         } catch (error) {
