@@ -849,7 +849,7 @@ OrderManager.prototype = {
         var shipmentSetting = shipmentSettings[shippingMethodID] || {};
         var maxDaysToDeliver = shipmentSetting ? shipmentSetting.maxDaysToDeliver : "";
         var minDaysToDeliver = shipmentSetting ? shipmentSetting.minDaysToDeliver : "";
-        var method = shipmentSetting ? shipmentSetting.method : "";
+        var shipmentmethod = shipmentSetting ? shipmentSetting.method : "";
         var type = shipmentSetting ? shipmentSetting.type : "";
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
         var within_cutoff = shipmentSetting ? shipmentSetting.withinCutoff: "";
@@ -911,7 +911,7 @@ OrderManager.prototype = {
             max_deliver_date: formattedMaxDeliverDate,
             min_deliver_date: formattedMinDeliverDate,
             max_days_to_deliver: maxDaysToDeliver,
-            method: method,
+            method: shipmentmethod,
             min_days_to_deliver: minDaysToDeliver,
             within_cutoff: within_cutoff,
             ship_info: shipInfo,
