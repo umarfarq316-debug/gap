@@ -1070,7 +1070,7 @@
         <parameters/>
         <flow>
             <context site-id="ShopJP"/>
-            <step step-id="RetryCRMCouponRedemption" type="custom.RedeemCoupons" enforce-restart="false">
+            <step step-id="RetryMarigoldCouponRedemption" type="custom.RedeemCoupons" enforce-restart="false">
                 <description/>
                 <parameters>
                     <parameter name="maxAge">30</parameter>

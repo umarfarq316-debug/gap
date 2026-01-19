@@ -297,11 +297,10 @@ server.append("Show", function (req, res, next) {
     }
     
     if (isCRMEnabled && isCRMCustomer) {
-        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
-        var CouponListModel = new CRMCouponsList();
-
-        viewData.CouponListModel = CouponListModel;
-        viewData.rewards = CouponListModel.getSortedCouponList().filter(function (reward) {
+        var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
+        var MarigoldCouponListModel = new MarigoldCouponsList();
+        viewData.MarigoldCouponListModel = MarigoldCouponListModel;
+        viewData.rewards = MarigoldCouponListModel.getSortedCouponList().filter(function (reward) {
             return reward.active && !reward.inStore;
         });
     }
