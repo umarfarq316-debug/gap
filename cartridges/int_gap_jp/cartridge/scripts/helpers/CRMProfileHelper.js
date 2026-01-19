@@ -66,6 +66,15 @@ function generateJWT(header, payload) {
     return jwtToken;
 }
 
+function mapGenderForCRMAPI(genderValue) {
+    var genderMap = {
+        'Male': 'man',
+        'Female': 'woman',
+        'Others': 'the other'
+    };
+    return genderMap[genderValue] || null; // fallback to original if no match
+}
+
 // builds the payload for the CRM customer profile data
 function createCRMProfileData(form, edit) {
 
@@ -86,6 +95,7 @@ function createCRMProfileData(form, edit) {
                 receiveRewardBrands.push(brand.trim());
             }
         });
+        formObject.customer.gender = mapGenderForCRMAPI(formObject.customer.gender);
 
         var payload = {
             "firstName": formObject.customer.firstname,
@@ -242,12 +252,12 @@ function getCouponDetails(memberID, couponID) {
 function redeemCoupon(memberID, couponID) {
     try {
         var httpPath = SEPARATOR + memberID + SEPARATOR + "coupons" + SEPARATOR + couponID;
-        var response = GapServicesManager.post(ApiConstants.CRM_PROFILE_SERVICE)
+        var response = GapServicesManager.get(ApiConstants.CRM_PROFILE_SERVICE)
             .setPath(httpPath)
             .setHeaders(httpHeaders)
             .send({});
 
-        return response;
+        return response.parseJSON();
     } catch (err) {
         Logger.error(err.message + ":" + err.stack);
 

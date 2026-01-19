@@ -176,6 +176,38 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="marigold.api.offers.credentials">
+        <url>https://api-cust480stg.edp.cheetahces.jp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="marigold.auth.post.credential">
+        <url>https://cust480stg.edp.cheetahces.jp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+     <service-profile service-profile-id="marigold.api.offers.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="marigold.auth.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
         <timeout-millis>60000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -548,6 +580,28 @@
         <cb-calls>10</cb-calls>
         <cb-millis>20000</cb-millis>
     </service-profile>
+
+     <service service-id="marigold.api.offers.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>marigold-offers</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>marigold.api.offers.profile</profile-id>
+        <credential-id>marigold.api.offers.credentials</credential-id>
+    </service>
+
+    <service service-id="marigold.auth.https.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>marigold-Lolalty</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>marigold.auth.post.profile</profile-id>
+        <credential-id>marigold.auth.post.credential</credential-id>
+    </service>
 
     <service service-id="gaptech.profile.delete.post">
         <service-type>HTTP</service-type>
