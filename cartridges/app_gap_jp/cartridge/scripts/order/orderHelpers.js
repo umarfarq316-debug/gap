@@ -563,6 +563,7 @@ function getOrderDetails(req) {
         orderModel.returnURL = Resource.msg("order.return.url", "order", "");
 
         orderModel.linkedOrders = orderDetails.associatedOrders ? orderDetails.associatedOrders : "";
+        orderModel.isPureBopis = lineItems.pickupItems.length > 0 && lineItems.shipItems.length === 0;
 
         var returnDate = [];
         var timeStamp;
