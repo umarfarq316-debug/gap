@@ -7814,6 +7814,28 @@
                     }
                 </default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="client_id">
+                <display-name xml:lang="x-default">Client Id</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="client_secret">
+                <display-name xml:lang="x-default">Client Secret</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+             <attribute-definition attribute-id="grant_type">
+                <display-name xml:lang="x-default">Grant Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>client_credentials</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="collabCategoryIds">
                 <display-name xml:lang="x-default">Collab Category Ids</display-name>
                 <type>string</type>
@@ -8034,6 +8056,12 @@
                 <attribute attribute-id="einstein_recommendation_enable"/>
                 <attribute attribute-id="einstein-endpoints"/>
                 <attribute attribute-id="carouselSize"/>
+            </attribute-group>
+            <attribute-group group-id="Marigold Loyalty">
+                <display-name xml:lang="x-default">Marigold Loyalty</display-name>
+                <attribute attribute-id="client_secret"/>
+                <attribute attribute-id="client_id"/>
+                <attribute attribute-id="grant_type"/>
             </attribute-group>
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>
