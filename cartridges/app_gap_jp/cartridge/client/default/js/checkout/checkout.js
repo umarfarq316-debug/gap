@@ -515,12 +515,14 @@ var address = require("../components/address");
                                 if (!data.error) {
                                     $(".payment-details").hide();
                                     $(".place-order").hide();
-                                    if ($(".paypay-logo-image").length === 0) {
-                                        $(".paypay-logo-placeholder").html(
-                                            '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
-                                        );
-                                    }
-
+                                    setTimeout(function () {
+                                        if ($(".paypay-logo-image").length === 0) {
+                                            $(".paypay-logo-placeholder").html(
+                                                '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
+                                            );
+                                            $(".paypay-logo-placeholder").append($(".paypay-supplement-text").first().clone(true));
+                                        }
+                                    }, 200);
                                     if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
                                         $(".paypay-button").remove();
                                         var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
