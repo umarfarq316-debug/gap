@@ -204,8 +204,8 @@
                         >
                         <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
                     </button>
-                    <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button d-none">
-                        <img src="${URLUtils.staticURL('/images/paypay_button_logo.svg')}"
+                    <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button paypay-new-logo d-none">
+                        <img src="${URLUtils.staticURL('/images/paypay-logo-new.png')}"
                             alt="Pay with PayPay" class="paypay-img" />
                     </a>
                 </div>
