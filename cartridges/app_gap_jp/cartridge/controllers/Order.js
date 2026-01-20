@@ -199,7 +199,7 @@ server.replace(
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
             var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.creationTimeStamp);
-            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
+            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA  && !orderModel.isPureBopis;
             showCancelButton = customer.profile ? showCancelButton : false;
             var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
             res.render("account/orderDetails", {
