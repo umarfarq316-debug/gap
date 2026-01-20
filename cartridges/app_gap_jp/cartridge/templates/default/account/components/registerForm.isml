@@ -17,10 +17,8 @@
                 </span>
             </div>
             <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
-                
-                
                 <div class="service-error"></div>
-                <div id="membership-form" class="create-account-container ">
+                <div id="membership-form" class="create-account-container">
                     <isinclude template="account/components/crmRegisterForm" />
                 </div>
             <iselse>
