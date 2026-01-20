@@ -187,9 +187,9 @@ base.getRenderedCouponsList = function () {
     model.isCRMCustomer = isCRMCustomer;
 
     if (isCRMEnabled && isCRMCustomer) {
-        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+        var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
 
-        var CouponListModel = new CRMCouponsList();
+        var CouponListModel = new MarigoldCouponsList();
         var sortedCoupons = CouponListModel.getSortedCouponList();
 
         model.CouponListModel = CouponListModel;

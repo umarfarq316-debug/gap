@@ -522,7 +522,6 @@ function sendConfirmationEmail(order) {
  * @param {dw.order.Order} order
  */
 function redeemAppliedCoupons(order) {
-    var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
     var processedCoupons = {};
 
     try {
@@ -530,14 +529,21 @@ function redeemAppliedCoupons(order) {
             var redemptionFailed = false;
             var failedCoupons = [];
             var appliedCoupons = JSONHelper.parse(order.custom.appliedCouponIDs);
-            var customer = order.getCustomer();
-            var externalProfiles = customer.getExternalProfiles().toArray();
-            var memberID = externalProfiles.length > 0 ? externalProfiles[0].externalID : null;
 
             for (var couponID of appliedCoupons) {
-                var redemptionStatus = CRMProfileHelper.redeemCoupon(memberID, couponID);
+                var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+                var ssoTokenResponse = marigold.refreshSSOToken(null);
+                if (ssoTokenResponse) {
+                    var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse, couponID);
+                    if ((couponRedemptionStatus) && couponRedemptionStatus.error && (couponRedemptionStatus.error.message.name)) {
+                        var newSSOToken = marigold.refreshSSOToken(couponRedemptionStatus.error.message.name);
+                        if (newSSOToken && newSSOToken.access_token) {
+                            couponRedemptionStatus = marigold.redeemCoupon(newSSOToken.access_token);
+                        }
+                    }
+                }
 
-                if (redemptionStatus.error) {
+                if (!ssoTokenResponse || couponRedemptionStatus.error) {
                     failedCoupons.push(couponID);
                     redemptionFailed = true;
                     processedCoupons[couponID] = "failed";
