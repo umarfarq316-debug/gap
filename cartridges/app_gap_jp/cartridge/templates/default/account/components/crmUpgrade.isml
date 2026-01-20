@@ -10,7 +10,6 @@
                 <div class="upgrade-benefits">
                     <iscontentasset aid="${brandHelper.getContentId('upgrade-benefits')}" />
                 </div>
-                 
                 <div id="membership-upgrade" class="create-account-container d-none">
                     <div class="row">
                         <div class="col">
@@ -39,9 +38,8 @@
                         </div>
                     </div>
                 </div>
-                
                 <div class="service-error"></div>
-                <div id="membership-form" class="create-account-container mt-4 ">
+                <div id="membership-form" class="create-account-container">
                     <isinclude template="account/components/crmProfileEditForm" />
                 </div>
             </div>
