@@ -789,12 +789,6 @@ header {
     padding-bottom: 16px !important;
 }
 
-.paypay-img {
-    @include media-breakpoint-down(sm) {
-        aspect-ratio: 311 / 52;
-        min-height: 52px;
-    }
-}
 .custom-control-label.credit-card-option {
     font-size: 14px !important;
 }
