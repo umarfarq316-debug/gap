@@ -24,8 +24,6 @@ var Logger = require("dw/system/Logger").getLogger("Jobs", "CouponRedemption");
 
 // Entry point of the job
 function execute(params) {
-    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-
     try {
         // calculates the date based on the max age selected in the job, this date is used to search for orders that are older than the max age
         // maxAge is in days, 24*60*60*1000 is the number of milliseconds in a day
@@ -41,18 +39,20 @@ function execute(params) {
         // 3. and flagged retryCouponRedemption as true
         // 4. Orders are sorted by creation date in ascending order
         var query = StringUtils.format("(status = {0} OR status = {1}) AND creationDate > {2} AND custom.retryCouponRedemption = {3}", Order.ORDER_STATUS_NEW, Order.ORDER_STATUS_OPEN, startDate, true);
-
+        var processCoupon = require("*/cartridge/scripts/helpers/redeemAppliedCoupons");
         OrderMgr.processOrders(function (order) {
             try {
                 if (!empty(maxOrders) && processedOrdersCount >= maxOrders) {
                     return false;
                 }
+                
+                var coupons = processCoupon.processAppliedCouponRedeem(order);
 
-                var coupons = COHelpers.redeemAppliedCoupons(order);
                 processedOrders[order.orderNo] = coupons;
 
                 processedOrdersCount ++;
             } catch (error) {
+                
                 Logger.error("failed to redeem coupon: {0}", error.toString());
 
                 return false;

@@ -515,3 +515,18 @@
 .info-icon:focus+.icon-hover-info {
     display: block;
 }
+
+.card.payment-form {
+    .icon-hover-info.active p a {
+        text-decoration: underline;
+        color: white;
+    }
+}
+.paypay-supplement-text {
+    border: none;
+
+    .icon-hover-info p a {
+        text-decoration: underline;
+        color: white;
+    }
+}
