@@ -43,22 +43,23 @@ function isBopisEligible(pli) {
  * If only end set → exclude when now <= end.
  */
 function isExcludedByWindow(pli) {
-    var p = pli.product && pli.product.custom ? pli.product.custom : null;
-    // var c = pli.custom || {};
+    var Site = require('dw/system/Site');
 
-    var start = p && p.bopisExclusionStartDate ? p.bopisExclusionStartDate : null;
-    var end   = p && p.bopisExclusionEndDate   ? p.bopisExclusionEndDate   : null;
+    var product = pli.product;
+    var master  = product && product.masterProduct;
+    var c = master && master.custom ? master.custom : null;
+    if (!c) return false;
 
-    var nowMs = Date.now();
-    var startMs = null, endMs = null;
+    var start = c.bopisExclusionStartDate || null;
+    var end   = c.bopisExclusionEndDate   || null;
 
-    try { if (start) startMs = (start instanceof Calendar) ? start.getTime().getTime() : start.getTime(); } catch (e) {}
-    try { if (end)   endMs   = (end   instanceof Calendar) ? end.getTime().getTime()   : end.getTime();   } catch (e) {}
+    if (!start || !end) return false;
 
-    if (startMs && endMs) return nowMs >= startMs && nowMs <= endMs;
-    if (startMs && !endMs) return nowMs >= startMs;
-    if (!startMs && endMs) return nowMs <= endMs;
-    return false;
+    var nowMs   = Site.getCurrent().getCalendar().getTime().getTime();
+    var startMs = start.getTime();
+    var endMs   = end.getTime();
+
+    return nowMs >= startMs && nowMs <= endMs;
 }
 
 function getRequestedQty(pli) {
@@ -125,8 +126,6 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
     allPLIs.forEach(function (pli) {
         var uuid = String(pli.UUID);
         var pliBrand = getBrandFromPLI(pli);
-
-        // brand gating for mix-bag, separately dealing for other brand PLIs
         // cross-brand gate
         if ((selectedBrand && pliBrand && pliBrand !== selectedBrand) || isExcludedByWindow(pli)) {
             gatedOut.push(uuid);
@@ -181,7 +180,7 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
             storeBrand: ""
         };
     }
-    var lineItems = {};
+
     var inStockCount = 0;
     var productLineItemsModel = new ProductLineItemsModel(basket.productLineItems, 'basket');
     var numItems = productLineItemsModel.totalQuantity;
