@@ -239,10 +239,10 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             if (rescode !== 400) {
                 error = false;
             }
-            if (isReserved) {
-                error = true;
-                errorCode = "AuthFailed"
-            }
+            // if (isReserved) {
+            //     error = true;
+            //     errorCode = "AuthFailed"
+            // }
             if (!isApplePayOrder) {
                 var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
                 cancelAuthStatusHelper.cancelAuthorization(order);
