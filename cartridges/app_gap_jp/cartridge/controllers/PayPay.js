@@ -98,6 +98,15 @@ server.get("Initiate", function (req, res, next) {
  */
 server.get("Callback", function (req, res, next) {
     try {
+        var orderNo = req.querystring.orderNo;
+        var redirectResult = req.querystring.redirectResult;
+
+        if (!orderNo || !redirectResult) {
+            Logger.error("PayPay Callback: Missing query param from PayPay");
+            res.redirect(URLUtils.https("Cart-Show"));
+            return next();
+        }
+
         var currentBasket = BasketMgr.getCurrentBasket();
 
         if (!currentBasket) {
@@ -106,10 +115,8 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
-        var orderNo = req.querystring.orderNo;
-
-        if (!orderNo) {
-            Logger.error("PayPay Callback: No order number found");
+        if (currentBasket.custom.payPayOrderNumber !== orderNo) {
+            Logger.error("PayPay Callback: Invalid order number for the current basket");
             res.redirect(URLUtils.https("Cart-Show"));
             return next();
         }
@@ -122,72 +129,78 @@ server.get("Callback", function (req, res, next) {
             res.json({
                 error: true,
                 errorType: "technical",
-                errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+                errorMessage: isGAPBrand
+                    ? Resource.msg("error.technical", "checkout", null)
+                    : Resource.msg("error.technical.br", "checkout", null),
             });
             return next();
         }
 
-        if (currentBasket.custom.payPayOrderNumber === orderNo) {
-            var redirectResult = req.querystring.redirectResult;
-            if (!redirectResult) {
-                Logger.error("PayPay Callback: Missing redirectResult query param for order {0}", order.orderNo);
-                res.redirect(URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true"));
-                return next();
-            }
+        var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, null, redirectResult);
 
-            var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, null, redirectResult);
-
-            if (paypayAuthFraudResponseResult.error) {
-                Transaction.wrap(function () {
-                    OrderMgr.failOrder(order, true);
-                });
-                res.redirect(URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true"));
-                return next();
-            }
-
-            var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
-            if (fraudDetectionStatus.status === "fail") {
-                Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-
-                // fraud detection failed
-                req.session.privacyCache.set("fraudDetectionStatus", true);
-
-                res.json({
-                    error: true,
-                    cartError: true,
-                    redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-                    errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
-                });
-
-                return next();
-            }
-
-            if (!empty(paypayAuthFraudResponseResult) && ("paypayAuthFraudResponse" in paypayAuthFraudResponseResult && "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response) && paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS") {
-                var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
-                if (placeOrderResult.error) {
-                    res.json({
-                        error: true,
-                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
-                    });
-                    return next();
-                }
-
-                if (preferences.getValue("orderConfirmationNotificationsEnabled")
-                    && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
-                    COHelpers.sendConfirmationEmail(order);
-                }
-
-                // CRM coupon redemption
-                if (preferences.getBrandValueFromJson("isCRMEnabled")) {
-                    COHelpers.redeemAppliedCoupons(order);
-                }
-
-                res.redirect(URLUtils.url("Order-PayPayConfirm", "orderID", order.orderNo, "orderToken", order.orderToken));
-            }
-        } else {
+        if (paypayAuthFraudResponseResult.error) {
             Transaction.wrap(function () {
                 OrderMgr.failOrder(order, true);
             });
+            res.redirect(URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true"));
+            return next();
+        }
+
+        var fraudDetectionStatus = hooksHelper(
+            "app.fraud.detection",
+            "fraudDetection",
+            order,
+            require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection,
+        );
+        if (fraudDetectionStatus.status === "fail") {
+            Transaction.wrap(function () {
+                OrderMgr.failOrder(order, true);
+            });
+
+            // fraud detection failed
+            req.session.privacyCache.set("fraudDetectionStatus", true);
+
+            res.json({
+                error: true,
+                cartError: true,
+                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null),
+            });
+
+            return next();
+        }
+
+        if (
+            !empty(paypayAuthFraudResponseResult) &&
+            "paypayAuthFraudResponse" in paypayAuthFraudResponseResult &&
+            "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response &&
+            paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS"
+        ) {
+            var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+            if (placeOrderResult.error) {
+                res.json({
+                    error: true,
+                    errorMessage: isGAPBrand
+                        ? Resource.msg("error.technical", "checkout", null)
+                        : Resource.msg("error.technical.br", "checkout", null),
+                });
+                return next();
+            }
+
+            if (
+                preferences.getValue("orderConfirmationNotificationsEnabled") &&
+                order.getCustomerEmail() &&
+                order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED
+            ) {
+                COHelpers.sendConfirmationEmail(order);
+            }
+
+            // CRM coupon redemption
+            if (preferences.getBrandValueFromJson("isCRMEnabled")) {
+                COHelpers.redeemAppliedCoupons(order);
+            }
+
+            res.redirect(URLUtils.url("Order-PayPayConfirm", "orderID", order.orderNo, "orderToken", order.orderToken));
         }
     } catch (e) {
         Logger.error("PayPay Callback Exception: {0}", e.message);
@@ -198,3 +211,4 @@ server.get("Callback", function (req, res, next) {
 });
 
 module.exports = server.exports();
+
