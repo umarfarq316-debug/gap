@@ -431,15 +431,42 @@
                     }
                 }
             }
+            .swatches-slider .slick-arrow {
+                width: 17px;
+                height: 14px;
+                &.slick-prev {
+                left: -8px;
+                }
+            }
+            .plp-swatches-slider .swatches-slider:has(.slick-prev.slick-arrow.slick-disabled) .slick-list.draggable {
+                margin-left: -3px;
+            }
+            .plp-swatches-slider .swatches-slider:has(.slick-next.slick-arrow.slick-disabled) .slick-list.draggable {
+                margin-left: 3px;
+            }
             .plp-swatches-slider .swatches-slider .swatch-item {
-                width: auto;
+                width: 3rem;
+                height: 3rem !important;
             }
             .plp-swatches-slider .swatches-slider.arrows-visible {
                 padding: rem-calc(0);
-                padding-right: rem-calc(18);
+                padding-right: rem-calc(4);
                 &:has(button.slick-next.slick-disabled) {
-                    padding-left: rem-calc(18);
+                    padding-left: rem-calc(4);
                     padding-right: rem-calc(0);
+                }
+                .slick-list.draggable {
+                    height: 30px;
+                    // width: 173px;
+                }
+            }
+            .plp-swatches-slider .slick-next.slick-arrow {
+                right: -8px;
+            }
+            @media (max-width: 991.98px) {
+                .plp-swatches-slider .slick-arrow.slick-prev,
+                .plp-swatches-slider .slick-arrow.slick-next {
+                    top: 5px;
                 }
             }
             .swatches {
@@ -448,11 +475,21 @@
                 }
                 a {
                     border-radius: 0;
-                    padding: rem-calc(3);
+                    padding: rem-calc(4);
+                    margin-right: 0;
+                    width: 3rem !important;
+                    height: 3rem !important;
+                }
+                .swatch-item a span {
+                    display: block;
+                    width: 2rem !important;
+                    height: 2rem !important;
                 }
                 .swatch-circle {
                     border-radius: 0;
                     box-shadow: 0 0 0 1px #929292;
+                    width: auto;
+                    height: auto;
                 }
             }
             .tile-body-footer {

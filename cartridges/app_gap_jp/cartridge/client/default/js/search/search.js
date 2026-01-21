@@ -794,30 +794,36 @@ function swatchesSlider() {
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
     var swatchesLimit = 0;
+    var maxSwatchesInATile = 5;
+    var initializeSlick = true;
+    var swatchWidth, space, totalSwatches, obj;
+    var isBR = $('.page').find('header').hasClass('br');
     if(IsMobile){
         swatchesLimit = 4;
     } else {
         swatchesLimit = 5;
     }
     $(".swatches-slider").each(function(){
-        if ($(this).parent().hasClass("enable-swatch-true")) {
+        if(isBR){
+            IsMobile = windowWidth < breakpointUtil.breakpoints.sm;
+            swatchWidth = 30;
+            space = 3;
+            totalSwatches = $(this).find('.swatch-item').length;
+            maxSwatchesInATile = IsMobile ? 5 : Math.floor($(this).width() / (swatchWidth + space));
+            initializeSlick = totalSwatches > maxSwatchesInATile;
+        }
+
+        if (initializeSlick && $(this).parent().hasClass("enable-swatch-true")) {
             if ($(this).children().length > swatchesLimit) {
-                $(this).slick({
+                obj = {
                   dots: false,
                   infinite: false,
                   speed: 300,
-                  slidesToShow: 13,
-                  slidesToScroll: 13,
-                  responsive: [
-                      {
-                          breakpoint: 1024,
-                          settings: {
-                              slidesToShow: 8,
-                              slidesToScroll: 8,
-                              infinite: false,
-                              dots: false,
-                          },
-                      },
+                  slidesToShow: maxSwatchesInATile,
+                  slidesToScroll: maxSwatchesInATile
+                }
+                if(!isBR){
+                    obj.responsive = [
                       {
                           breakpoint: 768,
                           settings: {
@@ -827,12 +833,12 @@ function swatchesSlider() {
                               dots: false,
                           },
                       },
-                  ],
-                });
-              }
+                  ]
+                }
+                $(this).slick(obj);
+            }
         }
-      });
-
+    });
 }
 
 function applyCustomSelectSort() {
