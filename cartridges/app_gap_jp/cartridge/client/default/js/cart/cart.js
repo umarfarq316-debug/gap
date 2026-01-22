@@ -1406,7 +1406,7 @@ module.exports = function () {
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
-        var selectedProductCard = $(this).closest('.product-info');
+        var selectedProductCard = $('.product-info.uuid-' + uuid);
         var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
         var storeId = $('#selected-store-name').data('storeid');
 
