@@ -907,6 +907,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         right: 1.2rem;
     }
     .applied-filters-container .selected-refinement {
+        font-size: 1.2rem;
         padding-right: 8px;
     }
     .applied-filters {
@@ -914,6 +915,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .clear-filters {
         margin-right: 8px;
+        border-bottom: 1px solid $black;
     }
     .product-list-section .product-tile .tile-body .pdp-link {
         @include media-breakpoint-down(sm) {
@@ -1138,6 +1140,8 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
 // Sticky Search BR Icon Starts
 .search-applied-container.sticky {
+    background-color: $white;
+    padding: 8px 0;
     justify-content: right;
     overflow: hidden;
     @include media-breakpoint-up(md) { 
@@ -1146,6 +1150,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 
     .search-icon-filters {
         cursor: pointer;
+        border: 1px solid $gray-200-custom;
         @include media-breakpoint-up(md) {
             order: 3;
             display: block;

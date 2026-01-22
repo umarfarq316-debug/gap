@@ -28,7 +28,7 @@
             </isif>
             <div class="secondary-bar reset-container pb-0 ${resetLinkCalss}">
                 <button class="reset border-0 bg-transparent px-0" data-reset="${URLUtils.url("Search-ShowResetLink")}" data-href="${pdict.productSearch.resetLink}">
-                    <span class="text-decoration-underline text-uppercase text-color-cyan">
+                    <span class="fw-light text-uppercase text-color-cyan">
                         <isprint value="${Resource.msg('link.clear.filters', 'search', null)}" encoding="off" />
                     </span>
                 </button>

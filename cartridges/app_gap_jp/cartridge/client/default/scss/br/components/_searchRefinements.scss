@@ -67,12 +67,11 @@
                 }
             }
             .header-br-search {
-                padding: 8px 10px 5px 22px;
+                padding: 8px 10px 0 22px;
                 background: transparent;
                 border: 0;
-                color: white;
-                border-bottom: 1px solid #fff;
-                margin-bottom: 6px;
+                color: $black;
+                border-bottom: 1px solid $black;
                 margin-right: 10px;
                 border-radius: 0;
                 margin-left: 15px;
@@ -430,10 +429,10 @@
 }
 
 .filter-button .filter-results {
-    background-color: transparent;
+    background-color: $white;
     border-radius: 0;
     position: relative;
-    border: 1px solid #E5E4E4;
+    border: 1px solid $gray-200-custom;
     color: black;
     font-family: 'Lynstone-regular';
     display: flex;
@@ -492,7 +491,6 @@
     
     .applied-filter-chips {
         @include media-breakpoint-down(lg) {
-            margin: 0;
             padding: 0;
             order: 1;
         }
@@ -500,12 +498,10 @@
 
     &.sticky {
         .search-filter-section {
-            background-color: rgba(0, 0, 0, 0.6);
-            color: white;
+            background-color: $white;
         }
 
         .filter-button .filter-results {
-            color: white;
 
             &::after {
                 border-color: white;
@@ -514,13 +510,6 @@
 
         .sort-by {
             width: fit-content;
-            .sort-by-arrows {
-                border-color: white;
-            }
-
-            .svg-icon svg path {
-                stroke: white;
-            }
 
             > .custom-select {
                 color: #FFFFFF !important;
@@ -532,20 +521,16 @@
             }
         }
 
-        .applied-filters-container .selected-refinement,
         .refinement-bar .selected-refinement {
             background-color: rgba(0, 0, 0, 0.6);
             color: white;
         }
 
-        .close .svg-icon path {
-            stroke: #FFFFFF;
-        }
     }
     .sort-by {
         width: fit-content;
         padding-right: 0;
-        border: 1px solid #E5E4E4;
+        border: 1px solid $gray-200-custom;
     }
     &.moveUp {
         @include media-breakpoint-down(md) {
@@ -570,7 +555,7 @@
 .applied-filters-container .selected-refinement,
 .refinement-bar .selected-refinement {
     border: none;
-    background-color: #E9E8E3;
+    background-color: $gray-200-custom;
     color: #000;
     font-family: 'Lynstone-regular';
     padding: 2px 5px 2px 12px;
@@ -722,12 +707,17 @@
             flex-direction: row;
             gap: 1.2rem;
         }
-        @include media-breakpoint-up(md) {
+
+        @include media-breakpoint-up(lg) {
             .applied-filter-chips .applied-filters {
                     flex-direction: row-reverse;
                 }
         }
 
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            justify-content: flex-start;
+            align-items: center;
+        }
     }
 }
 
