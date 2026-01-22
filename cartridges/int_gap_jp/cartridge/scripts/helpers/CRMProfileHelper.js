@@ -89,12 +89,10 @@ function createCRMProfileData(form, edit) {
                 familyLivingTogethers.push(lw.trim());
             }
         });
-
-        formObject.customer.brandpreference.split(",").forEach(function (brand) {
-            if (!empty(brand.trim())) {
-                receiveRewardBrands.push(brand.trim());
-            }
-        });
+        receiveRewardBrands = [
+            "GAP",
+            "BANANA REPUBLIC"
+        ];
         formObject.customer.gender = mapGenderForCRMAPI(formObject.customer.gender);
 
         var payload = {
@@ -305,7 +303,7 @@ function isValidForm(form, upgradeOnly) {
 
     if (isCRMEnabled && (!currentCustomer.authenticated || upgradeOnly
         || (currentCustomer.authenticated && currentCustomer.profile.custom.isCRMCustomer))) {
-        var mandatoryFields = ["birthday", "gender", "brandpreference"];
+        var mandatoryFields = ["birthday", "gender"];
 
         for (var i = 0; i < mandatoryFields.length; i++) {
             var field = mandatoryFields[i];

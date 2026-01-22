@@ -107,15 +107,13 @@ function updateProfile(form, access_token) {
         var path = ApiConstants.MARIGOLD_UPDATE_PROFILE_ENDPOINT;
         if (form.formType === "formGroup") {
             var formObject = form.toObject();
-            brandsArray = formObject.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
-            receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
+            receiveRewardBrands = "Both";
             requestBody = {
                 birthdate: formObject.customer.birthday,
                 receive_reward_brands: receiveRewardBrands
             }; 
         } else {
-            brandsArray = form.customer.brandpreference.split(",").filter(brand => brand.trim() !== "");
-            receiveRewardBrands = brandsArray.length === 2 ? "Both" : brandsArray.includes("GAP") ? "Gap" : "Banana Republic";
+            receiveRewardBrands = "Both";
             requestBody = {
                 receive_reward_brands: receiveRewardBrands
             };
