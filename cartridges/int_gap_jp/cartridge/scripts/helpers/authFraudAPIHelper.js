@@ -185,7 +185,7 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj) {
+    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, isSavedPayment) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
@@ -218,6 +218,7 @@ module.exports = {
                 payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
                 payment.identifier = paymentInstrument.getCreditCardToken();
                 payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+                payment.storage_scope= isSavedPayment ? PaymentApiConst.SAVEDPAYMENT_STORED : PaymentApiConst.SAVEDPAYMENT_NOT_STORED;
             }
             payments.credit_cards = [payment];
         }
