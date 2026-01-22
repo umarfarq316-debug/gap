@@ -137,26 +137,51 @@ var address = require("../components/address");
                 form.submit();
             }
 
-            $(document).on('change', 'input[name="payment-method"]', function () {
-                if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
-                    // Show credit card section
+            function resetCreditCardForm() {
+                const $form = $('.credit-card-form'); 
+                $form.find('.is-invalid, .is-error')
+                    .removeClass('is-invalid is-error'); 
+                $form.find('.invalid-feedback').addClass('d-none'); 
+                $form.find('.expiry-date-error').hide(); 
+                $form.find('input[type="text"], input[type="number"]').val('');
+                $form.find('select').prop('selectedIndex', 0); 
+                $form.find('[aria-invalid]')
+                    .removeAttr('aria-invalid');
+                $('#cardType').val('');
+                const $savedCvv = $('.saved-payment-security-code');
+                if ($savedCvv.length) {
+                    $savedCvv.removeClass('is-invalid is-valid error')
+                        .removeAttr('aria-invalid')
+                        .removeAttr('aria-describedby');
+                }
+            }
+
+
+            $(document).on('change', 'input[name="payment-method"]', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if ($(this).hasClass('credit-card-section-input') && this.checked) {
                     $('.credit-card-selection-new').removeClass('d-none');
-                    $('.paypay-supplement-text').addClass('d-none');    
+                    $('.paypay-supplement-text').addClass('d-none');
                     $(".paypay-option-wrap").removeClass("active");
                     $(".credit-card-new-wrap").addClass("active");
-                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment'); 
-                    $(".form-control").removeClass("is-invalid");
-                    $(".form-control").removeClass("is-error");
-                    $(".expiry-date-error, .credit-card-form .invalid-feedback").hide();
+                    $('.stored-payments .saved-payment-instrument')
+                        .removeClass('selected-payment')
+                        .first()
+                        .addClass('selected-payment');
+                    resetCreditCardForm();
                 } else {
-                    // Hide credit card section
                     $('.credit-card-selection-new').addClass('d-none');
                     $('.paypay-supplement-text').removeClass('d-none');
-                    $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
+                    $('.stored-payments .saved-payment-instrument')
+                        .removeClass('selected-payment');
                     $(".credit-card-new-wrap").removeClass("active");
-                    $(".paypay-option-wrap").addClass("active");
+                    $(".paypay-option-wrap").addClass("active");    
                 }
             });
+
+             
+
 
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
                 e.preventDefault();
