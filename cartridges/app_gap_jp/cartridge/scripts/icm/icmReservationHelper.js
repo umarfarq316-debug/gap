@@ -101,13 +101,13 @@ function buildFromOrder(order) {
 /**
  * Apply reservation IDs/TTL back to ORDER PLIs using reference_id (PLI.UUID).
  */
-function applyToOrder(order, icmResponse) {
+function applyToOrder(currentBasket, icmResponse) {
     var byRef = {};
     (icmResponse && icmResponse.reservations || []).forEach(function (row) {
         if (row && row.reference_id) byRef[String(row.reference_id)] = row.data || {};
     });
 
-    order.getAllProductLineItems().toArray().forEach(function (pli) {
+    currentBasket.getAllProductLineItems().toArray().forEach(function (pli) {
         if (String(pli.custom && pli.custom.fulfillmentType || "") !== "pickup") return;
         var data = byRef[String(pli.UUID)];
         if (!data) return;
