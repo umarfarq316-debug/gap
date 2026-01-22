@@ -810,6 +810,9 @@ var address = require("../components/address");
                                     $(document).trigger("utag:checkoutError", { errorMessage: data.errorMessage });
                                     if (data.invalidAddressMessage) {
                                         $(".invalid-address-err-message").show();
+                                    } else if(data.icmError == "icmError") {
+                                        $(".error-message.payment-error").show();
+                                        $(".payment-error .payment-error-message-text").html(data.icmErrorMessage);
                                     }
                                     // go to appropriate stage and display error message
                                     defer.reject(data);
@@ -1186,6 +1189,9 @@ var address = require("../components/address");
                             } else if (data.errorType == "ooserror") {
                                 $(".error-message.payment-error").show();
                                 $(".payment-error .payment-error-message-text").html(data.OOSerrorMessage);
+                            } else if (data.icmError == "icmError") {
+                                $(".error-message.payment-error").show();
+                                $(".payment-error .payment-error-message-text").html(data.icmErrorMessage);
                             } else {
                                 $(".error-message.payment-error").show();
                                 $(".payment-error .payment-error-message-text-s3").html(data.errorMessage);

@@ -192,6 +192,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="icmReserved">
+                <display-name xml:lang="x-default">icmReserved</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="appliedCouponIDs">
                 <display-name xml:lang="x-default">Applied Coupons ID</display-name>
                 <type>text</type>
@@ -210,6 +216,7 @@
                 <display-name xml:lang="x-default">BOPIS</display-name>
                 <attribute attribute-id="bopisSelectedStoreId"/>
                 <attribute attribute-id="bopisSelectedBrand"/>
+                <attribute attribute-id="icmReserved"/>
             </attribute-group>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>

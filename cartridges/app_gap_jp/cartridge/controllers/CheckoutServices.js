@@ -522,6 +522,10 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
+    
+    // === ICM Reservation BEFORE payment authorization ===
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
     var currentBasket = BasketMgr.getCurrentBasket();
     // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
     cartHelper.syncShipmentsForBopis(currentBasket);
@@ -649,6 +653,62 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         return next();
     }
 
+    var isApplePay = currentBasket.getPaymentInstruments("DW_APPLE_PAY").length > 0;
+    // var alreadyReserved = order.custom && order.custom.icmReserved === true;
+
+    // if (!isApplePay && !alreadyReserved) {
+   if (!isApplePay) {
+        var icmReq = ICMReservationHelper.buildFromOrder(currentBasket); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+
+            if (!icmRes.ok) {
+                if (icmRes.response.status ==='SERVICE_UNAVAILABLE') {
+                    res.json({
+                        error: true,
+                        stage: "placeOrder",
+                        step: "placeOrder",
+                        icmError: "icmError",
+                        icmErrorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
+                } else {
+                    //need to discuss scenarios here
+                    // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                    res.json({
+                        error: true,
+                        stage: "payment",
+                        step: "placeOrder",
+                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
+                }
+                return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0 || icmRes.response.reservations[i].data.quantity < icmReq.body.reservations[i].data.quantity) {
+                        res.json({
+                            error: true,
+                            stage: "placeOrder",
+                            step: "placeOrder",
+                            icmError: "icmError",
+                            icmErrorMessage: Resource.msgf("error.icm.meassage", "checkout", null),
+                            icm: { reservedAll: false, raw: icmRes.response || {} }
+                        });
+                        return next();
+                    }
+                }
+            }
+            // we will look reserve part later in terms of containing
+
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(currentBasket, icmRes.response);
+                currentBasket.custom.icmReserved = true;
+            });
+        }
+    }
+
     // Creates a new order.
     var order = COHelpers.createOrder(currentBasket);
     if (!order) {
@@ -674,54 +734,6 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
     var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
     browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
-
-    // === ICM Reservation BEFORE payment authorization ===
-    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
-    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
-
-    var isApplePay = order.getPaymentInstruments("DW_APPLE_PAY").length > 0;
-    // var alreadyReserved = order.custom && order.custom.icmReserved === true;
-
-    // if (!isApplePay && !alreadyReserved) {
-    if (!isApplePay) {
-        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
-
-        if (icmReq.hasPickup) {
-            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
-
-            if (!icmRes.ok) {
-                //need to discuss scenarios here
-                // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                res.json({
-                    error: true,
-                    stage: "payment",
-                    step: "placeOrder",
-                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
-                    icm: { reservedAll: false, raw: icmRes.response || {} }
-                });
-                return next();
-            } else if (icmRes.response.reservations.length > 0) {
-                for (var i = 0; i < icmRes.response.reservations.length; i++) {
-                    if (icmRes.response.reservations[i].data.quantity === 0) {
-                        res.json({
-                            error: true,
-                            stage: "payment",
-                            step: "placeOrder",
-                            errorMessage: Resource.msg("error.technical.payment", "checkout", null),
-                            icm: { reservedAll: false, raw: icmRes.response || {} }
-                        });
-                        return next();
-                    }
-                }
-            }
-            // we will look reserve part later in terms of containing
-
-            Transaction.wrap(function () {
-                ICMReservationHelper.applyToOrder(order, icmRes.response);
-                order.custom.icmReserved = true;
-            });
-        }
-    }
 
     // Handles payment authorization
     var handlePaymentResult;
