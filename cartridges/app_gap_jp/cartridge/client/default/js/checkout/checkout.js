@@ -562,7 +562,6 @@ var address = require("../components/address");
                                         customer: data.customer,
                                         currentStage: "payment"
                                     });
-                                    //$(".paypay-logo-image").attr("src", data.renderedPaypayInstrument);
                                     
                                 } else {
                                     console.error("PayPay SubmitPayment error:", data);
@@ -1189,6 +1188,10 @@ var address = require("../components/address");
                 if (stage === "payment") { 
                     $(".next-step-button-payment.next-step-second").addClass('with-step3');
                     $(".paypay-button").addClass('d-none');
+                    if ($(".paypay-option-wrap").hasClass("active")) {
+                        $(".js-address-validate").addClass("d-none");
+                        $(".next-step-button-payment").removeClass("d-none");
+                    }
                 } else {
                     $(".next-step-button-payment.next-step-second").removeClass('with-step3');
                 }
