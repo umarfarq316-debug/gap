@@ -23,6 +23,11 @@
 }
 
 .department-filter {
+    padding: rem-calc(0 8 16 0);
+    height: 0;
+    &:only-child {
+        padding: rem-calc(16 8 32 0);
+    }
     .filter-label,
     .radio-disabled {
         font-family: $font-primary;

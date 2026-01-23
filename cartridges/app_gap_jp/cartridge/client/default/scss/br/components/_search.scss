@@ -236,7 +236,11 @@
             .color-name {
                 color: $onyx;
             }
+            margin: rem-calc(0 0 16 0);
         }
+    }
+    .collapsible-sm .values {
+        padding: 0;
     }
 }
 
