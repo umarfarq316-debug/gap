@@ -290,6 +290,7 @@ OrderManager.prototype = {
             var proratedLineCharges = this.getProratedLineCharges(pli);
             var proratedTaxLines = [];
             var quantity = proratedLineCharges.length > 0 ? proratedLineCharges.length : pli.quantityValue;
+            var hasReservation = pli.custom && "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId);
             for (var i = 0; i < quantity; i++) {
                 var productLine = {};
                 if ("proratedTaxLines" in pli.custom && !empty(pli.custom.proratedTaxLines)) {
@@ -336,7 +337,7 @@ OrderManager.prototype = {
                     }],
                     discounts: proratedLineCharge.lineCharges
                 };
-                productLine.reservation_id = "bopisReservationId" in pli.custom && !empty(pli.custom.bopisReservationId) ? String(pli.custom.bopisReservationId) : null;
+                productLine.reservation_id = (hasReservation && i === 0) ? String(pli.custom.bopisReservationId) : null;
                 productLines.push(productLine);
                 line_number++;
             }
