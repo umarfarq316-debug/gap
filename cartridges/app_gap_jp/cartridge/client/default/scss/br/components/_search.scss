@@ -1183,7 +1183,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .search-applied-container.sticky {
     background-color: $white;
     padding: 8px 0;
-    justify-content: right;
+    // justify-content: right;
     overflow: hidden;
     @include media-breakpoint-up(md) { 
         overflow: unset;
