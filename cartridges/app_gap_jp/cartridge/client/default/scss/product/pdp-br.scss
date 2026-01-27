@@ -1484,3 +1484,9 @@ li.swatches__color.has-selected {
         border-radius: 0;
     }
 }
+
+.attributeslengthJS .attribute-selector-button:hover {
+    border: 2px solid black !important;
+    //min-width: 72px;
+    background: #F2F2F2;
+}
