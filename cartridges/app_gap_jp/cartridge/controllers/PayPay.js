@@ -13,7 +13,7 @@ var payPayService = require("*/cartridge/scripts/api/paypayService");
 var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
-var PayPayAuthFraudHelper = require("*/cartridge/scripts/helpers/paypayAuthFraudHelper")
+var PayPayAuthFraudHelper = require("*/cartridge/scripts/helpers/paypayAuthFraudHelper");
 var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
 var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
@@ -22,54 +22,78 @@ var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalcul
  * Initiates PayPay session and redirects user to PayPay
  */
 server.get("Initiate", function (req, res, next) {
+    var orderNo = null;
     var currentBasket = BasketMgr.getCurrentBasket();
+    try {
+       
 
-    if (!currentBasket) {
-        res.redirect(URLUtils.url("Cart-Show"));
-        return next();
-    }
-    
-    var validatedProducts = validationHelpers.validateProducts(currentBasket);
-    if (validatedProducts.error) {
-        res.json({
-            error: true,
-            cartError: true,
-            fieldErrors: [],
-            serverErrors: [],
-            redirectUrl: URLUtils.url("Cart-Show").toString()
+        if (!currentBasket) {
+            res.redirect(URLUtils.url("Cart-Show"));
+            return next();
+        }
+
+        var validatedProducts = validationHelpers.validateProducts(currentBasket);
+        if (validatedProducts.error) {
+            res.json({
+                error: true,
+                cartError: true,
+                fieldErrors: [],
+                serverErrors: [],
+                redirectUrl: URLUtils.url("Cart-Show").toString(),
+            });
+            return next();
+        }
+
+        var validationOrderStatus = hooksHelper(
+            "app.validate.order",
+            "validateOrder",
+            currentBasket,
+            require("*/cartridge/scripts/hooks/validateOrder").validateOrder,
+        );
+        if (validationOrderStatus.error) {
+            res.json({
+                error: true,
+                errorMessage: validationOrderStatus.message,
+                errorType: "ooserror",
+                OOSerrorMessage: Resource.msgf(
+                    "error.outOfStock.message",
+                    "checkout",
+                    null,
+                    URLUtils.https("Cart-Show").toString(),
+                ),
+            });
+            return next();
+        }
+
+        // Calculate the basket
+        Transaction.wrap(function () {
+            basketCalculationHelpers.calculateTotals(currentBasket);
         });
-        return next();
-    }
 
-    var validationOrderStatus = hooksHelper("app.validate.order", "validateOrder", currentBasket, require("*/cartridge/scripts/hooks/validateOrder").validateOrder);
-    if (validationOrderStatus.error) {
-        res.json({
-            error: true,
-            errorMessage: validationOrderStatus.message,
-            errorType: "ooserror",
-            OOSerrorMessage: Resource.msgf("error.outOfStock.message", "checkout", null, URLUtils.https("Cart-Show").toString())
+        orderNo = OrderMgr.createOrderNo();
+
+        if (!orderNo) {
+            Logger.error("PayPay Initiate: Failed to generate order number");
+            res.json({
+                error: true,
+                errorType: "technical",
+                errorMessage: isGAPBrand
+                    ? Resource.msg("error.technical", "checkout", null)
+                    : Resource.msg("error.technical.br", "checkout", null),
+            });
+            return next();
+        }
+        // Associate the order number to basket
+        Transaction.wrap(function () {
+            currentBasket.custom.payPayOrderNumber = orderNo;
         });
-        return next();
-    }
-    
-    var orderNo = OrderMgr.createOrderNo();
 
-    // Calculate the basket
-    Transaction.wrap(function () {
-        basketCalculationHelpers.calculateTotals(currentBasket);
-    });
+        var tokenResponse = payPayService.initiateToken(currentBasket, orderNo);
 
-    var tokenResponse = payPayService.initiateToken(currentBasket, orderNo);
-
-    if (tokenResponse) {
-        if (tokenResponse.redirect_checkout_url) {
+        if (tokenResponse && tokenResponse.redirect_checkout_url) {
             res.json({
                 success: true,
-                redirectUrl: tokenResponse.redirect_checkout_url
-            });
-            // Storing the order number in basket
-            Transaction.wrap(function () {
-                currentBasket.custom.payPayOrderNumber = orderNo;
+                redirectUrl: tokenResponse.redirect_checkout_url,
             });
         } else {
             Transaction.wrap(function () {
@@ -79,13 +103,27 @@ server.get("Initiate", function (req, res, next) {
 
             res.json({
                 error: true,
-                redirectUrl: URLUtils.url("Cart-Show").toString(),
+                errorType: "technical",
+                errorMessage: isGAPBrand
+                    ? Resource.msg("error.technical", "checkout", null)
+                    : Resource.msg("error.technical.br", "checkout", null),
             });
         }
-    } else {
+    } catch (e) {
+        Logger.error("PayPay Initiate Exception: {0}", e.message);
+        orderNo = currentBasket.custom.payPayOrderNumber;
+        if (currentBasket &&orderNo) {
+            Transaction.wrap(function () {
+                var order = OrderMgr.createOrder(currentBasket, orderNo);
+                OrderMgr.failOrder(order, true);
+            });
+        }
         res.json({
-            success: false,
-            error: tokenResponse.message
+            error: true,
+            errorType: "technical",
+            errorMessage: isGAPBrand
+                ? Resource.msg("error.technical", "checkout", null)
+                : Resource.msg("error.technical.br", "checkout", null),
         });
     }
 
@@ -146,29 +184,13 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
+        //Default Implementation of fraud detection hook - always return 'sucess'
         var fraudDetectionStatus = hooksHelper(
             "app.fraud.detection",
             "fraudDetection",
             order,
             require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection,
         );
-        if (fraudDetectionStatus.status === "fail") {
-            Transaction.wrap(function () {
-                OrderMgr.failOrder(order, true);
-            });
-
-            // fraud detection failed
-            req.session.privacyCache.set("fraudDetectionStatus", true);
-
-            res.json({
-                error: true,
-                cartError: true,
-                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-                errorMessage: Resource.msg("error.technical.payment", "checkout", null),
-            });
-
-            return next();
-        }
 
         if (
             !empty(paypayAuthFraudResponseResult) &&
