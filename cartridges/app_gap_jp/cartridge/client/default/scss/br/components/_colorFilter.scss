@@ -1,3 +1,7 @@
+.color-attribute{
+    width: revert;
+}
+
 .refinement-bar {
     .refinements {
         ul {
@@ -5,10 +9,23 @@
                 display: flex;
                 flex-wrap: wrap;
             }
-            &.values:has(li.color-attribute.d-inline-block) > li {
-                margin-right: 14px;
-                margin-bottom: 24px;
+            &.values:has(li.color-attribute) {
+                display: flex;
+                flex-wrap: wrap;
+                column-gap: 37px;
+                row-gap: 24px;
+                padding-bottom: 16px;
+            }
+            li section.range-slider {
+                margin-left: 16px;
+                margin-right: 16px;
             }
         }
+    }
+}
+
+@media (max-width: 768.98px) {
+    .color-filter-buttton {
+        padding-left: 4px !important;
     }
 }

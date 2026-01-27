@@ -363,7 +363,7 @@
 
 .container .refinement-bar {
     @include media-breakpoint-up(lg) {
-        max-width: 325px;
+        max-width: 375px;
     }
 
     .apply-filter {
@@ -371,7 +371,7 @@
         background-color: $white;
 
         @include media-breakpoint-up(lg) {
-            max-width: 325px;
+            max-width: 375px;
         }
     }
 }
@@ -602,6 +602,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    width: 56px;
 }
 
 .color-attribute {
@@ -798,11 +799,12 @@
     border: 1px solid #ddd;
     margin-top: 6px;
     min-width: max-content;
-    left: -22px;
+    left: -41px;
 }
 
 #sortByBtn.is-open ul {
     display: block;
+    width: 141px;
 }
 
 #sortByBtn li a {
