@@ -293,14 +293,6 @@
         }
     }
 
-    // .applied-filter-chips {
-    //     margin: 0 -16px;
-
-    //     .applied-filters {
-    //         padding: 5px 16px;
-    //     }
-    // }
-
     .header-bar {
         padding: 16px;
     
@@ -573,7 +565,6 @@
 .applied-filters {
     gap: 0.8rem;
     overflow: auto;
-    // padding: 5px 0;
 
     &::-webkit-scrollbar {
         height: 0.5rem;
@@ -647,11 +638,7 @@
 }
 
 .size-category .size-refinement-category-name {
-    // color: $black !important;
     display: block;
-    // padding: 4px 12px;
-    // background: #E9E8E3;
-    // margin-bottom: 12px;
 }
 
 .refinements .collapsible-sm label {

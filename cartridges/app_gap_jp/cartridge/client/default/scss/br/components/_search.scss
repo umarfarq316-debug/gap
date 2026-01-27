@@ -461,7 +461,6 @@
                 }
                 .slick-list.draggable {
                     height: 30px;
-                    // width: 173px;
                 }
             }
             .plp-swatches-slider .slick-next.slick-arrow {
@@ -951,9 +950,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-size: 1.2rem;
         padding-right: 8px;
     }
-    // .applied-filters {
-    //     padding: 0 0 4px 0 !important;
-    // }
     .clear-filters {
         margin-right: 8px;
         border-bottom: 1px solid $black;
