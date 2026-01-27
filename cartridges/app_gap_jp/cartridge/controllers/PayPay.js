@@ -184,30 +184,24 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
-        //Default Implementation of fraud detection hook - always return 'sucess'
-        var fraudDetectionStatus = hooksHelper(
-            "app.fraud.detection",
-            "fraudDetection",
-            order,
-            require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection,
-        );
-
         if (
             !empty(paypayAuthFraudResponseResult) &&
             "paypayAuthFraudResponse" in paypayAuthFraudResponseResult &&
             "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response &&
             paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS"
         ) {
-            var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
-            if (placeOrderResult.error) {
-                res.json({
-                    error: true,
-                    errorMessage: isGAPBrand
-                        ? Resource.msg("error.technical", "checkout", null)
-                        : Resource.msg("error.technical.br", "checkout", null),
-                });
-                return next();
-            }
+            Transaction.wrap(function () {
+                var placeOrderResult = OrderMgr.placeOrder(order);
+                if (placeOrderResult.isError()) {
+                    res.json({
+                        error: true,
+                        errorMessage: isGAPBrand
+                            ? Resource.msg("error.technical", "checkout", null)
+                            : Resource.msg("error.technical.br", "checkout", null)
+                    });
+                    return next();
+                }
+            });
 
             if (
                 preferences.getValue("orderConfirmationNotificationsEnabled") &&
