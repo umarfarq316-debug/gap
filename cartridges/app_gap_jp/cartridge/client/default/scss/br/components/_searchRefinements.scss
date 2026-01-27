@@ -289,7 +289,7 @@
         box-shadow: none;
         border-bottom: 0.5px solid #CCCCCC;
         .values {
-            padding-top: 0;
+            padding-top: revert;
         }
     }
 

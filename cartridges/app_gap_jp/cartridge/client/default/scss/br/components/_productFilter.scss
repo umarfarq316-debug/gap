@@ -23,8 +23,11 @@
 }
 
 .department-filter {
-    padding: rem-calc(0 8 16 0);
+    // padding: rem-calc(0 8 16 0);
     height: 0;
+    &:last-child{
+        padding-bottom: rem-calc(32);
+    }
     &:only-child {
         padding: rem-calc(16 8 32 0);
     }
