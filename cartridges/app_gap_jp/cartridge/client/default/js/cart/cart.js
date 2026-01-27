@@ -1406,8 +1406,7 @@ module.exports = function () {
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
-        var selectedProductCard = $(this).closest('.product-info');
-        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+        var brand = $('#selected-store-name').data('storebrand');
         var storeId = $('#selected-store-name').data('storeid');
 
         var urlParams = {
@@ -1615,15 +1614,14 @@ module.exports = function () {
        // var stock = $(this).data("item-stock-level");
        var stock = getEffectiveStock($(this));
         var maxValue = parseInt($(this).data("max-quantity"));
-        
+
         var preSelectQty = $(this).data("pre-select-qty");
-         
+
         var productID = $(this).data("pid");
         var url = $(this).data("action");
         var uuid = $(this).data("uuid");
-        var selectedProductCard = $(this).closest('.product-info');
-        var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
-        var storeId = localStorage.getItem('bopisSelectedStoreId');
+        var brand = $('#selected-store-name').data('storebrand');
+        var storeId = $('#selected-store-name').data('storeid');
         var urlParams = {
             pid: productID,
             quantity: quantity,

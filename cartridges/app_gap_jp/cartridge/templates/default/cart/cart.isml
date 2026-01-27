@@ -81,7 +81,9 @@
                                 <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
                                     <div class="d-flex justify-content-between">
                                         <div>
-                                            <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}"> ${pdict.summary.storeInfo.name}</div>
+                                            <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}" data-storebrand="${pdict.summary.storeInfo.storeBrand}">
+                                                <isprint value="${pdict.summary.storeInfo.name}" encoding="off" />
+                                            </div>
                                         </div>
                                         <div class="right-header text-black-90">${Resource.msg("bopis.selected.store.details.label", "cart", null)}</div>
                                     </div>
@@ -116,10 +118,10 @@
                                         <div class="row text-subtitle-14 text-black-100">
                                             <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
                                             <div class="col-9">
-                                                <div id="store-address-1" class="store-address-line-1">${pdict.summary.storeInfo.address1}</div>
+                                                <div id="store-address-1" class="store-address-line-1"><isprint value="${pdict.summary.storeInfo.address1}" encoding="off" /></div>
                                                 <div class="store-address-line-2">
-                                                    <span id="store-address-2">${pdict.summary.storeInfo.address2}</span>
-                                                    <span id="store-city">${pdict.summary.storeInfo.city}</span>
+                                                    <span id="store-address-2"><isprint value="${pdict.summary.storeInfo.address2}" encoding="off" /></span>
+                                                    <span id="store-city"><isprint value="${pdict.summary.storeInfo.city}" encoding="off" /></span>
                                                 </div>
                                             </div>
                                         </div>
