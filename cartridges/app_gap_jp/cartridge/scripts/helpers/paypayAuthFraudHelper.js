@@ -87,7 +87,15 @@ function processPayPayAuthFraud(order, currentBasket, redirectResult) {
             ? JSONHelper.parse(paypayAuthFraudResponse.response)
             : null;
 
-        if (("error" in paypayAuthFraudResponse && paypayAuthFraudResponse.error) && ("responseCode" in paypayAuthFraudResponse && paypayAuthFraudResponse.responseCode === 401)) {
+        if (!paypayAuthFraudResponse) {
+            error = true;
+            Logger.error("auth status for order : " + order.orderNo + " authStatus: SERVICE_UNAVAILABLE");
+            cancelAuthStatusHelper.cancelAuthorization(order);
+            return {
+                error: true,
+                errorMessage: Resource.msg("error.technical.payment", "checkout", null)
+            };
+        } else if (("error" in paypayAuthFraudResponse && paypayAuthFraudResponse.error) && ("responseCode" in paypayAuthFraudResponse && paypayAuthFraudResponse.responseCode === 401)) {
             error = true;
             rescode = paypayAuthFraudResponse.responseCode;
             Logger.error("auth status for order : " + order.orderNo + " authStatus: " + rescode);
