@@ -10,7 +10,7 @@ var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 
-function initiateToken(order) {
+function initiateToken(basket, orderNo) {
     var headers = {
         "Content-Type": APIConstants.CONTENT_TYPE_JSON,
         "Accept": APIConstants.CONTENT_TYPE_JSON
@@ -35,19 +35,19 @@ function initiateToken(order) {
                     channel: PaymentApiConst.CHANNEL,
                     currency: PaymentApiConst.CURRENCY,
                     market_code: paymentApiAttributes.marketCode,
-                    order_number: order.orderNo,
-                    payment_mode: order.paymentInstrument.paymentMethod
+                    order_number: orderNo,
+                    payment_mode: basket.paymentInstrument.paymentMethod
                 },
                 merchant: {
-                    redirect_confirm_url: URLUtils.https("PayPay-Callback", "orderNo", order.orderNo).toString(),
+                    redirect_confirm_url: URLUtils.https("PayPay-Callback", "orderNo", orderNo).toString(),
                     redirect_cancel_url: URLUtils.https("Cart-Show").toString()  
                 },
                 order_details: {
-                    order_total: order.totalGrossPrice.value
+                    order_total: basket.totalGrossPrice.value
                 },
                 customer_details: {
-                    id: paymentRequestDataHelper.getExternalCustomerID(order.customer),
-                    email_address: order.customerEmail
+                    id: paymentRequestDataHelper.getExternalCustomerID(basket.customer),
+                    email_address: basket.customerEmail
                 },
                 audit_data: {
                     client_app: paymentApiAttributes.clientApp,
