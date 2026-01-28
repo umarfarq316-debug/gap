@@ -285,13 +285,11 @@ function processNonSwatchValues(attr, $productContainer, shopTheLook) {
 
         if (attrValue.selectable) {
             $attrValue.addClass('selectable');
-            $attrValue.find('svg').length ? $attrValue.find('svg').addClass('d-none') : '';
         }
 
         if (!attrValue.selectable) {
             $attrValue.attr("disabled", true);
             $attrValue.addClass("not-available");
-            $attrValue.find('svg').length ? $attrValue.find('svg').removeClass('d-none') : '';
             $attrValue.removeClass('selectable');
         }
 
@@ -845,7 +843,6 @@ function attributeSelect(selectedValueUrl, $productContainer) {
                 checkSelectedQuickView();
                 checkSelectedPDP();
                 updateCTAForComingSoonPDP(data, $productContainer);
-                normalizeAttributeWidths();
             },
             error: function () {
                 $.spinner().stop();
@@ -1077,43 +1074,6 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     }
 };
 
-// To set max width based on the largest attribute value name.
-function normalizeAttributeWidths () {
-    var allowedAttrs = ['size', 'size2', 'fit'];
-
-    $('.attributes [data-attr]').each(function () {
-        var $attrBlock = $(this);
-        var attrType = $attrBlock.data('attr');
-
-        if ($.inArray(attrType, allowedAttrs) === -1) {
-            return;
-        }
-
-        var $buttons = $attrBlock.find('.attributeslengthJS .attribute-selector-button');
-
-        if (!$buttons.length) {
-            return;
-        }
-
-        var maxWidth = 0;
-
-        $buttons.css({
-            width: 'auto',
-            maxWidth: ''
-        });
-
-        $buttons.each(function () {
-            maxWidth = Math.max(maxWidth, this.getBoundingClientRect().width);
-        });
-
-        if (maxWidth > 0) {
-            $buttons.css({
-                width: maxWidth + 'px',
-                maxWidth: '100%'
-            });
-        }
-    });
-}
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
@@ -1675,7 +1635,6 @@ module.exports = {
             });
         });
     },
-    normalizeAttributeWidths: normalizeAttributeWidths,
 
     getPidValue: getPidValue,
     getQuantitySelected: getQuantitySelected,
