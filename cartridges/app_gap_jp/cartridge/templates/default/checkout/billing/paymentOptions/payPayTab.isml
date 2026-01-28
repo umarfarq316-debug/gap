@@ -1,6 +1,8 @@
-<div class="form-group custom-control custom-radio paypay-option-wrap active">
-    <input type="radio" class="custom-control-input paypay-option paypay-radio-input d-none" name="payment-method"  id="payPaySection" value="true" tabindex="0" checked role="radio" aria-checked="false" >
-    <label class="custom-control-label pay-pay-option-label" for="payPaySection">
-        <img src="${URLUtils.staticURL('/images/paypay_1_rgb.svg')}" alt="${Resource.msg('label.paypay.paytext', 'common', null)}"/>
-    </label>
-</div>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paypayEnable')}">
+    <div class="form-group custom-control custom-radio paypay-option-wrap active">
+        <input type="radio" class="custom-control-input paypay-option paypay-radio-input d-none" name="payment-method"  id="payPaySection" value="true" tabindex="0" checked role="radio" aria-checked="false" >
+        <label class="custom-control-label pay-pay-option-label" for="payPaySection">
+            <img src="${URLUtils.staticURL('/images/paypay_1_rgb.svg')}" alt="${Resource.msg('label.paypay.paytext', 'common', null)}"/>
+        </label>
+    </div>
+</isif>

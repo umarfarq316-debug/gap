@@ -186,22 +186,26 @@ var address = require("../components/address");
                 if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
                     // Show credit card section
                     $('.credit-card-selection-new').removeClass('d-none');
-                    $('.paypay-supplement-text').addClass('d-none');    
+                    $('.paypay-supplement-text').addClass('d-none');
                     $(".paypay-option-wrap").removeClass("active");
                     $(".credit-card-new-wrap").addClass("active");
-                    $('.stored-payments .saved-payment-instrument').first().addClass('selected-payment'); 
-                    $(".form-control").removeClass("is-invalid");
-                    $(".form-control").removeClass("is-error");
-                    $(".expiry-date-error, .credit-card-form .invalid-feedback").hide();
+                    $('.stored-payments .saved-payment-instrument')
+                        .removeClass('selected-payment')
+                        .first()
+                        .addClass('selected-payment');
+                    resetCreditCardForm();
                 } else {
-                    // Hide credit card section
                     $('.credit-card-selection-new').addClass('d-none');
                     $('.paypay-supplement-text').removeClass('d-none');
-                    $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
+                    $('.stored-payments .saved-payment-instrument')
+                        .removeClass('selected-payment');
                     $(".credit-card-new-wrap").removeClass("active");
-                    $(".paypay-option-wrap").addClass("active");
+                    $(".paypay-option-wrap").addClass("active");    
                 }
             });
+
+             
+
 
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
                 e.preventDefault();
@@ -576,12 +580,14 @@ var address = require("../components/address");
                                 if (!data.error) {
                                     $(".payment-details").hide();
                                     $(".place-order").hide();
-                                    if ($(".paypay-logo-image").length === 0) {
-                                        $(".paypay-logo-placeholder").html(
-                                            '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
-                                        );
-                                    }
-
+                                    setTimeout(function () {
+                                        if ($(".paypay-logo-image").length === 0) {
+                                            $(".paypay-logo-placeholder").html(
+                                                '<img class="paypay-logo-image" src="' + data.renderedPaypayInstrument + '" alt="PayPay Logo">'
+                                            );
+                                            $(".paypay-logo-placeholder").append($(".paypay-supplement-text").first().clone(true));
+                                        }
+                                    }, 200);
                                     if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
                                         $(".paypay-button").remove();
                                         var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
@@ -596,7 +602,6 @@ var address = require("../components/address");
                                         customer: data.customer,
                                         currentStage: "payment"
                                     });
-                                    //$(".paypay-logo-image").attr("src", data.renderedPaypayInstrument);
                                     
                                 } else {
                                     console.error("PayPay SubmitPayment error:", data);
@@ -1243,6 +1248,10 @@ var address = require("../components/address");
                 if (stage === "payment") { 
                     $(".next-step-button-payment.next-step-second").addClass('with-step3');
                     $(".paypay-button").addClass('d-none');
+                    if ($(".paypay-option-wrap").hasClass("active")) {
+                        $(".js-address-validate").addClass("d-none");
+                        $(".next-step-button-payment").removeClass("d-none");
+                    }
                 } else {
                     $(".next-step-button-payment.next-step-second").removeClass('with-step3');
                 }
