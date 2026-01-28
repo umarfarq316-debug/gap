@@ -1722,3 +1722,12 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         margin-left: -18%;
     }
 }
+.overlay-badge.br-bgcolor {
+    background: rgba(242, 241, 238, 0.8) !important;
+}
+
+@include media-breakpoint-down(sm) {
+    .br-carousel .overlay-badge {
+        display: none;
+    }
+}

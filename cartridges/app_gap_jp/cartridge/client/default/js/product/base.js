@@ -1227,6 +1227,31 @@ module.exports = {
             }
         });
 
+        function appendOverlayBadge() { 
+            const $badge = $(".overlay-badge.br-bgcolor");
+
+            const $carouselFirstImage =
+                $(".br-img-pdp .br-carousel.main-images .product-image").first();
+
+            const $tileFirstImage =
+                $(".br-img-pdp .product-image-tile .product-image").first();
+
+            if ($badge.length) { 
+                if ($carouselFirstImage.length) {
+                    $badge.prependTo($carouselFirstImage);
+                }
+
+                if ($tileFirstImage.length) {
+                    $badge.clone(true, true).prependTo($tileFirstImage);
+                }
+            }
+        }
+ 
+        setTimeout(appendOverlayBadge, 3000);
+        
+                
+    
+
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop
         }
