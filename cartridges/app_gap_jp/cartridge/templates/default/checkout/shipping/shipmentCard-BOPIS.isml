@@ -70,9 +70,9 @@
                         <isprint value="${Resource.msg("store.pickup.message","storeLocator",null)}" encoding="on" />
                     </span>
                 </div>
-                <div class="store-info-wrap ">
+                <div class="store-info-wrap">
                     <div class="text-subtitle-14 mb-2">${Resource.msg("bopis.store.pickup.person.name","checkout",null)}</div>
-                    <div class="form-group col-12 ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                    <div class="form-group col-12 pickup-lastname-input-wrapper ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
                         <input
                             type="text"
                             class="form-control"
@@ -81,12 +81,12 @@
                             aria-describedby="form-store-lname-error"
                             placeholder="来店する方のお名前"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.attributes}" encoding="off"/>>
-                        <label class="form-control-label" for="registration-form-fname">
+                        <label class="form-control-label" for="shipping-lname">
                             ${Resource.msg('label.input.pickuplName.profile','forms',null)}
                         </label>
                         <div class="invalid-feedback" id="form-store-name-error"></div>
                     </div>
-                    <div class="form-group col-12 mt-2 ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                    <div class="form-group col-12 mt-2 pickup-firstname-input-wrapper ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
                         <input
                             type="text"
                             class="form-control"
@@ -95,14 +95,14 @@
                             aria-describedby="form-store-name-error"
                             placeholder="来店する方のお名前"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
-                        <label class="form-control-label" for="registration-form-fname">
+                        <label class="form-control-label" for="shipping-fname">
                             ${Resource.msg('label.input.pickupfName.profile','forms',null)}
                         </label>
                         <div class="invalid-feedback" id="form-store-name-error"></div>
                     </div>
                     <div class="store-address mt-2">
                         <div class="store-name" >${pdict.storeDetails.name}</div>
-                        <div class="change-store-link">
+                        <div class="change-store-link my-1 my-md-0">
                             <a href="${URLUtils.url('Cart-Show')}" class="change-store">
                                 <isprint value="${Resource.msg('store.change','storeLocator',null)}" encoding="on" />
                             </a>
