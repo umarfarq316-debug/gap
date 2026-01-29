@@ -279,15 +279,6 @@
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
                             <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between align-items-md-start">
-                                <isif condition="${!brandHelper.isGAPBrand()}">
-                                    <div class="pricing-rating-container">
-                                        <div class="prices">
-                                            <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
-                                            <isset name="brand" value="${product.brand}" scope="page" />
-                                            <isinclude template="product/components/pricing/main" />
-                                        </div>
-                                    </div>
-                                </isif>
                                 <isinclude template="product/components/pidRating" />
                             </div>
                             <div>

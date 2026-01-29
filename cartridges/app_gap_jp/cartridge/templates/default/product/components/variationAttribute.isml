@@ -102,7 +102,7 @@
                                 </isif>
                             </div>
                         </isif>
-                    <iscomment> <iselseif condition="${!isGapBrand}">
+                    <iselseif condition="${!isGapBrand}">
                         <div class="pricing-rating-container">
                             <!-- Prices -->
                             <div class="prices">
@@ -111,7 +111,6 @@
                                 <isinclude template="product/components/pricing/main" />
                             </div>
                         </div>
-                    </iscomment>
                     </isif>
                     <div class="swatches__scroll pdp-color-swatches">
                         <ul class="swatches-group-items">
