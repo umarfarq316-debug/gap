@@ -83,7 +83,7 @@
             </isif>
             <hr class="total-divider">
             <div class="checkout-order-total-summary">
-                <div class="order-total-summary">
+                <div class="order-total-summary text-black-100">
                     <isinclude template="checkout/orderTotalSummary" />
                 </div>
             </div>

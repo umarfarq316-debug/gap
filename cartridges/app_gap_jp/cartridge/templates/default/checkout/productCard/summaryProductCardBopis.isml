@@ -105,7 +105,7 @@
         </div>
     </isif>
 </div>
-<div class="order-status d-none ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}">
+<div class="order-status text-black-100 d-none ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}">
     <div class="row">
         <div class="col-6 text-left">
             <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:

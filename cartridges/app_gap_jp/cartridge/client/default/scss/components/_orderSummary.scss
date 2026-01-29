@@ -82,19 +82,14 @@
 
     .order-status {
         .text-right {
-            font-weight: 700;
+            font-weight: 500;
         }
     }
 
     .order-note {
-        color: $tundora;
-        font-size: 1.6rem;
+        color: $nero;
+        font-size: 1.4rem;
         line-height: 2.4rem;
-
-        @include media-breakpoint-up(lg) {
-            font-size: 1.9rem;
-            line-height: 3.2rem;
-        }
 
         p {
             margin: 0;
@@ -330,7 +325,7 @@
         box-shadow: inset rem-calc(0 -1 0) $bright-gray;
         padding: rem-calc(16 0 24);
         font-size: 1.6rem;
-        line-height: 2.2rem;
+        line-height: 2.4rem;
     }
 
     .order-total-summary {
@@ -387,7 +382,6 @@
 
     &.br {
         .summary-section-label,
-        .product-line-item .line-item-name,
         .pricing {
             font-weight: 400;
         }
@@ -446,7 +440,11 @@
 
 .order-stage-total {
     font-size: 16px;
-    line-height: 30px;
+    line-height: 22px;
+
+    &:not(:last-child) {
+        margin-bottom: 8px;
+    }
 }
 
 .confirm-details.card-summary.col-12 .card-body.p-2 {
@@ -557,8 +555,8 @@
     .store-name {
         font-size: 16px;
         font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
+        font-weight: 500;
+        line-height: 24px;
     }
     .store-address-details, .store-timmings-details {
         font-size: 14px;
@@ -582,6 +580,18 @@
     padding: 8px;
     gap: 8px;
     margin: 16px 0;
+
+    .notification-icon {
+        img {
+            max-width: unset;
+        }
+    }
+
+    .notification-text {
+        font-size: 12px;
+        line-height: normal;
+        color: $black;
+    }
 }
 /*
 .order-confirmation-page .confirm-details .onlygap .has-br, .order-confirmation-page .confirm-details .onlybr .has-gap {

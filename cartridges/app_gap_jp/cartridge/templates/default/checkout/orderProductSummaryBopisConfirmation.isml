@@ -36,7 +36,7 @@
                 </div>
                 <div id="store-open-hours-details" class="store-open-hours-details">
                     <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between text-black-100">
                             <div>
                                 <div id="selected-store-name">${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</div>
                             </div>
