@@ -361,8 +361,10 @@ module.exports = {
         var PaymentInstrument = require("dw/order/PaymentInstrument");
         Transaction.wrap(function () {
             currentBasket.customerEmail = "";
-            currentBasket.defaultShipment.shippingAddress.countryCode = "";
-            currentBasket.defaultShipment.shippingAddress.postalCode = "";
+            if (currentBasket.defaultShipment && currentBasket.defaultShipment.shippingAddress) {
+                "countryCode" in currentBasket.defaultShipment.shippingAddress ? currentBasket.defaultShipment.shippingAddress.countryCode = "" : "";
+                "postalCode" in currentBasket.defaultShipment.shippingAddress ? currentBasket.defaultShipment.shippingAddress.postalCode = "" : "";
+            }
             currentBasket.custom.blackboxdeviceid = "";
             currentBasket.custom.applePayOrder = "no";
             var paymentInstruments = currentBasket.getPaymentInstruments(

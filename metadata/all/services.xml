@@ -1074,4 +1074,31 @@
         <credential-id>gaptech.order.cancel.patch.credential</credential-id>
     </service>
 
+    <service-credential service-credential-id="gaptech.headless.place.order.post.credential">
+        <url>https://stage.api.gap.com/commerce_orders/v1/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-profile service-profile-id="gaptech.headless.place.order.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="gaptech.headless.place.order.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech_place_order</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.headless.place.order.post.profile</profile-id>
+        <credential-id>gaptech.headless.place.order.post.credential</credential-id>
+    </service>
+
 </services>
