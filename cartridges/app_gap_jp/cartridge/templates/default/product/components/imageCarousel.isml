@@ -1,5 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
 <div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig.bgColor}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig.fontColor} </div>
 <isif condition="${brandHelper.isGAPBrand()}">
@@ -83,7 +84,7 @@
         </isif>
     </div>
  <iselse>
-    <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0 br-img-pdp">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
             <div class="product-image-container d-md-flex">
                 <div class="product-image-tile slick-slider-main mb-1"></div>
@@ -109,6 +110,7 @@
                                 />
                             </isif>
                         </div>
+                        
                     </isloop>
                     <div class="fm-container d-none">
                         <button type="button" class="fm-button">
@@ -119,6 +121,13 @@
                 <div class="arrow-controls"></div>
                 <div class="zoom-viewer"></div>
             </div>
+            <iscomment> overlay badge on PLP product tile </iscomment>
+            <isloop items="${product.marketingFlags}" var="flag">
+                <isif condition="${flag.position == 10}">
+                        <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+                </isif>
+            </isloop>
         </div>
+        
     </div>
 </isif>
