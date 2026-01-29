@@ -239,13 +239,13 @@
                         <isif condition="${pdict.productSearch.productIds.length > 0}">
                             <div class="d-block">
                                 <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                    <div class="matching-result-count px-2 text-center">
+                                    <div class="matching-result-count px-1">
                                         <span class="search-matching-results">
                                             <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
                                         </span>
                                     </div>
                                 <iselse>
-                                    <div class="matching-result-count px-2">
+                                    <div class="matching-result-count px-1">
                                         <span class="search-matching-results d-none">
                                             <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                         </span>
@@ -262,7 +262,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <isset name="refinementsApplied" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
-                        <div class="search-applied-container ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
+                        <div class="search-applied-container ${refinementsApplied.length > 0 ? 'my-lg-2' : ''}">
                             <div class="d-flex search-filter-section gap-1">
                                 <div class="col-4 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
