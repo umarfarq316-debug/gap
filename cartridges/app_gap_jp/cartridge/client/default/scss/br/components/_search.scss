@@ -236,7 +236,11 @@
             .color-name {
                 color: $onyx;
             }
+            margin: rem-calc(0 0 16 0);
         }
+    }
+    .collapsible-sm .values {
+        padding: 0;
     }
 }
 
@@ -457,7 +461,6 @@
                 }
                 .slick-list.draggable {
                     height: 30px;
-                    // width: 173px;
                 }
             }
             .plp-swatches-slider .slick-next.slick-arrow {
@@ -947,9 +950,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-size: 1.2rem;
         padding-right: 8px;
     }
-    .applied-filters {
-        padding: 0 0 4px 0 !important;
-    }
     .clear-filters {
         margin-right: 8px;
         border-bottom: 1px solid $black;
@@ -1179,7 +1179,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .search-applied-container.sticky {
     background-color: $white;
     padding: 8px 0;
-    justify-content: right;
     overflow: hidden;
     @include media-breakpoint-up(md) { 
         overflow: unset;
