@@ -500,7 +500,7 @@
 .icon-hover-info {
     display: none;
     position: absolute;
-    top: 100%;
+    top: 111%;
     left: 0;
     padding: 1rem;
     background: #373636;
@@ -509,6 +509,7 @@
     font-size: 0.9rem;
     text-align: center;
     z-index: 999;
+    border-radius: 6px;
 }
 
 .info-icon:hover+.icon-hover-info,
@@ -528,5 +529,37 @@
     .icon-hover-info p a {
         text-decoration: underline;
         color: white;
+    }
+}
+@include media-breakpoint-up(lg) {
+    #checkout-main {
+        .icon-hover-info::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 66.4%;
+            transform: translateX(-50%);
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 9px solid rgba(0, 0, 0, 0.15);
+        }
+        
+        .icon-hover-info::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 66.4%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #2f2f2f;
+        }    
+    }
+
+    .card.payment-form .icon-hover-info::before {
+        left: 77.3% !important;
+    }
+    .card.payment-form .icon-hover-info::after {
+        left: 77.3% !important;
     }
 }
