@@ -195,7 +195,7 @@ function getLineItems(lineItemCtnr) {
 
             item.userDefinedId = productLineItem.UUID;
             item.skuNumber = productLineItem.productID;
-            item.proratedShippingCharge = (shippingPortion + shippingPortionIncr) * quantity;
+            item.proratedShippingCharge = productLineItem.custom.fulfillmentType !== 'pickup' ? (shippingPortion + shippingPortionIncr) * quantity : 0;
             item.quantity = quantity;
             item.taxCode = productLineItem.product.taxClassID;
             item.price = productLineItem.getProratedPrice().value;
