@@ -236,7 +236,11 @@
             .color-name {
                 color: $onyx;
             }
+            margin: rem-calc(0 0 16 0);
         }
+    }
+    .collapsible-sm .values {
+        padding: 0;
     }
 }
 
@@ -457,7 +461,6 @@
                 }
                 .slick-list.draggable {
                     height: 30px;
-                    // width: 173px;
                 }
             }
             .plp-swatches-slider .slick-next.slick-arrow {
@@ -947,9 +950,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         font-size: 1.2rem;
         padding-right: 8px;
     }
-    .applied-filters {
-        padding: 0 0 4px 0 !important;
-    }
     .clear-filters {
         margin-right: 8px;
         border-bottom: 1px solid $black;
@@ -1179,7 +1179,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .search-applied-container.sticky {
     background-color: $white;
     padding: 8px 0;
-    justify-content: right;
     overflow: hidden;
     @include media-breakpoint-up(md) { 
         overflow: unset;
@@ -1722,6 +1721,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
         margin-left: -18%;
     }
 }
+
 .overlay-badge.br-bgcolor {
     background: rgba(242, 241, 238, 0.8) !important;
 }
@@ -1729,5 +1729,70 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 @include media-breakpoint-down(sm) {
     .br-carousel .overlay-badge {
         display: none;
+    }
+}
+
+.mobile-search-modal .product-tile .tile-body .color-swatches {
+    @include media-breakpoint-down(sm) {
+        margin-left: 0 !important;
+    }
+}
+.header-desktop-search, .mobile-search-modal {
+    .product-tile .swatches a {
+        border-radius: 0;
+        margin-right: 0;
+    }
+    .enable-swatch-true .slick-track {
+        width: 230px !important;
+        overflow: hidden;
+        display: flex;
+
+        @include media-breakpoint-down(sm) {
+            width: 272px !important;
+        }
+    }
+    .marketing-flags .marketing-flag.flag-no-borders:first-child {
+        padding-left: 8px;
+    }
+    .suggestions .swatch-circle {
+        border-radius: 0;
+        margin-right: 6px;
+    }
+    .suggestions .swatch-circle {
+        width: 20px !important;
+        height: 20px !important;
+        border: 1px solid #999;
+    }
+    .suggestions .product-tile .tile-body .price .sales {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 350;
+        line-height: 16px; /* 133.333% */
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+    }
+    .suggestions .product-tile .tile-body .pdp-link a {
+        text-overflow: ellipsis;
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 16px;
+    }
+    .marketing-flag.flag-no-borders {
+        padding-top: 0;
+        font-size: 9px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 12px;
+    }
+    .product-tile .tile-body .color-swatches {
+        padding-left: 0;
+        margin-left: -5px;
+    }
+    .suggestions-wrapper .slick-slider.arrows-visible {
+        padding-left: 8px;
+    }
+    .suggestions-wrapper .slick-slider.arrows-visible .slick-arrow {
+        top: 1px;
     }
 }
