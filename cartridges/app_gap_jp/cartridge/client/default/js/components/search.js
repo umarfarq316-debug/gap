@@ -284,6 +284,15 @@ module.exports = function () {
         $(".modal-body-search .header-search-input").trigger("input");
     });
 
+    $(document).on("click", ".header-search-input", function () {
+        setTimeout(function () {
+            if ($(".header-desktop-search .swatches-slider").length || $(".mobile-search-modal .swatches-slider").length) {
+                swatchesSlider();
+            }
+        }, 1500);
+        swatchesSlider();
+    });
+
     $(".header-search-input").on("keyup", function(event) {
         // Get the value of the input field
         var inputValue = $(this).val();
@@ -507,8 +516,8 @@ function swatchesSlider() {
                     dots: false,
                     infinite: false,
                     speed: 300,
-                    slidesToShow: 4,
-                    slidesToScroll: 4,
+                    slidesToShow: 5,
+                    slidesToScroll: 5,
                     adaptiveHeight: true,
                     variableWidth: false, 
                     responsive: [
