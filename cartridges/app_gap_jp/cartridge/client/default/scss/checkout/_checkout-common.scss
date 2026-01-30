@@ -181,9 +181,20 @@ header {
                     margin-top: 0;
                 }
                 .promo-heading {
-                    font-size: 16px;
-                    font-weight: 500;
-                    line-height: 22px;
+                    p {
+                        font-size: 1.6rem;
+                        font-weight: 500;
+                        line-height: 22px;
+                    }
+                }
+            }
+
+            .rewards-section {
+                .rewards-container {
+                    .alert {
+                        padding: 16px;
+                        margin-bottom: 0;
+                    }
                 }
             }
         }
@@ -784,10 +795,19 @@ header {
     .store-info-wrap {
         color: #2b2b2b;
         padding-top: 0;
-        .store-address {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
+
+        .pickup-firstname-input-wrapper,
+        .pickup-lastname-input-wrapper {
+            .form-control-label {
+                cursor: text;
+            }
+        }
+        @include media-breakpoint-up(md) {
+            .store-address {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
         }
         .change-store-link {
             font-size: 14px;
@@ -1026,4 +1046,26 @@ header {
 }
 .payment-form .credit-card-new-wrap {
     height: 52px;
+}
+
+.non-bopis-summary-container,
+.bopis-summary-container {
+    .product-summary-block {
+        .multi-shipping {
+            display: none;
+        }
+        @include media-breakpoint-down(sm) {
+            .delivery-type-block {
+                box-shadow: none;
+            }
+        }
+    }
+    @include media-breakpoint-down(sm) {
+        .summary-details {
+            margin-bottom: 0;
+        }
+        .pickup-in-store-block {
+            box-shadow: none;
+        }
+    }
 }

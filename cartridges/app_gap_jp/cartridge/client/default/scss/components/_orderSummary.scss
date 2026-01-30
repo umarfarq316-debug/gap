@@ -518,10 +518,12 @@
 .store-info-wrap {
     color: #2b2b2b;
     padding-top: 16px;
-    .store-address {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 12px;
+    @include media-breakpoint-up(md) {
+        .store-address {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
     }
     .change-store-link {
         font-size: 14px;

@@ -598,8 +598,8 @@ function getBopisStoresWithoutLocation () {
     var $urlParams = {
         brand: $brand
     };
-    $url = appendToUrl($url, $urlParams);
     if($brand) {
+        $url = appendToUrl($url, $urlParams);
         getBopisStoreList($url);
     }
 }

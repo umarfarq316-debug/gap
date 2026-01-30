@@ -156,63 +156,66 @@
                     </div>
 
                     <div class="card-body email-card order-summary-step-4">
-                        <div class="summary-container non-bopis-summary-container d-lg-none">
-                            <div class="collapsed summary-header" data-bs-toggle="collapse" href="#ProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
-                                <div class="row d-lg-none accordion-closed">
-                                    <div class="section-title p-2 pl-0 pe-0">
-                                        <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, shippingProductCount)}" />
-                                    </div>
-                                    <div class="product-image-section">
-                                        <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
-                                            <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
-                                                <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType !== "pickup"}">
-                                                    <div class="col-lg-12 d-flex flex-row product-container pb-1">
-                                                        <div class="item-image d-flex">
-                                                            <div class="brand-code ${item.brand}">
+                        <isif condition="${shippingProductCount > 0}">
+                            <div class="summary-container non-bopis-summary-container d-lg-none">
+                                <div class="collapsed summary-header" data-bs-toggle="collapse" href="#ProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
+                                    <div class="row d-lg-none accordion-closed">
+                                        <div class="section-title p-2 pl-0 pe-0">
+                                            <isprint value="${Resource.msgf("heading.order.summary.delivery", "checkout", null, shippingProductCount)}" />
+                                        </div>
+                                        <div class="product-image-section">
+                                            <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
+                                                <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
+                                                    <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType !== "pickup"}">
+                                                        <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                                            <div class="item-image d-flex">
+                                                                <div class="brand-code ${item.brand}">
+                                                                </div>
+                                                                <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
                                                             </div>
-                                                            <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
                                                         </div>
-                                                    </div>
-                                                </isif>
+                                                    </isif>
+                                                </isloop>
                                             </isloop>
-                                        </isloop>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div class="collapse summary-details" id="ProductSummary">
-                                <isinclude template="checkout/orderProductSummary-BOPIS" />
-                            </div>
-                        </div>
-
-                        <div class="summary-container bopis-summary-container d-lg-none">
-                            <div class="collapsed summary-header" data-bs-toggle="collapse" href="#BopisProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
-                                <div class="row d-lg-none accordion-closed">
-                                    <div class="section-title p-2 pl-0 pe-0">
-                                        <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pickupProductCount)}" />
-                                    </div>
-                                    <div class="product-image-section">
-                                        <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
-                                            <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
-                                                <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType === "pickup"}">
-                                                    <div class="col-lg-12 d-flex flex-row product-container pb-1">
-                                                        <div class="item-image d-flex">
-                                                            <div class="brand-code ${item.brand}">
-                                                            </div>
-                                                            <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
-                                                        </div>
-                                                    </div>
-                                                </isif>
-                                            </isloop>
-                                        </isloop>
-                                    </div>
+                                <div class="collapse summary-details" id="ProductSummary">
+                                    <isinclude template="checkout/orderProductSummary-BOPIS" />
                                 </div>
                             </div>
+                        </isif>
+                        <isif condition="${pickupProductCount > 0}">
+                            <div class="summary-container bopis-summary-container d-lg-none">
+                                <div class="collapsed summary-header" data-bs-toggle="collapse" href="#BopisProductSummary" role="button" aria-expanded="false" aria-controls="ProductSummary">
+                                    <div class="row d-lg-none accordion-closed">
+                                        <div class="section-title p-2 pl-0 pe-0">
+                                            <isprint value="${Resource.msgf("heading.order.summary.pickup", "checkout", null, pickupProductCount)}" />
+                                        </div>
+                                        <div class="product-image-section">
+                                            <isloop items="${pdict.order.items.items}" var="item" status="loopstatus">
+                                                <isloop begin="0" end="${item.quantity - 1}" var="quantityLoop">
+                                                    <isif condition="${!empty(item.bopis) && item.bopis.fulfillmentType === "pickup"}">
+                                                        <div class="col-lg-12 d-flex flex-row product-container pb-1">
+                                                            <div class="item-image d-flex">
+                                                                <div class="brand-code ${item.brand}">
+                                                                </div>
+                                                                <img class="product-image" src="${item.images['hi-res'][0].url}"  alt="${item.images['hi-res'][0].alt}" title="${item.images['hi-res'][0].title}"/>
+                                                            </div>
+                                                        </div>
+                                                    </isif>
+                                                </isloop>
+                                            </isloop>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <div class="collapse summary-details" id="BopisProductSummary">
-                                <isinclude template="checkout/orderProductSummary-BOPIS" />
+                                <div class="collapse summary-details" id="BopisProductSummary">
+                                    <isinclude template="checkout/orderProductSummary-BOPIS" />
+                                </div>
                             </div>
-                        </div>
+                        </isif>
 
                         <div class="summary-container d-lg-none">
                             <div class="collapsed summary-header" data-bs-toggle="collapse" href="#CouponsandMemberBenefits" role="button" aria-expanded="false" aria-controls="CouponsandMemberBenefits">
