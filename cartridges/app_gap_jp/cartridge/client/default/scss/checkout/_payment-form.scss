@@ -533,33 +533,54 @@
 }
 @include media-breakpoint-up(lg) {
     #checkout-main {
-        .icon-hover-info::before {
+        .card.payment-summary.card-summary {
+            .icon-hover-info::before {
+                content: "";
+                position: absolute;
+                top: -9px;
+                left: 53.4%;
+                transform: translateX(-50%);
+                border-left: 9px solid transparent;
+                border-right: 9px solid transparent;
+                border-bottom: 9px solid rgba(0, 0, 0, 0.15);
+            }
+            
+            .icon-hover-info::after {
+                content: "";
+                position: absolute;
+                top: -8px;
+                left: 53.4%;
+                transform: translateX(-50%);
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+                border-bottom: 8px solid #2f2f2f;
+            } 
+        }
+        .card.payment-form .icon-hover-info::before {
             content: "";
             position: absolute;
             top: -9px;
-            left: 66.4%;
+            left: 53.4% !important;
             transform: translateX(-50%);
             border-left: 9px solid transparent;
             border-right: 9px solid transparent;
             border-bottom: 9px solid rgba(0, 0, 0, 0.15);
         }
-        
-        .icon-hover-info::after {
+        .card.payment-form .icon-hover-info::after {
             content: "";
             position: absolute;
             top: -8px;
-            left: 66.4%;
+            left: 53.4% !important;
             transform: translateX(-50%);
             border-left: 8px solid transparent;
             border-right: 8px solid transparent;
             border-bottom: 8px solid #2f2f2f;
-        }    
+        }
     }
-
-    .card.payment-form .icon-hover-info::before {
-        left: 77.3% !important;
-    }
-    .card.payment-form .icon-hover-info::after {
-        left: 77.3% !important;
-    }
+}
+.paypay-supplement-text-resorces {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
 }
