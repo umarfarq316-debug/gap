@@ -2,6 +2,7 @@
 
 //API Includes
 var Logger = require("dw/system/Logger").getLogger("GapTech");
+var Collection = require("app_storefront_base/cartridge/scripts/util/collections");
 
 /**
  * Builds header object for Cancel Auth API request body
@@ -33,7 +34,13 @@ module.exports = {
 
         try {
             var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
-            var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+            var orderPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+
+            if (!orderPaymentInstrument) {
+                orderPaymentInstrument = Collection.find(order.paymentInstruments, function (pi) {
+                    return pi.paymentMethod === 'PAYPAY';
+                });
+            }
 
             //header
             cancelAuthReqBody.header = getHeaders({}, order, paymentApiAttributes);
@@ -41,7 +48,7 @@ module.exports = {
             //authCancel
             cancelAuthReqBody.authCancel = {};
             var authCancel = cancelAuthReqBody.authCancel;
-            var paymentAmount = ccPaymentInstrument.paymentTransaction.amount;
+            var paymentAmount = orderPaymentInstrument.paymentTransaction.amount;
             authCancel.amount = paymentAmount.getDecimalValue().round(2).toString();
             authCancel.orderNumber = order.getOrderNo();
 
