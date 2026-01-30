@@ -728,6 +728,13 @@
             align-items: center;
         }
     }
+
+    .search-results-top {
+        display: flex;
+        flex-direction: column;
+        margin-left: revert;
+        margin-right: revert;
+    }
 }
 
 .matching-result-count {

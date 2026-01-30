@@ -1,5 +1,6 @@
 .breadcrumbs {
-    margin: rem-calc(16 0);
+    padding: rem-calc(16 0);
+    margin: revert;
 
     .breadcrumbs-item {
         color: $scorpion;
@@ -16,10 +17,6 @@
             margin: rem-calc(24 0);
             width: 100%;
         }
-
-        @include media-breakpoint-up(lg) {
-            padding-bottom: rem-calc(20) !important;
-        }
     }
 
     .breadcrumb {
@@ -35,5 +32,8 @@
                 }
             }
         }
+    }
+    .separator {
+        margin: 0rem 0.8rem;
     }
 }

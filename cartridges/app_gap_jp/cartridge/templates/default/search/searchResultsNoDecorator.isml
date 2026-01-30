@@ -204,7 +204,7 @@
                             <isif condition="${pdict.isPageDesigner || (isBRBrand && !categoryCustomAttributes.mainBannerImage)}">
                                 <div class="order-1 breadcrumbs-container">
                                     <div id="${pdict.id}" class="breadcrumbs">
-                                        <h1 class="d-block breadcrumbs-title mb-0 pb-0">
+                                        <h1 class="d-block breadcrumbs-title mb-0">
                                             <isprint value="${breadcrumbName}" encoding="on" />
                                         </h1>
                                     </div>
@@ -231,21 +231,21 @@
                         </isif>
                     </h1>
                 </isif>
-                <div class="heghtWidth" style="height: 15px;"></div>
+                <div class="heghtWidth"></div>
                 <div class="tab-content">
                     <div class="tab-pane container p-0 search-results-top active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
                         <isinclude template="search/pageHeading" />
 
                         <isif condition="${pdict.productSearch.productIds.length > 0}">
-                            <div class="d-block">
+                            <div class= "${pdict.productSearch.isSearchSuggestionsAvailable ? 'd-block' : 'd-none'}">
                                 <isif condition="${!pdict.productSearch.isCategorySearch}">
-                                    <div class="matching-result-count px-2 text-center">
+                                    <div class="matching-result-count px-1">
                                         <span class="search-matching-results">
                                             <isprint value="${Resource.msgf('label.matchingresults', 'search', null, pdict.productSearch.count)}" />
                                         </span>
                                     </div>
                                 <iselse>
-                                    <div class="matching-result-count px-2">
+                                    <div class="matching-result-count px-1">
                                         <span class="search-matching-results d-none">
                                             <isprint value="${Resource.msgf('label.results.plp', 'search', null, pdict.query ? pdict.productSearch.count : pdict.plpCount)}" />
                                         </span>
@@ -262,7 +262,7 @@
 
                     <isif condition="${pdict.productSearch.productIds.length > 0}">
                         <isset name="refinementsApplied" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
-                        <div class="search-applied-container ${refinementsApplied.length > 0 ? 'mb-2' : ''}">
+                        <div class="search-applied-container ${pdict.productSearch.isSearchSuggestionsAvailable ? 'pt-2' : '' }">
                             <div class="d-flex search-filter-section gap-1">
                                 <div class="col-4 filter-button px-0">
                                     <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
@@ -342,13 +342,6 @@
                     </isif>
                 </div>
 
-                <!-- Breadcrumbs -->
-                <isif condition="${pdict.productSearch.isCategorySearch}">
-                    <div class="order-1 breadcrumbs-container">
-                        <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
-                    </div>
-                </isif>
-
                 <iscomment> Content Grid </iscomment>
                 <div class="tab-pane container p-0" id="content-search-results-pane" role="tabpanel" aria-labelledby="articles-tab">
                     <div id="content-search-results" class="content-grid-header"></div>
@@ -394,6 +387,12 @@
             </div>
         </div>
     </div>
+    <!-- Breadcrumbs -->
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <div class="ps-2 order-1 breadcrumbs-container">
+            <isinclude template="experience/components/commerce_assets/breadcrumbs" sf-toolkit="on" />
+        </div>
+    </isif>
 </isif>
 
 <iscomment> Do not remove this code. This is added as part of product carousel task GAPJP-1080. Even with commented isslot tags, slots are visible in BM.
