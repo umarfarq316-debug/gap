@@ -190,18 +190,14 @@ server.get("Callback", function (req, res, next) {
             "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response &&
             paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS"
         ) {
-            Transaction.wrap(function () {
-                var placeOrderResult = OrderMgr.placeOrder(order);
-                if (placeOrderResult.isError()) {
-                    res.json({
-                        error: true,
-                        errorMessage: isGAPBrand
-                            ? Resource.msg("error.technical", "checkout", null)
-                            : Resource.msg("error.technical.br", "checkout", null)
-                    });
-                    return next();
-                }
-            });
+            var placeOrderResult = COHelpers.placeOrder(order, true);
+            if (placeOrderResult.error) {
+                res.json({
+                    error: true,
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null) 
+                });
+                return next();
+            }
 
             if (
                 preferences.getValue("orderConfirmationNotificationsEnabled") &&
