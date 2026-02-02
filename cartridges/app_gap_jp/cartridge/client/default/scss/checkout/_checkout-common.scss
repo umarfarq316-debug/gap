@@ -754,10 +754,13 @@ header {
             margin-right: 0;
         }
     }
-    .BOPIS-store-info-summary {
+    .BOPIS-store-info-summary-spacer {
         margin-top: 24px;
         padding-top: 24px;
-        border-top: 1px solid #E6E9EF;
+        border-top: 1px solid $bright-gray;
+    }
+
+    .BOPIS-store-info-summary {
         .store-info-header-summary {
             font-size: 16px;
             font-style: normal;
