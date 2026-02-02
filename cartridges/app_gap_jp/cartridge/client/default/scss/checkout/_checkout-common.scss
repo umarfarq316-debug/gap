@@ -788,3 +788,30 @@ header {
 .order-summary-step-4 {
     padding-bottom: 16px !important;
 }
+
+.totals .promos-coupons .coupon-main .promo-code-input .coupon-code-field {
+    margin-right: 8px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+    border-color: #C5C7D0 !important;
+}
+.promos-coupons .promo-code-btn {
+    background: transparent !important;
+    color: black !important;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 171.429% */
+    letter-spacing: 0.28px;
+}
+
+.form-control.coupon-code-field {
+    margin-right: 8px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    border-color: #C5C7D0 !important;
+}
