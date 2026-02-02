@@ -132,23 +132,6 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
-        var fraudDetectionStatus = hooksHelper("app.fraud.detection", "fraudDetection", order, require("*/cartridge/scripts/hooks/fraudDetection").fraudDetection);
-        if (fraudDetectionStatus.status === "fail") {
-            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-
-            // fraud detection failed
-            req.session.privacyCache.set("fraudDetectionStatus", true);
-
-            res.json({
-                error: true,
-                cartError: true,
-                redirectUrl: URLUtils.url("Error-ErrorCode", "err", fraudDetectionStatus.errorCode).toString(),
-                errorMessage: Resource.msg("error.technical.payment", "checkout", null) 
-            });
-
-            return next();
-        }
-
         var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
 
         if (icmReq.hasPickup) {
@@ -172,7 +155,7 @@ server.get("Callback", function (req, res, next) {
         }
 
         if (!empty(paypayAuthFraudResponseResult) && ("paypayAuthFraudResponse" in paypayAuthFraudResponseResult && "result" in paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response) && paypayAuthFraudResponseResult.paypayAuthFraudResponse.auth_response.result === "SUCCESS") {
-            var placeOrderResult = COHelpers.placeOrder(order, fraudDetectionStatus);
+            var placeOrderResult = COHelpers.placeOrder(order, true);
             if (placeOrderResult.error) {
                 res.json({
                     error: true,
