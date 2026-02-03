@@ -891,6 +891,9 @@ server.replace('UpdateQuantity', function (req, res, next) {
     var canBeUpdated = false;
     var bundleItems;
     var bonusDiscountLineItemCount = currentBasket.bonusDiscountLineItems.length;
+    var storeId = req.querystring.storeId || null;
+    var storeVal;
+    var shippingVal;
 
     if (matchingLineItem) {
         if (matchingLineItem.product.bundle) {
@@ -918,21 +921,27 @@ server.replace('UpdateQuantity', function (req, res, next) {
             // To get Delivery ATS 
             shippingATS = matchingLineItem.product.availabilityModel.inventoryRecord.ATS.value;
             isShippingPerpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
-            var storeId = req.querystring.storeId || '';
             if (storeId) {
                 var StoreMgr = require('dw/catalog/StoreMgr');
                 var store = StoreMgr.getStore(storeId);
-                var invList = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
-                if (invList) {
-                    var result = invHelper.availabilityForProduct(invList, productId);
-                    storeATS = result.ats;
-                    isStorePerpetual = result.perpetual;
+                if (store && store.custom && store.custom.inventoryListId) {
+                    var invList = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
+                    if (invList) {
+                        var result = invHelper.availabilityForProduct(invList, productId);
+                        storeATS = result.ats;
+                        isStorePerpetual = result.perpetual;
+                    }
                 }
             }
-            var storeVal = isStorePerpetual ? Number.MAX_SAFE_INTEGER : (storeATS !== null ? storeATS : 0);
-            var shippingVal = isShippingPerpetual ? Number.MAX_SAFE_INTEGER : (shippingATS !== null ? shippingATS : 0);
-            availableToSell = Math.max(storeVal, shippingVal);
-            perpetual = isStorePerpetual || isShippingPerpetual;
+            storeVal = isStorePerpetual ? Number.MAX_SAFE_INTEGER : (storeATS !== null ? storeATS : 0);
+            shippingVal = isShippingPerpetual ? Number.MAX_SAFE_INTEGER : (shippingATS !== null ? shippingATS : 0);
+            if (storeId != "null") {
+                availableToSell = Math.max(storeVal, shippingVal);
+                perpetual = isStorePerpetual || isShippingPerpetual;
+            } else {
+                availableToSell = shippingVal;
+                perpetual = isShippingPerpetual;
+            }
             
             qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
                 productId,
