@@ -612,7 +612,7 @@
     border-radius: 4px;
     border: 1px solid #E6E9EF;
     &.active {
-        border-color: #0A5694;
+        border-color: #2B2B2B;
     }
     .custom-control-label {
         position: relative;
@@ -680,5 +680,13 @@
 
     img {
         margin-top: 1px;
+    }
+}
+.custom-control-label.credit-card-option {
+    margin-top: -1.5px;
+}
+.paypay-supplement-text {
+    @include media-breakpoint-down(sm) {
+        border-top: 1px solid #E6E9EF;
     }
 }
