@@ -1,3 +1,6 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isdecorate template="common/layout/page">
     <isscript>
@@ -220,7 +223,7 @@
                                     <div class="error-icon mb-1">
                                         <isinlinesvg svg_src="icon-44-error" svg_width="" />
                                     </div>
-                                    <div class="no-coupon-msg mb-2">
+                                    <div class="no-coupon-msg ${isGapBrand ? 'mb-2' : '' }">
                                         <isprint value="${Resource.msg('message.coupon.none.available', 'account', null)}" encoding="on" />
                                     </div>
                                 </div>

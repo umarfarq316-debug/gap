@@ -4,9 +4,5 @@
             color: #000;
             font-weight: 600;
         }
-
-        &:has(.see-more-wrap.d-none) .return-to-account {
-            margin-top: revert;
-        }
     }
 }
