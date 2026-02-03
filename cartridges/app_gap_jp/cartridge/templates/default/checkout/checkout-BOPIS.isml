@@ -108,10 +108,11 @@
                         <button class="edit-button" aria-label="${Resource.msg("action.edit.step.msg.shipping", "checkout", null)}">${Resource.msg("action.edit.step", "checkout", null)}</button>
                     </div>
                     <div class="card-body email-card">
-                        <isinclude template="checkout/shipping/shippingSummary" />
-
+                        <isif condition="${shippingProductCount > 0}">
+                            <isinclude template="checkout/shipping/shippingSummary" />
+                        </isif>
                         <isif condition="${pdict.bopisFlag.mixed||pdict.bopisFlag.purePickup}">
-                            <div class="BOPIS-store-info-summary">
+                            <div class="BOPIS-store-info-summary ${shippingProductCount > 0 ? 'BOPIS-store-info-summary-spacer':''}">
                                 <div class="store-info-header-summary">
                                     ${Resource.msg("heading.store.info.label","checkout",null)}
                                 </div>

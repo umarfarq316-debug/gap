@@ -1959,11 +1959,12 @@ module.exports = function () {
     $(document).on('click', '.js-bopis-check-inventory', function () {
         var selecteStore = $(this).closest('.bopis-selectstore');
         var storeId = selecteStore.data('store-id');
+        var brand = selecteStore.data('store-brandname');
         var url = $('#bopis-storelocation-list-container').data('check-inventory');
 
         var urlParams = {
             storeId: storeId,
-            brand: 'GAP'
+            brand: brand
         };
 
         url = appendToUrl(url, urlParams);
