@@ -54,8 +54,10 @@
         }
     }
 
-    .points-section-container:has(.see-more-wrap.d-none) .return-to-account{
-        margin-top: 16px;
+    .points-section-container {
+        &:has(.see-more-wrap.d-none) .return-to-account{
+            margin-top: 16px;
+        }
     }
 
     .no-coupon-msg {
@@ -79,26 +81,6 @@
         font-weight: 400;
         line-height: 32px;
     }
-
-//     .points-details-section {
-//         &:has(.points-section-container .see-more-wrap.d-none) {
-//             margin-bottom: 16px;
-//         }
-//     } {
-//         .no-coupon-msg {
-//             color: #808080;
-//             font-family: "Heisei Kaku Gothic Std";
-//             font-size: 16px;
-//             font-weight: 700;
-//             line-height: 22px;
-//         }
-
-//         .svg-icon-44-error {
-//             width: revert !important;
-//             height: revert;
-//         }
-//     }
-// }
 
 }
 .points-count-details {
