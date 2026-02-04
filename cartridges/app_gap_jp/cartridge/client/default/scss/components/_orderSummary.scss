@@ -201,6 +201,95 @@
                 padding: rem-calc(8 0 12);
             }
         }
+
+        .store-info-wrap {
+            color: #2b2b2b;
+            padding-top: 16px;
+            @include media-breakpoint-up(md) {
+                .store-address {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 12px;
+                }
+            }
+            .store-address {
+                margin-bottom: 10px;
+            }
+            .change-store-link {
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px;
+                letter-spacing: 0.28px;
+                text-decoration-line: underline;
+                color: #2b2b2b;
+            }
+            .store-address-wrap, .store-business-hours {
+                display: flex;
+                width: 100%;
+                gap: 4px;
+            }
+            .store-address-wrap {
+                margin-bottom: 8px;
+            }
+            .bopisTabCart {
+                &.mobile-collapsible {
+                    display: block;
+                    background-repeat: no-repeat;
+                    background-size: rem-calc(14);
+                    background-position: rem-calc(325);
+                    text-decoration: none;
+                    margin-bottom: 0;
+
+                    &[aria-expanded="false"] {
+                        background-image: url($icon-arrow-down);
+                    }
+
+                    &[aria-expanded="true"] {
+                        background-image: url($icon-arrow-black);
+                        box-shadow: none;
+                    }
+                }
+            }
+            .store-address-label, .store-business-hours-label {
+                width: 120px;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 20px;
+            }
+            .today-store-hour-label {
+                width: 120px;
+            }
+
+            .store-address-details {
+                p{
+                    margin-bottom: 0;
+                }
+            }
+            .store-name {
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 24px;
+            }
+            .store-address-details, .store-timmings-details {
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 20px;
+            }
+            .store-timmings-details {
+                .down-arrow {
+                    margin-left: 8px;
+                    transform: rotate(180deg);
+                    position: relative;
+                    top: 3px;
+                    cursor: pointer;
+                    height: 16px;
+                }
+            }
+        }
     }
 
     .product-line-item {
@@ -323,7 +412,7 @@
 
     .order-status {
         box-shadow: inset rem-calc(0 -1 0) $bright-gray;
-        padding: rem-calc(16 0 24);
+        padding: rem-calc(32 0 24);
         font-size: 1.6rem;
         line-height: 2.4rem;
     }
@@ -448,7 +537,9 @@
 }
 
 .confirm-details.card-summary.col-12 .card-body.p-2 {
-    padding: 32px 48px !important;
+    @include media-breakpoint-up(md) {
+        padding: 32px 48px !important;
+    }
 }
 
 
@@ -515,73 +606,12 @@
         margin-top: 10px;
     }
 }
-.store-info-wrap {
-    color: #2b2b2b;
-    padding-top: 16px;
-    @include media-breakpoint-up(md) {
-        .store-address {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-    }
-    .change-store-link {
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px;
-        letter-spacing: 0.28px;
-        text-decoration-line: underline;
-        color: #2b2b2b;
-    }
-    .store-address-wrap, .store-business-hours {
-        display: flex;
-        width: 100%;
-        gap: 4px;
-    }
-    .store-address-wrap {
-        margin-bottom: 8px;
-    }
-    .store-address-label, .store-business-hours-label {
-        width: 80px;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 20px;
-    }
-    .store-address-details {
-        p{
-            margin-bottom: 0;
-        }
-    }
-    .store-name {
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 24px;
-    }
-    .store-address-details, .store-timmings-details {
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
-    }
-    .store-timmings-details {
-        .down-arrow {
-            margin-left: 8px;
-            transform: rotate(180deg);
-            position: relative;
-            top: 3px;
-            cursor: pointer;
-            height: 16px;
-        }
-    }
-}
+
 .notification-bar.d-flex.align-items-center {
     background: #FFFBE3;
     padding: 8px;
     gap: 8px;
-    margin: 16px 0;
+    margin: 10px 0 16px;
 
     .notification-icon {
         img {
@@ -599,25 +629,6 @@
 .order-confirmation-page .confirm-details .onlygap .has-br, .order-confirmation-page .confirm-details .onlybr .has-gap {
     display: none !important;
 } */
-
-.bopisTabCart {
-    &.mobile-collapsible {
-        display: block;
-        background-repeat: no-repeat;
-        background-size: rem-calc(10);
-        background-position: 99%;
-        text-decoration: none;
-    
-        &[aria-expanded="false"] {
-            background-image: url($icon-arrow-down);
-        }
-    
-        &[aria-expanded="true"] {
-            background-image: url($icon-arrow-black);
-            box-shadow: none;
-        }
-    }
-}
 
 .store-timmings-details .right-header {
         padding-right: 32px;
