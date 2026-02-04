@@ -111,7 +111,7 @@
                                 </div>
                                 <div class="order-details-section total-container card-section pt-1 pb-1 d-flex justify-content-between">
                                     <span>
-                                        <isprint value="${Resource.msgf("order.product.total", "order", null)}" encoding="on" />
+                                        <isprint value="${Resource.msgf("label.total.price", "cart", null)}" encoding="on" />
                                     </span>
                                     <span class="product-price">
                                         <isprint value="${item.total}" encoding="on" />
