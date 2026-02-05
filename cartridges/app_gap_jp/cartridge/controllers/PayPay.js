@@ -17,6 +17,7 @@ var PayPayAuthFraudHelper = require("*/cartridge/scripts/helpers/paypayAuthFraud
 var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
 var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
 var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
 
 /**
  * Initiates PayPay session and redirects user to PayPay
@@ -96,11 +97,12 @@ server.get("Initiate", function (req, res, next) {
                 redirectUrl: tokenResponse.redirect_checkout_url,
             });
         } else {
+            var order;
             Transaction.wrap(function () {
-                var order = OrderMgr.createOrder(currentBasket, orderNo);
+                order = OrderMgr.createOrder(currentBasket, orderNo);
                 OrderMgr.failOrder(order, true);
             });
-
+            cancelAuthStatusHelper.cancelAuthorization(order);
             res.json({
                 error: true,
                 errorType: "technical",
