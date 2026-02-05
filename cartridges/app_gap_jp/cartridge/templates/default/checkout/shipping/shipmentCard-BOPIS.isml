@@ -1,7 +1,7 @@
 
-<div class="card-body shipping-content">
+<div class="card-body shipping-content bopis-ship-shipping-content">
     <div class="text-subtitle-16 mt-2">${Resource.msg("bopis.checkout.shipping.subtitle","checkout",null)}</div>
-    <form class="shipping-form" autocomplete="on" novalidate
+    <form class="shipping-form mt-2" autocomplete="on" novalidate
         action="${shipmentLoopState
             ? URLUtils.url('CheckoutAddressServices-AddNewAddress')
             : URLUtils.url('CheckoutShippingServices-SubmitShipping')}"

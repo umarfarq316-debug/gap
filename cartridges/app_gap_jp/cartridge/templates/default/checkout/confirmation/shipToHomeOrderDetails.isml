@@ -32,7 +32,7 @@
                                         <isif condition="${item.color}">
                                             <div class="product-color">
                                                 <span class="attribute-name">
-                                                    <isprint value="${Resource.msgf("order.product.color", "order", null)}" encoding="on" />
+                                                    <isprint value="${Resource.msgf("lineitem.product.color", "common", null)}" encoding="on" />
                                                 </span>
                                                 <span>
                                                     <isprint value="${item.color}" encoding="on" />
@@ -43,7 +43,7 @@
                                         <isif condition="${item.size}">
                                             <div class="product-size">
                                                 <span class="attribute-name">
-                                                    <isprint value="${Resource.msgf("order.product.size", "order", null)}" encoding="on" />
+                                                    <isprint value="${Resource.msgf("lineitem.product.size", "common", null)}" encoding="on" />
                                                 </span>
                                                 <span>
                                                     <isprint value="${item.size}" encoding="on" />
@@ -52,7 +52,7 @@
                                         </isif>
                                         <div class="product-quantity">
                                             <span class="attribute-name">
-                                                <isprint value="${Resource.msgf("order.product.qty", "order", null)}" encoding="on" />
+                                                <isprint value="${Resource.msgf("lineitem.product.qty", "common", null)}" encoding="on" />
                                             </span>
                                             <span class="attribute-value">
                                                 <isprint value="${item.qty.toFixed()}" encoding="on" />
@@ -60,7 +60,7 @@
                                         </div>
                                         <div class="product-price-wrapper">
                                             <span class="attribute-name">
-                                                <isprint value="${Resource.msgf("order.product.price", "order", null)}" encoding="on" />
+                                                <isprint value="${Resource.msgf("lineitem.product.price", "common", null)}" encoding="on" />
                                             </span>
                                             <span class="product-price">
                                                 <isprint value="${item.price}" encoding="on" />
@@ -70,7 +70,7 @@
                                 </div>
                                 <div class="order-details-section total-container card-section pt-1 pb-1 d-flex justify-content-between">
                                     <span>
-                                        <isprint value="${Resource.msgf("order.product.total", "order", null)}" encoding="on" />
+                                        <isprint value="${Resource.msgf("label.total.price", "cart", null)}" encoding="on" />
                                     </span>
                                     <span class="product-price">
                                         <isprint value="${item.total}" encoding="on" />
