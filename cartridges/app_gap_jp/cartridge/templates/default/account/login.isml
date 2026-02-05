@@ -19,11 +19,14 @@
                 <iscontentasset aid="${pdict.informationBannerAsset}" />
             </isif>
             <!-- key visual image -->
-            <isif condition="${brandHelper.isGAPBrand()}">
-                <iscontentasset aid="login-keyvisual-gap" />
-            <iselse/>
-                <iscontentasset aid="login-keyvisual-br" />
-            </isif>
+            <div class="login-keyvisual-wrap text-center">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <iscontentasset aid="login-keyvisual-gap" />
+                <iselse/>
+                    <iscontentasset aid="login-keyvisual-br" />
+                </isif>
+                <p> ${Resource.msg('login.keyvisual.text', 'login', null)}</p>
+            </div>
             <div class="row">
                 <div class="col-lg-6 flex-column login-frame">
                 <isif condition="${enableLoginAndAccountSection}">
