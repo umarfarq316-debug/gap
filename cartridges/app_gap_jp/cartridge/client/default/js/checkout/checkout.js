@@ -1445,19 +1445,20 @@ $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
 });
 
-// $(document).ready(function () {
-//     applyPayPayStateIfActive();
-// });
+$(document).ready(function () {
+    applyPayPayStateIfActive();
+});
 
-// function applyPayPayStateIfActive() {
-//     if ($(".paypay-option-wrap").hasClass("active")) {
-//         $('.credit-card-selection-new').addClass('d-none');
-//         $('.paypay-supplement-text').removeClass('d-none');
-//         $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
-//         $(".credit-card-new-wrap").removeClass("active");
-//         $(".paypay-option-wrap").addClass("active");
-//     }
-// }
+function applyPayPayStateIfActive() {
+    if ($(".paypay-option-wrap").hasClass("active")) {
+        $('.credit-card-selection-new').addClass('d-none');
+        $('.paypay-supplement-text').removeClass('d-none');
+        $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
+        $(".credit-card-new-wrap").removeClass("active");
+        $(".paypay-option-wrap").addClass("active");
+        $(".sticky-place-order-btn").addClass("d-none");
+    }
+}
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {
