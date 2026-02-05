@@ -630,8 +630,9 @@
 }
 
 .icon-hover-info.active {
+    display: block !important;
     @include media-breakpoint-down(sm) {
-        display: block;
+        width: fit-content;
     }
 }
 .custom-control-label.pay-pay-option-label {
