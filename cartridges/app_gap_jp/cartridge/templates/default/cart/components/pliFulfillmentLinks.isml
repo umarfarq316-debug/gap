@@ -10,24 +10,26 @@
 </isscript>
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <isset name="bopisMaxQty" value="${preferences.getValue('maxBopisQty') != null ? preferences.getValue('maxBopisQty') : 20}" scope="page" />
-<div class="pli-fulfillment mt-2 delivery-options ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
-  <label class="option ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}">
-    <input type="radio" name="cart-delivery-type-${pUUID}" value="ship" ${summaryItem.suggestedFulfillment !== 'pickup' ? 'checked' : ''} ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}/>
-    <span class="custom-radio"></span>
-    <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
-  </label>
-  <label class="option ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'}">
-    <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'} />
-    <span class="custom-radio"></span>
-    <span class="pli-radio-pickup-store-name">
-      <isif condition="${!empty(Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name))}">
-          <isprint value="${Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name)}" />
-      <iselse>
-          店で受け取り
-      </isif>
-    </span>
-  </label>
-  <div class="bopiserrortext ${summaryItem.requestedQty > bopisAvailableQty ? '' :'d-none'}">
-    <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
-  </div>
-</div>
+<isif condition="${!empty(pdict.summaryItem) || (summaryItem && summaryItem.suggestedFulfillment)}">
+    <div class="pli-fulfillment mt-2 delivery-options ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}" data-puuid="${pUUID}" data-action="${URLUtils.url('Cart-SetFulfillmentType')}">
+        <label class="option ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}">
+            <input type="radio" name="cart-delivery-type-${pUUID}" value="ship" ${summaryItem.suggestedFulfillment !== 'pickup' ? 'checked' : ''} ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}/>
+            <span class="custom-radio"></span>
+            <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
+        </label>
+        <label class="option ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'}">
+            <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'} />
+            <span class="custom-radio"></span>
+            <span class="pli-radio-pickup-store-name">
+                <isif condition="${!empty(Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name))}">
+                    <isprint value="${Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name)}" />
+                <iselse>
+                    店で受け取り
+                </isif>
+            </span>
+        </label>
+        <div class="bopiserrortext ${summaryItem && summaryItem.requestedQty > bopisAvailableQty ? '' :'d-none'}">
+            <p class="mb-0 bopiserrortextnew">${Resource.msg("bopis.cart.errortext", "cart", null)}</p>
+        </div>
+    </div>
+</isif>
