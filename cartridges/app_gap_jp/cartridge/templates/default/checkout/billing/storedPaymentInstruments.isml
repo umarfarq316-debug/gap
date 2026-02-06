@@ -16,7 +16,7 @@
                         <label class="form-control-label" for="saved-payment-security-code">
                             <isprint value="${Resource.msg('label.credit.card-security.code','checkout',null)}" encoding="off" />
                         </label>
-                        <input type="text" class="form-control saved-payment-security-code" id="saved-payment-security-code" minlength="3" maxlength="4"
+                        <input type="number" class="form-control saved-payment-security-code cvv-input" id="saved-payment-security-code" minlength="3" maxlength="4"
                             aria-describedby="savedPaymentSecurityCodeInvalidMessage"
                             data-missing-error="${Resource.msg('error.card.info.missing.securityCode','forms',null)}"
                             data-invalid-number="${Resource.msg("error.security.code.not3or4", "creditCard", null)}"
