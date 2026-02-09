@@ -159,6 +159,7 @@ server.get("GetStores", function (req, res, next) {
     var storeAPI = require("*/cartridge/scripts/api/storeInventoryAPI");
     var storeInventory = require("*/cartridge/scripts/helpers/storeInventory");
     var Logger = require("dw/system/Logger").getLogger("StoreInventory");
+    var bopisEnabled = preferences.isEnabled("enableBOPIS");
     var params = req.querystring;
     var productId = req.querystring.productId;
     var brand  =  brandHelper.isGAPBrand() ? "GAP" : "BR"; 
@@ -181,7 +182,8 @@ server.get("GetStores", function (req, res, next) {
             storesId.push(parseInt(store.ID, 10));
             bopisMetaByStore[store.ID] = {
                 isBopisEnabled: store.custom.isBopisEnabled ? store.custom.isBopisEnabled : false,
-                bopisInventoryListId: store.custom.inventoryListId ? store.custom.inventoryListId : null
+                bopisInventoryListId: store.custom.inventoryListId ? store.custom.inventoryListId : null,
+                storeDisplayOrder: !empty(store.custom.storeDisplayOrder) ? Number(store.custom.storeDisplayOrder) : 9999
             };
         }
     }
@@ -203,10 +205,10 @@ server.get("GetStores", function (req, res, next) {
                     storeInventoryList.forEach(function (row) {
                         // row.storeId should already be in your helper’s model; if different, map accordingly
                         var idStr = row.ID;
-                        var meta = bopisMetaByStore[idStr];
-                        if (meta) {
-                            row.isBopisEnabled = meta.isBopisEnabled;
-                            row.bopisInventoryListId = meta.bopisInventoryListId;
+                        if (bopisEnabled) {
+                            var meta = bopisMetaByStore[idStr];
+                            row.isBopisEnabled = meta ? meta.isBopisEnabled : false;
+                            row.bopisInventoryListId = meta ? meta.bopisInventoryListId : null;
                         } else {
                             row.isBopisEnabled = false;
                             row.bopisInventoryListId = null;
@@ -215,7 +217,10 @@ server.get("GetStores", function (req, res, next) {
                 }
 
                 if (!empty (storeInventoryList) && (storeInventoryList.length > 0)) {
-                    res.json(storeInventoryList);
+                    res.json({
+                        bopisEnabled: bopisEnabled,
+                        stores: storeInventoryList
+                    });
                 } else {
                     res.json({
                         noStoreMsg: Resource.msg("no.stores", "storeInventory", null)

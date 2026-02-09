@@ -51,10 +51,15 @@ function updatePrefecture() {
                     $(".no-store-msg").show();
                     $("#district").prop('disabled', true);
                 } else {
-                    var storesHtml = renderStores(data);
+                    // NEW: normalize response
+                    var bopisEnabled = data && data.bopisEnabled === true;
+                    var storesPayload = data && data.stores ? data.stores : data;
+
+                    var storesHtml = renderStores(storesPayload, bopisEnabled);
                     $('.stores-container').empty();
                     $('.stores-container').html(storesHtml);
                     $(".store-time").show();
+
                     if ($("header").hasClass("br")) {
                         $('#store-checkbox').prop('checked', false);
                     } else {
@@ -65,8 +70,8 @@ function updatePrefecture() {
                         $("#district").prop('disabled', true);
                         $("#district").parent().removeClass("moveup-label");
                     }
-                    const inStockStores = Object.values(data).filter(store => store.status === 'IN_STOCK'); 
-                    const lowStockStores = Object.values(data).filter(store => store.status === 'LOW_STOCK'); 
+                    const inStockStores = Object.values(storesPayload).filter(store => store.status === 'IN_STOCK');
+                    const lowStockStores = Object.values(storesPayload).filter(store => store.status === 'LOW_STOCK');
                     if (inStockStores.length === 0 && lowStockStores.length === 0) {
                         $('.no-store-msg').text('在庫ありの店舗が見つかりませんでした。');
                         $('.no-store-msg').show();
@@ -84,7 +89,7 @@ function updatePrefecture() {
     });
 }
 
-function generateStoreHtml(store) {
+function generateStoreHtml(store, bopisEnabled) {
     var statusText = '';
     var statusClass = '';
 
@@ -103,7 +108,7 @@ function generateStoreHtml(store) {
             break;
     }
 
-    var bopisBadge = store.isBopisEnabled
+    var bopisBadge = (bopisEnabled &&store.isBopisEnabled)
         ? "店舗受け取り可能"
         : "";
 
@@ -151,26 +156,38 @@ function generateStoreHtml(store) {
     `;
 }
 
-function renderStores(stores) {
+function renderStores(stores, bopisEnabled) {
     // Convert the object into an array if it's not already
     var storesArray = Object.keys(stores).map(function(key) {
         return stores[key];
     });
 
     // Sort the stores array by stock status
-    storesArray.sort(function(a, b) {
-        var statusOrder = {
-            'IN_STOCK': 1,
-            'LOW_STOCK': 2,
-            'OUT_OF_STOCK': 3
-        };
-        return statusOrder[a.status] - statusOrder[b.status];
+    var statusOrder = { IN_STOCK: 1, LOW_STOCK: 2, OUT_OF_STOCK: 3 };
+
+    storesArray.sort(function (a, b) {
+        // 1) stock bucket
+        var s = (statusOrder[a.status] || 99) - (statusOrder[b.status] || 99);
+        if (s !== 0) return s;
+
+        // 2) bopis first (only within same stock bucket)
+        var ab = a.isBopisEnabled === true ? 1 : 0;
+        var bb = b.isBopisEnabled === true ? 1 : 0;
+        if (ab !== bb) return bb - ab;
+
+        // 3) storeDisplayOrder (higher first to match)
+        var ao = Number(a.storeDisplayOrder || 0);
+        var bo = Number(b.storeDisplayOrder || 0);
+        if (ao !== bo) return bo - ao;
+
+        // fallback
+        return String(a.ID).localeCompare(String(b.ID));
     });
 
     // Generate the HTML for sorted stores
     var storesHtml = "";
     for (var i = 0; i < storesArray.length; i++) {
-        storesHtml += generateStoreHtml(storesArray[i]);
+        storesHtml += generateStoreHtml(storesArray[i], bopisEnabled);
     }
 
     return storesHtml;
@@ -188,22 +205,23 @@ function getStores() {
             url: dataurl,
             dataType: "json",
             type: "GET",
-            success: function (storeInventoryList) {
-                // var storeInventoryLists = storeInventoryList;
+            success: function (data) {
+                var bopisEnabled = data && data.bopisEnabled === true;
+                var storeInventoryList = data && data.stores ? data.stores : data;
                 if (storeInventoryList.noStoreMsg) {
                     $(".no-store-msg").text(storeInventoryList.noStoreMsg);
                     $(".store-time").hide();
-                    $(".no-store-msg").show()
-                } else {         
-                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK'); 
-                    const lowStockStores = Object.values(storeInventoryList).filter(store => store.status === 'LOW_STOCK');       
+                    $(".no-store-msg").show();
+                } else {
+                    const inStockStores = Object.values(storeInventoryList).filter(store => store.status === 'IN_STOCK');
+                    const lowStockStores = Object.values(storeInventoryList).filter(store => store.status === 'LOW_STOCK');
                     $(".store-time").show();
                     if ($("header").hasClass("br")) {
                         $('#store-checkbox').prop('checked', false);
                     } else {
                         $('#store-checkbox').prop('checked', true);
                     }
-                    var storesHtml = renderStores(storeInventoryList);
+                    var storesHtml = renderStores(storeInventoryList, bopisEnabled);
                     $('.stores-container').empty();
                     $(".stores-container").html(storesHtml);
                     if (inStockStores.length === 0 && lowStockStores.length === 0) {
