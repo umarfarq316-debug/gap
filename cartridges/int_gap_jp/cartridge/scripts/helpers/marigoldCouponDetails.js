@@ -62,18 +62,7 @@ MarigoldCouponDetails.prototype.getCoupon = function (couponID) {
     var Logger = require("dw/system/Logger");
 
     try {
-        var ssoToken = marigold.refreshSSOToken(null);
-        if (!ssoToken) {
-            Logger.error("Failed to refresh SSO token.");
-            return this;
-        }
-        var couponDetail = marigold.getCouponDetails(ssoToken, couponID);
-        if (couponDetail && couponDetail.error && (couponDetail.error.message.name)) {
-            var newSSOToken = marigold.refreshSSOToken(couponDetail.error.message.name);
-            if (newSSOToken && newSSOToken.access_token) {
-                couponDetail = marigold.getCouponDetails(newSSOToken.access_token, couponID);
-            }
-        }
+        var couponDetail = marigold.getCouponDetails(couponID);
 
         this.raw = couponDetail && !couponDetail.error && !empty(couponDetail.data) ? couponDetail.data : null;
 
