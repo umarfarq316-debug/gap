@@ -547,13 +547,25 @@
         line-height: 20px;
     }
     .store-timmings-details {
-        .down-arrow {
-            margin-left: 8px;
-            transform: rotate(180deg);
-            position: relative;
-            top: 3px;
-            cursor: pointer;
-            height: 16px;
+        .history-store-hour-collapsible {
+            text-decoration: none;
+
+            .svg-icon-arrow-up,
+            .svg-icon-arrow-down {
+                display: flex;
+                height: 20px;
+            }
+            &.mobile-collapsible[aria-expanded=false] {
+                .svg-icon-arrow-up {
+                    display: none;
+                }
+            }
+
+            &.mobile-collapsible[aria-expanded=true] {
+                .svg-icon-arrow-down {
+                    display: none;
+                }
+            }
         }
     }
 }
