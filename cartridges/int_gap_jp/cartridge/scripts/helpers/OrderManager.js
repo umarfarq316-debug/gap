@@ -451,10 +451,7 @@ OrderManager.prototype = {
                     break;
             }
 
-            var currentPriceValue = unitSalePrice.value <= 0 ? unitStandardPrice.value : unitSalePrice.value;
-            if (currentPriceValue < 0) {
-                currentPriceValue = proratedLineCharge.currentPrice;
-            }
+            var currentPriceValue = !empty(proratedLineCharge.currentPrice) ? proratedLineCharge.currentPrice : unitSalePrice.value;
             var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
 
@@ -471,9 +468,9 @@ OrderManager.prototype = {
             }
 
             return {
-                current_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
+                current_price: unitSalePrice.value <= 0 ? parseFloat(formatUtil.formatMoneyValue(unitStandardPrice.value)) : parseFloat(formatUtil.formatMoneyValue(unitSalePrice.value)),
                 list_price: unitSalePrice.value > 0 ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
-                retail_price:  parseFloat(formatUtil.formatMoneyValue(unitStandardPrice)),
+                retail_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
                 type: priceType
             };
         } catch (error) {
