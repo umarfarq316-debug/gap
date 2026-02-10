@@ -1,4 +1,4 @@
-
+<isinclude template="components/modules" sf-toolkit="on" />
 <div class="new-card BOPIS-order-details">
     <div class="new-card-header">
         <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />（<span class="prod-count"> ${pdict.order.pickupItems.length.toFixed(0)} </span> 点）
@@ -25,19 +25,18 @@
         </div>
         <div class="store-business-hours">
             <div class="store-business-hours-label" >
-                <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" /> </div>
-            
-                <div class="store-timmings-details">
-                    <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
-                        <div class="d-flex justify-content-between">
-                            <div class="right-header" id="current-day-opening-time"></div>
-                        </div>
-                    </a>
-                </div>
-                     
-                
+            <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" /> </div>
+            <div class="store-timmings-details">
+                <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks history-store-hour-collapsible mobile-collapsible">
+                    <div class="d-flex justify-content-between">
+                        <div class="right-header pe-1" id="current-day-opening-time"></div>
+                        <isinlinesvg svg_src="icon-arrow-down" svg_width="12" />
+                        <isinlinesvg svg_src="icon-arrow-up" svg_width="12" />
+                    </div>
+                </a>
+            </div>
         </div>
-        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+        <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
                     <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
                 </div>
         <div class="notification-bar d-flex align-items-center">
