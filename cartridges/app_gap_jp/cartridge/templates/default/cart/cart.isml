@@ -77,69 +77,71 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}">
-                                <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
-                                    <div class="d-flex justify-content-between">
-                                        <div>
-                                            <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}" data-storebrand="${pdict.summary.storeInfo.storeBrand}">
-                                                <isprint value="${pdict.summary.storeInfo.name}" encoding="off" />
+                            <isif condition="${pdict.summary.inStockCount > 0}">
+                                <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}">
+                                    <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <div id="selected-store-name" class="selected-store-name text-subtitle-16 text-black-100" data-storeid="${pdict.summary.storeInfo.id}" data-storebrand="${pdict.summary.storeInfo.storeBrand}">
+                                                    <isprint value="${pdict.summary.storeInfo.name}" encoding="off" />
+                                                </div>
                                             </div>
+                                            <div class="right-header text-black-90">${Resource.msg("bopis.selected.store.details.label", "cart", null)}</div>
                                         </div>
-                                        <div class="right-header text-black-90">${Resource.msg("bopis.selected.store.details.label", "cart", null)}</div>
+                                    </a>
+                                    <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
                                     </div>
-                                </a>
-                                <div id="bopis-slected-store-collapse" class="collapse collapse-content" data-parent="#bopis-slected-store-collapse" role="tabpanel" aria-labelledby="heading-material">
-                                </div>
-                                <div class="selected-store-details">
-                                    <div id="selected-store-distance" class="text-subtitle-12 text-black-80" data-action="${URLUtils.url('Stores-GetStoreDistance')}"></div>
-                                    <div id="selected-store-inventory-info" class="my-2">
-                                        <div class="bopis-inv-summary position-relative">
-                                            <span class="d-flex">
-                                                <span class="d-inline-flex align-self-center success-box-round ">
-                                                    <svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
-                                                    </svg>
-                                                </span>
-                                                <span class="stock-availability-message text-subtitle-14 text-black-100">${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
-                                                <span class="d-inline-flex align-self-center custom-tooltip">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z" stroke="#6B6B6B" stroke-linecap="round" stroke-linejoin="round"/>
-                                                        <path d="M8 10.6667V8" stroke="#6B6B6B" stroke-linecap="square" stroke-linejoin="round"/>
-                                                        <path d="M8 4.66663V5.99996" stroke="#6B6B6B"/>
-                                                    </svg>
-                                                    <span class="tooltiptext">
-                                                        ${Resource.msg("bopis.selected.store.tooltip.text", "cart", null)}
+                                    <div class="selected-store-details">
+                                        <div id="selected-store-distance" class="text-subtitle-12 text-black-80" data-action="${URLUtils.url('Stores-GetStoreDistance')}"></div>
+                                        <div id="selected-store-inventory-info" class="my-2">
+                                            <div class="bopis-inv-summary position-relative">
+                                                <span class="d-flex">
+                                                    <span class="d-inline-flex align-self-center success-box-round ">
+                                                        <svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="stock-availability-message text-subtitle-14 text-black-100">${Resource.msgf("bopis.label.stock.availability.message", "cart", null, pdict.summary.totalSkus, pdict.summary.inStockCount)}</span>
+                                                    <span class="d-inline-flex align-self-center custom-tooltip">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z" stroke="#6B6B6B" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M8 10.6667V8" stroke="#6B6B6B" stroke-linecap="square" stroke-linejoin="round"/>
+                                                            <path d="M8 4.66663V5.99996" stroke="#6B6B6B"/>
+                                                        </svg>
+                                                        <span class="tooltiptext">
+                                                            ${Resource.msg("bopis.selected.store.tooltip.text", "cart", null)}
+                                                        </span>
                                                     </span>
                                                 </span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div id="selected-store-address" class="d-none">
-                                        <div class="row text-subtitle-14 text-black-100">
-                                            <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
-                                            <div class="col-9">
-                                                <div id="store-address-1" class="store-address-line-1"><isprint value="${pdict.summary.storeInfo.address1}" encoding="off" /></div>
-                                                <div class="store-address-line-2">
-                                                    <span id="store-address-2"><isprint value="${pdict.summary.storeInfo.address2}" encoding="off" /></span>
-                                                    <span id="store-city"><isprint value="${pdict.summary.storeInfo.city}" encoding="off" /></span>
-                                                </div>
                                             </div>
                                         </div>
-                                        <div id="store-open-hours-details" class="store-open-hours-details">
-                                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible opening-hour-collapsible mb-0">
-                                                <div class="row text-subtitle-14 text-black-100">
-                                                    <div class="col-3 store-opening-hour font-weight-500">${Resource.msg("bopis.selected.store.opening-hour", "cart", null)}</div>
-                                                    <div class="col-9 today-store-opening-hour right-header font-weight-400" id="current-day-opening-time"></div>
+                                        <div id="selected-store-address" class="d-none">
+                                            <div class="row text-subtitle-14 text-black-100">
+                                                <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
+                                                <div class="col-9">
+                                                    <div id="store-address-1" class="store-address-line-1"><isprint value="${pdict.summary.storeInfo.address1}" encoding="off" /></div>
+                                                    <div class="store-address-line-2">
+                                                        <span id="store-address-2"><isprint value="${pdict.summary.storeInfo.address2}" encoding="off" /></span>
+                                                        <span id="store-city"><isprint value="${pdict.summary.storeInfo.city}" encoding="off" /></span>
+                                                    </div>
                                                 </div>
-                                            </a>
-                                            <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
-                                                <isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/>
                                             </div>
+                                            <div id="store-open-hours-details" class="store-open-hours-details">
+                                                <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible opening-hour-collapsible mb-0">
+                                                    <div class="row text-subtitle-14 text-black-100">
+                                                        <div class="col-3 store-opening-hour font-weight-500">${Resource.msg("bopis.selected.store.opening-hour", "cart", null)}</div>
+                                                        <div class="col-9 today-store-opening-hour right-header font-weight-400" id="current-day-opening-time"></div>
+                                                    </div>
+                                                </a>
+                                                <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                                                    <isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/>
+                                                </div>
+                                            </div>
+                                            <div id="today-hours"></div>
                                         </div>
-                                        <div id="today-hours"></div>
                                     </div>
                                 </div>
-                            </div>
+                            </isif>
                         </isif>
                         <!---product cards--->
                         <div class="products-card-wrapper">
