@@ -458,9 +458,6 @@ OrderManager.prototype = {
             var currentPrice = new Money(currentPriceValue, currencyCode);
             var taxAmount, taxBasisAmount, unitTax, uniTaxBasis;
 
-            var retailPriceValue = !empty(proratedLineCharge.currentPrice) ? proratedLineCharge.currentPrice : unitSalePrice.value;
-            var retailPrice = new Money(retailPriceValue, currencyCode);
-
             if (taxLine) {
                 unitTax = taxLine.unitTax;
                 uniTaxBasis = taxLine.unitTaxable;
@@ -476,7 +473,7 @@ OrderManager.prototype = {
             return {
                 current_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
                 list_price: unitSalePrice.value > 0 ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
-                retail_price: parseFloat(formatUtil.formatMoneyValue(retailPrice)),
+                retail_price: parseFloat(formatUtil.formatMoneyValue(currentPrice)),
                 type: priceType
             };
         } catch (error) {
