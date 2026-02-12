@@ -360,8 +360,7 @@
         width: 100%;
     }
 
-    + .invalid-feedback {
-        position: absolute;
+    + .invalid-feedback { 
         top: rem-calc(40);
         left: rem-calc(-16);
     }
@@ -375,4 +374,14 @@
 
 .is-error {
     border-color: $dark-red !important;
+}
+
+.cvv-input::-webkit-inner-spin-button,
+.cvv-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cvv-input {
+    -moz-appearance: textfield;
 }
