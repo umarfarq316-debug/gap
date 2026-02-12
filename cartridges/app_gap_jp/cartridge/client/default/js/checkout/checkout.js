@@ -137,6 +137,37 @@ var address = require("../components/address");
                 form.submit();
             }
             checkCreditCardExpiry();
+
+            $(".submitpaymentvalidate").on("click", function (e) {
+                const $btn = $(this);
+
+                // Remove existing error (avoid duplicate messages)
+                $(".payment-error-msg").remove();
+
+                let hasExpiredCard = false;
+
+                $(".saved-payment-instrument").each(function () {
+                    const $card = $(this);
+
+                    if ($card.hasClass("selected-payment") && $card.hasClass("card-expired")) {
+                        hasExpiredCard = true;
+                    }
+                });
+
+                if (hasExpiredCard) {
+                    e.preventDefault(); // stop form submission
+
+                    const errorHtml = `
+                        <div class="payment-error-msg text-danger mb-1">
+                                有効なカードを選択、または新しいクレジットカードを登録してください。
+                        </div>
+                    `;
+
+                    // Insert error above button
+                    $btn.before(errorHtml);
+                }
+            });
+
         });
 
 

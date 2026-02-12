@@ -792,4 +792,7 @@ header {
 .saved-payment-instrument.card-expired {
     background: #efefef;
     pointer-events: none;
+    .custom-radio, .cvv-input, .saved-security-code {
+        display: none;
+    }
 }
