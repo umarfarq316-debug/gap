@@ -179,6 +179,7 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
+        COHelpers.setBrandCode(order);
         var paypayAuthFraudResponseResult = PayPayAuthFraudHelper.processPayPayAuthFraud(order, null, redirectResult);
 
         if (paypayAuthFraudResponseResult.error) {
