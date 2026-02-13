@@ -158,7 +158,7 @@ var address = require("../components/address");
                     e.preventDefault(); // stop form submission
 
                     const errorHtml = `
-                        <div class="payment-error-msg text-danger mb-1">
+                        <div class="payment-error-msg text-danger mb-1 expired-card-err">
                                 有効なカードを選択、または新しいクレジットカードを登録してください。
                         </div>
                     `;
