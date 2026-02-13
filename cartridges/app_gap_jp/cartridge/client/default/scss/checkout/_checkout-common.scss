@@ -191,6 +191,7 @@ header {
 
         .continue-checkout-btn {
             display: none;
+            font-family: "Helvetica Neue";
 
             @include media-breakpoint-down(lg) {
                 display: block;
@@ -689,10 +690,13 @@ header {
             }
 
             .add-promo-code {
-                color: $venice-blue;
+                color: $nero;
                 font-size: rem-calc(14);
                 line-height: rem-calc(20);
                 font-weight: 400;
+                font-family: "Helvetica Neue";
+                text-decoration-line: underline;
+                text-underline-position: from-font;
             }
 
             .merchant-total {
