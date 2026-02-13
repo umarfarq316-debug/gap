@@ -1,6 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="gaiaxConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxConfiguration")}" scope="page"/>
 <isset name="fmConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("fmConfiguration")}" scope="page"/>
+<isset name="earnedRewardPoints" value="${pdict.earnedRewardPoints}" scope="page" />
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isdecorate template="common/layout/page">
     <isscript>

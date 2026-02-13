@@ -1251,6 +1251,7 @@ module.exports = function () {
                     $(document).trigger("utag:savedForLater", productID);
                     $(document).trigger("utag:afterSavedForLater", productID);
                 }
+                $("#reward-point-value").html(data.earnedRewardPoints);
 
                 $("body").trigger("cart:update", data);
 
@@ -1355,6 +1356,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                        $("#reward-point-value").html(data.earnedRewardPoints);
                         freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateApproachingDiscounts(data.approachingDiscounts);

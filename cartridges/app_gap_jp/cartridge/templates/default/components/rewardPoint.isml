@@ -1,0 +1,24 @@
+<isinclude template="components/modules" sf-toolkit="on" />
+<isif condition="${customer.authenticated}">
+    <hr class="total-item-divider summary-reward-point-container-up-divider mb-2" />
+    <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between">
+        <div class="d-flex">
+            <span class="me-1">
+                ${Resource.msg("label.expected.reward.point.title", "common", null)}
+            </span>
+            <span class="tooltip-wrapper">
+                <isinlinesvg svg_src="icon-info" svg_width="16" />
+                <div class="custom-tooltip-body">
+                    <isprint value="${Resource.msgf("label.expected.reward.help", "common", null, URLUtils.url('CustomerService-HelpPage'))}" encoding="off"/>
+                </div>
+            </span>
+        </div>
+        <div class="reward-point">
+            <span id="reward-point-value" class="reward-point-value">${earnedRewardPoints}</span>
+            <span class="reward-point-label text-subtitle-12 fw-bold">
+                <isprint value="${Resource.msgf("label.expected.reward.point", "common", null)}"/>
+            </span>
+        </div>
+    </div>
+    <hr class="total-item-divider summary-reward-point-container-down-divider mt-2" />
+</isif>

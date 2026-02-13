@@ -12,6 +12,7 @@
             ${pdict.order.priceTotal}
         </span>
     </span>
+    <isinclude template="components/rewardPoint" sf-toolkit="on" />
     <div class="user-acknowledgement-text">
         <isif condition="${IsGAPBrand}">
             <iscontentasset aid="order-review-user-acknowledgement" />

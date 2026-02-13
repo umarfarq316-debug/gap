@@ -11,6 +11,7 @@
             ns: "shoppingBag"
         };
     </isscript>
+    <isset name="earnedRewardPoints" value="${pdict.earnedRewardPoints}" scope="page" />
     <div class="cart-components">
         <iscomment> LLSI Auto Login enablement for Cart Page </iscomment>
         <isif condition="${!pdict.CurrentCustomer.authenticated}">

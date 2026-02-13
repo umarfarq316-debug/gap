@@ -76,7 +76,7 @@
         </div>
     </div>
     <hr class="total-item-divider">
-
+    <isinclude template="components/rewardPoint" sf-toolkit="on" />
     <div class="col-12 checkout-submit">
         <a href="${URLUtils.https('Checkout-Begin')}" class="btn btn-primary btn-block continue-checkout-btn">
             ${Resource.msg('button.checkout.submit','cart',null)}
