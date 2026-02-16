@@ -137,6 +137,50 @@ function updateProfile(form, access_token) {
     }
 }
 
+function getAvailablePoints(memberID) {
+    try {
+        
+        var marigoldAuthToken = session.privacy.marigoldAuthToken;
+
+        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken);
+        if (newTokenResponse && newTokenResponse.error) {
+            var authResponse = getOAuthMarigoldAPI();
+            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token);
+            if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
+                Logger.error("Failed to retrieve new SSO token after token refresh.");
+                Logger.error("Failed to retrieve SSO token after OAuth refresh.");
+                return null;
+            }
+        }
+
+        if (newTokenResponse && newTokenResponse.data && newTokenResponse.data.access_token) {
+            session.privacy.ssoToken = newTokenResponse.data.access_token;
+        }
+        var access_token = session.privacy.ssoToken;
+        
+        
+        var path = ApiConstants.MARIGOLD_MEMBER_SUMMARY_ENDPOINT + "?with_metric_expiration=" + true;
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var memberSummaryResponse = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+        
+        return memberSummaryResponse.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during getting member : {0}", error.message);
+
+        return {
+            error: true
+        };
+    }    
+}
+
 /**
  * @description Gets the list of coupon data associated with the Marigold member
  * @param {String} External memberID
@@ -300,6 +344,7 @@ module.exports = {
     createMarigoldMemberSSO: createMarigoldMemberSSO,
     updateProfile: updateProfile,
     getMarigoldMemberSummary: getMarigoldMemberSummary,
+    getAvailablePoints: getAvailablePoints,
     getCouponDetails: getCouponDetails,
     getMemberProfile: getMemberProfile,
     redeemCoupon: redeemCoupon,

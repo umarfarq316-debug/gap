@@ -1926,6 +1926,15 @@
     }
 }
 
+.rewards-redeem-text {
+    line-height: rem-calc(20);
+
+    span a {
+        color: $venice-blue; 
+    }
+}
+
+
 .totals .promos-coupons .coupon-main .promo-code-input .coupon-code-field {
     margin-right: 8px;
     font-size: 16px;
@@ -1943,3 +1952,4 @@
     line-height: 24px; /* 171.429% */
     letter-spacing: 0.28px;
 }
+
