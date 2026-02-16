@@ -218,3 +218,34 @@
         line-height: 20px;
     }
 }
+
+.rewards-heading.d-flex.align-items-center {
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 24px;
+}
+.rewards-redeem-text.mb-1 {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 22px;
+}
+
+.rewards-section .rewards-content .apply-reward-btn {
+    width: 133%;
+}
+.coupon-info.instrument-info {
+    display: flex;
+    width: 133%;
+    justify-content: space-between;
+    padding-right: 0 !important;
+}
+.rewards-section .rewards-content .coupon-info-card .offer-details a {
+    color: black;
+    text-decoration: underline;
+}
+.brand-icon img {
+    width: 25px;
+    height: 25px;
+}

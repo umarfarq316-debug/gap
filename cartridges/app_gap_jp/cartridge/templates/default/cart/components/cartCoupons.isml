@@ -6,7 +6,7 @@
 
     <div class="col-12 rewards-container">
         <div class="rewards-heading d-flex align-items-center">
-            <isinlinesvg svg_src="icon-rewards-star" svg_width="24" />
+            <isinlinesvg svg_src="icon-coupon" svg_width="24" />
             <p class="mb-0">${Resource.msg('label.coupons.heading','cart',null)}</p>
         </div>
         <hr class="line-header-divider">
@@ -34,7 +34,7 @@
                                     </span>
                                     <ul class="coupon-info instrument-info my-2">
                                         <isif condition="${!!reward.couponCode}">
-                                            <li class="coupon-info-item">
+                                            <li class="coupon-info-item d-none">
                                                 <isprint value="${Resource.msgf("label.coupons.code", "account", null, reward.couponCode)}" />
                                             </li>
                                         </isif>
@@ -92,10 +92,23 @@
             </div>
         <iselse>
             <div class="rewards-content">
-                <p class="rewards-coupon-text mb-0">
+                <p class="rewards-coupon-text mb-0 d-none">
                     <isprint value="${Resource.msg('label.coupons.available','cart',null)}" />
-                </p>
+                </p> 
                 <p class="rewards-redeem-text mb-1">
+                    <isprint value="${Resource.msg('label.coupons.redeem','cart',null)}" />
+                    <span class="login-link-text">
+                        <a href="${URLUtils.url("Login-Show")}" target="_blank" rel="noopener">
+                            ログイン
+                        </a>
+                    </span>
+                    または
+                    <span class="login-link-text">
+                        <a href="${URLUtils.https('Login-Show', 'action', 'register')}" target="_blank" rel="noopener">
+                            会員登録
+                        </a>
+                    </span>
+                    が必要です。
                     <span> ${Resource.msg('label.membership.text','cart',null)} <a href="${URLUtils.url("Login-Show")}" target="_blank" rel="noopener">ログイン</a>または<a href="${URLUtils.url("Login-Show", "action", "register","sourceApp", pdict.sourceApp)}" target="_blank" rel="noopener">会員登録</a>が必要です。</span>
                 </p>
             </div>
