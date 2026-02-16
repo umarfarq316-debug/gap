@@ -240,7 +240,9 @@ var icons = {
     "icon-profile":
         "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'><path d='M16.6663 17.5V15.8333C16.6663 13.9924 15.174 12.5 13.333 12.5H6.66634C4.82539 12.5 3.33301 13.9924 3.33301 15.8333V17.5' stroke='#404040' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/><path fill-rule='evenodd' clip-rule='evenodd' d='M10.0003 9.16667C11.8413 9.16667 13.3337 7.67428 13.3337 5.83333C13.3337 3.99238 11.8413 2.5 10.0003 2.5C8.15938 2.5 6.66699 3.99238 6.66699 5.83333C6.66699 7.67428 8.15938 9.16667 10.0003 9.16667Z' stroke='#404040' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
     "icon-44-error":
-        "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none'><circle cx='22' cy='22' r='16' stroke='#6B6B6B' stroke-width='2'/><path d='M23 15H21V24H23V15Z' fill='#6B6B6B'/><path d='M23 25.9727H21V27.9727H23V25.9727Z' fill='#6B6B6B'/></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none'><circle cx='22' cy='22' r='16' stroke='#6B6B6B' stroke-width='2'/><path d='M23 15H21V24H23V15Z' fill='#6B6B6B'/><path d='M23 25.9727H21V27.9727H23V25.9727Z' fill='#6B6B6B'/></svg>",
+    "icon-info":
+        "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'><path fill-rule='evenodd' clip-rule='evenodd' d='M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z' stroke='#6B6B6B' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 10.6667V8' stroke='#6B6B6B' stroke-linecap='square' stroke-linejoin='round'/><path d='M8 4.66663V5.99996' stroke='#6B6B6B'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {

@@ -2,6 +2,26 @@
 
 var _ = require("lodash");
 
+var $rewardPointBlock = $('.summary-reward-point-container');
+var $rewardTooltipBody = $rewardPointBlock.find('.custom-tooltip-body');
+$(document).on('click', function (e) {
+    var $target = $(e.target);
+    // Clicked on icon
+    if ($target.closest('.summary-reward-point-container .svg-wrapper.svg-icon-info').length) {
+        var $icon = $target.closest('.svg-wrapper.svg-icon-info');
+        var $currentTooltip = $icon.siblings($rewardTooltipBody);
+        $($rewardTooltipBody).not($currentTooltip).hide();
+        $currentTooltip.toggle();
+        return;
+    }
+    // Clicked inside tooltip (including <a>)
+    if ($target.closest($rewardTooltipBody).length) {
+        return; // Do nothing, keep tooltip open
+    }
+    // Outside click
+    $($rewardTooltipBody).hide();
+});
+
 module.exports = {
     //Formats the string with the provided arguments substituted for placeholders ({n}).
     formatString: function (str) {

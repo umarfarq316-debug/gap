@@ -63,6 +63,16 @@
                 padding: 2.4rem 0 !important;
             }
         }
+        .checkout-order-total-summary {
+            .order-total-summary {
+                .summary-reward-point-container-up-divider {
+                    margin-top: 16px;
+                }
+                .summary-reward-point-container-down-divider {
+                    display: none;
+                }
+            }
+        }
     }
 
     .card-header {
@@ -181,6 +191,17 @@
                 .product-image {
                     height: rem-calc(116);
                 }
+            }
+        }
+    }
+
+    .checkout-order-total-summary {
+        .order-total-summary {
+            .summary-reward-point-container-up-divider {
+                margin-top: 16px;
+            }
+            .summary-reward-point-container-down-divider {
+                display: none;
             }
         }
     }
