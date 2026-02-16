@@ -652,7 +652,7 @@ header {
         .grand-total-price {
             @include media-breakpoint-down(lg) {
                 position: relative;
-                right: rem-calc(15);
+                // right: rem-calc(15);
             }
 
             .total-text {
@@ -676,8 +676,10 @@ header {
                 @include media-breakpoint-down(lg) {
                     position: absolute;
                     top: rem-calc(20);
-                    right: rem-calc(-40);
+                    right: rem-calc(-15);
                     transform: rotate(180deg);
+                    width: rem-calc(16);
+                    height: rem-calc(16);
                 }
             }
 
@@ -685,7 +687,9 @@ header {
                 @include media-breakpoint-down(lg) {
                     position: absolute;
                     top: rem-calc(20);
-                    right: rem-calc(-40);
+                    right: rem-calc(-15);
+                    width: rem-calc(16);
+                    height: rem-calc(16);
                 }
             }
 
