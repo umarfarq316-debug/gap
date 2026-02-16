@@ -136,7 +136,6 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
-            checkCreditCardExpiry();
 
             $(".submitpaymentvalidate").on("click", function (e) {
                 const $btn = $(this);
@@ -890,8 +889,7 @@ var address = require("../components/address");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");                    
-                    checkCreditCardExpiry();
+                    members.gotoStage("payment");
                 });
 
                 //
@@ -1154,40 +1152,6 @@ $("select").on("blur", function () {
     }
 
 });
-
-$(".shipping-section .submit-shipping").on("click", function () {
-    setTimeout(function () {
-        checkCreditCardExpiry();
-    }, 2000);
-});
-
-function checkCreditCardExpiry() {
-    $(".saved-payment-instrument").each(function () {
-        const $card = $(this);
-
-        const expiryMonth = parseInt($card.data("expiry-month"), 10);  
-        const expiryYear = parseInt($card.data("expiry-year"), 10);    
-
-        if (!expiryMonth || !expiryYear) return;
-        const expiryDate = new Date(expiryYear, expiryMonth, 0);
-        expiryDate.setHours(23, 59, 59, 999);
-
-        const today = new Date();
-
-        if (today > expiryDate) { 
-            if ($card.find(".expired-card-error").length === 0) {
-                const errorHtml = `
-                    <div class="expired-card-error text-danger">
-                        有効期限が切れています。
-                    </div>
-                `; 
-                $card.append(errorHtml);
-            }
-            $card.addClass("card-expired");
-        }
-    });
-}
-
 
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
