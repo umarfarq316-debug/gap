@@ -109,6 +109,7 @@
                         </a>
                     </span>
                     が必要です。
+                    <span> ${Resource.msg('label.membership.text','cart',null)} <a href="${URLUtils.url("Login-Show")}" target="_blank" rel="noopener">ログイン</a>または<a href="${URLUtils.url("Login-Show", "action", "register","sourceApp", pdict.sourceApp)}" target="_blank" rel="noopener">会員登録</a>が必要です。</span>
                 </p>
             </div>
         </isif>

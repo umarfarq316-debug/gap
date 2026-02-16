@@ -193,8 +193,14 @@
     }
     .key-visual-img {
         text-align: center;
-        margin: 16px 0;
-        padding: 20px 30px;
+        padding:20px 30px 16px 30px;
+    }
+    .login-keyvisual-wrap {
+        padding-bottom: 20px;
+        margin: 16px;
+        p{
+            margin-bottom: 0;
+        }
     }
 }
 
