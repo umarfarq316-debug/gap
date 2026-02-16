@@ -1,0 +1,46 @@
+<isif condition="${pdict.activities && pdict.activities.length > 0}">
+    <ul>
+        <isloop items="${pdict.activities}" var="activity">
+           
+                <div class="points-history-row ">
+                    <div class="points-history-header d-flex justify-content-between">
+                        <div class="points-history-header-text">${activity.label}</div>
+                        <iscomment>
+                            <div class="points-history-logo">
+                                <isif condition="${activity.brand_key != null && activity.brand_key != '' && activity.brand_key != 'null' && activity.brand_key !=
+                                                 'undefined'}">
+                                    <img src="${URLUtils.staticURL('/images/brand/' + activity.brand_key + '-coupon.svg')}"
+                                        alt="${activity.brand_key} logo" />
+                                </isif>
+                            </div>
+                        </iscomment>
+                        <div class="points-history-logo">
+                            <isif condition="${activity.activity_type == 'sl_purchase' && activity.brand_key && activity.brand_key != 'null' && activity.brand_key !=
+                                             'undefined'}">
+                                <img src="${URLUtils.staticURL('/images/brand/' + activity.brand_key + '-coupon.svg')}"
+                                    alt="${activity.brand_key} logo" />
+                            <iselseif condition="${activity.activity_type == 'sl_reward'}" />
+                                <span class="points-history-text">クーポン</span>
+                            <iselseif condition="${activity.activity_type == 'action_based_program'}" />
+                                <span class="points-history-text">ボーナスポイント</span>
+                            </isif>    
+                        </div>
+                    </div>
+                    <div class="points-history-details d-flex justify-content-between">
+                        <div class="points-history-label">獲得ポイント</div>
+                        <div class="points-history-points-value">${activity.granted_points}</div>
+                    </div>
+                    <div class="points-history-details d-flex justify-content-between">
+                        <div class="points-history-label date">付与日</div>
+                        <div class="points-history-points-value">${activity.granted_date}</div>
+                    </div>
+                    <isif condition="${activity.order_type == 'Online'}">
+                        <div class="points-history-details d-flex justify-content-between">
+                            <div class="points-history-label date">注文番号</div>
+                            <div class="points-history-points-value">${activity.online_order_number}</div>
+                        </div>
+                    </isif>
+                </div>
+        </isloop>
+    </ul>
+</isif>

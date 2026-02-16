@@ -337,6 +337,71 @@ function refreshSSOToken() {
         : null;
 }
 
+/**
+ * @description Returns the Points History data for the customer
+ * @param {String} PageNumber
+ * @returns {Object} History data
+ */
+function getPointsHistory(page){
+    try {
+         var access_token = refreshSSOToken();
+        if (!access_token) {
+            return;
+        }
+        var marigoldConfig = preferences.getValue("marigoldPointsHistorySettings");
+        if (typeof marigoldConfig === 'string') {
+            marigoldConfig = JSON.parse(marigoldConfig);
+        }
+        var historyPeriod = marigoldConfig.historyPeriod ? marigoldConfig.historyPeriod : '24m';
+        var recordsPerPage = marigoldConfig.recordsPerPage ? marigoldConfig.recordsPerPage : 10;
+        var path = ApiConstants.MARIGOLD_POINTS_HISTORY_ENDPOINT + "?period=last" + historyPeriod + "&with_metric_change=true&with_detail=false&per_page=" + recordsPerPage + "&page="+page; 
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var memberSummaryResponse = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+
+        return memberSummaryResponse.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error while getting customer point history : {0}", error.message);
+        return {
+            error: true
+        };
+    } 
+
+}
+
+function getMemberSummary() {
+    try {
+         var access_token = refreshSSOToken();
+        if (!access_token) {
+            return;
+        }
+        var path = ApiConstants.MARIGOLD_SUMMARY_ENDPOINT + "?with_metric_expiration=true";
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var memberSummaryResponse = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+
+        return memberSummaryResponse.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error while getting customer summary : {0}", error.message);
+        return {
+            error: true
+        };
+    } 
+}
 
 module.exports = {
     getOAuthMarigoldAPI: getOAuthMarigoldAPI,
@@ -346,5 +411,7 @@ module.exports = {
     getCouponDetails: getCouponDetails,
     getMemberProfile: getMemberProfile,
     redeemCoupon: redeemCoupon,
-    refreshSSOToken: refreshSSOToken
+    refreshSSOToken: refreshSSOToken,
+    getPointsHistory: getPointsHistory,
+    getMemberSummary: getMemberSummary
 };
