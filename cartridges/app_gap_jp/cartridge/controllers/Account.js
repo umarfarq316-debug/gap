@@ -66,6 +66,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var profileHelper = require("*/cartridge/scripts/helpers/profile");
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
+    var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
 
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
@@ -122,6 +123,8 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         rewards.serviceErrorMessage = CouponListModel.serviceErrorMessage;
     }
 
+    var availablePointsModel = new MarigoldMemberAvailablePoint();
+    var availablePoints = availablePointsModel.getAvailablePoints();
     // set never remind (CRM) upgrade flag to customer profile
     if (dwCustomer.authenticated && req.querystring && req.querystring.doNotRemind) {
         if (dwCustomer.profile) {
@@ -157,6 +160,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             wishlistCount: wishlistCount,
             isCRMCustomer:isCRMCustomer,
             CRMProfile:CRMProfile,
+            availablePoints:availablePoints,
             isCRMEnabled: isCRMEnabled,
             isCRMProfileDeactivated: req.session.privacyCache.get("CRMProfileDeactivated"),
             rewards : rewards,
