@@ -8,7 +8,7 @@
     </isscript>
     <div class="container g-0 crm-account-page">
         <!---Breadcrumbs--->
-        <div class="d-none d-lg-block">
+        <div class="d-lg-block">
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         </div>
 
@@ -44,7 +44,7 @@
                                 </label>
                             </div>
                             <button type="submit" class="btn btn-primary w-100" disabled>
-                                <isprint value="${Resource.msg('button.account.withdrawal.registration', 'registration', null)}" encoding="on" />
+                                退会する
                             </button>
                         </form>
                     </isif>
@@ -54,7 +54,7 @@
         </div>
         <div class="back-to-account text-center">
             <a href="${pdict.breadcrumbs[0].url}">
-                <isprint value="${Resource.msg("membership.withdrawal.back.link", "account", null)}" encoding="on" />
+                マイアカウントへ戻る
             </a>
         </div>
     </div>

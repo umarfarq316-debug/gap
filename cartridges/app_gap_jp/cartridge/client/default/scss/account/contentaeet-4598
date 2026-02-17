@@ -1,0 +1,21 @@
+crm-membership-withdrawal-heading-gap
+crm-membership-withdrawal-heading-br
+
+crm-membership-withdrawal-body-gap
+crm-membership-withdrawal-body-br
+
+
+<h4>退会手続き</h4>
+
+<p class="withdrawal-content mb-1">退会をすると、アカウントを再発行することはできません。アカウントに紐づく以下の情報は削除されます。</p>
+<p class="delete-information d-block">会員証</p>
+<p class="delete-information d-block">購入履歴</p>
+<p class="delete-information d-block">お気に入り商品</p>
+<p class="delete-information d-block">配送先住所</p>
+<p class="delete-information d-block">クレジットカード情報</p>
+<p class="delete-information d-block">ポイント</p>
+<p class="delete-information d-block">ランク</p>
+<p class="delete-information d-block">特典</p>
+<p class="delete-information d-block">メールニュース購読</p>
+
+
