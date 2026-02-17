@@ -7,8 +7,8 @@ var $rewardTooltipBody = $rewardPointBlock.find('.custom-tooltip-body');
 $(document).on('click', function (e) {
     var $target = $(e.target);
     // Clicked on icon
-    if ($target.closest('.summary-reward-point-container .svg-wrapper.svg-icon-info').length) {
-        var $icon = $target.closest('.svg-wrapper.svg-icon-info');
+    if ($target.closest('.tooltip-trigger').length) {
+        var $icon = $target.closest('.tooltip-trigger');
         var $currentTooltip = $icon.siblings($rewardTooltipBody);
         $($rewardTooltipBody).not($currentTooltip).hide();
         $currentTooltip.toggle();

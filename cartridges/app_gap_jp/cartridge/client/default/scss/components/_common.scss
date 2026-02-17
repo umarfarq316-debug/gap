@@ -320,8 +320,11 @@ body {
     position: relative;
     display: inline-block;
 
-    .svg-wrapper.svg-icon-info  {
+    .tooltip-trigger {
         cursor: pointer;
+    }
+
+    .svg-wrapper.svg-icon-info  {
         margin-right: 0;
         display: flex;
     }

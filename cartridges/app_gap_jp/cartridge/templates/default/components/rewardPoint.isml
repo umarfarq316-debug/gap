@@ -7,7 +7,9 @@
                 ${Resource.msg("label.expected.reward.point.title", "common", null)}
             </span>
             <span class="tooltip-wrapper">
-                <isinlinesvg svg_src="icon-info" svg_width="16" />
+                <span class="tooltip-trigger">
+                    <isinlinesvg svg_src="icon-info" svg_width="16" />
+                </span>
                 <div class="custom-tooltip-body">
                     <isprint value="${Resource.msgf("label.expected.reward.help", "common", null, URLUtils.url('CustomerService-HelpPage'))}" encoding="off"/>
                 </div>
