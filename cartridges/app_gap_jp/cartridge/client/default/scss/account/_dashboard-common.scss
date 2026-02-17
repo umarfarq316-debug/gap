@@ -1018,3 +1018,24 @@
 .crm-membership-withdrawal .card-summary div.withdrawal-section-heading .svg-icon {
     margin-left: -15px;
 }
+
+.access-order-history {
+	a {
+		color: $nero !important;
+		text-decoration: underline !important;
+	}
+}
+.card.card-summary.profile-card {
+	padding: 0 16px;
+}
+
+
+.crm-membership-withdrawal {
+	.card-summary {
+		div.withdrawal-section-heading {
+			.svg-icon {
+				margin-left: -15px;
+			}
+		}
+	}
+}

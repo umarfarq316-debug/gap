@@ -44,7 +44,7 @@
                                 </label>
                             </div>
                             <button type="submit" class="btn btn-primary w-100" disabled>
-                                退会する
+                                <isprint value="${Resource.msg('checkbox.account.btn', 'account', null)}" encoding="on" />
                             </button>
                         </form>
                     </isif>
@@ -54,7 +54,7 @@
         </div>
         <div class="back-to-account text-center">
             <a href="${pdict.breadcrumbs[0].url}">
-                マイアカウントへ戻る
+                <isprint value="${Resource.msg('checkbox.account.backurl', 'account', null)}" encoding="on" />
             </a>
         </div>
     </div>
