@@ -14349,19 +14349,21 @@ will be back soon !!&lt;/h2&gt;&#13;
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h4&gt;退会手続き&lt;/h4&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-heading-br">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h3&gt;退会手続き&lt;/h3&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-body">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
@@ -14376,31 +14378,25 @@ will be back soon !!&lt;/h2&gt;&#13;
 &lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="crm-membership-withdrawal-body-gap">
+     <content content-id="crm-membership-withdrawal-body-gap">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;退会をすると、アカウントを再発行することはできません。アカウントに紐づく以下の情報は削除されます。&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;会員証&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;購入履歴&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;お気に入り商品&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;配送先住所&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;クレジットカード情報&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ポイント&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ランク&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;特典&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;メールニュース購読&lt;/p&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-body-br">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;退会をすると、アカウントを再発行することはできません。アカウントに紐づく以下の情報は削除されます。&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;会員証&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;購入履歴&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;お気に入り商品&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;配送先住所&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;クレジットカード情報&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ポイント&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ランク&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;特典&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;メールニュース購読&lt;/p&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="orderHistoryWithdrawal-text">
         <display-name xml:lang="x-default">Order History Withdrawal GAP</display-name>

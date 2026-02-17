@@ -1005,3 +1005,37 @@
 .card.card-summary > .card-header.card-summary-custom {
     box-shadow: 0 0;
 }
+
+.access-order-history a {
+    color: #2b2b2b !important;
+    text-decoration: underline !important;
+}
+
+.card.card-summary.profile-card {
+    padding: 0 16px;
+}
+
+.crm-membership-withdrawal .card-summary div.withdrawal-section-heading .svg-icon {
+    margin-left: -15px;
+}
+
+.access-order-history {
+	a {
+		color: $nero !important;
+		text-decoration: underline !important;
+	}
+}
+.card.card-summary.profile-card {
+	padding: 0 16px;
+}
+
+
+.crm-membership-withdrawal {
+	.card-summary {
+		div.withdrawal-section-heading {
+			.svg-icon {
+				margin-left: -15px;
+			}
+		}
+	}
+}
