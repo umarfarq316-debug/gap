@@ -136,15 +136,12 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
-
+            checkCreditCardExpiry();
             $(".submitpaymentvalidate").on("click", function (e) {
                 const $btn = $(this);
 
-                // Remove existing error (avoid duplicate messages)
                 $(".payment-error-msg").remove();
-
                 let hasExpiredCard = false;
-
                 $(".saved-payment-instrument").each(function () {
                     const $card = $(this);
 
@@ -153,16 +150,13 @@ var address = require("../components/address");
                     }
                 });
 
-                if (hasExpiredCard) {
-                    e.preventDefault(); // stop form submission
-
+                if (hasExpiredCard && $(".user-payment-instruments.container").is(":visible")) {
+                    e.preventDefault();
                     const errorHtml = `
                         <div class="payment-error-msg text-danger mb-1 expired-card-err">
                                 有効なカードを選択、または新しいクレジットカードを登録してください。
                         </div>
                     `;
-
-                    // Insert error above button
                     $btn.before(errorHtml);
                 }
             });
@@ -1152,6 +1146,33 @@ $("select").on("blur", function () {
     }
 
 });
+
+function checkCreditCardExpiry() {
+    $(".saved-payment-instrument").each(function () {
+        const $card = $(this);
+
+        const expiryMonth = parseInt($card.data("expiry-month"), 10);  
+        const expiryYear = parseInt($card.data("expiry-year"), 10);    
+
+        if (!expiryMonth || !expiryYear) return;
+        const expiryDate = new Date(expiryYear, expiryMonth, 0);
+        expiryDate.setHours(23, 59, 59, 999);
+
+        const today = new Date();
+
+        if (today > expiryDate) { 
+            if ($card.find(".expired-card-error").length === 0) {
+                const errorHtml = `
+                    <div class="expired-card-error text-danger">
+                        有効期限が切れています。
+                    </div>
+                `; 
+                $card.append(errorHtml);
+            }
+            $card.addClass("card-expired");
+        }
+    });
+}
 
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
