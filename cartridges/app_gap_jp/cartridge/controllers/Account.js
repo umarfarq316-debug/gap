@@ -307,7 +307,6 @@ server.replace(
                         if (profileUpdateResponse.error) {
                             Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                         }
-                           
                     }
 
                     if (currentCustomer.authenticated && !isCRMCustomer) {
@@ -322,7 +321,7 @@ server.replace(
                 }
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while doing account registration:" + e.message);
         }
 
         try {
@@ -346,7 +345,7 @@ server.replace(
                 });
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while redirecting post registration:" + e.message);
         }
 
         return next();
