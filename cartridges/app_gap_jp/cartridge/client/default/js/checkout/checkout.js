@@ -248,6 +248,26 @@ var address = require("../components/address");
             } else {
                 $(".next-step-button-payment.next-step-second").removeClass('with-step3');
             }
+
+            // script to persist selected payment method on page refresh  paypay OR creditcard
+            const method = sessionStorage.getItem("selectedPaymentMethod");
+            const $placeOrderBtn = $(".js-place-order");
+            const $paypayBtn = $(".next-step-second.with-step4 .paypay-button");
+            const $stickyPlaceOrderBtn = $(".order-review-actions .sticky-place-order-btn");
+            const $stickyPaypayBtn = $(".order-review-actions .paypay-button");
+
+            if (method === "creditCardSection") { 
+                $placeOrderBtn.removeClass("d-none");
+                $paypayBtn.addClass("d-none");
+                $stickyPlaceOrderBtn.removeClass("d-none");
+                $stickyPaypayBtn.addClass("d-none");
+            } else if (method === "payPaySection") { 
+                $placeOrderBtn.addClass("d-none");
+                $paypayBtn.removeClass("d-none");
+                $stickyPlaceOrderBtn.addClass("d-none");
+                $stickyPaypayBtn.removeClass("d-none");
+            } 
+             
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
@@ -1287,12 +1307,14 @@ var exports = {
 				    $(".paypay-logo-image").show();
                     $(".payment-details").hide();
                     $(".order-review-actions .sticky-place-order-btn").hide();
+                    sessionStorage.setItem("selectedPaymentMethod", 'payPaySection');
                 } else if (selectedMethod === "CREDIT_CARD") {
                     $(".paypay-button").hide();
 				    $(".paypay-logo-image").hide();
                     $(".payment-details").show();
                     $(".place-order").show();
-                    $(".order-review-actions .sticky-place-order-btn").show();
+                    $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
+                    sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
                 } else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();

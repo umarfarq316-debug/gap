@@ -282,8 +282,10 @@ span.ship-to-city-st-zip {
             display: block;
         }
 
-        button.place-order {
-            display: block;
+         @include media-breakpoint-up(md) {
+            button.place-order {
+                display: block;
+            }
         }
     }
 
