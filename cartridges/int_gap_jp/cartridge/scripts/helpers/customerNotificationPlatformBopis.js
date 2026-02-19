@@ -255,23 +255,26 @@ function getPayments(order) {
     var lastFour = "", paymentMode = "";
 
     try {
-        order.paymentInstruments.forEach(function (paymentInstrument) {
+        var paymentIterator = order.paymentInstruments.iterator();
+        while (paymentIterator.hasNext()) {
+            var paymentInstrument = paymentIterator.next();
             var paymentTransaction = paymentInstrument.getPaymentTransaction();
-            if (order.custom.applePayOrder == "yes") {
+
+            if (order.custom.applePayOrder === "yes" && paymentTransaction.custom.ccAuthResponse) {
                 var authResponseString = paymentTransaction.custom.ccAuthResponse;
                 var paymentData = JSON.parse(authResponseString).auth_response.authorizations.apple_pay;
                 lastFour = paymentData.last_four;
                 paymentMode = paymentData.payment_mode;
             }
             var paymentCard = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
-            var cardType = "gapTechID" in paymentCard.custom && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
+            var cardType = paymentCard && paymentCard.custom.gapTechID ? paymentCard.custom.gapTechID : "";
 
             payments.push({
                 Method: cardType,
-                DisplayCardNumber: paymentMode == "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + lastFour : paymentInstrument.maskedCreditCardNumber,
+                DisplayCardNumber: paymentMode === "APPLE_PAY" ? Resource.msg("masked.value.card", "cart", null) + lastFour : paymentInstrument.maskedCreditCardNumber,
                 PaymentAmount: formatUtil.formatMoneyValue(paymentTransaction.getAmount())
             });
-        });
+        }
     } catch (error) {
         Logger.error(error.stack + " : " + error.message);
     }
