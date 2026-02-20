@@ -261,11 +261,13 @@ var address = require("../components/address");
                 $paypayBtn.addClass("d-none");
                 $stickyPlaceOrderBtn.removeClass("d-none");
                 $stickyPaypayBtn.addClass("d-none");
+                $(".next-step-button-payment").removeClass("payPaySection");
             } else if (method === "payPaySection") { 
                 $placeOrderBtn.addClass("d-none");
                 $paypayBtn.removeClass("d-none");
                 $stickyPlaceOrderBtn.addClass("d-none");
                 $stickyPaypayBtn.removeClass("d-none");
+                $(".next-step-button-payment").addClass("payPaySection");
             } 
              
         });
