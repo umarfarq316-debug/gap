@@ -202,7 +202,7 @@ var address = require("../components/address");
                     dataType : "json",
                     success: function (data) {
                         if (data.redirectUrl) {
-                            window.location.href = data.redirectUrl;
+                            window.open(data.redirectUrl, "_blank");
                         } else {
                             if (data.errorMessage) {
                                 if (data.errorType == "technical") {
