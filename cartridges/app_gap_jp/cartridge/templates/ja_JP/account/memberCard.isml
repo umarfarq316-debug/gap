@@ -25,11 +25,20 @@
         <div class="progress-block">
             <div class="progress-bar-section">
                 <span class="progress-text">
-                    ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
+                    <span class="prefix">
+                        ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
+                    </span>
                     <span class="annual-purchase-amount">
                         ${'¥10,000'}
                     </span>
-                    ${Resource.msgf('membership.tier.progress.suffix', 'account', null, '2/1', '1/31')}
+                    <span class="suffix">
+                        <span class="context">
+                            ${Resource.msg('membership.tier.progress.context', 'account', null)}
+                        </span>
+                        <span class="duration">
+                            ${Resource.msgf('membership.tier.progress.duration', 'account', null, '2/1', '1/31')}
+                        </span>
+                    </span>
                 </span>
                 <isinlinesvg svg_src="icon-info" svg_width="16" />
             </div>
