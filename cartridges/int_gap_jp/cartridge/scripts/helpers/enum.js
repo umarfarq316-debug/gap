@@ -56,8 +56,12 @@ module.exports = {
         MARKET_CODE_DEFAULT: "JP",
         NAMESPACE: {
             "GAP": "GAP",
-            "BANANA_REPUBLIC": "BANANA_REPUBLIC"
+            "BANANA REPUBLIC": "BR"
         }
+    },
+    Headless_Brand:{
+        "GAP": "GAP",
+        "BANANA_REPUBLIC": "BANANA_REPUBLIC"
     },
     AUTH_RESPONSE_CODE: {
         Success: "SUCCESS",
