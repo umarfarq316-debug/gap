@@ -284,6 +284,11 @@
             >
             <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
         </button>
+        <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button paypay-btn-ui d-none">
+                        <img src="${URLUtils.staticURL('/images/paypay-new-logo.svg')}"
+                            alt="Pay with PayPay" class="paypay-img" />
+                         
+                    </a>
     </div>
     <div class="user-acknowledgement-text">
         <isif condition="${IsGAPBrand}">

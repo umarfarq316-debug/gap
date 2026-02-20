@@ -248,6 +248,26 @@ var address = require("../components/address");
             } else {
                 $(".next-step-button-payment.next-step-second").removeClass('with-step3');
             }
+
+            // script to persist selected payment method on page refresh  paypay OR creditcard
+            const method = sessionStorage.getItem("selectedPaymentMethod");
+            const $placeOrderBtn = $(".js-place-order");
+            const $paypayBtn = $(".next-step-second.with-step4 .paypay-button");
+            const $stickyPlaceOrderBtn = $(".order-review-actions .sticky-place-order-btn");
+            const $stickyPaypayBtn = $(".order-review-actions .paypay-button");
+
+            if (method === "creditCardSection") { 
+                $placeOrderBtn.removeClass("d-none");
+                $paypayBtn.addClass("d-none");
+                $stickyPlaceOrderBtn.removeClass("d-none");
+                $stickyPaypayBtn.addClass("d-none");
+            } else if (method === "payPaySection") { 
+                $placeOrderBtn.addClass("d-none");
+                $paypayBtn.removeClass("d-none");
+                $stickyPlaceOrderBtn.addClass("d-none");
+                $stickyPaypayBtn.removeClass("d-none");
+            } 
+             
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
@@ -259,8 +279,8 @@ var address = require("../components/address");
         });
 
         $(document).on("click", ".credit-card-section-input", function () {
-            if ($(".paypay-button").length > 0) {
-                $(".paypay-button").empty();
+            if ($(".next-step-button-payment .paypay-button").length > 0) {
+                $(".next-step-button-payment .paypay-button").empty();
             }
         });
 
@@ -539,7 +559,7 @@ var address = require("../components/address");
                             success: function (data) {
                                 if (!data.error) {
                                     $(".payment-details").hide();
-                                    $(".place-order").hide();
+                                    //$(".place-order").hide();
                                     setTimeout(function () {
                                         if ($(".paypay-logo-image").length === 0) {
                                             $(".paypay-logo-placeholder").html(
@@ -549,8 +569,8 @@ var address = require("../components/address");
                                         }
                                     }, 200);
                                     if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
-                                        $(".paypay-button").remove();
-                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
+                                        $(".next-step-button-payment .paypay-button").remove();
+                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button paypay-btn-ui">
                                                 <img src="${data.paypayImageUrl}" 
                                                     alt="Pay with PayPay" class="paypay-img" 
                                                 />
@@ -1286,10 +1306,15 @@ var exports = {
                     $(".paypay-button").show();
 				    $(".paypay-logo-image").show();
                     $(".payment-details").hide();
+                    $(".order-review-actions .sticky-place-order-btn").hide();
+                    sessionStorage.setItem("selectedPaymentMethod", 'payPaySection');
                 } else if (selectedMethod === "CREDIT_CARD") {
                     $(".paypay-button").hide();
 				    $(".paypay-logo-image").hide();
                     $(".payment-details").show();
+                    $(".place-order").show();
+                    $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
+                    sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
                 } else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();
@@ -1383,21 +1408,6 @@ $(".info-icon").on("click", function (e) {
 $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
 });
-
-$(document).ready(function () {
-    applyPayPayStateIfActive();
-});
-
-function applyPayPayStateIfActive() {
-    if ($(".paypay-option-wrap").hasClass("active")) {
-        $('.credit-card-selection-new').addClass('d-none');
-        $('.paypay-supplement-text').removeClass('d-none');
-        $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
-        $(".credit-card-new-wrap").removeClass("active");
-        $(".paypay-option-wrap").addClass("active");
-        $(".sticky-place-order-btn").addClass("d-none");
-    }
-}
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {
