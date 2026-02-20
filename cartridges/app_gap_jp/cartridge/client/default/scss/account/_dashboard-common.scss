@@ -59,20 +59,101 @@
     }
 
     .member-card {
-        padding: rem-calc(16 24 24);
+        padding: 1.6rem;
+        row-gap: 2.4rem;
+        border-radius: 0.4rem;
+        font-family: "heisei-kaku-gothic-std";
 
-        .card-header {
-            margin: 0;
-            box-shadow: none;
+        .header .label {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
         }
 
-        .card-header-custom {
-            margin-bottom: rem-calc(4);
+        .header .badge {
+            font-size: 1.4rem;
+            padding: 1rem;
+            font-weight: 600;
+            color: $nero;
+            &.regular {
+                background: #D7E1ED;
+            }
+            &.silver {
+                background: #D9DADB;
+            }
+            &.gold {
+                background: #DDD3BA;
+            }
+            &.platinum {
+                background: #B7B7B7;
+            }
         }
 
-        .membership-number {
-            color: $tundora;
-            line-height: rem-calc(20);
+        .header .value {
+            font-size: 1.6rem;
+        }
+
+        .progress-bar-section {
+            padding-bottom: 0.4rem;
+            font-family: "heisei-kaku-gothic-std";
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            margin-right: 0.4rem;
+        }
+
+        .annual-purchase-amount {
+            font-family: "Gap Sans";
+            font-weight: 600;
+        }
+
+        .progress {
+            border-radius: 0;
+            justify-content: space-between;
+            background-color: $white;
+
+            .progress-bar {
+                background: $bright-gray;
+                width: 32%;
+            }
+
+            .progress-fill {
+                background: $nero !important;
+            }
+        }
+
+        .tier-item {
+            gap: 0.1rem;
+
+            .tier-amount,
+            .tier-label {
+                font-size: 0.9rem;
+            }
+        }
+
+        .points {
+            gap: 0.2rem;
+
+            .point-value {
+                font-size: 1.8rem;
+            }
+
+            .point-expiry {
+                font-size: 0.9rem;
+                line-height: 1.1rem;
+            }
+        }
+
+        .use-link {
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            text-align: center;
+        }
+
+        .crm-profile-link {
+            width: 100%;
         }
     }
 
