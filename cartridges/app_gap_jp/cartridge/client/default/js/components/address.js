@@ -100,6 +100,7 @@ module.exports = {
                     }
 
                     $.spinner().stop();
+                    $(".submitpaymentvalidate").hide();
                 },
                 error: function () {
                     //stops the spinner if http call back is error
