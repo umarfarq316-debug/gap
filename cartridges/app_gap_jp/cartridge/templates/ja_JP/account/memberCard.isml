@@ -91,8 +91,14 @@
 
         <div class="points-block d-flex justify-content-between align-items-center">
             <div class="points d-flex flex-column">
-                <div class="point-value">
-                    ${Resource.msgf('label.points.value','account',null,'54')}
+
+                <div class="point-context d-flex align-items-center">
+                    <div class="point-value">
+                        ${Resource.msgf('label.points.value', 'account', null, '54')}
+                    </div>
+                    <div class="point-label">
+                        ${Resource.msg('label.points.label', 'account', null)}
+                    </div>
                 </div>
                 <div class="point-expiry">
                     ${Resource.msgf('label.points.expiry','account',null,'2025/05/29')}
