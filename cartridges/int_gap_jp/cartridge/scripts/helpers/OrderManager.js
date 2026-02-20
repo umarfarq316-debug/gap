@@ -253,7 +253,7 @@ OrderManager.prototype = {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
             channel: this.apiAttributes.CHANNEL,
             order_source: {
-                checkout_provider: brandCode == "BR" ? Enums.Brand.NAMESPACE.BANANA_REPUBLIC : Enums.Brand.NAMESPACE.GAP,
+                checkout_provider: brandCode == "BR" ? Enums.Headless_Brand.BANANA_REPUBLIC : Enums.Headless_Brand.GAP,
                 location_id: this.orderAttrs.LOCATION_ID
             },
             device: {
