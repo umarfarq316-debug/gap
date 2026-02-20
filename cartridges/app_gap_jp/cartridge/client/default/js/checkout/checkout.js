@@ -177,6 +177,7 @@ var address = require("../components/address");
                         .removeClass('selected-payment');
                     $(".credit-card-new-wrap").removeClass("active");
                     $(".paypay-option-wrap").addClass("active");    
+                    $(".submitpaymentvalidate").show();
                 }
             });
 
