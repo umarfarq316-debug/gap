@@ -100,11 +100,13 @@
         .progress-text {
             font-size: 0.9rem;
             margin-right: 0.4rem;
+            color: $tundora;
         }
 
         .annual-purchase-amount {
             font-family: "Gap Sans";
             font-weight: 600;
+            color: $nero;
         }
 
         .progress {
@@ -122,12 +124,20 @@
             }
         }
 
-        .tier-item {
-            gap: 0.1rem;
+        .tiers {
+            color: $davy;
 
-            .tier-amount,
-            .tier-label {
-                font-size: 0.9rem;
+            .tier-item {
+                gap: 0.1rem;
+
+                &.tire-dark {
+                    color: $nero;
+                }
+
+                .tier-amount,
+                .tier-label {
+                    font-size: 0.9rem;
+                }
             }
         }
 
@@ -141,6 +151,7 @@
             .point-expiry {
                 font-size: 0.9rem;
                 line-height: 1.1rem;
+                color: $tundora;
             }
         }
 

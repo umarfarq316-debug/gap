@@ -41,7 +41,7 @@
                     <div class="progress-bar block-3"></div>
                 </div>
                 <div class="tiers d-flex justify-content-between mt-1">
-                    <div class="tier-item d-flex flex-column">
+                    <div class="tier-item d-flex flex-column tire-regular tire-dark"> <!-- Update the 'tier-item' text color  to nero based on the annual amount (davy default)-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.regular.threshold', 'account', null)}
                         </span>
@@ -50,7 +50,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column">
+                    <div class="tier-item d-flex flex-column tire-silver ${'tire-dark'}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.silver.threshold', 'account', null)}
                         </span>
@@ -59,7 +59,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column">
+                    <div class="tier-item d-flex flex-column tire-gold ${''}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.gold.threshold', 'account', null)}
                         </span>
@@ -68,7 +68,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column">
+                    <div class="tier-item d-flex flex-column tire-platinum ${''}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.platinum.threshold', 'account', null)}
                         </span>
