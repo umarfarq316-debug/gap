@@ -306,21 +306,10 @@ server.replace(
                     }
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var authResponse = marigold.getOAuthMarigoldAPI();
-                        if (authResponse && authResponse.access_token) {
-                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, crmMemberID, authResponse.access_token);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, crmMemberID);
 
-                            if (marigoldAccount && marigoldAccount.data) {
-                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
-
-                                if (profileUpdateResponse.error) {
-                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
-                                }
-                            } else {
-                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
-                            }
-                        } else {
-                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        if (profileUpdateResponse.error) {
+                            Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                         }
                     }
 
@@ -336,7 +325,7 @@ server.replace(
                 }
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while doing account registration:" + e.message);
         }
 
         try {
@@ -360,7 +349,7 @@ server.replace(
                 });
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while redirecting post registration:" + e.message);
         }
 
         return next();
@@ -636,21 +625,10 @@ server.replace(
 
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var authResponse = marigold.getOAuthMarigoldAPI();
-                        if (authResponse && authResponse.access_token) {
-                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, memberID, authResponse.access_token);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, memberID);
 
-                            if (marigoldAccount && marigoldAccount.data) {
-                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
-
-                                if (profileUpdateResponse.error) {
-                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
-                                }
-                            } else {
-                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
-                            }
-                        } else {
-                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        if (profileUpdateResponse.error) {
+                            Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                         }
                     }
                 } else {
@@ -1314,16 +1292,7 @@ server.get(
         var marigoldMemberProfile = require("*/cartridge/scripts/helpers/marigoldProfile");
 
         model.CRMProfile = profileHelper.getCRMProfileData(null, true);
-        var ssoTokenResponse = marigold.refreshSSOToken(null);
-        if (ssoTokenResponse) {
-            var marigoldProfileRes = marigold.getMemberProfile(ssoTokenResponse);
-            if (marigoldProfileRes && marigoldProfileRes.error && (marigoldProfileRes.error.message.name)) {
-                var newSSOToken = marigold.refreshSSOToken(marigoldProfileRes.error.message.name);
-                if (newSSOToken && newSSOToken.access_token) {
-                    marigoldProfileRes = marigold.getMemberProfile(newSSOToken.access_token);
-                }
-            }
-        }
+        var marigoldProfileRes = marigold.getMemberProfile();
         model.marigoldProfile = ((marigoldProfileRes && marigoldProfileRes.success) ? marigoldMemberProfile.GetMembershipDetail(marigoldProfileRes) : null);
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
@@ -1357,22 +1326,12 @@ server.post(
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var AuthHelper = require("*/cartridge/scripts/login/auth");
 
+        var couponRedemptionStatus;
         var externalCustomerID = AuthHelper.getExternalCustomerID();
         var result = CRMProfileHelper.redeemCoupon(externalCustomerID, req.querystring.rewardId);
 
         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-        var ssoTokenResponse = marigold.refreshSSOToken(null);
-            
-        if (ssoTokenResponse) {
-            var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse, req.querystring.rewardId);
-            if (couponRedemptionStatus && couponRedemptionStatus.error && (couponRedemptionStatus.error.message.name)
-            ) {
-                var newSSOToken = marigold.refreshSSOToken(couponRedemptionStatus.name);
-                if (newSSOToken && newSSOToken.access_token) {
-                    couponRedemptionStatus = marigold.redeemCoupon(newSSOToken.access_token);
-                }
-            }
-        }
+        couponRedemptionStatus = marigold.redeemCoupon(req.querystring.rewardId);
     
         res.json({
             success: !result.error,

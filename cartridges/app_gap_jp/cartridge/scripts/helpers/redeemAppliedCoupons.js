@@ -22,16 +22,9 @@ function processAppliedCouponRedeem(order) {
 
             for (var couponID of appliedCoupons) {
                 var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                var authResponse = marigold.getOAuthMarigoldAPI();
-                if (authResponse && authResponse.access_token) {
-                    var ssoTokenResponse = marigold.createMarigoldMemberSSO(null, memberID, authResponse.access_token);
+                var couponRedemptionStatus = marigold.redeemCoupon(couponID, memberID);
 
-                    if (ssoTokenResponse && ssoTokenResponse.data) {
-                        var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse.data.access_token, couponID);
-                    }
-                }
-
-                if (authResponse.error || ssoTokenResponse.error || couponRedemptionStatus.error) {
+                if (couponRedemptionStatus.error) {
                     failedCoupons.push(couponID);
                     redemptionFailed = true;
                     processedCoupons[couponID] = "failed";

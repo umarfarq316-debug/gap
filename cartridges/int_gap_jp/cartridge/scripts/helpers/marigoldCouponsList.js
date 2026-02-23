@@ -55,33 +55,7 @@ MarigoldCouponsList.prototype = {
             var integration_id = AuthHelper.getExternalCustomerID();
             var couponList = [];
             var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-
-            var marigoldAuthToken = session.privacy.marigoldAuthToken;
-            var ssoToken = session.privacy.ssoToken;
-            var apiCouponsObj = null;
-            
-            // If both tokens are missing, fetch a new token and create an account
-            if (!marigoldAuthToken && !ssoToken) {
-                var authResponse = marigoldAPI.getOAuthMarigoldAPI();
-                
-                if (authResponse && authResponse.access_token) {
-                    var marigoldAccount = marigoldAPI.createMarigoldMemberSSO(null, integration_id, authResponse.access_token);
-                    
-                    if (marigoldAccount && marigoldAccount.data && marigoldAccount.data.access_token) {
-                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(marigoldAccount.data.access_token);
-                    }
-                }
-            } else {
-                apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(ssoToken);
-            
-                if (apiCouponsObj && apiCouponsObj.error && (apiCouponsObj.error.message.name)) {
-                    var newSSOToken = marigoldAPI.refreshSSOToken(apiCouponsObj.error.message.name);
-                    
-                    if (newSSOToken && newSSOToken.access_token) {
-                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(newSSOToken.access_token);
-                    }
-                }
-            }            
+            var apiCouponsObj =  marigoldAPI.getMarigoldMemberSummary();         
             
             if (apiCouponsObj && !apiCouponsObj.error) {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
