@@ -1,0 +1,105 @@
+var APIConstants = require("int_gap_jp/cartridge/scripts/APIConstants");
+var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
+var brandHelper = require("*/cartridge/scripts/helpers/brand");
+var AuthHelper = require("*/cartridge/scripts/login/auth");
+var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+var Logger = require("dw/system/Logger");
+var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
+var Enums = require("*/cartridge/scripts/helpers/enum");
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
+
+/**
+* Calls GAPTech Gift Card API to check gift card balance and returns the response
+* @param {Object} giftCardRequest - request object containing gift card and context properties
+* @returns {Object}
+*/
+function checkGiftCardBalance(giftCardRequest) {
+   var accessToken = AuthHelper.getOAuthAccessToken();
+    var headers = {
+        "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+        "Authorization": "Bearer " + accessToken
+    };
+
+    if (!accessToken) {
+        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+    }
+
+    var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
+    var response = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_POST)
+        .setHeaders(headers)
+        .send({
+            body: {
+                    "header": {
+                        "market_code": paymentApiAttributes.marketCode,
+                        "country_code": Enums.Brand.MARKET_CODE_DEFAULT,
+                        "brand": brandHelper.isGAPBrand() ? "GAP" : "BR",
+                        "channel": PaymentApiConst.CHANNEL,
+                        "currency": PaymentApiConst.CURRENCY,
+                        "correlation_id": giftCardRequest.correlationId
+                      
+                    },
+                    "gift_cards": [
+                        {
+                        "gift_card_identifier":giftCardRequest.giftCardNumber,
+                        "gift_card_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT,
+                        "pin_identifier": giftCardRequest.pin,
+                        "pin_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT
+                        }
+                    ],
+                    "audit_data": {
+                        "customer_id": "5abd8b73425b407aa4f5ae11349c6d37",
+                        "client_app": paymentApiAttributes.clientApp,
+                        "tracking_id": session.sessionID,
+                        "user_agent": giftCardRequest.userAgent
+                    }
+                }
+        });
+
+    return response.parseJSON();
+}
+
+/**
+ * Calls Vault service to tokenize gift card number and PIN
+ * @param {string} giftCardNumber - Plain gift card number
+ * @param {string} pin - Plain gift card PIN
+ * @returns {Object} Vault tokenized response
+ */
+function valutEnrties(giftCardNumber, pin) {
+    var accessToken = AuthHelper.getOAuthAccessToken();
+    var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
+    var headers = {
+        "Content-Type": APIConstants.CONTENT_TYPE_JSON,
+        "X-App-Name": profileServiceHeaders.appName
+    };
+
+    if (!accessToken) {
+        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+    } else {
+        headers.Authorization = "Bearer " + accessToken;
+        Logger.info("access Token: {0}", headers.Authorization);
+    }
+
+    var requestBody = [
+        {
+            type: "GIFT_CARD_NUMBER",
+            plaintext: giftCardNumber,
+            index: 0
+        },
+        {
+            type: "GIFT_CARD_PIN",
+            plaintext: pin,
+            index: 1
+        }
+    ];
+    var gift_valutEntries = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_VALUT_ENTRIES)
+        .setHeaders(headers)
+        .send({body: requestBody});
+
+    return gift_valutEntries.parseJSON();
+}
+
+module.exports = {
+    checkGiftCardBalance: checkGiftCardBalance,
+    valutEnrties: valutEnrties
+};
