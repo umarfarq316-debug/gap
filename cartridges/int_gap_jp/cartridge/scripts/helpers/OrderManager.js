@@ -473,7 +473,7 @@ OrderManager.prototype = {
             return {
                 current_price:  parseFloat(formatUtil.formatMoneyValue(currentPrice)),
                 list_price: unitSalePrice.value > 0 ? formatUtil.formatMoneyValue(unitSalePrice) : formatUtil.formatMoneyValue(unitStandardPrice),
-                retail_price: parseFloat(formatUtil.formatMoneyValue(currentPrice)),
+                retail_price: parseFloat(formatUtil.formatMoneyValue(unitStandardPrice)),
                 type: priceType
             };
         } catch (error) {
