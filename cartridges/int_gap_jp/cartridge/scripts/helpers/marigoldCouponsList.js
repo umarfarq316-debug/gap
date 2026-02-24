@@ -227,10 +227,10 @@ MarigoldCouponsList.prototype = {
             });
 
             var sortedByRank = collection.arraySort(rankedCoupons, function (a, b) {
-                var aRank = a.raw.offer.rank;
-                var bRank = b.raw.offer.rank;
+                var aRank = Number(a.raw.offer.rank);
+                var bRank = Number(b.raw.offer.rank);
 
-                return aRank - bRank;
+                return aRank > bRank;
             });
 
             this.allCoupons = sortedByRank.concat(unrankedCoupons);
