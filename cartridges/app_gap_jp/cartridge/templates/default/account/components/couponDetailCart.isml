@@ -77,7 +77,7 @@
                     <button class="btn btn-outline-secondary btnclickloyal">${Resource.msg('label.button.this.coupon.apply.cart.btn', 'cart', null)}</button>
                 </div>
             </div>
-            <div class="fw-bold mb-1 d-flex align-items-center p-1" style="font-size:14px; background:#FFFBE3;">
+            <div class="fw-bold mb-1 d-flex align-items-center p-1">
                 <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />
                 <p class="mb-0 ml-1 notifutext">必ずお読みください。</p>
             </div>
@@ -91,7 +91,7 @@
                         </h5>
                     </div>
                     <div id="collapse-materialone" class="collapse-content collapse show" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
-                        <p class="mb-0 pt-1" style="font-size:13px; line-height:1.6;">
+                        <p class="mb-0 pt-1">
                             . オンラインストアでのご使用についての説明文が入ります。<br>
                             . クーポンコードをチェックアウトの際にご入力ください。<br>
                             . その他のクーポンやプロモーションとは併用できない場合があります。<br>
