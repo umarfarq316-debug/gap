@@ -14,15 +14,39 @@
 
 .account-dashboard-container {
     .member-card {
+        font-family: "kozuka-gothic-pro";
+
         .membership-number,
         .card-link {
             color: $onyx;
+        }
+
+        .annual-purchase-amount {
+            font-family: $font-lynstone;
+        }
+
+        .tiers {
+            .tier-amount {
+                font-family: $font-lynstone;
+            }
+        }
+
+        .points {
+            .point-value {
+                font-family: "$font-lynstone";
+            }
         }
     }
 }
 
 .account-dashboard-container {
     .member-card {
+        .header {
+            .value {
+                font-family: $font-lynstone;
+            }
+        }
+
         .membership-number,
         .card-link {
             color: $onyx;
@@ -163,7 +187,7 @@
 
 .account-customer-name-kana {
     line-height: rem-calc(22);
-    font-family: $font-helvetica-neue;
+    font-family: "heisei-kaku-gothic-std";
     color: var(--Brand-Accent-B1-000, #000);
 
     @include media-breakpoint-up(md) {
