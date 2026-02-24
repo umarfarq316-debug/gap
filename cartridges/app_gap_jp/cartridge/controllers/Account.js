@@ -1071,8 +1071,14 @@ server.get(
         model.isCartPage = req.querystring.isCart == "true";
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-         
-        res.render("account/components/couponDetail");
+        if (model.coupon && (model.coupon.inStore || model.coupon.hybrid)) {
+            var crmProfileCouponHelper = require("*/cartridge/scripts/helpers/crmCouponHelper");
+            model.QR_code = crmProfileCouponHelper.getInStoreCouponQRCode(req.querystring.couponID);
+            model.membershipID = crmProfileCouponHelper.getMembershipNumber() || '';
+        }
+        res.render("account/components/couponDetail", {
+            couponDetails: model
+        });   
 
         next(); 
     }

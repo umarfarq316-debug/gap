@@ -21,6 +21,7 @@ MarigoldCouponDetails.prototype.init = function () {
             return this;
         }
         var applicableCouponBrands = require("*/cartridge/scripts/helpers/brandCouponHelper");
+        var couponBrandIDs=require("*/cartridge/scripts/helpers/brandCouponHelper").getValidCouponBrands(coupon.offer.categories);
         var applicableBrands = applicableCouponBrands.getApplicableBrands();
         var appliedCoupons = applicableCouponBrands.getAppliedCoupons();
         var availableStoreTypes = coupon ? coupon.offer.subheading : [];
@@ -35,6 +36,7 @@ MarigoldCouponDetails.prototype.init = function () {
         this.notes = coupon.offer.details;
         this.content = coupon.offer.body;
         this.brandID = coupon.offer.categories[0].toUpperCase() === activeBrand ? activeBrand : coupon.offer.categories[0].toUpperCase();
+        this.brandIDsJSON = JSON.stringify(couponBrandIDs);
         this.applicableOnCurrentBasket = applicableBrands.some(brand => availableCouponCategories.map(couponCategory => couponCategory.toUpperCase()).includes(brand));
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
