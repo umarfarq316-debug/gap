@@ -1072,9 +1072,16 @@ server.get(
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
          
-        res.render("account/components/couponDetail");
+        if (model.isCartPage) {
+            var content = new Template("account/components/couponDetailCart").render(model).text;
+            res.json({
+                markup: content
+            });
+        } else {
+            res.render("account/components/couponDetail");
+        }
 
-        next(); 
+        next();
     }
 );
 

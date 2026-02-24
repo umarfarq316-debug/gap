@@ -1542,3 +1542,12 @@ $(window).on('load', function() {
 
 
 });
+
+$(document).on("click", ".btnclickloyal", function () {
+    var couponText = $(this)
+        .closest(".copytextcoupon")
+        .find("input")
+        .val();
+
+    navigator.clipboard.writeText(couponText);
+});
