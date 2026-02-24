@@ -75,16 +75,16 @@
             font-weight: 600;
             color: $nero;
             &.regular {
-                background: #D7E1ED;
+                background: $regular;
             }
             &.silver {
-                background: #D9DADB;
+                background: $silver;
             }
             &.gold {
-                background: #DDD3BA;
+                background: $gold;
             }
             &.platinum {
-                background: #B7B7B7;
+                background: $platinum;
             }
         }
 
@@ -120,8 +120,6 @@
         }
 
         .progress {
-            border-radius: 0;
-            justify-content: space-between;
             background-color: $white;
 
             .progress-bar {
