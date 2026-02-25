@@ -92,7 +92,7 @@
         <div class="points-block d-flex justify-content-between align-items-center">
             <div class="points d-flex flex-column">
 
-                <div class="point-context d-flex align-items-center">
+                <div class="point-context d-flex align-items-end">
                     <div class="point-value">
                         ${Resource.msgf('label.points.value', 'account', null, '54')}
                     </div>
@@ -101,7 +101,10 @@
                     </div>
                 </div>
                 <div class="point-expiry">
-                    ${Resource.msgf('label.points.expiry','account',null,'2025/05/29')}
+                    ${Resource.msg('label.points.expiry','account',null)}
+                    <span class="expiry-value">
+                        ${'2025/05/29'}
+                    </span>
                 </div>
             </div>
             <a class="use-link" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">
