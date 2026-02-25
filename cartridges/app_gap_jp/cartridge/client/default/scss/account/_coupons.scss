@@ -969,3 +969,26 @@
         margin-bottom: 40px;
     }
 }
+
+.cart-coupon-page {
+    .card-header-custom {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 22px;
+    }
+    .coupon-name {
+        margin-right: 36px;
+    }
+    .loyaltyCouponsSection {
+        border: none;
+    }
+    #couponCode {
+        background: $anthens-gray;
+    }
+    .copytextcoupon {
+        .input-group {
+            height: 56px;
+        }
+    }
+}
