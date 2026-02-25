@@ -62,11 +62,11 @@
         padding: 1.6rem;
         row-gap: 2.4rem;
         border-radius: 0.4rem;
-        font-family: "heisei-kaku-gothic-std";
 
         .header .label {
             font-size: 0.9rem;
             margin-bottom: 0.4rem;
+            font-family: "hiragino-kaku-gothic-pro";
         }
 
         .header .badge {
@@ -108,13 +108,13 @@
                     font-family: "hiragino-kaku-gothic-pro";
                 }
                 .duration {
-                    font-family: "Gap Sans";
+                    font-family: $font-gap-sans;
                 }
             }
         }
 
         .annual-purchase-amount {
-            font-family: "Gap Sans";
+            font-family: $font-gap-sans;
             font-weight: 600;
             color: $nero;
         }
