@@ -123,8 +123,9 @@
             background-color: $white;
 
             .progress-bar {
-                background: $bright-gray;
+                background: $gallery-silver;
                 width: 32%;
+                height: 8px;
             }
 
             .progress-fill {
@@ -156,11 +157,18 @@
                 font-size: 1.8rem;
                 margin-right: 4px;
             }
+            .point-label{
+                font-size: 12px;
+            }
 
             .point-expiry {
                 font-size: 0.9rem;
                 line-height: 1.1rem;
                 color: $tundora;
+
+                .expiry-value {
+                    font-size: 0.9rem;
+                }
             }
         }
 
