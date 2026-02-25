@@ -15,7 +15,7 @@
             </div>
 
              <div class="points-details-section mb-8" >
-                <div class="coupon-detail-wrap">
+                <iscomment> <div class="coupon-detail-wrap">
                     <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
                         <img class="brand-image col-sm-6 me-2" src="/on/demandware.static/Sites-ShopJP-Site/-/default/dwfbe3d052/images/brand/gap-points.jpg" alt="points image">
                         <div class="points-body w-100">
@@ -86,7 +86,14 @@
                         <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
                             <div class="accordion-body"> accordion 2 </div>
                         </div>
-                    </div>
+                    </div> </iscomment>
+                    <isif condition="${pdict.couponDetails.coupon.hybrid}">
+                        <isinclude template="account/loyaltyStoresAndOnline" />
+                    <iselseif condition="${pdict.couponDetails.coupon.inStore}">
+                            <isinclude template="account/loyaltyStoresOnly" />
+                    <iselse/>
+                            <isinclude template="account/loyaltyOnlineOnly" />
+                    </isif>
                 </div>
             </div>
         </div>

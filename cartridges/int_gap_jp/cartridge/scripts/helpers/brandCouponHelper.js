@@ -6,6 +6,8 @@ var cache = {
     appliedCoupons: null,
     applicableBrands: null
 };
+var preferences = require("*/cartridge/scripts/helpers/preference");
+var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
 /**
  * Get the applied coupons from the basket.
@@ -65,7 +67,19 @@ function getApplicableBrands() {
         return [];
     }
 }
+
+function getValidCouponBrands(categories) {
+    if (!categories || !categories.length) {
+        return [];
+    }
+    var allowedBrands = ["br","gap"];
+    return categories
+        .map(function(cat) { return cat.toLowerCase(); })
+        .filter(function(cat) { return allowedBrands.includes(cat); });
+}
+
 module.exports = {
     getApplicableBrands : getApplicableBrands,
-    getAppliedCoupons : getAppliedCoupons
+    getAppliedCoupons : getAppliedCoupons,
+    getValidCouponBrands : getValidCouponBrands
 };

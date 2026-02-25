@@ -1071,7 +1071,6 @@ server.get(
         model.isCartPage = req.querystring.isCart == "true";
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-         
         if (model.isCartPage) {
             var content = new Template("account/components/couponDetailCart").render(model).text;
             res.json({
@@ -1080,6 +1079,15 @@ server.get(
         } else {
             res.render("account/components/couponDetail");
         }
+
+        if (model.coupon && (model.coupon.inStore || model.coupon.hybrid)) {
+            var crmProfileCouponHelper = require("*/cartridge/scripts/helpers/crmCouponHelper");
+            model.QR_code = crmProfileCouponHelper.getInStoreCouponQRCode(req.querystring.couponID);
+            model.membershipID = crmProfileCouponHelper.getMembershipNumber() || '';
+        }
+        res.render("account/components/couponDetail", {
+            couponDetails: model
+        });
 
         next();
     }
@@ -1351,10 +1359,61 @@ server.post(
     }
 );
 
-server.get("ShowPoints", function (req, res, next) {
-    var tab = req.querystring.tab;
-    res.render("account/points", {tab: tab});
+/**
+ * Account-ShowPoints : The Account-ShowPoints endpoint renders the Points History page of the Customer
+ * @name Base/Account-CouponDetail
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "ShowPoints",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
+        var pageNumber = 1; // On page load, to fetch 1st page set of records
+        var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+        var tab = req.querystring.tab;
+        res.render("account/points", { 
+            tab: tab, 
+            activities: activityData.activities, 
+            activitiesCount:activityData.totalCount, 
+            activitiesPageCount:activityData.totalPages,
+            memberAvailablePoints: activityData.summary.balance,
+            memberPointsValidity: activityData.summary.expiry_date
+        });
     next();
 });
+
+/**
+ * Account-FetchRewardPoints : The Account-FetchRewardPoints endpoint renders the Points History of the Customer through Ajax call.
+ * @name Base/Account-FetchRewardPoints
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedInAjax
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "FetchRewardPoints",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
+        var pageNumber = req.querystring.pageNumber;
+        var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+        res.render("account/pointsHistory", { 
+            activities: activityData.activities, 
+            activitiesCount: activityData.totalCount, 
+            activitiesPageCount: activityData.totalPages });
+        next();
+    });
 
 module.exports = server.exports();

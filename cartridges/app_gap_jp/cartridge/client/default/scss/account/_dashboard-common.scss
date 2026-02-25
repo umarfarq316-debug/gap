@@ -59,20 +59,130 @@
     }
 
     .member-card {
-        padding: rem-calc(16 24 24);
+        padding: 1.6rem;
+        row-gap: 2.4rem;
+        border-radius: 0.4rem;
 
-        .card-header {
-            margin: 0;
-            box-shadow: none;
+        .header .label {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            font-family: "hiragino-kaku-gothic-pro";
         }
 
-        .card-header-custom {
-            margin-bottom: rem-calc(4);
+        .header .badge {
+            font-size: 1.4rem;
+            padding: 1rem;
+            font-weight: 600;
+            color: $nero;
+            &.regular {
+                background: $regular;
+            }
+            &.silver {
+                background: $silver;
+            }
+            &.gold {
+                background: $gold;
+            }
+            &.platinum {
+                background: $platinum;
+            }
         }
 
-        .membership-number {
+        .header .value {
+            font-size: 1.6rem;
+        }
+
+        .progress-bar-section {
+            padding-bottom: 0.4rem;
+            font-family: "heisei-kaku-gothic-std";
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            margin-right: 0.4rem;
             color: $tundora;
-            line-height: rem-calc(20);
+
+            .suffix {
+                .context::after{
+                    content: ": ";
+                    font-family: "hiragino-kaku-gothic-pro";
+                }
+                .duration {
+                    font-family: $font-gap-sans;
+                }
+            }
+        }
+
+        .annual-purchase-amount {
+            font-family: $font-gap-sans;
+            font-weight: 600;
+            color: $nero;
+        }
+
+        .progress {
+            background-color: $white;
+
+            .progress-bar {
+                background: $gallery-silver;
+                width: 32%;
+                height: 8px;
+            }
+
+            .progress-fill {
+                background: $nero !important;
+            }
+        }
+
+        .tiers {
+            color: $davy;
+
+            .tier-item {
+                gap: 0.1rem;
+
+                &.tire-dark {
+                    color: $nero;
+                }
+
+                .tier-amount,
+                .tier-label {
+                    font-size: 0.9rem;
+                }
+            }
+        }
+
+        .points {
+            gap: 0.2rem;
+
+            .point-value {
+                font-size: 1.8rem;
+                margin-right: 4px;
+            }
+            .point-label{
+                font-size: 12px;
+            }
+
+            .point-expiry {
+                font-size: 0.9rem;
+                line-height: 1.1rem;
+                color: $tundora;
+
+                .expiry-value {
+                    font-size: 0.9rem;
+                }
+            }
+        }
+
+        .use-link {
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            text-align: center;
+        }
+
+        .crm-profile-link {
+            width: 100%;
+            font-family: "Heisei Kaku Gothic Std";
         }
     }
 

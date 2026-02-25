@@ -59,6 +59,7 @@ module.exports = {
     MARIGOLD_OFFER_ENDPOINT: "/api/offers/responses",
     SSO_ENDPOINT: "/program/api/sso",
     MARIGOLD_UPDATE_PROFILE_ENDPOINT: "/api/profile",
+    MARIGOLD_POINTS_HISTORY_ENDPOINT: "/api/activities2",
     MARIGOLD_MEMBER_SUMMARY_ENDPOINT: "/api/summary",
 
 

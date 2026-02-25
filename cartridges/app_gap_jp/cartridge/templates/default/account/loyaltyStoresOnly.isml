@@ -1,4 +1,8 @@
 <isset name="profile" value="${pdict.CRMProfile}" scope="page" />
+<isset name="reward"  value="${pdict.couponDetails.coupon}" scope="page"/>
+<isscript>
+    var brandIDsArray = reward.brandIDsJSON ? JSON.parse(reward.brandIDsJSON) : [];
+</isscript>
 <div class="loyaltyCouponsSection">
     <div class="container py-4 storesonly pt-0">
         <!-- Coupon Card -->
@@ -73,16 +77,26 @@
                                 <div class="full-name-kana mb-2">
                                    
                                 </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <!-- Title -->
+                                    <h5 class="fw-bold mb-1 copontext">
+                                        ${reward.name}
+                                    </h5>
+                                    <!-- Brand Icons -->
+                                    <isloop items="${brandIDsArray}" var="brandID">
+                                        <img src="${URLUtils.staticURL('/images/brand/' + brandID + '-coupon.svg')}" alt="${brandID}" />
+                                    </isloop>
+                                </div>
 
                                 <div class="bardetailss">
                                     <div class="barcode-number">
                                         <span class="mambernametitle">会員番号</span>
-                                        <isprint value="${profile.formattedMemberID}" encoding="on" />
+                                        <isprint value="${pdict.couponDetails.membershipID}" encoding="on" />
                                     </div>
 
                                     <div class="titlelabels">
                                         <span class="mambernametitle">クーポンID</span>
-                                        
+                                        <isprint value="${reward.offerResponseId.toString()}" encoding="on" />
                                     </div>
                                 </div>
 
@@ -97,7 +111,7 @@
                                         </div>
 
                                         <div class="memberqrc-img">
-                                            <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
+                                            <img src="${pdict.couponDetails.QR_code}" alt="${reward.name}" />
                                         </div>
                                     </div>
 
