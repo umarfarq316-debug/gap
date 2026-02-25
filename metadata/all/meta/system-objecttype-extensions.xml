@@ -6933,6 +6933,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="marigoldPointsHistorySettings">
+                <display-name xml:lang="x-default">Marigold Points History Settings</display-name>
+                <description xml:lang="x-default">Marigold points history API fetch configuration.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="maxAlternateImagesPDP">
                 <display-name xml:lang="x-default">Max Alternate Images PDP</display-name>
                 <description xml:lang="x-default">Max Alternate Images PDP</description>
@@ -8047,6 +8054,7 @@
                 <attribute attribute-id="client_secret"/>
                 <attribute attribute-id="client_id"/>
                 <attribute attribute-id="grant_type"/>
+                <attribute attribute-id="marigoldPointsHistorySettings"/>
             </attribute-group>
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>
