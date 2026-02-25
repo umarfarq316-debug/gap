@@ -788,3 +788,11 @@ header {
 .order-summary-step-4 {
     padding-bottom: 16px !important;
 }
+
+.saved-payment-instrument.card-expired {
+    background: #efefef;
+    pointer-events: none;
+    .custom-radio, .cvv-input, .saved-security-code {
+        display: none;
+    }
+}

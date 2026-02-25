@@ -360,8 +360,7 @@
         width: 100%;
     }
 
-    + .invalid-feedback {
-        position: absolute;
+    + .invalid-feedback { 
         top: rem-calc(40);
         left: rem-calc(-16);
     }
