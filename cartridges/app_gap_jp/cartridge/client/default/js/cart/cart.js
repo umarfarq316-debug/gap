@@ -510,21 +510,6 @@ function selectedStoreButtonLabelAsSelected(storeId) {
     });
 }
 
-function updateBopisSelection(brand) {
-    // choose container based on brand
-    var container = (brand === 'br') ? '.has-br' : '.has-gap';
-    // Inside the correct container:
-    $(container).find('.pli-fulfillment').each(function () {
-        // Select pickup radio
-        $(this).find('input[value="pickup"]')
-               .prop('checked', true)
-               .prop('disabled', false);
-        // Unselect ship radio
-        $(this).find('input[value="ship"]')
-               .prop('checked', false);
-    });
-}
-
 //checks if cart is having mixed brand product and shows/hide multibrand store selection dropdown
 function showMultiBrandStoreSelectOption() {
     var gapProductCount = $('.card-product-info-wrapper').find('.has-gap').length;
@@ -2016,22 +2001,6 @@ module.exports = function () {
                 );
                 localStorage.setItem('bopisSelectedStoreId', storeId);
                 location.reload();
-                cartProductCard.find('.pli-fulfillment').removeClass('d-none');
-                $('.mobile-collapsible').attr('aria-expanded','false');
-                $('#bopis-collapse').removeClass('show');
-                $('#selected-store-name').html(selecteStoreContainer.find('.storetxt .storetextone').html());
-                $('#selected-store-distance').html(selecteStoreContainer.find('.storetxt .storetexttwo').html());
-                $('#selected-store-inventory-info').html(selecteStoreContainer.find('.js-inventory-available-message').html());
-                storeAddressContainer.find('#store-address-1').html(selecteStoreContainer.find('input[name="store-address1"]').val());
-                storeAddressContainer.find('#store-address-2').html(selecteStoreContainer.find('input[name="store-address2"]').val());
-                storeAddressContainer.find('#store-city').html(selecteStoreContainer.find('input[name="store-city"]').val());
-                storeAddressContainer.find('#bopis-slected-store-opening-hour-collapse').html(selecteStoreContainer.find('input[name="store-open-hours"]').val());
-                $('.cart-card-pli-radio-storename').html(selecteStore.find('.storetextone').text());
-                $('.apple-pay-section, .disableapplepayinchrome').addClass('d-none');
-                $('.applePay-rendered .btn-block').removeClass('showAppleDevice');
-                todaysStoreOpeningHourCart();
-                $('input[name^="cart-delivery-type-"]:checked').trigger('change');
-                updateBopisSelection(brand);
             },
             complete: function () {
                 $.spinner().stop();
