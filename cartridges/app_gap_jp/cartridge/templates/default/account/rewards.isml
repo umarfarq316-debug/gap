@@ -54,7 +54,6 @@
                                     <img src="${reward.bannerImg}" alt="coupon-info-banner">
                                 </div>
                                 <div class=" coupon-info-card ${!reward.active ? "coupon-expired": ""}" id="">
-                                    <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
                                     <div class="card-header-small align-items-center justify-content-start flex-column other-address-title mb-2 mx-2">
                                         <h2 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
                                             <span>
@@ -62,9 +61,12 @@
                                             </span>
                                         </h2>
                                     </div>
-                                    <span class="brand-icon position-absolute">
-                                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
-                                            </span>
+                                    <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
+                                        <isset name="couponBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page" />
+                                        <span class="brand-icon">
+                                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                                        </span>
+                                    </isloop>
                                     <div class="card-body email-card">
                                         <ul class="coupon-info instrument-info">
                                             <isif condition="${!!reward.couponCode && !reward.inStore}">
