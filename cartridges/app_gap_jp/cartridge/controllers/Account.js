@@ -1062,6 +1062,27 @@ server.get(
         var HashMap = require("dw/util/HashMap");
 
         var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var isPointToCoupon = req.querystring.isPointToCoupon == "true";
+        var isRedeemable = false;
+
+        if (isPointToCoupon) {
+            var marigoldPointToCouponModel = require("*/cartridge/scripts/helpers/marigoldPointDetails");
+            var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
+
+            var pointToCouponModel = new marigoldPointToCouponModel();
+            var pointToCoupon = pointToCouponModel.getPoint(req.querystring.rewardID);
+
+            var availablePointsModel = new MarigoldMemberAvailablePoint();
+            var availablePoints = availablePointsModel.getAvailablePoints();
+
+            var availablePoint = parseInt(availablePoints.availablePoint, 10);
+            var requiredPoint = parseInt(pointToCoupon.requiredPoints, 10);
+            if (availablePoint >= requiredPoint) {
+                isRedeemable = true;
+            } else {
+                isRedeemable = false;
+            }
+        }
 
         var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCouponDetails");
         var coupon = new marigoldCouponModel();
@@ -1086,7 +1107,11 @@ server.get(
             model.membershipID = crmProfileCouponHelper.getMembershipNumber() || '';
         }
         res.render("account/components/couponDetail", {
-            couponDetails: model
+            couponDetails: model,
+            pointToCoupon: pointToCoupon,
+            isRedeemable: isRedeemable,
+            availablePoints: availablePoints,
+            isPointToCoupon: isPointToCoupon
         });
 
         next();
@@ -1376,11 +1401,33 @@ server.get(
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
         var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
+        var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
+        var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
         var pageNumber = 1; // On page load, to fetch 1st page set of records
+        var isRedeemable = false;
         var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+
+        var marigoldPointsList = new MarigoldPointsList();
+        var points = marigoldPointsList.getAllPoints();
+
+        var availablePointsModel = new MarigoldMemberAvailablePoint();
+        var availablePoints = availablePointsModel.getAvailablePoints();
+        for (var i = 0; i < points.length; i++) {
+            var point = points[i];
+            var availablePoint = parseInt(availablePoints.availablePoint, 10);
+            var requiredPoint = parseInt(point.requiredPoints, 10);
+            if (availablePoint >= requiredPoint) {
+                isRedeemable = true;
+            } else {
+                isRedeemable = false;
+            }
+        }
+
         var tab = req.querystring.tab;
         res.render("account/points", { 
             tab: tab, 
+            points: points,
+            isRedeemable: isRedeemable, 
             activities: activityData.activities, 
             activitiesCount:activityData.totalCount, 
             activitiesPageCount:activityData.totalPages,
