@@ -49,7 +49,7 @@
                                         <!-- Coupon Image -->
                                         <img class="brand-image col-sm-6 me-2" src="${point.bannerImg}" alt="${point.title}" />
                                         <div class="points-body w-100">
-                                            <div class="d-flex mb-1 align-items-start">
+                                            <div class="d-flex mb-1 justify-content-between">
                                                 <!-- Info Block -->
                                                 <div class="info-block me-2">
                                                     <div class="points-title mb-1">
@@ -74,7 +74,7 @@
                                                 </div>
 
                                                 <!-- Brand Badges -->
-                                                <div class="points-badge d-flex">
+                                                <div class="points-badge d-flex align-items-start">
                                                     <isloop items="${point.brandIDs}" var="brandID">
                                                         <isset name="pointsBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page"/>
                                                         <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
@@ -228,7 +228,7 @@
                 </div>
             </div>
 
-            <isif condition="${pdict.activitiesPageCount > 1}">
+            <isif condition="${!isProfileTab ? (pdict.points && pdict.points.length > 10): pdict.activitiesPageCount > 1}">
                 <div class="see-more-wrap">
                     <div class="see-more-btn" data-current-page="1" data-total-pages="${pdict.activitiesPageCount}" data-action-url="${URLUtils.https('Account-FetchRewardPoints')}"> もっと見る </div>
                 </div>

@@ -136,6 +136,19 @@
         line-height: 20px; 
         color: #6B6B6B;
     }
+
+    img.brand-image {
+        width: 311px;
+        aspect-ratio: 295/166;
+    }
+
+    .points-note + * {
+        padding-top: 0 !important;
+    }
+
+    .points-note ~ :last-child {
+        padding-bottom: 0 !important;
+    }
 }
 
 .static-msg {
@@ -349,3 +362,11 @@
         font-weight: 500;
         letter-spacing:0;
     }
+
+.points-note + * {
+    padding-top: 0 !important;
+}
+
+.points-note ~ :last-child {
+    padding-bottom: 0 !important;
+}
