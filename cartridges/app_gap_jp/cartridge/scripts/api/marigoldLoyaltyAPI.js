@@ -197,6 +197,68 @@ function getAvailablePoints(memberID) {
     }    
 }
 
+function getMarigoldRewards(memberID) {
+    try {
+        
+        var marigoldAuthToken = session.privacy.marigoldAuthToken;
+
+        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken);
+        if (newTokenResponse && newTokenResponse.error) {
+            var authResponse = getOAuthMarigoldAPI();
+            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token);
+            if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
+                Logger.error("Failed to retrieve new SSO token after token refresh.");
+                Logger.error("Failed to retrieve SSO token after OAuth refresh.");
+                return null;
+            }
+        }
+
+        if (newTokenResponse && newTokenResponse.data && newTokenResponse.data.access_token) {
+            session.privacy.ssoToken = newTokenResponse.data.access_token;
+        }
+        var access_token = session.privacy.ssoToken;
+        
+        
+        var path = ApiConstants.MARIGOLD_REWARDS_ENDPOINT;
+        var httpHeaders = {
+            "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+            "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+            "Authorization": "Bearer " + access_token
+        };
+        var memberRewardsResponse = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders(httpHeaders)
+            .send();
+        
+        return memberRewardsResponse.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error during getting member : {0}", error.message);
+
+        return {
+            error: true
+        };
+    }    
+}
+
+function getRewardDetails(rewardID) {
+    var access_token = refreshSSOToken(null);
+    var reward_ID = rewardID;
+
+    var path = ApiConstants.MARIGOLD_REWARDS_ENDPOINT + SEPARATOR + reward_ID + "?result_with_categories=" + true;
+    var httpHeaders = {
+        "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+        "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+        "Authorization": "Bearer " + access_token
+    };
+    var rewardDetail = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+        .setPath(path)
+        .setHeaders(httpHeaders)
+        .send();
+    
+    return rewardDetail.parseJSON();
+}
+
 /**
  * @description Gets the list of coupon data associated with the Marigold member
  * @param {String} External memberID
@@ -452,6 +514,8 @@ module.exports = {
     getOAuthMarigoldAPI: getOAuthMarigoldAPI,
     createMarigoldMemberSSO: createMarigoldMemberSSO,
     updateProfile: updateProfile,
+    getMarigoldRewards: getMarigoldRewards,
+    getRewardDetails: getRewardDetails,
     getMarigoldMemberSummary: getMarigoldMemberSummary,
     getAvailablePoints: getAvailablePoints,
     getCouponDetails: getCouponDetails,
