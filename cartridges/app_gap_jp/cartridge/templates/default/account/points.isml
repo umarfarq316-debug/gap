@@ -45,7 +45,7 @@
                             </div>
                             <isif condition="${pdict.points && pdict.points.length > 0}">
                                 <isloop items="${pdict.points}" var="point">
-                                    <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
+                                    <div class="d-flex custom-my-10 flex-column flex-sm-row pb-sm-2 py-3 py-sm-0">
                                         <!-- Coupon Image -->
                                         <img class="brand-image col-sm-6 me-2" src="${point.bannerImg}" alt="${point.title}" />
                                         <div class="points-body w-100">
