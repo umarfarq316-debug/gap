@@ -44,7 +44,7 @@ function getRewardActivityData(response) {
         activitiesArray.push({
             label: buildActivityLabel(activity),
             brand_key: getBrandKeyFromPlaceName(details.sl_place_name),
-            granted_points: activity.metric_amount || '0',
+            granted_points: formatPoints(activity.metric_amount) || '0',
             granted_date: formatDate(activity.activity_ts) || '',
             online_order_number: details.sl_transaction_id || '',
             order_type: details.sl_transaction_source || '',
@@ -140,6 +140,15 @@ function getPointBalanceAndExpiry(summaryData) {
     };
 }
 
+function formatPoints(amount) {
+    var value = parseInt(amount, 10) || 0;
+ 
+    if (value > 0) {
+        return '+' + value;
+    }
+ 
+    return value.toString(); // negative already has "-"
+}
 
 module.exports = {
     getPointsHistory: getPointsHistory

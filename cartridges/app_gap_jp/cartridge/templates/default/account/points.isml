@@ -36,188 +36,84 @@
                     </ul>
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">
-                            <div class="points-note py-2">※交換したクーポンは<a href="${URLUtils.url('Account-Rewards')}">使用可能なクーポン</a>から確認できます。</div>
+                            <div class="points-note py-2">
+                                <span>${Resource.msg('label.exchanged.coupon', 'account', null)}</span>
+                                <a href="${URLUtils.url('Account-Rewards')}">
+                                    <isprint value="${Resource.msg('label.coupon.available', 'account', null)}" encoding="off" />
+                                </a>
+                                <span>${Resource.msg('label.coupon.check', 'account', null)}</span>
+                            </div>
+                            <isif condition="${pdict.points && pdict.points.length > 0}">
+                                <isloop items="${pdict.points}" var="point">
+                                    <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
+                                        <!-- Coupon Image -->
+                                        <img class="brand-image col-sm-6 me-2" src="${point.bannerImg}" alt="${point.title}" />
+                                        <div class="points-body w-100">
+                                            <div class="d-flex mb-1 align-items-start">
+                                                <!-- Info Block -->
+                                                <div class="info-block me-2">
+                                                    <div class="points-title mb-1">
+                                                        <span class="fs-16 fw-bold">
+                                                            <isprint value="${point.name}" encoding="on"/>
+                                                        </span>
+                                                    </div>
 
-                            <isif condition="${pdict.coupon && pdict.coupon.length < 1}">
-                                <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
-                                    <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points.jpg')}" alt="points image" />
-                                    <div class="points-body w-100">
-                                        <div class="d-flex mb-1 align-items-start">
-                                            <div class="info-block me-2">
-                                                <div class="points-title mb-1">
-                                                    <span class="fs-16 fw-bold">
-                                                        入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
-                                                        パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
+                                                    <div class="points-store d-flex">
+                                                        <span class="points-label">${Resource.msg('label.point.channel', 'account', null)}</span>
+                                                        <span class="points-value">
+                                                            <isprint value="${point.type}" encoding="on"/>
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="points-count d-flex">
+                                                        <span class="points-label">${Resource.msg('label.point.usage.points', 'account', null)}</span>
+                                                        <span class="points-value">
+                                                            <isprint value="${Resource.msgf('label.point.required', 'account', null, point.requiredPoints)}" encoding="on"/>
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Brand Badges -->
+                                                <div class="points-badge d-flex">
+                                                    <isloop items="${point.brandIDs}" var="brandID">
+                                                        <isset name="pointsBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page"/>
+                                                        <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
+                                                    </isloop>
+                                                </div>
+                                            </div>
+
+                                            <!-- Insufficient Points Message -->
+                                            <isif condition="${!pdict.isRedeemable}">
+                                                <div class="mb-1">
+                                                    <span class="points-error">
+                                                        ポイントが不足しています
                                                     </span>
                                                 </div>
-
-                                                <div class="points-store d-flex">
-                                                    <span class="points-label">利用店舗</span>
-                                                    <span class="points-value">オンラインストア & 店舗</span>
-                                                </div>
-
-                                                <div class="points-count d-flex">
-                                                    <span class="points-label">利用ポイント</span>
-                                                    <span class="points-value">50 ポイント</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="points-badge d-flex">
-                                                <isloop items="${['gap']}" var="brandsID" status="loopstatus">
-                                                    <isset name="pointsBrandID" value="${brandsID.toLowerCase() +'-coupon'}" scope="page" />
-                                                    <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
-                                                </isloop>
-                                            </div>
-                                        </div>
-                                        <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
-                                            <div class="mb-1">
-                                                <span class="points-error">ポイントが不足しています </span>
-                                            </div>
-                                        </isif>
-                                        <a href="${URLUtils.https('Account-CouponDetail')}" class="btn btn-primary w-100 points-btn ${'pdict.isRedeemable' ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
-                                            <isif condition="${pdict.isRedeem}">
-                                                <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on" />
-                                            <iselse/>
-                                                <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on" />
                                             </isif>
-                                        </a>
-                                    </div>
-                                </div>
 
-                                <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
-                                    <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
-                                    <div class="points-body w-100">
-                                        <div class="d-flex mb-1 align-items-start">
-                                            <div class="info-block me-2">
-                                                <div class="points-title mb-1">
-                                                    <span class="fs-16 fw-bold">
-                                                        入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
-                                                        パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
-                                                    </span>
-                                                </div>
-
-                                                <div class="points-store d-flex">
-                                                    <span class="points-label">利用店舗</span>
-                                                    <span class="points-value">オンラインストア & 店舗</span>
-                                                </div>
-
-                                                <div class="points-count d-flex">
-                                                    <span class="points-label">利用ポイント</span>
-                                                    <span class="points-value">50 ポイント</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="points-badge d-flex">
-                                                <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus">
-                                                    <isset name="pointsBrandID" value="${brandsID + '-coupon'}" scope="page" />
-                                                    <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
-                                                </isloop>
-                                            </div>
-                                        </div>
-                                        <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
-                                            <div class="mb-1">
-                                                <span class="points-error">ポイントが不足しています</span>
-                                            </div>
-                                        </isif>
-                                        <a href="${URLUtils.https('Account-CouponDetail')}" class="btn btn-primary w-100 points-btn ${'pdict.isRedeemable' ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
-                                            <isif condition="${pdict.isRedeem}">
-                                                <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on" />
+                                            <!-- Button -->
+                                            <isif condition="${isGapBrand}">
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
+                                                    <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
+                                                    <isif condition="${isRedeem}">
+                                                        <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
+                                                    <iselse/>
+                                                        <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
+                                                    </isif>
+                                                </a>
                                             <iselse/>
-                                                <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on" />
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? '' : 'btn-bg-color-white'}">
+                                                    <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
+                                                    <isif condition="${isRedeem}">
+                                                        <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
+                                                    <iselse/>
+                                                        <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
+                                                    </isif>
+                                                </a>
                                             </isif>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex custom-my-10 flex-column flex-sm-row py-3">
-                                    <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/gap-points-1.jpg')}" alt="points image" />
-                                    <div class="points-body w-100">
-                                        <div class="d-flex mb-1 align-items-start">
-                                            <div class="info-block me-2">
-                                                <div class="points-title mb-1">
-                                                    <span class="fs-16 fw-bold">
-                                                        入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
-                                                        パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
-                                                    </span>
-                                                </div>
-
-                                                <div class="points-store d-flex">
-                                                    <span class="points-label">利用店舗</span>
-                                                    <span class="points-value">オンラインストア & 店舗</span>
-                                                </div>
-
-                                                <div class="points-count d-flex">
-                                                    <span class="points-label">利用ポイント</span>
-                                                    <span class="points-value">50 ポイント</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="points-badge d-flex">
-                                                <isloop items="${['gap']}" var="brandsID" status="loopstatus">
-                                                    <isset name="pointsBrandID" value="${brandsID + '-coupon'}" scope="page" />
-                                                    <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
-                                                </isloop>
-                                            </div>
                                         </div>
-                                        <isif condition="${false}"> <!-- value related to 'in-sufficient-points' -->
-                                            <div class="mb-1">
-                                                <span class="points-error">ポイントが不足しています </span>
-                                            </div>
-                                        </isif>
-                                        <a href="${URLUtils.https('Account-CouponDetail')}" class="btn btn-primary w-100 points-btn ${'pdict.isRedeemable' ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
-                                            <isif condition="${pdict.isRedeem}">
-                                                <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on" />
-                                            <iselse/>
-                                                <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on" />
-                                            </isif>
-                                        </a>
                                     </div>
-                                </div>
-
-                                <div class="d-flex custom-my-10 flex-column flex-sm-row pt-3">
-                                    <img class="brand-image col-sm-6 me-2" src="${URLUtils.staticURL('/images/brand/br-points.jpg')}" alt="points image" />
-                                    <div class="points-body w-100">
-                                        <div class="d-flex mb-1 align-items-start">
-                                            <div class="info-block me-2">
-                                                <div class="points-title mb-1">
-                                                    <span class="fs-16 fw-bold">
-                                                        入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
-                                                        パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
-                                                    </span>
-                                                </div>
-
-                                                <div class="points-store d-flex">
-                                                    <span class="points-label">利用店舗</span>
-                                                    <span class="points-value">オンラインストア & 店舗</span>
-                                                </div>
-
-                                                <div class="points-count d-flex">
-                                                    <span class="points-label">利用ポイント</span>
-                                                    <span class="points-value">50 ポイント</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="points-badge d-flex">
-                                                <isloop items="${['gap', 'br']}" var="brandsID" status="loopstatus">
-                                                    <isset name="pointsBrandID" value="${brandsID.toLowerCase() +'-coupon'}" scope="page" />
-                                                    <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
-                                                </isloop>
-                                            </div>
-                                        </div>
-                                        <isif condition="${'in-sufficient-points'}"> <!-- value related to 'in-sufficient-points' -->
-                                            <div class="mb-1">
-                                                <span class="points-error">ポイントが不足しています </span>
-                                            </div>
-                                        </isif>
-                                        <a href="${URLUtils.https('Account-CouponDetail')}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
-                                            <isif condition="${pdict.isRedeem}">
-                                                <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on" />
-                                            <iselse/>
-                                                <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on" />
-                                            </isif>
-                                        </a>
-                                    </div>
-                                </div>
+                                </isloop>
                             <iselse/>
                                 <div class="no-coupon-block d-flex flex-column align-items-center">
                                     <div class="error-icon mb-1">
