@@ -10,7 +10,9 @@ exports.onRequest = function () {
         referer.includes("placeOrder") ||
         referer.includes("adyen") ||
         referer.includes("threedsnotification") ||
-        referer.includes("challengenotification")));
+        referer.includes("challengenotification") ||
+        referer.includes("veritrans.co.jp")
+    ));
     if (!isSafari(userAgent) && !isExternalRedirect) {
         // This means it's Chrome or any non-Safari browser
         var basket = BasketMgr.getCurrentOrNewBasket();
