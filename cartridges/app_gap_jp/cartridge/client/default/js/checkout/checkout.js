@@ -1053,6 +1053,7 @@ var address = require("../components/address");
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
+                    $(".order-review-actions").addClass("d-none");
                     if (!$("#checkout-main").hasClass("multi-ship")) {
                         $("body").trigger("shipping:selectSingleShipping");
                         
@@ -1109,7 +1110,8 @@ var address = require("../components/address");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");
+                    members.gotoStage("payment"); 
+                    $(".order-review-actions").addClass("d-none");
                     setTimeout(function () {
                         if ($(".paypay-option-wrap").hasClass("active")) {
                             $(".js-address-validate").addClass("d-none");
