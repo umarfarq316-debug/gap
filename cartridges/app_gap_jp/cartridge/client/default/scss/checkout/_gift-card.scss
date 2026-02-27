@@ -1,0 +1,78 @@
+
+.checkout-gift-card-section {
+    border-top: 1px solid $bright-gray;
+    border-bottom: 1px solid $bright-gray;
+
+    .gift-card-title {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+    }
+
+    .gift-card-details {
+        background-color: $cloud-white;
+        border-radius: rem-calc(6);
+        font-size: rem-calc(14);
+        line-height: rem-calc(18);
+
+        .svg-icon-gift-card {
+            margin-right: rem-calc(8);
+            height: rem-calc(20);
+        }
+
+        .gift-card-remove-button {
+            width: rem-calc(20);
+            height: rem-calc(20);
+            background-color: $white;
+
+            .svg-icon-close {
+                margin-right: 0;
+                height: rem-calc(8);
+                display: flex;
+                path {
+                    stroke-width: 3px;
+                    stroke: $modern-gray;
+                }
+            }
+        }
+
+    }
+
+    .gift-card-modal-launch-btn {
+        .svg-icon-plus {
+            path {
+                stroke-width: 2px;
+            }
+        }
+        .gift-card-modal-launch-btn-label {
+            line-height: rem-calc(18);
+        }
+    }
+}
+
+.checkout-gift-card-modal {
+    .modal-dialog {
+        .modal-content {
+            @include media-breakpoint-down(sm) {
+                height: 90vh;
+                border-radius: 8px 8px 0 0;
+                .modal-header {
+                    border-radius: 8px 8px 0 0;
+                }
+            }
+
+            .modal-title {
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: rem-calc(16);
+                line-height: rem-calc(24);
+                color: $nero;
+            }
+
+            .giftcard-balance-check-btn,
+            .giftcard-apply-btn {
+                background-color: $prussian-blue;
+            }
+        }
+    }
+}
