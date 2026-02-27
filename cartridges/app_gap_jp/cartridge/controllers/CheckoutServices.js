@@ -80,7 +80,7 @@ server.replace(
             res.json({
                 renderedPaypayInstrument: URLUtils.staticURL('/images/paypay_logo.svg').toString(),
                 paypayRedirectUrl: URLUtils.url("PayPay-Initiate").toString(),
-                paypayImageUrl: URLUtils.staticURL("/images/paypay_button_logo.svg").toString(),
+                paypayImageUrl: URLUtils.staticURL("/images/paypay-new-logo.svg").toString(),
                 order: basketModel,
                 customer: accountModel,
                 paymentMethod: selectedPaymentMethod,

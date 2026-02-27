@@ -136,6 +136,31 @@ var address = require("../components/address");
                 form.removeAttr('target');
                 form.submit();
             }
+            checkCreditCardExpiry();
+            $(".submitpaymentvalidate").on("click", function (e) {
+                const $btn = $(this);
+
+                $(".payment-error-msg").remove();
+                let hasExpiredCard = false;
+                $(".saved-payment-instrument").each(function () {
+                    const $card = $(this);
+
+                    if ($card.hasClass("selected-payment") && $card.hasClass("card-expired")) {
+                        hasExpiredCard = true;
+                    }
+                });
+
+                if (hasExpiredCard && $(".user-payment-instruments.container").is(":visible")) {
+                    e.preventDefault();
+                    const errorHtml = `
+                        <div class="payment-error-msg text-danger mb-1 expired-card-err">
+                                有効なカードを選択、または新しいクレジットカードを登録してください。
+                        </div>
+                    `;
+                    $btn.before(errorHtml);
+                }
+            });
+
 
             function updateNameFromSelect() {
                 const $select = $("#shipmentSelector-default");
@@ -201,6 +226,7 @@ var address = require("../components/address");
                         .removeClass('selected-payment');
                     $(".credit-card-new-wrap").removeClass("active");
                     $(".paypay-option-wrap").addClass("active");    
+                    $(".submitpaymentvalidate").show();
                 }
             });
 
@@ -272,6 +298,28 @@ var address = require("../components/address");
             } else {
                 $(".next-step-button-payment.next-step-second").removeClass('with-step3');
             }
+
+            // script to persist selected payment method on page refresh  paypay OR creditcard
+            const method = sessionStorage.getItem("selectedPaymentMethod");
+            const $placeOrderBtn = $(".js-place-order");
+            const $paypayBtn = $(".next-step-second.with-step4 .paypay-button");
+            const $stickyPlaceOrderBtn = $(".order-review-actions .sticky-place-order-btn");
+            const $stickyPaypayBtn = $(".order-review-actions .paypay-button");
+
+            if (method === "creditCardSection") { 
+                $placeOrderBtn.removeClass("d-none");
+                $paypayBtn.addClass("d-none");
+                $stickyPlaceOrderBtn.removeClass("d-none");
+                $stickyPaypayBtn.addClass("d-none");
+                $(".next-step-button-payment").removeClass("payPaySection");
+            } else if (method === "payPaySection") { 
+                $placeOrderBtn.addClass("d-none");
+                $paypayBtn.removeClass("d-none");
+                $stickyPlaceOrderBtn.addClass("d-none");
+                $stickyPaypayBtn.removeClass("d-none");
+                $(".next-step-button-payment").addClass("payPaySection");
+            } 
+             
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
@@ -283,8 +331,8 @@ var address = require("../components/address");
         });
 
         $(document).on("click", ".credit-card-section-input", function () {
-            if ($(".paypay-button").length > 0) {
-                $(".paypay-button").empty();
+            if ($(".next-step-button-payment .paypay-button").length > 0) {
+                $(".next-step-button-payment .paypay-button").empty();
             }
         });
 
@@ -579,7 +627,7 @@ var address = require("../components/address");
                             success: function (data) {
                                 if (!data.error) {
                                     $(".payment-details").hide();
-                                    $(".place-order").hide();
+                                    //$(".place-order").hide();
                                     setTimeout(function () {
                                         if ($(".paypay-logo-image").length === 0) {
                                             $(".paypay-logo-placeholder").html(
@@ -589,8 +637,8 @@ var address = require("../components/address");
                                         }
                                     }, 200);
                                     if (($(".paypay-button").length > 0)||($(".paypay-button").length === 0)) {
-                                        $(".paypay-button").remove();
-                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button">
+                                        $(".next-step-button-payment .paypay-button").remove();
+                                        var payPayButtonHTML = `<a href="${data.paypayRedirectUrl}" class="paypay-button paypay-btn-ui">
                                                 <img src="${data.paypayImageUrl}" 
                                                     alt="Pay with PayPay" class="paypay-img" 
                                                 />
@@ -788,9 +836,7 @@ var address = require("../components/address");
                             }
                         });
                     });
-
                     $(document).trigger("get:dataToken");
-
                     return defer;
                 } else if (stage === "placeOrder") {
                     // disable the placeOrder button here
@@ -1064,6 +1110,7 @@ var address = require("../components/address");
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
+                    $(".order-review-actions").addClass("d-none");
                     if (!$("#checkout-main").hasClass("multi-ship")) {
                         $("body").trigger("shipping:selectSingleShipping");
                         
@@ -1120,13 +1167,16 @@ var address = require("../components/address");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");                    
+                    members.gotoStage("payment"); 
+                    $(".order-review-actions").addClass("d-none");
                     setTimeout(function () {
                         if ($(".paypay-option-wrap").hasClass("active")) {
                             $(".js-address-validate").addClass("d-none");
                             $(".next-step-button-payment").removeClass("d-none");
                             $(".js-place-order").addClass("d-none");
                             $(".paypay-button").addClass("d-none");
+                        } else {
+                            $(".user-payment-instruments .saved-payment-instrument:first-child").trigger("click");
                         }
                     }, 50);
                 });
@@ -1346,11 +1396,16 @@ var exports = {
                     $(".paypay-button").show();
 				    $(".paypay-logo-image").show();
                     $(".payment-details").hide();
+                    $(".order-review-actions .sticky-place-order-btn").hide();
+                    sessionStorage.setItem("selectedPaymentMethod", 'payPaySection');
                 } else if (selectedMethod === "CREDIT_CARD") {
                     $(".place-order").show();
                     $(".paypay-button").hide();
 				    $(".paypay-logo-image").hide();
                     $(".payment-details").show();
+                    $(".place-order").show();
+                    $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
+                    sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
                 } else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();
@@ -1443,22 +1498,33 @@ $(".info-icon").on("click", function (e) {
 // Close tooltip when clicking outside
 $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
-});
+});function checkCreditCardExpiry() {
+    $(".saved-payment-instrument").each(function () {
+        const $card = $(this);
 
-$(document).ready(function () {
-    applyPayPayStateIfActive();
-});
+        const expiryMonth = parseInt($card.data("expiry-month"), 10);  
+        const expiryYear = parseInt($card.data("expiry-year"), 10);    
 
-function applyPayPayStateIfActive() {
-    if ($(".paypay-option-wrap").hasClass("active")) {
-        $('.credit-card-selection-new').addClass('d-none');
-        $('.paypay-supplement-text').removeClass('d-none');
-        $('.stored-payments .saved-payment-instrument').removeClass('selected-payment');
-        $(".credit-card-new-wrap").removeClass("active");
-        $(".paypay-option-wrap").addClass("active");
-        $(".sticky-place-order-btn").addClass("d-none");
-    }
+        if (!expiryMonth || !expiryYear) return;
+        const expiryDate = new Date(expiryYear, expiryMonth, 0);
+        expiryDate.setHours(23, 59, 59, 999);
+
+        const today = new Date();
+
+        if (today > expiryDate) { 
+            if ($card.find(".expired-card-error").length === 0) {
+                const errorHtml = `
+                    <div class="expired-card-error text-danger">
+                        有効期限が切れています。
+                    </div>
+                `; 
+                $card.append(errorHtml);
+            }
+            $card.addClass("card-expired");
+        }
+    });
 }
+
 
 [customerHelpers, billingHelpers, shippingHelpers, addressHelpers].forEach(function (library) {
     Object.keys(library).forEach(function (item) {

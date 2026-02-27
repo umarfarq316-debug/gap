@@ -176,31 +176,31 @@ function updateBillingAddressSummary(order) {
                         "<div class =\"address-summary\">" +
                             "<div>" +
                                 "<span class=\"lastName\">" +
-                                    order.billing.billingAddress.address.lastName +
+                                    (order.billing.billingAddress.address.lastName ? order.billing.billingAddress.address.lastName : "") +
                                 " </span>" +
                                 "<span class=\"firstName\">"+
-                                    order.billing.billingAddress.address.firstName +
+                                    (order.billing.billingAddress.address.firstName ? order.billing.billingAddress.address.firstName : "") +
                                 "</span>" +
                                 "<span class=\"postalCode postal-code d-block\">"+
-                                    order.billing.billingAddress.address.postalCode +
+                                    (order.billing.billingAddress.address.postalCode ? order.billing.billingAddress.address.postalCode : "") +
                                 "</span>" +
                                 "<span class=\"stateCode state-code\">"+
-                                    order.billing.billingAddress.address.stateCode +
+                                    (order.billing.billingAddress.address.stateCode ? order.billing.billingAddress.address.stateCode : "") +
                                 "</span>" +
                                 "<span class=\"city\">"+
-                                    order.billing.billingAddress.address.city +
+                                    (order.billing.billingAddress.address.city ? order.billing.billingAddress.address.city : "") +
                                 "</span>" +
                                 "<span class=\"address1\">"+
-                                    order.billing.billingAddress.address.address1 +
+                                    (order.billing.billingAddress.address.address1 ? order.billing.billingAddress.address.address1 : "") +
                                 "</span>" +
                                 "<span class=\"address2\">"+
-                                    order.billing.billingAddress.address.address2 +
+                                    (order.billing.billingAddress.address.address2 ? order.billing.billingAddress.address.address2 : "") +
                                 "</span>" +
                             "</div>" +
                         "</div>" +
                     "</div>" +
                     "<div class=\"billing-phone\">" +
-                        order.billing.billingAddress.address.phone + 
+                        (order.billing.billingAddress.address.phone ? order.billing.billingAddress.address.phone : "") +
                     "</div>";
                     $(".card-summary .js-billing-summary").append(addressSummary);
                 }
@@ -449,6 +449,7 @@ module.exports = {
             updateSelectedBillingAddress($("#dwfrm_billing"), selectedOption);
 
             updatePaymentCardForm(false);
+            $(".expired-card-err").remove();
         });
 
         $(document).on("click", ".saved-payment-security-code", function (e) {
@@ -471,6 +472,7 @@ module.exports = {
             $(".saved-payment-security-code").val("");
             $(".credit-card-form").removeClass("checkout-hidden");
             $(".user-payment-instruments").addClass("checkout-hidden");
+            $(".expired-card-err").remove();
         });
     },
 

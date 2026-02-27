@@ -100,6 +100,9 @@ module.exports = {
                     }
 
                     $.spinner().stop();
+                    if ($(".next-step-second").hasClass("with-step3")) {
+                        $(".submitpaymentvalidate").hide();
+                    }
                 },
                 error: function () {
                     //stops the spinner if http call back is error
