@@ -1093,6 +1093,8 @@ var address = require("../components/address");
                             $(".next-step-button-payment").removeClass("d-none");
                             $(".js-place-order").addClass("d-none");
                             $(".paypay-button").addClass("d-none");
+                        } else {
+                            $(".user-payment-instruments .saved-payment-instrument:first-child").trigger("click");
                         }
                     }, 50);
                 });
