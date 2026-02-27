@@ -1,3 +1,4 @@
+<isinclude template="components/modules" sf-toolkit="on" />
 <div class="card ghost-state payment">
     <div class="card-header">
         <h2 class="card-header-custom">
@@ -80,5 +81,18 @@
             </fieldset>
 
         </form>
+
+        <div class="checkout-gift-card-section mt-3 py-2">
+            <div id="applied-gift-cards" class="applied-gift-cards">
+                <isinclude template="checkout/billing/paymentOptions/giftCards" sf-toolkit="on" />
+            </div>
+            <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn" href="#">
+                <isinlinesvg svg_src="icon-plus" svg_width="12" />
+                <span class="gift-card-modal-launch-btn-label">
+                    ${Resource.msg('label.giftcard.add.btn', 'checkout', null)}
+                </span>
+            </a>
+        </div>
+        <isinclude template="checkout/billing/paymentOptions/giftCardModal" sf-toolkit="on" />
     </div>
 </div>
