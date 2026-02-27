@@ -449,6 +449,7 @@ module.exports = {
             updateSelectedBillingAddress($("#dwfrm_billing"), selectedOption);
 
             updatePaymentCardForm(false);
+            $(".expired-card-err").remove();
         });
 
         $(document).on("click", ".saved-payment-security-code", function (e) {
@@ -471,6 +472,7 @@ module.exports = {
             $(".saved-payment-security-code").val("");
             $(".credit-card-form").removeClass("checkout-hidden");
             $(".user-payment-instruments").addClass("checkout-hidden");
+            $(".expired-card-err").remove();
         });
     },
 

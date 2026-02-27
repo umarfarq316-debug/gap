@@ -287,6 +287,9 @@ span.ship-to-city-st-zip {
                 display: block;
             }
         }
+        .expired-card-err {
+            display: none;
+        }
     }
 
     &[data-checkout-stage=submitted] {

@@ -7,7 +7,7 @@ base.calculateTaxes = function (basket) {
 
     // Check if Vertex Tax Calculation criteria is met
     if (!empty(basket.defaultShipment)
-      && !empty(basket.defaultShipment.shippingAddress)
+      && !empty(basket.defaultShipment.shippingAddress) && !empty(basket.defaultShipment.shippingAddress.postalCode)
       && basket.productLineItems.length > 0
       && require("*/cartridge/scripts/helpers/preference").getValue("enableVertexTax")) {
         // Update basket with Vertex Tax values
