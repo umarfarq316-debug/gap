@@ -178,7 +178,15 @@
             font-weight: 700;
             line-height: 22px; 
             color: #2b2b2b;
-        } 
+            max-width: 85%;
+        }
+
+        .brand-image-block {
+            gap: 4px;
+            .brand-icon {
+                width: 25px;
+            }
+        }
     }
     .card-body {
         padding-bottom: 0;
@@ -196,6 +204,11 @@
     }
     .coupon-img-block, .coupon-info-card  {
         flex: 1;
+    }
+    .coupon-img-block {
+        .banner-image {
+            aspect-ratio: 120 / 50;
+        }
     }
     .coupon-detail-link {
         width: 100%;
