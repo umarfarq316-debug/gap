@@ -829,6 +829,13 @@ header {
          display: none;
     }
 }
+.saved-payment-instrument.card-expired {
+    background: #efefef;
+    pointer-events: none;
+    .custom-radio, .cvv-input, .saved-security-code {
+        display: none;
+    }
+}
 
 .email-card.cc-card input[type=radio]:checked + label::before {
     box-shadow: inset 0 -0.1rem 0.3rem $nero, inset 0 0 0.1rem $nero, inset 0 0 0 0.4rem $nero;
