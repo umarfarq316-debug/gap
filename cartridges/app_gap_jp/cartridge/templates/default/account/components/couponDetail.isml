@@ -9,84 +9,102 @@
     <div class="container account-page points-page">
          <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
         <div class="col-sm-12 col-md-6 mx-auto points-section-container">
-            <div class="d-flex points-header-section justify-content-between align-items-center mb-2">
-                <div class="points-header-title">ポイント </div>
-                <div class="points-count-details"> <span class="available-text"> 利用可能 </span> <span class="points-count"> 245 </span> <span class="point-label">ポイント </span></div>
-            </div>
+            <isif condition="${pdict.isPointToCoupon}">
+                <div class="d-flex points-header-section justify-content-between align-items-center mb-2">
+                    <div class="points-header-title">${Resource.msg('label.point.text', 'account', null)}</div>
+                    <div class="points-count-details"> <span class="available-text"> ${Resource.msg('label.available.points.text', 'account', null)} </span> <span class="points-count"> ${pdict.availablePoints.availablePoint} </span> <span class="point-label"> ${Resource.msg('label.point.text', 'account', null)} </span></div>
+                </div>
+            </isif>
 
              <div class="points-details-section mb-8" >
-                <iscomment> <div class="coupon-detail-wrap">
-                    <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
-                        <img class="brand-image col-sm-6 me-2" src="/on/demandware.static/Sites-ShopJP-Site/-/default/dwfbe3d052/images/brand/gap-points.jpg" alt="points image">
-                        <div class="points-body w-100">
-                            <div class="d-flex mb-1 align-items-start">
-                                <div class="info-block me-2">
-                                    <div class="points-title mb-1">
-                                        <span class="fs-16 fw-bold">
-                                            入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF
-                                            パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ 入会特典 10%OFF パーソナルスタイリングサービスパーソナルスタイ
-                                        </span>
+                <isif condition="${pdict.isPointToCoupon}">
+                    <div class="coupon-detail-wrap">
+                        <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
+                            <img class="brand-image col-sm-6 me-2" src="${pdict.pointToCoupon.bannerImg}" alt="points image">
+                            <div class="points-body w-100">
+                                <div class="d-flex mb-1 align-items-start">
+                                    <div class="info-block me-2">
+                                        <div class="points-title mb-1">
+                                            <span class="fs-16 fw-bold">
+                                                <isprint value="${pdict.pointToCoupon.name}" encoding="on" />
+                                            </span>
+                                        </div>
+
+                                        <div class="points-store d-flex">
+                                            <span class="points-label">${Resource.msg('label.point.channel', 'account', null)}</span>
+                                            <span class="points-value">${pdict.pointToCoupon.type}</span>
+                                        </div>
+
+                                        <div class="points-count d-flex">
+                                            <span class="points-label">${Resource.msg('label.point.usage.points', 'account', null)}</span>
+                                            <span class="points-value">${Resource.msgf('label.point.required', 'account', null, pdict.pointToCoupon.requiredPoints)}</span>
+                                        </div>
                                     </div>
 
-                                    <div class="points-store d-flex">
-                                        <span class="points-label">利用店舗</span>
-                                        <span class="points-value">オンラインストア &amp; 店舗</span>
+                                    <div class="points-badge d-flex">
+                                        <isloop items="${pdict.pointToCoupon.brandIDs}" var="brandID">
+                                            <isset name="pointsBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page"/>
+                                            <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
+                                        </isloop>
                                     </div>
-
-                                    <div class="points-count d-flex">
-                                        <span class="points-label">利用ポイント</span>
-                                        <span class="points-value">50 ポイント</span>
-                                    </div>
-                                </div>
-
-                                <div class="points-badge d-flex">
-                                        <img class="points-badge-icon" src="/on/demandware.static/Sites-ShopJP-Site/-/default/dw95d48dce/images/brand/gap-coupon.svg" alt="gap-coupon">
-                                    
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="coupon-static-text">
-                    <p>クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。 </p>
-                </div>
-                <div class="coupon-error-text mb-1">
-                    <span> 必ず店頭会計時にスタッフのサポートのもとでタップしてください。こちらをタップするとクーポンが使用済みになります。 </span>
-                </div>
-                <div class="QR-btn mb-2">
-                    <button type="button" class="btn w-100">店舗でQRコードを表示</button>
-                </div>
+                    <div class="coupon-static-text">
+                        <p>${pdict.pointToCoupon.content}</p>
+                    </div>
 
-                 <div class="notification-bar d-flex align-items-center">
-                    <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
-                    <span class="notification-text">
-                        使用前に必ずお読みください。
-                    </span>
-                </div>
+                    <div class="notification-bar d-flex align-items-center">
+                        <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
+                        <span class="notification-text">
+                            ${Resource.msg('label.notification.text.warning', 'account', null)}
+                        </span>
+                    </div>
 
-                <div class="accordion accordion-flush" id="accordionFlushExample">
-                    <div class="accordion-item">
-                        <div class="accordion-header" id="flush-headingOne">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-                            店舗でのご使用について
-                        </button>
+                    <div class="accordion accordion-flush" id="accordionFlushExample">
+                        <div class="accordion-item">
+                            <div class="accordion-header" id="flush-headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                ${Resource.msg('label.accordion.header.stores', 'account', null)}
+                            </button>
+                            </div>
+                            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body"> 
+                                    オンラインストアクーポンコード
+                                </div>
+                            </div>
                         </div>
-                        <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body"> 
-                                オンラインストアクーポンコード
+                        <div class="accordion-item">
+                            <div class="accordion-header" id="flush-headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                                ${Resource.msg('label.accordion.header.online', 'account', null)}
+                            </button>
+                            </div>
+                            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body"> accordion 2 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="accordion-item">
-                        <div class="accordion-header" id="flush-headingTwo">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
-                            オンラインストアでのご使用について
-                        </button>
+                    <div class="loyalty-container d-flex justify-content-between align-items-center">
+                        <div class="points-section">
+                            <span class="points-value">
+                                ${Resource.msgf('label.point.required', 'account', null, pdict.pointToCoupon.requiredPoints)}
+                            </span>
                         </div>
-                        <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
-                            <div class="accordion-body"> accordion 2 </div>
+
+                        <div class="exchange-section">
+                            <a href="#" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white disabled'}">
+                                <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
+                                <isif condition="${isRedeem}">
+                                    <isprint value="${Resource.msg('label.button.points.exchange', 'account', null)}" encoding="on"/>
+                                <iselse/>
+                                    <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
+                                </isif>
+                            </a>
                         </div>
-                    </div> </iscomment>
+                    </div>
+                <iselse/>
                     <isif condition="${pdict.couponDetails.coupon.hybrid}">
                         <isinclude template="account/loyaltyStoresAndOnline" />
                     <iselseif condition="${pdict.couponDetails.coupon.inStore}">
@@ -94,7 +112,8 @@
                     <iselse/>
                             <isinclude template="account/loyaltyOnlineOnly" />
                     </isif>
-                </div>
+                    </div>
+                </isif>
             </div>
         </div>
         
