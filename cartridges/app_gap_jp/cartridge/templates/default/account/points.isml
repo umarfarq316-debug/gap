@@ -93,7 +93,7 @@
 
                                             <!-- Button -->
                                             <isif condition="${isGapBrand}">
-                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn rounded-0 ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
                                                     <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
                                                     <isif condition="${isRedeem}">
                                                         <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
@@ -102,7 +102,7 @@
                                                     </isif>
                                                 </a>
                                             <iselse/>
-                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? '' : 'btn-bg-color-white'}">
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn rounded-0 ${pdict.isRedeemable ? '' : 'btn-bg-color-white'}">
                                                     <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
                                                     <isif condition="${isRedeem}">
                                                         <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
@@ -132,95 +132,6 @@
                                 <p>※直近24ヶ月分のポイント履歴を表示しています。</p>
                             </div>
                             <div class="points-history-wrapper">
-                                <iscomment> <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">返品</div>
-                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div>
-
-                                <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">新宿店でご購入</div>
-                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div>
-
-                                <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">オンラインでご購入</div>
-                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div>
-
-                                <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">オンラインでご購入</div>
-                                        <div class="points-history-logo"> <img src="${URLUtils.staticURL('/images/brand/gap-coupon.svg')}" alt="gap logo" /></div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div>
-
-                                <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">入会特典500円OFF</div>
-                                        <div class="points-history-badge">クーポン</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div>
-
-                                <div class="points-history-row ">
-                                    <div class="points-history-header d-flex justify-content-between">
-                                        <div class="points-history-header-text">アプリダウンロード</div>
-                                        <div class="points-history-badge">ボーナスポイント </div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label">獲得ポイント</div>
-                                        <div class="points-history-points-value">+250</div>
-                                    </div>
-                                    <div class="points-history-details d-flex justify-content-between">
-                                        <div class="points-history-label date">付与日</div>
-                                        <div class="points-history-points-value">2024/05/29</div>
-                                    </div>
-                                </div> </iscomment>
                                 <isinclude template="/account/pointsHistory" /> 
                             </div>
                         </div>
@@ -228,12 +139,12 @@
                 </div>
             </div>
 
-            <isif condition="${!isProfileTab ? (pdict.points && pdict.points.length > 10): pdict.activitiesPageCount > 1}">
-                <div class="see-more-wrap">
+            <isif condition="${pdict.activitiesPageCount > 1}">
+                <div class="see-more-wrap ${!isProfileTab && (pdict.points && pdict.points.length < 10) ? 'd-none' : '' }">
                     <div class="see-more-btn" data-current-page="1" data-total-pages="${pdict.activitiesPageCount}" data-action-url="${URLUtils.https('Account-FetchRewardPoints')}"> もっと見る </div>
                 </div>
             </isif>
-            <div class="return-to-account">
+            <div class="return-to-account mt-2">
                 <a href="${URLUtils.url('Account-Show')}" class="text-center back-to-account-link m-0" aria-label="${Resource.msg('label.addressbook.myaccount','account',null)}">
                     <isprint value="${Resource.msg('link.profile.backtomyaccount','account',null)}" encoding="off" />
                 </a>

@@ -58,6 +58,12 @@
         &:has(.see-more-wrap.d-none) .return-to-account{
             margin-top: 16px;
         }
+
+        &:has(#profile-tab.active) {
+            .see-more-wrap {
+                display: block !important;
+            }
+        }
     }
 
     .no-coupon-msg {
@@ -214,7 +220,6 @@
     }
 }
 .return-to-account {
-    margin-top: 16px;
     padding: 8px 16px;
     text-align: center;
     margin-bottom: 80px;
@@ -364,11 +369,3 @@
         font-weight: 500;
         letter-spacing:0;
     }
-
-.points-note + * {
-    padding-top: 0 !important;
-}
-
-.points-note ~ :last-child {
-    padding-bottom: 0 !important;
-}
