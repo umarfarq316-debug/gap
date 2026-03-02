@@ -642,6 +642,10 @@
             bottom: 0;
             right: 0;
             width: 30px;
+
+            &.right-30 {
+                right: 30px !important;
+            }
         }
     }
 }

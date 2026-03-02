@@ -27,7 +27,7 @@
                         <img src="${reward.bannerImg}" alt="${reward.image}" class="main-image" />
                         <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
                             <isset name="couponBrandID" value="${brandID.trim().toLowerCase() + '-coupon'}" scope="page" />
-                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${reward.brandID}" class="brand-image" />
+                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${reward.brandID}" class="brand-image ${(reward.brandIDs.length === 2 && loopstatus.count === 1) ? 'right-30' : ''}" />
                         </isloop>
                     </div>
                     <div class="coupon-items ${!!reward.couponCode && !reward.inStore && 'd-flex flex-column justify-content-center'}">
