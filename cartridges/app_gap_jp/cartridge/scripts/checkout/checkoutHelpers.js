@@ -69,29 +69,31 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                 } else {
                     if (HookMgr.hasHook("app.payment.processor." +
                             paymentProcessor.ID.toLowerCase())) {
-                        authorizationResult = HookMgr.callHook(
-                            "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
-                            "Authorize",
-                            orderNumber,
-                            paymentInstrument,
-                            paymentProcessor,
-                            authApplePayInfo,
-                            basket,
-                            browserInfoObj
-                        );
+                            if (paymentInstrument.paymentMethod !== "GIFT_CERTIFICATE") {
+                                authorizationResult = HookMgr.callHook(
+                                    "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
+                                    "Authorize",
+                                    orderNumber,
+                                    paymentInstrument,
+                                    paymentProcessor,
+                                    authApplePayInfo,
+                                    basket,
+                                    browserInfoObj
+                                );
+                            }
                     } else {
                         authorizationResult = HookMgr.callHook(
                             "app.payment.processor.default",
                             "Authorize"
                         );
                     }
-                    if (authorizationResult.error) {
-                        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
-                        authorizationResult.error = true;
-                        authorizationResult.rescode = result.rescode;
-                        authorizationResult.errorCode = result.errorCode;
-                        break;
-                    }
+                    // if (authorizationResult.error) {
+                    //     Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                    //     authorizationResult.error = true;
+                    //     authorizationResult.rescode = result.rescode;
+                    //     authorizationResult.errorCode = result.errorCode;
+                    //     break;
+                    // }
                 }
             }
         }

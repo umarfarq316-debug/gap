@@ -203,6 +203,7 @@ function updatePaymentInformation(order) {
 
     if (order.billing.payment && order.billing.payment.selectedPaymentInstruments
         && order.billing.payment.selectedPaymentInstruments.length > 0) {
+        if (order.billing.payment.selectedPaymentInstruments[0].type) {
         htmlToAppend += "<div class='credit-card-number'><span class ='d-inline-block card-type " +order.billing.payment.selectedPaymentInstruments[0].type.toLowerCase()
             + "'" + "></span><span id='cardNumber'>" + order.resources.lastFour + " "
             + order.billing.payment.selectedPaymentInstruments[0].lastFour
@@ -211,6 +212,7 @@ function updatePaymentInformation(order) {
             + order.billing.payment.selectedPaymentInstruments[0].expirationMonth
             + "/" + order.billing.payment.selectedPaymentInstruments[0].expirationYear
             + "</span></div>";
+        }
     }
 
     $paymentSummary.empty().append(htmlToAppend);
