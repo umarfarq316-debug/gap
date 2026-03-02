@@ -319,7 +319,12 @@ var address = require("../components/address");
                 $stickyPaypayBtn.removeClass("d-none");
                 $(".next-step-button-payment").addClass("payPaySection");
             } 
-             
+
+            if ($(".shipping-summary.card-summary").hasClass("payPayNotSelected")) {
+                $(".shipping-section .submit-shipping").on("click", function () {
+                    $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                });
+            }  
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
