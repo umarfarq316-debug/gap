@@ -261,7 +261,7 @@
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
                     <div id="threedsContainer"></div>
-                    <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+                    <button class="btn btn-primary btn-block place-order w-100 js-place-order d-none" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
                         >
                         <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
