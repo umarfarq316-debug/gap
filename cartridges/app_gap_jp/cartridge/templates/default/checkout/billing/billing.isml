@@ -50,17 +50,19 @@
     
         </form>
 
-        <div class="paypay-supplement-text">
-            <span class="paypay-supplement-text-resorces">${Resource.msg("PayPay.supplement.text", "checkout", null)}<a href="../customerservice/topic/?cid=order-and-delivery-topic-2&fid=customerServiceContentGap&csid=contact-us-section-gap#paypay" target="_blank">こちら</a></span>
-            <span type="button" class="info-icon d-none">
-                        <span class="icon">
-                            <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+        <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paypayEnable')}">
+            <div class="paypay-supplement-text">
+                <span class="paypay-supplement-text-resorces">${Resource.msg("PayPay.supplement.text", "checkout", null)}<a href="../customerservice/topic/?cid=order-and-delivery-topic-2&fid=customerServiceContentGap&csid=contact-us-section-gap#paypay" target="_blank">こちら</a></span>
+                <span type="button" class="info-icon d-none">
+                            <span class="icon">
+                                <isinlinesvg svg_src="icon-info-3" svg_width="20"/>
+                            </span>
+                            <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
                         </span>
-                        <span class="sr-only">${Resource.msg('button.help.assistive.text','common',null)}</span>
-                    </span>
-            <div class="icon-hover-info">
-                <iscontentasset aid="paypay-icon-info" />
+                <div class="icon-hover-info">
+                    <iscontentasset aid="paypay-icon-info" />
+                </div>
             </div>
-        </div>
+        </isif>
     </div>
 </div>
