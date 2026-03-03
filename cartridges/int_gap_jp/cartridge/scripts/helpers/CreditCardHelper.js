@@ -191,7 +191,7 @@ function getSaveCreditCardObj(customer, addressFields, creditCardFields, payment
         idType: "VAULT",
         lastFourDigits: creditCardFields.cardNumber.value ? creditCardFields.cardNumber.value.substr(creditCardFields.cardNumber.value.length - 4) : "",
         type: paymentCard ? paymentCard.custom.gapTechID : "",
-        expirationMonth: StringUtils.formatNumber(creditCardFields.expirationMonth, "00"),
+        expirationMonth: StringUtils.formatNumber(creditCardFields.expirationMonth.value, "00"),
         expirationYear: creditCardFields.expirationYear.value || "",
         default: creditCardFields.defaultPayment || false,
         billingAddress: {
