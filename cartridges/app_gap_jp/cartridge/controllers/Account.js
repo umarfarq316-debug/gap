@@ -1083,27 +1083,6 @@ server.get(
                 isRedeemable = false;
             }
         }
-        var isPointToCoupon = req.querystring.isPointToCoupon == "true";
-        var isRedeemable = false;
-
-        if (isPointToCoupon) {
-            var marigoldPointToCouponModel = require("*/cartridge/scripts/helpers/marigoldPointDetails");
-            var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
-
-            var pointToCouponModel = new marigoldPointToCouponModel();
-            var pointToCoupon = pointToCouponModel.getPoint(req.querystring.rewardID);
-
-            var availablePointsModel = new MarigoldMemberAvailablePoint();
-            var availablePoints = availablePointsModel.getAvailablePoints();
-
-            var availablePoint = parseInt(availablePoints.availablePoint, 10);
-            var requiredPoint = parseInt(pointToCoupon.requiredPoints, 10);
-            if (availablePoint >= requiredPoint) {
-                isRedeemable = true;
-            } else {
-                isRedeemable = false;
-            }
-        }
 
         var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCouponDetails");
         var coupon = new marigoldCouponModel();
