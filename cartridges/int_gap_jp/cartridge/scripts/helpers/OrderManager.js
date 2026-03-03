@@ -815,6 +815,10 @@ OrderManager.prototype = {
     },
 
     getPickupInfo: function (order) {
+        function to3DigitStoreId(id) {
+            id = String(id || '');
+            return id.replace(/^0+/, '');
+        }
         var defaultShipment = order.defaultShipment;
         var address = defaultShipment.shippingAddress;
         var pickupShipment;
@@ -826,7 +830,7 @@ OrderManager.prototype = {
             "first_name": address.firstName,
             "last_name": address.lastName,
             "phone_number": address.phone,
-            "store_number": pickupShipment ? pickupShipment.custom.fromStoreId : "fromStoreId" in defaultShipment.custom ? defaultShipment.custom.fromStoreId : "",
+            "store_number": pickupShipment ? to3DigitStoreId(pickupShipment.custom.fromStoreId) : ("fromStoreId" in defaultShipment.custom ? to3DigitStoreId(defaultShipment.custom.fromStoreId) : ""),
             "store_brand": order.custom.brandCode,
             "instructions": []
         };
