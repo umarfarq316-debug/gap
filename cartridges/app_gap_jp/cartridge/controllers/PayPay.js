@@ -190,6 +190,28 @@ server.get("Callback", function (req, res, next) {
             return next();
         }
 
+        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+            if (!icmRes.ok) {
+                res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+                return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0) {
+                        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
+                        return next();
+                    }
+                }
+            }
+
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(order, icmRes.response);
+                order.custom.icmReserved = true;
+            });
+        }
+
         if (
             !empty(paypayAuthFraudResponseResult) &&
             "paypayAuthFraudResponse" in paypayAuthFraudResponseResult &&
