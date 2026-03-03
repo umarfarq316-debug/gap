@@ -3,6 +3,7 @@ var Logger = require("dw/system/Logger").getLogger("GapTech", "MarigoldProfile")
 
 // script modules
 var urlHelper = require("*/cartridge/scripts/helpers/url");
+var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
 
 var brandMap = {};
 var brandArray = [];
@@ -34,6 +35,10 @@ MarigoldPoint.prototype.init = function () {
             }
         });
 
+        var availablePointsModel = new MarigoldMemberAvailablePoint();
+        var availablePoints = availablePointsModel.getAvailablePoints();
+        var availablePoint = parseInt(availablePoints.availablePoint, 10);
+
         this.offerResponseId = point.id;
         this.name = point.heading;
         this.brandIDs = brandArray;
@@ -43,6 +48,7 @@ MarigoldPoint.prototype.init = function () {
         this.online = hasOnlineCoupon && !this.hybrid;
         this.bannerImg = !empty(point.image_url) ? urlHelper.toHttps(point.image_url) : null;
         this.requiredPoints = point.points;
+        this.isRedeemable = availablePoint >= parseInt(this.requiredPoints, 10);
 
         var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");
 

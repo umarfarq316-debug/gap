@@ -1,4 +1,4 @@
-<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+ <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 
 <isinclude template="/components/modules" sf-toolkit="off" />
@@ -83,7 +83,7 @@
                                             </div>
 
                                             <!-- Insufficient Points Message -->
-                                            <isif condition="${!pdict.isRedeemable}">
+                                            <isif condition="${!point.isRedeemable}">
                                                 <div class="mb-1">
                                                     <span class="points-error">
                                                         ポイントが不足しています
@@ -93,8 +93,8 @@
 
                                             <!-- Button -->
                                             <isif condition="${isGapBrand}">
-                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
-                                                    <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${point.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
+                                                    <isset name="isRedeem" value="${point.isRedeemable}" scope="page" />
                                                     <isif condition="${isRedeem}">
                                                         <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
                                                     <iselse/>
@@ -102,8 +102,8 @@
                                                     </isif>
                                                 </a>
                                             <iselse/>
-                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? '' : 'btn-bg-color-white'}">
-                                                    <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
+                                                <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${point.isRedeemable ? '' : 'btn-bg-color-white'}">
+                                                    <isset name="isRedeem" value="${point.isRedeemable}" scope="page" />
                                                     <isif condition="${isRedeem}">
                                                         <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
                                                     <iselse/>
