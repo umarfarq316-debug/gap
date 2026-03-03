@@ -48,6 +48,10 @@ function computeExpireAtISO(ttlMinutes) {
     return StringUtils.formatCalendar(cal, "yyyy-MM-dd'T'HH:mm:ssXXX");
 }
 
+function to3DigitStoreId(id) {
+    id = String(id || '');
+    return id.replace(/^0+/, '');
+}
 
 /**
  * Build reservation payload for ONLY pickup PLIs of the selected brand.
@@ -82,7 +86,7 @@ function buildFromOrder(order) {
                 market: icmCfg.market,
                 brand: icmCfg.brand,
                 sku: sku,
-                node: storeId,
+                node: to3DigitStoreId(storeId),
                 quantity: pli.quantityValue,
                 dropship: icmCfg.dropship,
                 backorder: icmCfg.backorder,
