@@ -193,19 +193,47 @@ server.get("Callback", function (req, res, next) {
         var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
 
         if (icmReq.hasPickup) {
-            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+            var icmRes = ICMReservationService.reserve(icmReq);
+
             if (!icmRes.ok) {
-                res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
-                return next();
-            } else if (icmRes.response.reservations.length > 0) {
-                for (var i = 0; i < icmRes.response.reservations.length; i++) {
-                    if (icmRes.response.reservations[i].data.quantity === 0) {
-                        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
-                        return next();
-                    }
+                // timeout / technical
+                if (icmRes.response.status ==='SERVICE_UNAVAILABLE') {
+                    res.json({
+                        error: true,
+                        stage: "placeOrder",
+                        step: "placeOrder",
+                        icmError: "icmError",
+                        icmErrorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
+                } else {
+                    //need to discuss scenarios here
+                    // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                    res.json({
+                        error: true,
+                        stage: "payment",
+                        step: "placeOrder",
+                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
                 }
+                return next();
             }
 
+            var validation = ICMReservationHelper.validateReserveForBasket(currentBasket, icmRes.response);
+            if (!validation.ok) {
+                res.json({
+                    error: true,
+                    stage: "placeOrder",
+                    step: "placeOrder",
+                    icmError: "icmError",
+                    icmErrorMessage: Resource.msgf("error.icm.meassage", "checkout", null),
+                    icm: { reservedAll: false, raw: icmRes.response || {} }
+                });
+                return next();
+            }
+
+            // SUCCESS ONLY
             Transaction.wrap(function () {
                 ICMReservationHelper.applyToOrder(order, icmRes.response);
                 order.custom.icmReserved = true;
