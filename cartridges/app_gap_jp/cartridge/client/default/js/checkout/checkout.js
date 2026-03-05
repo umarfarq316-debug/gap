@@ -295,7 +295,12 @@ var address = require("../components/address");
                 $stickyPaypayBtn.removeClass("d-none");
                 $(".next-step-button-payment").addClass("payPaySection");
             } 
-             
+
+            if ($(".shipping-summary.card-summary").hasClass("payPayNotSelected")) {
+                $(".shipping-section .submit-shipping").on("click", function () {
+                    $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                });
+            }  
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
@@ -1053,6 +1058,7 @@ var address = require("../components/address");
                 });
 
                 $(".shipping-summary .edit-button", plugin).on("click", function () {
+                    $(".order-review-actions").addClass("d-none");
                     if (!$("#checkout-main").hasClass("multi-ship")) {
                         $("body").trigger("shipping:selectSingleShipping");
                         
@@ -1109,13 +1115,16 @@ var address = require("../components/address");
                 });
 
                 $(".payment-summary .edit-button", plugin).on("click", function () {
-                    members.gotoStage("payment");
+                    members.gotoStage("payment"); 
+                    $(".order-review-actions").addClass("d-none");
                     setTimeout(function () {
                         if ($(".paypay-option-wrap").hasClass("active")) {
                             $(".js-address-validate").addClass("d-none");
                             $(".next-step-button-payment").removeClass("d-none");
                             $(".js-place-order").addClass("d-none");
                             $(".paypay-button").addClass("d-none");
+                        } else {
+                            $(".user-payment-instruments .saved-payment-instrument:first-child").trigger("click");
                         }
                     }, 50);
                 });
@@ -1456,6 +1465,7 @@ $(document).on("click", function () {
                 $card.append(errorHtml);
             }
             $card.addClass("card-expired");
+            $(".card-expired .expired-card-error").removeClass("d-none");
         }
     });
 }

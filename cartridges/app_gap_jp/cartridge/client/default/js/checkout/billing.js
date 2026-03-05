@@ -165,13 +165,48 @@ function clearBillingAddressFormValues() {
  */
 function updateBillingAddressSummary(order) {
     // update billing address summary
-    
+    var addressSummary = "";
     if (order.billing.payment.selectedPaymentInstruments.length > 0) {
         for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
             var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
             if (paymentInstrument.paymentMethod === "CREDIT_CARD") {
                 if ($(".billing .address-summary").length === 0) {
-                    var addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
+                    addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
+                        "<span class=\"summary-section-label billing-addr-label card-info-title d-block pb-1\">" + order.resources.billingAddressHeader + "</span>" +
+                        "<div class =\"address-summary\">" +
+                            "<div>" +
+                                "<span class=\"lastName\">" +
+                                    (order.billing.billingAddress.address.lastName ? order.billing.billingAddress.address.lastName : "") +
+                                " </span>" +
+                                "<span class=\"firstName\">"+
+                                    (order.billing.billingAddress.address.firstName ? order.billing.billingAddress.address.firstName : "") +
+                                "</span>" +
+                                "<span class=\"postalCode postal-code d-block\">"+
+                                    (order.billing.billingAddress.address.postalCode ? order.billing.billingAddress.address.postalCode : "") +
+                                "</span>" +
+                                "<span class=\"stateCode state-code\">"+
+                                    (order.billing.billingAddress.address.stateCode ? order.billing.billingAddress.address.stateCode : "") +
+                                "</span>" +
+                                "<span class=\"city\">"+
+                                    (order.billing.billingAddress.address.city ? order.billing.billingAddress.address.city : "") +
+                                "</span>" +
+                                "<span class=\"address1\">"+
+                                    (order.billing.billingAddress.address.address1 ? order.billing.billingAddress.address.address1 : "") +
+                                "</span>" +
+                                "<span class=\"address2\">"+
+                                    (order.billing.billingAddress.address.address2 ? order.billing.billingAddress.address.address2 : "") +
+                                "</span>" +
+                            "</div>" +
+                        "</div>" +
+                    "</div>" +
+                    "<div class=\"billing-phone\">" +
+                        (order.billing.billingAddress.address.phone ? order.billing.billingAddress.address.phone : "") +
+                    "</div>";
+                    $(".card-summary .js-billing-summary").append(addressSummary);
+                } else {
+                    $(".billing").remove();
+                    $(".billing-phone").empty();
+                    addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
                         "<span class=\"summary-section-label billing-addr-label card-info-title d-block pb-1\">" + order.resources.billingAddressHeader + "</span>" +
                         "<div class =\"address-summary\">" +
                             "<div>" +
