@@ -19,13 +19,15 @@
                 <div class="rewards-content">
                     <isloop items="${pdict.rewards}" var="reward" status="loopstatus">
                         <div class="coupon-info-card ${reward.expired ? "coupon-expired": ""}" id="">
-                            <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
                             <div class="d-flex flex-row-reverse justify-content-between">
                                 <div class="card-header-small other-address-title">
                                     <h2 class="coupon-title gap-2">
-                                        <span class="brand-icon">
-                                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
-                                        </span>
+                                        <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
+                                            <isset name="couponBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page" />
+                                            <span class="brand-icon">
+                                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                                            </span>
+                                        </isloop>
                                     </h2>
                                 </div>
                                 <div class="rewards-body col-9">
