@@ -139,7 +139,7 @@
                 </div>
             </div>
 
-            <div class="see-more-wrap home-btn-wrap ${pdict.points && pdict.points.length > 1 ? 'show' : ''}">
+            <div class="see-more-wrap home-btn-wrap ${pdict.points && pdict.points.length > 10 ? 'show' : ''}">
                 <div class="see-more-btn ">
                     <isprint value="${Resource.msg('label.profile.showmore', 'account', null)}" encoding="on" />
                 </div>
