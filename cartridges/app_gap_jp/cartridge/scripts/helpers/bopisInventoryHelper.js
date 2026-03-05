@@ -294,9 +294,15 @@ function applyBopisAvailabilityToPLIs(basket, summary, opts) {
             }
 
             if (row.inStock === true) {
-                if (mode === 'storeSelect' || mode === 'add' || (mode === 'quantity' && pli.custom.fulfillmentType === 'pickup')) {
+                if (mode === 'storeSelect') {
                     pli.custom.fulfillmentType = 'pickup';
                     pli.custom.storeId = storeId;
+                } else if (mode === 'add' || (mode === 'quantity' && pli.custom.fulfillmentType === 'pickup')) {
+                    pli.custom.fulfillmentType = 'pickup';
+                    pli.custom.storeId = storeId;
+                } else {
+                    pli.custom.fulfillmentType = 'ship';
+                    pli.custom.storeId = null;
                 }
             } else {
                     pli.custom.fulfillmentType = 'ship';
