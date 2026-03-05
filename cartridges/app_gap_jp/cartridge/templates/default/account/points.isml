@@ -59,8 +59,8 @@
                 </div>
             </div>
 
-            <div class="see-more-wrap home-btn-wrap ${pdict.points && pdict.points.length > 10 ? 'show' : ''}">
-                <div class="see-more-btn ">
+            <div class="see-more-wrap home-btn-wrap ${((pdict.points && pdict.points.length > 10)|| pdict.morePointsCoupons) ? 'show' : ''}">
+                <div class="see-more-btn " data-start="10" data-url="${URLUtils.url('Account-FetchCoupons')}">
                     <isprint value="${Resource.msg('label.profile.showmore', 'account', null)}" encoding="on" />
                 </div>
             </div>
