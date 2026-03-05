@@ -167,7 +167,7 @@ server.get('SelectBopisStore', server.middleware.https, function (req, res, next
             basketCalculationHelpers.calculateTotals(basket);
         });
     }
-    res.redirect(URLUtils.url('Cart-Show'));
+    res.redirect(URLUtils.url('Cart-Show', 'bopis_selected', '1'));
     return next();
 });
 
