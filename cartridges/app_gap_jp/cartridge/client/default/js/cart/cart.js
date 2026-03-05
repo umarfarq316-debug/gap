@@ -2110,9 +2110,6 @@ module.exports = function () {
                     $shippingDiscountInfo.addClass('d-none');
                     $('.shipping-discount .free-shipping-qualified').removeClass('d-none').text('無料');
                 }
-                if (selectedDeliveryType === 'pickup') {
-                    $(document).trigger('utag:bopisSelected');
-                }
                 $('.cart-total .grand-total').text(`¥ ${response.totalPrice}`);
             },
             complete: function () {
@@ -2122,24 +2119,7 @@ module.exports = function () {
     });
 };
 
-function getQueryParam(name) {
-    var params = new URLSearchParams(window.location.search);
-    return params.get(name);
-}
-
-function removeQueryParam(name) {
-    var url = new URL(window.location.href);
-    url.searchParams.delete(name);
-    window.history.replaceState({}, document.title, url.toString());
-}
-
 $(window).on('load', function() {
-    if (getQueryParam('bopis_selected') === '1') {
-        // Fire Tealium event via tealium.js listener
-        $(document).trigger('utag:bopisSelected');
-        removeQueryParam('bopis_selected');
-    }
-    
     var cookieValue = getCookie("showApplePay"); 
     if ($("button.dw-apple-pay-button").length > 0) {
         $(".apple-pay-section").show();  // Show button if it exists

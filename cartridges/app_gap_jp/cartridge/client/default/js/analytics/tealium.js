@@ -455,40 +455,7 @@ module.exports = {
             });
         });
     },
-    bopisSelected: function () {
-        $(document).on("utag:bopisSelected", function () {
-            if (!window.utag || typeof window.utag.link !== "function" || !window.utag_data) return;
 
-            var d = window.utag_data;
-
-            function pickArr(primary, fallback) {
-                if (Array.isArray(primary) && primary.length) return primary;
-                if (Array.isArray(fallback) && fallback.length) return fallback;
-                return [];
-            }
-
-            window.utag.link({
-                event_name: "bopis_selected",
-                business_unit_id: d.business_unit_id,
-                page_name: d.page_name,
-                page_type: d.page_type,
-                recognition_status: d.recognition_status, // ok if undefined
-
-                product_brand: pickArr(d.product_brand_bag, d.product_brand),
-                product_category: pickArr(d.product_category_bag, d.product_category),
-                product_cc_id: pickArr(String(d.product_sku).slice(0, 9), d.product_cc_id),
-
-                // ShoppingBag uses *_bag (your dump shows product_gross_merchandise_bag)
-                product_gross_merchandise: pickArr(d.product_gross_merchandise_bag, d.product_gross_merchandise),
-
-                product_id: pickArr(d.product_id_bag, d.product_id),
-                product_name: pickArr(d.product_name_bag, d.product_name),
-                product_sku: pickArr(d.product_sku_bag, d.product_sku),
-
-                sfcc: d.sfcc
-            });
-        });
-    },
     // refinements filter
     refinements: function () {
         $(document).on("utag:afterRefinementsSelected", function () {

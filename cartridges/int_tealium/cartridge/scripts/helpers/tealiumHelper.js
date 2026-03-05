@@ -666,43 +666,10 @@ function buildDataLayer(httpParameterMap) {
             order = OrderMgr.getOrder(httpParameterMap.orderno.value);
             productLineItems = order.getProductLineItems();
 
-            var hasPickup = false;
-            var hasShip = false;
-
-            try {
-                var plis = order.getAllProductLineItems().toArray();
-
-                plis.forEach(function (pli) {
-                    var ft = (pli.custom && pli.custom.fulfillmentType)
-                        ? String(pli.custom.fulfillmentType).toLowerCase()
-                        : 'ship';
-
-                    if (ft === 'pickup') {
-                        hasPickup = true;
-                    } else {
-                        hasShip = true;
-                    }
-                });
-
-            } catch (e) {
-                hasShip = true; // safe fallback
-            }
-
-            // Apply NA standardized values
-            if (hasPickup && !hasShip) {
-                dl.bopis_enabled = "true";
-                dl.bopis_order_type = "pickupitemsOnly";
-            } else if (hasPickup && hasShip) {
-                dl.bopis_enabled = "true";
-                dl.bopis_order_type = "shipAndPickup";
-            } else {
-                dl.bopis_enabled = "false";
-                dl.bopis_order_type = "shipitemsOnly";
-            }
-
-            // Set Tealium DL fields
             dl.page_name = dl.page_name = Resource.msgf("tealium.pagename.checkout.step.confirmation", "common", null, brandCode);
             dl.channel = brandCode + ":" + dl.page_type;
+            dl.bopis_enabled = "false";
+            dl.bopis_order_type = "shipitemsOnly";
             dl.checkout_brand = brandPreferences["entry_brand"];
 
             dl.checkout_type = "Undecided"; // Used for checkout login/register page
