@@ -14,7 +14,7 @@
                 </div>
                 <!-- Gift Card Number -->
                 <div class="card-coupon-text">
-                    <span class="text-muted me-1">下4桁 :</span>
+                    <span class="text-muted me-1"><isprint value="${Resource.msg('gift.card.price', 'confirmation', null)}" encoding="on" /></span>
                     <span>1234</span>
                 </div>
             </div>
