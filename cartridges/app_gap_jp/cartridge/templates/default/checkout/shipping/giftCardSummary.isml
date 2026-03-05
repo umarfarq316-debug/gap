@@ -1,0 +1,23 @@
+<div class="card-section gift-items-shipping">
+    <div class="">
+        <!-- Gift Card Section -->
+        <div class="border-0">
+            <!-- Section Title -->
+            <p class="mb-1 card-text-summary">
+                <isprint value="${Resource.msg('gift.card.text', 'confirmation', null)}" encoding="on" />
+            </p>
+            <!-- Gift Card Row -->
+            <div class="d-flex align-items-center">
+                <!-- Gift Icon -->
+                <div class="me-1 gift-icon">
+                    <img src="${URLUtils.staticURL('/images/gift-card-new.svg')}" alt="giftcard" class="gift-cart-img"/>
+                </div>
+                <!-- Gift Card Number -->
+                <div class="card-coupon-text">
+                    <span class="text-muted me-1"><isprint value="${Resource.msg('gift.card.price', 'confirmation', null)}" encoding="on" /></span>
+                    <span>1234</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

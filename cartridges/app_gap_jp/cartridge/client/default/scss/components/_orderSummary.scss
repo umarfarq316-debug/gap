@@ -383,6 +383,16 @@
             font-weight: 400;
         }
     }
+
+    .card-text-summary {
+        font-size: 16px;
+        font-weight: 500;
+    }
+    .card-coupon-text {
+        font-size: 14px;
+        line-height: 20px;
+        color: $nero;
+    }
 }
 
 .checkout-page {
