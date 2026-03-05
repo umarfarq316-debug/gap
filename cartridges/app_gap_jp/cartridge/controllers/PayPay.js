@@ -23,6 +23,8 @@ var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStat
  * Initiates PayPay session and redirects user to PayPay
  */
 server.get("Initiate", function (req, res, next) {
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
     var orderNo = null;
     var currentBasket = BasketMgr.getCurrentBasket();
     try {
@@ -89,6 +91,51 @@ server.get("Initiate", function (req, res, next) {
             currentBasket.custom.payPayOrderNumber = orderNo;
         });
 
+        var icmReq = ICMReservationHelper.buildFromOrder(currentBasket); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);
+
+            if (!icmRes.ok) {
+                // timeout / technical
+                if (icmRes.response.status ==='SERVICE_UNAVAILABLE') {
+                    res.json({
+                        error: true,
+                        errorType: "icmerror",
+                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        redirectUrl: URLUtils.https("Checkout-Begin", "stage", "placeOrder", "error", "true").toString()
+                    });
+                } else {
+                    //need to discuss scenarios here
+                    // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                    res.json({
+                        error: true,
+                        errorType: "icmerror",
+                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        redirectUrl: URLUtils.https("Checkout-Begin", "stage", "placeOrder", "error", "true").toString()
+                    });
+                }
+                return next();
+            }
+
+            var validation = ICMReservationHelper.validateReserveForBasket(currentBasket, icmRes.response);
+            if (!validation.ok) {
+               res.json({
+                    error: true,
+                    errorType: "icmerror",
+                    errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                    redirectUrl: URLUtils.https("Checkout-Begin", "stage", "placeOrder", "error", "true").toString()
+                });
+                return next();
+            }
+
+            // SUCCESS ONLY
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(currentBasket, icmRes.response);
+                currentBasket.custom.icmReserved = true;
+            });
+        }
+
         var tokenResponse = payPayService.initiateToken(currentBasket, orderNo);
 
         if (tokenResponse && tokenResponse.redirect_checkout_url) {
@@ -138,8 +185,6 @@ server.get("Initiate", function (req, res, next) {
  * URL: /PayPay-Callback?orderNo=00012345
  */
 server.get("Callback", function (req, res, next) {
-    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
-    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
     try {
         var orderNo = req.querystring.orderNo;
         var redirectResult = req.querystring.redirectResult;
@@ -188,28 +233,6 @@ server.get("Callback", function (req, res, next) {
             });
             res.redirect(URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true"));
             return next();
-        }
-
-        var icmReq = ICMReservationHelper.buildFromOrder(order); // { hasPickup, client, body }
-
-        if (icmReq.hasPickup) {
-            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
-            if (!icmRes.ok) {
-                res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
-                return next();
-            } else if (icmRes.response.reservations.length > 0) {
-                for (var i = 0; i < icmRes.response.reservations.length; i++) {
-                    if (icmRes.response.reservations[i].data.quantity === 0) {
-                        res.redirect(URLUtils.https('Checkout-Begin', 'stage', 'payment', "errMsg", true));
-                        return next();
-                    }
-                }
-            }
-
-            Transaction.wrap(function () {
-                ICMReservationHelper.applyToOrder(order, icmRes.response);
-                order.custom.icmReserved = true;
-            });
         }
 
         if (

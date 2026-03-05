@@ -251,8 +251,10 @@ var address = require("../components/address");
                     method: "GET",
                     dataType : "json",
                     success: function (data) {
-                        if (data.redirectUrl) {
-                            window.location.href = data.redirectUrl;
+                        if (!data.error) {
+                            if (data.redirectUrl) {
+                                window.location.href = data.redirectUrl;
+                            }
                         } else {
                             if (data.errorMessage) {
                                 if (data.errorType == "technical") {
@@ -261,6 +263,9 @@ var address = require("../components/address");
                                 } else if (data.errorType == "ooserror") {
                                     $(".error-message.payment-error").show();
                                     $(".payment-error .payment-error-message-text").html(data.OOSerrorMessage);
+                                } else if(data.errorType == "icmerror"){
+                                    $(".error-message.payment-error").show();
+                                    $(".payment-error .payment-error-message-text").html(data.errorMessage);
                                 } else {
                                     $(".error-message.payment-error").show();
                                     $(".payment-error .payment-error-message-text-s3").html(data.errorMessage);

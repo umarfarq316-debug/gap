@@ -64,8 +64,7 @@ function buildFromOrder(order) {
     var cfgJson = readConfig();
 
     order.getAllProductLineItems().toArray().forEach(function (pli) {
-        // var type = String(pli.custom && pli.custom.fulfillmentType || "");
-        var type = "pickup"; // JP: force pickup for testing
+        var type = String(pli.custom && pli.custom.fulfillmentType || "");
         if (type !== "pickup") return;
 
         var storeId = pli.custom && pli.custom.storeId ? String(pli.custom.storeId) : "";
@@ -103,6 +102,56 @@ function buildFromOrder(order) {
 }
 
 /**
+ * Validate ICM reserve response for BOPIS lines:
+ * - If any pickup line reservedQty == 0 => fail (OOS)
+ * - If any pickup line reservedQty < requestedQty => fail (Partial)
+ * - If service failed / timeout => fail (Technical)
+ *
+ * IMPORTANT: reference_id from ICM must match pli.UUID (your code uses UUID)
+ */
+function validateReserveForBasket(basket, icmResponse) {
+    if (!icmResponse || !icmResponse.reservations) {
+        return { ok: false, type: "technical" };
+    }
+
+    // Map response data by reference_id
+    var byRef = {};
+    (icmResponse.reservations || []).forEach(function (row) {
+        if (row && row.reference_id) {
+            byRef[String(row.reference_id)] = row.data || {};
+        }
+    });
+
+    var plis = basket.getAllProductLineItems().toArray();
+    for (var i = 0; i < plis.length; i++) {
+        var pli = plis[i];
+
+        if (String(pli.custom && pli.custom.fulfillmentType || "") !== "pickup") continue;
+
+        var data = byRef[String(pli.UUID)];
+        // If pickup PLI has no response row -> treat as failure
+        if (!data) {
+            return { ok: false, type: "technical" };
+        }
+
+        var reservedQty = Number(data.quantity) || 0;
+        var requestedQty = Number(pli.quantityValue) || 0;
+
+        // OUT OF STOCK
+        if (reservedQty === 0) {
+            return { ok: false, type: "inventory" };
+        }
+
+        // PARTIAL AVAILABILITY
+        if (reservedQty < requestedQty) {
+            return { ok: false, type: "inventory" };
+        }
+    }
+
+    return { ok: true };
+}
+
+/**
  * Apply reservation IDs/TTL back to ORDER PLIs using reference_id (PLI.UUID).
  */
 function applyToOrder(currentBasket, icmResponse) {
@@ -123,5 +172,6 @@ function applyToOrder(currentBasket, icmResponse) {
 
 module.exports = {
     buildFromOrder: buildFromOrder,
-    applyToOrder: applyToOrder
+    applyToOrder: applyToOrder,
+    validateReserveForBasket: validateReserveForBasket
 };
