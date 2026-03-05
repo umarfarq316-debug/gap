@@ -83,7 +83,7 @@
         </form>
 
         <div class="checkout-gift-card-section mt-3 py-2">
-            <div id="applied-gift-cards" class="applied-gift-cards">
+            <div id="applied-gift-cards" class="applied-gift-cards" data-action="${URLUtils.url('GiftCard-RemoveGiftCard')}">
                 <isinclude template="checkout/billing/paymentOptions/giftCards" sf-toolkit="on" />
             </div>
             <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn" href="#">

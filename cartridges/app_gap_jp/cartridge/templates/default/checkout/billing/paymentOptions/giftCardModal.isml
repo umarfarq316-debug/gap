@@ -8,7 +8,7 @@
                 <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('Product-ShowBalance')}">
+                <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-ApplyGiftCard')}">
                     <div class="form-group mb-2 required">
                         <input type="text" class="form-control" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="16" data-maxlength="16"
                             data-missing-error="Please enter gift card number." data-pattern-mismatch="Only numeric digits are allowed."
@@ -32,10 +32,24 @@
                     <button id="giftcard-balance-check-btn" class="giftcard-balance-check-btn btn btn-primary btn-block w-100" type="submit">
                         ${Resource.msg('giftcard.balance.check.cta.label', 'checkout', null)}
                     </button>
-                    <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100 d-none" type="submit">
+                </form>
+                <div class="giftcard-balance-details d-none">
+                    <div class="giftcard-number row mb-1">
+                        <div class="giftcard-number-details-label col-5">${Resource.msg('giftcard.number.label', 'checkout', null)}</div>
+                        <div class="giftcard-number-details-value col-7">**** **** **** 1234</div>
+                    </div>
+                    <div class="giftcard-balance row mb-1">
+                        <div class="giftcard-details-label col-5">${Resource.msg('giftcard.balance.label', 'checkout', null)}</div>
+                        <div class="giftcard-details-value col-7">10,000 円</div>
+                    </div>
+                    <div class="giftcard-expiry row mb-2">
+                        <div class="giftcard-details-label col-5">${Resource.msg('giftcard.expiry.date.label', 'checkout', null)}</div>
+                        <div class="giftcard-details-value col-7">2026/01/31</div>
+                    </div>
+                    <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100" type="submit">
                         ${Resource.msg('giftcard.apply.cta.label', 'checkout', null)}
                     </button>
-                </form>
+                </div>
                 <div class="gift-card-modal-footer">
                     <div class="my-2 text-center">
                         <a class="" href="${URLUtils.url('Checkout-Begin', 'stage', 'payment')}#payment" data-bs-dismiss="modal">

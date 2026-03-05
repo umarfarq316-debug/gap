@@ -3,7 +3,7 @@
     ${Resource.msg('label.giftcard.title', 'checkout', null)}
 </div>
 <isloop begin="0" end="2" status="loopStatus">
-    <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1">
+    <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1" data-giftcardnumber="${loopStatus.index}">
         <div class="d-flex align-items-center">
             <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
             <div class="gift-card-left d-flex align-items-center gap-1">
