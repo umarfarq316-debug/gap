@@ -1,0 +1,81 @@
+<isif condition="${pdict.points && pdict.points.length > 0}">
+    <isloop items="${pdict.points}" var="point" status="loopstatus">
+        <div class="d-flex custom-my-10 flex-column flex-sm-row ${loopstatus.count === 1 ? 'mt-0' : '' || loopstatus.count === pdict.points.length ? 'pb-0' : 'pb-2'}">
+            <!-- Coupon Image -->
+            <img class="brand-image col-sm-6 me-2" src="${point.bannerImg}" alt="${point.title}" />
+            <div class="points-body w-100">
+                <div class="d-flex mb-1 justify-content justify-content-between">
+                    <!-- Info Block -->
+                    <div class="info-block me-2">
+                        <div class="points-title mb-1">
+                            <span class="fs-16 fw-bold">
+                                <isprint value="${point.name}" encoding="on"/>
+                            </span>
+                        </div>
+
+                        <div class="points-store d-flex">
+                            <span class="points-label">${Resource.msg('label.point.channel', 'account', null)}</span>
+                            <span class="points-value">
+                                <isprint value="${point.type}" encoding="on"/>
+                            </span>
+                        </div>
+
+                        <div class="points-count d-flex">
+                            <span class="points-label">${Resource.msg('label.point.usage.points', 'account', null)}</span>
+                            <span class="points-value">
+                                <isprint value="${Resource.msgf('label.point.required', 'account', null, point.requiredPoints)}" encoding="on"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Brand Badges -->
+                    <div class="points-badge d-flex align-items-start">
+                        <isloop items="${point.brandIDs}" var="brandID">
+                            <isset name="pointsBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page"/>
+                            <img class="points-badge-icon" src="${URLUtils.staticURL('/images/brand/' + pointsBrandID + '.svg')}" alt="${pointsBrandID}" />
+                        </isloop>
+                    </div>
+                </div>
+
+                <!-- Insufficient Points Message -->
+                <isif condition="${!point.isRedeemable}">
+                    <div class="mb-1">
+                        <span class="points-error">
+                            ポイントが不足しています
+                        </span>
+                    </div>
+                </isif>
+
+                <!-- Button -->
+                <isif condition="${isGapBrand}">
+                    <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${point.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white'}">
+                        <isset name="isRedeem" value="${point.isRedeemable}" scope="page" />
+                        <isif condition="${isRedeem}">
+                            <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
+                        <iselse/>
+                            <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
+                        </isif>
+                    </a>
+                <iselse/>
+                    <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${point.isRedeemable ? '' : 'btn-bg-color-white'}">
+                        <isset name="isRedeem" value="${point.isRedeemable}" scope="page" />
+                        <isif condition="${isRedeem}">
+                            <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
+                        <iselse/>
+                            <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
+                        </isif>
+                    </a>
+                </isif>
+            </div>
+        </div>
+    </isloop>
+<iselse/>
+    <div class="no-coupon-block d-flex flex-column align-items-center">
+        <div class="error-icon mb-1">
+            <isinlinesvg svg_src="icon-44-error" svg_width="" />
+        </div>
+        <div class="no-coupon-msg ${isGapBrand ? 'mb-2' : '' }">
+            <isprint value="${Resource.msg('message.coupon.none.available', 'account', null)}" encoding="on" />
+        </div>
+    </div>
+</isif>

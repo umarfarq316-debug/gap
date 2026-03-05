@@ -1456,4 +1456,32 @@ server.get(
         next();
     });
 
+server.get(
+    "FetchCoupons",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+
+        var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
+        var pageSize = 10;
+
+        var start = parseInt(req.querystring.start, 10) || 0;
+        var pageEnd = start + pageSize;
+
+        var marigoldPointsList = new MarigoldPointsList();
+        var points = marigoldPointsList.getSortedPointList() || [];
+
+        var nextPoints = points.slice(start, pageEnd);
+
+        var hasMore = pageEnd < points.length;
+
+        res.render("account/usePoints", {
+            points: nextPoints,
+            morePointsCoupons: hasMore,
+        });
+
+        next();
+    }
+);
+
 module.exports = server.exports();
