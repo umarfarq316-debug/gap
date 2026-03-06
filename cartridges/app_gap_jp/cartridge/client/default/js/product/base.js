@@ -1378,7 +1378,7 @@ module.exports = {
                                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                                         $(".empty-cart-wrapper").addClass("d-none");
                                     }
-                                    $("#reward-point-value").html(data.earnedRewardPoints);
+                                    $("#reward-point-value").html(data.expectedPoints);
 
                                     $("body").trigger("product:afterAddToCart", data);
                                 }
