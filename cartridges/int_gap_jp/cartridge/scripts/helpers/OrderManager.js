@@ -837,6 +837,20 @@ OrderManager.prototype = {
         return pickup_info;
     },
 
+    getShippingLevelDiscountTotal: function(currentBasket) {
+        var shippingPrice = 0;
+        if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
+            var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+            if (merchandizeTotalPrice < freeShippingAmount) {
+                shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
+            } else {
+                shippingPrice = 0;
+            }
+        }
+        return shippingPrice;
+    },
+
     /**
      * @method getShipmentPreference
      *
@@ -905,7 +919,7 @@ OrderManager.prototype = {
         var priceBreakdown = [{
             name: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
             category: this.pricingAttr.CHARGE_CATEGORY_SHIP_AND_HANDLE,
-            amount: formatUtil.formatMoneyValue(this.dwOrder.getAdjustedShippingTotalGrossPrice()),
+            amount: formatUtil.formatMoneyValue(this.getShippingLevelDiscountTotal(this.dwOrder)),
             taxes: taxes,
             discounts:  discountPromos
         }];
@@ -1093,25 +1107,23 @@ OrderManager.prototype = {
             var preferencesTaxes = [];
 
             for (var shipment of this.dwShipments) {
-                var shippingLineItems = shipment.getShippingLineItems().toArray();
-                for (var shippingLineItem of shippingLineItems) {
-                    var taxBasisAmount = new Money(0, apiOrder.currencyCode);
-                    var taxAmount = new Money(0, apiOrder.currencyCode);
-                    var grossPrice = shippingLineItem.adjustedGrossPrice;
-                    if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0) {
-                        taxBasisAmount = shippingLineItem.adjustedNetPrice;
-                        taxAmount = shippingLineItem.tax;
-                    }
-                    var isBopisShipment = shipment.shippingMethod && shipment.shippingMethod.custom && shipment.shippingMethod.custom.storePickupEnabled === true;
-                    if (!isBopisShipment) {
-                        if (taxAmount.value !== 0 || taxBasisAmount.value !== 0) {
-                            preferencesTaxes.push({
-                                name: this.pricingAttr.TAX_TYPE_VAT,
-                                percentage: 0.00, // ?
-                                amount: formatUtil.formatMoneyValue(taxAmount),
-                                taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
-                            });
+                if (shipment.ID !== "pickup") {
+                    var shippingLineItems = shipment.getShippingLineItems().toArray();
+                    for (var shippingLineItem of shippingLineItems) {
+                        var taxBasisAmount = new Money(0, apiOrder.currencyCode);
+                        var taxAmount = new Money(0, apiOrder.currencyCode);
+                        var grossPrice = shippingLineItem.adjustedGrossPrice;
+                        var shipAmount = this.getShippingLevelDiscountTotal(apiOrder);
+                        if (grossPrice.isAvailable() && grossPrice.valueOrNull != 0 && shipAmount != 0) {
+                            taxBasisAmount = shippingLineItem.adjustedNetPrice;
+                            taxAmount = shippingLineItem.tax;
                         }
+                        preferencesTaxes.push({
+                            name: this.pricingAttr.TAX_TYPE_VAT,
+                            percentage: 0.00, // ?
+                            amount: formatUtil.formatMoneyValue(taxAmount),
+                            taxable_amount: formatUtil.formatMoneyValue(taxBasisAmount)
+                        });
                     }
                 }
             }
