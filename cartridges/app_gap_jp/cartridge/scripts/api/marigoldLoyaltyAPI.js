@@ -627,6 +627,27 @@ function unassignMember(currentBasket) {
     }
 }
 
+function getExpectedPoints(currentBasket){
+   try {
+        if (!currentBasket) {
+            return 0;
+        }
+        var response = assignMember(currentBasket);
+        var earnedRewardPoints = 0;
+
+        if (response && response.messages && response.messages.bonus_summary) {
+            earnedRewardPoints = response.messages.bonus_summary.total_bonus;
+        }
+        unassignMember(currentBasket);
+
+        return earnedRewardPoints;
+
+    } catch (error) {
+        Logger.error("Error getting expected points: {0}", error.message);
+        return 0;
+    }
+}
+
 
 module.exports = {
     getOAuthMarigoldAPI: getOAuthMarigoldAPI,
@@ -643,5 +664,6 @@ module.exports = {
     getPointsHistory: getPointsHistory,
     getMemberSummary: getMemberSummary,
     assignMember: assignMember,
-    unassignMember: unassignMember
+    unassignMember: unassignMember,
+    getExpectedPoints: getExpectedPoints
 };

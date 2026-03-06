@@ -15,9 +15,9 @@
                 </div>
             </span>
         </div>
-        <isif condition="${pdict.expectedPoints}">
+        <isif condition="${pdict.earnedRewardPoints}">
             <div class="reward-point">
-                <span id="reward-point-value" class="reward-point-value">${pdict.expectedPoints}</span>
+                <span id="reward-point-value" class="reward-point-value">${pdict.earnedRewardPoints}</span>
                 <span class="reward-point-label text-subtitle-12 fw-bold">
                     <isprint value="${Resource.msgf("label.expected.reward.point", "common", null)}"/>
                 </span>

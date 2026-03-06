@@ -101,14 +101,7 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var basketModel = new CartModel(currentBasket);
     var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
 
-    var expectedPoints;
-    if (currentBasket && req.currentCustomer.raw.authenticated) {
-        var  response = loyaltyHelper.assignMember(currentBasket);
-        if(response && response.messages.bonus_summary){
-            expectedPoints = response.messages.bonus_summary.total_bonus;
-        }
-        loyaltyHelper.unassignMember(currentBasket);
-    }
+    var earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
 
     res.json({
         message:toastMessage,
@@ -119,7 +112,7 @@ server.append("RemoveProductLineItem", function (req, res, next) {
         basket: basketModel,
         freeShippingAmount : freeShippingAmount,
         freeShippingAmountFormatted: StringUtils.formatInteger(freeShippingAmount),
-        expectedPoints: expectedPoints
+        earnedRewardPoints: earnedRewardPoints
     });
 
     return next();
@@ -160,14 +153,7 @@ server.prepend("Show", function (req, res, next) {
     // require('dw/system/Transaction').wrap(function () {
     //     currentBasket.custom.blackboxdeviceid = "asdasd";
     // });
-    if (currentBasket && req.currentCustomer.raw.authenticated) {
-        var response = loyaltyHelper.assignMember(currentBasket);
-        if(response && response.messages.bonus_summary){
-          viewData.expectedPoints = response.messages.bonus_summary.total_bonus;
-        }
-        loyaltyHelper.unassignMember(currentBasket);
-    }
-
+    viewData.earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
@@ -747,15 +733,7 @@ server.append("UpdateQuantity", function (req, res, next) {
             result = cartHelper.validateProductLimit(false, element.id, currentBasket, req);
         }
     }
-    var expectedPoints;
-    if (currentBasket && req.currentCustomer.raw.authenticated) {
-        var response = loyaltyHelper.assignMember(currentBasket);
-        if(response && response.messages.bonus_summary){
-          expectedPoints = response.messages.bonus_summary.total_bonus;
-        }
-        loyaltyHelper.unassignMember(currentBasket);
-    }
-    viewData.expectedPoints = expectedPoints;
+    viewData.earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
 
     if (result.error) {
         res.setStatusCode(500);
