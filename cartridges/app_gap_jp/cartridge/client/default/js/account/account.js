@@ -239,7 +239,7 @@ $(window).on("load", function () {
 
 $(document).on('click', '.see-more-btn.home-btn', function () {
     var $btn = $(this);
-    var $parent = $btn.parent();
+    var $parent = $btn.closest('.home-btn-wrap');
     var params = $parent.hasClass('show') ? $btn.data() : '';
     var nextPage = params.start + params.pageSize;
 
@@ -265,7 +265,7 @@ $(document).on('click', '.see-more-btn.home-btn', function () {
             $('.tab-pane.use-points-tab .custom-my-10:last').addClass('pb-2');
             $('.tab-pane.use-points-tab').append(response);
 
-            $btn.attr('data-start', nextPage);
+            $btn.data('start', nextPage);
 
             if (nextPage >= Math.floor(params.totalPoints)) {
                 $btn.closest('.see-more-wrap').removeClass('show');
