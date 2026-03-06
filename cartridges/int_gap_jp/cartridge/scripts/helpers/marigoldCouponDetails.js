@@ -5,6 +5,8 @@ var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("MarigoldCouponDetails", "CouponDetails");
 // script modules
 var urlHelper = require("*/cartridge/scripts/helpers/url");
+var brandMap = {};
+var brandArray = [];
 function MarigoldCouponDetails(obj) {
     this.empty = false;
     this.raw = obj || null;
@@ -30,12 +32,23 @@ MarigoldCouponDetails.prototype.init = function () {
         var hasOnlineCoupon = availableStoreTypes.toLowerCase()
             .split(",")
             .some(storeType => storeType.trim().includes("online"));    
+            
+        var items = availableStoreTypes.split(",");
+
+        items.forEach(function(item) {
+            var brand = item.trim().split(" ")[0].toUpperCase();
+            if (!brandMap[brand]) {
+                brandMap[brand] = true;
+                brandArray.push(brand);
+            }
+        });
+
         this.id = coupon.offer.integration_id;
         this.offerResponseId = coupon.id;
         this.name = coupon.offer.label;
         this.notes = coupon.offer.details;
         this.content = coupon.offer.body;
-        this.brandID = coupon.offer.categories[0].toUpperCase() === activeBrand ? activeBrand : coupon.offer.categories[0].toUpperCase();
+        this.brandIDs = brandArray;
         this.brandIDsJSON = JSON.stringify(couponBrandIDs);
         this.applicableOnCurrentBasket = applicableBrands.some(brand => availableCouponCategories.map(couponCategory => couponCategory.toUpperCase()).includes(brand));
         this.active = new Date(coupon.usage_end_date) > new Date();
@@ -48,10 +61,10 @@ MarigoldCouponDetails.prototype.init = function () {
         this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
         this.multiCoupon = availableCouponCategories.some(couponCategory => couponCategory.includes("unlimited"));
 
-        var couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
+        this.couponType = Resource.msg("label.coupons.type." + (this.multiCoupon ? "multiple" : "single"), "account", null);
         var typeResource = this.hybrid ? "hybrid" : (this.online ? "online" : "store");
 
-        this.type = Resource.msgf("coupons.type." + typeResource, "account", null, couponType);
+        this.type = Resource.msgf("coupons.type." + typeResource, "account", null);
     } catch (error) {
         Logger.error("Error in MarigoldCoupon.init: {0}", error);
     }

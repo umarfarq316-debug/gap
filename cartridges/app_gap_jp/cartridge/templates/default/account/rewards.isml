@@ -76,7 +76,12 @@
                                                 </li>
                                             </isif>
                                             <li class="coupon-info-item d-flex">
+                                                <span class="coupon-label"><isprint value="${Resource.msg('label.point.channel', 'account', null)}" /></span>
                                                 <span class="coupon-type"> <isprint value="${reward.type}" /> </span>
+                                            </li>
+                                            <li class="coupon-info-item d-flex">
+                                                <span class="coupon-label"><isprint value="${Resource.msg("label.coupon.usage.limit", "account", null)}" /></span>
+                                                <span class="coupon-type"> <isprint value="${reward.couponType}" /> </span>
                                             </li>
                                             
                                             <isif condition="${reward.usesLeft > 1 && !reward.multiCoupon}">
