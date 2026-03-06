@@ -35,7 +35,7 @@
                         </li>
                     </ul>
                     <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">
+                        <div class="tab-pane use-points-tab fade ${!isProfileTab ? 'show active' : ''}" id="home" role="tabpanel" aria-labelledby="home-tab">
                             <div class="points-note">
                                 <span>${Resource.msg('label.exchanged.coupon', 'account', null)}</span>
                                 <a href="${URLUtils.url('Account-Rewards')}">
@@ -46,7 +46,7 @@
                             <isinclude template="account/usePoints" />
                         </div>
 
-                        <div class="tab-pane fade ${isProfileTab ? 'show active' : ''}" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                        <div class="tab-pane point-history-tab fade ${isProfileTab ? 'show active' : ''}" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                             <div class="points-messages">
                                 <p>※ポイントはご購入の翌日以降に付与されます。</p>
                                 <p>※直近24ヶ月分のポイント履歴を表示しています。</p>
@@ -59,14 +59,14 @@
                 </div>
             </div>
 
-            <div class="see-more-wrap home-btn-wrap ${((pdict.points && pdict.points.length > 10)|| pdict.morePointsCoupons) ? 'show' : ''}">
-                <div class="see-more-btn " data-start="10" data-url="${URLUtils.url('Account-FetchCoupons')}">
+            <div class="see-more-wrap home-btn-wrap ${((pdict.points && pdict.points.length >= 3)|| pdict.morePointsCoupons) ? 'show' : ''}">
+                <div class="see-more-btn home-btn" data-start="10" data-page-size="10" data-total-points="${pdict.totalPointsToCouponslength}" data-has-more-points="${pdict.morePointsCoupons}" data-action-url="${URLUtils.url('Account-FetchCoupons')}">
                     <isprint value="${Resource.msg('label.profile.showmore', 'account', null)}" encoding="on" />
                 </div>
             </div>
 
             <div class="see-more-wrap profile-btn-wrap ${pdict.activitiesPageCount > 1 ? 'show' : ''}">
-                <div class="see-more-btn" data-current-page="1" data-total-pages="${pdict.activitiesPageCount}" data-action-url="${URLUtils.https('Account-FetchRewardPoints')}">
+                <div class="see-more-btn profile-btn" data-current-page="1" data-total-pages="${pdict.activitiesPageCount}" data-action-url="${URLUtils.https('Account-FetchRewardPoints')}">
                     <isprint value="${Resource.msg('label.profile.showmore', 'account', null)}" encoding="on" />
                 </div>
             </div>

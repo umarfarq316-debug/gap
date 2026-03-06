@@ -1,6 +1,7 @@
 <isif condition="${pdict.points && pdict.points.length > 0}">
     <isloop items="${pdict.points}" var="point" status="loopstatus">
-        <div class="d-flex custom-my-10 flex-column flex-sm-row ${loopstatus.count === 1 ? 'mt-0' : '' || loopstatus.count === pdict.points.length ? 'pb-0' : 'pb-2'}">
+        <div class="d-flex custom-my-10 flex-column flex-sm-row ${loopstatus.count === 1 && !(pdict.action === 'Account-FetchCoupons') ? 'mt-0' : ''}
+            ${(pdict.action === 'Account-FetchCoupons' && !pdict.morePointsCoupons && loopstatus.count === pdict.points.length) || loopstatus.count === pdict.points.length ? 'pb-0' : 'pb-2'}">
             <!-- Coupon Image -->
             <img class="brand-image col-sm-6 me-2" src="${point.bannerImg}" alt="${point.title}" />
             <div class="points-body w-100">

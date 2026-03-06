@@ -237,7 +237,47 @@ $(window).on("load", function () {
     }
 });
 
-$(document).on('click', '.see-more-btn', function () {
+$(document).on('click', '.see-more-btn.home-btn', function () {
+    var $btn = $(this);
+    var $parent = $btn.parent();
+    var params = $parent.hasClass('show') ? $btn.data() : '';
+    var nextPage = params.start + params.pageSize;
+
+    if (!params.hasMorePoints) {
+        $btn.closest('.see-more-wrap').removeClass('show');
+        return;
+    }
+
+    var url = $btn.data('action-url');
+
+    var urlParams = {
+        start: params.start
+    };
+
+    url = appendToUrl(url, urlParams);
+
+    $.spinner().start();
+    $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'html',
+        success: function (response) {
+            $('.tab-pane.use-points-tab .custom-my-10:last').addClass('pb-2');
+            $('.tab-pane.use-points-tab').append(response);
+
+            $btn.attr('data-start', nextPage);
+
+            if (nextPage >= Math.floor(params.totalPoints)) {
+                $btn.closest('.see-more-wrap').removeClass('show');
+            }
+        },
+        complete: function () {
+            $.spinner().stop();
+        }
+    });
+});
+
+$(document).on('click', '.see-more-btn.profile-btn', function () {
     var $btn = $(this);
     var currentPage = parseInt($btn.attr('data-current-page'), 10);
     var totalPages = parseInt($btn.attr('data-total-pages'), 10);

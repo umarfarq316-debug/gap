@@ -1409,7 +1409,7 @@ server.get(
         var marigoldPointsList = new MarigoldPointsList();
         var points = marigoldPointsList.getSortedPointList();
 
-        var totalPointsToCoupons = points ? points.length : 0;
+        var totalPointsToCoupons = points ? Number(points.length) : 0;
 
         if (totalPointsToCoupons > 10) {
             points = points.slice(0, 10);
@@ -1420,6 +1420,7 @@ server.get(
         res.render("account/points", { 
             tab: tab, 
             points: points,
+            totalPointsToCouponslength: totalPointsToCoupons,
             morePointsCoupons: morePointsCoupons,
             activities: activityData.activities, 
             activitiesCount:activityData.totalCount, 
