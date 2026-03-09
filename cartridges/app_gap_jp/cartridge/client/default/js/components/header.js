@@ -267,6 +267,21 @@ module.exports = function () {
             $(".orderErrorModal").removeClass("d-none");
             localStorage.removeItem("showErrorPopup");
         }
+
+        $(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sourceApp = urlParams.get('sourceApp');
+
+            if (sourceApp === 'nativeAppLogin') {
+                sessionStorage.setItem("sourceApp", sourceApp);
+            }
+
+            if (sessionStorage.getItem("sourceApp") === "nativeAppLogin") {
+                $(".paypay-button").addClass("d-none");
+            } else {
+                $(".paypay-button").removeClass("d-none");  
+            }
+        });
     });
 
     $("body").on("click", ".searchbarpdp", function () {
