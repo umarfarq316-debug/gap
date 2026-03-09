@@ -87,8 +87,8 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
         if (availableBalance > 0) {
             // Apply gift card
+            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
             Transaction.wrap(function () {
-                var applyAmount = availableBalance;
                 var paymentInstrument = basket.createGiftCertificatePaymentInstrument(
                     details.gift_card_identifier,
                     new Money(applyAmount, basket.currencyCode)
@@ -118,11 +118,11 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     };
 } 
 
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(currentBasket, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
     var ccAuthFraudHelper = require('*/cartridge/scripts/helpers/authFraudAPIHelper');
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-    var order = OrderMgr.getOrder(orderNumber);
+    var order = COHelpers.createOrder(currentBasket);
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
     var error = false;
     var errorCode= '';
