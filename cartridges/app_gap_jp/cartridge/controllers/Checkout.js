@@ -51,6 +51,7 @@ server.replace(
         var preferences = require("*/cartridge/scripts/helpers/preference");
         var JSONHelper = require("*/cartridge/scripts/helpers/json");
         var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
+        var loyaltyHelper = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
 
         var paymentApiAttributes = JSONHelper.parse(preferences.getValue("paymentApiAttributes"));
         var ACIFraudScript = paymentApiAttributes && paymentApiAttributes.ACIFraudScript ? paymentApiAttributes.ACIFraudScript : Resource.msg("checkout.ACIFraud.script", "checkout", null);
@@ -220,7 +221,7 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
-
+        var earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -247,7 +248,8 @@ server.replace(
             ACIFraudScript: ACIFraudScript,
             serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
             stage : pageId,
-            errMsg : errMsg
+            errMsg : errMsg,
+            earnedRewardPoints: earnedRewardPoints,
         });
 
         return next();

@@ -4,6 +4,9 @@ var ApiConstants = require("*/cartridge/scripts/APIConstants");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManager");
 var Logger = require("dw/system/Logger").getLogger("MarigoldAPI", "OAuth");
+var Site = require("dw/system/Site");
+var Enums = require("*/cartridge/scripts/helpers/enum");
+var siteID= Site.getCurrent().getID();
 
 var SEPARATOR = "/";
 var headers = {
@@ -509,6 +512,142 @@ function refreshSSOToken() {
         : null;
 }
 
+/**
+ * @description Assigns points to a member's loyalty account by sending transaction data
+ * to Marigold's stellar API endpoint with order/basket information
+ * @param {dw.order.Basket} currentBasket - The current shopping basket containing items and customer info
+ * @returns {Object} Response from Marigold API containing transaction assignment confirmation
+ */
+function assignMember(currentBasket) {
+    try {
+        var oauthToken = getOAuthMarigoldAPI();
+        var lineNumber = 1;
+        if (!oauthToken) {
+            Logger.error("Failed to fetch OAuthToken.");
+            return null;
+        }
+
+        var path = '/program/api/pos/stellar' +  "?access_token=" + oauthToken.access_token;
+        var transactionId = currentBasket ? currentBasket.UUID : "";
+
+        var items = [];
+        var iterator = currentBasket.getAllProductLineItems().iterator();
+        while (iterator.hasNext()) {
+            var pli = iterator.next();
+            items.push({
+                level: 1,
+                line_number: lineNumber++,
+                name: pli.productName,
+                sku: pli.productID,
+                categories: ["MERCHANDISE"],
+                quantity: pli.quantity.value,
+                upc: pli.productID,
+                unit_price: pli.basePrice.value,
+                discount: pli.priceAdjustments.length > 0 ? pli.basePrice.value - pli.adjustedPrice.value : 0,
+                amount: pli.adjustedPrice.value
+            });
+        }
+
+        var requestBody = {
+            status: Enums.ASSIGN_STATUS,
+            timestamp: new Date().toISOString(),
+            store_id: siteID,
+            transaction_id: transactionId,
+            terminal_id: siteID,
+            accounts: [{
+                identifier: currentBasket.customer.profile.customerNo,
+                identifier_type:Enums.IDENTIFIER_TYPE
+            }],
+            items: items
+        };
+
+        var response = GapServicesManager.put(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders({
+                "Accept": "application/vnd.stellar-v1+json",
+                "Content-Type": "application/json",
+                "sl-business-unit": "gap"
+            })
+            .send({
+                body: requestBody
+            });
+            
+        return response.parseJSON();
+    } catch (error) {
+        Logger.error("Error getting expected points: {0}", error.message);
+        return 0;
+    }
+}
+
+/**
+ * @description Removes/unassigns points from a member's loyalty account by sending an unassign
+ * status request to Marigold's stellar API endpoint
+ * @param {dw.order.Basket} currentBasket - The current shopping basket containing transaction and customer info
+ * @returns {Object} Response from Marigold API containing transaction unassignment confirmation
+ */
+function unassignMember(currentBasket) {
+    try {
+        var oauthToken = getOAuthMarigoldAPI();
+        if (!oauthToken) {
+            Logger.error("Failed to fetch OAuthToken.");
+            return null;
+        }
+
+        var path = '/program/api/pos/stellar' + "?access_token=" + oauthToken.access_token;
+        var transactionId = currentBasket ? currentBasket.UUID : "";
+
+        var requestBody = {
+            status: Enums.UNASSIGN_STATUS,
+            timestamp: new Date().toISOString(),
+            store_id: siteID,
+            transaction_id: transactionId,
+            terminal_id: siteID,
+            accounts: [{
+                identifier: currentBasket.customer.profile.customerNo,
+                identifier_type: Enums.IDENTIFIER_TYPE
+            }]
+        };
+
+        var response = GapServicesManager.put(ApiConstants.MARIGOLD_SERVICE)
+            .setPath(path)
+            .setHeaders({
+                "Accept": "application/vnd.stellar-v1+json",
+                "Content-Type": "application/json",
+                "sl-business-unit": "gap"
+            })
+            .send({
+                body: requestBody
+            });
+
+        return response.parseJSON();
+
+    } catch (error) {
+        Logger.error("Error unassigning member: {0}", error.message);
+        return null;
+    }
+}
+
+function getExpectedPoints(currentBasket){
+   try {
+        if (!currentBasket) {
+            return 0;
+        }
+        var response = assignMember(currentBasket);
+        var earnedRewardPoints = 0;
+
+        if (response && response.messages && response.messages.bonus_summary) {
+            earnedRewardPoints = response.messages.bonus_summary.total_bonus;
+        }
+        unassignMember(currentBasket);
+
+        return earnedRewardPoints;
+
+    } catch (error) {
+        Logger.error("Error getting expected points: {0}", error.message);
+        return 0;
+    }
+}
+
 
 module.exports = {
     getOAuthMarigoldAPI: getOAuthMarigoldAPI,
@@ -523,5 +662,8 @@ module.exports = {
     redeemCoupon: redeemCoupon,
     refreshSSOToken: refreshSSOToken,
     getPointsHistory: getPointsHistory,
-    getMemberSummary: getMemberSummary
+    getMemberSummary: getMemberSummary,
+    assignMember: assignMember,
+    unassignMember: unassignMember,
+    getExpectedPoints: getExpectedPoints
 };
