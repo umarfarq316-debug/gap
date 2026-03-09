@@ -16,12 +16,18 @@
             <div class="new-card-header">
                 <span class="prod-count">${Resource.msgf('heading.order.confirmation.pickup', 'checkout', null, pdict.pickupCount)}</span>
             </div>
-            <div class="store-info-wrap"> 
+            <div class="store-info-wrap">
+                <div class="store-address-wrap mb-2">
+                    <div class="store-address-label"><isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> </div>
+                    <div class="store-address-details">
+                       <isprint value="${pdict.pickupFullName}" encoding="on" />
+                    </div>
+                </div>
                 <div class="store-address">
                     <div class="store-name" >${pdict.store.name}</div>
                 </div>
-                <div class="store-address-wrap  ">
-                    <div class="store-address-label" >${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
+                <div class="store-address-wrap">
+                    <div class="store-address-label">${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
                     <div class="store-address-details">
                         <p>${pdict.store.postalCode}</p>
                         <p>${pdict.store.address1}</p>
@@ -43,7 +49,7 @@
                 <div class="notification-bar d-flex align-items-center">
                     <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
                     <span class="notification-text">
-                        <span>${Resource.msg('confirmation.pickup.notify.msg', 'confirmation', null)}</span>
+                        <isprint value="${Resource.msgf('confirmation.pickup.notify.msg', 'confirmation', null, URLUtils.url('CustomerService-HelpPage'))}" encoding="off"/>
                     </span>
                 </div>
             </div>

@@ -22,7 +22,11 @@
             <span class="custom-radio"></span>
             <span class="pli-radio-pickup-store-name">
                 <isif condition="${!empty(Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name))}">
-                    <isprint value="${Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name)}" />
+                    <isif condition="${summaryItem.suggestedFulfillment !== 'pickup'}">
+                        <isprint value="${Resource.msgf('bopis.cart.instore.pickup.Unavailable', 'cart', null, pdict.summary.storeInfo.name)}" />
+                    <iselse/>
+                        <isprint value="${Resource.msgf('bopis.cart.instoreavaible', 'cart', null, pdict.summary.storeInfo.name)}" />
+                    </isif>
                 <iselse>
                     店で受け取り
                 </isif>

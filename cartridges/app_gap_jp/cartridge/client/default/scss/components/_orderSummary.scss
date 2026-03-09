@@ -237,7 +237,7 @@
                     display: block;
                     background-repeat: no-repeat;
                     background-size: rem-calc(14);
-                    background-position: rem-calc(325);
+                    background-position: rem-calc(330);
                     text-decoration: none;
                     margin-bottom: 0;
 
@@ -623,6 +623,9 @@
         font-size: 12px;
         line-height: normal;
         color: $black;
+        .help-guide-redirect {
+            text-underline-offset: 3px;
+        }
     }
 }
 /*
