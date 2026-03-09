@@ -69,9 +69,28 @@
                 color: $nero;
             }
 
+            .gift-card-add-form input[type=text] ~ label {
+                color: $davy !important;
+                cursor: text;
+                line-height: rem-calc(24);
+            }
+
             .giftcard-balance-check-btn,
             .giftcard-apply-btn {
                 background-color: $prussian-blue;
+            }
+
+            .giftcard-balance-details {
+                font-size: rem-calc(16);
+                .giftcard-number {
+                    line-height: rem-calc(22);
+                    font-weight: 300;
+                }
+
+                .giftcard-details-label,
+                .giftcard-details-value {
+                    line-height: rem-calc(20);
+                }
             }
         }
     }

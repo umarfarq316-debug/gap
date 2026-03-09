@@ -78,21 +78,24 @@
     </div>
 </div>
 
-<hr class="total-divider">
-
-<div class="row mt-2">
-    <div class="col-6">
-        <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
+<isif condition="${true}">
+    <div class="giftcard-summary-total">
+        <hr class="total-divider" />
+        <div class="row mt-2">
+            <div class="col-7">
+                <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
+            </div>
+            <div class="col-5">
+                <p class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.grandTotal}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-7">
+                <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
+            </div>
+            <div class="col-5">
+                <p class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.grandTotal}</p>
+            </div>
+        </div>
     </div>
-    <div class="col-6">
-        <p class="text-right mt-0 label-value grand-total">${pdict.order.totals.grandTotal}</p>
-    </div>
-</div>
-<div class="row mt-1">
-    <div class="col-6">
-        <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
-    </div>
-    <div class="col-6">
-        <p class="text-right mt-0 label-value grand-total">${pdict.order.totals.grandTotal}</p>
-    </div>
-</div>
+</isif>
