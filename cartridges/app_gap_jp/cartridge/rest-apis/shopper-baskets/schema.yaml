@@ -1,0 +1,306 @@
+openapi: 3.0.0
+info:
+  version: 1.0.1
+  title: Price Adjustments API
+components:
+  securitySchemes:
+    ShopperToken:
+      type: http
+      scheme: bearer
+      flows:
+        authorizationCode:
+          authorizationUrl: https://54twtvtc.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/my-org-id/oauth2/authorize
+          tokenUrl: https://54twtvtc.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/my-org-id/oauth2/token
+          scopes:
+            c_price_adjustments_rw: To set the price adjustments.
+        clientCredentials:
+          tokenUrl: https://54twtvtc.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/my-org-id/oauth2/token
+          scopes:
+            c_price_adjustments_rw: To set the price adjustments.
+paths:
+  /basket/{basketId}/price-adjustments:
+    post:
+      summary: To set the price adjustments (Basket, ProductLineItem & ShippingLineItem)
+      operationId: setPriceAdjustment
+      parameters:
+        - in: path
+          name: basketId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: siteId
+          required: false
+          schema:
+            type: string
+            minLength: 1 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              minItems: 1
+              items:
+                oneOf:
+                  # PRODUCT + SHIPPING (itemId required)
+                  - type: object
+                    additionalProperties: false
+                    required:
+                      - discount
+                      - level
+                      - itemId
+                      - promotionId
+                      - reasonCode
+                    properties:
+                      discount:
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: number
+                            minimum: 0.01
+                            maximum: 100000
+                          type:
+                            type: string
+                            enum: [percentage, amount]
+                      itemText:
+                        type: string
+                      level:
+                        type: string
+                        enum: [product, shipping]
+                      itemId:
+                        type: string
+                      promotionId:
+                        type: string
+                      reasonCode:
+                        type: string
+
+                  # ORDER (no itemId allowed)
+                  - type: object
+                    additionalProperties: false
+                    required:
+                      - discount
+                      - level
+                      - promotionId
+                      - reasonCode
+                    properties:
+                      discount:
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: number
+                            minimum: 0.01
+                            maximum: 100000
+                          type:
+                            type: string
+                            enum: [percentage, amount]
+                      itemText:
+                        type: string
+                      level:
+                        type: string
+                        enum: [order]
+                      promotionId:
+                        type: string
+                      reasonCode:
+                        type: string  
+      responses:
+        "200":
+          description: To set the price adjustments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tier:
+                    type: string
+                  points:
+                    type: integer
+        "404":
+          description: The price adjustments not applied
+          content:
+            application/json:
+              examples:
+                not_found:
+                  value:
+                    {
+                      "type": "https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/customer-not-found",
+                    }
+    delete:
+      summary: Delete a price adjustment from basket (Basket, ProductLineItem & ShippingLineItem)
+      operationId: deletePriceAdjustment
+      parameters:
+        - in: path
+          name: basketId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: c_priceAdjustmentId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: siteId
+          required: false
+          schema:
+            type: string
+            minLength: 1
+        # - in: query
+        #   name: c_level
+        #   required: true
+        #   schema:
+        #     type: string
+        #     enum: [order, product, shipping]
+        # - in: query
+        #   name: c_itemId
+        #   required: false
+        #   schema:
+        #     type: string
+        #     description: Required if level is product or shipping 
+      responses:
+        "200":
+          description: Price adjustment deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tier:
+                    type: string
+                  points:
+                    type: integer
+        "404":
+          description: Price adjustment not found
+          content:
+            application/json:
+              examples:
+                not_found:
+                  value:
+                    {
+                      "type": "https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/customer-not-found",
+                    }
+    patch:
+      summary: Update a price adjustment (Basket, ProductLineItem & ShippingLineItem)
+      operationId: updatePriceAdjustment
+      parameters:
+        - in: path
+          name: basketId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: c_priceAdjustmentId
+          required: true
+          schema:
+            type: string
+            description: The ID of the price adjustment to update
+        - in: query
+          name: siteId
+          required: false
+          schema:
+            type: string
+            minLength: 1 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                # PRODUCT + SHIPPING
+                - type: object
+                  additionalProperties: false
+                  required:
+                    - level
+                    - itemId
+                  properties:
+                    level:
+                      type: string
+                      enum: [product, shipping]
+
+                    itemId:
+                      type: string
+                      description: Line item ID for product or shipping adjustments
+
+                    discount:
+                      type: object
+                      required:
+                        - value
+                        - type
+                      properties:
+                        value:
+                          type: number
+                          minimum: 0.01
+                          maximum: 100000
+                        type:
+                          type: string
+                          enum: [percentage, amount]
+
+                    itemText:
+                      type: string
+
+                    promotionId:
+                      type: string
+
+                    reasonCode:
+                      type: string
+                # ORDER
+                - type: object
+                  additionalProperties: false
+                  required:
+                    - level
+                  properties:
+                    level:
+                      type: string
+                      enum: [order]
+
+                    discount:
+                      type: object
+                      required:
+                        - value
+                        - type
+                      properties:
+                        value:
+                          type: number
+                          minimum: 0.01
+                          maximum: 100000
+                        type:
+                          type: string
+                          enum: [percentage, amount]
+
+                    itemText:
+                      type: string
+
+                    promotionId:
+                      type: string
+
+                    reasonCode:
+                      type: string
+      responses:
+        "200":
+          description: Price adjustment updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tier:
+                    type: string
+                  points:
+                    type: integer
+        "404":
+          description: Price adjustment not found
+          content:
+            application/json:
+              examples:
+                not_found:
+                  value:
+                    type: https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/price-adjustment-not-found
+                    title: Price adjustment not found
+security:
+   - ShopperToken: ["c_price_adjustments_rw"]

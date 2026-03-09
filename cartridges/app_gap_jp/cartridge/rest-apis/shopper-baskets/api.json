@@ -1,0 +1,7 @@
+{
+    "endpoints": [
+      {"endpoint": "setPriceAdjustment", "schema": "schema.yaml", "implementation": "customPriceAdjustments"},
+      {"endpoint": "deletePriceAdjustment", "schema": "schema.yaml", "implementation": "customPriceAdjustments" },
+      {"endpoint": "updatePriceAdjustment", "schema": "schema.yaml", "implementation": "customPriceAdjustments" }
+    ]
+  }

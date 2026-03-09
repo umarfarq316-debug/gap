@@ -59,6 +59,55 @@
         {
             "name": "dw.extensions.applepay.cancel",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.modifyGETResponse",
+            "script": "./cartridge/scripts/hooks/scapi/basketResponse.js"
+
+        },
+        {
+            "name":"dw.ocapi.shop.basket.items.modifyPOSTResponse",
+            "script": "./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.customer.baskets.modifyGETResponse_v2",
+            "script": "./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.item.modifyPATCHResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.item.modifyDELETEResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.billing_address.modifyPUTResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.shipment.shipping_address.modifyPUTResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name": "dw.ocapi.shop.basket.payment_instrument.modifyPOSTResponse",
+            "script": "./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name": "dw.ocapi.shop.basket.payment_instrument.modifyDELETEResponse",
+            "script": "./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.payment_instrument.modifyPATCHResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.basket.coupon.modifyPOSTResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
+        },
+        {
+            "name":"dw.ocapi.shop.order.modifyPOSTResponse",
+            "script":"./cartridge/scripts/hooks/scapi/basketResponse.js"
         }
     ]
 }
