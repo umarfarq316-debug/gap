@@ -16,6 +16,7 @@ module.exports = function () {
         var $giftCardNumber = $giftCardForm.find('#giftCardNumber').val();
         var $giftCardPin = $giftCardForm.find('#giftCardPin').val();
         var $formData = {
+            csrf_token: $("input[name=csrf_token]").val(),
             giftCardNumber: $giftCardNumber,
             giftCardPin: $giftCardPin
         }
@@ -27,7 +28,7 @@ module.exports = function () {
                 data: $formData,
                 dataType: "html",
                 success: function (response) {
-
+                    // response.gcAmount
                 },
                 complete: function () {
                      $.spinner().stop();
