@@ -64,5 +64,10 @@
                 </div>
             </div>
         </isif>
+        <isif condition="${pdict.paypayTechnicalError}">
+            <div class="alert alert-danger paypay-error">
+                ${Resource.msg('error.technical.paypay.payment', 'checkout', null)}
+            </div>
+        </isif>
     </div>
 </div>

@@ -1531,6 +1531,7 @@ $(document).on("click", function () {
                 $card.append(errorHtml);
             }
             $card.addClass("card-expired");
+            $(".card-expired .expired-card-error").removeClass("d-none");
         }
     });
 }

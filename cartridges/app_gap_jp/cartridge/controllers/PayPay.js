@@ -232,6 +232,7 @@ server.get("Callback", function (req, res, next) {
                 OrderMgr.failOrder(order, true);
             });
             res.redirect(URLUtils.https("Checkout-Begin", "stage", "payment", "error", "true"));
+            session.custom.paymentTechnicalError = "PAYPAY";
             return next();
         }
 

@@ -215,6 +215,16 @@ server.replace(
             }
         }
 
+        var paymentError = session.custom.paymentTechnicalError;
+        var paypayTechnicalError = false;
+
+        if (paymentError === "PAYPAY") {
+            paypayTechnicalError= true
+
+            // Clear it so it doesn't persist
+            session.custom.paymentTechnicalError = null;
+        }
+
         var rewards = [];
         var CouponListModel = {};
         var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
