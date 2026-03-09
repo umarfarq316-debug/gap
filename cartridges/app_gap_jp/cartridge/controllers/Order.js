@@ -449,12 +449,14 @@ server.append("Confirm", function (req, res, next) {
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
 
     var viewData = res.getViewData();
+    var earnedRewardPoints = "earnedRewardPoints" in req.querystring ? req.querystring.earnedRewardPoints : "";
     var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
     var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
     viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
     viewData.fmOrderData = JSON.stringify(COHelpers.getFMOrderData(viewData.order));
+    viewData.earnedRewardPoints = earnedRewardPoints;
     res.setViewData(viewData);
 
     next();

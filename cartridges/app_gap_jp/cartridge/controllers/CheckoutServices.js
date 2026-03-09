@@ -395,6 +395,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     if (preferences.getBrandValueFromJson("isCRMEnabled")) {
         COHelpers.redeemAppliedCoupons(order);
     }
+    var earnedRewardPoints = "earnedRewardPoints" in currentBasket.custom ? currentBasket.custom.earnedRewardPoints : "";
 
     // TODO: Exposing a direct route to an Order, without at least encoding the orderID
     //  is a serious PII violation.  It enables looking up every customers orders, one at a
@@ -403,7 +404,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
         error: false,
         orderID: order.orderNo,
         orderToken: order.orderToken,
-        continueUrl: URLUtils.url("Order-Confirm").toString()
+        continueUrl: URLUtils.url("Order-Confirm", "earnedRewardPoints", earnedRewardPoints).toString()
     });
 
     return next();
