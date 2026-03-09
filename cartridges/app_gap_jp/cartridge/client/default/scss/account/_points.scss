@@ -58,6 +58,30 @@
         &:has(.see-more-wrap.d-none) .return-to-account{
             margin-top: 16px;
         }
+
+        &:has(.tab-pane#home.active) {
+            .home-btn-wrap {
+                display: none;
+                &.show {
+                    display: block !important;
+                }
+            }
+            .profile-btn-wrap {
+                display: none !important;
+            }
+        }
+
+        &:has(.tab-pane#profile.active) {
+            .profile-btn-wrap {
+                display: none;
+                &.show {
+                    display: block !important;
+                }
+            }
+            .home-btn-wrap {
+                display: none !important;
+            }
+        }
     }
 
     .no-coupon-msg {
@@ -136,6 +160,16 @@
         line-height: 20px; 
         color: #6B6B6B;
     }
+
+    .points-note {
+        padding-block: 10px;
+    }
+
+    img.brand-image {
+        aspect-ratio: 295/166;
+    }
+
+    
 }
 
 .static-msg {
