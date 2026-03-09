@@ -628,6 +628,7 @@ function unassignMember(currentBasket) {
 }
 
 function getExpectedPoints(currentBasket){
+    var Transaction = require("dw/system/Transaction");
    try {
         if (!currentBasket) {
             return 0;
@@ -637,6 +638,9 @@ function getExpectedPoints(currentBasket){
 
         if (response && response.messages && response.messages.bonus_summary) {
             earnedRewardPoints = response.messages.bonus_summary.total_bonus;
+            Transaction.wrap(function () {
+                currentBasket.custom.earnedRewardPoints = earnedRewardPoints;
+            });
         }
         unassignMember(currentBasket);
 

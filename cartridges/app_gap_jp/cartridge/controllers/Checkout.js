@@ -221,7 +221,7 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
-        var earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
+
         res.render("checkout/checkout", {
             order: orderModel,
             customer: accountModel,
@@ -249,7 +249,7 @@ server.replace(
             serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
             stage : pageId,
             errMsg : errMsg,
-            earnedRewardPoints: earnedRewardPoints,
+            earnedRewardPoints:  "earnedRewardPoints" in currentBasket.custom ? currentBasket.custom.earnedRewardPoints : ""
         });
 
         return next();
