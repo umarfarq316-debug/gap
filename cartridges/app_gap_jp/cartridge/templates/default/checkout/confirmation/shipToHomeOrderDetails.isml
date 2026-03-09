@@ -1,6 +1,6 @@
 <div class="ship-to-home-section new-card">
     <div class="new-card-header">
-        お届けの商品（<span class="prod-count"> ${pdict.order.shipItems.length.toFixed(0)} </span> 点）
+        お届け先住所に配送（<span class="prod-count"> ${pdict.order.shipItems.length.toFixed(0)} </span> 点）
     </div>
     <isif condition="${!pdict.isComingFromOrderTrack}">
         <isinclude template="checkout/shipping/shippingSummary" />

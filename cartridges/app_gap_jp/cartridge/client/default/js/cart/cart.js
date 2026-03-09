@@ -36,15 +36,18 @@ function toggleStoreSection(numOfItems) {
         var bopisMaxInput = document.getElementById('bopisMaxQty');
         var maxBopisQty = bopisMaxInput ? parseInt(bopisMaxInput.value, 10) : 20;
         var $bopisStoreSelectorContainer = $('.bopisTabCartTop');
+        var $selectedStoreDetails = $('.js-bopis-selected-store-details');
         var $bopisSections = $('.bopisTabCartTop, .bopis-selected-store-details');
         var $errorText = $('.errorqty-text');
         if ($bopisSections.length && $errorText.length) {
             if (numOfItems <= maxBopisQty) {
                 $errorText.addClass('d-none');
                 $bopisStoreSelectorContainer.removeClass('d-none');
+                $selectedStoreDetails.removeClass('d-none');
             } else {
                 $errorText.removeClass('d-none');
                 $bopisStoreSelectorContainer.addClass('d-none');
+                $selectedStoreDetails.addClass('d-none');
             }
         }
     }

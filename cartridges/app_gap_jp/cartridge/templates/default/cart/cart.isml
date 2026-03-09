@@ -79,7 +79,7 @@
                                 </div>
                             </div>
                             <isif condition="${lineItemsLength > 0}">
-                                <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'}">
+                                <div class="bopis-selected-store-details js-bopis-selected-store-details ${pdict.summary && pdict.summary.storeId ? '' : 'd-none'} ${totalRequestedQty > bopisMaxQty ? 'd-none' : ''}">
                                     <a data-bs-toggle="collapse" href="#bopis-slected-store-collapse" aria-expanded="false" aria-controls="bopis-slected-store-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mobile-store-detail-collapsible p-0 mb-0">
                                         <div class="d-flex justify-content-between">
                                             <div>

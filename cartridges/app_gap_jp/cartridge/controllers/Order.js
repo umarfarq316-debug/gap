@@ -621,6 +621,8 @@ server.append("Confirm", function (req, res, next) {
     viewData.pickupCount = pickupCount;
     viewData.shippingCount = shippingCount;
     viewData.store = !empty(store) ? store : null;
+    var shippment = viewData.order.shipping[0];
+    viewData.pickupFullName = shippment ? shippment.shippingAddress.firstName + ' ' + shippment.shippingAddress.lastName  : '';
 
     res.setViewData(viewData);
 
