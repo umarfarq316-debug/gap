@@ -6,11 +6,15 @@
 
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
+
+    <isset name="brandHelper" value="${require("*/cartridge/scripts/helpers/brand")}" scope="page" />
     <div class="container g-0 crm-account-page">
         <!---Breadcrumbs--->
-        <div class="d-lg-block">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap"/>
+        <iselse/>
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        </div>
+        </isif>
 
         <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
             <div class="card card-summary mt-1 profile-card">

@@ -239,7 +239,7 @@
         border-bottom: 0;
 
         @include media-breakpoint-up(lg) {
-            padding-left: rem-calc(112);
+            padding-left: rem-calc(30);
         }
 
         a {
@@ -255,11 +255,17 @@
             &:last-of-type {
                 display: none;
             }
+
+            color: $gray42;
+            font-family: $font-helvetica-neue-lt-pro;
         }
     }
 
     .breadcrumb-item {
-        color: $tundora;
+        color: $davy;
+        font-family: "heisei-kaku-gothic-std";
+        font-size: 12px;
+        line-height: 16px;
     }
 
     .account-main-title {

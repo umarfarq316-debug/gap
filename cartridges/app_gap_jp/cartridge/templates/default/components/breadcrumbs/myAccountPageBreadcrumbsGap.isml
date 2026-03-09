@@ -1,0 +1,27 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="brandHelper" value="${require("*/cartridge/scripts/helpers/brand")}" scope="page" />
+
+<div class="row ps-sm-0 px-2">
+    <div class="col breadcrumbs" role="navigation" aria-label="Breadcrumb">
+        <ol class="breadcrumb align-items-center">
+            <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue" status="loopState">
+                <li class="breadcrumb-item">
+                    <isif condition="${loopState.last}">
+                        <isprint value="${breadcrumbValue.htmlValue}" />
+                    <iselse>
+                        <a href="${breadcrumbValue.url}">
+                            <isprint value="${breadcrumbValue.htmlValue}" />
+                        </a>
+                    </isif>
+                </li>
+                <div class="separator mx-1">
+                    <isif condition="${brandHelper.isGAPBrand()}">
+                        <isprint value="${Resource.msg('seperator.forward.slash', 'account', null)}" encoding="on" />
+                    <iselse/>
+                        <isinlinesvg svg_src="icon-right-simple" svg_width="5">
+                    </isif>
+                </div>
+            </isloop>
+        </ol>
+    </div>
+</div>

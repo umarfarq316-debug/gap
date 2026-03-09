@@ -1,8 +1,8 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 
-<div class="row d-none d-md-block">
+<div class="row ps-sm-0 px-2">
     <div class="col breadcrumbs" role="navigation" aria-label="Breadcrumb">
-        <ol class="breadcrumb">
+        <ol class="breadcrumb align-items-center">
             <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue" status="loopState">
                 <li class="breadcrumb-item">
                     <isif condition="${loopState.last}">
