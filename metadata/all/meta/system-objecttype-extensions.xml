@@ -3014,6 +3014,26 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="giftcardNumber">
+                <display-name xml:lang="x-default">Gift Card Number</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+               <attribute-definition attribute-id="transactionCode">
+                <display-name xml:lang="x-default">Transaction Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+               <attribute-definition attribute-id="gcRemainingAmount">
+                <display-name xml:lang="x-default">GC Remaining Amount</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Custom">
@@ -3024,6 +3044,9 @@
                 <display-name xml:lang="x-default">Gap Payment Attributes</display-name>
                 <attribute attribute-id="fraudValidationCode"/>
                 <attribute attribute-id="ccAuthResponse"/>
+                <attribute attribute-id="transactionCode"/>
+                <attribute attribute-id="gcRemainingAmount"/>
+                <attribute attribute-id="giftcardNumber"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

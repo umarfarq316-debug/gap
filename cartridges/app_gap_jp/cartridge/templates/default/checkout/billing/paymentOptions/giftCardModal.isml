@@ -8,7 +8,7 @@
                 <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('Product-ShowBalance')}">
+                <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-BalanceCheck')}">
                     <div class="form-group mb-2 required">
                         <input type="text" class="form-control" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="16" data-maxlength="16"
                             data-missing-error="Please enter gift card number." data-pattern-mismatch="Only numeric digits are allowed."

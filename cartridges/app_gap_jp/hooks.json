@@ -59,6 +59,10 @@
         {
             "name": "dw.extensions.applepay.cancel",
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
+        },
+        {
+            "name": "app.payment.processor.basic_gift_certificate",
+            "script": "./cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD"
         }
     ]
 }

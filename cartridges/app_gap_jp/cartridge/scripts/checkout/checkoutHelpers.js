@@ -19,6 +19,7 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 var Collection = require("app_storefront_base/cartridge/scripts/util/collections");
+var PaymentInstrument = require("dw/order/PaymentInstrument");
 
 /**
  * handles the payment authorization for each payment instrument
@@ -68,16 +69,18 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                 } else {
                     if (HookMgr.hasHook("app.payment.processor." +
                             paymentProcessor.ID.toLowerCase())) {
-                        authorizationResult = HookMgr.callHook(
-                            "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
-                            "Authorize",
-                            orderNumber,
-                            paymentInstrument,
-                            paymentProcessor,
-                            authApplePayInfo,
-                            basket,
-                            browserInfoObj
-                        );
+                            if (paymentInstrument.paymentMethod !== "GIFT_CERTIFICATE") {
+                                authorizationResult = HookMgr.callHook(
+                                    "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
+                                    "Authorize",
+                                    orderNumber,
+                                    paymentInstrument,
+                                    paymentProcessor,
+                                    authApplePayInfo,
+                                    basket,
+                                    browserInfoObj
+                                );
+                            }
                     } else {
                         authorizationResult = HookMgr.callHook(
                             "app.payment.processor.default",
@@ -98,6 +101,61 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
 
     return authorizationResult;
 }
+
+/**
+calculateGiftCardAmount : Calculates the total amount applied by gift card payment instruments on the given container
+* @param {dw.order.LineItemCtnr} lineItemCtnr - The order or basket container to evaluate
+* @returns {dw.value.Money} - The total Money amount applied from gift card payment instruments
+*/
+function calculateGiftCardAmount(lineItemCtnr) {
+    var total = new dw.value.Money(0, lineItemCtnr.currencyCode);
+    var instruments = lineItemCtnr.getPaymentInstruments(
+        dw.order.PaymentInstrument.METHOD_GIFT_CERTIFICATE
+    );
+
+    var iterator = instruments.iterator();
+    while (iterator.hasNext()) {
+        var pi = iterator.next();
+        total = total.add(pi.paymentTransaction.amount);
+    }
+    return total;
+}
+
+/**
+calculateNonGiftCardAmount : Calculates the non-gift-card portion of the order total
+* @param {dw.order.LineItemCtnr} lineItemCtnr - The order or basket container to evaluate
+* @returns {dw.value.Money} - The remaining Money amount not covered by gift cards
+*/
+function calculateNonGiftCardAmount(lineItemCtnr) {
+    var orderTotal = lineItemCtnr.totalGrossPrice;
+    var giftCardTotal = calculateGiftCardAmount(lineItemCtnr);
+    var nonGiftCardAmount = orderTotal.subtract(giftCardTotal);
+    return nonGiftCardAmount;
+}
+
+/**
+@name prepareGiftCardList- Prepares a list of applied gift cards for display (last 4 digits, amount, uuid, remaining)
+* @param {dw.order.Basket} currentBasket - The current shopping basket
+* @returns {Array<Object>} - Array of gift card detail objects (giftNumber, amount, uuid, remainingAmountInGC)
+*/
+function prepareGiftCardList(currentBasket) {
+    var formatMoney = require('dw/util/StringUtils').formatMoney;
+    var giftDetails = [];
+    // getting the all gift card payment instruments
+    var paymentInstruments = currentBasket.getPaymentInstruments(PaymentInstrument.METHOD_GIFT_CERTIFICATE);
+    if (paymentInstruments.length > 0) {
+        for (var i = 0; i < paymentInstruments.length; i++) {
+            giftDetails.push({
+                giftNumber: paymentInstruments[i].getGiftCertificateCode().slice(-4),
+                amount: formatMoney(paymentInstruments[i].paymentTransaction.amount),
+                uuid: paymentInstruments[i].UUID,
+                remainingAmountInGC: formatMoney(new dw.value.Money(paymentInstruments[i].paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
+            });
+        }
+    }
+
+    return giftDetails;
+};
 
 /**
  * Updates the email address of the customer associated with the given container
@@ -904,5 +962,8 @@ module.exports = Object.assign(module.superModule, {
     getFMOrderData: getFMOrderData,
     handle3dsPayment: handle3dsPayment,
     handleIdentifyResponse: handleIdentifyResponse,
-    threedsHandlePayment: threedsHandlePayment
+    threedsHandlePayment: threedsHandlePayment,
+    calculateNonGiftCardAmount:calculateNonGiftCardAmount,
+    prepareGiftCardList: prepareGiftCardList,
+    calculateGiftCardAmount:calculateGiftCardAmount
 });
