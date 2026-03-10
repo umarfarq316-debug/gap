@@ -122,13 +122,20 @@
         .progress {
             background-color: $white;
 
-            .progress-bar {
+            .segment {
+                flex: 1;
+                border-right: 4px solid $white;
                 background: $gallery-silver;
-                width: 32%;
                 height: 8px;
             }
 
+            .segment:last-child {
+                border-right: none;
+            }
+
             .progress-fill {
+                display: block;
+                height: 100%;
                 background: $nero !important;
             }
         }
