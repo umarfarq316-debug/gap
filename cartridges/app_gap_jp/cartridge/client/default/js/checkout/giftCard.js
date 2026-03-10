@@ -26,9 +26,14 @@ module.exports = function () {
                 url: $url,
                 type: "POST",
                 data: $formData,
-                dataType: "html",
+                dataType: "json",
                 success: function (response) {
-                    // response.gcAmount
+                    //response expiry date
+                    //response balance
+                    // response giftcardNumber
+                    if(response.success){
+                       $(".giftcard-balance-details").removeClass("d-none");
+                    }
                 },
                 complete: function () {
                      $.spinner().stop();
@@ -39,6 +44,30 @@ module.exports = function () {
 
     $(document).on('click', '#giftcard-apply-btn', function () {
         //gift card apply
+        var url = $(this).data('url');
+        var $giftCardForm = $('#gift-card-add-form');
+        var giftCardNumber = $('#giftCardNumber').val();
+        var giftCardPin = $('#giftCardPin').val();
+        var $formData = {
+            csrf_token: $("input[name=csrf_token]").val(),
+            giftCardNumber: giftCardNumber,
+            giftCardPin: giftCardPin
+        }
+        if ($giftCardForm.get(0).checkValidity()) {
+            $.spinner().start();
+            $.ajax({
+                url: url,
+                type: "POST",
+                data: $formData,
+                dataType: "json",
+                success: function (response) {
+                  //
+                },
+                complete: function () {
+                     $.spinner().stop();
+                }
+            });
+        }
     });
 
     $(document).on('click', '.gift-card-remove-button', function () {

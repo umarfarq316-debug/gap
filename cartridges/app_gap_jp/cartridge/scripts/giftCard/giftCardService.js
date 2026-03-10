@@ -9,6 +9,28 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
+function buildGiftCardRequest(vaultEntries) {
+    var giftCardNumber, pin;
+
+    for (var i = 0; i < vaultEntries.length; i++) {
+        if (vaultEntries[i].index === 0) {
+            giftCardNumber = vaultEntries[i].vaultId;
+        } else if (vaultEntries[i].index === 1) {
+            pin = vaultEntries[i].vaultId;
+        }
+    }
+
+    var correlationId = request.httpHeaders.get('x-request-id');
+    var userAgent = request.httpHeaders.get('user-agent');
+
+    return {
+        giftCardNumber: giftCardNumber,
+        pin: pin,
+        correlationId: correlationId,
+        userAgent: userAgent
+    };
+}
+
 /**
 * Calls GAPTech Gift Card API to check gift card balance and returns the response
 * @param {Object} giftCardRequest - request object containing gift card and context properties
@@ -101,5 +123,6 @@ function valutEnrties(giftCardNumber, pin) {
 
 module.exports = {
     checkGiftCardBalance: checkGiftCardBalance,
-    valutEnrties: valutEnrties
+    valutEnrties: valutEnrties,
+    buildGiftCardRequest: buildGiftCardRequest
 };

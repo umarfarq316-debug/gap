@@ -5,7 +5,6 @@ var BasketMgr = require('dw/order/BasketMgr');
 var PaymentMgr = require('dw/order/PaymentMgr');
 var PaymentInstrument = require('dw/order/PaymentInstrument');
 var HookMgr = require("dw/system/HookMgr");
-var OrderMgr = require("dw/order/OrderMgr");
 var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 var giftCardHelper = require('*/cartridge/scripts/giftCard/giftCardService');
 var giftcard = require('*/cartridge/models/giftcard');
@@ -20,36 +19,24 @@ var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
  * @returns {json} - success status and processor response
  */
 server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, res, next) {
-    var currentBasket = BasketMgr.getCurrentBasket();
     var giftCardNumber = req.form.giftCardNumber;
     var giftCardPIN = req.form.giftCardPin;
     var valutEntriesResult = giftCardHelper.valutEnrties(giftCardNumber, giftCardPIN);
     if (!valutEntriesResult || !valutEntriesResult.length) {
         return res.json({ success: false, message: "Vault failed" });
     }
-    var result = {error: false,errorMessage: ''};
+    
+    var giftCardRequest = giftCardHelper.buildGiftCardRequest(valutEntriesResult);
+
+    var result = {error: false, errorMessage: ''};
     if (!empty(valutEntriesResult)) {
-        var processor = PaymentMgr.getPaymentMethod(PaymentInstrument.METHOD_GIFT_CERTIFICATE).getPaymentProcessor();
-        if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
-            var paymentInfo = {
-                vaultEntries: valutEntriesResult 
-            };
-            // Calling the payment processor to create the payment instrument
-            result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, PaymentInstrument.METHOD_GIFT_CERTIFICATE);
-        } else {
-            result = HookMgr.callHook('app.payment.processor.default', 'Handle');
-        }
+        var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     }
-    var giftcardTotals = giftcard(currentBasket);
     res.json ({
         success: !result.error,
-        giftDetails: COHelpers.prepareGiftCardList(currentBasket),
-        isFullAmountGC: giftcardTotals.isFullAmountGC,
-        gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
-        dueAmount: giftcardTotals.orderBalanceFormatted,
-        message: result.errorMessage,
-        result: result,
-        expiry_date: result.balanceResponse[0].expiry_date
+        giftCardNumber:result.balance_response_details[0].last_four,
+        balance: result.balance_response_details[0].balance,
+        expiry_date: result.balance_response_details[0].expiry_date
     });
 
     return next();
@@ -66,27 +53,22 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
 server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
     var result = {error: false,errorMessage: ''};
-    
-    var processor = PaymentMgr.getPaymentMethod(PaymentInstrument.METHOD_GIFT_CERTIFICATE).getPaymentProcessor();
+    var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
+    var giftCardNumber = req.form.giftCardNumber;
+    var giftCardPIN = req.form.giftCardPin;
+    var valutEntriesResult = giftCardHelper.valutEnrties(giftCardNumber, giftCardPIN);
     if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
-        var giftCardPaymentInstruments = order.getPaymentInstruments(PaymentInstrument.METHOD_GIFT_CERTIFICATE);
-        // Calling the payment processor to Authorize the payment instrument
-        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 
-                    'Authorize',  
-                    currentBasket, 
-                    giftCardPaymentInstruments, 
-                    processor, 
-                    null, 
-                    currentBasket, 
-                    null);
+        var paymentInfo = {
+            vaultEntries: valutEntriesResult 
+        };
+        // Calling the payment processor to create the payment instrument
+        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
     }
-
     var giftcardTotals = giftcard(currentBasket);
-    var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
 
     res.json ({
         success: !result.error,
-        giftDetails: giftDetails,
+        giftDetails: COHelpers.prepareGiftCardList(currentBasket),
         isFullAmountGC: giftcardTotals.isFullAmountGC,
         gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
         dueAmount: giftcardTotals.orderBalanceFormatted,
@@ -95,6 +77,25 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     });
 
     return next();
+});
+
+server.get('CheckAuth', function (req, res, next) {
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var result = {error: false,errorMessage: ''};
+    
+    var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
+    if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
+        var giftCardPaymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
+        // Calling the payment processor to Authorize the payment instrument
+        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 
+        'Authorize',  
+        currentBasket, 
+        giftCardPaymentInstruments, 
+        processor, 
+        null, 
+        null);
+    }
+       return next();
 });
 
 /**
@@ -113,7 +114,7 @@ server.get('RemoveGiftCard', function (req, res, next) {
     var success = false;
     var uuid = req.querystring.uuid;
     var currentBasket = BasketMgr.getCurrentBasket();
-    var paymentInstruments = currentBasket.getPaymentInstruments(PaymentInstrument.METHOD_GIFT_CERTIFICATE);
+    var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
     if (paymentInstruments.length > 0) {
         collections.forEach(paymentInstruments, function (item) {
             if (!success && item.UUID === uuid) {

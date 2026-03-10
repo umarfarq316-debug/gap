@@ -46,7 +46,7 @@
                         <div class="giftcard-details-label col-5">${Resource.msg('giftcard.expiry.date.label', 'checkout', null)}</div>
                         <div class="giftcard-details-value col-7">2026/01/31</div>
                     </div>
-                    <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100" type="submit">
+                    <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100"  data-url="${URLUtils.url('GiftCard-ApplyGiftCard')}" type="submit">
                         ${Resource.msg('giftcard.apply.cta.label', 'checkout', null)}
                     </button>
                 </div>
