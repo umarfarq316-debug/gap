@@ -228,7 +228,8 @@ var address = require("../components/address");
                     dataType : "json",
                     success: function (data) {
                         if (data.redirectUrl) {
-                            window.location.href = data.redirectUrl;
+                            window.open(data.redirectUrl, '_blank');
+                            window.location.href = "/";
                         } else {
                             if (data.errorMessage) {
                                 if (data.errorType == "technical") {
@@ -1442,7 +1443,9 @@ $(".info-icon").on("click", function (e) {
 // Close tooltip when clicking outside
 $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
-});function checkCreditCardExpiry() {
+});
+
+function checkCreditCardExpiry() {
     $(".saved-payment-instrument").each(function () {
         const $card = $(this);
 
