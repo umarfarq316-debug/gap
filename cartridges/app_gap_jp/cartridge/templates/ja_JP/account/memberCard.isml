@@ -8,7 +8,7 @@
                 <div class="label">
                     ${Resource.msg('membership.current.rank.label', 'account', null)}
                 </div>
-                <div class="badge ${pdict.memberSummary.badgeClass} rounded-0"> <!-- Update badge color based on the annual amount [regular, silver, gold, platinum]-->
+                <div class="badge ${pdict.memberSummary.badgeClass} rounded-0">
                     ${Resource.msgf('membership.current.rank.value', 'account', null, pdict.memberSummary.currentTier)}
                 </div>
             </div>
@@ -55,47 +55,47 @@
             </div>
 
             <div class="progress-wrapper">
-                <div class="progress rounded-0 justify-content-between" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress rounded-0 tier-progress d-flex" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
                     <isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
-                        <div class="progress-bar">
+                        <div class="segment segment-${loopstatus.count}">
                             <div class="progress-fill" style="width:${segment.progress}%"></div>
                         </div>
                     </isloop>
                 </div>
                 <div class="tiers d-flex justify-content-between mt-1">
-                    <div class="tier-item d-flex flex-column tire-regular tire-dark"> <!-- Update the 'tier-item' text color  to nero based on the annual amount (davy default)-->
+                    <div class="tier-item d-flex flex-column tire-regular tire-dark">
                         <span class="tier-amount">
-                            ${Resource.msg('membership.tier.regular.threshold', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[0].formattedThreshold)}
                         </span>
                         <span class="tier-label">
-                            ${Resource.msg('membership.tier.regular', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[0].label}
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-silver ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-silver ${segmentProgress === 100 ? "tire-dark" : ""}">
                         <span class="tier-amount">
-                            ${Resource.msg('membership.tier.silver.threshold', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[1].formattedThreshold)}
                         </span>
                         <span class="tier-label">
-                            ${Resource.msg('membership.tier.silver', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[1].label}
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-gold ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-gold ${segmentProgress === 100 ? "tire-dark" : ""}">
                         <span class="tier-amount">
-                            ${Resource.msg('membership.tier.gold.threshold', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[2].formattedThreshold)}
                         </span>
                         <span class="tier-label">
-                            ${Resource.msg('membership.tier.gold', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[2].label}
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-platinum ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-platinum ${segmentProgress === 100 ? "tire-dark" : ""}">
                         <span class="tier-amount">
-                            ${Resource.msg('membership.tier.platinum.threshold', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[3].formattedThreshold)}
                         </span>
                         <span class="tier-label">
-                            ${Resource.msg('membership.tier.platinum', 'account', null)}
+                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[3].label}
                         </span>
                     </div>
                 </div>
