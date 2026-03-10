@@ -42,7 +42,10 @@
                 </iscomment>
             </div>
 
-            <hr class="divider" />
+            <hr class="divider mt-2" />
+            <isif condition="${pickupProductCount < 1}">
+                <a href="${URLUtils.url('Cart-Show')}" class="text-subtitle-16 d-inline-block pt-1">${Resource.msg("checkout.shipping.pickup.at.store.label","checkout",null)}</a>
+            </isif>
 
             <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
                 <isinclude template="checkout/shipping/shippingCard" />
