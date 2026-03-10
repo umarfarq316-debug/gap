@@ -1,3 +1,6 @@
+<isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
+    <isset name="segmentProgress" value="${segment.progress}" scope="page" />
+</isloop>
 <isif condition="${pdict.isCRMCustomer && pdict.CRMProfile}">
     <div class="card card-summary member-card mb-2">
         <div class="header d-flex">
@@ -5,8 +8,8 @@
                 <div class="label">
                     ${Resource.msg('membership.current.rank.label', 'account', null)}
                 </div>
-                <div class="badge ${'silver'} rounded-0"> <!-- Update badge color based on the annual amount [regular, silver, gold, platinum]-->
-                    ${Resource.msg('membership.current.rank.value', 'account', null)}
+                <div class="badge ${pdict.memberSummary.badgeClass} rounded-0"> <!-- Update badge color based on the annual amount [regular, silver, gold, platinum]-->
+                    ${Resource.msgf('membership.current.rank.value', 'account', null, pdict.memberSummary.currentTier)}
                 </div>
             </div>
 
@@ -17,7 +20,7 @@
                     ${Resource.msg('membership.number.label', 'account', null)}
                 </div>
                 <div class="value">
-                    <isprint value="${'04 0014192178 9'}" encoding="on" />
+                    <isprint value="${pdict.CRMProfile.formattedMemberID}" encoding="on" />
                 </div>
             </div>
         </div>
@@ -25,29 +28,39 @@
         <div class="progress-block">
             <div class="progress-bar-section">
                 <span class="progress-text">
-                    <span class="prefix">
-                        ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
-                    </span>
-                    <span class="annual-purchase-amount">
-                        ${'¥10,000'}
-                    </span>
-                    <span class="suffix">
-                        <span class="context">
-                            ${Resource.msg('membership.tier.progress.context', 'account', null)}
+                    <isif condition="${pdict.memberSummary.requiredAmount > 0 && !empty(pdict.memberSummary.nextTierName)}">
+                        <span class="prefix">
+                            ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
                         </span>
-                        <span class="duration">
-                            ${Resource.msgf('membership.tier.progress.duration', 'account', null, '2/1', '1/31')}
+                        <span class="annual-purchase-amount">
+                            <isprint value="${pdict.memberSummary.requiredAmount.toFixed()}" encoding="off" />
                         </span>
-                    </span>
+                        <span class="suffix">
+                            <isif condition="${pdict.memberSummary.rankMessageType === "MAINTAIN"}">
+                                ${Resource.msgf('membership.tier.progress.context.spend.more', 'account', null, pdict.memberSummary.nextTierName)}
+                            <iselse/>
+                                <span class="context">
+                                    ${Resource.msgf('membership.tier.progress.context', 'account', null, pdict.memberSummary.nextTierName)}
+                                </span>
+                            </isif>
+                            <span class="duration">
+                                ${Resource.msgf('membership.tier.progress.duration', 'account', null, '2/1', '1/31')}
+                            </span>
+                        </span>
+                    <iselse/>
+                        ${Resource.msgf('membership.tier.progress.context.platinum', 'account', null, '2/1', '1/31')}
+                    </isif>
                 </span>
                 <isinlinesvg svg_src="icon-info" svg_width="16" />
             </div>
 
             <div class="progress-wrapper">
                 <div class="progress rounded-0 justify-content-between" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar block-1 ${'progress-fill'}"></div> <!-- Add or remove 'progress-fill' based on the annual amount-->
-                    <div class="progress-bar block-2"></div>
-                    <div class="progress-bar block-3"></div>
+                    <isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:${segment.progress}%"></div>
+                        </div>
+                    </isloop>
                 </div>
                 <div class="tiers d-flex justify-content-between mt-1">
                     <div class="tier-item d-flex flex-column tire-regular tire-dark"> <!-- Update the 'tier-item' text color  to nero based on the annual amount (davy default)-->
@@ -59,7 +72,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-silver ${'tire-dark'}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-silver ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.silver.threshold', 'account', null)}
                         </span>
@@ -68,7 +81,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-gold ${''}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-gold ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.gold.threshold', 'account', null)}
                         </span>
@@ -77,7 +90,7 @@
                         </span>
                     </div>
 
-                    <div class="tier-item d-flex flex-column tire-platinum ${''}"> <!-- dynamic based on the annual amount tier-->
+                    <div class="tier-item d-flex flex-column tire-platinum ${segmentProgress === 100 ? "tire-dark" : ""}"> <!-- dynamic based on the annual amount tier-->
                         <span class="tier-amount">
                             ${Resource.msg('membership.tier.platinum.threshold', 'account', null)}
                         </span>
@@ -94,7 +107,7 @@
 
                 <div class="point-context d-flex align-items-end">
                     <div class="point-value">
-                        ${Resource.msgf('label.points.value', 'account', null, '54')}
+                        ${Resource.msgf('label.points.value', 'account', null, pdict.availablePoints.availablePoint)} <!-- Format the points value based on locale if needed -->
                     </div>
                     <div class="point-label">
                         ${Resource.msg('label.points.label', 'account', null)}
@@ -103,7 +116,7 @@
                 <div class="point-expiry">
                     ${Resource.msg('label.points.expiry','account',null)}
                     <span class="expiry-value">
-                        ${'2025/05/29'}
+                        ${pdict.availablePoints.pointExpirationDate}
                     </span>
                 </div>
             </div>
