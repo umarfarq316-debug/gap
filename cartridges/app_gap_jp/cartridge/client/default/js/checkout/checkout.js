@@ -1172,7 +1172,8 @@ var address = require("../components/address");
                                 }
                             }
                         });
-                    }                    
+                    }
+                    $('#checkout-main').removeClass('multi-ship');
                     members.gotoStage("shipping");
                 });
 
