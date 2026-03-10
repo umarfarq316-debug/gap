@@ -25,7 +25,6 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
     var remainingAmount = COHelpers.calculateNonGiftCardAmount(basket);
     var isFullAmountGC = false, error = false;
-    var giftCardNumber, pin;
     // No remaining amount
    if (remainingAmount.value === 0) {
         return {
@@ -34,24 +33,8 @@ function Handle(basket, paymentInformation, paymentMethodID) {
             errorMessage: Resource.msg('error.giftcard.already.full', 'checkout', null)
         };
     }
-    var vaultEntries = paymentInformation.vaultEntries; 
-    for (var i = 0; i < vaultEntries.length; i++) {
-        if (vaultEntries[i].index === 0) {
-          giftCardNumber = vaultEntries[i].vaultId;
-        } else if (vaultEntries[i].index === 1) {
-          pin = vaultEntries[i].vaultId;
-        }
-    } 
-   
-    var correlationId= request.httpHeaders.get('x-request-id');
-    var userAgent = request.httpHeaders.get('user-agent');
-   
-    var giftCardRequest = {
-        giftCardNumber: giftCardNumber,
-        pin: pin,
-        correlationId: correlationId,
-        userAgent: userAgent,
-    }
+
+  var giftCardRequest = giftCardHelper.buildGiftCardRequest(paymentInformation.vaultEntries);
     // Validate balance (API / service call)
     var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     if (!result || !result.balance_response_details || result.balance_response_details.length === 0) {
@@ -65,16 +48,13 @@ function Handle(basket, paymentInformation, paymentMethodID) {
         var details = result.balance_response_details[i];
         var availableBalance = parseFloat(details.balance);
 
-        var existingGiftCards = basket.getPaymentInstruments(
-            PaymentInstrument.METHOD_GIFT_CERTIFICATE
-        );
 
         var incomingGC = String(details.gift_card_identifier).trim().toUpperCase();
 
-        var iterator = existingGiftCards.iterator();
+        var iterator = paymentInstruments.iterator();
         while (iterator.hasNext()) {
             var existingPI = iterator.next();
-            var existingGC = String(existingPI.getGiftCertificateCode()).trim().toUpperCase();
+            var existingGC = String(existingPI.paymentTransaction.custom.giftcardNumber).trim().toUpperCase();
 
             if (existingGC === incomingGC) {
                 return {
@@ -85,12 +65,17 @@ function Handle(basket, paymentInformation, paymentMethodID) {
             }
         }
 
+        for (var i = 0; i < result.balance_response_details.length; i++) {
+            var details = result.balance_response_details[i];
+            var availableBalance = parseFloat(details.balance);
+        }
+
         if (availableBalance > 0) {
             // Apply gift card
             var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
             Transaction.wrap(function () {
-                var paymentInstrument = basket.createGiftCertificatePaymentInstrument(
-                    details.gift_card_identifier,
+                var paymentInstrument = basket.createPaymentInstrument(
+                    "GIFT_CARD",
                     new Money(applyAmount, basket.currencyCode)
                 );
                 paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
@@ -118,7 +103,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     };
 } 
 
-function Authorize(currentBasket, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(currentBasket, paymentInstrument, paymentProcessor, authApplePayInfo, browserInfoObj) {
     var ccAuthFraudHelper = require('*/cartridge/scripts/helpers/authFraudAPIHelper');
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
@@ -142,7 +127,7 @@ function Authorize(currentBasket, paymentInstrument, paymentProcessor, authApple
             paymentInstrument,
             paymentProcessor,
             authApplePayInfo,
-            basket,
+            currentBasket,
             browserInfoObj, 
         );
         var giftCardAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": giftCardrequestBody});

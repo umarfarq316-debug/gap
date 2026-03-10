@@ -222,7 +222,7 @@ module.exports = {
                     payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
                 }
                 payments.credit_cards = [payment];
-            } else if(pi.getPaymentMethod() === "GIFT_CERTIFICATE") {
+            } else if(pi.getPaymentMethod() === "GIFT_CARD") {
                 payments.gift_cards= this.getGiftCardFraudRequestBody(order);
             }
         }
@@ -342,16 +342,16 @@ module.exports = {
    getGiftCardObject: function (order) {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var giftCards = [];
-        var paymentInstruments = order.getPaymentInstruments('GIFT_CERTIFICATE').toArray();
+        var paymentInstruments = order.getPaymentInstruments('GIFT_CARD').toArray();
         
         paymentInstruments.forEach(function (pi) {
 
             if (pi.paymentTransaction.amount.value > 0) {
                 giftCards.push({
                     amount: pi.paymentTransaction.amount.value.toFixed(2),
-                    identifier:  pi.giftCertificateCode,
+                    identifier:  pi.paymentTransaction.custom.giftcardNumber,
                     identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
-                    pin_identifier: pi.giftCertificateCode,
+                    pin_identifier: pi.paymentTransaction.custom.giftcardNumber,
                     pin_identifier_format:  PaymentApiConst.PAYMENT_ID_FORMAT
                 });
             }

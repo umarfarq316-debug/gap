@@ -69,7 +69,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                 } else {
                     if (HookMgr.hasHook("app.payment.processor." +
                             paymentProcessor.ID.toLowerCase())) {
-                            if (paymentInstrument.paymentMethod !== "GIFT_CERTIFICATE") {
+                            if (paymentInstrument.paymentMethod !== "GIFT_CARD") {
                                 authorizationResult = HookMgr.callHook(
                                     "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
                                     "Authorize",
@@ -109,9 +109,7 @@ calculateGiftCardAmount : Calculates the total amount applied by gift card payme
 */
 function calculateGiftCardAmount(lineItemCtnr) {
     var total = new dw.value.Money(0, lineItemCtnr.currencyCode);
-    var instruments = lineItemCtnr.getPaymentInstruments(
-        dw.order.PaymentInstrument.METHOD_GIFT_CERTIFICATE
-    );
+    var instruments = lineItemCtnr.getPaymentInstruments('GIFT_CARD');
 
     var iterator = instruments.iterator();
     while (iterator.hasNext()) {
@@ -142,15 +140,18 @@ function prepareGiftCardList(currentBasket) {
     var formatMoney = require('dw/util/StringUtils').formatMoney;
     var giftDetails = [];
     // getting the all gift card payment instruments
-    var paymentInstruments = currentBasket.getPaymentInstruments(PaymentInstrument.METHOD_GIFT_CERTIFICATE);
+    var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
     if (paymentInstruments.length > 0) {
         for (var i = 0; i < paymentInstruments.length; i++) {
-            giftDetails.push({
-                giftNumber: paymentInstruments[i].getGiftCertificateCode().slice(-4),
-                amount: formatMoney(paymentInstruments[i].paymentTransaction.amount),
-                uuid: paymentInstruments[i].UUID,
-                remainingAmountInGC: formatMoney(new dw.value.Money(paymentInstruments[i].paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
-            });
+            if(paymentInstruments[i].paymentMethod === "GIFT_CARD"){
+                var gcNumber = paymentInstruments[i].paymentTransaction.custom.giftcardNumber;
+                giftDetails.push({
+                    giftNumber: gcNumber ? gcNumber.slice(-4) : '',
+                    amount: formatMoney(paymentInstruments[i].paymentTransaction.amount),
+                    uuid: paymentInstruments[i].UUID,
+                    remainingAmountInGC: formatMoney(new dw.value.Money(paymentInstruments[i].paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
+                });
+            }
         }
     }
 
