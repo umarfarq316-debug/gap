@@ -26,6 +26,24 @@ function buildBasketResponse(currentBasket) {
             }
         }
 
+        function enrichProductItem(pli, pliObj) {
+            var ProductMgr = require('dw/catalog/ProductMgr');
+            var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+
+            var product = ProductMgr.getProduct(pli.productID);
+            if (!product) return;
+
+            var colorValue = productHelper.getProductVariationValue(product, "color");
+            var sizeValue = productHelper.getProductVariationValue(product, "size");
+            var size2Value = productHelper.getProductVariationValue(product, "size2");
+
+            var itemDesc = [sizeValue, size2Value].filter(Boolean).join(' ');
+
+            pliObj.c_colorName = colorValue || '';
+            pliObj.c_sizeName = itemDesc || '';
+            pliObj.c_brand = product.brand || '';
+        }
+
         var response = {
             basketId: currentBasket.getUUID(),
             currency: currentBasket.getCurrencyCode(),
@@ -33,6 +51,7 @@ function buildBasketResponse(currentBasket) {
             channelType: currentBasket.getChannelType().displayValue,
             creationDate: currentBasket.creationDate ? currentBasket.creationDate.toISOString() : null,
             lastModified: currentBasket.lastModified ? currentBasket.lastModified.toISOString() : null,
+            merchandizeTotalTax: getValue(currentBasket.getMerchandizeTotalTax()),
 
             customerInfo: currentBasket.customer && currentBasket.customer.profile ? {
                 customerId: currentBasket.customer.ID,
@@ -46,7 +65,7 @@ function buildBasketResponse(currentBasket) {
             shippingItems: [],
             shipments: [],
 
-            productSubTotal: getValue(currentBasket.getMerchandizeTotalPrice()),
+            productSubTotal: getValue(currentBasket.getAdjustedMerchandizeTotalGrossPrice()),
             productTotal: getValue(currentBasket.getAdjustedMerchandizeTotalPrice()),
             orderTotal: getValue(currentBasket.getTotalGrossPrice()),
             shippingTotal: getValue(currentBasket.getShippingTotalPrice()),
@@ -118,7 +137,7 @@ function buildBasketResponse(currentBasket) {
                 price: getValue(pa.priceValue),
                 createdBy: pa.getCreatedBy() ? pa.getCreatedBy() : '',
                 creationDate: pa.getCreationDate() ?  pa.getCreationDate().toISOString() : null,
-                lastModified: pa.getLastModified()? pa.getLastModified().toISOString() : null,
+                lastModified: pa.getLastModified() ? pa.getLastModified().toISOString() : null,
                 custom: pa.isCustom() 
             };
             appendCustomAttributes(paObj, pa);
@@ -129,19 +148,27 @@ function buildBasketResponse(currentBasket) {
         currentBasket.allProductLineItems.toArray().forEach(function (pli) {
             var pliObj = {
                 itemId: pli.UUID,
+                itemText: pli.productName,
                 productId: pli.productID,
                 productName: pli.productName,
                 quantity: getValue(pli.quantity),
                 price: getValue(pli.price),
                 priceAfterItemDiscount: getValue(pli.getAdjustedPrice()),
-                priceAfterOrderDiscount: getValue(pli.getAdjustedPrice()), // optional, can modify if needed
+                priceAfterOrderDiscount: getValue(pli.getProratedPrice()), 
                 tax: getValue(pli.tax),
                 taxBasis: getValue(pli.taxBasis),
                 taxRate: pli.taxRate,
+                gift: pli.isGift(),
+                bonusProductLineItem: pli.isBonusProductLineItem(),
+                basePrice: getValue(pli.getBasePrice()),
+                adjustedTax: getValue(pli.getAdjustedTax()),
+                shipmentId: pli.getShipment().ID,
+                taxClassId: pli.getTaxClassID(), 
                 priceAdjustments: []
             };
 
             appendCustomAttributes(pliObj, pli);
+            enrichProductItem(pli, pliObj);
 
             pli.getPriceAdjustments().toArray().forEach(function (pa) {
                 var discount = pa.getAppliedDiscount();
@@ -184,7 +211,7 @@ function buildBasketResponse(currentBasket) {
                     priceAfterItemDiscount: getValue(sli.adjustedPrice),
                     basePrice: getValue(sli.basePrice),
                     adjustedTax: getValue(sli.adjustedTax),
-                    shipmentId: shipment.UUID,
+                    shipmentId: shipment.ID,
                     tax: getValue(sli.tax),
                     taxBasis: getValue(sli.taxBasis),
                     taxClassId: sli.taxClassID || null,
@@ -212,7 +239,7 @@ function buildBasketResponse(currentBasket) {
                         createdBy: pa.createdBy || null,
                         creationDate: pa.creationDate ? pa.creationDate.toISOString() : null,
                         lastModified: pa.lastModified ? pa.lastModified.toISOString() : null,
-                        custom: pa.custom || null
+                        custom: pa.isCustom() || null
                     });
                 });
                 response.shippingItems.push(shippingItem);
@@ -220,35 +247,57 @@ function buildBasketResponse(currentBasket) {
 
             // shipments summary
             var shipmentObj = {
-                shipmentId: shipment.UUID,
-                productSubTotal: shipment.getProductLineItems().toArray().reduce(function (sum, pli) {
-                    return sum + getValue(pli.price);
-                }, 0),
-                productTotal: shipment.getProductLineItems().toArray().reduce(function (sum, pli) {
-                    return sum + getValue(pli.getAdjustedPrice());
-                }, 0),
-                shippingTotal: getValue(shipment.getShippingTotalPrice()),
-                shippingTotalTax: getValue(shipment.getShippingTotalTax()),
-                adjustedMerchandizeTotalTax: getValue(shipment.getAdjustedMerchandizeTotalTax()),
-                adjustedShippingTotalTax: getValue(shipment.getAdjustedShippingTotalTax()),
-                shippingAddress: shipment.shippingAddress ? {
-                    id: shipment.shippingAddress.UUID,
-                    firstName: shipment.shippingAddress.firstName,
-                    lastName: shipment.shippingAddress.lastName,
-                    fullName: shipment.shippingAddress.fullName,
-                    address1: shipment.shippingAddress.address1,
-                    city: shipment.shippingAddress.city,
-                    stateCode: shipment.shippingAddress.stateCode,
-                    postalCode: shipment.shippingAddress.postalCode,
-                    countryCode: shipment.shippingAddress.countryCode
-                } : {},
-                shippingMethod: shipment.shippingMethod ? {
-                    id: shipment.shippingMethod.ID,
-                    name: shipment.shippingMethod.displayName,
-                    description: shipment.shippingMethod.description,
-                    price: getValue(shipment.getShippingTotalPrice())
-                } : {}
-            };
+                        shipmentId: shipment.ID,
+                        productSubTotal: getValue(shipment.getAdjustedMerchandizeTotalPrice()),
+                        productTotal: getValue(shipment.getProratedMerchandizeTotalPrice()),
+                        gift: shipment.isGift(),
+                        shipmentTotal: getValue(shipment.getAdjustedMerchandizeTotalPrice()),
+                        shippingStatus: shipment.getShippingStatus().displayValue,
+                        taxTotal: getValue(shipment.getAdjustedMerchandizeTotalTax()),
+                        merchandizeTotalTax: getValue(shipment.getMerchandizeTotalTax()),
+                        shippingTotal: getValue(shipment.getShippingTotalPrice()),
+                        shippingTotalTax: getValue(shipment.getShippingTotalTax()),
+                        adjustedMerchandizeTotalTax: getValue(shipment.getAdjustedMerchandizeTotalTax()),
+                        adjustedShippingTotalTax: getValue(shipment.getAdjustedShippingTotalTax()),
+                        shippingAddress: shipment.shippingAddress ? {
+                            id: shipment.shippingAddress.UUID,
+                            firstName: shipment.shippingAddress.firstName,
+                            lastName: shipment.shippingAddress.lastName,
+                            fullName: shipment.shippingAddress.fullName,
+                            address1: shipment.shippingAddress.address1,
+                            city: shipment.shippingAddress.city,
+                            stateCode: shipment.shippingAddress.stateCode,
+                            postalCode: shipment.shippingAddress.postalCode,
+                            countryCode: shipment.shippingAddress.countryCode ? shipment.shippingAddress.countryCode.value : null
+                        } : {},
+                        shippingMethod: (function () {
+                            if (!shipment.shippingMethod) return {};
+
+                            var shippingMethodObj = {
+                                id: shipment.shippingMethod.ID,
+                                name: shipment.shippingMethod.displayName,
+                                description: shipment.shippingMethod.description,
+                                price: getValue(shipment.getShippingTotalPrice()),
+                                shippingPromotions: []
+                            };
+
+                            appendCustomAttributes(shippingMethodObj, shipment.shippingMethod);
+
+                            // shipment.getShippingLineItems().toArray().forEach(function (sli) {
+                            //     sli.getShippingPriceAdjustments().toArray().forEach(function (pa) {
+                            //         if (pa.promotionID) {
+                            //             shippingMethodObj.shippingPromotions.push({
+                            //                 calloutMsg: pa.lineItemText,
+                            //                 promotionId: pa.promotionID,
+                            //                 promotionName: pa.promotionID
+                            //             });
+                            //         }
+                            //     });
+                            // });
+
+                            return shippingMethodObj;
+                        })()
+                    };
             appendCustomAttributes(shipmentObj, shipment);
             response.shipments.push(shipmentObj);
 

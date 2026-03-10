@@ -10,11 +10,7 @@ exports.getProfileInfo = function () {
       var info = {
         externalId: customerId,
         loginId: authenticatedCustomerProfile.credentials.login,
-        customerId: authenticatedCustomerProfile.customer.ID,
-        email: authenticatedCustomerProfile.email,
-        customerNumber: authenticatedCustomerProfile.customerNo,
-        firstName: authenticatedCustomerProfile.firstName,
-        lastName: authenticatedCustomerProfile.lastName
+        customerId: authenticatedCustomerProfile.customer.ID
       };
     } else {
       var info = {
