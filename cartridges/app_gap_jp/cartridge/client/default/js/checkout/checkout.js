@@ -222,13 +222,19 @@ var address = require("../components/address");
                         </div>
                     `);
                 }
+
+                
+                setTimeout(function () {
+                    window.location.href = "/cart";
+                }, 300000); // 5 minutes = 300000 ms
+
                 $.ajax({
                     url: url,
                     method: "GET",
-                    dataType : "json",
+                    dataType: "json",
                     success: function (data) {
                         if (data.redirectUrl) {
-                            window.location.href = data.redirectUrl;
+                            window.open(data.redirectUrl, "_blank");
                         } else {
                             if (data.errorMessage) {
                                 if (data.errorType == "technical") {
@@ -252,10 +258,6 @@ var address = require("../components/address");
                         if (data.error) {
                             window.location.href = data.redirectUrl;
                         }
-                    },
-                    complete: function () {
-                        $.spinner().stop();
-                        $(".custom-spinner-text").remove();
                     }
                 });
             });
@@ -1442,7 +1444,9 @@ $(".info-icon").on("click", function (e) {
 // Close tooltip when clicking outside
 $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
-});function checkCreditCardExpiry() {
+});
+
+function checkCreditCardExpiry() {
     $(".saved-payment-instrument").each(function () {
         const $card = $(this);
 
