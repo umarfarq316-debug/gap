@@ -246,10 +246,16 @@ var address = require("../components/address");
                         </div>
                     `);
                 }
+
+                
+                setTimeout(function () {
+                    window.location.href = "/cart";
+                }, 300000); // 5 minutes = 300000 ms
+
                 $.ajax({
                     url: url,
                     method: "GET",
-                    dataType : "json",
+                    dataType: "json",
                     success: function (data) {
                         if (!data.error) {
                             if (data.redirectUrl) {
@@ -281,10 +287,6 @@ var address = require("../components/address");
                         if (data.error) {
                             window.location.href = data.redirectUrl;
                         }
-                    },
-                    complete: function () {
-                        $.spinner().stop();
-                        $(".custom-spinner-text").remove();
                     }
                 });
             });
@@ -329,7 +331,15 @@ var address = require("../components/address");
                 $(".shipping-section .submit-shipping").on("click", function () {
                     $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
                 });
-            }  
+            }
+
+            if (sessionStorage.getItem("sourceApp") === "nativeAppLogin") {
+                $(".paypay-option-wrap").addClass("d-none");
+                $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                $(".shipping-section .submit-shipping").on("click", function () {
+                    $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                });
+            }
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {
@@ -1509,7 +1519,9 @@ $(".info-icon").on("click", function (e) {
 // Close tooltip when clicking outside
 $(document).on("click", function () {
     $(".icon-hover-info.active").removeClass("active");
-});function checkCreditCardExpiry() {
+});
+
+function checkCreditCardExpiry() {
     $(".saved-payment-instrument").each(function () {
         const $card = $(this);
 
