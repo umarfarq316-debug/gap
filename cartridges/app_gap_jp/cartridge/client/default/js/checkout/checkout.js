@@ -234,7 +234,7 @@ var address = require("../components/address");
                     dataType: "json",
                     success: function (data) {
                         if (data.redirectUrl) {
-                            window.open(data.redirectUrl, "_blank");
+                            window.location.href = data.redirectUrl;
                         } else {
                             if (data.errorMessage) {
                                 if (data.errorType == "technical") {
