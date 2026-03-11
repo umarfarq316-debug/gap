@@ -22,7 +22,8 @@ var RESOURCES = {
     shippingAddress: Resource.msg("label.order.shipping.address", "confirmation", null),
     addressIncomplete: Resource.msg("heading.address.incomplete", "checkout", null),
     giftMessage: Resource.msg("heading.gift.message", "checkout", null),
-    lastFour: Resource.msg("payment.card.last.four.digit", "confirmation", null)
+    lastFour: Resource.msg("payment.card.last.four.digit", "confirmation", null),
+    billingAddressHeader: Resource.msg("label.order.billing.address", "confirmation", null)
 };
 
 module.exports = function OrderModel(lineItemContainer, options) {

@@ -928,6 +928,7 @@ module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
     createOrder: createOrder,
+    setBrandCode: setBrandCode,
     placeOrder: placeOrder,
     getRenderedPaymentInstruments: getRenderedPaymentInstruments,
     submitOrder: submitOrder,
