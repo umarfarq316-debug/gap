@@ -272,6 +272,7 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.track");
 
         var breadcrumbs = [
@@ -285,12 +286,14 @@ server.replace(
             var orderModel = orderHelpers.getOrderDetails(req);
             // Guest users should not see cancel button
             var showCancelButton = false;
+            var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 isComingFromOrderTrack: true,
                 email: req.form.trackOrderEmail,
-                showCancelButton: showCancelButton
+                showCancelButton: showCancelButton,
+                storeDetails: storeDetails
             });
         } else {
             res.redirect(URLUtils.url("Login-Show"));
