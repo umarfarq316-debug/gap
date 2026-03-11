@@ -67,6 +67,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
     var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
+    var memberSummaryList = require("*/cartridge/scripts/helpers/marigoldMemberSummary");
 
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
@@ -125,6 +126,9 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
 
     var availablePointsModel = new MarigoldMemberAvailablePoint();
     var availablePoints = availablePointsModel.getAvailablePoints();
+    
+    var memberSummaryData = new memberSummaryList();
+    var memberSummary = memberSummaryData.getMemberSummary();
     // set never remind (CRM) upgrade flag to customer profile
     if (dwCustomer.authenticated && req.querystring && req.querystring.doNotRemind) {
         if (dwCustomer.profile) {
@@ -162,6 +166,7 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             CRMProfile:CRMProfile,
             availablePoints:availablePoints,
             isCRMEnabled: isCRMEnabled,
+            memberSummary: memberSummary,
             isCRMProfileDeactivated: req.session.privacyCache.get("CRMProfileDeactivated"),
             rewards : rewards,
             membershipWithdrawalUrl : URLUtils.url("Account-Withdrawal").toString(),
@@ -1402,32 +1407,26 @@ server.get(
     function (req, res, next) {
         var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
         var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
-        var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
         var pageNumber = 1; // On page load, to fetch 1st page set of records
-        var isRedeemable = false;
+        var morePointsCoupons = false;
         var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
 
         var marigoldPointsList = new MarigoldPointsList();
-        var points = marigoldPointsList.getAllPoints();
+        var points = marigoldPointsList.getSortedPointList();
 
-        var availablePointsModel = new MarigoldMemberAvailablePoint();
-        var availablePoints = availablePointsModel.getAvailablePoints();
-        for (var i = 0; i < points.length; i++) {
-            var point = points[i];
-            var availablePoint = parseInt(availablePoints.availablePoint, 10);
-            var requiredPoint = parseInt(point.requiredPoints, 10);
-            if (availablePoint >= requiredPoint) {
-                isRedeemable = true;
-            } else {
-                isRedeemable = false;
-            }
+        var totalPointsToCoupons = points ? Number(points.length) : 0;
+
+        if (totalPointsToCoupons > 10) {
+            points = points.slice(0, 10);
+            morePointsCoupons = true ;
         }
 
         var tab = req.querystring.tab;
         res.render("account/points", { 
             tab: tab, 
             points: points,
-            isRedeemable: isRedeemable, 
+            totalPointsToCouponslength: totalPointsToCoupons,
+            morePointsCoupons: morePointsCoupons,
             activities: activityData.activities, 
             activitiesCount:activityData.totalCount, 
             activitiesPageCount:activityData.totalPages,
@@ -1462,5 +1461,33 @@ server.get(
             activitiesPageCount: activityData.totalPages });
         next();
     });
+
+server.get(
+    "FetchCoupons",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+
+        var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
+        var pageSize = 10;
+
+        var start = parseInt(req.querystring.start, 10) || 0;
+        var pageEnd = start + pageSize;
+
+        var marigoldPointsList = new MarigoldPointsList();
+        var points = marigoldPointsList.getSortedPointList() || [];
+
+        var nextPoints = points.slice(start, pageEnd);
+
+        var hasMore = pageEnd < points.length;
+
+        res.render("account/usePoints", {
+            points: nextPoints,
+            morePointsCoupons: hasMore,
+        });
+
+        next();
+    }
+);
 
 module.exports = server.exports();

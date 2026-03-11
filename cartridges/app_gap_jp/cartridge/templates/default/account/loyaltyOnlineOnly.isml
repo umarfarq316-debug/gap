@@ -6,7 +6,7 @@
                 <!-- Image Section -->
                 <div class="col-md-5 p-0 mt-1">
                     <div class="coupon-banner-img mb-2">
-                        <img src="${reward.bannerImg}" alt="${reward.id}" class="w-100">
+                        <img src="${pdict.couponDetails.coupon.bannerImg}" alt="${pdict.couponDetails.coupon.id}" class="w-100">
                     </div>
                 </div>
                 <!-- Text Section -->
@@ -15,41 +15,42 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <!-- Title -->
                         <h5 class="fw-bold mb-1 copontext">
-                            パーソナルスタイリングサービスパーソナルスタイリングサービス
+                            <isprint value="${pdict.couponDetails.coupon.name}" encoding="off" />
                         </h5>
                         <!-- Brand Icons -->
                         <div class="newlogogbrgap">
-                            <img src="${URLUtils.staticURL('/images/brnewlogo.svg')}" alt="gap logo" style="margin-right: 7px;"/>
-                            <img src="${URLUtils.staticURL('/images/gaplogoNew.svg')}" alt="gap logo" style="margin-right: 0px;"/>
+                            <isloop items="${pdict.couponDetails.coupon.brandIDs}" var="brand" status="loopstatus">
+                                <isset name="couponBrandID" value="${brand.toLowerCase() + '-coupon'}" scope="page" />
+                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${brand}"/>
+                            </isloop>
                         </div>
                     </div>
                     <!-- Usage info -->
                     <div class="mb-2 small text-muted">
                         <div class="ullistcopon">
-                            <span class="ullistcopontop">利用店舗：</span>
-                            <span class="ullistcoponbot"> 店舗名 </span>
+                            <span class="ullistcopontop">${Resource.msg('label.point.channel', 'account', null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.type}</span>
                         </div>
                         <div class="ullistcopon">
-                            <span class="ullistcopontop">使用可能回数：</span>
-                            <span class="ullistcoponbot">1回</span>
+                            <span class="ullistcopontop">${Resource.msg("label.coupon.usage.limit", "account", null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.couponType}</span>
                         </div>
                         <div class="ullistcopon">
-                            <span class="ullistcopontop">有効期限：</span>
-                            <span class="ullistcoponbot">2026/01/31</span>
+                            <span class="ullistcopontop">${Resource.msg("label.coupons.validity.text", "account", null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.expiryDate}</span>
                         </div>
                     </div>
                 </div>
             </div>
             <hr class="line-header-divider" />
             <p class="basitextloyal mb-2">
-                クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
-                クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。クーポン詳細が入ります。
+                <isprint value="${pdict.couponDetails.coupon.content}" encoding="off" />
             </p>
             <div class="">
                 <div class="mt-0">
                     <label class="form-label fw-bold labelboldloya">オンラインストアクーポンコード</label>
                     <div class="input-group" style="height: 56px;">
-                        <input type="text" id="couponCode" class="form-control" style="background: #F7F7F8;" value="VK9T8TKCQB" readonly>
+                        <input type="text" id="couponCode" class="form-control" style="background: #F7F7F8;" value="${pdict.couponDetails.coupon.couponCode}" readonly>
                         <button class="btn btn-outline-secondary btnclickloyal">コピー</button>
                     </div>
                 </div>
@@ -62,7 +63,7 @@
                         <div class="card-header p-0" role="tab" id="heading-material">
                             <h5 class="mb-0">
                                 <a data-bs-toggle="collapse" href="#collapse-materialthree" aria-expanded="true" aria-controls="collapse-materialthree" class="text-left tablinks mobile-collapsible">
-                                オンラインストアでのご使用について
+                                    ${Resource.msg('label.accordion.header.online', 'account', null)}
                                 </a>
                             </h5>
                         </div>

@@ -89,5 +89,8 @@ module.exports = {
         messageType: "CReq",
         cres: "U",
         threeDSCompInd: "N"
-    }
+    },
+    IDENTIFIER_TYPE: "integration_id",
+    ASSIGN_STATUS: "assign_member",
+    UNASSIGN_STATUS: "unassign_member"
 };
