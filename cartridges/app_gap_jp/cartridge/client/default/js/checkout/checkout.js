@@ -302,7 +302,15 @@ var address = require("../components/address");
                 $(".shipping-section .submit-shipping").on("click", function () {
                     $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
                 });
-            }  
+            }
+
+            if (sessionStorage.getItem("sourceApp") === "nativeAppLogin") {
+                $(".paypay-option-wrap").addClass("d-none");
+                $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                $(".shipping-section .submit-shipping").on("click", function () {
+                    $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
+                });
+            }
         });
 
         $(document).on("click", ".pay-pay-option-label", function () {

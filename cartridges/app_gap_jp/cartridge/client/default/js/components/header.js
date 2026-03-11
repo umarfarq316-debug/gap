@@ -275,12 +275,6 @@ module.exports = function () {
             if (sourceApp === 'nativeAppLogin') {
                 sessionStorage.setItem("sourceApp", sourceApp);
             }
-
-            if (sessionStorage.getItem("sourceApp") === "nativeAppLogin") {
-                $(".paypay-button").addClass("d-none");
-            } else {
-                $(".paypay-button").removeClass("d-none");  
-            }
         });
     });
 
