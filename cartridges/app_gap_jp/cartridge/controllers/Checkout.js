@@ -60,7 +60,7 @@ server.replace(
 
         var currentBasket = BasketMgr.getCurrentBasket();
         cartHelper.setShippingMethod();
-        if (!currentBasket) {
+        if (!currentBasket || empty(currentBasket.allProductLineItems)) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
         }
