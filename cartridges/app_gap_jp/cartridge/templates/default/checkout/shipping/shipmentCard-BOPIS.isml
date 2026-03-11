@@ -139,6 +139,10 @@
                         <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
                     </div>
                 </div>
+                <isif condition="${shippingProductCount < 1}">
+                    <hr class="divider mt-2" />
+                    <a href="${URLUtils.url('Cart-Show')}" class="text-subtitle-16 text-black-100 d-inline-block pt-1">${Resource.msg("checkout.shipping.delivery.option","checkout",null)}</a>
+                </isif>
             </div>
         </isif>
     </form>
