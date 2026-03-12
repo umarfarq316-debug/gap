@@ -9,16 +9,18 @@
             <img src="${reward.bannerImg}" alt="${reward.id}">
         </div>
         <div class="justify-content-center ${!reward.active ? " coupon-expired": "" }" id="">
-            <isif condition="${reward && reward.brandID}">
-                <isset name="couponBrandID" value="${reward.brandID.toLowerCase() + '-coupon'}" scope="page" />
+            <isif condition="${reward && reward.brandIDs}">
                 <div class="card-header-small align-items-center justify-content-start flex-column other-address-title">
                     <h4 class="card-header-custom email-title coupon-title text-start w-100 position-relative">
                         <span class="coupon-name mb-1">
                             <isprint value="${reward.name}" />
                         </span>
-                        <span class="brand-icon position-absolute">
-                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
-                        </span>
+                        <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
+                            <isset name="couponBrandID" value="${brandID.toLowerCase() + '-coupon'}" scope="page" />
+                            <span class="brand-icon position-absolute">
+                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${couponBrandID}" />
+                            </span>
+                        </isloop>
                     </h4>
                 </div>
             </isif>
@@ -29,11 +31,13 @@
                             <isprint value="${Resource.msgf("label.coupons.code", "account" , null, reward.couponCode)}" />
                         </li>
                     </isif>
-                    <li class="coupon-info-item">
-                        <isprint value="${reward.type}" />
-                        <isif condition="${reward.usesLeft === 1 || reward.multiCoupon}">
-                            (<isprint value="${reward.couponType}" />)
-                        </isif>
+                    <li class="coupon-info-item d-flex">
+                        <span class="coupon-label"><isprint value="${Resource.msg('label.point.channel', 'account', null)}" /></span>
+                        <span class="coupon-type"> <isprint value="${reward.type}" /> </span>
+                    </li>
+                    <li class="coupon-info-item d-flex">
+                        <span class="coupon-label"><isprint value="${Resource.msg("label.coupon.usage.limit", "account", null)}" /></span>
+                        <span class="coupon-type"> <isprint value="${reward.couponType}" /> </span>
                     </li>
                     <li class="coupon-info-item expiry-date">
                         <isprint value="${Resource.msgf("label.coupons.validity", "account" , null, reward.expiryDate)}" />
@@ -63,12 +67,8 @@
         </div>
         <hr class="line-header-divider mt-0 mb-2" />
         <div class="coupon-info-card-footer loyaltyCouponsSection">
-            <div class="coupon-details-header">
-                <isprint value="${Resource.msg('label.coupon.details','account',null)}" encoding="on" />
-            </div>
             <p class="coupon-content">
                 <isprint value="${reward.content}" encoding="off" />
-                <isprint value="${reward.notes}" encoding="off" />
             </p>
             <div class="mt-2 mb-2 copytextcoupon">
                 <label class="form-label fw-bold labelboldloya">${Resource.msg('label.button.this.coupon.apply.cart', 'cart', null)}</label>
@@ -81,27 +81,52 @@
                 <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />
                 <p class="mb-0 ml-1 notifutext">必ずお読みください。</p>
             </div>
-            <div class="pdp-attributes-section">
-                <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
-                    <div class="card-header p-0" role="tab" id="heading-material">
-                        <h5 class="mb-0">
-                            <a data-bs-toggle="collapse" href="#collapse-materialone" aria-expanded="true" aria-controls="collapse-materialone" class="text-left tablinks mobile-collapsible">
-                            オンラインストアでのご使用について
-                            </a>
-                        </h5>
-                    </div>
-                    <div id="collapse-materialone" class="collapse-content collapse show" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
-                        <p class="mb-0 pt-1">
-                            . オンラインストアでのご使用についての説明文が入ります。<br>
-                            . クーポンコードをチェックアウトの際にご入力ください。<br>
-                            . その他のクーポンやプロモーションとは併用できない場合があります。<br>
-                            . ご利用条件を必ずご確認ください。<br>
-                            . スタッフにお声がけいただく場合があります。ご了承ください。<br>
-                            . 画面スクリーンショットのご使用はできません。
-                        </p>
+            <isif condition="${reward.online || reward.hybrid}">
+                <div class="pdp-attributes-section">
+                    <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                        <div class="card-header p-0" role="tab" id="heading-material">
+                            <h5 class="mb-0">
+                                <a data-bs-toggle="collapse" href="#collapse-materialone" aria-expanded="true" aria-controls="collapse-materialone" class="text-left tablinks mobile-collapsible">
+                                    ${Resource.msg('label.accordion.header.online', 'account', null)}
+                                </a>
+                            </h5>
+                        </div>
+                        <div id="collapse-materialone" class="collapse-content collapse show" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                            <p class="mb-0 pt-1">
+                                . オンラインストアでのご使用についての説明文が入ります。<br>
+                                . クーポンコードをチェックアウトの際にご入力ください。<br>
+                                . その他のクーポンやプロモーションとは併用できない場合があります。<br>
+                                . ご利用条件を必ずご確認ください。<br>
+                                . スタッフにお声がけいただく場合があります。ご了承ください。<br>
+                                . 画面スクリーンショットのご使用はできません。
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </isif>
+            <isif condition="${reward.inStore || reward.hybrid}">
+                <div class="pdp-attributes-section">
+                    <div id="pane-materialtwo" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                        <div class="card-header p-0" role="tab" id="heading-material">
+                            <h5 class="mb-0">
+                                <a data-bs-toggle="collapse" href="#collapse-materialtwo" aria-expanded="false" aria-controls="collapse-materialtwo" class="text-left tablinks mobile-collapsible">
+                                    ${Resource.msg('label.accordion.header.stores', 'account', null)}
+                                </a>
+                            </h5>
+                        </div>
+                        <div id="collapse-materialtwo" class="collapse-content collapse" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                            <p class="mb-0 pt-1" style="font-size:13px; line-height:1.6;">
+                                . オンラインストアでのご使用についての説明文が入ります。<br>
+                                . クーポンコードをチェックアウトの際にご入力ください。<br>
+                                . その他のクーポンやプロモーションとは併用できない場合があります。<br>
+                                . ご利用条件を必ずご確認ください。<br>
+                                . スタッフにお声がけいただく場合があります。ご了承ください。<br>
+                                . 画面スクリーンショットのご使用はできません。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </isif>
             <isif condition="${pdict.isCartPage}">
                 <div class="col-12 apply-reward mb-1 mt-2">
                     <a href="${URLUtils.url("Cart-AddCoupon")}"
