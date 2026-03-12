@@ -9,6 +9,7 @@ var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 var giftCardHelper = require('*/cartridge/scripts/giftCard/giftCardService');
 var giftcard = require('*/cartridge/models/giftcard');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
+var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 
 /**
  * GiftCard-BalanceCheck : Applies a gift card to the current basket using vault entries and payment processor hook
@@ -66,13 +67,17 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     }
     var giftcardTotals = giftcard(currentBasket);
 
-    res.json ({
-        success: !result.error,
-        giftDetails: COHelpers.prepareGiftCardList(currentBasket),
-        isFullAmountGC: giftcardTotals.isFullAmountGC,
+    var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
+    var renderedTemplate = renderTemplateHelper.getRenderedHtml({
+        giftDetails: giftDetails,
+        isFullAmountGC: giftcardTotals.paidWithGiftAmount,
         gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
         dueAmount: giftcardTotals.orderBalanceFormatted,
-        message: result.errorMessage,
+    }, 'checkout/billing/paymentOptions/giftCards');
+    
+    res.json({
+        success: !result.error,
+        renderedTemplate: renderedTemplate,
         result: result
     });
 
@@ -129,12 +134,16 @@ server.get('RemoveGiftCard', function (req, res, next) {
     var giftcardTotals = giftcard(currentBasket);
     var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
     var isFullAmountGC = currentBasket.totalGrossPrice.equals(COHelpers.calculateGiftCardAmount(currentBasket));
-    res.json({
-        success: success,
+
+    var renderedTemplate = renderTemplateHelper.getRenderedHtml({
         giftDetails: giftDetails,
         isFullAmountGC: isFullAmountGC,
         gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
-        dueAmount: giftcardTotals.orderBalanceFormatted
+        dueAmount: giftcardTotals.orderBalanceFormatted,
+    }, 'checkout/billing/paymentOptions/giftCards');
+    
+    res.json({
+        renderedTemplate: renderedTemplate,
     });
     return next();
 });
