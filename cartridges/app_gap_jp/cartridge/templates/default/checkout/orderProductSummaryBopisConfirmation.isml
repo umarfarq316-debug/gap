@@ -49,7 +49,15 @@
                 <div class="notification-bar d-flex align-items-center">
                     <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
                     <span class="notification-text">
-                        <isprint value="${Resource.msgf('confirmation.pickup.notify.msg', 'confirmation', null, URLUtils.url('CustomerService-HelpPage'))}" encoding="off"/>
+                        <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
+                            'confirmation',null,
+                            URLUtils.url(
+                                    'CustomerService-HelpPage',
+                                    'cid', 'order-and-delivery-topic-3',
+                                    'fid', 'customerServiceContentGap',
+                                    'csid', 'contact-us-section-gap'
+                                ) + '#bopis'
+                            )}" encoding="off"/>
                     </span>
                 </div>
             </div>

@@ -78,7 +78,6 @@
                 </div>
             </isif>
             <isif condition="${!pdict.isComingFromOrderTrack}">
-                <isinclude template="checkout/shipping/shippingSummary" />
                 <isinclude template="checkout/billing/orderBillingSummary" />
             </isif>
             <hr class="total-divider">

@@ -49,18 +49,18 @@
                                         <div class="card-header" role="tab" id="heading-material">
                                             <h5 class="mb-0">
                                                 <a data-bs-toggle="collapse" href="#bopis-collapse" aria-expanded="false" aria-controls="bopis-collapse" class="text-left bopisTabCart tablinks mobile-collapsible">
-                                                    <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" style="    margin-right: 16px; margin-top: -3px;"/>
+                                                    <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" class="pe-1" style="margin-top: -3px;"/>
                                                     ${Resource.msg("bopis.cart.header", "cart", null)}
                                                 </a>
                                             </h5>
                                         </div>
-                                        <div id="bopis-collapse" class="collapse collapse-content" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
+                                        <div id="bopis-collapse" class="collapse collapse-content pt-0" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
                                             <div id="bopis-brand-select-container">
                                                 ${Resource.msg("bopis.label.select.brand", "cart", null)}
                                                 <div id="bopis-brand-select" class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
                                                     <select id="regionSelectBopis"
                                                         name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
-                                                        class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1">
+                                                        class="region-selector form-select custom-select region-selector svg-bg-icon-arrow-down px-2 py-1 rounded-0">
                                                         <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
                                                         <option value="GAP">${Resource.msg("bopis.select.label.gap.store", "cart", null)}</option>
                                                         <option value="BR">${Resource.msg("bopis.select.label.br.store", "cart", null)}</option>
