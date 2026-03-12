@@ -116,11 +116,13 @@
                             <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
                         </div>
                         <div class="store-address-details">
-                            <p>${pdict.storeDetails.postalCode}</p>
-                            <p>${pdict.storeDetails.stateCode}</p>
-                            <p>${pdict.storeDetails.city}</p>
-                            <p>${pdict.storeDetails.address1}</p>
-                            <p>${pdict.storeDetails.address2}</p>
+                            <p><isprint value="${"〒" + pdict.storeDetails.postalCode}" encoding="on" /></p>
+                            <p>
+                                <isprint value="${pdict.storeDetails.stateCode}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.city}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.address1}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.address2}" encoding="on" />
+                            </p>
                         </div>
                     </div>
                     <div class="store-business-hours  ">

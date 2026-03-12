@@ -16,7 +16,7 @@
             <div class="store-address-label">
                 <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" /> </div>
             <div class="store-address-details">
-                <isprint value="${storeDetails.postalCode}" encoding="on" />
+                <isprint value="${"〒" + storeDetails.postalCode}" encoding="on" /><br />
                 <isprint value="${storeDetails.stateCode}" encoding="on" />
                 <isprint value="${storeDetails.city}" encoding="on" />
                 <isprint value="${storeDetails.address1}" encoding="on" />
@@ -45,11 +45,11 @@
                 <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
                     'confirmation',null,
                     URLUtils.url(
-                            'CustomerService-HelpPage',
-                            'cid', 'order-and-delivery-topic-3',
-                            'fid', 'customerServiceContentGap',
-                            'csid', 'contact-us-section-gap'
-                        ) + '#bopis'
+                        'CustomerService-HelpPage',
+                        'cid', 'orderdelivery-bopis',
+                        'fid', 'customerServiceContentGap',
+                        'csid', 'contact-us-section-gap'
+                        )
                     )}" encoding="off"/>
             </span>
         </div>
