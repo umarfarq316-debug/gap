@@ -59,9 +59,9 @@ module.exports = function () {
                 url: url,
                 type: "POST",
                 data: $formData,
-                dataType: "json",
+                dataType: "html", 
                 success: function (response) {
-                  //
+                  //Replace gift card section with returned HTML
                 },
                 complete: function () {
                      $.spinner().stop();
