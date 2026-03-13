@@ -120,10 +120,12 @@
                                             <div class="row text-subtitle-14 text-black-100">
                                                 <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
                                                 <div class="col-9">
-                                                    <div id="store-address-1" class="store-address-line-1"><isprint value="${pdict.summary.storeInfo.address1}" encoding="off" /></div>
+                                                    <div class="store-address-line-1"><isprint value="${"〒" + pdict.summary.storeInfo.postalCode}" encoding="off" /></div>
                                                     <div class="store-address-line-2">
-                                                        <span id="store-address-2"><isprint value="${pdict.summary.storeInfo.address2}" encoding="off" /></span>
+                                                        <span id="store-statecode"><isprint value="${pdict.summary.storeInfo.stateCode}" encoding="off" /></span>
                                                         <span id="store-city"><isprint value="${pdict.summary.storeInfo.city}" encoding="off" /></span>
+                                                        <span id="store-address-1"><isprint value="${pdict.summary.storeInfo.address1}" encoding="off" /></span>
+                                                        <span id="store-address-2"><isprint value="${pdict.summary.storeInfo.address2}" encoding="off" /></span>
                                                     </div>
                                                 </div>
                                             </div>

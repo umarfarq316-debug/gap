@@ -134,9 +134,8 @@ function generateStoreHtml(store, bopisEnabled) {
                         <div class="accordion-body px-0">
                             <div class="store-address">
                             <p>住所: </p>
-                            <p>〒${store.postalCode}</p>
-                            <p>${store.stateCode} ${store.city} </p>
-                            <p>${store.address1} ${store.address2 ? ` ${store.address2} ` : ''}</p>
+                            <p class="mb-0">〒${store.postalCode}</p>
+                            <p>${store.stateCode} ${store.city}  ${store.address1} ${store.address2 ? ` ${store.address2} ` : ''}</p>
                             </div>
                             <div class="store-phone-number">
                                 <p>電話番号: </p>

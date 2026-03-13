@@ -29,8 +29,13 @@
                 <div class="store-address-wrap">
                     <div class="store-address-label">${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
                     <div class="store-address-details">
-                        <p>${pdict.store.postalCode}</p>
-                        <p>${pdict.store.address1}</p>
+                        <p><isprint value="${"〒" + pdict.store.postalCode}" encoding="on" /></p>
+                        <p>
+                            <isprint value="${pdict.store.stateCode}" encoding="on" />
+                            <isprint value="${pdict.store.city}" encoding="on" />
+                            <isprint value="${pdict.store.address1}" encoding="on" />
+                            <isprint value="${pdict.store.address2}" encoding="on" />
+                        </p>
                     </div>
                 </div>
                 <div id="store-open-hours-details" class="store-open-hours-details">
@@ -52,11 +57,11 @@
                         <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
                             'confirmation',null,
                             URLUtils.url(
-                                    'CustomerService-HelpPage',
-                                    'cid', 'order-and-delivery-topic-3',
-                                    'fid', 'customerServiceContentGap',
-                                    'csid', 'contact-us-section-gap'
-                                ) + '#bopis'
+                                'CustomerService-HelpPage',
+                                'cid', 'orderdelivery-bopis',
+                                'fid', 'customerServiceContentGap',
+                                'csid', 'contact-us-section-gap'
+                                )
                             )}" encoding="off"/>
                     </span>
                 </div>

@@ -162,9 +162,11 @@ function checkBasketInventory(storeId, brand, QUflag, updatedUUID) {
         storeInfo = {
             id: store.ID || null,
             name: store.name || "",
+            postalCode: store.postalCode || "",
             address1: store.address1 || "",
             address2: store.address2 || "",
             city: store.city || "",
+            stateCode: store.stateCode || "",
             storeHours: store.storeHours || "",
             storeBrand: store.custom && store.custom.brand ? store.custom.brand : ""
         };

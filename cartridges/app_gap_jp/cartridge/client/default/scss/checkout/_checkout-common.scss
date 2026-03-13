@@ -837,7 +837,8 @@ header {
             line-height: 20px;
         }
         .store-address-details {
-            p{
+            width: calc(100% - 80px);
+            p {
                 margin-bottom: 0;
             }
         }
