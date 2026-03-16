@@ -15,7 +15,7 @@
         <label class="option ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}">
             <input type="radio" name="cart-delivery-type-${pUUID}" value="ship" ${summaryItem.suggestedFulfillment !== 'pickup' ? 'checked' : ''} ${lineItem.lowStockWarning.itemStockLevel < lineItem.quantity ? 'disabled' :''}/>
             <span class="custom-radio"></span>
-            <span>${Resource.msg("bopis.cart.instore", "cart", null)}</span>
+            <span class="pli-radio-delivery">${Resource.msg("bopis.cart.instore", "cart", null)}</span>
         </label>
         <label class="option ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'}">
             <input type="radio" value="pickup" name="cart-delivery-type-${pUUID}" ${summaryItem.suggestedFulfillment === 'pickup' ? 'checked' : ''} ${(summaryItem.requestedQty <= bopisAvailableQty) && (totalRequestedQty <= bopisMaxQty) ? '' :'disabled'} />

@@ -506,7 +506,7 @@ function selectedStoreButtonLabelAsSelected(storeId) {
             var $inventoryButton = $store.find('.js-bopis-check-inventory');
             var $selectButton = $store.find('.js-bopis-select-store');
             $inventoryButton.addClass('d-none');
-            $selectButton.removeClass('d-none').text('選択中');
+            $selectButton.removeClass('d-none').addClass('currently-selected').text('選択中');
             $invMessageContainer.html($inventoryHtml);
             $invMessageContainer.find('.text-black-100').text($inventoryInfo);
         }
@@ -520,6 +520,7 @@ function showMultiBrandStoreSelectOption() {
 
     if(gapProductCount < 1 || brProductCount < 1) {
         $('#bopis-brand-select-container').addClass('d-none');
+        $('#use-my-currnet-lolcation').removeClass('d-none');
     }
 }
 
@@ -1895,6 +1896,7 @@ module.exports = function () {
                             };
                             url = appendToUrl(url, urlParams);
                             getBopisStoreList(url);
+                            $('#use-my-currnet-lolcation').removeClass('d-none');
                         }
                     });
                 navigator.geolocation.getCurrentPosition(function (position) {
@@ -1905,6 +1907,7 @@ module.exports = function () {
                     };
                     url = appendToUrl(url, urlParams);
                     getBopisStoreList(url);
+                    $('#use-my-currnet-lolcation').removeClass('d-none');
                 });
             }
         });

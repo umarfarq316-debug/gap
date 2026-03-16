@@ -106,6 +106,7 @@
         padding: rem-calc(16);
         border-radius: rem-calc(4);
         margin-bottom: rem-calc(16);
+        border-color: $gallery-silver;
 
         @include media-breakpoint-down(lg) {
             padding: rem-calc(8);
@@ -141,6 +142,11 @@
 
             @include media-breakpoint-down(lg) {
                 padding-right: rem-calc(35);
+            }
+
+            @include media-breakpoint-down(sm) {
+                width: calc(100% - 45px);
+                padding-right: 0;
             }
         }
 
@@ -1310,7 +1316,7 @@
     .quantity-btns {
         display: flex;
         align-items: center;
-        border: 1px solid #e6e9ef;
+        border: 1px solid $gallery-silver;
         height: 42px;
         padding: rem-calc(8);
     }
@@ -1612,6 +1618,11 @@
 .store-open-hours-details {
     .right-header {
         padding-right: 32px;
+        padding-left: 28px;
+
+        @include media-breakpoint-down(sm) {
+            padding-left: 20px;
+        }
     }
 }
 
@@ -2018,6 +2029,13 @@
                 background-color: $prussian-blue;
                 min-width: rem-calc(78);
                 color: white !important;
+
+                &.currently-selected {
+                    background-color: $white;
+                    color: $nero !important;
+                    border: 0;
+                    pointer-events: none;
+                }
             }
         }
 
@@ -2067,6 +2085,7 @@
         font-size: 13px;
         line-height: 14px;
         font-weight: 700;
+        min-width: 7.8rem;
 
         &:disabled {
             opacity: 0.4 !important;
@@ -2203,6 +2222,10 @@
         display: none;
     }
     .bopisSelectorDesktop {
+        .line-header-divider {
+            color: $gallery-silver;
+            opacity: 1;
+        }
         @include media-breakpoint-up(sm) {
             padding-right: 2rem;
         }
@@ -2332,6 +2355,11 @@
             gap: 8px;
             cursor: pointer;
             position: relative;
+
+            .pli-radio-pickup-store-name,
+            .pli-radio-delivery {
+                width: calc(100% - 24px);
+            }
         }
 
         /* Hide native radio */
@@ -2343,9 +2371,9 @@
             text-decoration: none;
         }
         .custom-radio {
-            width: 20px;
+            width: rem-calc(20);
             height: 20px;
-            border: 2px solid #C5C5C5;
+            border: 1px solid $black;
             border-radius: 50%;
             display: inline-block;
             background-color: #fff;
@@ -2379,7 +2407,7 @@
           
           /* Disabled radio button */
         .option.disabled .custom-radio {
-            border: 2px solid #CFCFCF;
+            border: 1px solid $gray80;
             border-radius: 50%;
             background-color: #F8F8F8;
             background-image: url("../../images/bopis-dis.png");
