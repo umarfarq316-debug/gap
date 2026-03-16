@@ -72,7 +72,7 @@
                 <isprint value="${reward.content}" encoding="off" />
             </p>
             <div class="mt-2 mb-2 copytextcoupon">
-                <label class="form-label fw-bold labelboldloya">${Resource.msg('label.button.this.coupon.apply.cart', 'cart', null)}</label>
+                <label class="form-label labelboldloya">${Resource.msg('label.button.this.coupon.apply.cart', 'cart', null)}</label>
                 <div class="input-group">
                     <input type="text" id="couponCode" class="form-control" value="${Resource.msgf("label.coupons.code", "account" , null, reward.couponCode)}" readonly>
                     <button class="btn btn-outline-secondary btnclickloyal">${Resource.msg('label.button.this.coupon.apply.cart.btn', 'cart', null)}</button>
