@@ -117,6 +117,9 @@
                                     ${Resource.msg("heading.store.info.label","checkout",null)}
                                 </div>
                                 <div class="store-info-wrap-summary ">
+                                    <div class="store-picup-person-name">
+                                        ${}
+                                    </div>
                                     <div class="store-name-summary">
                                         ${pdict.storeDetails.name}
                                     </div>
