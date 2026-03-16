@@ -235,12 +235,6 @@
         padding: 0 rem-calc(16);
     }
 
-    .coupon-detail {
-        @include media-breakpoint-down(lg) {
-            padding: 0 rem-calc(16);
-        }
-    }
-
     .modal-dialog {
         @include media-breakpoint-up(lg) {
             display: flex;
@@ -251,8 +245,8 @@
 
     .modal-header {
         background-color: $white;
-        padding: rem-calc(16) 0;
-        margin: 0 rem-calc(16);
+        padding-block: rem-calc(8);
+        padding-inline: rem-calc(16);
     }
 
     .modal-title {
@@ -286,6 +280,7 @@
         padding: rem-calc(16) 0 0;
         overflow-x: hidden;
         overflow-y: auto;
+        scrollbar-width: none;
 
         &::-webkit-scrollbar {
             width: rem-calc(4);
@@ -501,7 +496,6 @@
 
     .modal-header {
         background-color: $white;
-        padding: rem-calc(16);
     }
 
     .modal-title {
@@ -515,7 +509,6 @@
         width: rem-calc(352);
         max-height: rem-calc(696);
         overflow-x: hidden;
-        overflow-y: scroll;
 
         @include media-breakpoint-down(lg) {
             width: 90vw;
@@ -523,6 +516,7 @@
         }
 
         &::-webkit-scrollbar {
+            display: none;
             width: rem-calc(4);
             background-color: $white;
         }
@@ -774,9 +768,6 @@
 
 
 .loyaltyCouponsSection {
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: 16px !important;
 
     .copontext {
         font-size: 16px;
@@ -978,13 +969,22 @@
         line-height: 22px;
     }
     .coupon-name {
-        margin-right: 36px;
+        max-width: rem-calc(235);
+    }
+    .brand-icon {
+        column-gap: 4px;
+    }
+    .coupon-label {
+        width: rem-calc(100);
     }
     .loyaltyCouponsSection {
         border: none;
+        .notice-text {
+            background: $color-warning;
+        }
     }
     #couponCode {
-        background: $nepal;
+        background: $bg_Sub;
     }
     .copytextcoupon {
         .input-group {
