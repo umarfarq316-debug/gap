@@ -49,8 +49,7 @@
                                         <div class="card-header" role="tab" id="heading-material">
                                             <h5 class="mb-0">
                                                 <a data-bs-toggle="collapse" href="#bopis-collapse" aria-expanded="false" aria-controls="bopis-collapse" class="text-left bopisTabCart tablinks mobile-collapsible">
-                                                    <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" class="pe-1" style="margin-top: -3px;"/>
-                                                    ${Resource.msg("bopis.cart.header", "cart", null)}
+                                                    <img src="${URLUtils.staticURL('/images/Store-Outline-Gap.svg')}" alt="" class="pe-1" style="margin-top: -3px;"/>${Resource.msg("bopis.cart.header", "cart", null)}
                                                 </a>
                                             </h5>
                                         </div>
@@ -71,7 +70,7 @@
                                                 </div>
                                             </div>
                                             <div id="bopis-geolocation" class="bopis-geolocation mb-1">
-                                                <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation" href="">${Resource.msg("bopis.label.use.current.location", "cart", null)}</a>
+                                                <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation d-none" href="">${Resource.msg("bopis.label.use.current.location", "cart", null)}</a>
                                             </div>
                                             <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container" data-check-inventory="${URLUtils.url('Stores-CheckBopisInventory')}" data-select-store="${URLUtils.url('Stores-SelectBopisStore')}"></div>
                                         </div>
@@ -120,7 +119,7 @@
                                             <div class="row text-subtitle-14 text-black-100">
                                                 <div class="col-3 font-weight-500">${Resource.msg("bopis.selected.store.address", "cart", null)}</div>
                                                 <div class="col-9">
-                                                    <div class="store-address-line-1"><isprint value="${"〒" + pdict.summary.storeInfo.postalCode}" encoding="off" /></div>
+                                                    <div class="store-address-line-1"><isprint value="${'〒' + pdict.summary.storeInfo.postalCode.replace('-', '&#8209;')}" encoding="off" /></div>
                                                     <div class="store-address-line-2">
                                                         <span id="store-statecode"><isprint value="${pdict.summary.storeInfo.stateCode}" encoding="off" /></span>
                                                         <span id="store-city"><isprint value="${pdict.summary.storeInfo.city}" encoding="off" /></span>
@@ -136,8 +135,8 @@
                                                         <div class="col-9 today-store-opening-hour right-header font-weight-400" id="current-day-opening-time"></div>
                                                     </div>
                                                 </a>
-                                                <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
-                                                    <isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/>
+                                                <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse row collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                                                    <div class="offset-3 col-9"><isprint value="${pdict.summary.storeInfo.storeHours}" encoding="off"/></div>
                                                 </div>
                                             </div>
                                             <div id="today-hours"></div>

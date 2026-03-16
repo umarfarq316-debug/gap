@@ -29,7 +29,7 @@
                 <div class="store-address-wrap">
                     <div class="store-address-label">${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
                     <div class="store-address-details">
-                        <p><isprint value="${"〒" + pdict.store.postalCode}" encoding="on" /></p>
+                        <p><isprint value="${'〒' + pdict.store.postalCode.replace('-', '&#8209;')}" encoding="off" /></p>
                         <p>
                             <isprint value="${pdict.store.stateCode}" encoding="on" />
                             <isprint value="${pdict.store.city}" encoding="on" />

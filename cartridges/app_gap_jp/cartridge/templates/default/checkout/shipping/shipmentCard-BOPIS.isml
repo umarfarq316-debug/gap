@@ -116,7 +116,7 @@
                             <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
                         </div>
                         <div class="store-address-details">
-                            <p><isprint value="${"〒" + pdict.storeDetails.postalCode}" encoding="on" /></p>
+                            <p><isprint value="${'〒' + pdict.storeDetails.postalCode.replace('-', '&#8209;')}" encoding="off" /></p>
                             <p>
                                 <isprint value="${pdict.storeDetails.stateCode}" encoding="on" />
                                 <isprint value="${pdict.storeDetails.city}" encoding="on" />
