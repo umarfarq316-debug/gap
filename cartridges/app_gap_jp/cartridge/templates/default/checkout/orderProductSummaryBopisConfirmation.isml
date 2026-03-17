@@ -44,10 +44,10 @@
                             <div class="today-store-hour-label">
                                 <div id="selected-store-name">${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</div>
                             </div>
-                            <div class="right-header" id="current-day-opening-time"></div>
+                            <div class="right-header p-0" id="current-day-opening-time"></div>
                         </div>
                     </a>
-                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
                         <isprint value="${pdict.store.storeHours}" encoding="off"/>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                         <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
                             'confirmation',null,
                             URLUtils.url(
-                                'CustomerService-HelpPage',
+                                'CustomerService-ShowContent',
                                 'cid', 'orderdelivery-bopis',
                                 'fid', 'customerServiceContentGap',
                                 'csid', 'contact-us-section-gap'

@@ -5,7 +5,7 @@
     </div>
     <isset name="storeDetails" value="${pdict.storeDetails}" scope="page" />
     <div class="store-info-wrap">
-        <div class="store-pickup-person mb-1">
+        <div class="store-pickup-person mb-2">
             <div class="store-pickup-person-label"><isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> </div>
             <div class="store-pickup-person-name"><isprint value="${pdict.order.pickupFirstName + ' ' + pdict.order.pickupLastName}" encoding="on" /> </div>
         </div>
@@ -37,15 +37,15 @@
             </div>
         </div>
         <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
-                    <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
-                </div>
+            <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
+        </div>
         <div class="notification-bar d-flex align-items-center">
             <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
             <span class="notification-text">
                 <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
                     'confirmation',null,
                     URLUtils.url(
-                        'CustomerService-HelpPage',
+                        'CustomerService-ShowContent',
                         'cid', 'orderdelivery-bopis',
                         'fid', 'customerServiceContentGap',
                         'csid', 'contact-us-section-gap'
