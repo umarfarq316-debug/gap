@@ -1,4 +1,5 @@
 "use strict";
+const action = $('.page').attr('data-action');
 
 /**
  * @module checkout/customer.js
@@ -177,6 +178,10 @@ module.exports = {
         });
 
         $(document).on("click", ".coupon-detail-link", function (e) {
+            if (['Account-Rewards', 'rewards'].includes(action)) {
+                return;
+            }
+
             e.preventDefault();
             var _this = $(this);
             modal.open({

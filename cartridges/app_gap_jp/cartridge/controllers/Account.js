@@ -1100,10 +1100,11 @@ server.get(
         if (model.isCartPage) {
             var content = new Template("account/components/couponDetailCart").render(model).text;
             res.json({
+                success: true,
                 markup: content
             });
-        } else {
-            res.render("account/components/couponDetail");
+
+            return next();
         }
 
         if (model.coupon && (model.coupon.inStore || model.coupon.hybrid)) {
