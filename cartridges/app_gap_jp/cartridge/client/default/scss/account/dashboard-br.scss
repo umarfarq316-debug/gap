@@ -179,6 +179,10 @@
         .breadcrumb-item a {
             color: $onyx;
         }
+
+        .breadcrumb-item {
+            font-family: $font-lynstone;
+        }
     }
 
     .back-to-account a {
