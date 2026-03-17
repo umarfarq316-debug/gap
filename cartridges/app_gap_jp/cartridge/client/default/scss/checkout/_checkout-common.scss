@@ -768,7 +768,8 @@ header {
             line-height: 24px; 
             margin-bottom: 8px;
         }
-        .store-name-summary {
+        .store-name-summary,
+        .store-picup-person-name {
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -863,6 +864,10 @@ header {
                 cursor: pointer;
                 height: 16px;
             }
+        }
+
+        .bopis-slected-store-opening-hour-collapse {
+            padding-left: rem-calc(84);
         }
     }
 }

@@ -103,8 +103,8 @@ server.append("SubmitShipping", function (req, res, next) {
             viewData.address.lastName = addressFields.pickuplName.value || "";
         } else {
             viewData.address = {};
-            viewData.address.firstName = addressFields.pickupflName.value || "";
-            viewData.address.lastName = addressFields.pickuplName.value || "";
+            viewData.address.pickupfName = addressFields.pickupflName.value || "";
+            viewData.address.pickuplName = addressFields.pickuplName.value || "";
         }
         var pickupInfo = invHelper.getPickupStoreInfo(currentBasket);
         viewData.address.address1 = pickupInfo.store.address1 || '';
