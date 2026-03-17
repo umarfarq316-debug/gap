@@ -117,6 +117,10 @@
                                     ${Resource.msg("heading.store.info.label","checkout",null)}
                                 </div>
                                 <div class="store-info-wrap-summary ">
+                                    <div class="store-picup-person-name">
+                                        ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.value}
+                                        ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.value}
+                                    </div>
                                     <div class="store-name-summary">
                                         ${pdict.storeDetails.name}
                                     </div>

@@ -589,6 +589,7 @@ var address = require("../components/address");
                                         "</span>";
                                     $(".product-summary-block").prepend(deliveryTypeHeader);
                                 }
+                                $('.store-picup-person-name').text(data.form.shippingAddress.addressFields.pickupflName.htmlValue +' '+ data.form.shippingAddress.addressFields.pickuplName.htmlValue);
 
                                 // clear any coupon error message
                                 if ($(".coupon-expire-error-message").length) {

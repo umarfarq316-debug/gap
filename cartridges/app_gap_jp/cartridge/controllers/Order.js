@@ -604,6 +604,7 @@ server.append("Confirm", function (req, res, next) {
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
     viewData.fmOrderData = JSON.stringify(COHelpers.getFMOrderData(viewData.order));
+    var pickup = [];
     for (var i = 0; i < viewData.order.shipping.length; i++) {
         var shippingLineItemData = viewData.order.shipping[i];
         for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
@@ -616,6 +617,12 @@ server.append("Confirm", function (req, res, next) {
                 isShipLineItem = true;
                 shippingCount = shippingCount + 1;
             }
+
+            if (isStoreLineItem && shippingLineItemData && shippingLineItemData.shippingAddress) {
+                pickup.push(
+                    shippingLineItemData.shippingAddress.firstName + ' ' + shippingLineItemData.shippingAddress.lastName
+                );
+            }
         }
     }
     viewData.isStoreLineItem = isStoreLineItem;
@@ -624,8 +631,7 @@ server.append("Confirm", function (req, res, next) {
     viewData.pickupCount = pickupCount;
     viewData.shippingCount = shippingCount;
     viewData.store = !empty(store) ? store : null;
-    var shippment = viewData.order.shipping[0];
-    viewData.pickupFullName = shippment ? shippment.shippingAddress.firstName + ' ' + shippment.shippingAddress.lastName  : '';
+    viewData.pickupFullName = !empty(pickup) ? pickup.join(', ') : "";
 
     res.setViewData(viewData);
 
