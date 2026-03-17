@@ -267,6 +267,15 @@ module.exports = function () {
             $(".orderErrorModal").removeClass("d-none");
             localStorage.removeItem("showErrorPopup");
         }
+
+        $(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sourceApp = urlParams.get('sourceApp');
+
+            if (sourceApp === 'nativeAppLogin') {
+                sessionStorage.setItem("sourceApp", sourceApp);
+            }
+        });
     });
 
     $("body").on("click", ".searchbarpdp", function () {

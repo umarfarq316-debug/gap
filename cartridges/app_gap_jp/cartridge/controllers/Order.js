@@ -429,6 +429,78 @@ server.get(
     }
 );
 
+server.get(
+    "PayPayConfirm",
+    consentTracking.consent,
+    server.middleware.https,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var OrderMgr = require("dw/order/OrderMgr");
+        var Locale = require("dw/util/Locale");
+        var OrderModel = require("*/cartridge/models/order");
+        var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+        var Money = require("dw/value/Money");
+
+        var order;
+
+        order = OrderMgr.getOrder(req.querystring.orderID, req.querystring.orderToken);
+
+        if (!order || order.customer.ID !== req.currentCustomer.raw.ID
+        ) {
+            res.render("/error", {
+                message: Resource.msg("error.confirmation.error", "confirmation", null)
+            });
+
+            return next();
+        }
+        var lastOrderID = Object.prototype.hasOwnProperty.call(req.session.raw.custom, 'orderID') ? req.session.raw.custom.orderID : null;
+        if (lastOrderID === req.querystring.ID) {
+            res.redirect(URLUtils.url("Home-Show"));
+            return next();
+        }
+
+        var config = {
+            numberOfLineItems: '*'
+        };
+
+        var currentLocale = Locale.getLocale(req.locale.id);
+
+        var orderModel = new OrderModel(
+            order,
+            { config: config, countryCode: currentLocale.country, containerView: "order" }
+        );
+        var passwordForm;
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
+
+        var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
+
+        if (!req.currentCustomer.profile) {
+            passwordForm = server.forms.getForm("newPasswords");
+            passwordForm.clear();
+            res.render("checkout/confirmation/confirmation", {
+                order: orderModel,
+                returningCustomer: false,
+                passwordForm: passwordForm,
+                reportingURLs: reportingURLs,
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost
+            });
+        } else {
+            res.render("checkout/confirmation/confirmation", {
+                order: orderModel,
+                returningCustomer: true,
+                reportingURLs: reportingURLs,
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost
+            });
+        }
+        
+        req.session.raw.custom.orderID = req.querystring.ID; // eslint-disable-line no-param-reassign
+        return next();
+    }
+);
 /**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm

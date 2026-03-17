@@ -60,7 +60,7 @@ server.replace(
 
         var currentBasket = BasketMgr.getCurrentBasket();
         cartHelper.setShippingMethod();
-        if (!currentBasket) {
+        if (!currentBasket || empty(currentBasket.allProductLineItems)) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
         }
@@ -195,6 +195,16 @@ server.replace(
             }
         }
 
+        var paymentError = session.custom.paymentTechnicalError;
+        var paypayTechnicalError = false;
+
+        if (paymentError === "PAYPAY") {
+            paypayTechnicalError= true
+
+            // Clear it so it doesn't persist
+            session.custom.paymentTechnicalError = null;
+        }
+
         var rewards = [];
         var CouponListModel = {};
         var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
@@ -247,6 +257,7 @@ server.replace(
             ACIFraudScript: ACIFraudScript,
             serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
             stage : pageId,
+            paypayTechnicalError:paypayTechnicalError,
             errMsg : errMsg
         });
 

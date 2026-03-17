@@ -178,6 +178,13 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="payPayOrderNumber">
+                <display-name xml:lang="x-default">PayPay Order Number</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="appliedCouponIDs">
                 <display-name xml:lang="x-default">Applied Coupons ID</display-name>
                 <type>text</type>
@@ -196,6 +203,10 @@
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
                 <attribute attribute-id="externalCustomerID"/>
+            </attribute-group>
+            <attribute-group group-id="PayPay">
+                <display-name xml:lang="x-default">PayPay</display-name>
+                <attribute attribute-id="payPayOrderNumber"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -7359,6 +7370,11 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="paypayEnable">
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="virtusize_enable">
                 <display-name xml:lang="x-default">virtusize_enable</display-name>
                 <type>boolean</type>
@@ -8063,6 +8079,10 @@
                 <attribute attribute-id="client_secret"/>
                 <attribute attribute-id="client_id"/>
                 <attribute attribute-id="grant_type"/>
+            </attribute-group>
+            <attribute-group group-id="PayPay">
+                <display-name xml:lang="x-default">PayPay</display-name>
+                <attribute attribute-id="paypayEnable"/>
             </attribute-group>
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>

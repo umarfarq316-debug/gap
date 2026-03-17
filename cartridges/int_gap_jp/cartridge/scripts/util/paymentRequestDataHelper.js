@@ -272,7 +272,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, 
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
     address.postal_code = formattedStateCode;     
     
-    if (basket.custom.applePayOrder === "yes") {
+    var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
+    if (isApplePayOrder) {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.state_province_name = prefName;
         address.state_province_code = getStateCode(prefName);  
