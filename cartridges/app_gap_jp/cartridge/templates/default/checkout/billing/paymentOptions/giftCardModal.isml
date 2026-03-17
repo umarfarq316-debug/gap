@@ -12,7 +12,7 @@
                     <div class="form-group mb-2 required">
                         <input type="text" class="form-control" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="16" data-maxlength="16"
                             data-missing-error="Please enter gift card number." data-pattern-mismatch="Only numeric digits are allowed."
-                            data-range-error="Gift card number must be exactly 16 digits." placeholder="" name="" aria-required="true" value=""
+                            data-range-error="${Resource.msg('error.message.maxchar', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
                             aria-describedby="giftCardNumber" required="required" />
                         <label class="form-control-label" for="giftCardNumber">
                             ${Resource.msg('giftcard.number.input.placeholder', 'checkout', null)}
@@ -22,7 +22,7 @@
                     <div class="form-group mb-2 required">
                         <input type="text" class="form-control" id="giftCardPin" pattern="^[0-9]+$" data-minlength="4" data-maxlength="4"
                             data-missing-error="Please enter gift card pin." data-pattern-mismatch="Only numeric digits are allowed."
-                            data-range-error="Gift card number must be exactly 4 digits." placeholder="" name="" aria-required="true" value=""
+                            data-range-error="${Resource.msg('error.message.maxcharpin', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
                             aria-describedby="giftCardPin" required="required" />
                         <label class="form-control-label" for="giftCardPin">
                             ${Resource.msg('giftcard.pin.input.placeholder', 'checkout', null)}

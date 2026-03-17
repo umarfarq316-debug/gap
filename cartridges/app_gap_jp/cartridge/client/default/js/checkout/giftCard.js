@@ -91,4 +91,16 @@ module.exports = function () {
             }
         });
     });
+    // Gift Card Number (16 digits)
+    $(document).on("input", "#giftCardNumber", function () {
+        let value = $(this).val().replace(/\D/g, '');
+        $(this).val(value.slice(0, 16));
+    });
+
+    // Gift Card PIN (4 digits)
+    $(document).on("input", "#giftCardPin", function (event) {
+        event.preventDefault();
+        let value = $(this).val().replace(/\D/g, '');
+        $(this).val(value.slice(0, 4));
+    });
 }
