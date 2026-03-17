@@ -118,7 +118,8 @@
                                 </div>
                                 <div class="store-info-wrap-summary ">
                                     <div class="store-picup-person-name">
-                                        ${pdict.form.shippingAddress.addressFields.pickuplName.htmlValue}
+                                        ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.value}
+                                        ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.value}
                                     </div>
                                     <div class="store-name-summary">
                                         ${pdict.storeDetails.name}
