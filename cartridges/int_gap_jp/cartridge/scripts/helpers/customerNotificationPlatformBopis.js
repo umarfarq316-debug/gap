@@ -30,12 +30,25 @@ var brandCodes = JSONHelper.parse(brandCodeMap);
 var apiSettings = JSONHelper.parse(apiPreference);
 
 function getPickupPerson(order) {
+    var collections = require('*/cartridge/scripts/util/collections');
     var customer = order.customer;
     var profile = customer ? customer.getProfile() : {};
-    var shipment = order.getDefaultShipment();
-    var shippingAddress = shipment ? shipment.shippingAddress : {};
-    var customerFirstName = !empty(profile) ? profile.firstName : shippingAddress.firstName;
-    var customerLastName = !empty(profile) ? profile.lastName : shippingAddress.lastName;
+    var profileFirstName = "";
+    var profileLastName = "";
+    if(!empty(profile)) {
+        profileFirstName = profile.firstName;
+        profileLastName = profile.lastName;
+    }
+    var pickupShipment;
+    collections.forEach(order.shipments, function (shipment) {
+        if (shipment.ID == "pickup") {
+            pickupShipment = shipment;
+        }
+    });
+
+    var shippingAddress = pickupShipment ? pickupShipment.shippingAddress : order.getDefaultShipment(); 
+    var customerFirstName = "firstName" in shippingAddress ? shippingAddress.firstName : profileFirstName;
+    var customerLastName = "lastName" in shippingAddress ? shippingAddress.lastName : profileLastName;
 
     return { 
         firstName: customerFirstName, 
