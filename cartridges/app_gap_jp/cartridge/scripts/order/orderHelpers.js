@@ -324,6 +324,7 @@ function buildItemObject(lineItem, prefTrackingURL) {
     item.total = getFormattedPrice(lineItem.linePriceBreakdown.pricing.currentPrice * item.qty);
     item.rawPriceValue = lineItem.linePriceBreakdown.pricing.paidPrice;
     item.promotions = [];
+    item.brand = lineProduct.skuBrand ? lineProduct.skuBrand.toLowerCase() : "";
 
     var styleId = lineProduct.sku.substring(0, 9);
     item.productURL = generateProductURL(styleId, lineProduct.skuBrand);
