@@ -503,7 +503,7 @@
     .store-address {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
     .change-store-link {
         font-size: 14px;
@@ -537,8 +537,8 @@
     .store-name {
         font-size: 16px;
         font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
+        font-weight: 500;
+        line-height: 24px;
     }
     .store-address-details, .store-timmings-details, .store-pickup-person-name {
         font-size: 14px;
@@ -567,6 +567,10 @@
                 }
             }
         }
+    }
+
+    .bopis-slected-store-opening-hour-collapse {
+        padding-left: rem-calc(84);
     }
 }
 
