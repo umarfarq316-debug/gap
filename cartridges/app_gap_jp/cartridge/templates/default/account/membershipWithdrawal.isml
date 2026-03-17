@@ -17,7 +17,7 @@
         </isif>
 
         <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
-            <div class="withdrawal-section-heading card-header p-2">
+            <div class="withdrawal-section-heading card-header px-lg-0 py-lg-2 p-2">
                 <iscontentasset aid="${pdict.withdrawalHeading}" />
             </div>
             <div class="card card-summary profile-card">
@@ -32,15 +32,15 @@
                         </div>
                     </isif>
                     <isif condition="${pdict.isCRMCustomer}">
-                        <form action="${URLUtils.url('Account-MemberWithdrawal')}" class="crm-withdrawal" method="POST">
-                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1">
+                        <form action="${URLUtils.url('Account-MemberWithdrawal')}" class="crm-withdrawal mt-lg-2" method="POST">
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-lg-2">
                                 <input type="checkbox" class="col-2" name="order-history-withdrawal" autocomplete="off" id="order-history-withdrawal"
                                     <isprint value=${pdict.withdrawalForm.orderhistorywithdrawal.attributes} encoding="off" /> selected=false>
                                 <label class="order-history-withdrawal" for="order-history-withdrawal">
                                     <iscontentasset aid="${pdict.orderHistory}" />
                                 </label>
                             </div>
-                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1">
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-lg-2">
                                 <input type="checkbox" autocomplete="off" class="col-10" name="reactivate" id="reactivate"
                                     <isprint value=${pdict.withdrawalForm.reactivate.attributes} encoding="off" /> selected=false>
                                 <label class="order-history-withdrawal" for="order-history-withdrawal">

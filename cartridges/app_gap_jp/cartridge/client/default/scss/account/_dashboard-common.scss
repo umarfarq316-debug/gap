@@ -378,7 +378,7 @@
         }
 
         .card-body {
-            padding: rem-calc(24 48);
+            padding: rem-calc(32 48);
 
             @include media-breakpoint-down(lg) {
                 padding: rem-calc(16);
