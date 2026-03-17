@@ -1419,6 +1419,7 @@ var exports = {
                     $(".payment-details").hide();
                     $(".order-review-actions .sticky-place-order-btn").hide();
                     sessionStorage.setItem("selectedPaymentMethod", 'payPaySection');
+                    $(".next-step-button-payment").addClass("payPaySection");
                 } else if (selectedMethod === "CREDIT_CARD") {
                     $(".place-order").show();
                     $(".paypay-button").hide();
@@ -1427,11 +1428,12 @@ var exports = {
                     $(".place-order").show();
                     $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
                     sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
+                    $(".next-step-button-payment").removeClass("payPaySection");
                 } else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();
                 }
-            }, 300);
+            }, 500);
             summaryHelpers.updateOrderProductSummaryInformation(data.order, data.options, data.currentStage);
         });
     },
