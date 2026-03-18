@@ -204,13 +204,29 @@ module.exports = {
         //payments
         var payments = fvReqBody.payments = {};
 
+        var totalGrossPrice = order.getTotalGrossPrice().getDecimalValue().round(2);
+        var freeShippingAmount = order.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+        
+        var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+        var isBopis = invHelper.getBopisFlags(order);
+   
+        if (!isBopis.purePickup) {
+            var merchandizeTotalPrice = order.getAdjustedMerchandizeTotalGrossPrice().getDecimalValue().round(2);
+            if (merchandizeTotalPrice >= freeShippingAmount) {
+                var shippingCost = order.getAdjustedShippingTotalNetPrice().getDecimalValue().round(2);
+                totalGrossPrice = totalGrossPrice.subtract(shippingCost);
+            }
+        }
+
+        totalGrossPrice = totalGrossPrice.toString();
+
         var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
         var payment = {};
         if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
             payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
             payment.type = order.paymentInstruments[0].paymentMethod;
-            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.amount = totalGrossPrice;
             payment.extended_elements = {};
             payment.identifier = resultRedirect;
             payments.wallet = payment;
@@ -220,7 +236,7 @@ module.exports = {
             var paymentForm = server.forms.getForm("billing");
     
             if (paymentInstrument && paymentForm) {
-                payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+                payment.amount = totalGrossPrice;
                 payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
                 payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
                 payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
