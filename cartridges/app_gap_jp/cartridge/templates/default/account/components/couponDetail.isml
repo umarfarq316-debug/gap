@@ -1,4 +1,5 @@
 <isdecorate template="common/layout/page">
+    <isset name="brandHelper" value="${require("*/cartridge/scripts/helpers/brand")}" scope="page" />
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
          var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
@@ -7,7 +8,12 @@
     </isscript>
 
     <div class="container account-page points-page">
-         <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+        <!---Breadcrumbs--->
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap"/>
+        <iselse/>
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
+        </isif>
         <div class="col-sm-12 col-md-6 mx-auto points-section-container">
             <isif condition="${pdict.isPointToCoupon}">
                 <div class="d-flex points-header-section justify-content-between align-items-center mb-2">
@@ -16,7 +22,7 @@
                 </div>
             </isif>
 
-             <div class="points-details-section mb-8" >
+            <div class="points-details-section mb-8" >
                 <isif condition="${pdict.isPointToCoupon}">
                     <div class="coupon-detail-wrap">
                         <div class="d-flex custom-my-10 flex-column flex-sm-row pb-3">
@@ -107,12 +113,11 @@
                 <iselse/>
                     <isif condition="${pdict.couponDetails.coupon.hybrid}">
                         <isinclude template="account/loyaltyStoresAndOnline" />
-                    <iselseif condition="${pdict.couponDetails.coupon.inStore}">
+                    <iselseif condition="${pdict.couponDetails.coupon.inStore}" />
                             <isinclude template="account/loyaltyStoresOnly" />
                     <iselse/>
                             <isinclude template="account/loyaltyOnlineOnly" />
                     </isif>
-                    </div>
                 </isif>
             </div>
         </div>

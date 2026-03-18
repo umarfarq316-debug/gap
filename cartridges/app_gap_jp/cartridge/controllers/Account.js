@@ -1117,7 +1117,21 @@ server.get(
             pointToCoupon: pointToCoupon,
             isRedeemable: isRedeemable,
             availablePoints: availablePoints,
-            isPointToCoupon: isPointToCoupon
+            isPointToCoupon: isPointToCoupon,
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.coupon.available", "account", null),
+                    url: URLUtils.url("Account-Rewards").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.coupon.details", "account", null),
+                    url: URLUtils.url("Account-CouponDetail").toString()
+                }
+            ],
         });   
 
         next();
