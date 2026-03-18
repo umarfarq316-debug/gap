@@ -251,7 +251,7 @@ server.replace(
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
         if(bopisFlag.pureShip) {
-            res.render("checkout/checkout-BOPIS", {
+            res.render("checkout/checkout", {
                 order: orderModel,
                 customer: accountModel,
                 isCRMCustomer: isCRMCustomer,
