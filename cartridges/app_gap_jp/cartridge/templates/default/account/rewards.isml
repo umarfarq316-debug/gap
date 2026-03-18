@@ -1,4 +1,6 @@
 <isdecorate template="common/layout/page">
+<isset name="brandHelper" value="${require("*/cartridge/scripts/helpers/brand")}" scope="page" />
+
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
@@ -14,9 +16,11 @@
     </isscript>
     <div class="container rewards account-page">
         <!---Breadcrumbs--->
-        <div class="d-none d-lg-block">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap"/>
+        <iselse/>
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        </div>
+        </isif>
         <div class="saved-coupons-list saved-instruments">
             <div class="col-sm-12 col-lg-7 mx-auto">
                 
