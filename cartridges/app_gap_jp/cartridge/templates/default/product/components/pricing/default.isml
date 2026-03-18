@@ -12,7 +12,7 @@
     <isset name="price" value="${finalOrigPrice ? finalOrigPrice.sales : null}" scope="page" />
     <span class="sales ${finalOrigPrice && finalOrigPrice.list !== null ? 'text-color-red' : ''}">
         <isif condition="${price}">
-            <span class="price-value" content="${price ? price.decimalPrice : ''}">
+            <span class="price-value text-black-100 font-weight-400" content="${price ? price.decimalPrice : ''}">
                 <isinclude template="/product/components/pricing/formatted" />
             </span>
         </isif>

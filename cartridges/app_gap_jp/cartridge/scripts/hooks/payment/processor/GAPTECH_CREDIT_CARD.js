@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj, isReserved) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};

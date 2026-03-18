@@ -8,6 +8,7 @@ var server = require("server");
 
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
+var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
 server.extend(module.superModule);
 /**
@@ -59,14 +60,25 @@ server.replace(
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
 
         var currentBasket = BasketMgr.getCurrentBasket();
-        cartHelper.setShippingMethod();
+        if (currentBasket) {
+            cartHelper.syncShipmentsForBopis(currentBasket);  // keep BOPIS structure
+        }
+        var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+        var flags = bopisHelper.getBopisFlags(currentBasket);
+        if (flags.pureShip) {
+            // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+            cartHelper.setShippingMethod();
+            cartHelper.syncShipmentsForBopis(currentBasket);
+        }
+
+
         if (!currentBasket || empty(currentBasket.allProductLineItems)) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
         }
 
         var validatedProducts = validationHelpers.validateProducts(currentBasket);
-        if (validatedProducts.error) {
+        if (validatedProducts.error || !validatedProducts.hasInventory) {
             res.redirect(URLUtils.url("Cart-Show"));
             return next();
         }
@@ -86,6 +98,13 @@ server.replace(
         var currentCustomer = req.currentCustomer.raw;
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;
+
+        var bopisEnabled = preferences.isEnabled("enableBOPIS");
+        if (!bopisEnabled) {
+            invHelper.resetPickupForAllShipments(currentBasket, bopisEnabled);
+            cartHelper.setShippingMethod();
+        }
+        viewData.isBopisFeatureEnabled = bopisEnabled;
 
         // only true if customer is registered
         if (req.currentCustomer.addressBook && req.currentCustomer.addressBook.preferredAddress) {
@@ -133,6 +152,7 @@ server.replace(
 
         // Loop through all shipments and make sure all are valid
         var allValid = COHelpers.ensureValidShipments(currentBasket);
+        var bopisFlag = invHelper.getBopisFlags(currentBasket);
 
         var orderModel = new OrderModel(
             currentBasket,
@@ -230,36 +250,70 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
-
-        res.render("checkout/checkout", {
-            order: orderModel,
-            customer: accountModel,
-            isCRMCustomer: isCRMCustomer,
-            rewards: rewards,
-            CouponListModel: CouponListModel,
-            forms: {
-                guestCustomerForm: guestCustomerForm,
-                registeredCustomerForm: registeredCustomerForm,
-                shippingForm: shippingForm,
-                billingForm: billingForm
-            },
-            expirationYears: creditCardExpirationYears,
-            currentStage: currentStage,
-            reportingURLs: reportingURLs,
-            oAuthReentryEndpoint: 2,
-            actionUrls: {
-                submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
-                shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
-            },
-            totals: totalsModel,
-            addressList: addressList,
-            totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
-            ACIFraudScript: ACIFraudScript,
-            serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
-            stage : pageId,
-            paypayTechnicalError:paypayTechnicalError,
-            errMsg : errMsg
-        });
+        if(bopisFlag.pureShip) {
+            res.render("checkout/checkout-BOPIS", {
+                order: orderModel,
+                customer: accountModel,
+                isCRMCustomer: isCRMCustomer,
+                rewards: rewards,
+                CouponListModel: CouponListModel,
+                forms: {
+                    guestCustomerForm: guestCustomerForm,
+                    registeredCustomerForm: registeredCustomerForm,
+                    shippingForm: shippingForm,
+                    billingForm: billingForm
+                },
+                expirationYears: creditCardExpirationYears,
+                currentStage: currentStage,
+                reportingURLs: reportingURLs,
+                oAuthReentryEndpoint: 2,
+                bopisFlag: bopisFlag,
+                actionUrls: {
+                    submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
+                    shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
+                },
+                totals: totalsModel,
+                addressList: addressList,
+                totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                ACIFraudScript: ACIFraudScript,
+                serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+                stage : pageId,
+                errMsg : errMsg
+            });
+        } else {
+            var StoreMgr = require("dw/catalog/StoreMgr");
+            var storeDetails = StoreMgr.getStore(String(currentBasket.getDefaultShipment().custom.fromStoreId));
+            res.render("checkout/checkout-BOPIS", {
+                order: orderModel,
+                customer: accountModel,
+                isCRMCustomer: isCRMCustomer,
+                rewards: rewards,
+                CouponListModel: CouponListModel,
+                forms: {
+                    guestCustomerForm: guestCustomerForm,
+                    registeredCustomerForm: registeredCustomerForm,
+                    shippingForm: shippingForm,
+                    billingForm: billingForm
+                },
+                expirationYears: creditCardExpirationYears,
+                currentStage: currentStage,
+                reportingURLs: reportingURLs,
+                oAuthReentryEndpoint: 2,
+                bopisFlag: bopisFlag,
+                actionUrls: {
+                    submitCouponCodeUrl: URLUtils.url("Cart-AddCoupon").toString(),
+                    shippingUrl: URLUtils.url("Checkout-UpdateSelectAddress")
+                },
+                totals: totalsModel,
+                addressList: addressList,
+                totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                ACIFraudScript: ACIFraudScript,
+                serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
+                stage : pageId,
+                errMsg : errMsg,
+                storeDetails: storeDetails
+            });
+        }
 
         return next();
     }

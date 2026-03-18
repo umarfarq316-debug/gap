@@ -6,7 +6,7 @@
 <isset name="product" value="${saveLaterObject.product}" scope="page" />
 <isset name="isQuickView" value="${false}" scope="page" />
 
-<div class="product-info product-detail save-later-product-detail ${product.available ? '' : 'saved-later-not-available'}" data-pid="${product.id}">
+<div class="product-info product-detail save-later-product-detail ${product.brand == 'gap' ? 'has-gap' : 'has-br'} ${product.available ? '' : 'saved-later-not-available'}" data-pid="${product.id}">
     <div class="row">
         <div class="col-lg-12">
             <div class="row">
