@@ -98,8 +98,7 @@ module.exports = function () {
     });
 
     // Gift Card PIN (4 digits)
-    $(document).on("input", "#giftCardPin", function (event) {
-        event.preventDefault();
+    $(document).on("input", "#giftCardPin", function () {
         let value = $(this).val().replace(/\D/g, '');
         $(this).val(value.slice(0, 4));
     });
