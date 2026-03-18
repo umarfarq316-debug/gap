@@ -305,7 +305,7 @@ function setTaxes(basket, taxSummary) {
         });
 
         // Add tax to shipping lineitems or exempt.
-        if (shipment.shippingMethod.taxClassID == "exempt") {
+        if (shipment.shippingMethod && shipment.shippingMethod.taxClassID == "exempt") {
             collections.forEach(shipment.shippingLineItems, function (shippingLineItem) {
                 shippingLineItem.updateTaxAmount(new Money(0, currencyCode));
             });

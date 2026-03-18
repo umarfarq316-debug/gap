@@ -65,7 +65,7 @@ paths:
                             maximum: 100000
                           type:
                             type: string
-                            enum: [percentage, amount]
+                            enum: [percentage, amount, fixed_price]
                       itemText:
                         type: string
                       level:
@@ -150,19 +150,7 @@ paths:
           required: false
           schema:
             type: string
-            minLength: 1
-        # - in: query
-        #   name: c_level
-        #   required: true
-        #   schema:
-        #     type: string
-        #     enum: [order, product, shipping]
-        # - in: query
-        #   name: c_itemId
-        #   required: false
-        #   schema:
-        #     type: string
-        #     description: Required if level is product or shipping 
+            minLength: 1 
       responses:
         "200":
           description: Price adjustment deleted successfully
@@ -239,7 +227,7 @@ paths:
                           maximum: 100000
                         type:
                           type: string
-                          enum: [percentage, amount]
+                          enum: [percentage, amount, fixed_price]
 
                     itemText:
                       type: string

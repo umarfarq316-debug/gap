@@ -6,6 +6,7 @@ var Logger = dw.system.Logger;
 exports.setPriceAdjustment = function () {
     var AmountDiscount = require('dw/campaign/AmountDiscount');
     var PercentageDiscount = require('dw/campaign/PercentageDiscount');
+    var FixedPriceDiscount = require('dw/campaign/FixedPriceDiscount')
     var BasketMgr = require("dw/order/BasketMgr");
     var Transaction = require("dw/system/Transaction");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
@@ -61,15 +62,17 @@ exports.setPriceAdjustment = function () {
                         priceAdjustment = foundPLI.createPriceAdjustment(promoID, new AmountDiscount(discountValue));
                     } else if (discountType === 'percentage') {
                         priceAdjustment = foundPLI.createPriceAdjustment(promoID, new PercentageDiscount(discountValue));
+                    } else if (discountType === 'fixed_price') {
+                        priceAdjustment = foundPLI.createPriceAdjustment(promoID, new FixedPriceDiscount(discountValue));
                     } else {
                         throw new Error('Invalid discount type: ' + discountType);
                     }
 
                     if (priceAdjustment) {
                         // To set reason code 
-                        priceAdjustment.setReasonCode(adj.reasonCode || 'MANUAL');
+                        priceAdjustment.setReasonCode(adj.reasonCode || 'product price Adjustment');
                         // To set line item text
-                        priceAdjustment.setLineItemText(adj.itemText || 'Manual Adjustment');
+                        priceAdjustment.setLineItemText(adj.itemText || 'product price Adjustment');
                         // To mark it as manual
                         priceAdjustment.setManual(true);
                     }
@@ -89,21 +92,17 @@ exports.setPriceAdjustment = function () {
                     var priceAdjustment;
 
                     if (discountType === 'amount') {
-                        priceAdjustment = foundSLI.createShippingPriceAdjustment(
-                            promoID,
-                            new AmountDiscount(discountValue)
-                        );
+                        priceAdjustment = foundSLI.createShippingPriceAdjustment(promoID,new AmountDiscount(discountValue));
                     } else if (discountType === 'percentage') {
-                        priceAdjustment = foundSLI.createShippingPriceAdjustment(
-                            promoID,
-                            new PercentageDiscount(discountValue)
-                        );
-                    } else {
+                        priceAdjustment = foundSLI.createShippingPriceAdjustment(promoID,new PercentageDiscount(discountValue));
+                    } else if (discountType === 'fixed_price') {
+                        priceAdjustment = foundSLI.createShippingPriceAdjustment(promoID,new FixedPriceDiscount(discountValue));
+                    }else {
                         throw new Error('Invalid discount type: ' + discountType);
                     }
 
                     if (priceAdjustment) {
-                        priceAdjustment.setReasonCode(adj.reasonCode || 'MANUAL');
+                        priceAdjustment.setReasonCode(adj.reasonCode || 'Shipping Adjustment');
                         priceAdjustment.setLineItemText(adj.itemText || 'Shipping Adjustment');
                         priceAdjustment.setManual(true);
                     }
@@ -125,7 +124,7 @@ exports.setPriceAdjustment = function () {
                     }
 
                     if (priceAdjustment) {
-                        priceAdjustment.setReasonCode(adj.reasonCode || 'MANUAL');
+                        priceAdjustment.setReasonCode(adj.reasonCode || 'Order Adjustment');
                         priceAdjustment.setLineItemText(adj.ItemText || 'Order Adjustment');
                         priceAdjustment.setManual(true);
                     }
@@ -140,12 +139,6 @@ exports.setPriceAdjustment = function () {
         });
         var basketResponseHelper = require("*/cartridge/scripts/scapi/basketResponse.js");
         var basketResponse = basketResponseHelper.buildBasketResponse(currentBasket);
-
-        // Success response
-        // RESTResponseMgr.createSuccess({
-        //         message: "Price adjustments applied successfully",
-        //         adjustmentsApplied: requestJSON.length
-        //     }).render();
 
         response.setContentType('application/json');
         response.writer.print(JSON.stringify(basketResponse));
@@ -211,6 +204,7 @@ exports.deletePriceAdjustment = function () {
 exports.updatePriceAdjustment = function () {
     var AmountDiscount = require('dw/campaign/AmountDiscount');
     var PercentageDiscount = require('dw/campaign/PercentageDiscount');
+    var FixedPriceDiscount = require('dw/campaign/FixedPriceDiscount')
     var BasketMgr = require("dw/order/BasketMgr");
     var Transaction = require("dw/system/Transaction");
     var ProductLineItem = require("dw/order/ProductLineItem");
@@ -278,8 +272,13 @@ exports.updatePriceAdjustment = function () {
         var existingValue = null;
 
         if (existingDiscount) {
-            if (existingType === 'amount') existingValue = existingDiscount.getAmount();
-            else if (existingType === 'percentage') existingValue = existingDiscount.getPercentage();
+            if (existingType === 'amount') {
+                existingValue = existingDiscount.getAmount();
+            } else if (existingType === 'percentage') {
+                existingValue = existingDiscount.getPercentage();
+            } else if (existingType === 'fixed_price') {
+                existingValue = existingDiscount.getFixedPrice();
+            }
         }
 
         var existingItemText = existingPA.getLineItemText();
@@ -290,7 +289,7 @@ exports.updatePriceAdjustment = function () {
         var newType = adj.discount && adj.discount.type ? adj.discount.type.toLowerCase() : existingType;
         var newValue = adj.discount && adj.discount.value !== undefined ? Number(adj.discount.value) : existingValue;
         var newItemText = adj.itemText || existingItemText;
-        var newReasonCode = adj.reasonCode || existingReasonCode;
+        var newReasonCode = adj.reasonCode || existingReasonCode.value;
         var newPromoId = adj.promotionId || existingPromoId;
 
         // Single transaction for updates
@@ -305,20 +304,31 @@ exports.updatePriceAdjustment = function () {
                     parentContainer.removePriceAdjustment(existingPA);
                 }
 
-                // Create new PA
                 var newPA = null;
                 if (adj.level === 'product') {
-                    newPA = (newType === 'amount')
-                        ? parentContainer.createPriceAdjustment(newPromoId, new AmountDiscount(newValue))
-                        : parentContainer.createPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    if (newType === 'amount') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new AmountDiscount(newValue));
+                    } else if (newType === 'percentage') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    } else if (newType === 'fixed_price') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new FixedPriceDiscount(newValue));
+                    }
                 } else if (adj.level === 'shipping') {
-                    newPA = (newType === 'amount')
-                        ? parentContainer.createShippingPriceAdjustment(newPromoId, new AmountDiscount(newValue))
-                        : parentContainer.createShippingPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    if (newType === 'amount') {
+                        newPA = parentContainer.createShippingPriceAdjustment(newPromoId, new AmountDiscount(newValue));
+                    } else if (newType === 'percentage') {
+                        newPA = parentContainer.createShippingPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    } else if (newType === 'fixed_price') {
+                        newPA = parentContainer.createShippingPriceAdjustment(newPromoId, new FixedPriceDiscount(newValue));
+                    }
                 } else if (adj.level === 'order') {
-                    newPA = (newType === 'amount')
-                        ? parentContainer.createPriceAdjustment(newPromoId, new AmountDiscount(newValue))
-                        : parentContainer.createPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    if (newType === 'amount') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new AmountDiscount(newValue));
+                    } else if (newType === 'percentage') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new PercentageDiscount(newValue));
+                    } else if (newType === 'fixed_price') {
+                        newPA = parentContainer.createPriceAdjustment(newPromoId, new FixedPriceDiscount(newValue));
+                    }
                 }
 
                 if (newPA) {
@@ -331,16 +341,11 @@ exports.updatePriceAdjustment = function () {
                 // Only metadata changed → update existing
                 existingPA.setLineItemText(newItemText);
                 existingPA.setReasonCode(newReasonCode);
-              //   existingPA.promotionID=newPromoId;
             }
 
             basketCalculationHelpers.calculateTotals(currentBasket);
         });
 
-        // RESTResponseMgr.createSuccess({
-        //     message: "Price adjustment updated",
-        //     priceAdjustmentId: existingPA.getUUID()
-        // }).render();
         var basketResponseHelper = require("*/cartridge/scripts/scapi/basketResponse.js");
         var basketResponse = basketResponseHelper.buildBasketResponse(currentBasket);
             response.setContentType('application/json');
