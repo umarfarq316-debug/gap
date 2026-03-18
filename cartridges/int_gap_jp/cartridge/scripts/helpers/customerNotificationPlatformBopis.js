@@ -41,14 +41,14 @@ function getPickupPerson(order) {
     }
     var pickupShipment;
     collections.forEach(order.shipments, function (shipment) {
-        if (shipment.ID == "pickup") {
+        if (shipment.shippingMethodID == "express") {
             pickupShipment = shipment;
         }
     });
 
-    var shippingAddress = pickupShipment ? pickupShipment.shippingAddress : order.getDefaultShipment(); 
-    var customerFirstName = "firstName" in shippingAddress ? shippingAddress.firstName : profileFirstName;
-    var customerLastName = "lastName" in shippingAddress ? shippingAddress.lastName : profileLastName;
+    var pickup = pickupShipment ? pickupShipment.shippingAddress : order.getDefaultShipment().shippingAddress; 
+    var customerFirstName = "firstName" in pickup ? pickup.firstName : profileFirstName;
+    var customerLastName = "lastName" in pickup ? pickup.lastName : profileLastName;
 
     return { 
         firstName: customerFirstName, 
