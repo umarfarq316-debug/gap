@@ -218,7 +218,8 @@ var address = require("../components/address");
                         .removeClass('selected-payment')
                         .first()
                         .addClass('selected-payment');
-                    resetCreditCardForm();
+                    resetBillingAddressBOPIS();
+                    
                 } else {
                     $('.credit-card-selection-new').addClass('d-none');
                     $('.paypay-supplement-text').removeClass('d-none');
@@ -340,7 +341,20 @@ var address = require("../components/address");
                     $(".credit-card-new-wrap input[name='payment-method']").prop("checked", true).trigger("change");
                 });
             }
+
+            resetBillingAddressBOPIS();
+
+            $(document).on("click", ".shipping-section .submit-shipping", function () {
+                resetBillingAddressBOPIS();
+            });
+             
         });
+
+        function resetBillingAddressBOPIS() {
+            if ($('#checkout-main').hasClass('bopis')) {
+                $('#billingAddressSelector').val('').trigger('change');  
+            }
+        }
 
         $(document).on("click", ".pay-pay-option-label", function () {
             if ($(".next-step-button").hasClass("d-none")) {
@@ -1430,6 +1444,9 @@ var exports = {
                     $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
                     sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
                     $(".next-step-button-payment").removeClass("payPaySection");
+                    if ($('#checkout-main').hasClass('bopis')) {
+                        $('#billingAddressSelector').val('').trigger('change');
+                    }
                 } else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();
