@@ -390,6 +390,7 @@ server.replace(
  */
 server.append("SubmitPayment", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
+    var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var filterAddressFields = require("*/cartridge/scripts/helpers/filterAddressFields");
 
@@ -402,7 +403,15 @@ server.append("SubmitPayment", function (req, res, next) {
 
     // Basket data
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+        // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     var billingAddress = currentBasket && currentBasket.billingAddress ? currentBasket.billingAddress : {};
     var shippingAddress = currentBasket.defaultShipment.shippingAddress;
 
@@ -415,6 +424,13 @@ server.append("SubmitPayment", function (req, res, next) {
     if (viewData.address) {
         filterAddressFields.sanitizeBillingAddressFields(viewData.address);
     }
+
+    viewData.bopisFlag = flags;
+    viewData.resources = {
+        headingOrderSummaryDelivery: Resource.msg("heading.order.summary.delivery", "checkout", null),
+        headingOrderSummaryPickup: Resource.msg("heading.order.summary.pickup", "checkout", null)
+    };
+    
     res.setViewData(viewData);
 
     this.on("route:BeforeComplete", function () {
@@ -506,8 +522,20 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var isGAPBrand = require("*/cartridge/scripts/helpers/brand").isGAPBrand();
     var ThreeDSLogger = require("dw/system/Logger").getLogger("3DSLogger", "3DSLogger");
+    
+    // === ICM Reservation BEFORE payment authorization ===
+    var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
+    var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
     var currentBasket = BasketMgr.getCurrentBasket();
-    cartHelper.setShippingMethod();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+    // normal GAP/BR order – to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     if (!currentBasket) {
         res.json({
             error: true,
@@ -623,6 +651,62 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
             invalidAddressMessage: Resource.msg("address.service.invalid.address.error", "address", null)
         });
         return next();
+    }
+
+    var isApplePay = currentBasket.getPaymentInstruments("DW_APPLE_PAY").length > 0;
+    // var alreadyReserved = order.custom && order.custom.icmReserved === true;
+
+    // if (!isApplePay && !alreadyReserved) {
+   if (!isApplePay) {
+        var icmReq = ICMReservationHelper.buildFromOrder(currentBasket); // { hasPickup, client, body }
+
+        if (icmReq.hasPickup) {
+            var icmRes = ICMReservationService.reserve(icmReq);   // client used in ?client=
+
+            if (!icmRes.ok) {
+                if (icmRes.response.status ==='SERVICE_UNAVAILABLE') {
+                    res.json({
+                        error: true,
+                        stage: "placeOrder",
+                        step: "placeOrder",
+                        icmError: "icmError",
+                        icmErrorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
+                } else {
+                    //need to discuss scenarios here
+                    // Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                    res.json({
+                        error: true,
+                        stage: "payment",
+                        step: "placeOrder",
+                        errorMessage: isGAPBrand ? Resource.msg("error.technical", "checkout", null) : Resource.msg("error.technical.br", "checkout", null),
+                        icm: { reservedAll: false, raw: icmRes.response || {} }
+                    });
+                }
+                return next();
+            } else if (icmRes.response.reservations.length > 0) {
+                for (var i = 0; i < icmRes.response.reservations.length; i++) {
+                    if (icmRes.response.reservations[i].data.quantity === 0 || icmRes.response.reservations[i].data.quantity < icmReq.body.reservations[i].data.quantity) {
+                        res.json({
+                            error: true,
+                            stage: "placeOrder",
+                            step: "placeOrder",
+                            icmError: "icmError",
+                            icmErrorMessage: Resource.msgf("error.icm.meassage", "checkout", null),
+                            icm: { reservedAll: false, raw: icmRes.response || {} }
+                        });
+                        return next();
+                    }
+                }
+            }
+            // we will look reserve part later in terms of containing
+
+            Transaction.wrap(function () {
+                ICMReservationHelper.applyToOrder(currentBasket, icmRes.response);
+                currentBasket.custom.icmReserved = true;
+            });
+        }
     }
 
     // Creates a new order.

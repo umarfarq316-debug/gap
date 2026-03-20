@@ -13,7 +13,7 @@ var Collection = require("app_storefront_base/cartridge/scripts/util/collections
 
 function setPayPayTransactionDetails(payment_Instrument, paypayAuthFraudResponse, order, externalCustomerID) {
     try {
-        var transactionID = paypayAuthFraudResponse && paypayAuthFraudResponse.auth_response && paypayAuthFraudResponse.auth_response.authorizations && paypayAuthFraudResponse.auth_response.authorizations.wallet.length > 0 ? paypayAuthFraudResponse.auth_response.authorizations.wallet.payment_transaction_guid: "";
+        var transactionID = paypayAuthFraudResponse && paypayAuthFraudResponse.auth_response && paypayAuthFraudResponse.auth_response.authorizations && paypayAuthFraudResponse.auth_response.authorizations.wallet ? paypayAuthFraudResponse.auth_response.authorizations.wallet.payment_transaction_guid: "";
         var paymentTransactions = payment_Instrument.paymentTransaction;
         var authResponseString = paypayAuthFraudResponse ? JSON.stringify(paypayAuthFraudResponse) : "";
 

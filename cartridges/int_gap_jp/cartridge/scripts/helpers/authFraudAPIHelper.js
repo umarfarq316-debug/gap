@@ -8,6 +8,41 @@ var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManage
 var URLUtils = require("dw/web/URLUtils");
 var Transaction = require("dw/system/Transaction");
 
+function getAuthChargeSummary(order) {
+    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var isBopis = invHelper.getBopisFlags(order);
+
+    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
+    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
+    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
+    var shippingTax = Number(order.getShippingTotalTax().value);
+
+    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
+    var qualifiesFreeShipping = false;
+
+    if (isBopis.purePickup) {
+        qualifiesFreeShipping = true;
+    } else if (isBopis.mixed && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    }
+
+    if (qualifiesFreeShipping) {
+        shippingNet = 0;
+        shippingTax = 0;
+    }
+
+    return {
+        merchGross: merchGross,
+        merchTax: merchTax,
+        shippingNet: shippingNet,
+        shippingTax: shippingTax,
+        totalGross: merchGross + shippingNet + shippingTax,
+        totalTax: merchTax + shippingTax
+    };
+}
+
 /**
  * Builds Order Lines/product line items object for auth/fraud check API
  * @param {Object} orderLines
@@ -80,7 +115,7 @@ function getOrderNewAPILines(orderLines, order) {
         lineItemObj.line_total = lineItem.getAdjustedGrossPrice().getDecimalValue().round(2).toString();
         lineItemObj.net_price = lineItem.getAdjustedNetPrice().getDecimalValue().round(2).toString();
         lineItemObj.ordered_quantity = lineItem.getQuantityValue();
-        lineItemObj.pickup_type = pickupType;
+        lineItemObj.pickup_type = lineItem.custom.fulfillmentType && lineItem.custom.fulfillmentType == "pickup" ? "BOPIS" : pickupType;
         lineItemObj.ship_node = "";
 
         orderLines.push(lineItemObj);
@@ -123,15 +158,18 @@ function getOrderNewAPIInfo(orderInfo, order) {
     var StringUtils = require("dw/util/StringUtils");
     var Calendar = require("dw/util/Calendar");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var isBopis = invHelper.getBopisFlags(order);
    
     orderInfo.order_date = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
-    orderInfo.order_total = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
     orderInfo.shipping_method = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
+    var amounts = getAuthChargeSummary(order);
 
+    orderInfo.order_total = amounts.totalGross.toFixed(2);
     orderInfo.entry_type = entryType;
     orderInfo.enterprise_code = brandHelper.isGAPBrand() ? "GOL_JP" : "BROL_JP";
-    orderInfo.ship_charge_amount = order.getAdjustedShippingTotalNetPrice().getDecimalValue().round(2).toString();
-    orderInfo.total_tax_amount = order.getAdjustedMerchandizeTotalTax().add(order.getShippingTotalTax()).getDecimalValue().round(2).toString();
+    orderInfo.ship_charge_amount = amounts.shippingNet.toFixed(2);
+    orderInfo.total_tax_amount = amounts.totalTax.toFixed(2);
     orderInfo.associate_id = (order.billingAddress && order.billingAddress.firstName || (customer && customer.profile && customer.profile.firstName) || "") + 
     (order.billingAddress && order.billingAddress.lastName || (customer && customer.profile && customer.profile.lastName) || "");
     //additionalData
@@ -191,6 +229,7 @@ module.exports = {
         var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
+        var amounts = getAuthChargeSummary(order);
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
@@ -208,7 +247,7 @@ module.exports = {
             payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
             payment.type = order.paymentInstruments[0].paymentMethod;
-            payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+            payment.amount = amounts.totalGross.toFixed(2);
             payment.extended_elements = {};
             payment.identifier = resultRedirect;
             payments.wallet = payment;
@@ -218,7 +257,7 @@ module.exports = {
             var paymentForm = server.forms.getForm("billing");
     
             if (paymentInstrument && paymentForm) {
-                payment.amount = order.getTotalGrossPrice().getDecimalValue().round(2).toString();
+                payment.amount = amounts.totalGross.toFixed(2);
                 payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
                 payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
                 payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
