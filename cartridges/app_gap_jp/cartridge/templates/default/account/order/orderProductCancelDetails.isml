@@ -10,7 +10,7 @@
     </isif>
     <isloop items="${pdict.order.shipping}" var="shippingModel">
         <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
-            <isif condition="${!package.hideCancelPackageSKU}">
+            <isif condition="${!package.hideCancelPackageSKU  && !package.pick}">
                 <div class="package order-product-details order-product-cancel-details">
                     <div class="order-details-content">
                         <div class="line-items card-section pt-2">

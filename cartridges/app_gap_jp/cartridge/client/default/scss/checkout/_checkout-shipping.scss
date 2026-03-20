@@ -1,5 +1,5 @@
 .checkout-page {
-    background: $light-bg;
+    background: $white;
 
     @include media-breakpoint-down(lg) {
         min-height: 100vh;
@@ -56,6 +56,26 @@
 
     .summary-container {
         border-bottom: solid rem-calc(1) $athens-gray;
+    }
+
+    .bopis-summary-container {
+        .delivery-type-header,
+        .delivery-type-block {
+            display: none;
+        }
+    }
+
+    .non-bopis-summary-container {
+        .delivery-type-header,
+        .pickup-in-store-block {
+            display: none;
+        }
+
+    }
+
+    .order-review-pricing-breakup {
+        font-size: rem-calc(16);
+        line-height: rem-calc(22);
     }
 
     .summary-header {
@@ -125,6 +145,10 @@
     }
 }
 
+.data-checkout-stage .bopis-summary-container .order-product-summary .product-summary-block .shipment-block.delivery-type-block {
+    display: none !important;
+}
+
 .checkout-page,
 .address-form-container {
     .card-header-custom,
@@ -150,6 +174,10 @@
         margin-right: rem-calc(16);
     }
 
+    .rewards-heading .svg-icon {
+        margin-right: 0;
+    }
+
     .svg-icon-checkmark-green {
         height: rem-calc(32);
         margin-right: rem-calc(11);
@@ -168,7 +196,7 @@
     }
 
     .email-card {
-        padding: rem-calc(24 0 32 48);
+        padding: rem-calc(24 48 32 48);
     }
 
     .summary-section-label,
@@ -225,6 +253,16 @@
                 color: $tundora;
                 font-size: rem-calc(12);
                 line-height: rem-calc(16);
+            }
+        }
+
+        &.bopis-ship-shipping-content {
+            .shipping-form {
+                .shipping-address {
+                    .title-address {
+                        display: none;
+                    }
+                }
             }
         }
     }
@@ -394,6 +432,20 @@
             }
         }
     }
+
+    .bopis-shipping-address-block {
+        .recipient-block {
+            padding-top: 8px;
+            h6 {
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 24px;
+            }
+        }
+        .back-existing-address {
+            margin: 0;
+        }
+    }
 }
 
 .next-step-button-payment {
@@ -436,6 +488,9 @@
 
         .next-step-button-payment {
             display: block;
+            border: 1px solid #E6E9EF;
+            border-radius: 0 0 4px 4px;
+            border-top: 0;
         }
     }
 
@@ -449,6 +504,9 @@
 
         .next-step-button-payment {
             display: block;
+            border: 1px solid #E6E9EF;
+            border-radius: 0 0 4px 4px;
+            border-top: 0;
         }
     }
 

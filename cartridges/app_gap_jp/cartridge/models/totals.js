@@ -12,8 +12,10 @@ var base = module.superModule;
 var HashMap = require("dw/util/HashMap");
 var Template = require("dw/util/Template");
 var StringUtils = require("dw/util/StringUtils");
+var Money = require("dw/value/Money");
 var collections = require("*/cartridge/scripts/util/collections");
 var formatMoney = require("dw/util/StringUtils").formatMoney;
+var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
 
 /**
  * Generates HTML for discounts
@@ -131,9 +133,28 @@ function getDiscounts(lineItemContainer) {
 module.exports = function totals(lineItemContainer)  {
     base.call(this, lineItemContainer);
 
-    var shippingTotalPrice = lineItemContainer.adjustedShippingTotalPrice;
+    var shippingTotalPrice;
+    var merchandizeTotalPrice = lineItemContainer.adjustedMerchandizeTotalGrossPrice.available ? lineItemContainer.adjustedMerchandizeTotalGrossPrice.value : null;
+    var freeShippingAmount = lineItemContainer.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    var Flag = invHelper.getBopisFlags(lineItemContainer);
+    if (Flag.purePickup) {
+        shippingTotalPrice = 0;
+    } else {
+        if (merchandizeTotalPrice < freeShippingAmount) {
+            shippingTotalPrice = lineItemContainer.adjustedShippingTotalPrice;
+        } else {
+            shippingTotalPrice = 0;
+        }
+    }
 
-    this.totalShippingCost = shippingTotalPrice.isAvailable() ? StringUtils.formatMoney(shippingTotalPrice) : "-";
+    this.totalShippingCost = shippingTotalPrice ? StringUtils.formatMoney(shippingTotalPrice) : StringUtils.formatMoney(new Money(0, lineItemContainer.currencyCode));
+
+    if (shippingTotalPrice) {
+        this.grandTotal = formatMoney(lineItemContainer.totalGrossPrice);
+    } else {
+        this.grandTotal = formatMoney(lineItemContainer.adjustedMerchandizeTotalGrossPrice);
+    }
+    
     this.discounts = getDiscounts(lineItemContainer);
     this.discountsHtml = getDiscountsHtml(this.discounts);
     this.orderPromotions = getOrderPromotions(lineItemContainer);

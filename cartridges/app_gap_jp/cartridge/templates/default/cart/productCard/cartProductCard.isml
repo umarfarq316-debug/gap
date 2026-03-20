@@ -9,7 +9,7 @@
 <isset name="collabCategory" value="${require('*/cartridge/scripts/helpers/collabCategories')}" scope="page" />
 <isset name="isCollabCat" value="${collabCategory.isCollabCategory(lineItem)}" scope="page" />
 
-<div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
+<div class="card product-info ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'} ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
 
     <div class="row ${bonuslineitemrow}">
@@ -26,15 +26,6 @@
                                 p_img_type="${'cart'}"
                             />
                         </div>
-                        <button type="button" class="btn btn-primary btn-cart-save-later cart-delete-confirmation-btn mt-1" data-savelater="true" data-pid="${lineItem.id}"
-                            data-name="${lineItem.productName}"
-                            data-action="${pdict.actionUrls.removeProductLineItemUrl}"
-                            data-uuid="${lineItem.UUID}"
-                            aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
-                        >
-                            <isprint value="${Resource.msg('save.later','cart',null)}" />
-                        </button>
-
                     </div>
 
                     <div class="item-attributes d-flex flex-column">
@@ -45,7 +36,7 @@
                             <isif condition="${attribute.attributeId == "color"}">
                                 <p class="line-item-attributes">
                                     <span class="attribute-name">
-                                        <isprint value="${Resource.msg('label.item.color', 'cart', null)}" encoding="on" />:
+                                        <isprint value="${Resource.msg('label.item.color', 'cart', null)}" encoding="on" />
                                     </span>
                                     <span class="attribute-value">
                                         <isprint value="${attribute.displayValue}" encoding="on" />
@@ -56,7 +47,7 @@
                         <isif condition="${lineItem.sizeWithLengthAttribute != null}">
                             <p class="line-item-attributes">
                                 <span class="attribute-name">
-                                    <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                                    <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />
                                 </span>
                                 <span class="attribute-value">
                                     <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
@@ -74,9 +65,9 @@
                         <div class="promo-message-wrapper promo-message-container-${lineItem.UUID}">
                             <div class="promo-main d-flex <isif condition="${empty(lineItem.appliedPromotions)}">d-none</isif>"
                                 >
-                                <p class="promo-label">
+                                <div class="promo-label">
                                     <isprint value="${Resource.msg('label.item.promo','cart',null)}" encoding="off"/>
-                                </p>
+                                </div>
                                 <div class="promotion-callout">
                                     <isloop items="${lineItem.appliedPromotions}" var="appliedPromotion" status="loopstatus">
                                         <p class="call-out-message attribute-value ${appliedPromotion.name}">
@@ -89,6 +80,14 @@
                                 <iscontentasset aid="collab_product_msg" />
                             </isif>
                         </div>
+                        <div class="line-item-attributes lineitem-attributes-promotion-price total-promotion-price-${lineItem.UUID} mb-1 d-flex ${!lineItem.priceTotal.grossPromotionPrice ||isSummaryProductCard ? "d-none" :""}" data-ischeckout ="${isSummaryProductCard}">
+                            <div class="line-item-price-info attribute-name label-saving-cart-${lineItem.UUID}">
+                                <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
+                            </div>
+                            <div class="text-color-red saving-amount gross-saving-cart-${lineItem.UUID}">
+                                <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
+                            </div>
+                        </div>
                         <isloop items="${lineItem.options}" var="option">
                             <isif condition="${!!option}" />
                                 <div class="lineItem-options-values" data-option-id="${option.optionId}" data-value-id="${option.selectedValueId}">
@@ -99,15 +98,16 @@
 
                         <isinclude template="cart/productCard/cartProductCardAvailability" />
                         <isinclude template="cart/productCard/cartProductCardEdit" />
+                        <div class="bopisSelectorDesktop">
+                            <isinclude template="cart/productCard/cartProductCardProductPrice" />
+                        </div>
                     </div>
+                </div>
+                <div class="bopisSelectorMobile d-lg-none">
+                    <isinclude template="cart/productCard/cartProductCardProductPrice" />
                 </div>
             </div>
         </div>
-        <div class="col-12 d-lg-none">
-            <hr class="line-item-divider">
-        </div>
-
-        <isinclude template="cart/productCard/cartProductCardProductPrice" />
         <isif condition="${!lineItem.isBonusProductLineItem}"/>
             <div class="close-btn-container">
                 <isinclude template="components/deleteButton" />
@@ -118,4 +118,5 @@
     <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
         <isinclude template="cart/productCard/cartEmbeddedBonusProducts" />
     </isif>
+    <isinclude template="cart/components/pliFulfillmentLinks">
 </div>

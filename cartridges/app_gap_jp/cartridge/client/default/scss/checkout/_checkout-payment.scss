@@ -181,12 +181,8 @@
 
     .order-review-step,
     .payment-form {
-        box-shadow: 0 rem-calc(-5 20 -10) $bright-gray;
         margin-bottom: 0;
-
         ~ .next-step-second {
-            box-shadow: 0 rem-calc(2) rem-calc(10) $bright-gray;
-
             &.validate-billing-address {
                 margin-top: rem-calc(-10);
                 background-color: $white;
@@ -197,6 +193,9 @@
                 }
             }
         }
+    }
+    .payment-form {
+        border-bottom: 0;
     }
 }
 
