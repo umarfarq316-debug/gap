@@ -28,6 +28,7 @@
             </isif>
         </isloop>
     </isloop>
+    <input type="hidden" value="${shippingProductCount}" class='check-isBopis' />
     <div class="row d-lg-none contain order-summary-header">
         <div class="col-12 order-summary-main">
             <div class="col-6 card-header order-summary-title">

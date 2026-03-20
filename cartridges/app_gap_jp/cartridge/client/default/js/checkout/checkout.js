@@ -351,7 +351,7 @@ var address = require("../components/address");
         });
 
         function resetBillingAddressBOPIS() {
-            if ($('#checkout-main').hasClass('bopis')) {
+            if ($('.check-isBopis').val() < 1) {
                 $('#billingAddressSelector').val('').trigger('change');  
             }
         }
@@ -1444,7 +1444,7 @@ var exports = {
                     $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
                     sessionStorage.setItem("selectedPaymentMethod", 'creditCardSection');
                     $(".next-step-button-payment").removeClass("payPaySection");
-                    if ($('#checkout-main').hasClass('bopis')) {
+                    if ($('.check-isBopis').val() < 1) {
                         $('#billingAddressSelector').val('').trigger('change');
                     }
                 } else {
