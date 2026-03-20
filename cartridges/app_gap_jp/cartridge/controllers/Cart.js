@@ -80,6 +80,7 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     var type    = (req.querystring.type || '').toLowerCase();
     var storeId = req.querystring.storeId || '';
     var brand = (req.querystring.brand || '').toLowerCase();
+    var shippingMethodSet = false;
 
     if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
         res.redirect(URLUtils.url('Cart-Show'));
@@ -105,6 +106,11 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
             } else {
                 target.custom.fulfillmentType = 'ship';
                 target.custom.storeId = null;
+
+                if (!shippingMethodSet) {
+                    cartHelpers.setShippingMethod();
+                    shippingMethodSet = true;
+                }
             }
 
             // Clear basket store/brand if no pickup items remain
