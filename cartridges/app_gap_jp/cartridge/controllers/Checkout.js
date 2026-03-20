@@ -118,7 +118,9 @@ server.replace(
             });
 
             if (!billingAddress) {
-                COHelpers.copyCustomerAddressToBilling(preferredAddress);
+                if (flags.pureShip) {
+                    COHelpers.copyCustomerAddressToBilling(preferredAddress);
+                }
             }
         }
 

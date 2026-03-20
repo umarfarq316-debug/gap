@@ -36,6 +36,7 @@ function updateBillingAddressSelector(order, customer) {
         }
 
         shippings.forEach(function (aShipping) {
+            if (!order.billing.billingAddress.address) return;
             var isSelected = order.billing.matchingAddressId === aShipping.UUID;
             hasSelectedAddress = hasSelectedAddress || isSelected;
             // Shipping Address option
