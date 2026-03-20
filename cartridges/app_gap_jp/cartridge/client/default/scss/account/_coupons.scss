@@ -719,6 +719,11 @@
 }
 
 .member-detail {
+    .brand-img-wrap {
+        .brand-img {
+            width: rem-calc(25);
+        }
+    }
     .bardetails {
         display: flex;
         justify-content: space-between;
@@ -750,7 +755,12 @@
         padding: 0;
     }
     .modal-body {
-        padding-bottom: 24px;
+        box-shadow: none !important;
+        padding-bottom: 8px !important;
+
+        .copontext {
+            max-width: 80%;
+        }
     }
     .membshipImage {
         width: 100%;
@@ -913,7 +923,6 @@
         height: 24px;
     }
     .newlogogbrgap {
-        display: contents;
 
         @include media-breakpoint-up(lg) {
             display: block;
