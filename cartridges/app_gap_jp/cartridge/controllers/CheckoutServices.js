@@ -388,7 +388,7 @@ server.replace(
  * @param {returns} - json
  * @param {serverfunction} - post
  */
-server.append("SubmitPayment", function (req, res, next) {
+server.append("SubmitPayment", csrfProtection.validateAjaxRequest, function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var Resource = require('dw/web/Resource');
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
@@ -437,13 +437,18 @@ server.append("SubmitPayment", function (req, res, next) {
         var Transaction = require("dw/system/Transaction");
         var PaymentInstrument = require("dw/order/PaymentInstrument");
         var creditCardHelper = require("*/cartridge/scripts/helpers/CreditCardHelper");
+        var BasketMgr = require("dw/order/BasketMgr");
 
         // Gets the address verification status from billing address form
         var addressVerified = billingForm.addressFields.verified.checked;
 
+        var basket = BasketMgr.getCurrentBasket();
+        var billingAddress = basket.billingAddress;
+        var shippingAddress = basket.defaultShipment.shippingAddress;
+
         // checks if the billing address is equivalent to the shipping address,
         // get the verification status from shipping address if it is same as billing address
-        if (!empty(billingAddress) && !empty(shippingAddress) && shippingAddress && billingAddress.isEquivalentAddress(shippingAddress)) {
+        if (!empty(billingAddress) && billingAddress && !empty(shippingAddress) && shippingAddress && billingAddress.isEquivalentAddress(shippingAddress)) {
             addressVerified = "verificationStatus" in shippingAddress.custom && shippingAddress.custom.verificationStatus;
         }
 
