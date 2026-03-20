@@ -620,7 +620,7 @@ server.append("Confirm", function (req, res, next) {
 
             if (isStoreLineItem && shippingLineItemData && shippingLineItemData.shippingAddress) {
                 pickup.push(
-                    shippingLineItemData.shippingAddress.firstName + ' ' + shippingLineItemData.shippingAddress.lastName
+                    shippingLineItemData.shippingAddress.lastName + ' ' + shippingLineItemData.shippingAddress.firstName
                 );
             }
         }
