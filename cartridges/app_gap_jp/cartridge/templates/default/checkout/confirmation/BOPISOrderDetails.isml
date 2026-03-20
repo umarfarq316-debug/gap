@@ -7,7 +7,7 @@
     <div class="store-info-wrap">
         <div class="store-pickup-person mb-2">
             <div class="store-pickup-person-label"><isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> </div>
-            <div class="store-pickup-person-name"><isprint value="${pdict.order.pickupFirstName + ' ' + pdict.order.pickupLastName}" encoding="on" /> </div>
+            <div class="store-pickup-person-name"><isprint value="${pdict.order.pickupLastName + ' ' + pdict.order.pickupFirstName}" encoding="on" /> </div>
         </div>
         <div class="store-address">
             <div class="store-name"><isprint value="${storeDetails.name}" encoding="on" /></div>
