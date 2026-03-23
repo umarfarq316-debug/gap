@@ -2106,25 +2106,20 @@ module.exports = function () {
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
                 var $shippingDiscountInfo = $(".shipping-discount .info");
-                var shippingFeeUpdated = false;
+                $shippingDiscountInfo.empty().addClass('d-none');
+                $(".free-shipping-qualified").addClass('d-none');
+                $(".shipping-discount-total").addClass('d-none');
 
                 if (response.shippingPrice) {
-                    if (!shippingFeeUpdated) {
-                        $('.shipping-discount .free-shipping-qualified').addClass('d-none');
-                        $shippingDiscountInfo.removeClass('d-none').empty().html(
-                            "<p class=\"text-right label-value\"> ¥ " +
-                                response.shippingPrice +
-                            "</p>"
-                        );
-                        shippingFeeUpdated = true;
-                    }
+                    $shippingDiscountInfo.removeClass('d-none').html(
+                        "<p class=\"text-right label-value\">¥ " +
+                            response.shippingPrice +
+                        "</p>"
+                    );
                 } else {
-                    if (!shippingFeeUpdated) {
-                        $shippingDiscountInfo.addClass('d-none');
-                        $(".shipping-discount-total").addClass('d-none');
-                        $('.shipping-discount .free-shipping-qualified').removeClass('d-none').text('無料');
-                        shippingFeeUpdated = true;
-                    }
+                    $(".shipping-discount .free-shipping-qualified")
+                        .removeClass('d-none')
+                        .text('無料');
                 }
                 if (selectedDeliveryType === 'pickup') {
                     $(document).trigger('utag:bopisSelected');
