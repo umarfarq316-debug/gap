@@ -2,17 +2,18 @@
     <div >
         <div class="order-history-card-body">
             <div class="card-header card-order-number">
-                <h5 class="new-card-header">
-                    <isif condition="${pdict.order.isAllCancelled}">
+                <isif condition="${pdict.order.isAllCancelled}">
+                    <h5 class="new-card-header">
                         ${Resource.msg('order.status.cancelled', 'order', null)}
-                    <iselse/>
+                    </h5>
+                <iselseif condition="${session.customer.authenticated}"/>
+                    <h5 class="new-card-header">
                         ${Resource.msg('title.receipt', 'confirmation', null)}
-                    </isif>
-                </h5>
+                    </h5>
+                </isif>
             </div>
 
-            
-            <isif condition="${!pdict.isComingFromOrderTrack}">
+            <isif condition="${!pdict.isComingFromOrderTrack && session.customer.authenticated}">
                 <isinclude template="checkout/billing/orderBillingSummary" />
             </isif>
             <isinclude template="account/order/orderTotalDetails" />
