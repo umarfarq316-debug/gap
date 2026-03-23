@@ -22,7 +22,7 @@
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
         </isif>
         <div class="saved-coupons-list saved-instruments">
-            <div class="col-sm-12 col-lg-7 mx-auto">
+            <div class="col-sm-12 col-xxl-7 mx-auto">
                 
                 <div class="rewards-header">
                     <isprint value="${Resource.msgf("label.coupons", "account", null)}" />
