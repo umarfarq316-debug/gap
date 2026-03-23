@@ -140,19 +140,16 @@ function prepareGiftCardList(currentBasket) {
     var formatMoney = require('dw/util/StringUtils').formatMoney;
     var giftDetails = [];
     // getting the all gift card payment instruments
-    var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
-    if (paymentInstruments.length > 0) {
-        for (var i = 0; i < paymentInstruments.length; i++) {
-            if(paymentInstruments[i].paymentMethod === "GIFT_CARD"){
-                var gcNumber = paymentInstruments[i].paymentTransaction.custom.giftcardNumber;
-                giftDetails.push({
-                    giftNumber: gcNumber ? gcNumber.slice(-4) : '',
-                    amount: formatMoney(paymentInstruments[i].paymentTransaction.amount),
-                    uuid: paymentInstruments[i].UUID,
-                    remainingAmountInGC: formatMoney(new dw.value.Money(paymentInstruments[i].paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
-                });
-            }
-        }
+    var paymentInstruments = currentBasket.getPaymentInstruments('GIFT_CARD').toArray();
+    for (var i = 0; i < paymentInstruments.length; i++) {
+        var pi = paymentInstruments[i];
+        var gcNumber = pi.paymentTransaction.custom.giftcardNumber;
+        giftDetails.push({
+            giftNumber: gcNumber ? gcNumber.slice(-4) : '',
+            amount: formatMoney(pi.paymentTransaction.amount),
+            uuid: pi.UUID,
+            remainingAmountInGC: formatMoney(new dw.value.Money( pi.paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
+        });
     }
 
     return giftDetails;
