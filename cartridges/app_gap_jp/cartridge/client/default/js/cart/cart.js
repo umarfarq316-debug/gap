@@ -1877,7 +1877,7 @@ module.exports = function () {
     });
 
 
-    function removeBrandSelectSafariPlaceholder (e) {
+    function removeBrandSelectSafariPlaceholder () {
         var $bopisBrandSelect = $('#regionSelectBopis');
         if (!$bopisBrandSelect.length) return;
         var isWebKit = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
