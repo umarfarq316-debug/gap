@@ -215,10 +215,9 @@ function getChargesAndPayment(order) {
     try {
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
         var amounts = COHelpers.getOrderSummary(order);
-        var merchandizeTotalPrice = amounts.merchGross + amounts.shippingNet + amounts.shippingTax;
         return {
             SummaryOfCharges: {
-                SubTotal: formatUtil.formatMoneyValue(merchandizeTotalPrice),
+                SubTotal: formatUtil.formatMoneyValue(amounts.merchGross),
                 TaxTotal: formatUtil.formatMoneyValue(amounts.totalTax),
                 Total: formatUtil.formatMoneyValue(amounts.totalGross),
                 ShippingHandling: formatUtil.formatMoneyValue(order.getAdjustedShippingTotalGrossPrice()),
