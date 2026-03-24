@@ -1,0 +1,71 @@
+<div class="modal fade" id="memberCardModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title">店舗で使用する</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+
+                <!-- YOUR CODE STARTS -->
+                <div class="full-name-kana">
+
+                </div>
+                <div class="d-flex justify-content-between align-items-start">
+                    <!-- Title -->
+                    <h5 class="fw-bold mb-1 copontext">
+                        ${reward.name}
+                    </h5>
+                    <!-- Brand Icons -->
+                    <div class="brand-img-wrap">
+                        <isloop items="${brandIDsArray}" var="brandID">
+                            <img src="${URLUtils.staticURL('/images/brand/' + brandID + '-coupon.svg')}" alt="${brandID}" class="brand-img"/>
+                        </isloop>
+                    </div>
+                </div>
+
+                <div class="bardetailss">
+                    <div class="barcode-number">
+                        <span class="mambernametitle">会員番号</span>
+                        <isprint value="${pdict.couponDetails.membershipID}" encoding="on" />
+                    </div>
+
+                    <div class="titlelabels">
+                        <span class="mambernametitle">クーポンID</span>
+                        <isprint value="${reward.offerResponseId.toString()}" encoding="on" />
+                    </div>
+                </div>
+
+                <div class="member-card">
+                    <div class="flex-row justify-content-between">
+                        <div class="d-flex mt-2 gap-2">
+                            <isloop items="${mariGoldProfile}" var="memberShip">
+                                <div class="d-none">
+                                    <img src="${memberShip.memberLogo}" alt="${memberShip.brandID}" />
+                                </div>
+                            </isloop>
+                        </div>
+
+                        <div class="memberqrc-img">
+                            <img src="${pdict.couponDetails.QR_code}" alt="${reward.name}" />
+                        </div>
+                    </div>
+
+                    <div class="barcode-container text-center">
+                        <svg id="member-barcode" class="w-100"></svg>
+                    </div>
+                </div>
+                <div class="text-center barcodeafterloy">
+                    <p class="mb-0">スタッフがQRを読み取るまでウィンドウ を閉じないで下さい。</p>
+                </div>
+                <!-- YOUR CODE ENDS -->
+
+            </div>
+
+        </div>
+    </div>
+</div>

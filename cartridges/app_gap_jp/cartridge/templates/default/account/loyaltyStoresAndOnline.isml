@@ -1,10 +1,10 @@
 <div class="loyaltyCouponsSection">
-    <div class="container py-4 storeandonline pt-0">
+    <div class="container py-4 storeandonline pt-0 px-0">
         <!-- Coupon Card -->
         <div class="card p-0 border-0 shadow-sm borderloyal" style="background:#ffffff;">
-            <div class="row g-3 borderwdthloyal">
+            <div class="row g-0 borderwdthloyal d-lg-flex flex-lg-nowrap gap-2 pe-2">
                 <!-- Image Section -->
-                <div class="col-md-5 p-0 mt-1">
+                <div class="col-md-5 p-0">
                     <div class="coupon-banner-img mb-2">
                         <img src="${pdict.couponDetails.coupon.bannerImg}" alt="${pdict.couponDetails.coupon.id}" class="w-100">
                     </div>
@@ -46,7 +46,7 @@
             <p class="basitextloyal mb-2">
                 <isprint value="${pdict.couponDetails.coupon.content}" encoding="off" />
             </p>
-            <div class="">
+            <div class="member-detail">
                 <p class="text-danger fw-bold small mb-1">
                     ${Resource.msg("msg.qr.danger.text","account",null)}
                 </p>
@@ -54,6 +54,8 @@
                 <button class="btn btn-outline-dark w-100 mb-2 btnloyal">
                     ${Resource.msg("label.button.qr.show","account",null)}
                 </button>
+                <iscomment> Coupon Modal </iscomment>
+                <isinclude template="/account/couponQRModal" sf-toolkit="on" />
                 <!-- Description -->
                 <div class="fw-bold mb-1 d-flex align-items-center p-1" style="font-size:14px; background:#FFFBE3;">
                     <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />

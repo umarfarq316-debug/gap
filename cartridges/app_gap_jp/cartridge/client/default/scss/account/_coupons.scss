@@ -719,6 +719,11 @@
 }
 
 .member-detail {
+    .brand-img-wrap {
+        .brand-img {
+            width: rem-calc(25);
+        }
+    }
     .bardetails {
         display: flex;
         justify-content: space-between;
@@ -750,7 +755,12 @@
         padding: 0;
     }
     .modal-body {
-        padding-bottom: 24px;
+        box-shadow: none !important;
+        padding-bottom: 8px !important;
+
+        .copontext {
+            max-width: 80%;
+        }
     }
     .membshipImage {
         width: 100%;
@@ -789,7 +799,6 @@
         width: 100px;
     }
     .borderwdthloyal {
-        padding: 24px !important;
         padding-bottom: 0 !important;
     }
     .barcodeloyal {
@@ -842,11 +851,7 @@
         padding-bottom: 0 !important;
     }
     .borderloyal {
-        padding: 16px !important;
         box-shadow: none !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        padding-bottom: 0 !important;
     }
     .btnback {
         display: inline-block;
@@ -911,8 +916,6 @@
         color: black;
     }
     .storeandonline, .storesonly, .onlineonly {
-        padding-left: 16px;
-        padding-right: 16px;
         padding-bottom: 0 !important;
     }
     .newlogogbrgap img {
@@ -920,7 +923,6 @@
         height: 24px;
     }
     .newlogogbrgap {
-        display: contents;
 
         @include media-breakpoint-up(lg) {
             display: block;
@@ -941,7 +943,6 @@
     }
 }
 .loyaltyCouponsSection {
-    border: 1px solid #EBEBEB;
 
     @include media-breakpoint-up(lg) {
         padding: 0;
