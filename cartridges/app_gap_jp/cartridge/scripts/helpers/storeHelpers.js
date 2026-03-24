@@ -117,7 +117,7 @@ function lower(v){ return (v && String(v).toLowerCase()) || ""; }
  * @param {Number=} options.limit        // default 3
  * @returns {Array<{id:string,name:string,city:string,distanceKm:number|null}>}
  */
-function findNearestBopisStores(options) {
+base.findNearestBopisStores = function (options) {
     var StoreMgr = require("dw/catalog/StoreMgr");
 
     var brandCode = options && options.brand ? String(options.brand).toLowerCase() : "";
@@ -174,14 +174,14 @@ function findNearestBopisStores(options) {
     });
 
     return limit > 0 ? minimal.slice(0, limit) : minimal;
-}
+};
 
 /**
  * @param {Object} options
  * @param {String=} options.brand        // 'gap' | 'br' (optional)
  * @returns {Array<{id:string,name:string,city:string,distanceKm:number|null}>}
  */
-function getAllBopisEnabledStores(options) {
+base.getAllBopisEnabledStores = function (options) {
     var SystemObjectMgr = require("dw/object/SystemObjectMgr");
     var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
     var stores = [];
@@ -263,10 +263,10 @@ function getAllBopisEnabledStores(options) {
         stores = [];
     }
     return stores;
-}
+};
 
 /** Build a standard SFCC address object (values only) from a BM store */
-function buildFromStore(storeId) {
+base.buildFromStore = function (storeId) {
     if (!storeId) return null;
 
     var StoreMgr = require("dw/catalog/StoreMgr");
@@ -285,12 +285,6 @@ function buildFromStore(storeId) {
         countryCode: s.countryCode || 'JP',
         phone:      s.phone || ''
     };
-}
-
-module.exports = {
-    findNearestBopisStores: findNearestBopisStores,
-    getAllBopisEnabledStores: getAllBopisEnabledStores,
-    buildFromStore: buildFromStore,
-    calculateDistance: calculateDistance,
-    base: base
 };
+
+module.exports = base;

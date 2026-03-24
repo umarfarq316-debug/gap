@@ -80,6 +80,7 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     var type    = (req.querystring.type || '').toLowerCase();
     var storeId = req.querystring.storeId || '';
     var brand = (req.querystring.brand || '').toLowerCase();
+    var shippingMethodSet = false;
 
     if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
         res.redirect(URLUtils.url('Cart-Show'));
@@ -105,6 +106,11 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
             } else {
                 target.custom.fulfillmentType = 'ship';
                 target.custom.storeId = null;
+
+                if (!shippingMethodSet) {
+                    cartHelpers.setShippingMethod();
+                    shippingMethodSet = true;
+                }
             }
 
             // Clear basket store/brand if no pickup items remain
@@ -118,11 +124,20 @@ server.get('SetFulfillmentType', server.middleware.https, function (req, res, ne
     }
 
     var shippingPrice = 0;
-    basket.shipments.toArray().forEach(function (shipment) {
-        if (shipment.ID !== 'pickup') {
-            shippingPrice += shipment.shippingTotalGrossPrice.value;
+    if (basket.adjustedMerchandizeTotalGrossPrice.available) {
+        var merchandizeTotalPrice = parseInt(basket.adjustedMerchandizeTotalGrossPrice.value, 10);
+        var freeShippingAmount = basket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+        var Flag = invHelper.getBopisFlags(basket);
+        if (Flag.purePickup) {
+            shippingPrice = 0;
+        } else {
+            if (merchandizeTotalPrice < freeShippingAmount) {
+                shippingPrice = parseInt(basket.adjustedShippingTotalPrice.value, 10);
+            } else {
+                shippingPrice = 0;
+            }
         }
-    });
+    }
 
     if (!empty(storeId && !empty(brand))) {
         var summary = invHelper.checkBasketInventory(storeId, brand);
