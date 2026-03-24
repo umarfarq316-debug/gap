@@ -1,0 +1,151 @@
+
+<div class="card-body shipping-content bopis-ship-shipping-content">
+    <div class="text-subtitle-16 mt-2">${Resource.msg("bopis.checkout.shipping.subtitle","checkout",null)}</div>
+    <form class="shipping-form mt-2" autocomplete="on" novalidate
+        action="${shipmentLoopState
+            ? URLUtils.url('CheckoutAddressServices-AddNewAddress')
+            : URLUtils.url('CheckoutShippingServices-SubmitShipping')}"
+        data-address-mode="${shippingModel.matchingAddressId ? 'edit' : 'new'}"
+        <isprint value=${pdict.forms.shippingForm.attributes} encoding="off"/>
+    >
+        <isif condition="${lineItem}">
+            <input name="productLineItemUUID" type="hidden" value="${lineItem.UUID}" />
+        </isif>
+
+        <input name="originalShipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="shipmentUUID" type="hidden" value="${shippingModel.UUID}" />
+        <input name="bluefinLibraryURL" type="hidden" value="${true}"/>
+        <isif condition="${!pdict.bopisFlag.purePickup}">
+            <div class="shipping-address">
+                <isif condition="${pdict.customer.registeredUser}">
+                    <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
+                        <isinclude template="checkout/shipping/shipmentSelector" />
+                    </fieldset>
+                </isif>
+
+                <fieldset class="shipping-address-block bopis-shipping-address-block">
+                    <isinclude template="checkout/shipping/shippingAddress" />
+                </fieldset>
+
+                <iscomment>
+                    * Due for the next phase
+                    <fieldset class="shipping-method-block">
+                        <h3>${Resource.msg('heading.shipping.method', 'checkout', null)}</h3>
+
+                        <isinclude template="checkout/shipping/shippingMethod" />
+                    </fieldset>
+
+
+                    <fieldset class="gift-message-block">
+                        <isinclude template="checkout/shipping/isGift" />
+                    </fieldset>
+                </iscomment>
+            </div>
+
+            <hr class="divider mt-2" />
+            <isif condition="${pickupProductCount < 1}">
+                <a href="${URLUtils.url('Cart-Show')}" class="text-subtitle-16 d-inline-block pt-1">${Resource.msg("checkout.shipping.pickup.at.store.label","checkout",null)}</a>
+            </isif>
+
+            <div class="view-address-block ${shippingModel.shippingAddress ? '' : 'd-none' }">
+                <isinclude template="checkout/shipping/shippingCard" />
+            </div>
+        </isif>
+
+        <iscomment>
+            OOS
+            <isinclude template="checkout/shipping/multiShippingButtons" />
+        </iscomment>
+
+        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+
+        <iscomment>
+        BOPIS - Store info
+    </iscomment>
+        <isif condition="${pdict.bopisFlag.purePickup || pdict.bopisFlag.mixed}">
+            <div class="shipping-store-info ">
+                <div class="store-info-header pt-0 text-black-100 text-subtitle-16">
+                    <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />
+                </div>
+                <div class="notification-bar d-flex align-items-center">
+                    <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
+                    <span class="notification-text">
+                        <isprint value="${Resource.msg("store.pickup.message","storeLocator",null)}" encoding="on" />
+                    </span>
+                </div>
+                <div class="store-info-wrap">
+                    <div class="text-subtitle-14 mb-2">${Resource.msg("bopis.store.pickup.person.name","checkout",null)}</div>
+                    <div class="form-group col-12 pickup-lastname-input-wrapper ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="shipping-lname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            aria-describedby="form-store-lname-error"
+                            placeholder="来店する方のお名前"
+                            <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.attributes}" encoding="off"/>>
+                        <label class="form-control-label" for="shipping-lname">
+                            ${Resource.msg('label.input.pickuplName.profile','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-store-name-error"></div>
+                    </div>
+                    <div class="form-group col-12 mt-2 pickup-firstname-input-wrapper ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="shipping-fname"
+                            data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                            aria-describedby="form-store-name-error"
+                            placeholder="来店する方のお名前"
+                            <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
+                        <label class="form-control-label" for="shipping-fname">
+                            ${Resource.msg('label.input.pickupfName.profile','forms',null)}
+                        </label>
+                        <div class="invalid-feedback" id="form-store-name-error"></div>
+                    </div>
+                    <div class="store-address mt-2">
+                        <div class="store-name" >${pdict.storeDetails.name}</div>
+                        <div class="change-store-link my-1 my-md-0">
+                            <a href="${URLUtils.url('Cart-Show')}" class="change-store">
+                                <isprint value="${Resource.msg('store.change','storeLocator',null)}" encoding="on" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="store-address-wrap">
+                        <div class="store-address-label" >
+                            <isprint value="${Resource.msg("store.locator.location","storeLocator",null)}" />
+                        </div>
+                        <div class="store-address-details">
+                            <p><isprint value="${'〒' + pdict.storeDetails.postalCode.replace('-', '&#8209;')}" encoding="off" /></p>
+                            <p>
+                                <isprint value="${pdict.storeDetails.stateCode}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.city}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.address1}" encoding="on" />
+                                <isprint value="${pdict.storeDetails.address2}" encoding="on" />
+                            </p>
+                        </div>
+                    </div>
+                    <div class="store-business-hours  ">
+                        <div class="store-business-hours-label" >
+                            <isprint value="${Resource.msg("store.details.business.hours","storeLocator",null)}" encoding="on" />
+                        </div>
+                        <div class="store-timmings-details">
+                            <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible mb-0">
+                                <div class="d-flex justify-content-between">
+                                    <div class="right-header" id="current-day-opening-time"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                        <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
+                    </div>
+                </div>
+                <isif condition="${shippingProductCount < 1}">
+                    <hr class="divider mt-2" />
+                    <a href="${URLUtils.url('Cart-Show')}" class="text-subtitle-16 text-black-100 d-inline-block pt-1">${Resource.msg("checkout.shipping.delivery.option","checkout",null)}</a>
+                </isif>
+            </div>
+        </isif>
+    </form>
+</div>

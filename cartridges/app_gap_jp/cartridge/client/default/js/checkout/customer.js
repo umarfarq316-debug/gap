@@ -266,7 +266,7 @@ module.exports = {
             }
 
             $("[name=\"couponCode\"]").val($(this).data("code"));
-            $("form.promo-code-form").trigger("submit", {$target: $(this)});
+            $("form.promo-code-form").eq(0).trigger("submit", {$target: $(this)});
         });
     },
 

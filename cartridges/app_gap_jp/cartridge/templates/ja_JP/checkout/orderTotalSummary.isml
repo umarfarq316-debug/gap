@@ -2,12 +2,12 @@
 <div class="row leading-lines quantity-item order-stage-total">
     <div class="col-6 start-lines">
         <p class="order-receipt-label">
-            <span>${Resource.msg('label.order.quantity','confirmation', null)}</span>
+            <span>${Resource.msg('confirmation.label.order.quantity','confirmation', null)}</span>
         </p>
     </div>
     <div class="col-6 end-lines">
         <p class="text-right">
-            <span class="item-quantity"><b>${pdict.order.items.totalQuantity.toFixed(0)}</b></span>
+            <span class="item-quantity">${pdict.order.items.totalQuantity.toFixed(0)}</span>
         </p>
     </div>
 </div>
@@ -16,12 +16,12 @@
 <div class="row leading-lines subtotal-item order-stage-total">
     <div class="col-6 start-lines">
         <p class="order-receipt-label">
-            <span>${Resource.msg('label.total.items','checkout', null)}</span>
+            <span>${Resource.msg('confirmation.label.total.items','confirmation', null)}</span>
         </p>
     </div>
     <div class="col-6 end-lines">
         <p class="text-right">
-            <span class="sub-total"><b>${pdict.order.totals.subTotal}</b></span>
+            <span class="sub-total">${pdict.order.totals.subTotal}</span>
         </p>
     </div>
 </div>
@@ -30,12 +30,12 @@
 <div class="row order-discount order-stage-total <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
     <div class="col-8 start-lines">
         <p class="order-receipt-label">
-            <isprint value="${Resource.msg('label.order.discount', 'common', null)}" encoding="on"/>
+            <isprint value="${Resource.msg('confirmation.label.order.discount', 'confirmation', null)}" encoding="on"/>
         </p>
     </div>
     <span class="col-4 text-color-red">
-        <p class="text-right order-discount-total fw-bold">
-            <b><isprint value="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" /></b>
+        <p class="text-right order-discount-total">
+            <isprint value="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" />
         </p>
     </span>
 </div>
@@ -44,34 +44,34 @@
 <div class="row leading-lines shipping-discount order-stage-total <isif condition="${pdict.order.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
     <div class="col-6 start-lines">
         <p class="order-receipt-label">
-            <span>${Resource.msg('label.shipping.discount', 'checkout', null)}</span>
+            <span>${Resource.msg('confirmation.label.shipping.discount', 'confirmation', null)}</span>
         </p>
     </div>
     <div class="col-6 end-lines">
         <p class="text-right label-value free-shipping-qualified d-none">
-            <b><isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/></b>
+            <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}"/>
         </p>
         <div class="info">
             <isif condition="${pdict.order.shippingTotalPrice != 0}">
                 <p class="text-right label-value">
-                    <b><isprint value="${pdict.totalShippingCost}" encoding="off" /></b>
+                    <isprint value="${pdict.totalShippingCost}" encoding="off" />
                 </p>
             <iselse>
                 <p class="text-right label-value">
-                    <b><isprint value="${Resource.msg('free.shipping.message', 'cart', null)}" /></b>
+                    <isprint value="${Resource.msg('free.shipping.message', 'cart', null)}" />
                 </p>
             </isif>
         </div>
     </div>
 </div>
 
-<hr class="total-divider">
+<hr class="total-divider mt-2">
 
 <!--- Grand Total --->
 <div class="row">
     <div class="col-7 total-value">
-        <strong class="total-label">${Resource.msg('label.estimatedtotal', 'cart', null)}</strong>
-        <p class="tax-text">${Resource.msg('label.tax.included', 'cart', null)}</p>
+        <strong class="total-label fw-bold">${Resource.msg('label.estimatedtotal', 'cart', null)}</strong>
+        <p class="tax-text">${Resource.msg('confirmation.label.tax.included', 'confirmation', null)}</p>
     </div>
     <div class="col-5">
         <p class="text-right label-value grand-total">${pdict.order.totals.grandTotal}</p>

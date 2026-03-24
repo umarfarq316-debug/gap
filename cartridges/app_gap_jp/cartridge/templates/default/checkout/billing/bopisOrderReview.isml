@@ -1,0 +1,54 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
+<div class="order-review d-flex flex-column">
+    <div class="summary-container order-review-pricing-breakup py-2 d-lg-none">
+        <div class="checkout-mobile-summary-quantity d-flex justify-content-between mb-1">
+            <div>${Resource.msg('label.order.quantity','confirmation', null)}</div>
+            <div><isprint value="${pdict.order.items.totalQuantity.toFixed(0)}" encoding="off" /></div>
+        </div>
+        <div class="checkout-mobile-summary-subtotal d-flex justify-content-between mb-1">
+            <div>${Resource.msg('label.total.items','checkout', null)}</div>
+            <div><isprint value="${pdict.order.totals.subTotal}" encoding="off" /></div>
+        </div>
+        <div class="checkout-mobile-summary-discount d-flex justify-content-between mb-1 <isif condition="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value === 0}">d-none</isif>">
+            <div>${Resource.msg('label.order.discount', 'common', null)}</div>
+            <div class="text-color-red"><isprint value="${pdict.totals && pdict.totals.orderLevelDiscountTotal.value !== 0 ? "-" + pdict.totals.orderLevelDiscountTotal.formatted : ""}" encoding="on" /></div>
+        </div>
+        <div class="checkout-mobile-summary-shipping d-flex justify-content-between">
+            <div>${Resource.msg('label.shipping.discount', 'checkout', null)}</div>
+            <div>
+                <isif condition="${pdict.order.shippingTotalPrice != 0}">
+                    <p class="text-right label-value">
+                        <b><isprint value="${pdict.totalShippingCost}" encoding="off" /></b>
+                    </p>
+                <iselse>
+                    <p class="text-right label-value">
+                        <b><isprint value="${Resource.msg('free.shipping.message', 'cart', null)}" /></b>
+                    </p>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <span class="total-order-review d-flex flex-row">
+        <span class="total-label">
+            ${Resource.msg('order.review.total', 'confirmation', null)}
+            <span class="tax-included-text">
+                <isprint value="${Resource.msg('order.review.tax.included', 'confirmation', null)}" encoding="on" />
+            </span>
+        </span>
+        <span class="total-amount">
+            ${pdict.order.priceTotal}
+        </span>
+    </span>
+    <div class="user-acknowledgement-text">
+        <isif condition="${IsGAPBrand}">
+            <iscontentasset aid="order-review-user-acknowledgement" />
+        <iselse>
+            <iscontentasset aid="order-review-user-acknowledgement-br" />
+        </isif>
+    </div>
+    <div class="alert alert-danger error-message payment-error mb-0 pb-0 pt-2" role="alert">
+            <p class="payment-error-message-text  mb-0"></p>
+    </div>
+</div>

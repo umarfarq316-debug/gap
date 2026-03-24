@@ -7,6 +7,7 @@ var base = module.superModule;
 */
 var Resource = require("dw/web/Resource");
 var Order = require("dw/order/Order");
+var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
 
 var RESOURCES = {
     noSelectedPaymentMethod: Resource.msg("error.no.selected.payment.method", "creditCard", null),
@@ -22,13 +23,25 @@ var RESOURCES = {
     shippingAddress: Resource.msg("label.order.shipping.address", "confirmation", null),
     addressIncomplete: Resource.msg("heading.address.incomplete", "checkout", null),
     giftMessage: Resource.msg("heading.gift.message", "checkout", null),
-    lastFour: Resource.msg("payment.card.last.four.digit", "confirmation", null)
+    lastFour: Resource.msg("payment.card.last.four.digit", "confirmation", null),
+    billingAddressHeader: Resource.msg("label.order.billing.address", "confirmation", null)
 };
 
 module.exports = function OrderModel(lineItemContainer, options) {
     base.call(this, lineItemContainer, options);
     this.resources = RESOURCES;
-    this.shippingTotalPrice = parseInt(lineItemContainer.adjustedShippingTotalPrice.value, 10);
+    var merchandizeTotalPrice = lineItemContainer.adjustedMerchandizeTotalGrossPrice.available ? lineItemContainer.adjustedMerchandizeTotalGrossPrice.value : null;
+    var freeShippingAmount = lineItemContainer.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+    var Flag = invHelper.getBopisFlags(lineItemContainer);
+    if (Flag.purePickup) {
+        this.shippingTotalPrice = 0;
+    } else {
+        if (merchandizeTotalPrice < freeShippingAmount) {
+            this.shippingTotalPrice = parseInt(lineItemContainer.adjustedShippingTotalPrice.value, 10);
+        } else {
+            this.shippingTotalPrice = 0;
+        }
+    }
 
     // Add order token to the order model
     // This is used to safe access the order in the order confirmation page and subsequent actions

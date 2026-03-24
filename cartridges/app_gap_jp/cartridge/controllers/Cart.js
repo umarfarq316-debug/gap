@@ -67,6 +67,92 @@ server.post('BlackBoxId', function (req, res, next) {
 });
 
 
+server.get('SetFulfillmentType', server.middleware.https, function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var URLUtils  = require('dw/web/URLUtils');
+    var Transaction = require('dw/system/Transaction');
+
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelpers = require('*/cartridge/scripts/cart/cartHelpers');
+
+    var basket = BasketMgr.getCurrentBasket();
+    var pliUUID = req.querystring.pliUUID;
+    var type    = (req.querystring.type || '').toLowerCase();
+    var storeId = req.querystring.storeId || '';
+    var brand = (req.querystring.brand || '').toLowerCase();
+    var shippingMethodSet = false;
+
+    if (!basket || !pliUUID || (type !== 'ship' && type !== 'pickup')) {
+        res.redirect(URLUtils.url('Cart-Show'));
+        return next();
+    }
+
+    var target = basket.getAllProductLineItems().toArray().find(function (p) {
+        return String(p.UUID) === pliUUID;
+    });
+
+    if (target) {
+        Transaction.wrap(function () {
+            if (type === 'pickup') {
+                var storeId = basket.getDefaultShipment() && basket.getDefaultShipment().custom.fromStoreId;
+                if (storeId) {
+                    target.custom.fulfillmentType = 'pickup';
+                    target.custom.storeId = String(storeId);
+                } else {
+                    // no store selected yet → ship
+                    target.custom.fulfillmentType = 'ship';
+                    target.custom.storeId = null;
+                }
+            } else {
+                target.custom.fulfillmentType = 'ship';
+                target.custom.storeId = null;
+
+                if (!shippingMethodSet) {
+                    cartHelpers.setShippingMethod();
+                    shippingMethodSet = true;
+                }
+            }
+
+            // Clear basket store/brand if no pickup items remain
+            // invHelper.clearSelectionIfNoPickup(basket);
+            // Rebuild shipments so pickup PLIs live in the pickup shipment and get the 'express' method
+            // invHelper.ensureShipments(basket);
+            cartHelpers.syncShipmentsForBopis(basket);
+            //just in case, recalculate basket
+            basketCalculationHelpers.calculateTotals(basket);
+        });
+    }
+
+    var shippingPrice = 0;
+    if (basket.adjustedMerchandizeTotalGrossPrice.available) {
+        var merchandizeTotalPrice = parseInt(basket.adjustedMerchandizeTotalGrossPrice.value, 10);
+        var freeShippingAmount = basket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+        var Flag = invHelper.getBopisFlags(basket);
+        if (Flag.purePickup) {
+            shippingPrice = 0;
+        } else {
+            if (merchandizeTotalPrice < freeShippingAmount) {
+                shippingPrice = parseInt(basket.adjustedShippingTotalPrice.value, 10);
+            } else {
+                shippingPrice = 0;
+            }
+        }
+    }
+
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand);
+        summary = !empty(summary) ? summary : null;
+        res.json({
+            summary: encodeURIComponent(JSON.stringify(summary)),
+            shippingPrice: shippingPrice,
+            totalPrice: basket.adjustedMerchandizeTotalGrossPrice.value + shippingPrice
+        });
+    }
+    return next();
+});
+
+
 /**
  * Cart-RemoveProductLineItem : The Cart-RemoveProductLineItem endpoint removes a product line item from the basket
  * @name Base/Cart-RemoveProductLineItem
@@ -92,6 +178,7 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var CartModel = require("*/cartridge/models/cart");
     var StringUtils = require("dw/util/StringUtils");
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var currentBasket = BasketMgr.getCurrentBasket();
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     cartHelper.setShippingMethod();
@@ -103,6 +190,14 @@ server.append("RemoveProductLineItem", function (req, res, next) {
 
     var earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
 
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var summary = invHelper.checkBasketInventory(storeId, brand, false);
+        if (summary && summary.ok) {
+            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode: 'remove', targetUUID: req.querystring.uuid});
+        }
+    }
     res.json({
         message:toastMessage,
         isSaveLater : isSaveLater,
@@ -112,7 +207,8 @@ server.append("RemoveProductLineItem", function (req, res, next) {
         basket: basketModel,
         freeShippingAmount : freeShippingAmount,
         freeShippingAmountFormatted: StringUtils.formatInteger(freeShippingAmount),
-        earnedRewardPoints: earnedRewardPoints
+        earnedRewardPoints: earnedRewardPoints,
+        summary : summary
     });
 
     return next();
@@ -129,11 +225,20 @@ server.prepend("Show", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var JSONHelper = require("*/cartridge/scripts/helpers/json");
-    cartHelper.setShippingMethod();
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var anonymousListHelper = require("*/cartridge/scripts/helpers/anonymousListHelper");
     var anonymousList = anonymousListHelper.getAnonymousListForCustomer(req.currentCustomer);
     var BasketMgr = require("dw/order/BasketMgr");
     var currentBasket = BasketMgr.getCurrentBasket();
+    // 1) Make sure shipments follow line-item fulfillment (pure / mixed / pure ship)
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
+    var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var flags = bopisHelper.getBopisFlags(currentBasket);
+    if (flags.pureShip) {
+        // normal GAP/BR order – OK to set standardShipping / standardShippingBR
+        cartHelper.setShippingMethod();
+    }
     if (session.custom.couponLineItemValid === false) {
         session.custom.couponLineItemValid = true;
     }
@@ -150,9 +255,12 @@ server.prepend("Show", function (req, res, next) {
         viewData.isAllSaveLater = currentBasket.getAllProductLineItems().length == 0 && !empty(anonymousList) ? true : false;
         viewData.isLineItemAvailable = currentBasket.getAllProductLineItems().length == 0 ? false : true;
     }
-    // require('dw/system/Transaction').wrap(function () {
-    //     currentBasket.custom.blackboxdeviceid = "asdasd";
-    // });
+    var bopisEnabled = preferences.isEnabled("enableBOPIS");
+    if (!bopisEnabled) {
+        invHelper.resetPickupForAllShipments(currentBasket, bopisEnabled);
+        cartHelper.setShippingMethod();
+    }
+    viewData.isBopisFeatureEnabled = bopisEnabled;
     viewData.earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
@@ -164,11 +272,13 @@ server.append("Show", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var URLUtils = require("dw/web/URLUtils");
     var ShippingMgr = require("dw/order/ShippingMgr");
-
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     seoHelper.getSeoPageTitle(req.pageMetaData, "cart.show");
 
     var currentCustomer = req.currentCustomer.raw;
@@ -195,7 +305,18 @@ server.append("Show", function (req, res, next) {
     viewData.promoCalloutLength = preferences.getValueFromBrandSpecificJson("promoCalloutLength") || 34;
     viewData.isCRMCustomer = isCRMCustomer;
     viewData.isCRMEnabled = isCRMEnabled;
+    viewData.brandCode = 'gap';    // or 'br' / derive from basket
+    viewData.lat= "";           // e.g., from a cookie if you store it
+    viewData.long= "";
 
+    if (currentBasket) {
+        var pickupInfo = invHelper.getPickupStoreInfo(currentBasket);
+        if (pickupInfo.storeId && pickupInfo.brand) {
+            var summary = invHelper.checkBasketInventory(pickupInfo.storeId, pickupInfo.brand);
+            viewData.summary = summary;
+        }
+    }
+    
     if (isCRMEnabled && isCRMCustomer) {
         var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
         var MarigoldCouponListModel = new MarigoldCouponsList();
@@ -207,10 +328,20 @@ server.append("Show", function (req, res, next) {
 
     if (currentBasket) {
         if (currentBasket.adjustedMerchandizeTotalGrossPrice.available) {
-            viewData.merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            var merchandizeTotalPrice = parseInt(currentBasket.adjustedMerchandizeTotalGrossPrice.value, 10);
+            viewData.merchandizeTotalPrice = merchandizeTotalPrice;
             freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
             viewData.freeShippingAmount = freeShippingAmount;
-            viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
+            var Flag = invHelper.getBopisFlags(currentBasket);
+            if (Flag.purePickup) {
+                viewData.shippingPrice = 0;
+            } else {
+                if (merchandizeTotalPrice < freeShippingAmount) {
+                    viewData.shippingPrice = parseInt(currentBasket.adjustedShippingTotalPrice.value, 10);
+                } else {
+                    viewData.shippingPrice = 0;
+                }
+            }
         }
         res.setViewData(viewData);
     }
@@ -498,6 +629,8 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     var ProductLineItemsModel = require("*/cartridge/models/productLineItems");
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
+    var selectedStoreId = null;
 
     currentBasket = BasketMgr.getCurrentOrNewBasket();
     var previousBonusDiscountLineItems = currentBasket.getBonusDiscountLineItems();
@@ -556,6 +689,34 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
                 });
             }
             if (!result.error) {
+                var bopisEnabled = preferences.isEnabled("enableBOPIS");
+
+                if (bopisEnabled && result.uuid) {
+
+                    selectedStoreId = currentBasket.defaultShipment && currentBasket.defaultShipment.custom && currentBasket.defaultShipment.custom.fromStoreId;
+                    if (selectedStoreId) {
+
+                        var brand = null;
+                        try {
+                            var addedPLI = currentBasket.getProductLineItem(result.uuid);
+                            if (addedPLI && addedPLI.product && addedPLI.product.custom) {
+                                brand = addedPLI.product.custom.brand || null;
+                            }
+                        } catch (e) {}
+
+                        // Runnning inventory check for selected store
+                        var summary = invHelper.checkBasketInventory(selectedStoreId, brand, true, {targetUUID: result.uuid});
+
+                        if (summary && summary.ok) {
+                            invHelper.applyBopisAvailabilityToPLIs(currentBasket, summary, {mode : "add", targetUUID: result.uuid});
+                            var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+                            var productLineItem = COHelpers.getProductLineItem(currentBasket, result.uuid);
+                            if (productLineItem && productLineItem.custom.fulfillmentType === 'pickup') {
+                                cartHelper.syncShipmentsForBopis(currentBasket);
+                            }
+                        }
+                    }
+                }
                 cartHelper.ensureAllShipmentsHaveMethods(currentBasket);
                 basketCalculationHelpers.calculateTotals(currentBasket);
             }
@@ -572,6 +733,13 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             viewData.balance_amount = StringUtils.formatInteger(freeShippingAmount - merchandizeTotalPrice);
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
         }
+    }
+    var storeId = req.form.storeId || selectedStoreId;
+    var brand   = (req.form.brand || '').toLowerCase();
+    if (!empty(storeId) && !empty(brand)) {
+        // Only get summary for frontend display, do not update fulfillmentType for other items
+        var summary = invHelper.checkBasketInventory(storeId, brand, true, {targetUUID: result.uuid});
+        viewData.summary = summary;
     }
     res.setViewData(viewData);
 
@@ -705,6 +873,156 @@ server.append("MiniCartShow", function (req, res, next) {
  * @param {returns} - json
  * @param {serverfunction} - get
  */
+server.replace('UpdateQuantity', function (req, res, next) {
+    var BasketMgr = require('dw/order/BasketMgr');
+    var Resource = require('dw/web/Resource');
+    var Transaction = require('dw/system/Transaction');
+    var URLUtils = require('dw/web/URLUtils');
+    var CartModel = require('*/cartridge/models/cart');
+    var collections = require('*/cartridge/scripts/util/collections');
+    var cartHelper = require('*/cartridge/scripts/cart/cartHelpers');
+    var basketCalculationHelpers = require('*/cartridge/scripts/helpers/basketCalculationHelpers');
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');   
+    var ProductInventoryMgr = require("dw/catalog/ProductInventoryMgr"); 
+    var currentBasket = BasketMgr.getCurrentBasket();
+
+    if (!currentBasket) {
+        res.setStatusCode(500);
+        res.json({
+            error: true,
+            redirectUrl: URLUtils.url('Cart-Show').toString()
+        });
+
+        return next();
+    }
+
+    var productId = req.querystring.pid;
+    var updateQuantity = parseInt(req.querystring.quantity, 10);
+    var uuid = req.querystring.uuid;
+    var productLineItems = currentBasket.productLineItems;
+    var matchingLineItem = collections.find(productLineItems, function (item) {
+        return item.productID === productId && item.UUID === uuid;
+    });
+    var availableToSell = 0;
+
+    var totalQtyRequested = 0;
+    var qtyAlreadyInCart = 0;
+    var minOrderQuantity = 0;
+    var perpetual = false;
+    var canBeUpdated = false;
+    var bundleItems;
+    var bonusDiscountLineItemCount = currentBasket.bonusDiscountLineItems.length;
+    var storeId = req.querystring.storeId || null;
+    var storeVal;
+    var shippingVal;
+
+    if (matchingLineItem) {
+        if (matchingLineItem.product.bundle) {
+            bundleItems = matchingLineItem.bundledProductLineItems;
+            canBeUpdated = collections.every(bundleItems, function (item) {
+                var quantityToUpdate = updateQuantity *
+                    matchingLineItem.product.getBundledProductQuantity(item.product).value;
+                qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
+                    item.productID,
+                    productLineItems,
+                    item.UUID
+                );
+                totalQtyRequested = quantityToUpdate + qtyAlreadyInCart;
+                availableToSell = item.product.availabilityModel.inventoryRecord.ATS.value;
+                perpetual = item.product.availabilityModel.inventoryRecord.perpetual;
+                minOrderQuantity = item.product.minOrderQuantity.value;
+                return (totalQtyRequested <= availableToSell || perpetual) &&
+                    (quantityToUpdate >= minOrderQuantity);
+            });
+        } else {
+            var storeATS = null;
+            var shippingATS = null;
+            var isStorePerpetual = false;
+            var isShippingPerpetual = false;
+            // To get Delivery ATS 
+            shippingATS = matchingLineItem.product.availabilityModel.inventoryRecord.ATS.value;
+            isShippingPerpetual = matchingLineItem.product.availabilityModel.inventoryRecord.perpetual;
+            if (storeId) {
+                var StoreMgr = require('dw/catalog/StoreMgr');
+                var store = StoreMgr.getStore(storeId);
+                if (store && store.custom && store.custom.inventoryListId) {
+                    var invList = ProductInventoryMgr.getInventoryList(store.custom.inventoryListId);
+                    if (invList) {
+                        var result = invHelper.availabilityForProduct(invList, productId);
+                        storeATS = result.ats;
+                        isStorePerpetual = result.perpetual;
+                    }
+                }
+            }
+            storeVal = isStorePerpetual ? Number.MAX_SAFE_INTEGER : (storeATS !== null ? storeATS : 0);
+            shippingVal = isShippingPerpetual ? Number.MAX_SAFE_INTEGER : (shippingATS !== null ? shippingATS : 0);
+            if (storeId != "null") {
+                availableToSell = Math.max(storeVal, shippingVal);
+                perpetual = isStorePerpetual || isShippingPerpetual;
+            } else {
+                availableToSell = shippingVal;
+                perpetual = isShippingPerpetual;
+            }
+            
+            qtyAlreadyInCart = cartHelper.getQtyAlreadyInCart(
+                productId,
+                productLineItems,
+                matchingLineItem.UUID
+            );
+            totalQtyRequested = updateQuantity + qtyAlreadyInCart;
+            minOrderQuantity = matchingLineItem.product.minOrderQuantity.value;
+            canBeUpdated = (totalQtyRequested <= availableToSell || perpetual) &&
+                (updateQuantity >= minOrderQuantity);
+        }
+    }
+
+    if (canBeUpdated) {
+        Transaction.wrap(function () {
+            matchingLineItem.setQuantityValue(updateQuantity);
+
+            var previousBounsDiscountLineItems = collections.map(currentBasket.bonusDiscountLineItems, function (bonusDiscountLineItem) {
+                return bonusDiscountLineItem.UUID;
+            });
+
+            basketCalculationHelpers.calculateTotals(currentBasket);
+            if (currentBasket.bonusDiscountLineItems.length > bonusDiscountLineItemCount) {
+                var prevItems = JSON.stringify(previousBounsDiscountLineItems);
+
+                collections.forEach(currentBasket.bonusDiscountLineItems, function (bonusDiscountLineItem) {
+                    if (prevItems.indexOf(bonusDiscountLineItem.UUID) < 0) {
+                        bonusDiscountLineItem.custom.bonusProductLineItemUUID = matchingLineItem.UUID; // eslint-disable-line no-param-reassign
+                        matchingLineItem.custom.bonusProductLineItemUUID = 'bonus';
+                        matchingLineItem.custom.preOrderUUID = matchingLineItem.UUID;
+                    }
+                });
+            }
+        });
+    }
+
+    if (matchingLineItem && canBeUpdated) {
+        var basketModel = new CartModel(currentBasket);
+        res.json(basketModel);
+    } else {
+        res.setStatusCode(500);
+        res.json({
+            errorMessage: Resource.msg('error.cannot.update.product.quantity', 'cart', null)
+        });
+    }
+    return next();
+});
+
+/**
+ * Cart-UpdateQuantity : The Cart-UpdateQuantity endpoint handles updating the quantity of a product line item in the basket
+ * @name Base/Cart-UpdateQuantity
+ * @function
+ * @memberof Cart
+ * @param {querystringparameter} - pid - the product id
+ * @param {querystringparameter} - quantity - the quantity to be updated for the line item
+ * @param {querystringparameter} -  uuid - the universally unique identifier of the product object
+ * @param {category} - sensitive
+ * @param {returns} - json
+ * @param {serverfunction} - get
+ */
 server.append("UpdateQuantity", function (req, res, next) {
     var Resource = require("dw/web/Resource");
     var storefrontpreferences = require("*/cartridge/config/preferences.js");
@@ -712,6 +1030,7 @@ server.append("UpdateQuantity", function (req, res, next) {
     var cartHelper = require("*/cartridge/scripts/cart/cartHelpers");
     var Transaction = require("dw/system/Transaction");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var invHelper  = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var StringUtils = require("dw/util/StringUtils");
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
@@ -724,7 +1043,13 @@ server.append("UpdateQuantity", function (req, res, next) {
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
-
+    var storeId = req.querystring.storeId || '';
+    var brand   = (req.querystring.brand || '').toLowerCase();
+    if (!empty(storeId && !empty(brand))) {
+        var updatedUUID = req.querystring.uuid;
+        var summary = invHelper.checkBasketInventory(storeId, brand, true, updatedUUID);
+        viewData.summary = summary;
+    }
     var isPLEnabled = storefrontpreferences.enablePurchaseLimit;
     var result = {};
     if (isPLEnabled === true) {

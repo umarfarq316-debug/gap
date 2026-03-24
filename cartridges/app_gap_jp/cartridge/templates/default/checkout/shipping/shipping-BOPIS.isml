@@ -1,0 +1,69 @@
+<div class="card ghost-state shipping">
+    <div class="card-header">
+        <h2 class="card-header-custom">
+            <span class="checkout-step-mark disabled-state">
+                <isprint value="${Resource.msg('checkout.shipping.mark', 'checkout', null)}" encoding="on" />
+            </span>
+            <isprint value="${Resource.msg('checkout.shipping.title', 'checkout', null)}" />
+        </h2>
+    </div>
+</div>
+
+<div class="card shipping-section">
+    <div class="single-shipping">
+        <isset name="shippingModel" value="${pdict.order.shipping[0]}" scope="page" />
+        <isset name="shipmentLoopState" value="${null}" scope="page" />
+        <isset name="lineItem" value="${null}" scope="page" />
+        <div data-shipment-uuid="${shippingModel.UUID}">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h2 class="card-header-custom">
+                    <span class="checkout-step-mark">
+                        ${Resource.msg('checkout.shipping.mark', 'checkout', null)}
+                    </span>
+                    <isprint value="${Resource.msg('bopis.checkout.shipping.title', 'checkout', null)}" />
+                </h2>
+                <div class="pull-left">
+                    <isprint value="${Resource.msg('label.mandatory.mark.message', 'checkout', null)}" />
+                </div>
+            </div>
+
+            <div class="shipping-error"></div>
+
+            <isinclude template="checkout/shipping/shipmentCard-BOPIS" />
+        </div>
+
+        <div class="invalid-address-err-message msg2 bluefin-error-message">
+            ${Resource.msg("address.service.invalid.address.error","address",null)}
+        </div>
+        <div class="col-12 next-step-button-shipping next-step-button d-none">
+            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping" ${(pdict.order.usingMultiShipping || shipmentLoopState) || (pdict.customer.addresses && pdict.customer.addresses.length > 0)|| pdict.addressList.length != 0 ? '' : 'disabled'}>
+                <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
+            </button>
+        </div>
+        
+        <div class="col-12 js-address-validate validate-shipping-address">
+            <button class="btn btn-primary btn-block submit-shipping w-100" type="submit" name="submit" value="submit-shipping"
+                data-href="${URLUtils.url("Address-Validate", "formType", "SHIPPING")}"
+                data-form-id="${pdict.CurrentForms.shipping.htmlName}"
+                >
+                <isprint value="${Resource.msg("button.payment.continue", "checkout", null)}" />
+            </button>
+        </div>
+    </div>
+    <iscomment>
+    OOS
+    <div class="multi-shipping">
+        <isloop items="${pdict.order.shipping}" var="shippingModel" status="shipmentLoopState">
+            <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                <div class="card" data-shipment-uuid="${shippingModel.UUID}">
+                    <div class="card-header">
+                        <isinclude template="checkout/productCard/productShippingCard" />
+                    </div>
+
+                    <isinclude template="checkout/shipping/shipmentCard" />
+                </div>
+            </isloop>
+        </isloop>
+    </div>
+    </iscomment>
+</div>

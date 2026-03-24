@@ -2,7 +2,7 @@
 <input type="hidden" class="store-inventory" value="${URLUtils.url('StoreInventorySearch-UpdatePrefecture')}">
 <input type="hidden" class="get-stores" value="${URLUtils.url('StoreInventorySearch-GetStores')}">
 <input type="hidden" class="prodId" value="">
-<div class="form-group field-main field-standard region-selector col-12  mt-0 mb-3 <isif condition="${!!pdict.storeForm.storeField.region.mandatory === true}">required</isif>">
+<div class="form-group field-main field-standard region-selector col-12 mt-0 mb-2 <isif condition="${!!pdict.storeForm.storeField.region.mandatory === true}">required</isif>">
     <div class="d-flex flex-row mx-0 g-0 gap-1">
         <div class="form-group field-main required mb-0">
             <select id="regionSelect"
@@ -20,7 +20,7 @@
         </div>
     </div>
 </div>
-<div class="form-group field-main field-standard district-selector col-12   mt-0 mb-3 <isif condition="${!!pdict.storeForm.storeField.district.mandatory === true}">required</isif>">
+<div class="form-group field-main field-standard district-selector col-12 mt-0 <isif condition="${!!pdict.storeForm.storeField.district.mandatory === true}">required</isif>">
     <div class="d-flex flex-row mx-0 g-0 gap-1">
         <div class="district-field form-group field-main required mb-0">
             <select id="district"

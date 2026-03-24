@@ -9,7 +9,6 @@
             <isinlinesvg svg_src="icon-coupon" svg_width="24" />
             <p class="mb-0">${Resource.msg('label.coupons.heading','cart',null)}</p>
         </div>
-        <hr class="line-header-divider">
         <isif condition="${customer.authenticated && pdict.isCRMCustomer}">
             <isif condition="${pdict.CouponListModel.empty && !!pdict.CouponListModel.serviceErrorMessage}">
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -84,7 +83,7 @@
                 <p class="rewards-coupon-text mb-0">
                     <isprint value="${Resource.msg('label.coupons.available','cart',null)}" />
                 </p>
-                <p class="rewards-redeem-text mb-1">
+                <p class="rewards-redeem-text mb-0">
                     <span class="login-link-text">
                         <a href="${URLUtils.url("Login-Show","action","crm_upgrade","sign_in","true")}" target="_blank" rel="noopener">
                             <isprint value="${Resource.msg('label.coupons.membership','cart',null)}" />

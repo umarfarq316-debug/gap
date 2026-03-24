@@ -5,7 +5,7 @@
     // loadScript function is already present on the website
 
          // Loads chat internal service scripts and calls window.embedded_svc.init()
-        window.PS_EmbeddedChat.load(
+        window.GAP_MessagingForWeb_JP.load(
             {
                 // Parameter controls chat tab visibility on the page
                 // - true, the chat tab is visible (user can initiate a new chat session and continue existing session)

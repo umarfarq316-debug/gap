@@ -76,32 +76,7 @@
                                 </div>
                             </isif>
                         </isif>
-  
-                        
-                     
                         <isinclude template="checkout/confirmation/confirmationDetails" />
-                        <div class="col-12 d-lg-none">
-                            <div class="card">
-                                <div class="card-body p-2">
-                                    <isinclude template="checkout/orderProductSummary" />
-                                    <div class="order-status">
-                                        <div class="row">
-                                            <div class="col-6 text-left">
-                                                <isprint value="${Resource.msg('order.status', 'checkout', null)}" encoding="on" />:
-                                            </div>
-                                            <div class="col-6 text-right">
-                                                <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="checkout-order-total-summary">
-                                        <div class="order-total-summary">
-                                            <isinclude template="checkout/orderTotalSummary" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         <isif condition="${brandHelper.isGAPBrand()}">
                             <div class="col-12">
                                 <isslot id="order-confirmation-recommendation-gap" context="global" description="Reccommended products for GAP order confirmation page" />
@@ -113,7 +88,7 @@
                         </isif>
                     </div>
                     <div class="col right">
-                        <div class="col-12 d-none d-lg-block">
+                        <div class="col-12 d-none">
                             <div class="card">
                                 <div class="card-body p-2">
                                     <isinclude template="checkout/orderProductSummary" />
@@ -125,11 +100,6 @@
                                             <div class="col-6 text-right">
                                                 <isprint value="${Resource.msg('order.status.processing', 'checkout', null)}" encoding="on" />
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="checkout-order-total-summary">
-                                        <div class="order-total-summary">
-                                            <isinclude template="checkout/orderTotalSummary" />
                                         </div>
                                     </div>
                                 </div>

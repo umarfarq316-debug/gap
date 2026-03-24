@@ -9,6 +9,7 @@ var Calendar = require("dw/util/Calendar");
 var MappingMgr=require("dw/util/MappingMgr");
 var addressValidationHelper = require("*/cartridge/scripts/helpers/addressValidationHelper");
 var AddressValidatorConfig = require("*/cartridge/scripts/AddressValidatorConfig");
+var applePayHelper = require("*/cartridge/scripts/helpers/applePayHelper");
 
 
 /**
@@ -271,7 +272,8 @@ function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, 
     var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
     address.postal_code = formattedStateCode;     
     
-    if (basket.custom.applePayOrder === "yes") {
+    var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
+    if (isApplePayOrder) {
         var prefName = getPrefectureName(formattedStateCode.substring(0,2));
         address.state_province_name = prefName;
         address.state_province_code = getStateCode(prefName);  
@@ -281,6 +283,82 @@ function copyAddressToObjectNewAPI(apiAddress, email, address, shippingAddress, 
     }  
    
     address.verificationStatus = apiAddress.custom.verificationStatus ? Enums.AVS_STATUS.Verified : Enums.AVS_STATUS.NotVerified;
+    return address;
+}
+
+function copyAddressToObjectNew(order, apiAddress, email, emailKey) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var addresses = [];
+    var address = {
+        type : "SHIP",
+        first_name: apiAddress.firstName,
+        last_name: apiAddress.lastName,
+        company_name: apiAddress.companyName || "Self",
+        address_line_1: apiAddress.address1,
+        address_line_2: apiAddress.address2 || "",
+        address_line_3: "",
+        city: apiAddress.city,
+        county_name: getCountryName(apiAddress.countryCode.value),
+        postal_code: apiAddress.postalCode,
+        country_code: apiAddress.countryCode.value,
+        country_name: Enums.Brand.MARKET_CODE_DEFAULT,
+        verification_status: apiAddress.custom.verificationStatus ? "VERIFIED" : Enums.AVS_STATUS.Validated,
+        residential_address_flag: true,
+    };
+
+    if (order.custom.applePayOrder === "yes") {
+        var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
+        address.postal_code = formattedStateCode;         
+        var prefName = getPrefectureName(formattedStateCode.substring(0,2));
+        address.state_province_name = prefName;
+        address.state_province_code = getStateCode(prefName);  
+    } else {
+        address.state_province_code = getStateCode(apiAddress.stateCode);
+        address.state_province_name = apiAddress.stateCode;
+    } 
+
+    if (email) {
+        address[emailKey || "email"] = email;
+    }
+    address.phone_number = apiAddress.phone;
+    addresses.push(address);
+    return addresses; 
+}
+
+function copyAddressToObjectOMSAPI(order, apiAddress, email, emailKey) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var address = {
+        type : "BILLING",
+        first_name: apiAddress.firstName,
+        last_name: apiAddress.lastName,
+        company_name: apiAddress.companyName || "Self",
+        address_line_1: apiAddress.address1,
+        address_line_2: apiAddress.address2 || "",
+        address_line_3: "",
+        city: apiAddress.city,
+        county_name: "",
+        postal_code: apiAddress.postalCode,
+        country_code: apiAddress.countryCode.value,
+        country_name: Enums.Brand.MARKET_CODE_DEFAULT,
+        verification_status: apiAddress.custom.verificationStatus ? "VALIDATED" : Enums.AVS_STATUS.Validated,
+        residential_address_flag: true,
+    };
+
+    if (order.custom.applePayOrder === "yes") {
+        var formattedStateCode = applePayHelper.formatStateCode(apiAddress.postalCode);  
+        address.postal_code = formattedStateCode;         
+        var prefName = getPrefectureName(formattedStateCode.substring(0,2));
+        address.state_province_name = prefName;
+        address.state_province_code = getStateCode(prefName);  
+    } else {
+        address.state_province_code = getStateCode(apiAddress.stateCode);
+        address.state_province_name = apiAddress.stateCode;
+    } 
+
+    if (email) {
+        address[emailKey || "email"] = email;
+    }
+    address.phone_number = apiAddress.phone;
     return address;
 }
 /**
@@ -383,5 +461,7 @@ module.exports = {
     getProductBrand: getProductBrand,
     copyAddressToObjectNewAPI: copyAddressToObjectNewAPI,
     getPrefectureName: getPrefectureName,
-    validateApplePayAddress: validateApplePayAddress
+    validateApplePayAddress: validateApplePayAddress,
+    copyAddressToObjectNew: copyAddressToObjectNew,
+    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI
 };

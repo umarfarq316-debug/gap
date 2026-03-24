@@ -247,6 +247,19 @@ module.exports = function () {
         }
     });
 
+    
+    // $('.onlybr').each(function () {
+    //     if ($(this).find('.has-br').length === 0) {
+    //         $(this).hide();
+    //     }
+    // });
+
+    // $('.onlygap').each(function () {
+    //     if ($(this).find('.has-gap').length === 0) {
+    //         $(this).hide();
+    //     }
+    // });
+
     // ==== In the first page ====
     $(document).ready(function () {
         if (localStorage.getItem("showCancelPopup") === "1") {
@@ -267,6 +280,15 @@ module.exports = function () {
             $(".orderErrorModal").removeClass("d-none");
             localStorage.removeItem("showErrorPopup");
         }
+
+        $(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sourceApp = urlParams.get('sourceApp');
+
+            if (sourceApp === 'nativeAppLogin') {
+                sessionStorage.setItem("sourceApp", sourceApp);
+            }
+        });
     });
 
     $("body").on("click", ".searchbarpdp", function () {

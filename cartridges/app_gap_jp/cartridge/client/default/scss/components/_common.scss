@@ -359,3 +359,71 @@ body {
     border-right: 8px solid transparent;
     border-bottom: 8px solid #333;
 }
+
+//Custom tooltip
+.custom-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltiptext {
+    visibility: hidden;
+    background-color: $tooltip-bg-grey;
+    color: $white;
+    padding: 1rem;
+    position: absolute;
+    z-index: 1000;
+    top: 36px;
+    left: 0;
+    border-radius: 0.3rem;
+    min-width: 320px;
+    max-width: 480px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.custom-tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.divider {
+    margin: 8px 0;
+    border-top: 1px solid #E6E9EF;
+    opacity: 1;
+}
+
+.text-subtitle-12 {
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.text-subtitle-14 {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.text-subtitle-16 {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.text-black-80 {
+    color: $davy;
+}
+
+.text-black-90 {
+    color: $tundora;
+}
+
+.text-black-100 {
+    color: $disabled-grey;
+}
+
+.font-weight-400 {
+    font-weight: 400;
+}
+
+.font-weight-500 {
+    font-weight: 500;
+}

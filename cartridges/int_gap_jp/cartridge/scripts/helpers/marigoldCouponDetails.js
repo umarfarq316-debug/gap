@@ -22,6 +22,31 @@ MarigoldCouponDetails.prototype.init = function () {
         if (coupon == null) {
             return this;
         }
+
+        if (!empty(coupon.coupon.barcode)) {
+            const barcode = coupon.coupon.barcode;
+
+            barcodeCountMap[barcode] = (barcodeCountMap[barcode] || 0) + 1;
+
+            if (seenInstanceMap[barcode]) {
+                // Duplicate
+                this.empty = true;
+            } else {
+                // First time seeing this barcode
+                seenInstanceMap[barcode] = this; // <-- store reference to this instance
+                deduplicatedCoupons.push(barcode);
+                this.empty = false;
+            }
+
+            // Always set usesLeft to the current total so far
+            this.usesLeft = barcodeCountMap[barcode];
+
+            // But if it's the first seen coupon, update its usesLeft again to final count
+            if (seenInstanceMap[barcode] && seenInstanceMap[barcode] !== true) {
+                seenInstanceMap[barcode].usesLeft = barcodeCountMap[barcode];
+            }
+        }
+
         var applicableCouponBrands = require("*/cartridge/scripts/helpers/brandCouponHelper");
         var couponBrandIDs=require("*/cartridge/scripts/helpers/brandCouponHelper").getValidCouponBrands(coupon.offer.categories);
         var applicableBrands = applicableCouponBrands.getApplicableBrands();
