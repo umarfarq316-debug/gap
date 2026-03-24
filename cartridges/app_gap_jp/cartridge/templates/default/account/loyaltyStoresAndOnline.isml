@@ -46,7 +46,7 @@
             <p class="basitextloyal mb-2">
                 <isprint value="${pdict.couponDetails.coupon.content}" encoding="off" />
             </p>
-            <div class="">
+            <div class="member-detail">
                 <p class="text-danger fw-bold small mb-1">
                     ${Resource.msg("msg.qr.danger.text","account",null)}
                 </p>
