@@ -213,11 +213,13 @@ function getOrderHeader(order) {
 // Gets the payment and charges details
 function getChargesAndPayment(order) {
     try {
+        var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+        var amounts = COHelpers.getOrderSummary(order);
         return {
             SummaryOfCharges: {
-                SubTotal: formatUtil.formatMoneyValue(order.merchandizeTotalPrice),
-                TaxTotal: formatUtil.formatMoneyValue(order.totalTax),
-                Total: formatUtil.formatMoneyValue(order.totalGrossPrice),
+                SubTotal: formatUtil.formatMoneyValue(amounts.merchGross),
+                TaxTotal: formatUtil.formatMoneyValue(amounts.totalTax),
+                Total: formatUtil.formatMoneyValue(amounts.totalGross),
                 ShippingHandling: formatUtil.formatMoneyValue(order.getAdjustedShippingTotalGrossPrice()),
                 RetailDeliveryFee: 0.0,
                 rewardCertificates: 0.0,
