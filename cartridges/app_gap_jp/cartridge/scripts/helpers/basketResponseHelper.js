@@ -1,0 +1,34 @@
+var ProductMgr = require("dw/catalog/ProductMgr");
+var Status = require('dw/system/Status');
+var Logger = require('dw/system/Logger');
+
+function enrichLineItemData(pli) {
+    var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
+    var priceBookUtil = require("*/cartridge/scripts/util/priceBookUtil");
+
+    var product = ProductMgr.getProduct(pli.productId);
+    var priceModel = product.getPriceModel();
+    var colorValue = productHelper.getProductVariationValue(product, "color");
+    var sizeValue = productHelper.getProductVariationValue(product, "size");
+    var size2Value = productHelper.getProductVariationValue(product, "size2");
+    var itemDesc = [sizeValue, size2Value].filter(Boolean).join(' ');
+    var brand = (product.brand || '').toLowerCase();
+
+    var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(brand);
+    var salePricebook = applicablePriceBooks.salePricebook || {};
+    var listPricebook = applicablePriceBooks.listPricebook || {};
+    var unitSalePrice = priceModel.getPriceBookPrice(salePricebook.ID);
+    var unitStandardPrice = priceModel.getPriceBookPrice(listPricebook.ID);
+    
+    // Adding custom attributes information to product line item
+    pli.c_colorName = colorValue;
+    pli.c_sizeName = itemDesc;
+    pli.c_brand = brand;
+    pli.c_unitSalePrice = unitSalePrice.value;
+    pli.c_unitStandardPrice = unitStandardPrice.value;
+}
+
+
+module.exports = {
+    enrichLineItemData: enrichLineItemData
+};
