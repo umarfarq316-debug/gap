@@ -164,6 +164,15 @@ server.replace(
                         if (bopisFlag.pureShip) {
                             COHelpers.copyBillingAddressToBasket(
                                 currentBasket.defaultShipment.shippingAddress, currentBasket);
+                        } else if (bopisFlag.mixed) {
+                            var shipments = currentBasket.shipments;
+                            var collections = require("*/cartridge/scripts/util/collections");
+                            collections.forEach(shipments, function (shipment) {
+                                if (shipment.shippingMethodID != "express") {
+                                    COHelpers.copyBillingAddressToBasket(
+                                        shipment.shippingAddress, currentBasket);
+                                }
+                            });
                         }
                     }
                 }

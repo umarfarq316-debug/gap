@@ -56,7 +56,6 @@
                                         </div>
                                         <div id="bopis-collapse" class="collapse collapse-content pt-0" data-parent="#content" role="tabpanel" aria-labelledby="heading-material" data-action="${URLUtils.url('Stores-BopisStores')}">
                                             <div id="bopis-brand-select-container">
-                                                ${Resource.msg("bopis.label.select.brand", "cart", null)}
                                                 <div id="bopis-brand-select" class="district-field form-group field-main required mb-0 regionBopisSelect mt-2 mb-2">
                                                     <select id="regionSelectBopis"
                                                         name="region" data-label="${Resource.msg('store.region','storeInventory',null)}"
@@ -65,12 +64,12 @@
                                                         <option value="GAP">${Resource.msg("bopis.select.label.gap.store", "cart", null)}</option>
                                                         <option value="BR">${Resource.msg("bopis.select.label.br.store", "cart", null)}</option>
                                                     </select>
-                                                    <label class="form-control-label form-con-store storebopislabel" for="storeInventory">
+                                                    <label class="form-control-label form-con-store storebopislabel" for="regionSelectBopis">
                                                         ${Resource.msg("bopis.label.target.store", "cart", null)}
                                                     </label>
                                                 </div>
                                             </div>
-                                            <div id="bopis-geolocation" class="bopis-geolocation mb-1">
+                                            <div id="bopis-geolocation" class="bopis-geolocation mb-1 mt-2">
                                                 <a id="use-my-currnet-lolcation" class="no-underline bopisgeolocation d-none" href="">${Resource.msg("bopis.label.use.current.location", "cart", null)}</a>
                                             </div>
                                             <div id="bopis-storelocation-list-container" class="bopis-storelocation-list-container" data-check-inventory="${URLUtils.url('Stores-CheckBopisInventory')}" data-select-store="${URLUtils.url('Stores-SelectBopisStore')}"></div>

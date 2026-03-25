@@ -1878,7 +1878,23 @@ module.exports = function () {
         $(document).trigger("utag:applePayProceedCheckout");
     });
 
+
+    function removeBrandSelectSafariPlaceholder () {
+        var $bopisBrandSelect = $('#regionSelectBopis');
+        if (!$bopisBrandSelect.length) return;
+        var isWebKit = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        if (isWebKit) {
+            var $placeholder = $bopisBrandSelect.find('option[disabled].disabled-option');
+            if ($placeholder.length) {
+                $bopisBrandSelect.prop('selectedIndex', -1);
+                $placeholder.remove();
+                $bopisBrandSelect.prop('selectedIndex', -1);
+            }
+        }
+    }
+
     $(document).ready(function () {
+        removeBrandSelectSafariPlaceholder();
         showMultiBrandStoreSelectOption();
         $(document).on('change','#regionSelectBopis', function () {
             var url = $('#bopis-collapse').data('action');
