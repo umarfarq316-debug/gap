@@ -65,6 +65,25 @@ function validateCardExpiryDate() {
     }
 }
 
+function todaysStoreOpeningHourHistory () {
+    const days = [
+        { class: "sun", label: "日" },
+        { class: "mon", label: "月" },
+        { class: "tue", label: "火" },
+        { class: "wed", label: "水" },
+        { class: "thu", label: "木" },
+        { class: "fri", label: "金" },
+        { class: "sat", label: "土" }
+    ];
+    const today = new Date();
+    const todayIndex = today.getDay();
+    const todayInfo = days[todayIndex];
+    const todayHoursText = $('.office-hours.' + todayInfo.class).text();
+    if(todayHoursText) {
+        $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+    }
+}
+
 module.exports = {
     /**
      * @method getPaymentMethods
@@ -174,6 +193,7 @@ module.exports = {
 };
 
 $(document).ready(function () {
+    todaysStoreOpeningHourHistory();
     if ($(".text_field").length > 0) {
         setTimeout(function () {
             $(".text_field").attr("type", "text");
@@ -209,4 +229,15 @@ $(document).ready(function () {
     $(".submitpaymentvalidate").on("click", function () {
         validateCardExpiryDate();
     });
+});
+
+$(window).on("load", function () {
+    if ($(".crm-account-upgrade").length > 0) {
+        let zipInput = $("input#customerZipCodedefault");
+        let zipVal = zipInput.val();
+
+        if (zipVal === "und-efin" || zipVal === "undefined") {
+            zipInput.val(""); // or use ' ' if you want a space
+        }
+    }
 });

@@ -19,6 +19,8 @@ module.exports = {
     CUSTOMER_GET_SERVICE: "gaptech.profile.customers.all",
     CUSTOMER_POST_SERVICE: "gaptech.profile.customers.post",
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
+    HEADLESS_PLACE_ORDER_SERVICE: "gaptech.headless.place.order.post",
+    ICM_RESERVATION_SERVICE: "gaptech.icm.insertion.post",
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
     CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
     CUSTOMER_CREDENTIALS: "gaptech.profile.customer.credentials",
@@ -32,6 +34,9 @@ module.exports = {
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
     ORDER_CANCEL_PATCH_SERVICE: "gaptech.order.cancel.patch",
+    PAYPAY_TOKEN_SERVICE: "gaptech.payment.paypay.initiate.post",
+    MARIGOLD_SERVICE: "marigold.auth.https.post",
+    MARIGOLD_OFFERS_SERVICE: "marigold.api.offers.get",
 
     // endpoints
     OAUTH_TOKEN_SERVICE_ENDPOINT: "/token",
@@ -52,6 +57,12 @@ module.exports = {
     BLUEFIN_TOKEN_READ_ENDPOINT: "/api/tokenization/read",
     STORE_INVENTORY_ENDPOINT: "/catalog_inventory_statuses/v2/store_sku_statuses?market=JP",
     LLSI_SESSION_ENDPOINT: "/revocations/sessions",
+    OAUTH_TOKEN_MARIGOLD_ENDPOINT: "/oauth/token",
+    MARIGOLD_PROFILE_ENDPOINT: "/program/api/members",
+    MARIGOLD_OFFER_ENDPOINT: "/api/offers/responses",
+    SSO_ENDPOINT: "/program/api/sso",
+    MARIGOLD_UPDATE_PROFILE_ENDPOINT: "/api/profile",
+
 
     // headers
     OAUTH_TOKEN_GRANT_TYPE: "authorization_code",
@@ -84,4 +95,5 @@ module.exports = {
         RECEIVED: 'Received',
         REFUSED: 'Refused'
     },
+    MARIGOLD_CONTENT_TYPE: "application/vnd.stellar-v1+json",
 };

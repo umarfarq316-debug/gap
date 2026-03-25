@@ -116,6 +116,18 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.icm.insertion.post.credentials">
+        <url>https://stage.api.gap.com/logical_inventory_reservations/v2/reservations/bulk_insertions</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.payment.paypay.initiate.post.credentials">
+        <url>https://stage.api.gap.com/payment_initiations/v1/tokens</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
     <service-credential service-credential-id="xtm.auth.cred">
         <url>https://wstest2.xtm-intl.com/rest-api/auth/token</url>
         <user-id/>
@@ -175,6 +187,48 @@
         <user-id/>
         <password/>
     </service-credential>
+
+    <service-profile service-profile-id="gaptech.icm.insertion.post.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-credential service-credential-id="marigold.api.offers.credentials">
+        <url>https://api-cust480stg.edp.cheetahces.jp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-credential service-credential-id="marigold.auth.post.credential">
+        <url>https://cust480stg.edp.cheetahces.jp</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+     <service-profile service-profile-id="marigold.api.offers.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="marigold.auth.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
 
     <service-profile service-profile-id="OSFLicenseManagerService.http.prof">
         <timeout-millis>60000</timeout-millis>
@@ -457,6 +511,16 @@
         <cb-millis>0</cb-millis>
     </service-profile>
 
+    <service-profile service-profile-id="gaptech.payment.paypay.initiate.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
     <service-profile service-profile-id="xtm.ocapi.profile">
         <timeout-millis>10000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -549,6 +613,28 @@
         <cb-millis>20000</cb-millis>
     </service-profile>
 
+     <service service-id="marigold.api.offers.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>marigold-offers</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>marigold.api.offers.profile</profile-id>
+        <credential-id>marigold.api.offers.credentials</credential-id>
+    </service>
+
+    <service service-id="marigold.auth.https.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>marigold-Lolalty</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>marigold.auth.post.profile</profile-id>
+        <credential-id>marigold.auth.post.credential</credential-id>
+    </service>
+
     <service service-id="gaptech.profile.delete.post">
         <service-type>HTTP</service-type>
         <enabled>true</enabled>
@@ -558,6 +644,17 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.profile.delete.profile</profile-id>
         <credential-id>gaptech.profile.delete.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.icm.insertion.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>icm</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.icm.insertion.post.profile</profile-id>
+        <credential-id>gaptech.icm.insertion.post.credentials</credential-id>
     </service>
 
     <service service-id="OSFLicenseManagerActivationService.http">
@@ -993,6 +1090,17 @@
         <credential-id>geptech.llsi.session.credential</credential-id>
     </service>
 
+    <service service-id="gaptech.payment.paypay.initiate.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>GAPTECHOPM</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.payment.paypay.initiate.post.profile</profile-id>
+        <credential-id>gaptech.payment.paypay.initiate.post.credentials</credential-id>
+    </service>
+
     <service-credential service-credential-id="gaptech.order.cancel.patch.credential">
         <url>https://stage.api.gap.com/commerce_orders/v1/</url>
         <user-id/>
@@ -1018,6 +1126,33 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.order.cancel.patch.profile</profile-id>
         <credential-id>gaptech.order.cancel.patch.credential</credential-id>
+    </service>
+
+    <service-credential service-credential-id="gaptech.headless.place.order.post.credential">
+        <url>https://stage.api.gap.com/commerce_orders/v1/</url>
+        <user-id/>
+        <password/>
+    </service-credential>
+
+    <service-profile service-profile-id="gaptech.headless.place.order.post.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="gaptech.headless.place.order.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>gaptech_place_order</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.headless.place.order.post.profile</profile-id>
+        <credential-id>gaptech.headless.place.order.post.credential</credential-id>
     </service>
 
 </services>

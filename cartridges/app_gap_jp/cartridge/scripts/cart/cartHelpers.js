@@ -187,9 +187,9 @@ base.getRenderedCouponsList = function () {
     model.isCRMCustomer = isCRMCustomer;
 
     if (isCRMEnabled && isCRMCustomer) {
-        var CRMCouponsList = require("*/cartridge/scripts/helpers/CRMCouponsList");
+        var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
 
-        var CouponListModel = new CRMCouponsList();
+        var CouponListModel = new MarigoldCouponsList();
         var sortedCoupons = CouponListModel.getSortedCouponList();
 
         model.CouponListModel = CouponListModel;
@@ -618,6 +618,178 @@ base.removeInvalidCouponLineItem = function (currentBasket, viewData) {
                 currentBasket.removeCouponLineItem(couponLineItem);
                 session.custom.couponLineItemValid = false;
             });
+        }
+    });
+};
+
+/**
+ * Sync shipments to match per-line fulfillment:
+ * - All PLIs with custom.fulfillmentType === 'pickup' go to the "pickup" shipment (ID: 'pickup')
+ * - All other PLIs stay on default shipment
+ * - Pickup shipment uses shipping method "express"
+ * - Default shipment shipping method is ensured but NOT overridden with brand logic here
+ */
+base.syncShipmentsForBopis = function (basket) {
+
+    if (!basket) return;
+    var collections    = require('*/cartridge/scripts/util/collections');
+    var shippingHelper = require('*/cartridge/scripts/checkout/shippingHelpers');
+    var StoreMgr       = require('dw/catalog/StoreMgr');
+    var Transaction    = require('dw/system/Transaction');
+
+    var EXPRESS_METHOD_ID  = 'express';   // BM shipping method id
+    var PICKUP_SHIPMENT_ID = 'pickup';    // internal id for pickup shipment (mixed case)
+
+    function getBopisFlags(basket) {
+        if (!basket) return { purePickup: false, mixed: false, pureShip: true };
+
+        var ship = 0;
+        var pick = 0;
+
+        collections.forEach(basket.getAllProductLineItems(), function (pli) {
+            var ft = (pli.custom && String(pli.custom.fulfillmentType)) || 'ship';
+            if (ft === 'pickup') pick++;
+            else ship++;
+        });
+
+        return {
+            purePickup: pick > 0 && ship === 0,
+            mixed     : pick > 0 && ship > 0,
+            pureShip  : pick === 0
+        };
+    }
+
+    function findOrCreateShipment(basket, id) {
+        var list = basket.getShipments().toArray();
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].ID === id) return list[i];
+        }
+        return basket.createShipment(id);
+    }
+
+    function setStoreAddressOnShipment(shipment, storeId) {
+        if (!storeId) return;
+        var store = StoreMgr.getStore(String(storeId));
+        if (!store) return;
+
+        var addr = shipment.shippingAddress || shipment.createShippingAddress();
+        addr.setFirstName(shipment && shipment.shippingAddress && "firstName" in shipment.shippingAddress ? shipment.shippingAddress.firstName : store.name);
+        addr.setLastName(shipment && shipment.shippingAddress && "lastName" in shipment.shippingAddress ? shipment.shippingAddress.lastName: "");
+        addr.setAddress1(store.address1 || '');
+        addr.setAddress2(store.address2 || '');
+        addr.setCity(store.city || '');
+        addr.setPostalCode(store.postalCode || '');
+        addr.setStateCode(store.stateCode || '');
+        addr.setCountryCode(store.countryCode || 'JP');
+        addr.setPhone(store.phone || '');
+    }
+
+    
+
+    Transaction.wrap(function () {
+        var allPLIs = basket.getAllProductLineItems().toArray();
+        if (allPLIs.length === 0) return;
+
+        var defaultShipment = basket.getDefaultShipment();
+        var flags = getBopisFlags(basket);
+        var storeId = basket.getDefaultShipment() && basket.getDefaultShipment().custom.fromStoreId;
+
+        // --- PURE SHIP: move everything to default & remove pickup shipment ---
+        if (flags.pureShip) {
+            var shipments = basket.getShipments().toArray();
+            var pickupShipment = null;
+
+            for (var i = 0; i < shipments.length; i++) {
+                if (shipments[i].ID === PICKUP_SHIPMENT_ID) {
+                    pickupShipment = shipments[i];
+                    break;
+                }
+            }
+            for (var j = 0; j < allPLIs.length; j++) {
+                allPLIs[j].setShipment(defaultShipment);
+            }
+            shippingHelper.ensureShipmentHasMethod(defaultShipment);
+            if (pickupShipment) {
+                basket.removeShipment(pickupShipment);
+            }
+            return;
+        }
+
+        // --- PURE PICKUP: keep ONE shipment = default, change method to express ---
+        if (flags.purePickup) {
+
+            for (var i = 0; i < allPLIs.length; i++) {
+                allPLIs[i].setShipment(defaultShipment);
+            }
+
+            // 2) FORCE the shipping method on that shipment to "express"
+            shippingHelper.selectShippingMethod(defaultShipment, EXPRESS_METHOD_ID);
+
+            // 3) stamp store info + address
+            try {
+                if (storeId) defaultShipment.custom.fromStoreId = String(storeId);
+            } catch (e) {}
+            if (storeId) setStoreAddressOnShipment(defaultShipment, storeId);
+
+            // 4) delete any other empty shipments (including an old "pickup" one)
+            var shList = basket.getShipments().toArray();
+            for (var s = 0; s < shList.length; s++) {
+                var sh = shList[s];
+                if (!sh.default && sh.productLineItems.length === 0) {
+                    basket.removeShipment(sh);
+                }
+            }
+            return;
+        }
+
+        // --- MIXED: need two shipments (default + pickup/express) ---
+        if (flags.mixed) {
+            var pickupPLIs = [];
+            var shipPLIs   = [];
+
+            base.setShippingMethod();
+            defaultShipment = basket.getDefaultShipment();
+            for (var j = 0; j < allPLIs.length; j++) {
+                var pli = allPLIs[j];
+                var ft  = (pli.custom && String(pli.custom.fulfillmentType)) || 'ship';
+                if (ft === 'pickup') pickupPLIs.push(pli);
+                else if (ft === 'ship') shipPLIs.push(pli);
+            }
+
+            // ensure pickup shipment exists
+            var pickupShipment = findOrCreateShipment(basket, PICKUP_SHIPMENT_ID);
+
+            // move pickup lines
+            for (var k = 0; k < pickupPLIs.length; k++) {
+                pickupPLIs[k].setShipment(pickupShipment);
+            }
+            //need to set deafalt shipment id again
+            shippingHelper.selectShippingMethod(defaultShipment, defaultShipment.shippingMethod.ID);
+            // move ship lines to default shipment
+            for (var m = 0; m < shipPLIs.length; m++) {
+                shipPLIs[m].setShipment(defaultShipment);
+            }
+
+            // express on pickup shipment only
+            shippingHelper.selectShippingMethod(pickupShipment, EXPRESS_METHOD_ID);
+
+            // store info on pickup shipment
+            try {
+                if (storeId) pickupShipment.custom.fromStoreId = String(storeId);
+            } catch (e2) {}
+            if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
+            // if (storeId) setStoreAddressOnShipment(pickupShipment, storeId);
+            // make sure default shipment still has a valid method (GAP/BR standard logic)
+            shippingHelper.ensureShipmentHasMethod(defaultShipment);
+
+            // clean other empty non-default shipments
+            var allShipments = basket.getShipments().toArray();
+            for (var x = 0; x < allShipments.length; x++) {
+                var s2 = allShipments[x];
+                if (!s2.default && s2 !== pickupShipment && s2.productLineItems.length === 0) {
+                    basket.removeShipment(s2);
+                }
+            }
         }
     });
 };

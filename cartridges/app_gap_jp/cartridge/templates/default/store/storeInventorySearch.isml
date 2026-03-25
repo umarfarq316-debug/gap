@@ -10,18 +10,18 @@
 
     <isset name="product" value="${pdict.product}" scope="page" />
     <isobject object="${product.raw}" view="detail">
-        <div class="container product-detail product-wrapper productmainstore" data-pid="${product.id}">
+        <div class="container product-detail product-wrapper productmainstore mt-0" data-pid="${product.id}">
             <div class="row">
                 <div class="col-12">
                     <!--Breadcrumbs-->
-                    <div class="product-breadcrumb inventorybreadcrumbs">
+                    <div class="product-breadcrumb inventorybreadcrumbs mb-md-2 mx-md-3">
                         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
                     </div>
                 </div>
             </div>
 
             <!-- Product Name -->
-            <h5 class="inventorynamestore">
+            <h5 class="inventorynamestore mb-2 mb-md-4">
                 ${Resource.msg('search.store.inventory', 'storeInventory', null)}
             </h5>
             <div class="row storemain">

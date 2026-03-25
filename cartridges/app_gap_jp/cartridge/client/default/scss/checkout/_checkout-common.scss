@@ -51,7 +51,7 @@ header {
 }
 
 
-.sticky-simplified-header {
+.sticky-simplified-header { 
     @include media-breakpoint-down(sm) {
         position: fixed !important;
         top: 0;
@@ -162,21 +162,39 @@ header {
         }
 
         .card {
-            border: 0;
-            box-shadow: rem-calc(0 2 10) $bright-gray;
+            border-color: #E6E9EF; 
 
             @include media-breakpoint-down(lg) {
                 margin: 0;
-                border: 0;
+                border-color: #E6E9EF; 
                 box-shadow: none;
             }
 
             .promos-coupons {
-                border: 0;
-                padding-bottom: 0;
+                border: 0; 
+                border-radius: 0;
+                border-bottom: 1px solid #dedede;
+                margin: 0 16px;
+                padding: 0 0 8px 0;
 
                 .coupons-and-promos {
                     margin-top: 0;
+                }
+                .promo-heading {
+                    p {
+                        font-size: 1.6rem;
+                        font-weight: 500;
+                        line-height: 22px;
+                    }
+                }
+            }
+
+            .rewards-section {
+                .rewards-container {
+                    .alert {
+                        padding: 16px;
+                        margin-bottom: 0;
+                    }
                 }
             }
         }
@@ -231,11 +249,13 @@ header {
         border: 0;
 
         .card-body {
-            padding: rem-calc(16);
+            padding: 0 rem-calc(16) rem-calc(16) rem-calc(16); 
         }
 
         .product-summary-block {
-            margin: rem-calc(0 0 16);
+            margin: rem-calc(0);
+            border-top: 1px solid #E6E9EF;
+            padding-top: 16px;
 
             .shipment-block {
                 max-height: 425px;
@@ -254,11 +274,11 @@ header {
                     height: 176px;
                     background-color: $lavender-gray;
                 }
-            }
-
-            .product-line-item {
-                &::before {
-                    border-bottom: rem-calc(1) solid $athens-gray;
+                .product-line-item {
+                    margin-bottom: rem-calc(16);
+                    &:last-child{
+                        margin-bottom: 0;
+                    }
                 }
             }
         }
@@ -308,7 +328,8 @@ header {
 
             .item-image {
                 margin-right: rem-calc(8);
-                width: 9.6rem;
+                width: 80px;
+                height: auto;
             }
 
             .item-attributes {
@@ -316,23 +337,27 @@ header {
 
                 .line-item-name {
                     color: $nero;
-                    line-height: rem-calc(20);
+                    line-height: rem-calc(22);
                     white-space: normal;
+                    font-size: rem-calc(16);
+                    font-weight: 700;
                 }
 
                 .attribute-name {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    width: 33%;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    width: 50px;
                     display: inline-block;
                     margin-right: 0;
+                    font-weight: 300;
                 }
 
                 .attribute-value {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                 }
 
                 .line-item-divider {
@@ -369,18 +394,18 @@ header {
 
                 .qty-card-quantity-label {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    width: 33%;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    width: 50px;
                     margin-right: 0;
                     text-transform: capitalize;
                 }
 
                 .qty-card-quantity-count {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    font-weight: normal;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                 }
             }
 
@@ -389,9 +414,9 @@ header {
 
                 .line-item-price-info {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    width: 33%;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    width: 50px;
                     margin-right: 0;
                 }
 
@@ -421,14 +446,9 @@ header {
                 display: flex;
                 flex-direction: row;
 
-                .line-item-price-info.attribute-name {
-                    &::after {
-                        content: ":";
-                    }
-                }
-
                 .saving-amount {
                     font-size: rem-calc(14);
+                    line-height: rem-calc(20);
                 }
             }
 
@@ -438,9 +458,9 @@ header {
 
                 .line-item-total-text {
                     color: $davy;
-                    font-size: rem-calc(12);
-                    line-height: rem-calc(16);
-                    font-weight: normal;
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(20);
+                    font-weight: 300;
                     text-transform: capitalize;
                 }
 
@@ -454,7 +474,8 @@ header {
                     color: $nero;
                     font-size: rem-calc(14);
                     line-height: rem-calc(20);
-                    font-weight: 500;
+                    font-weight: normal;
+                    letter-spacing: 0.42px;
                 }
             }
         }
@@ -569,8 +590,7 @@ header {
     .payment-form,
     .ghost-state {
         background-color: $white;
-        box-shadow: 0 2px 10px $bright-gray;
-        border: 0;
+        border: 1px solid #E6E9EF;
 
         .card-header {
             padding: rem-calc(16 0);
@@ -734,8 +754,132 @@ header {
             margin-right: 0;
         }
     }
+    .BOPIS-store-info-summary-spacer {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid $bright-gray;
+    }
+
+    .BOPIS-store-info-summary {
+        .store-info-header-summary {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 24px; 
+            margin-bottom: 8px;
+        }
+        .store-name-summary,
+        .store-picup-person-name {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+    }
+    .shipping-store-info {
+        margin-top: 16px;
+    }
+    .store-info-header {
+        padding-top: 16px;
+        margin-bottom: 16px;
+    }
+    .notification-bar.d-flex.align-items-center {
+        background: #FFFBE3;
+        padding: 8px;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .notification-text {
+        font-size: 12px;
+        color: $black;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing:0;
+    }
+    .store-info-wrap {
+        color: #2b2b2b;
+        padding-top: 0;
+
+        .pickup-firstname-input-wrapper,
+        .pickup-lastname-input-wrapper {
+            .form-control-label {
+                cursor: text;
+            }
+        }
+        @include media-breakpoint-up(md) {
+            .store-address {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
+        }
+        .change-store-link {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 24px;
+            letter-spacing: 0.28px;
+            text-decoration-line: underline;
+            color: #2b2b2b;
+        }
+        .store-address-wrap, .store-business-hours {
+            display: flex;
+            width: 100%;
+            gap: 4px;
+        }
+        .store-address-wrap {
+            margin-bottom: 8px;
+        }
+        .store-address-label, .store-business-hours-label {
+            width: 80px;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+        }
+        .store-address-details {
+            width: calc(100% - 80px);
+            p {
+                margin-bottom: 0;
+            }
+        }
+        .store-name {
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .store-address-details, .store-timmings-details {
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        .store-timmings-details {
+            .down-arrow {
+                margin-left: 8px;
+                transform: rotate(180deg);
+                position: relative;
+                top: 3px;
+                cursor: pointer;
+                height: 16px;
+            }
+        }
+
+        .bopis-slected-store-opening-hour-collapse {
+            padding-left: rem-calc(84);
+        }
+    }
 }
 
+.product-summary-block {
+    picture.picture {
+        position: relative;
+    }
+    .has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
+        bottom: 0;
+    }
+}
 .address-selector-block {
     .custom-select {
         background-image: url($icon-arrow-down);
@@ -787,4 +931,183 @@ header {
 
 .order-summary-step-4 {
     padding-bottom: 16px !important;
+}
+
+.product-line-item.has-gap, .product-line-item.has-br {
+    position: relative;
+}
+
+.has-gap .cart-page-band-gap, .has-br .cart-page-band-br {
+    display: block !important;
+    position: absolute;
+    bottom: 0;
+}
+.delivery-type-header {
+    font-size: rem-calc(16);
+    line-height: rem-calc(24);
+    font-weight: normal;
+    color: $nero;
+    display: block;
+    margin-bottom: rem-calc(16);
+    &.pickup{
+        margin-top: rem-calc(16);
+    }
+}
+.pickup-in-store-block .store-name {
+    font-size: rem-calc(14);
+    line-height: rem-calc(20);
+    font-weight: 400; 
+}
+
+.pickup-in-store-block {
+    padding-bottom: rem-calc(16);
+    box-shadow: 0 -1px 0 0 #E6E9EF inset;
+    .store-info {
+        display: flex;
+        gap: 8px;
+
+        .store-img {
+            line-height: 16px;
+        }
+    }
+    .item-image {
+        picture.picture {
+            position: relative;
+        }
+    }
+
+}
+.product-line-item + .product-line-item::before,
+.multi-shipping + .product-line-item::before {
+    border-bottom: 0;
+    margin: 0;
+}
+.delivery-type-block {
+    padding-bottom: 16px;
+    box-shadow: 0 -1px 0 0 #E6E9EF inset;
+}
+
+.bopisTabCart {
+        border-radius: 6px;
+        margin-bottom: 16px;
+        width: 100%;
+        display: block;
+        color: #000;
+        font-size: 14px;
+        font-style: normal; 
+        line-height: 135%;
+        text-decoration: none;
+
+        &.mobile-collapsible {
+            display: block;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            background-position: 97.6%;
+
+            &.mobile-store-detail-collapsible {
+                background-size: 12px;
+                background-position: 97.6% 20%;
+
+                .right-header {
+                    padding-right: 40px;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 300;
+                    line-height: 14px;
+                }
+            }
+
+            &[aria-expanded="false"] {
+                background-image: url($icon-arrow-down);
+            }
+
+            &[aria-expanded="true"] {
+                background-image: url($icon-arrow-black);
+                box-shadow: none;
+                border-radius: 6px 6px 0 0;
+            }
+        }
+    }
+    .store-timmings-details .right-header {
+        padding-right: 32px;
+    }
+
+    .bopis-order-summary-wrap{
+        .multi-shipping {
+            display: none;
+        }
+    }
+.custom-control-label.credit-card-option {
+    font-size: 14px !important;
+}
+.payment-form {
+    .credit-card-new-wrap {
+        margin-top: 8px;
+    }
+}
+
+.custom-radio.paypay-option-wrap {
+    height: 52px;
+
+    label {
+        display: flex;
+    }
+}
+.payment-form .credit-card-new-wrap {
+    height: 52px;
+}
+
+.non-bopis-summary-container,
+.bopis-summary-container {
+    .product-summary-block {
+        .multi-shipping {
+            display: none;
+        }
+        @include media-breakpoint-down(sm) {
+            .delivery-type-block {
+                box-shadow: none;
+            }
+        }
+    }
+    @include media-breakpoint-down(sm) {
+        .summary-details {
+            margin-bottom: 0;
+        }
+        .pickup-in-store-block {
+            box-shadow: none;
+        }
+    }
+}
+
+.paypay-btn-ui {
+    background: #FF0033;
+    width: 100%;
+    display: block;
+    text-align: center; 
+    border-radius: 8px;
+    background-image: url("../../images/paypay-new-logo.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 52px;
+    img {
+        opacity: 0;
+    }
+}
+
+.next-step-second.payPaySection {
+    .js-place-order {
+         display: none;
+    }
+}
+.saved-payment-instrument.card-expired {
+    background: #efefef;
+    pointer-events: none;
+    .custom-radio, .cvv-input, .saved-security-code {
+        display: none;
+    }
+}
+
+.email-card.cc-card input[type=radio]:checked + label::before {
+    box-shadow: inset 0 -0.1rem 0.3rem $nero, inset 0 0 0.1rem $nero, inset 0 0 0 0.4rem $nero;
+    border: 0.1rem solid $nero;
 }

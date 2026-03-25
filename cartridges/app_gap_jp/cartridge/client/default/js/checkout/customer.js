@@ -187,7 +187,7 @@ module.exports = {
             });
         });
 
-        $(document).on("click", "a.sqrc-link-btn", function (e) {
+        $(document).off("click", "a.sqrc-link-btn").on("click", "a.sqrc-link-btn", function (e) {
             e.preventDefault();
             var $this = $(this);
             var couponId = $this.data("coupon-id");
@@ -206,17 +206,31 @@ module.exports = {
                 success: function (res) {
                     if (res.success) {
                         $("a.sqrc-link-btn, .single-code-msg, .coupon-redemption-guideline").addClass("d-none");
-                        $(".coupon-qrc-img").removeClass("d-none");
+                        if ($(".coupon-qrc-img").length === 0) {
+                            var $qrImage = `<div class="coupon-qrc-img text-center">
+                                <p class="sqrc-help mb-2">
+                                    ${res.sqrcHint}
+                                </p>
+                                <img src="${res.sqrcImageUrl}" alt="">
+                            </div>`;
+                            $(".coupon-detail .sqrc-img").append($qrImage);
+                        }
                         if ($(".single-code-msg").length) {
                             $couponsContainer.find("[data-coupon-id=" + couponId + "]").data("scanned", true);
                         }
                         return;
+                    } else {
+                        var sqrcErrorText = `<div class="sqrc-error mt-2">
+                            ${res.sqrcErrorText}
+                        </div>`;
+                        $(".coupon-detail .sqrc-img").append(sqrcErrorText);
                     }
-
-                    $(".sqrc-error").removeClass("d-none");
                 },
-                error: function () {
-                    $(".sqrc-error").removeClass("d-none");
+                error: function (err) {
+                    var sqrcErrorText = `<div class="sqrc-error mt-2">
+                        ${err.responseJSON.message}
+                    </div>`;
+                    $(".coupon-detail .sqrc-img").append(sqrcErrorText);
                 }
             });
 
@@ -247,7 +261,7 @@ module.exports = {
             }
 
             $("[name=\"couponCode\"]").val($(this).data("code"));
-            $("form.promo-code-form").trigger("submit", {$target: $(this)});
+            $("form.promo-code-form").eq(0).trigger("submit", {$target: $(this)});
         });
     },
 

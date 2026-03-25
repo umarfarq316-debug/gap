@@ -1,5 +1,11 @@
 <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
 <div class="quantity-form">
+    <isscript>
+        var uuid = lineItem.UUID;
+        var summaryItem = pdict.summary.lineItems[uuid]; // summary for this line item
+        var storeId = !empty(pdict.summary.storeId) ? pdict.summary.storeId : null;
+        var bopisAvailableQty = (summaryItem && summaryItem.availableQty === "perpetual") ? 999 : (summaryItem && summaryItem.availableQty != null ? summaryItem.availableQty : 0);
+    </isscript>
     <isset name="preferencemaxOrderQty" value="${ 10}" scope="page" />
     <isset name="maxQuantity" value="${(!empty(lineItem.minicart_MaximumLimit) && preferences.getValue("enablePurchaseLimit")) ? lineItem.minicart_MaximumLimit : lineItem.quantityOptions.maxOrderQuantity}"  scope="page"/>
     <label class="line-item-pricing-info quantity-label d-none d-md-flex" for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity','cart',null)}</label>
@@ -26,27 +32,59 @@
     <isset name="minQuantity" value="${lineItem.quantityOptions.minOrderQuantity}"  scope="page"/>
     <isset name="stock" value="${lineItem.lowStockWarning.itemStockLevel}"  scope="page"/>
     <div class="new-quantity ${maxQuantity > stock ? 'max-qua' : ''}">
+    <isif condition="${bopisAvailableQty}">
         <div class="quantity-btns newquantity-${lineItem.UUID}">
-            <button class="q-btn minus-btn ${minQuantity == lineItem.quantity ? 'disabled' : ''}" data-uuid="${lineItem.UUID}"
-                data-pid="${lineItem.id}"
-                data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}"  type="button" name="button">
-                <i>-</i> 
+            <button class="q-btn minus-btn ${minQuantity == lineItem.quantity ? 'disabled' : ''}"
+                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}" data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" data-item-bopis-stock-level="${bopisAvailableQty}" data-bopis-store-id="${storeId}" type="button" name="button">
+                <i>-</i>
             </button>
-            <input  data-uuid="${lineItem.UUID}"
-                data-pid="${lineItem.id}"
-                data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="number" name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${ 10}">
-            <button  class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"  data-uuid="${lineItem.UUID}"
-                data-pid="${lineItem.id}"
-                data-action="${pdict.actionUrls.updateQuantityUrl}"
-                data-pre-select-qty="${lineItem.quantity}" data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}"  data-max-quantity="${maxQuantity}" data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
-                <i>+</i> 
+            <input data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}" data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" data-item-bopis-stock-level="${bopisAvailableQty}" data-bopis-store-id="${storeId}" class="q-input" type="number"
+                name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${10}">
+            <button class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"
+                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}" data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" data-item-bopis-stock-level="${bopisAvailableQty}" data-bopis-store-id="${storeId}" type="button" name="button">
+                <i>+</i>
             </button>
         </div>
+    <iselse/>
+        <div class="quantity-btns newquantity-${lineItem.UUID}">
+            <button class="q-btn minus-btn ${minQuantity == lineItem.quantity ? 'disabled' : ''}"
+                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}" data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
+                <i>-</i>
+            </button>
+            <input data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}" data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" class="q-input" type="number"
+                name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" max="${10}">
+            <button class="q-btn plus-btn ${lineItem.quantity == maxQuantity ? 'disabled' : ''}"
+                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}" data-action="${pdict.actionUrls.updateQuantityUrl}"
+                data-pre-select-qty="${lineItem.quantity}"
+                data-item-stock-level="${lineItem.lowStockWarning.itemStockLevel}" data-max-quantity="${maxQuantity}"
+                data-min-quantity="${lineItem.quantityOptions.minOrderQuantity}" type="button" name="button">
+                <i>+</i>
+            </button>
+        </div>
+    </isif>
         <div class="q-error-message" style="display: none"> ${Resource.msg('order.maximumQuantity','cart',null)} </div> 
-        <isif condition="${maxQuantity > stock}"> 
-            <div class="no-quantity-message"> ${Resource.msg('order.noQuantity','cart',null)} </div>
+    <isif condition="${lineItem.bopis.fulfillmentType == 'pickup'}">
+        <isset name="availableQty" value="${bopisAvailableQty}" scope="page" />
+    <iselse/>
+        <isset name="availableQty" value="${stock}" scope="page" />
+    </isif>
+        <isif condition="${maxQuantity > availableQty}">
+            <div class="no-quantity-message" data-maxqtycount="${maxQuantity}"> ${Resource.msg('order.noQuantity','cart',null)} </div>
         </isif>
     </div>
 </div>
