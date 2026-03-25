@@ -33,6 +33,8 @@ module.exports = function () {
                     // response giftcardNumber
                     if(response.success){
                        $(".giftcard-balance-details").removeClass("d-none");
+                    } else {
+                        //show error msg - response.errorMsg
                     }
                 },
                 complete: function () {

@@ -41,7 +41,8 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
         });
     } else {
         res.json ({
-            success: result
+            success: result,
+            errorMsg: result && result.balance_response_details[0] ? result.balance_response_details[0].response_description : ""
         });
     }
 
