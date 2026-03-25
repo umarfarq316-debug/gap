@@ -281,7 +281,8 @@ server.replace(
                 ACIFraudScript: ACIFraudScript,
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
-                errMsg : errMsg
+                errMsg : errMsg,
+                earnedRewardPoints:  "earnedRewardPoints" in currentBasket.custom ? currentBasket.custom.earnedRewardPoints : ""
             });
         } else {
             var StoreMgr = require("dw/catalog/StoreMgr");
@@ -314,7 +315,8 @@ server.replace(
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
                 errMsg : errMsg,
-                storeDetails: storeDetails
+                storeDetails: storeDetails,
+                earnedRewardPoints:  "earnedRewardPoints" in currentBasket.custom ? currentBasket.custom.earnedRewardPoints : ""
             });
         }
 
