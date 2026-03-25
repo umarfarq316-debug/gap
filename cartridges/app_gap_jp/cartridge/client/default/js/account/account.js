@@ -255,6 +255,18 @@ $(window).on("load", function () {
             zipInput.val(""); // or use ' ' if you want a space
         }
     }
+
+    if($('.page').data('action') === 'Account-CouponDetail') {
+        var JsBarcode = require("jsbarcode");
+        var membershipID = $('input[name="membershipID"]').val();
+        var ele = $('#memberCardModal #member-barcode')[0];
+        JsBarcode(ele, membershipID, {
+            displayValue: false,
+            width: 1.5,
+            height: 30,
+            margin: 0
+        });
+    }
 });
 
 $(document).on('click', '.see-more-btn.home-btn', function () {
