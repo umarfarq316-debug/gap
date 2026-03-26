@@ -91,61 +91,39 @@ module.exports = function () {
             }
         });
     });
-    // Gift Card Number (16 digits)
-    // Block typing after 16 digits + block space always
-    $(document).on("keydown", "#giftCardNumber", function (e) {
+    const limits = {
+        giftCardNumber: 16,
+        giftCardPin: 4
+    };
+    
+    // Common keydown
+    $(document).on("keydown", "#giftCardNumber, #giftCardPin", function (e) {
         const value = this.value.replace(/\D/g, '');
+        const maxLength = limits[this.id];
+    
         const allowedKeys = [
             "Backspace", "Delete", "ArrowLeft", "ArrowRight",
             "Tab", "Home", "End"
         ];
-        if (e.ctrlKey || e.metaKey) {
-            return;
-        }
+    
+        if (e.ctrlKey || e.metaKey) return;
+    
         if (e.key === " ") {
             e.preventDefault();
             return;
         }
-        if (allowedKeys.includes(e.key)) {
-            return;
-        }
-        if (value.length >= 16) {
+    
+        if (allowedKeys.includes(e.key)) return;
+    
+        if (value.length >= maxLength) {
             e.preventDefault();
         }
     });
-
-    // Clean input (extra safety)
-    $(document).on("input", "#giftCardNumber", function () {
+    
+    // Common input cleanup
+    $(document).on("input", "#giftCardNumber, #giftCardPin", function () {
+        const maxLength = limits[this.id];
         let value = this.value.replace(/\D/g, '');
-        this.value = value.substring(0, 16);
-    });
-
-    // Gift Card PIN (4 digits)
-    // Block typing after 4 digits + block space
-    $(document).on("keydown", "#giftCardPin", function (e) {
-        const value = this.value.replace(/\D/g, '');
-        const allowedKeys = [
-            "Backspace", "Delete", "ArrowLeft", "ArrowRight",
-            "Tab", "Home", "End"
-        ];
-        if (e.ctrlKey || e.metaKey) {
-            return;
-        }
-        if (e.key === " ") {
-            e.preventDefault();
-            return;
-        }
-        if (allowedKeys.includes(e.key)) {
-            return;
-        }
-        if (value.length >= 4) {
-            e.preventDefault();
-        }
-    });
-
-    // Clean input (numbers only + max 4)
-    $(document).on("input", "#giftCardPin", function () {
-        let value = this.value.replace(/\D/g, '');
-        this.value = value.substring(0, 4);
+        this.value = value.substring(0, maxLength);
     });
 }
