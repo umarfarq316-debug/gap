@@ -56,8 +56,12 @@ module.exports = {
         MARKET_CODE_DEFAULT: "JP",
         NAMESPACE: {
             "GAP": "GAP",
-            "BANANA_REPUBLIC": "BANANA_REPUBLIC"
+            "BANANA REPUBLIC": "BR"
         }
+    },
+    Headless_Brand:{
+        "GAP": "GAP",
+        "BANANA_REPUBLIC": "BANANA_REPUBLIC"
     },
     AUTH_RESPONSE_CODE: {
         Success: "SUCCESS",
@@ -68,6 +72,12 @@ module.exports = {
         Accept: "ACCEPT",
         Deny: "DENY",
         Challenge: "CHALLENGE",
+        NotValidated: "NOT_VALIDATED"
+    },
+    PAYPAY_FRAUD_VALIDATION_CODE: {
+        Accept: "ACCEPT",
+        Deny: "DENY",
+        NotEligible: "NOT_ELIGIBLE",
         NotValidated: "NOT_VALIDATED"
     },
     AVS_STATUS: {

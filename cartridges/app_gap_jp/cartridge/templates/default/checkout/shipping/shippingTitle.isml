@@ -1,7 +1,5 @@
 <p class="summary-section-label shipping-addr-label card-info-title">
     <isif condition="${pdict.orderUUID}">
-        ${Resource.msg('title.order.shipping.address', 'confirmation', null)}
-    <iselse>
         ${Resource.msg('label.order.shipping.address', 'confirmation', null)}
     </isif>
 </p>

@@ -20,6 +20,7 @@ module.exports = {
     CUSTOMER_POST_SERVICE: "gaptech.profile.customers.post",
     PLACE_ORDER_SERVICE: "gaptech.place.order.post",
     HEADLESS_PLACE_ORDER_SERVICE: "gaptech.headless.place.order.post",
+    ICM_RESERVATION_SERVICE: "gaptech.icm.insertion.post",
     CC_CANCEL_AUTH_SERVICE: "gaptech.cc.cancel.auth.post",
     CC_SAVE_SERVICE: "gaptech.profile.cards.all.post",
     CUSTOMER_CREDENTIALS: "gaptech.profile.customer.credentials",
@@ -33,6 +34,7 @@ module.exports = {
     STORE_INVENTORY_GET_SERVICE: "gaptech.store.inventory.https.get",
     LLSI_SESSION_SERVICE: "gaptech.llsi.session.post",
     ORDER_CANCEL_PATCH_SERVICE: "gaptech.order.cancel.patch",
+    PAYPAY_TOKEN_SERVICE: "gaptech.payment.paypay.initiate.post",
     MARIGOLD_SERVICE: "marigold.auth.https.post",
     MARIGOLD_OFFERS_SERVICE: "marigold.api.offers.get",
 

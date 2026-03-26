@@ -282,11 +282,12 @@ span.ship-to-city-st-zip {
             display: block;
         }
 
+        .order-review-step {
+            border-bottom: 0;
+        }
+
         button.place-order {
             display: block;
-        }
-        .expired-card-err {
-            display: none;
         }
     }
 

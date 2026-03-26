@@ -356,7 +356,7 @@
 
     .saved-payment-custom-group {
         position: absolute;
-        display: inline-block;
+        display: none;
         left: rem-calc(25);
     }
 
@@ -482,4 +482,108 @@
 
 .saved-payment-title {
     font-size: rem-calc(16);
+}
+
+.paypay-supplement-text {
+    position: relative;
+    align-items: center;
+    width: 100%;
+}
+
+.email-card.cc-card {
+    padding-bottom: 0;
+    .paypay-supplement-text {
+        margin-top: 16px;
+    }
+} 
+
+.icon-hover-info {
+    display: none;
+    position: absolute;
+    top: 111%;
+    left: 0;
+    padding: 1rem;
+    background: #373636;
+    color: #fff;
+    width: 100%;
+    font-size: 14px;
+    text-align: center;
+    z-index: 999;
+    border-radius: 6px;
+}
+
+.info-icon:focus+.icon-hover-info {
+    display: block;
+}
+
+.card.payment-form {
+    .icon-hover-info.active p a {
+        text-decoration: underline;
+        color: white;
+    }
+}
+.paypay-supplement-text {
+    border: none;
+
+    .icon-hover-info p a {
+        text-decoration: underline;
+        color: white;
+    }
+}
+@include media-breakpoint-up(lg) {
+    #checkout-main {
+        .card.payment-summary.card-summary {
+            .icon-hover-info::before {
+                content: "";
+                position: absolute;
+                top: -9px;
+                left: 53.4%;
+                transform: translateX(-50%);
+                border-left: 9px solid transparent;
+                border-right: 9px solid transparent;
+                border-bottom: 9px solid rgba(0, 0, 0, 0.15);
+                display: none;
+            }
+            
+            .icon-hover-info::after {
+                content: "";
+                position: absolute;
+                top: -8px;
+                left: 53.4%;
+                transform: translateX(-50%);
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+                border-bottom: 8px solid #2f2f2f;
+                display: none;
+            } 
+        }
+        .card.payment-form .icon-hover-info::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 53.4% !important;
+            transform: translateX(-50%);
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 9px solid rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+        .card.payment-form .icon-hover-info::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 53.4% !important;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #2f2f2f;
+            display: none;
+        }
+    }
+}
+.paypay-supplement-text-resorces {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
 }
