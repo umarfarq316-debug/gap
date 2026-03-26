@@ -27,4 +27,15 @@
         </custom-attributes>
     </shipping-method>
 
+    <shipping-method method-id="express" default="false">
+        <display-name xml:lang="x-default">Express</display-name>
+        <online-flag>true</online-flag>
+        <price-table>
+            <amount order-value="0">0</amount>
+        </price-table>
+        <custom-attributes>
+            <custom-attribute attribute-id="freeShippingAmount">1</custom-attribute>
+            <custom-attribute attribute-id="storePickupEnabled">false</custom-attribute>
+        </custom-attributes>
+    </shipping-method>
 </shipping>

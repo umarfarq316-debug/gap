@@ -16,7 +16,7 @@
     </label>
 
     <div class="invalid-feedback"></div>
-    <div class="d-flex mt-2">
-        <button class="col-6 text-center btn-add-new plus-sign js-add-new-address btn" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
+    <div class="d-flex">
+        <button class="col-6 text-center btn-add-new plus-sign js-add-new-address btn mt-2" type="button">${Resource.msg('action.add.new', 'checkout', null)}</button>
     </div>
 </div>

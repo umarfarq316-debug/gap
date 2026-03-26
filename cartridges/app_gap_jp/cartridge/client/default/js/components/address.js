@@ -94,6 +94,7 @@ module.exports = {
                             $form.trigger("valid");
                             if ($continueBtn.length) {
                                 $continueBtn.trigger("click");
+                                $(".js-place-order").hide();
                                 displayOrHideCheckoutNextButton(true);
                             }
                         }

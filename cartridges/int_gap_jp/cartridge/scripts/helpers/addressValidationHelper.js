@@ -22,23 +22,40 @@ module.exports = {
      */
     validateAddress: function (formType) {
         var Enums = require("*/cartridge/scripts/helpers/enum");
+        var BasketMgr = require('dw/order/BasketMgr');
+        var validationResult;
+        var basket = BasketMgr.getCurrentBasket();
+        var bopisFlags = require('*/cartridge/scripts/helpers/bopisInventoryHelper').getBopisFlags(basket);
+        if (bopisFlags.purePickup) {
+            var shipment = basket.getDefaultShipment && basket.getDefaultShipment();
+            addressObj = {
+                addressLine1 : shipment.shippingAddress.address1 || "",
+                addressLine2 : shipment.shippingAddress.address2 || "",
+                cityName : shipment.shippingAddress.city || "",
+                postalCode : shipment.shippingAddress.postalCode || "",
+                stateCode : shipment.shippingAddress.stateCode || "",
+                countryCode : shipment.shippingAddress.countryCode.value || ""
+            };
+            // validate using store address in case of pure BOPIS
+            validationResult = this.getValidationResult(addressObj);
+        } else {
+            // run normal shipping AVS
+            var addressForm = addressHelper.getSubmittedForm(formType);
 
-        var addressForm = addressHelper.getSubmittedForm(formType);
+            // Checks if the form is valid
+            if (!addressForm.valid) {
+                return { validForm: false };
+            }
 
-        // Checks if the form is valid
-        if (!addressForm.valid) {
-            return { validForm: false };
+            // address object to send to AVS service call
+            var addressObj = this.getAddressObj(addressForm);
+
+            if (!addressObj.stateCode) {
+                return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
+            }
+            // response object from AVS service call
+            validationResult = this.getValidationResult(addressObj);
         }
-
-        // address object to send to AVS service call
-        var addressObj = this.getAddressObj(addressForm);
-
-        if (!addressObj.stateCode) {
-            return { valid : false, invalidAddressMessage : Resource.msg("address.service.invalid.address.error", "address", null) };
-        }
-
-        // response object from AVS service call
-        var validationResult = this.getValidationResult(addressObj);
 
         var resultObj = validationResult.error == null ? validationResult.parseJSON() : validationResult;
         var matchAccuracy = !empty(resultObj) ? resultObj.matchAccuracy : "";

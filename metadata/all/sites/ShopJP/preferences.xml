@@ -1311,6 +1311,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }</preference>
             <preference preference-id="cancelReasons">[
@@ -2718,6 +2726,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }</preference>
             <preference preference-id="cancelReasons">[
@@ -4068,6 +4084,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }
 </preference>

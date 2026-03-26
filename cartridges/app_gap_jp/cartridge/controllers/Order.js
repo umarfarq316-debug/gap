@@ -178,6 +178,7 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
 
         var breadcrumbs = [
@@ -198,13 +199,15 @@ server.replace(
         if (req.querystring.orderID) {
             var orderModel = orderHelpers.getOrderDetails(req);
             var isRemorsePeriodOver =  orderHelpers.orderRemorseDate(orderModel.creationTimeStamp);
-            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA;
+            var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA  && !orderModel.isPureBopis;
             showCancelButton = customer.profile ? showCancelButton : false;
+            var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 email: req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null,
-                showCancelButton: showCancelButton
+                showCancelButton: showCancelButton,
+                storeDetails: storeDetails
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));
@@ -269,6 +272,7 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.track");
 
         var breadcrumbs = [
@@ -282,12 +286,14 @@ server.replace(
             var orderModel = orderHelpers.getOrderDetails(req);
             // Guest users should not see cancel button
             var showCancelButton = false;
+            var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 isComingFromOrderTrack: true,
                 email: req.form.trackOrderEmail,
-                showCancelButton: showCancelButton
+                showCancelButton: showCancelButton,
+                storeDetails: storeDetails
             });
         } else {
             res.redirect(URLUtils.url("Login-Show"));
@@ -356,8 +362,14 @@ server.get(
         var Locale = require('dw/util/Locale');
         var Money = require("dw/value/Money");
         var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var StoreMgr = require("dw/catalog/StoreMgr");
 
         var order;
+        var isStoreLineItem = false;
+        var isShipLineItem = false;
+        var pickupCount = 0;
+        var shippingCount = 0;
+        var store;
 
         order = OrderMgr.getOrder(req.querystring.orderID, req.querystring.orderToken);
 
@@ -395,6 +407,20 @@ server.get(
         var gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(orderModel));
         var totals = orderModel.totals;
         var fmOrderData = JSON.stringify(COHelpers.getFMOrderData(orderModel));
+        for (var i = 0; i < orderModel.shipping.length; i++) {
+            var shippingLineItemData = orderModel.shipping[i];
+            for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+                var lineItem = shippingLineItemData.productLineItems.items[j];
+                if (lineItem.bopis.fulfillmentType === "pickup") {
+                    isStoreLineItem = true;
+                    pickupCount = pickupCount + 1;
+                    store = StoreMgr.getStore(String(lineItem.bopis.storeId));
+                } else {
+                    isShipLineItem = true;
+                    shippingCount = shippingCount + 1;
+                }
+            }
+        }
         if (!req.currentCustomer.profile) {
             passwordForm = server.forms.getForm('newPasswords');
             passwordForm.clear();
@@ -407,7 +433,13 @@ server.get(
                 totalShippingCost: totalShippingCost,
                 gaiaxOrderData: gaiaxOrderData,
                 totals: totals,
-                fmOrderData: fmOrderData
+                fmOrderData: fmOrderData,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                pickupCount: pickupCount,
+                store: !empty(store) ? store : null
             });
         } else {
             res.render('checkout/confirmation/confirmation', {
@@ -418,7 +450,13 @@ server.get(
                 totalShippingCost: totalShippingCost,
                 gaiaxOrderData: gaiaxOrderData,
                 totals: totals,
-                fmOrderData: fmOrderData
+                fmOrderData: fmOrderData,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                pickupCount: pickupCount,
+                store: !empty(store) ? store : null
             });
         }
         // Clean the session object
@@ -429,6 +467,111 @@ server.get(
     }
 );
 
+server.get(
+    "PayPayConfirm",
+    consentTracking.consent,
+    server.middleware.https,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        var OrderMgr = require("dw/order/OrderMgr");
+        var Locale = require("dw/util/Locale");
+        var OrderModel = require("*/cartridge/models/order");
+        var reportingUrlsHelper = require("*/cartridge/scripts/reportingUrls");
+        var Money = require("dw/value/Money");
+        var StoreMgr = require("dw/catalog/StoreMgr");
+        var order;
+        var isStoreLineItem = false;
+        var isShipLineItem = false;
+        var pickupCount = 0;
+        var shippingCount = 0;
+        var store;
+
+        order = OrderMgr.getOrder(req.querystring.orderID, req.querystring.orderToken);
+
+        if (!order || order.customer.ID !== req.currentCustomer.raw.ID
+        ) {
+            res.render("/error", {
+                message: Resource.msg("error.confirmation.error", "confirmation", null)
+            });
+
+            return next();
+        }
+        var lastOrderID = Object.prototype.hasOwnProperty.call(req.session.raw.custom, 'orderID') ? req.session.raw.custom.orderID : null;
+        if (lastOrderID === req.querystring.ID) {
+            res.redirect(URLUtils.url("Home-Show"));
+            return next();
+        }
+
+        var config = {
+            numberOfLineItems: '*'
+        };
+
+        var currentLocale = Locale.getLocale(req.locale.id);
+
+        var orderModel = new OrderModel(
+            order,
+            { config: config, countryCode: currentLocale.country, containerView: "order" }
+        );
+
+        for (var i = 0; i < orderModel.shipping.length; i++) {
+            var shippingLineItemData = orderModel.shipping[i];
+            for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+                var lineItem = shippingLineItemData.productLineItems.items[j];
+                if (lineItem.bopis.fulfillmentType === "pickup") {
+                    isStoreLineItem = true;
+                    pickupCount = pickupCount + 1;
+                    store = StoreMgr.getStore(String(lineItem.bopis.storeId));
+                } else {
+                    isShipLineItem = true;
+                    shippingCount = shippingCount + 1;
+                }
+            }
+        }
+
+        var passwordForm;
+        var totalShippingCost = orderModel.totals && orderModel.totals.totalShippingCost ? parseInt(orderModel.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
+        var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
+        totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
+
+        var reportingURLs = reportingUrlsHelper.getOrderReportingURLs(order);
+
+        if (!req.currentCustomer.profile) {
+            passwordForm = server.forms.getForm("newPasswords");
+            passwordForm.clear();
+            res.render("checkout/confirmation/confirmation", {
+                order: orderModel,
+                returningCustomer: false,
+                passwordForm: passwordForm,
+                reportingURLs: reportingURLs,
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                pickupCount: pickupCount,
+                store: !empty(store) ? store : null
+            });
+        } else {
+            res.render("checkout/confirmation/confirmation", {
+                order: orderModel,
+                returningCustomer: true,
+                reportingURLs: reportingURLs,
+                orderUUID: order.getUUID(),
+                totalShippingCost: totalShippingCost,
+                isStoreLineItem: isStoreLineItem,
+                isShipLineItem: isShipLineItem,
+                hasMixedCart: isStoreLineItem && isShipLineItem,
+                shippingCount: shippingCount,
+                pickupCount: pickupCount,
+                store: !empty(store) ? store : null
+            });
+        }
+        
+        req.session.raw.custom.orderID = req.querystring.ID; // eslint-disable-line no-param-reassign
+        return next();
+    }
+);
 /**
  * Order-Confirm : This endpoint is invoked when the shopper's Order is Placed and Confirmed
  * @name Base/Order-Confirm
@@ -446,7 +589,13 @@ server.append("Confirm", function (req, res, next) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var Money = require("dw/value/Money");
+    var StoreMgr = require("dw/catalog/StoreMgr");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
+    var isStoreLineItem = false;
+    var isShipLineItem = false;
+    var pickupCount = 0;
+    var shippingCount = 0;
+    var store;
 
     var viewData = res.getViewData();
     var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
@@ -455,6 +604,35 @@ server.append("Confirm", function (req, res, next) {
     viewData.gaiaxOrderData = JSON.stringify(COHelpers.getGaiaxOrderData(viewData.order));
     viewData.totals = viewData.order.totals;
     viewData.fmOrderData = JSON.stringify(COHelpers.getFMOrderData(viewData.order));
+    var pickup = [];
+    for (var i = 0; i < viewData.order.shipping.length; i++) {
+        var shippingLineItemData = viewData.order.shipping[i];
+        for (var j = 0; j < shippingLineItemData.productLineItems.items.length; j++) {
+            var lineItem = shippingLineItemData.productLineItems.items[j];
+            if (lineItem.bopis.fulfillmentType === "pickup") {
+                isStoreLineItem = true;
+                pickupCount = pickupCount + 1;
+                store = StoreMgr.getStore(String(lineItem.bopis.storeId));
+            } else {
+                isShipLineItem = true;
+                shippingCount = shippingCount + 1;
+            }
+
+            if (isStoreLineItem && shippingLineItemData && shippingLineItemData.shippingAddress) {
+                pickup.push(
+                    shippingLineItemData.shippingAddress.lastName + ' ' + shippingLineItemData.shippingAddress.firstName
+                );
+            }
+        }
+    }
+    viewData.isStoreLineItem = isStoreLineItem;
+    viewData.isShipLineItem = isShipLineItem;
+    viewData.hasMixedCart = isStoreLineItem && isShipLineItem;
+    viewData.pickupCount = pickupCount;
+    viewData.shippingCount = shippingCount;
+    viewData.store = !empty(store) ? store : null;
+    viewData.pickupFullName = !empty(pickup) ? pickup.join(', ') : "";
+
     res.setViewData(viewData);
 
     next();
