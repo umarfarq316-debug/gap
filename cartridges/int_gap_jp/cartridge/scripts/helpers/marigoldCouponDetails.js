@@ -5,6 +5,10 @@ var Resource = require("dw/web/Resource");
 var Logger = require("dw/system/Logger").getLogger("MarigoldCouponDetails", "CouponDetails");
 // script modules
 var urlHelper = require("*/cartridge/scripts/helpers/url");
+
+var barcodeCountMap = {};
+var seenInstanceMap = {};
+var deduplicatedCoupons = [];
 var brandMap = {};
 var brandArray = [];
 function MarigoldCouponDetails(obj) {
