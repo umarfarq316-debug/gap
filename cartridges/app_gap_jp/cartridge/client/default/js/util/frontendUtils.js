@@ -32,5 +32,19 @@ module.exports = {
 
     deleteCookie : function(name) {
         document.cookie = name + '=; Max-Age=0; path=/;';
+    },
+    /**
+     * appends params to a url
+     * @param {string} url - Original url
+     * @param {Object} params - Parameters to append
+     * @returns {string} result url with appended parameters
+     */
+    appendToUrl : function(url, params) {
+        var newUrl = url;
+        newUrl += (newUrl.indexOf("?") !== -1 ? "&" : "?") + Object.keys(params).map(function (key) {
+            return key + "=" + encodeURIComponent(params[key]);
+        }).join("&");
+
+        return newUrl;
     }
  }

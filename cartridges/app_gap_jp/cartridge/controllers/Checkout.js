@@ -252,6 +252,7 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
+        var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
         if(bopisFlag.pureShip) {
             res.render("checkout/checkout-BOPIS", {
                 order: orderModel,
@@ -277,6 +278,7 @@ server.replace(
                 totals: totalsModel,
                 addressList: addressList,
                 totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                giftDetails: giftDetails,
                 ACIFraudScript: ACIFraudScript,
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
@@ -309,6 +311,7 @@ server.replace(
                 totals: totalsModel,
                 addressList: addressList,
                 totalShippingCost: require("dw/util/StringUtils").formatMoney(totalShippingCostMoney),
+                giftDetails: giftDetails,
                 ACIFraudScript: ACIFraudScript,
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,

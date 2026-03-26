@@ -1,4 +1,5 @@
 "use strict";
+var frontendUtils = require("../util/frontendUtils");
 
 //converts compact ISO-like format date to yyyy/mm/dd format
 function formatGiftCardExpiryDate(expiryDateStr) {
@@ -91,17 +92,20 @@ module.exports = function () {
         var $appliedGiftCard = $('#applied-gift-cards');
         var $url = $appliedGiftCard.data('action');
         var $giftCardNumber = $(this).closest('.gift-card-details').data('giftcardnumber');
-        var $postData = {
-            giftCardNumber: $giftCardNumber
-        }
+        var $uuid = $(this).closest('.gift-card-details').data('uuid');
+        var $queryString = {
+            giftCardNumber: $giftCardNumber,
+            uuid: $uuid
+        };
+        $url = frontendUtils.appendToUrl($url, $queryString);
+
         $.spinner().start();
         $.ajax({
             url: $url,
-            type: "POST",
-            data: $postData,
-            dataType: "html",
+            type: "GET",
+            dataType: "json",
             success: function (response) {
-                $appliedGiftCard.empty().append(response);
+                $appliedGiftCard.empty().append(response.renderedTemplate);
             },
             complete: function () {
                 $.spinner().stop();
