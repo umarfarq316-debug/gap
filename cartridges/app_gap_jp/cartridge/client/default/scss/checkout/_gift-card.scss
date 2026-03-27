@@ -3,6 +3,10 @@
     border-top: 1px solid $bright-gray;
     border-bottom: 1px solid $bright-gray;
 
+    .gift-card-modal-launch-btn {
+        text-underline-offset: 4px;
+    }
+
     .gift-card-title {
         font-size: rem-calc(16);
         line-height: rem-calc(24);
@@ -78,6 +82,7 @@
             .giftcard-balance-check-btn,
             .giftcard-apply-btn {
                 background-color: $prussian-blue;
+                font-weight: 400;
             }
 
             .giftcard-balance-details {
@@ -90,6 +95,13 @@
                 .giftcard-details-label,
                 .giftcard-details-value {
                     line-height: rem-calc(20);
+                }
+            }
+            .gift-card-modal-footer {
+                color: $nero;
+                .return-to-checkout {
+                    text-underline-offset: 4px;
+                    color: $nero;
                 }
             }
         }

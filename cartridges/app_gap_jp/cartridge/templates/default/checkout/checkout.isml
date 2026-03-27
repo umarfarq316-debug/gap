@@ -86,7 +86,8 @@
 
                 <!-- Step 2: Shipping -->
                 <isinclude template="checkout/shipping/shipping" />
-                <div class="card shipping-summary card-summary">
+                <isset name="isPayPayEnabled" value="${!dw.system.Site.getCurrent().getCustomPreferenceValue('paypayEnable')}" scope="page" />
+                <div class="card shipping-summary card-summary ${isPayPayEnabled ? 'payPayNotSelected' : ''}">
                     <div class="card-header d-flex align-items-center justify-content-between">
                         <h2 class="card-header-custom  email-title">
                             <isinlinesvg svg_src="icon-checkmark-green" svg_width="32" />
@@ -116,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="card-body email-card">
+                    <div class="card-body email-card js-billing-summary">
                         <isinclude template="checkout/billing/billingSummary" />
                     </div>
                 </div>
@@ -188,11 +189,9 @@
                 <!-- Checkout Workflow Buttons -->
                 <!----------------------------------------------------------------------------------->
                 <div class="next-step-button next-step-button-payment next-step-second">
-
+                    
                     <div class="alert alert-danger service-error-message d-none" role="alert">
-                        <p>
                             <isprint value="${pdict.serviceErrorMessage}" encoding="off" />
-                        </p>
                     </div>
                     <div class="alert alert-danger error-message technical-error" role="alert">
                         <p class="error-message-text"></p>
@@ -201,11 +200,16 @@
                         <isprint value="${Resource.msg("button.next.place.order", "checkout", null)}" />
                     </button>
                     <div id="threedsContainer"></div>
-                    <button class="btn btn-primary btn-block place-order w-100" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
+                    <button class="btn btn-primary btn-block place-order w-100 js-place-order d-none" data-action="${URLUtils.url("CheckoutServices-PlaceOrder")}"
                         type="submit" name="submit" value="place-order"
                         >
                         <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
                     </button>
+                    <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button paypay-btn-ui d-none">
+                        <img src="${URLUtils.staticURL('/images/paypay-new-logo.svg')}"
+                            alt="Pay with PayPay" class="paypay-img" />
+                         
+                    </a>
                 </div>
                 <div class="js-address-validate next-step-second validate-billing-address d-none">
                     <button class="btn btn-primary btn-block w-100 d-block" type="submit" name="submit"
@@ -281,6 +285,11 @@
             >
             <isprint value="${Resource.msg("button.place.order.label", "checkout", null)}" />
         </button>
+        <a href="${URLUtils.url('PayPay-Initiate')}" class="paypay-button paypay-btn-ui d-none">
+                        <img src="${URLUtils.staticURL('/images/paypay-new-logo.svg')}"
+                            alt="Pay with PayPay" class="paypay-img" />
+                         
+                    </a>
     </div>
     <div class="user-acknowledgement-text">
         <isif condition="${IsGAPBrand}">

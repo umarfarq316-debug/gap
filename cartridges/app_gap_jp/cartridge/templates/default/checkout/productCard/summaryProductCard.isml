@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="isSummaryProductCard" value="true" scope="page" />
-<div class="product-line-item" data-product-line-item="${lineItem.UUID}">
+<div class="product-line-item ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}" data-product-line-item="${lineItem.UUID}">
 
     <isif condition="${lineItem.productType === 'bundle'}">
         <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
@@ -29,7 +29,7 @@
                     <isif condition="${attribute.attributeId == "color"}">
                         <p class="line-item-attributes">
                             <span class="attribute-name">
-                                <isprint value="${Resource.msgf("order.product.color", "order", null)}" encoding="on" />
+                                <isprint value="${Resource.msgf("lineitem.product.color", "common", null)}" encoding="on" />
                             </span>
                             <span class="attribute-value">
                                 <isprint value="${attribute.displayValue}" encoding="on" />
@@ -40,7 +40,7 @@
                 <isif condition="${lineItem.sizeWithLengthAttribute != null}">
                     <p class="line-item-attributes">
                         <span class="attribute-name">
-                            <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />:
+                            <isprint value="${Resource.msg('label.item.size', 'cart', null)}" encoding="on" />
                         </span>
                         <span class="attribute-value">
                             <isprint value="${lineItem.sizeWithLengthAttribute}" encoding="on" />
@@ -56,7 +56,7 @@
                     </isif>
                 </div>
                 <div class="col-12 product-price line-item-price-${lineItem.UUID}">
-                    <p class="line-item-price-info mb-0">${Resource.msg('label.each.item.price','checkout',null)}</p>
+                    <p class="line-item-price-info mb-0">${Resource.msg('lineitem.product.price','common',null)}</p>
                     <isset name="price" value="${lineItem.price}" scope="page"/>
                     <isset name="brand" value="${lineItem.brand}" scope="page" />
                     <div class="unit-price">
@@ -66,9 +66,9 @@
 
                 <div class="line-item-attributes promo-main-${lineItem.UUID} d-flex ${!lineItem.priceTotal.grossPromotionPrice?"d-none":""}">
                     <div class="line-item-price-info attribute-name label-saving-${lineItem.UUID}">
-                        <isprint value="${Resource.msgf('promotion.savings.item','cart', null)}" encoding="off" />
+                        <isprint value="${Resource.msgf('lineitem.product.discount','common', null)}" encoding="off" />
                     </div>
-                    <div class="fw-bold text-color-red saving-amount gross-saving-${lineItem.UUID}">
+                    <div class="text-color-red saving-amount gross-saving-${lineItem.UUID}">
                         <isprint value="${lineItem.priceTotal && lineItem.priceTotal.grossPromotionPrice !== 0 ? "- " + lineItem.priceTotal.grossPromotionPrice : ""}" encoding="on" />
                     </div>
                 </div>

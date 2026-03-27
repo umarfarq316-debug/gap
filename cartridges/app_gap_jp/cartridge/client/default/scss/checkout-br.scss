@@ -108,36 +108,6 @@
 }
 
 .data-checkout-stage {
-    .order-product-summary {
-        .product-line-item-details {
-            .item-attributes {
-                .line-item-name {
-                    color: $ivory;
-                    font-size: rem-calc(14);
-                    line-height: rem-calc(20);
-                    font-weight: 400;
-                }
-
-                .attribute-name,
-                .attribute-value {
-                    color: $warm-gray;
-                }
-
-                .qty-card-quantity-label,
-                .line-item-price-info,
-                .line-item-total-text {
-                    color: $warm-gray;
-                }
-            }
-
-            .line-item-total-price {
-                .pricing {
-                    color: $ivory;
-                }
-            }
-        }
-    }
-
     .order-summary-heading {
         .card-header-custom {
             color: $onyx;

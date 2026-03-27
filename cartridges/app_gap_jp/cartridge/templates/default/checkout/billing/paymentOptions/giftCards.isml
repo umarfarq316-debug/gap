@@ -1,24 +1,26 @@
 <isinclude template="components/modules" sf-toolkit="on" />
-<div class="gift-card-title pt-1 mb-2">
-    ${Resource.msg('label.giftcard.title', 'checkout', null)}
-</div>
-<isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
-    <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1" data-giftcardnumber="${giftCard.giftCardNumber}">
-        <div class="d-flex align-items-center">
-            <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
-            <div class="gift-card-left d-flex align-items-center gap-1">
-                <span class="gift-card-last-four-number-label">
-                    ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
-                </span>
-                <span class="gift-card-last-four-number fw-bold">${giftCard.giftNumber}</span>
-                <input type="hidden" name="gift-card-number" value="${giftCard.giftNumber}" />
+<isif condition="${!empty(pdict.giftDetails)}">
+    <div class="gift-card-title pt-1 mb-2">
+        ${Resource.msg('label.giftcard.title', 'checkout', null)}
+    </div>
+    <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
+        <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1" data-giftcardnumber="${giftCard.giftNumber}" data-uuid="${giftCard.uuid}">
+            <div class="d-flex align-items-center">
+                <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
+                <div class="gift-card-left d-flex align-items-center gap-1">
+                    <span class="gift-card-last-four-number-label">
+                        ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
+                    </span>
+                    <span class="gift-card-last-four-number fw-bold">${giftCard.giftNumber}</span>
+                    <input type="hidden" name="gift-card-number" value="${giftCard.giftNumber}" />
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+                <span class="gift-card-value fw-bold">${giftCard.amount}</span>
+                <button class="gift-card-remove-button btn rounded-circle border-0 p-0 d-flex align-items-center justify-content-center">
+                    <isinlinesvg svg_src="icon-close" svg_width="8" />
+                </button>
             </div>
         </div>
-        <div class="d-flex align-items-center gap-1">
-            <span class="gift-card-value fw-bold">${giftCard.amount}</span>
-            <button class="gift-card-remove-button btn rounded-circle border-0 p-0 d-flex align-items-center justify-content-center">
-                <isinlinesvg svg_src="icon-close" svg_width="8" />
-            </button>
-        </div>
-    </div>
-</isloop>
+    </isloop>
+</isif>

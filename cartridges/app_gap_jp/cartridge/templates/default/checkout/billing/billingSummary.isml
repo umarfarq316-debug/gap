@@ -1,31 +1,42 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <div class="summary-details card-section card-items-billing pt-2">
-    <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
-        <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
-    </span>
+    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+        <isif condition="${!payment.paymentMethod === 'PAYPAY'}">
+            <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
+                <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
+            </span>
+        </isif>
+    </isloop>
+    <div class="paypay-logo-placeholder"></div>
     <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
 </div>
 <iscomment> Billing Address Details </iscomment>
-<isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
-<div class="summary-details billing card-section card-items-billing-address pt-2">
-    <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
-    <isinclude template="checkout/billing/billingAddressSummary" />
-    <isif condition="${address && address.phone}">
-        <div class="billing-phone">
-            <isprint value="${address.phone}" encoding="on" />
+<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+    <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+        <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
+        <div class="summary-details billing card-section card-items-billing-address pt-2">
+            <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
+            <isinclude template="checkout/billing/billingAddressSummary" />
+            <isif condition="${address && address.phone}">
+                <div class="billing-phone">
+                    <isprint value="${address.phone}" encoding="on" />
+                </div>
+            </isif>
         </div>
     </isif>
-</div>
-<isif condition="${true}">
+</isloop>
+<isif condition="${!empty(pdict.giftDetails)}">
     <div class="gift-card-billing-details pt-2 mt-2">
         <div class="gift-card-billing-details-title mb-1">
             ${Resource.msg('giftcard.information.title', 'checkout', null)}
         </div>
-        <div class="gift-card-number-billing-details d-flex">
-            <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
-            ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
-            <span>1234</span>
-        </div>
+        <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
+            <div class="gift-card-number-billing-details d-flex">
+                <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
+                ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
+                <span>${giftCard.giftNumber}</span>
+            </div>
+        </isloop>
     </div>
 </isif>

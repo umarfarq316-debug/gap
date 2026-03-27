@@ -54,6 +54,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
+        var isReserved = order.custom.icmReserved;
         var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
@@ -438,11 +439,45 @@ function getRenderedPaymentInstruments(req, accountModel) {
         var context;
         var template = "checkout/billing/storedPaymentInstruments";
 
+        var Calendar = require('dw/util/Calendar');
         var creditCardsListObj = require("*/cartridge/scripts/helpers/CreditCardHelper").getCreditCardsList();
+
         if (accountModel) {
             accountModel.customerPaymentInstruments = creditCardsListObj.creditCardsList;
-            accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments ? Resource.msg("error.saved.creditcards.load.fail", "payment", null) : null;
-        }       
+            accountModel.paymentCardListError = creditCardsListObj.error && !creditCardsListObj.noSavedPayments
+                ? Resource.msg("error.saved.creditcards.load.fail", "payment", null)
+                : null;
+
+            if (accountModel.customerPaymentInstruments
+                && accountModel.customerPaymentInstruments.length > 0) {
+
+                var currentDate = new Calendar();
+                var currentYear = currentDate.get(Calendar.YEAR);
+                var currentMonth = currentDate.get(Calendar.MONTH) + 1; // Calendar month fix
+
+                accountModel.customerPaymentInstruments.forEach(function (pi) {
+
+                    var expYear = Number(pi.creditCardExpirationYear);
+                    var expMonth = Number(pi.creditCardExpirationMonth);
+
+                    var isExpired = false;
+
+                    if (expYear < currentYear) {
+                        isExpired = true;
+                    } else if (expYear === currentYear && expMonth < currentMonth) {
+                        isExpired = true;
+                    }
+
+                    // Inject new properties
+                    pi.isExpired = isExpired;
+
+                    // Auto-unselect expired cards
+                    if (isExpired) {
+                        pi.selected = false;
+                    }
+                });
+            }
+        }
 
         context = { customer: accountModel };
 
@@ -569,7 +604,30 @@ function getFMOrderData(orderModel) {
  */
 function sendConfirmationEmail(order) {
     var customerNotifications  = require("*/cartridge/scripts/helpers/customerNotificationPlatform");
-    return customerNotifications.sendOrderConfirmationEmail(order);
+    var customerNotificationsBopis = require("*/cartridge/scripts/helpers/customerNotificationPlatformBopis");
+
+    var hasBopisPli = false;
+    var hasShipPli = false;
+    var shipments = order.getShipments().toArray();
+
+    shipments.forEach(function (shipment) {
+        shipment.productLineItems.toArray().forEach(function (pli) {
+            if (pli.custom.fulfillmentType === "pickup") {
+                hasBopisPli = true;
+            } else {
+                hasShipPli = true;
+            }
+        });
+    });
+
+    var isPureBopis = hasBopisPli && !hasShipPli;
+    var isMixed = hasBopisPli && hasShipPli;
+
+    if (isPureBopis || isMixed) {
+        return customerNotificationsBopis.sendBopisOrderConfirmationEmail(order);
+    } else {
+        return customerNotifications.sendOrderConfirmationEmail(order);
+    }
 }
 
 /**
@@ -950,6 +1008,7 @@ module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
     createOrder: createOrder,
+    setBrandCode: setBrandCode,
     placeOrder: placeOrder,
     getRenderedPaymentInstruments: getRenderedPaymentInstruments,
     submitOrder: submitOrder,

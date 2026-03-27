@@ -1061,6 +1061,63 @@ var changeSliderBar = function (freeShippingThreshold, totalPrice, totalShipping
     }
 };
 
+/**
+ * Enables/disables pickup option and toggles error message based on inventory
+ */
+function updateBopisAvailability(bopisSummary) {
+    if (!bopisSummary || !bopisSummary.lineItems) {
+        $('.pli-fulfillment').each(function () {
+            const $pickupOption = $(this).find('input[value="pickup"]');
+            const $pickupLabel = $pickupOption.closest('label');
+            $pickupOption.prop('disabled', true);
+            $pickupLabel.addClass('disabled');
+        });
+        return;
+    }
+
+    Object.entries(bopisSummary.lineItems).forEach(([uuid, item]) => {
+        const { requestedQty, availableQty, inStock, suggestedFulfillment } = item;
+
+        const $pliSection = $(`.pli-fulfillment[data-puuid='${uuid}']`);
+        const $pickupOption = $pliSection.find('input[value="pickup"]');
+        const $shipOption = $pliSection.find('input[value="ship"]');
+        const $pickupLabel = $pickupOption.closest('label');
+        const $errorText = $(`.uuid-${uuid} .bopiserrortext`);
+
+        const canPickup = inStock && availableQty >= requestedQty;
+
+        // Identify what fulfillment should be active
+        const desiredValue = (suggestedFulfillment === 'pickup' && canPickup)
+            ? 'pickup'
+            : 'ship';
+        const currentValue = $pliSection.find('input:checked').val();
+
+        // Control pickup enable/disable based on both canPickup & desired fulfillment ---
+        if (canPickup && desiredValue === 'pickup') {
+            $pickupOption.prop('disabled', false);
+            $pickupLabel.removeClass('disabled');
+            $errorText.addClass('d-none');
+        } else {
+            $pickupOption.prop('disabled', true);
+            $pickupLabel.addClass('disabled');
+            if (!canPickup) $errorText.removeClass('d-none');
+        }
+
+        //  Only update selection if it differs
+        if (currentValue !== desiredValue) {
+            if (desiredValue === 'pickup') {
+                $pickupOption.prop('checked', true).trigger('change');
+                $shipOption.prop('checked', false);
+            } else {
+                $shipOption.prop('checked', true).trigger('change');
+                $pickupOption.prop('checked', false);
+                $pickupLabel.addClass('disabled');
+                $pickupOption.prop('disabled', true);
+            }
+        }
+    });
+}
+
 module.exports = {
     attributeSelect: attributeSelect,
     methods: {
@@ -1192,6 +1249,15 @@ module.exports = {
         });
 
         $(document).ready(function () {
+            $('#regionSelectBopis').on('change', function () {
+                var selectedValue = $(this).val();
+                 
+                if (selectedValue !== null) {
+                    $(this).closest('.form-group').addClass('moveup-label-bopis'); // Move label up
+                } else {
+                    $(this).closest('.form-group').removeClass('moveup-label-bopis'); // Reset label position
+                }
+            });
             if ($(".selected-refinement").length > 0) {
                 $(".search-applied-container").addClass("callinout");
             } else {
@@ -1297,6 +1363,10 @@ module.exports = {
             var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
             tokenValue  = $(".api-true.tracking-consent").attr("data-token");
+            var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
+            var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+            var storeId = $('#selected-store-name').data('storeid');
+            var isBopisStoreSelected = storeId ? true : false;
 
             var form = {
                 pid: pid,
@@ -1304,7 +1374,9 @@ module.exports = {
                 childProducts: getChildProducts(),
                 quantity: getQuantitySelected($(this)),
                 isSaveLater : isSaveLater,
-                csrf_token: tokenValue 
+                csrf_token: tokenValue,
+                storeId: storeId,
+                brand: brand
             };
 
             if (!$(".bundle-item").length) {
@@ -1411,15 +1483,41 @@ module.exports = {
                                     var totalPrice = data.merchandizeTotalPrice;
                                     $(".free_shipping_value_popup").text(data.freeShippingAmount); 
                                     changeSliderBar(freeShippingThreshold, totalPrice, shippingCost);
+
+                                    data.cart.items.forEach(item => {
+                                        const grossPromotionPrice = item?.priceTotal?.grossPromotionPrice;
+                                        if (grossPromotionPrice) {
+                                            const className = `total-promotion-price-${item.UUID}`;
+                                            const promoEl = document.querySelector(`.${className}`);
+                                            if (promoEl) {
+                                                promoEl.classList.remove('d-none');
+                                            }
+                                        }
+                                    });
                                 }
-                                
                                 if ($(".add-to-cart").hasClass("shoplook-add-to-cart")) {
                                     $(".product-details-block button.add-to-cart").text("カートに追加しました").addClass("added-to-cart");
                                 } else {
                                     $(".add-to-cart-modal").trigger("click");
                                     $(".add-to-cart-modal-container").appendTo("body");
                                 }
-                                
+
+                                if(data.summary && data.summary.storeId) {
+                                    var maxQuantityErrorMsg = $('.no-quantity-message');
+                                    //$('.pli-fulfillment.delivery-options').removeClass('d-none');
+                                    $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
+                                    // updateBopisAvailability(data.summary);
+                                    $('.pli-radio-pickup-store-name').text(`${data.summary.storeInfo.name} 店で受け取り`);
+                                    var currentProduct = Object.values(data.summary.lineItems).find(item => item.productId == pid);
+                                    var availableQty = currentProduct ? currentProduct.availableQty : null;
+                                    var maxQtyCount = maxQuantityErrorMsg.data('maxqtycount');
+                                    if (maxQtyCount <= availableQty) {
+                                        maxQuantityErrorMsg.addClass('d-none');
+                                    }
+                                }
+                                if (isSaveLater && isBopisStoreSelected) {
+                                    location.reload();
+                                }
                             }
                         },
                         error: function (data) {
@@ -1429,10 +1527,10 @@ module.exports = {
                             }
                         }
                     });
-                    var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");  
-                    var recom_slider_content = $("#quickview-recommend-addtocart-modal");                      
+                    var $slider = $(".add-to-cart-modal-carousel-quickview .glide-slides");
+                    var recom_slider_content = $("#quickview-recommend-addtocart-modal");
                     $("#addToCartSuccess").on("shown.bs.modal", function () {
-                        
+
                         $("#modal-recomm").append(recom_slider_content);
                         $("#quickview-recommend-addtocart-modal").removeAttr("hidden");
                         $(window).resize();
@@ -1456,13 +1554,13 @@ module.exports = {
                         });
                         $slider.slick("refresh");
                         $(".prices-add-to-cart-actions").removeClass("sticky-bottom");
-                    });    
+                    });
                     $("#addToCartSuccess").on("hidden.bs.modal", function () {
                         $(".recom-return-back").append(recom_slider_content);
                         $(".prices-add-to-cart-actions").addClass("sticky-bottom");
-                    });         
+                    });
                 }
-            }    
+            }
         });
     },
     selectBonusProduct: function () {

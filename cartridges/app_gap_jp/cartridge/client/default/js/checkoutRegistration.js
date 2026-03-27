@@ -11,10 +11,29 @@ $(document).ready(function () {
         $(document).trigger("utag:applePayOrderConfirmation");
     }
 });
+function todaysStoreOpeningHourCart () {
+    const days = [
+        { class: "sun", label: "日" },
+        { class: "mon", label: "月" },
+        { class: "tue", label: "火" },
+        { class: "wed", label: "水" },
+        { class: "thu", label: "木" },
+        { class: "fri", label: "金" },
+        { class: "sat", label: "土" }
+    ];
+    const today = new Date();
+    const todayIndex = today.getDay();
+    const todayInfo = days[todayIndex];
+    const todayHoursText = $('.office-hours.' + todayInfo.class).text();
+    if(todayHoursText) {
+        $('#current-day-opening-time').text(`本日の営業時間: ${todayHoursText}`);
+    }
+}
 
 require("base/components/spinner");
 
 $(document).ready(function () {
+    todaysStoreOpeningHourCart();
     $("form.checkout-registration").on("submit", function (e) {
         var form = $(this);
         e.preventDefault();
