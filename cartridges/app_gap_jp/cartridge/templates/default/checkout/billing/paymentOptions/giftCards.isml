@@ -1,10 +1,10 @@
 <isinclude template="components/modules" sf-toolkit="on" />
-<isif condition="${pdict.giftDetails}">
+<isif condition="${!empty(pdict.giftDetails)}">
     <div class="gift-card-title pt-1 mb-2">
         ${Resource.msg('label.giftcard.title', 'checkout', null)}
     </div>
     <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
-        <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1" data-giftcardnumber="${giftCard.giftCardNumber}">
+        <div class="gift-card-details text-black d-flex align-items-center justify-content-between p-1 mx-auto mb-1" data-giftcardnumber="${giftCard.giftNumber}" data-uuid="${giftCard.uuid}">
             <div class="d-flex align-items-center">
                 <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
                 <div class="gift-card-left d-flex align-items-center gap-1">

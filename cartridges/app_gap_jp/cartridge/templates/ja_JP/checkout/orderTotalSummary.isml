@@ -79,13 +79,13 @@
 </div>
 
 <isif condition="${true}">
-    <div class="giftcard-summary-total">
+    <div id="giftcard-summary-total" class="giftcard-summary-total">
         <hr class="total-divider" />
         <div class="row mt-2">
-            <div class="col-7">
+            <div class="col-8">
                 <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
             </div>
-            <div class="col-5">
+            <div class="col-4">
                 <p class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.grandTotal}</p>
             </div>
         </div>
