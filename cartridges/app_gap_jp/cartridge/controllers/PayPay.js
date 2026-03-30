@@ -25,6 +25,8 @@ var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStat
 server.get("Initiate", function (req, res, next) {
     var ICMReservationService = require("*/cartridge/scripts/services/ICMReservationService");
     var ICMReservationHelper  = require("*/cartridge/scripts/icm/icmReservationHelper");
+    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
     var orderNo = null;
     var currentBasket = BasketMgr.getCurrentBasket();
     try {
@@ -73,6 +75,11 @@ server.get("Initiate", function (req, res, next) {
             basketCalculationHelpers.calculateTotals(currentBasket);
         });
 
+        var bopisFlag = invHelper.getBopisFlags(currentBasket);
+        if (bopisFlag.purePickup || !currentBasket.billingAddress) {
+            COHelpers.copyBillingAddressToBasket(currentBasket.defaultShipment.shippingAddress, currentBasket);
+        }
+ 
         orderNo = OrderMgr.createOrderNo();
 
         if (!orderNo) {
