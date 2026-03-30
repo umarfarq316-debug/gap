@@ -79,6 +79,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
                 paymentInstrument.paymentTransaction.custom.gcRemainingAmount = availableBalance - applyAmount;
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
+                paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : details.last_four;
             });
  
             if (details.balance >= remainingAmount.value) {

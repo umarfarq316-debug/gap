@@ -11,7 +11,7 @@
                     <span class="gift-card-last-four-number-label">
                         ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
                     </span>
-                    <span class="gift-card-last-four-number fw-bold">${giftCard.giftNumber}</span>
+                    <span class="gift-card-last-four-number fw-bold">${giftCard.lastFour}</span>
                     <input type="hidden" name="gift-card-number" value="${giftCard.giftNumber}" />
                 </div>
             </div>

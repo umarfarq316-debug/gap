@@ -76,6 +76,12 @@ module.exports = function () {
             dataType: "json",
             success: function (response) {
                 $('#applied-gift-cards').empty().append(response.renderedTemplate);
+                if (response.giftCardAmount) {
+                    $('#giftcard-amount').text(response.giftCardAmount);
+                }
+                if (response.differencePayment) {
+                    $('#difference-payment-amount').text(response.differencePayment);
+                }
                 $giftCardForm[0].reset();
                 $giftCardForm.removeClass('d-none');
                 $('#giftcard-balance-details').addClass('d-none');
@@ -106,6 +112,12 @@ module.exports = function () {
             dataType: "json",
             success: function (response) {
                 $appliedGiftCard.empty().append(response.renderedTemplate);
+                if (response.giftCardAmount) {
+                    $('#giftcard-amount').text(response.giftCardAmount);
+                }
+                if (response.differencePayment) {
+                    $('#difference-payment-amount').text(response.differencePayment);
+                }
             },
             complete: function () {
                 $.spinner().stop();
