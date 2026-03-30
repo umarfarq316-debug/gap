@@ -7,6 +7,7 @@ var HookMgr = require("dw/system/HookMgr");
 var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 var giftCardHelper = require('*/cartridge/scripts/giftCard/giftCardService');
 var giftcard = require('*/cartridge/models/giftcard');
+var TotalsModel = require('*/cartridge/models/totals');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 
@@ -32,7 +33,7 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
     if (!empty(valutEntriesResult)) {
         var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     }
-    if (!empty(result)) {
+    if (!empty(result.header) && result.header.status !== 'FAIL') {
         res.json ({
             success: !result.error,
             giftCardNumber: result.balance_response_details[0].last_four,
@@ -66,11 +67,13 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     
     if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
         var paymentInfo = {
-            vaultEntries: valutEntriesResult 
+            vaultEntries: valutEntriesResult,
+            giftCardNumber: giftCardNumber
         };
         // Calling the payment processor to create the payment instrument
         result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
     }
+    var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
 
     if (empty(result)) {
         res.json({
@@ -80,17 +83,21 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     } else {
         var giftcardTotals = giftcard(currentBasket);
         var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
+        var totalsModel = new TotalsModel(currentBasket);
         var renderedTemplate = renderTemplateHelper.getRenderedHtml({
             giftDetails: giftDetails,
             isFullAmountGC: giftcardTotals.paidWithGiftAmount,
             gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
             dueAmount: giftcardTotals.orderBalanceFormatted,
+            lastFour: lastFour
         }, 'checkout/billing/paymentOptions/giftCards');
         
         res.json({
             success: !result.error,
             renderedTemplate: renderedTemplate,
-            result: result
+            result: result,
+            giftCardAmount: totalsModel.giftCardAmount,
+            differencePayment: totalsModel.differencePayment
         });
     }
 
@@ -144,6 +151,7 @@ server.get('RemoveGiftCard', function (req, res, next) {
 
     var giftcardTotals = giftcard(currentBasket);
     var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
+    var totalsModel = new TotalsModel(currentBasket);
     var isFullAmountGC = currentBasket.totalGrossPrice.equals(COHelpers.calculateGiftCardAmount(currentBasket));
 
     var renderedTemplate = renderTemplateHelper.getRenderedHtml({
@@ -155,6 +163,8 @@ server.get('RemoveGiftCard', function (req, res, next) {
     
     res.json({
         renderedTemplate: renderedTemplate,
+        giftCardAmount: totalsModel.giftCardAmount,
+        differencePayment: totalsModel.differencePayment
     });
     return next();
 });

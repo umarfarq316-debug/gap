@@ -15,6 +15,7 @@ var StringUtils = require("dw/util/StringUtils");
 var Money = require("dw/value/Money");
 var collections = require("*/cartridge/scripts/util/collections");
 var formatMoney = require("dw/util/StringUtils").formatMoney;
+var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
 var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
 
 /**
@@ -159,4 +160,6 @@ module.exports = function totals(lineItemContainer)  {
     this.discountsHtml = getDiscountsHtml(this.discounts);
     this.orderPromotions = getOrderPromotions(lineItemContainer);
     this.orderLevelPromoCallout = getOrderLevelCallouts(getOrderPromotions(lineItemContainer));
+    this.giftCardAmount = formatMoney(COHelpers.calculateGiftCardAmount(lineItemContainer));
+    this.differencePayment = formatMoney(COHelpers.calculateNonGiftCardAmount(lineItemContainer));
 };

@@ -3057,6 +3057,13 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="giftcardLastFour">
+                <display-name xml:lang="x-default">Gift Card Last Four</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
                <attribute-definition attribute-id="transactionCode">
                 <display-name xml:lang="x-default">Transaction Code</display-name>
                 <type>string</type>
@@ -3083,6 +3090,7 @@
                 <attribute attribute-id="transactionCode"/>
                 <attribute attribute-id="gcRemainingAmount"/>
                 <attribute attribute-id="giftcardNumber"/>
+                <attribute attribute-id="giftcardLastFour"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

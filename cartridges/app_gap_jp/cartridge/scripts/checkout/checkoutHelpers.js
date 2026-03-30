@@ -145,8 +145,10 @@ function prepareGiftCardList(currentBasket) {
     for (var i = 0; i < paymentInstruments.length; i++) {
         var pi = paymentInstruments[i];
         var gcNumber = pi.paymentTransaction.custom.giftcardNumber;
+        var gcLastFour = pi.paymentTransaction.custom.giftcardLastFour;
         giftDetails.push({
-            giftNumber: gcNumber ? gcNumber.slice(-4) : '',
+            giftNumber: gcNumber || '',
+            lastFour: gcLastFour || (gcNumber ? gcNumber.slice(-4) : ''),
             amount: formatMoney(pi.paymentTransaction.amount),
             uuid: pi.UUID,
             remainingAmountInGC: formatMoney(new dw.value.Money( pi.paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
