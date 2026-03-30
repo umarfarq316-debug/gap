@@ -220,7 +220,7 @@ function getChargesAndPayment(order) {
                 SubTotal: formatUtil.formatMoneyValue(amounts.merchGross),
                 TaxTotal: formatUtil.formatMoneyValue(amounts.totalTax),
                 Total: formatUtil.formatMoneyValue(amounts.totalGross),
-                ShippingHandling: formatUtil.formatMoneyValue(order.getAdjustedShippingTotalGrossPrice()),
+                ShippingHandling: formatUtil.formatMoneyValue(amounts.shippingNet + amounts.shippingTax),
                 RetailDeliveryFee: 0.0,
                 rewardCertificates: 0.0,
                 RewardsTotal: 0.0,
