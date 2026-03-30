@@ -472,8 +472,7 @@ module.exports = {
             $(".saved-payment-instrument.selected-payment" +
                 " .card-image").addClass("checkout-hidden");
             $(".saved-payment-instrument.selected-payment " +
-                ".security-code-input").removeClass("checkout-hidden");
-            $(".saved-payment-security-code").removeAttr("required");
+                ".security-code-input").removeClass("checkout-hidden"); 
             $(this).find(".saved-payment-security-code").attr("required", true);
             $("#saveCreditCard").removeAttr("checked");
             $(".payment-information").data("is-new-payment", false);
@@ -488,9 +487,6 @@ module.exports = {
             $(".expired-card-err").remove();
         });
 
-        $(document).on("click", ".saved-payment-security-code", function (e) {
-            e.stopPropagation();
-        });
 
         var $selectedPaymentCard = $(".user-payment-instruments .selected-payment");
         if ($selectedPaymentCard.length) {
