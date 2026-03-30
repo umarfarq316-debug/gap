@@ -1896,7 +1896,7 @@ module.exports = function () {
     $(document).ready(function () {
         removeBrandSelectSafariPlaceholder();
         showMultiBrandStoreSelectOption();
-        $(document).on('change','#regionSelectBopis', function () {
+        $(document).on('change', '#regionSelectBopis', function () {
             var url = $('#bopis-collapse').data('action');
             var brand = $(this).find(':selected').val();
             if (!navigator.geolocation) {
@@ -1908,26 +1908,24 @@ module.exports = function () {
                 handleSpinnerWithNoGeolocationPermission();
                 navigator.permissions.query({ name: 'geolocation' })
                     .then(function (p) {
-                        console.log("===" + p.state);
-                        if(p.state !== 'granted') {
-                            var urlParams = {
-                                brand: brand
-                            };
+                        if (p.state === 'granted') {
+                            navigator.geolocation.getCurrentPosition(function (position) {
+                                var urlParams = {
+                                    lat: position.coords.latitude,
+                                    long: position.coords.longitude,
+                                    brand: brand
+                                };
+                                url = appendToUrl(url, urlParams);
+                                getBopisStoreList(url);
+                            });
+                        }
+                        else {
+                            var urlParams = { brand: brand };
                             url = appendToUrl(url, urlParams);
                             getBopisStoreList(url);
-                            $('#use-my-currnet-lolcation').removeClass('d-none');
                         }
+                        $('#use-my-currnet-lolcation').removeClass('d-none');
                     });
-                navigator.geolocation.getCurrentPosition(function (position) {
-                    var urlParams = {
-                        lat: position.coords.latitude,
-                        long: position.coords.longitude,
-                        brand: brand
-                    };
-                    url = appendToUrl(url, urlParams);
-                    getBopisStoreList(url);
-                    $('#use-my-currnet-lolcation').removeClass('d-none');
-                });
             }
         });
 

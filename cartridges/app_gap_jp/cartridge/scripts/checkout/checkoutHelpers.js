@@ -970,7 +970,8 @@ function getOrderSummary(order) {
         shippingNet: shippingNet,
         shippingTax: shippingTax,
         totalGross: merchGross + shippingNet + shippingTax,
-        totalTax: merchTax + shippingTax
+        totalTax: merchTax + shippingTax,
+        shippingPrice: shippingNet + shippingTax
     };
 }
 
