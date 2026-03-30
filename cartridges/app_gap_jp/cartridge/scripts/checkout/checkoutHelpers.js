@@ -1004,6 +1004,42 @@ function threedsHandlePayment(postAuthCustomizations, order) {
     }
 }
 
+function getOrderSummary(order) {
+    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var isBopis = invHelper.getBopisFlags(order);
+
+    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
+    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
+    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
+    var shippingTax = Number(order.getShippingTotalTax().value);
+
+    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
+    var qualifiesFreeShipping = false;
+
+    if (isBopis.purePickup) {
+        qualifiesFreeShipping = true;
+    } else if (isBopis.mixed && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    }
+
+    if (qualifiesFreeShipping) {
+        shippingNet = 0;
+        shippingTax = 0;
+    }
+
+    return {
+        merchGross: merchGross,
+        merchTax: merchTax,
+        shippingNet: shippingNet,
+        shippingTax: shippingTax,
+        totalGross: merchGross + shippingNet + shippingTax,
+        totalTax: merchTax + shippingTax,
+        shippingPrice: shippingNet + shippingTax
+    };
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -1020,6 +1056,7 @@ module.exports = Object.assign(module.superModule, {
     handle3dsPayment: handle3dsPayment,
     handleIdentifyResponse: handleIdentifyResponse,
     threedsHandlePayment: threedsHandlePayment,
+    getOrderSummary: getOrderSummary,
     calculateNonGiftCardAmount:calculateNonGiftCardAmount,
     prepareGiftCardList: prepareGiftCardList,
     calculateGiftCardAmount:calculateGiftCardAmount

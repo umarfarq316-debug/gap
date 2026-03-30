@@ -427,6 +427,19 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
 }
 
+#quickViewModal {
+    .attributeslengthJS {
+        label.variation-attribute-label::after {
+            content: ":";
+        }
+    }
+    .selected-color-name {
+        span.selected-color-label::after {
+            content: ":";
+        }
+    }
+}
+
 .color-attribute .swatch-circle , #quickViewModal .js-attribute-selector {
     border-radius: 0;
 }

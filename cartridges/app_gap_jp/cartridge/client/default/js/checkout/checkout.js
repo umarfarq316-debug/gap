@@ -288,6 +288,10 @@ var address = require("../components/address");
                         if (data.error) {
                             window.location.href = data.redirectUrl;
                         }
+                    },
+                    complete: function () {
+                        $.spinner().stop();
+                        $(".custom-spinner-text").remove();
                     }
                 });
             });

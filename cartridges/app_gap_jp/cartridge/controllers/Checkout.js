@@ -118,7 +118,7 @@ server.replace(
             });
 
             if (!billingAddress) {
-                if (flags.pureShip) {
+                if (flags.pureShip || flags.mixed) {
                     COHelpers.copyCustomerAddressToBilling(preferredAddress);
                 }
             }
