@@ -125,5 +125,5 @@
     </div>
 </div>
 <div class="backbtnloyal text-center">
-    <p class="mb-0 mt-2 btnback">マイアカウントへ戻る</p>
+    <a class="mb-0 mt-2 btnback" href="${URLUtils.url('Account-Show')}">${Resource.msg('link.profile.backtomyaccount', 'account', null)}</a>
 </div>
