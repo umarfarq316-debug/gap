@@ -373,7 +373,7 @@ var address = require("../components/address");
         function resetBillingAddressBOPIS() {
             if ($('.check-isBopis').val() < 1) {
                 $('#billingAddressSelector').val('').trigger('change');  
-                $(".address-selector-block").addClass("d-none");
+                $(".address-selector-block").remove();
             }
         }
 
