@@ -116,6 +116,10 @@
         {
             "name":"dw.ocapi.shop.order.modifyPOSTResponse",
             "script":"./cartridge/scripts/hooks/scapi/order/orderHook.js"
+        },
+        {
+            "name":"dw.ocapi.shop.product.modifyGETResponse",
+            "script": "./cartridge/scripts/hooks/scapi/product/productResponseHook.js"
         }
     ]
 }
