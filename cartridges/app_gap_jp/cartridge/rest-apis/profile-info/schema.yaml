@@ -1,0 +1,67 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Customer Information API
+components:
+  securitySchemes:
+    # AmOAuth2:
+    ShopperToken:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://account.demandware.com/dwsso/oauth2/authorize
+          tokenUrl: https://account.demandware.com/dwsso/oauth2/access_token
+          scopes:
+            c_profileInfo_r: To get the Information of a customer
+        clientCredentials:
+          tokenUrl: https://account.demandware.com/dwsso/oauth2/access_token
+          scopes:
+            c_profileInfo_r: To get the Information of a customer
+paths:
+  /external-customers:
+    get:
+      summary: To retrieve the information of customer using external ID.
+      operationId: getProfileInfo
+      parameters:
+        - in: query
+          name: c_externalId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: siteId
+          required: true
+          schema:
+            type: string
+            minLength: 1
+        - in: query
+          name: locale
+          required: false
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Shows customer information 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  loginId:
+                    type: string
+                  points:
+                    customerId: string
+        "404":
+          description: Shows that the customer is not found
+          content:
+            application/json:
+              examples:
+                not_found:
+                  value:
+                    {
+                      "type": "https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/customer-not-found",
+                    }
+security:
+  # - AmOAuth2: ["c_profileInfo_r"]
+   - ShopperToken: ["c_profileInfo_r"]
