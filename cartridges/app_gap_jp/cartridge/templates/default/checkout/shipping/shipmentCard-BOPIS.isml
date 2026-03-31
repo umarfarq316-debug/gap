@@ -1,4 +1,9 @@
 
+<isif condition="${shippingModel.shippingAddress}">
+    <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
+<iselse>
+    <isset name="shippingAddress" value="${{}}" scope="page" />
+</isif>
 <div class="card-body shipping-content bopis-ship-shipping-content">
     <div class="text-subtitle-16 mt-2">${Resource.msg("bopis.checkout.shipping.subtitle","checkout",null)}</div>
     <form class="shipping-form mt-2" autocomplete="on" novalidate
@@ -82,7 +87,7 @@
                             id="shipping-lname"
                             data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                             aria-describedby="form-store-lname-error"
-                            placeholder="来店する方のお名前"
+                            placeholder="${shippingAddress && shippingAddress.lastName ? shippingAddress.lastName : "来店する方のお名前"}"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.attributes}" encoding="off"/>>
                         <label class="form-control-label" for="shipping-lname">
                             ${Resource.msg('label.input.pickuplName.profile','forms',null)}
@@ -96,7 +101,7 @@
                             id="shipping-fname"
                             data-missing-error="${Resource.msg('error.message.required','forms',null)}"
                             aria-describedby="form-store-name-error"
-                            placeholder="来店する方のお名前"
+                            placeholder="${shippingAddress && shippingAddress.firstName ? shippingAddress.firstName : "来店する方のお名前"}"
                             <isprint value="${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.attributes}" encoding="off"/>>
                         <label class="form-control-label" for="shipping-fname">
                             ${Resource.msg('label.input.pickupfName.profile','forms',null)}
