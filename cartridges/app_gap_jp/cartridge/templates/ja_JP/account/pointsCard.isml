@@ -23,7 +23,7 @@
                 <span class="point-date"> <isprint value="${pdict.availablePoints.pointExpirationDate}" encoding="on" /> </span>
             </div>
         </div>
-        <a class="card-link btn no-sign click-me" href="${URLUtils.url('Account-ShowPoints', 'tab', 'profile')}" aria-label="${Resource.msg('label.points.history','account',null)}">
+        <a class="card-link btn no-sign click-me" href="${URLUtils.url('Account-ShowPoints', 'tab', 'home-tab')}" aria-label="${Resource.msg('label.points.history','account',null)}">
             <isprint value="${Resource.msg("label.click.me","account",null)}" />
         </a>
     </div>
