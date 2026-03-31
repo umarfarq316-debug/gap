@@ -103,6 +103,41 @@ function getShippingCost(shippingMethod, shipment) {
     return shippingCost.amount.value;
 }
 
+function getOmsChargeSummary(order) {
+    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var isBopis = invHelper.getBopisFlags(order);
+
+    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
+    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
+    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
+    var shippingTax = Number(order.getShippingTotalTax().value);
+
+    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
+    var qualifiesFreeShipping = false;
+
+    if (isBopis.purePickup) {
+        qualifiesFreeShipping = true;
+    } else if (isBopis.mixed && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    }
+
+    if (qualifiesFreeShipping) {
+        shippingNet = 0;
+        shippingTax = 0;
+    }
+
+    return {
+        merchGross: merchGross,
+        merchTax: merchTax,
+        shippingNet: shippingNet,
+        shippingTax: shippingTax,
+        totalGross: merchGross + shippingNet + shippingTax,
+        totalTax: merchTax + shippingTax
+    };
+}
+
 // extended methods
 OrderManager.prototype = {
     /**
@@ -998,6 +1033,7 @@ OrderManager.prototype = {
      */
     getPaymentInfo: function () {
         var paymentInfo = [];
+        var amounts = getOmsChargeSummary(this.dwOrder);
         try {
             var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
@@ -1075,7 +1111,7 @@ OrderManager.prototype = {
                             identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            amount: amounts.totalGross,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
                             address: address
@@ -1087,7 +1123,7 @@ OrderManager.prototype = {
                             identifier: paymentAuthorization.payment_identifier,
                             identifier_format: paymentAuthorization.payment_identifier_format,
                             identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            amount: amounts.totalGross,
                             expiry: expiryDate,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             address: address
