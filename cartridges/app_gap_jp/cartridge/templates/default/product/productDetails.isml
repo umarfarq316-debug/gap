@@ -287,7 +287,8 @@
                                             <isset name="brand" value="${product.brand}" scope="page" />
                                             <isinclude template="product/components/pricing/main" />
                                         </div>
-                                        <div class="promo-msg">
+                                        <iscomment> promo msg </iscomment>
+                                        <div class="promo-msg d-none">
                                             【15% OFF】精算時に自動的に適用されます
                                         </div>
                                     </div>
