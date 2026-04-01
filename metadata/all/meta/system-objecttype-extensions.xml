@@ -165,6 +165,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="brand">
+                <display-name xml:lang="x-default">Brand</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="bopisSelectedBrand">
                 <display-name xml:lang="x-default">BOPIS Selected Brand</display-name>
                 <type>string</type>
@@ -229,6 +236,7 @@
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
                 <attribute attribute-id="externalCustomerID"/>
+                <attribute attribute-id="brand"/>
             </attribute-group>
             <attribute-group group-id="PayPay">
                 <display-name xml:lang="x-default">PayPay</display-name>

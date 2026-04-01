@@ -10,6 +10,7 @@ exports.modifyGETResponse = function (basket, basketResponse) {
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in  dw.ocapi.shop.basket.modifyGETResponse hook: ' + error.message);
             return new Status(Status.ERROR);
