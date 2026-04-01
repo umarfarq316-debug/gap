@@ -1,4 +1,5 @@
 
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isif condition="${shippingModel.shippingAddress}">
     <isset name="shippingAddress" value="${shippingModel.shippingAddress}" scope="page" />
 <iselse>
@@ -72,12 +73,11 @@
                 <div class="store-info-header pt-0 text-black-100 text-subtitle-16">
                     <isprint value="${Resource.msg("store.pick.store","storeLocator",null)}" encoding="on" />
                 </div>
-                <div class="notification-bar d-flex align-items-center">
-                    <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
-                    <span class="notification-text">
-                        <isprint value="${Resource.msg("store.pickup.message","storeLocator",null)}" encoding="on" />
-                    </span>
-                </div>
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <iscontentasset aid="note-section-checkout-gap" />
+                <iselse/>
+                    <iscontentasset aid="note-section-checkout-br" />
+                </isif>
                 <div class="store-info-wrap">
                     <div class="text-subtitle-14 mb-2">${Resource.msg("bopis.store.pickup.person.name","checkout",null)}</div>
                     <div class="form-group col-12 pickup-lastname-input-wrapper ${pdict.forms.shippingForm.shippingAddress.addressFields.pickuplName.mandatory === true ? 'required' : ''} ${pdict.forms.shippingForm.shippingAddress.addressFields.pickupflName.htmlName}">
