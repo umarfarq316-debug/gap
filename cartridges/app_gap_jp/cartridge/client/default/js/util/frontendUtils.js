@@ -46,5 +46,16 @@ module.exports = {
         }).join("&");
 
         return newUrl;
+    },
+
+    //converts compact ISO-like format date to yyyy/mm/dd format
+    formatISOLikeDateToJPDate: function(expiryDateStr) {
+        var d = new Date(
+            expiryDateStr.replace(
+                /(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})Z/,
+                '$1-$2-$3T$4:$5:00Z'
+            )
+        );
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
     }
  }
