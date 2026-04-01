@@ -103,41 +103,6 @@ function getShippingCost(shippingMethod, shipment) {
     return shippingCost.amount.value;
 }
 
-function getOmsChargeSummary(order) {
-    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
-    var isBopis = invHelper.getBopisFlags(order);
-
-    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
-    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
-    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
-    var shippingTax = Number(order.getShippingTotalTax().value);
-
-    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
-    var qualifiesFreeShipping = false;
-
-    if (isBopis.purePickup) {
-        qualifiesFreeShipping = true;
-    } else if (isBopis.mixed && merchGross >= threshold) {
-        qualifiesFreeShipping = true;
-    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
-        qualifiesFreeShipping = true;
-    }
-
-    if (qualifiesFreeShipping) {
-        shippingNet = 0;
-        shippingTax = 0;
-    }
-
-    return {
-        merchGross: merchGross,
-        merchTax: merchTax,
-        shippingNet: shippingNet,
-        shippingTax: shippingTax,
-        totalGross: merchGross + shippingNet + shippingTax,
-        totalTax: merchTax + shippingTax
-    };
-}
-
 // extended methods
 OrderManager.prototype = {
     /**
@@ -1033,7 +998,8 @@ OrderManager.prototype = {
      */
     getPaymentInfo: function () {
         var paymentInfo = [];
-        var amounts = getOmsChargeSummary(this.dwOrder);
+        var authFraudAPIHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+        var amounts = authFraudAPIHelper.getAuthChargeSummary(this.dwOrder);
         try {
             var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
             if (this.dwOrder.custom.applePayOrder === "yes") {
