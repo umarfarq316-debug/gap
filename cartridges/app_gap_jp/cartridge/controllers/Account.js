@@ -1438,6 +1438,16 @@ server.get(
 
         var tab = req.querystring.tab;
         res.render("account/points", { 
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.showpoints", "account", null),
+                    url: URLUtils.url("Account-ShowPoints").toString()
+                }
+            ],
             tab: tab, 
             points: points,
             totalPointsToCouponslength: totalPointsToCoupons,
