@@ -59,6 +59,9 @@
         <iscomment> online order return portal </iscomment>
         <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
+        <iscomment> Giftcard balance lookup </iscomment>
+        <isinclude template="account/giftCardBalanceCard" sf-toolkit="on" />
+
         <iscomment> membership withdrawal link </iscomment>
         <div class="membership-withdrawal-link mb-2 text-center">
             <isif condition="${pdict.isCRMCustomer}">
