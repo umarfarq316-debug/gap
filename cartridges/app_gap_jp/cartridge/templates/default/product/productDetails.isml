@@ -263,7 +263,7 @@
                     </div>
                     <isinclude template="product/components/imageCarousel" />
 
-                    <div class="col-12 col-lg-6 product-details-block brPDP">
+                    <div class="col-12 col-lg-6 product-details-block brPDP pt-1 pt-md-0">
                         <div class="is-sticky">
                             <div class="product-name-container d-none d-md-block ${brandHelper.isGAPBrand() ? '' : 'hidden-lg-down'}">
                                 <h1 class="product-name">
@@ -278,17 +278,25 @@
                             <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
-                            <div class="review-section ${brandHelper.isGAPBrand() ? 'd-none' : ''} justify-content-between align-items-md-start">
-                                <isinclude template="product/components/pidRating" />
-                            </div>
-                            <div>
-                                <div class="review-section ${brandHelper.isGAPBrand() ? '' : 'd-none'}">
-                                    <isinclude template="product/components/pidRating" />
+                            <div class="attributes px-0 pt-lg-1">
+                                <div class="pricing-rating-container align-items-start mb-lg-3 mb-2">
+                                    <div class="price-promo-callout-msg col-lg-7 col-6 d-flex flex-column gap-1">
+                                        <!-- Prices -->
+                                        <div class="prices py-0">
+                                            <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
+                                            <isset name="brand" value="${product.brand}" scope="page" />
+                                            <isinclude template="product/components/pricing/main" />
+                                        </div>
+                                        <div class="promo-msg">
+                                            【15% OFF】精算時に自動的に適用されます
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <isinclude template="product/components/pidRating" />
+                                    </div>
                                 </div>
-                            </div>
 
-
-                            <div class="attributes px-0">
                                 <!-- Attributes and Quantity -->
                                 <isinclude template="product/components/mainAttributes" />
 

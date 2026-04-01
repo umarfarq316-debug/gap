@@ -84,7 +84,7 @@
         </isif>
     </div>
  <iselse>
-    <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0 br-img-pdp">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0 br-img-pdp pb-1 pb-md-0">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
             <div class="product-image-container d-md-flex">
                 <div class="product-image-tile slick-slider-main mb-1"></div>
