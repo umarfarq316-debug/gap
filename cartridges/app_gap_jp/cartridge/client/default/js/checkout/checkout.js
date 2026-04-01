@@ -177,9 +177,25 @@ var address = require("../components/address");
                 $("#shipping-lname").val(lastName);
             }
 
+            function updateNameFromSelectAddress() {
+                const $select = $("#shipmentSelector-default");
+                const $selected = $select.find("option:selected");
+                if ($("#shipping-lname").val() == "" || $("#shipping-fname").val() == "") {
+                    // Get values from data attributes
+                    const firstName = $selected.data("first-name") || "";
+                    const lastName  = $selected.data("last-name") || "";
+
+                    // Clear and apply
+                    $("#shipping-fname").val("");  
+                    $("#shipping-fname").val(firstName);
+                    $("#shipping-lname").val("");
+                    $("#shipping-lname").val(lastName);
+                }
+            }
+
             // Run on page load
             $(document).ready(function () {
-                updateNameFromSelect();
+                updateNameFromSelectAddress();
             });
 
             // Run on change

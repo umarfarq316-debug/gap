@@ -14479,6 +14479,72 @@ will be back soon !!&lt;/h2&gt;&#13;
             <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span&gt;Account withdrawal process was interrupted. Or, due to our technical issue, we were unable to delete your account. We are sorry for this inconvenience. Please try again later from the account dashboard. If you have any queries, please &lt;a class="customer-service-link" href="$url('CustomerService-HelpPage', 'fid', 'customerServiceContentGap', 'cid', 'contact-us-section-gap')$"&gt;contact our customer service.&lt;/a&gt;&lt;/span&gt;</custom-attribute>
         </custom-attributes>
     </content>
+    <content content-id="note-section-orderhistory-gap">
+        <display-name xml:lang="x-default">note-section-orderhistory-gap</display-name>
+        <description xml:lang="x-default">note-section-orderhistory-gap</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;images/warning.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。商業施設のポイントや駐車券などのサービスは全て対象外です。詳細は &#13;        &lt;a href=&quot;$url('CustomerService-ShowContent', 'cid', 'orderdelivery-bopis', 'fid', 'customerServiceContentGap', 'csid', 'contact-us-section-gap')$&quot;&gt;ヘルプ＆ガイド&lt;/a&gt; をご確認ください。&#13;     &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="note-section-orderhistory-br">
+        <display-name xml:lang="x-default">note-section-orderhistory-br</display-name>
+        <description xml:lang="x-default">note-section-orderhistory-br</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;images/warning.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。商業施設のポイントや駐車券などのサービスは全て対象外です。詳細は &#13;        &lt;a href=&quot;$url('CustomerService-ShowContent', 'cid', 'orderdelivery-bopis', 'fid', 'customerServiceContentGap', 'csid', 'contact-us-section-gap')$&quot;&gt;ヘルプ＆ガイド&lt;/a&gt; をご確認ください。&#13;     &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="note-section-orderconfirmation-gap">
+        <display-name xml:lang="x-default">note-section-orderconfirmation-gap</display-name>
+        <description xml:lang="x-default">note-section-orderconfirmation-gap</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;images/warning.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。商業施設のポイントや駐車券などのサービスは全て対象外です。詳細は &#13;        &lt;a href=&quot;$url('CustomerService-ShowContent', 'cid', 'orderdelivery-bopis', 'fid', 'customerServiceContentGap', 'csid', 'contact-us-section-gap')$&quot;&gt;ヘルプ＆ガイド&lt;/a&gt; をご確認ください。&#13;     &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="note-section-orderconfirmation-br">
+        <display-name xml:lang="x-default">note-section-orderconfirmation-br</display-name>
+        <description xml:lang="x-default">note-section-orderconfirmation-br</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;images/warning.svg?$staticlink$&quot; title=&quot;&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。商業施設のポイントや駐車券などのサービスは全て対象外です。詳細は &#13;        &lt;a href=&quot;$url('CustomerService-ShowContent', 'cid', 'orderdelivery-bopis', 'fid', 'customerServiceContentGap', 'csid', 'contact-us-section-gap')$&quot;&gt;ヘルプ＆ガイド&lt;/a&gt; をご確認ください。&#13;     &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="note-section-checkout-gap">
+        <display-name xml:lang="x-default">note-section-checkout-gap</display-name>
+        <description xml:lang="x-default">note-section-checkout-gap</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;warning icon&quot; src=&quot;images/warning.svg?$staticlink$&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。 &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
+    <content content-id="note-section-checkout-br">
+        <display-name xml:lang="x-default">note-section-checkout-br</display-name>
+        <description xml:lang="x-default">note-section-checkout-br</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <custom-attributes>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;notification-bar d-flex align-items-center&quot;&gt;&#13;    &lt;span class=&quot;notification-icon mr-2&quot;&gt;&lt;img alt=&quot;warning icon&quot; src=&quot;images/warning.svg?$staticlink$&quot; /&gt;&lt;/span&gt; &#13;    &lt;span class=&quot;notification-text&quot;&gt; 17時までのご注文で当日中に受け取りが可能です。必ず準備完了メールをご確認の上、ご来店ください。 &lt;/span&gt;&#13;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+        <folder-links>
+        </folder-links>
+    </content>
     <content content-id="withdrawal-fail-br">
         <display-name xml:lang="x-default">withdrawal FAIL br</display-name>
         <online-flag>true</online-flag>
