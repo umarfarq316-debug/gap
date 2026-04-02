@@ -288,8 +288,8 @@
                                             <isinclude template="product/components/pricing/main" />
                                         </div>
                                         <iscomment> promo msg </iscomment>
-                                        <div class="promo-msg d-none">
-                                            【15% OFF】精算時に自動的に適用されます
+                                        <div class="promo-msg">
+                                            <isinclude template="product/components/promotions" />
                                         </div>
                                     </div>
 

@@ -200,3 +200,11 @@
     background-color: $black;
 }
 /* stylelint-enable selector-class-pattern */
+
+.review-section {
+    .product-number-rating {
+        .ratings {
+            margin-top: -2px;
+        }
+    }
+}

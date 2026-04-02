@@ -1212,7 +1212,7 @@ li.swatches__color.has-selected {
         padding-bottom: 0 !important;
     }
     .promo-msg {
-        width: max-content;
+        width: 240px;
         font-family: Lynstone;
         font-size: 12px;
         line-height: 16px;
@@ -1236,11 +1236,7 @@ li.swatches__color.has-selected {
         padding-top: 5px;
     }
 }
-// .product-details-block.brPDP {
-//     @include media-breakpoint-down(sm) {
-//         padding-top: 0;
-//     }
-// }
+
 .brPDP {
     .product-widget-wrapper {
         padding-top: 0;
