@@ -1,6 +1,6 @@
 var RESTResponseMgr = require("dw/system/RESTResponseMgr");
 var Site = require('dw/system/Site');
-var Logger = dw.system.Logger;
+var Logger = require("dw/system/Logger");
 
 exports.setPriceAdjustment = function () {
     var AmountDiscount = require('dw/campaign/AmountDiscount');
