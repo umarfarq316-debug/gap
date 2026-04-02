@@ -394,10 +394,12 @@ module.exports = {
             if (pi.paymentTransaction.amount.value > 0) {
                 giftCards.push({
                     amount: pi.paymentTransaction.amount.value.toFixed(2),
-                    identifier:  pi.paymentTransaction.custom.giftcardNumber,
-                    identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
-                    pin_identifier: pi.paymentTransaction.custom.giftcardNumber,
-                    pin_identifier_format:  PaymentApiConst.PAYMENT_ID_FORMAT
+                    gift_card_identifier:  pi.paymentTransaction.custom.giftcardNumber,
+                    gift_card_identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
+                    pin_identifier: pi.paymentTransaction.custom.giftCardPin,
+                    pin_identifier_format:  PaymentApiConst.PAYMENT_ID_FORMAT,
+                    stan: pi.UUID,
+                    partial_redeem: "Y"
                 });
             }
         });

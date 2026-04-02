@@ -80,6 +80,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.gcRemainingAmount = availableBalance - applyAmount;
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
                 paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : details.last_four;
+                paymentInstrument.paymentTransaction.custom.giftCardPin = paymentInformation.giftCardPIN ? paymentInformation.giftCardPIN : '';
             });
  
             if (details.balance >= remainingAmount.value) {
@@ -102,10 +103,11 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     };
 } 
 
-function Authorize(currentBasket, paymentInstrument, paymentProcessor, authApplePayInfo, browserInfoObj) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, currentBasket, browserInfoObj, isReserved) {
     var ccAuthFraudHelper = require('*/cartridge/scripts/helpers/authFraudAPIHelper');
     var Enums = require("*/cartridge/scripts/helpers/enum");
-    var order = COHelpers.createOrder(currentBasket);
+    var OrderMgr = require("dw/order/OrderMgr");
+    var order = OrderMgr.getOrder(orderNumber);
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
     var error = false;
     var errorCode = '';

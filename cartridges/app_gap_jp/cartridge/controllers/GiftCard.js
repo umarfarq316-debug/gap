@@ -68,7 +68,8 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
         var paymentInfo = {
             vaultEntries: valutEntriesResult,
-            giftCardNumber: giftCardNumber
+            giftCardNumber: giftCardNumber,
+            giftCardPIN: giftCardPIN
         };
         // Calling the payment processor to create the payment instrument
         result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
@@ -105,7 +106,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
 });
 
 server.get('CheckAuth', function (req, res, next) {
-    var result = {error: false,errorMessage: ''};
+    var result = {error: false, errorMessage: ''};
     
     var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
     if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
