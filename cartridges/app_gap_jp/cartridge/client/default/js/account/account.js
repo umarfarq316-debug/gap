@@ -1,5 +1,7 @@
 "use strict";
 
+var frontendUtils = require("../util/frontendUtils");
+
 /**
  * @module account/account.js
  * @description Customer account dashboard page
@@ -240,4 +242,63 @@ $(window).on("load", function () {
             zipInput.val(""); // or use ' ' if you want a space
         }
     }
+});
+
+$(document).ready(function () {
+    $(document).on("submit", "#giftcard-balance__lookup__form", function (e) {
+        e.preventDefault();
+    });
+
+    $(document).on('click', '#giftcard-balance__lookup', function () {
+        var $giftCardForm = $('#giftcard-balance__lookup__form');
+        var $url = $giftCardForm.data('action');
+        var $giftCardNumber = $giftCardForm.find('#giftCardNumber').val();
+        var $giftCardPin = $giftCardForm.find('#giftCardPin').val();
+        var $csrfToken = $giftCardForm.find('input[name=csrf_token]').val();
+        var $formData = {
+            csrf_token: $csrfToken,
+            giftCardNumber: $giftCardNumber,
+            giftCardPin: $giftCardPin
+        }
+        if ($giftCardForm.get(0).checkValidity()) {
+            $.spinner().start();
+            $.ajax({
+                url: $url,
+                type: "POST",
+                data: $formData,
+                dataType: "json",
+                success: function (response) {
+                    if(response.success && response.balance) {
+                        $('#giftcard-balance__lookup__form').addClass('d-none');
+                        $('#giftcard-balance-details').removeClass('d-none');
+                        $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
+                        $('#applied-giftcard-balance').text(response.balance + ' 円');
+                        var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
+                        $('#applied-giftcard-expiry').text($expiryDate);
+                        if (new Date($expiryDate) < new Date()) {
+                            $('#expiry-date-error').removeClass('d-none');
+                        }
+                        $('.return-to-balance__lookup__form').removeClass('d-none');
+                        $('#balance__lookup__error').addClass('d-none');
+                    }
+                    else {
+                        $('#balance__lookup__error').removeClass('d-none');
+                        $giftCardForm[0].reset();
+                    }
+                },
+                complete: function () {
+                    $.spinner().stop();
+                }
+            });
+        }
+    });
+
+    $(document).on('click', '#return-balance-lookup-cta', function (e) {
+        e.preventDefault();
+        var $giftCardForm = $('#giftcard-balance__lookup__form');
+        $giftCardForm.removeClass('d-none');
+        $giftCardForm[0].reset();
+        $('#giftcard-balance-details').addClass('d-none');
+        $('.return-to-balance__lookup__form').addClass('d-none');
+    });
 });

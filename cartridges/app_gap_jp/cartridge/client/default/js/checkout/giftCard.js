@@ -1,17 +1,6 @@
 "use strict";
 var frontendUtils = require("../util/frontendUtils");
 
-//converts compact ISO-like format date to yyyy/mm/dd format
-function formatGiftCardExpiryDate(expiryDateStr) {
-    var d = new Date(
-        expiryDateStr.replace(
-            /(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})Z/,
-            '$1-$2-$3T$4:$5:00Z'
-        )
-    );
-    return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
-}
-
 module.exports = function () {
     $(document).on('click', '#gift-card-modal-launch-btn', function (e) {
         e.preventDefault();
@@ -46,7 +35,7 @@ module.exports = function () {
                         $('#giftcard-balance-details').removeClass('d-none');
                         $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
                         $('#applied-giftcard-balance').text(response.balance + ' 円');
-                        $('#applied-giftcard-expiry').text(formatGiftCardExpiryDate(response.expiry_date));
+                        $('#applied-giftcard-expiry').text(frontendUtils.formatISOLikeDateToJPDate(response.expiry_date));
                         $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
                     }
                 },
@@ -76,11 +65,15 @@ module.exports = function () {
             dataType: "json",
             success: function (response) {
                 $('#applied-gift-cards').empty().append(response.renderedTemplate);
-                if (response.giftCardAmount) {
-                    $('#giftcard-amount').text(response.giftCardAmount);
-                }
-                if (response.differencePayment) {
-                    $('#difference-payment-amount').text(response.differencePayment);
+                var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
+                if ($giftCardAmountValue > 0) {
+                    $('#giftcard-summary-total').removeClass('d-none');
+                    if (response.giftCardAmount) {
+                        $('#giftcard-amount').text(response.giftCardAmount);
+                    }
+                    if (response.differencePayment) {
+                        $('#difference-payment-amount').text(response.differencePayment);
+                    }
                 }
                 $giftCardForm[0].reset();
                 $giftCardForm.removeClass('d-none');
@@ -112,28 +105,21 @@ module.exports = function () {
             dataType: "json",
             success: function (response) {
                 $appliedGiftCard.empty().append(response.renderedTemplate);
-                if (response.giftCardAmount) {
-                    $('#giftcard-amount').text(response.giftCardAmount);
-                }
-                if (response.differencePayment) {
-                    $('#difference-payment-amount').text(response.differencePayment);
+                var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
+                if ($giftCardAmountValue == 0) {
+                    $('#giftcard-summary-total').addClass('d-none');
+                } else {
+                    if (response.giftCardAmount) {
+                        $('#giftcard-amount').text(response.giftCardAmount);
+                    }
+                    if (response.differencePayment) {
+                        $('#difference-payment-amount').text(response.differencePayment);
+                    }
                 }
             },
             complete: function () {
                 $.spinner().stop();
             }
         });
-    });
-
-    // Gift Card Number (16 digits)
-    $(document).on("input", "#giftCardNumber", function () {
-        let value = $(this).val().replace(/\D/g, '');
-        $(this).val(value.slice(0, 16));
-    });
-
-    // Gift Card PIN (4 digits)
-    $(document).on("input", "#giftCardPin", function () {
-        let value = $(this).val().replace(/\D/g, '');
-        $(this).val(value.slice(0, 4));
     });
 }

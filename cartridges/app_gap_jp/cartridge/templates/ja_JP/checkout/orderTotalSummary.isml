@@ -1,3 +1,8 @@
+<isscript>
+    var giftCardAmount = pdict.order.totals.giftCardAmount;
+    var giftCardAmountParsedValue = parseInt(giftCardAmount.replace(/[^\d]/g, ''), 10) || 0;
+</isscript>
+
 <!--- Quantity --->
 <div class="row leading-lines quantity-item order-stage-total">
     <div class="col-6 start-lines">
@@ -78,24 +83,22 @@
     </div>
 </div>
 
-<isif condition="${true}">
-    <div id="giftcard-summary-total" class="giftcard-summary-total">
-        <hr class="total-divider" />
-        <div class="row mt-2">
-            <div class="col-8">
-                <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
-            </div>
-            <div class="col-4">
-                <p id="giftcard-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.giftCardAmount}</p>
-            </div>
+<div id="giftcard-summary-total" class="giftcard-summary-total ${giftCardAmountParsedValue > 0 ? '' : 'd-none'}">
+    <hr class="total-divider" />
+    <div class="row mt-2">
+        <div class="col-8">
+            <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
         </div>
-        <div class="row">
-            <div class="col-7">
-                <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
-            </div>
-            <div class="col-5">
-                <p id="difference-payment-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.differencePayment}</p>
-            </div>
+        <div class="col-4">
+            <p id="giftcard-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.giftCardAmount}</p>
         </div>
     </div>
-</isif>
+    <div class="row">
+        <div class="col-7">
+            <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
+        </div>
+        <div class="col-5">
+            <p id="difference-payment-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.differencePayment}</p>
+        </div>
+    </div>
+</div>

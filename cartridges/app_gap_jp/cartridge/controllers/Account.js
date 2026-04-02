@@ -1389,4 +1389,37 @@ server.post(
     }
 );
 
+/**
+ * Account-BalanceLookupGiftcard : The Account-BalanceLookupGiftcard endpoint renders the gift card balance lookup page for shoppers, allowing them to check the available balance on their gift cards.
+ * @name Account-BalanceLookupGiftcard
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "BalanceLookupGiftcard",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        res.render("account/giftcardBalanceLookup", {
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("giftcard.balance.lookup.title", "account", null),
+                    url: URLUtils.url("Account-BalanceLookupGiftcard").toString()
+                }
+            ]
+        });
+        next();
+    }
+);
+
 module.exports = server.exports();

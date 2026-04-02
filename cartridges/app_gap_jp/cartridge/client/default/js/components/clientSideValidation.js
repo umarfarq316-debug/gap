@@ -390,6 +390,37 @@ module.exports = {
             }, 1000);
         });
 
+        $(document).on('keydown', '#giftCardNumber, #giftCardPin', function (e) {
+            let isPin = this.id === 'giftCardPin';
+            let MAX_LENGTH = isPin ? 4 : 19;
+            let value = this.value.replace(/\D/g, '');
+
+            let allowedKeys = [
+                'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight',
+                'Tab', 'Home', 'End'
+            ];
+            if (e.ctrlKey || e.metaKey) {
+                return;
+            }
+            if (e.key === " ") {
+                e.preventDefault();
+                return;
+            }
+            if (allowedKeys.includes(e.key)) {
+                return;
+            }
+            if (value.length >= MAX_LENGTH) {
+                e.preventDefault();
+            }
+        });
+
+        $(document).on('input', '#giftCardNumber, #giftCardPin', function () {
+            let isPin = this.id === 'giftCardPin';
+            let MAX_LENGTH = isPin ? 4 : 19;
+            let value = this.value.replace(/\D/g, '');
+            this.value = value.substring(0, MAX_LENGTH);
+        });
+
         require("./formHandler").clearField();
     },
 
