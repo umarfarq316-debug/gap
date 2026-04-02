@@ -123,8 +123,6 @@ function getOrderNewAPIInfo(orderInfo, order) {
     var StringUtils = require("dw/util/StringUtils");
     var Calendar = require("dw/util/Calendar");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
-    var isBopis = invHelper.getBopisFlags(order);
    
     orderInfo.order_date = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
     orderInfo.shipping_method = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
@@ -191,7 +189,6 @@ module.exports = {
     getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
