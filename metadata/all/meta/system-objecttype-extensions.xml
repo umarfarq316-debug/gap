@@ -3077,6 +3077,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
             </attribute-definition>
+             <attribute-definition attribute-id="giftCardPin">
+                <display-name xml:lang="x-default">Gift Card Pin</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Custom">
@@ -3091,6 +3098,7 @@
                 <attribute attribute-id="gcRemainingAmount"/>
                 <attribute attribute-id="giftcardNumber"/>
                 <attribute attribute-id="giftcardLastFour"/>
+                <attribute attribute-id="giftCardPin"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

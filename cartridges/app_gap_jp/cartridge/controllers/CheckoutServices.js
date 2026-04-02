@@ -49,16 +49,18 @@ server.replace(
             });
             return next();
         }
-
+        var remainingAmount = COHelpers.calculateNonGiftCardAmount(currentBasket);
         var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
-
+        var PaymentInstrument = require("dw/order/PaymentInstrument");
         if (!empty(selectedPaymentMethod)) {
             Transaction.wrap(function () {
-                var paymentInstruments = currentBasket.getPaymentInstruments();
+                var paymentInstruments = currentBasket.getPaymentInstruments(
+                    PaymentInstrument.METHOD_CREDIT_CARD
+                );
                 collections.forEach(paymentInstruments, function (item) {
                     currentBasket.removePaymentInstrument(item);
                 });
-                currentBasket.createPaymentInstrument(selectedPaymentMethod, currentBasket.totalGrossPrice);
+                currentBasket.createPaymentInstrument(selectedPaymentMethod, remainingAmount);
             });
         }
         

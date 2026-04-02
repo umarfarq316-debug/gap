@@ -70,18 +70,16 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                 } else {
                     if (HookMgr.hasHook("app.payment.processor." +
                             paymentProcessor.ID.toLowerCase())) {
-                            if (paymentInstrument.paymentMethod !== "GIFT_CARD") {
-                                authorizationResult = HookMgr.callHook(
-                                    "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
-                                    "Authorize",
-                                    orderNumber,
-                                    paymentInstrument,
-                                    paymentProcessor,
-                                    authApplePayInfo,
-                                    basket,
-                                    browserInfoObj
-                                );
-                            }
+                        authorizationResult = HookMgr.callHook(
+                            "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
+                            "Authorize",
+                            orderNumber,
+                            paymentInstrument,
+                            paymentProcessor,
+                            authApplePayInfo,
+                            basket,
+                            browserInfoObj
+                        );
                     } else {
                         authorizationResult = HookMgr.callHook(
                             "app.payment.processor.default",
