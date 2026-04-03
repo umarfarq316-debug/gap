@@ -35,7 +35,7 @@
             <div class="gift-card-number-billing-details d-flex">
                 <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
                 ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
-                <span>${giftCard.giftNumber}</span>
+                <span>${giftCard.lastFour}</span>
             </div>
         </isloop>
     </div>
