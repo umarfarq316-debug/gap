@@ -23,8 +23,21 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
     var remainingAmount = COHelpers.calculateNonGiftCardAmount(basket);
     var isFullAmountGC = false, error = false;
+
+    var MAX_GIFT_CARDS = 5;
+    var existingGiftCards = basket.getPaymentInstruments('GIFT_CARD');
+    var existingCount = existingGiftCards.length;
+
+    if ((existingCount) >= MAX_GIFT_CARDS) {
+        return {
+            error: true,
+            isFullAmountGC: false,
+            errorMessage: Resource.msg('error.giftcard.max.limit', 'checkout', null),
+            existingCount: existingCount
+        };
+    }
     // No remaining amount
-   if (remainingAmount.value === 0) {
+    if (remainingAmount.value === 0) {
         return {
             error: true,
             isFullAmountGC: true,
@@ -63,11 +76,6 @@ function Handle(basket, paymentInformation, paymentMethodID) {
             }
         }
 
-        for (var i = 0; i < result.balance_response_details.length; i++) {
-            var details = result.balance_response_details[i];
-            var availableBalance = parseFloat(details.balance);
-        }
-
         if (availableBalance > 0) {
             // Apply gift card
             var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
@@ -99,7 +107,8 @@ function Handle(basket, paymentInformation, paymentMethodID) {
         error: error,
         isFullAmountGC: isFullAmountGC,
         remainingOrderAmount: remainingAmount.value,
-        balanceResponse: result.balance_response_details
+        balanceResponse: result.balance_response_details,
+        existingCount: existingCount + 1
     };
 } 
 
