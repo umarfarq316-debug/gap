@@ -58,7 +58,7 @@
                         </isif>
                     </a>
                 <iselse/>
-                    <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn ${point.isRedeemable ? '' : 'btn-bg-color-white'}">
+                    <a href="${URLUtils.https('Account-CouponDetail', 'rewardID', point.offerResponseId, 'isPointToCoupon', true)}" class="btn btn-primary w-100 points-btn rounded-0 ${point.isRedeemable ? '' : 'btn-bg-color-white'}">
                         <isset name="isRedeem" value="${point.isRedeemable}" scope="page" />
                         <isif condition="${isRedeem}">
                             <isprint value="${Resource.msg('label.button.points.redeem', 'account', null)}" encoding="on"/>
