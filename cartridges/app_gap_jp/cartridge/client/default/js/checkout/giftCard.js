@@ -66,6 +66,7 @@ module.exports = function () {
             success: function (response) {
                 $('#applied-gift-cards').empty().append(response.renderedTemplate);
                 var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
+                var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
                 if ($giftCardAmountValue > 0) {
                     $('#giftcard-summary-total').removeClass('d-none');
                     if (response.giftCardAmount) {
@@ -74,6 +75,10 @@ module.exports = function () {
                     if (response.differencePayment) {
                         $('#difference-payment-amount').text(response.differencePayment);
                     }
+                    $('.paypay-option-wrap').addClass('paypay-payment-disabled');
+                }
+                if (!$remainingBalanceAmount > 0) {
+                    $('.credit-card-new-wrap').addClass('payment-disabled');
                 }
                 $giftCardForm[0].reset();
                 $giftCardForm.removeClass('d-none');
@@ -106,8 +111,10 @@ module.exports = function () {
             success: function (response) {
                 $appliedGiftCard.empty().append(response.renderedTemplate);
                 var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
+                var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
                 if ($giftCardAmountValue == 0) {
                     $('#giftcard-summary-total').addClass('d-none');
+                    $('.paypay-option-wrap').removeClass('paypay-payment-disabled');
                 } else {
                     if (response.giftCardAmount) {
                         $('#giftcard-amount').text(response.giftCardAmount);
@@ -115,6 +122,9 @@ module.exports = function () {
                     if (response.differencePayment) {
                         $('#difference-payment-amount').text(response.differencePayment);
                     }
+                }
+                if ($remainingBalanceAmount > 0) {
+                    $('.credit-card-new-wrap').removeClass('payment-disabled');
                 }
             },
             complete: function () {

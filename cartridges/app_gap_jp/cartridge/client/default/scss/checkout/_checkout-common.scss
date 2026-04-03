@@ -1050,6 +1050,21 @@ header {
     .credit-card-new-wrap {
         margin-top: 8px;
     }
+    .payment-disabled {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .paypay-payment-disabled {
+        opacity: 0.7;
+        pointer-events: none;
+        background-color: $surface-light;
+        border-color: $bright-gray !important;
+
+        .pay-pay-option-label {
+            background-color: $surface-light;
+        }
+    }
 }
 
 .custom-radio.paypay-option-wrap {
