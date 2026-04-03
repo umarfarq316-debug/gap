@@ -386,20 +386,20 @@ module.exports = {
 
    getGiftCardObject: function (order) {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var formatMoney = require("dw/util/StringUtils").formatMoney;
         var giftCards = [];
         var paymentInstruments = order.getPaymentInstruments('GIFT_CARD').toArray();
-        
+        var gcAmount = COHelpers.calculateGiftCardAmount(order);
         paymentInstruments.forEach(function (pi) {
 
             if (pi.paymentTransaction.amount.value > 0) {
                 giftCards.push({
-                    amount: pi.paymentTransaction.amount.value.toFixed(2),
-                    gift_card_identifier:  pi.paymentTransaction.custom.giftcardNumber,
-                    gift_card_identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
+                    amount: formatMoney(gcAmounttotal),
+                    identifier: pi.paymentTransaction.custom.giftcardNumber,
+                    identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
                     pin_identifier: pi.paymentTransaction.custom.giftCardPin,
-                    pin_identifier_format:  PaymentApiConst.PAYMENT_ID_FORMAT,
-                    stan: pi.UUID,
-                    partial_redeem: "Y"
+                    pin_identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
                 });
             }
         });

@@ -80,7 +80,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.gcRemainingAmount = availableBalance - applyAmount;
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
                 paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : details.last_four;
-                paymentInstrument.paymentTransaction.custom.giftCardPin = paymentInformation.giftCardPIN ? paymentInformation.giftCardPIN : '';
+                paymentInstrument.paymentTransaction.custom.giftCardPin = giftCardRequest.pin;
             });
  
             if (details.balance >= remainingAmount.value) {
@@ -136,7 +136,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         if (!giftCardAuthFraudResponse || !authResponse) {
             return {
                 error: true,
-                serverErrors: ["Invalid Gift Card response."]
+                errorMessage: Resource.msg("error.technical", "checkout", null)
             };
         }
 
@@ -146,17 +146,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         if (!giftCardAuth) {
             return {
                 error: true,
-                serverErrors: ["Gift Card authorization missing."]
+                errorMessage: Resource.msg("error.technical", "checkout", null),
             };
         }
 
         // Validate GC authorization
         if (!giftCardAuth.details ||
             giftCardAuth.details.response_code !== "AUTHORIZED") {
-
             return {
                 error: true,
-                rescode: giftCardAuth.details ? giftCardAuth.details.response_code: null
+                rescode: giftCardAuth.details ? giftCardAuth.details.response_code: null,
+                errorMessage: Resource.msg("error.technical", "checkout", null),
             };
         }
 
@@ -179,7 +179,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
            Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
         return {
             error: true,
-            serverErrors: ["Technical error during Gift Card authorization."]
+            serverErrors: ["Technical error during Gift Card authorization."],
+            errorMessage: Resource.msg("error.technical", "checkout", null)
         };
     }
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode : errorCode};
