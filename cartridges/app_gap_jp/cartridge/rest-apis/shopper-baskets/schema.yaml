@@ -131,5 +131,91 @@ paths:
                     {
                       "type": "https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/basket-not-found",
                     }
+  /basket/{basketId}/price-adjustments/{priceAdjustmentId}:
+    patch:
+      summary: Update a price adjustment (Basket, ProductLineItem & ShippingLineItem)
+      operationId: updatePriceAdjustment
+      parameters:
+        - in: path
+          name: basketId
+          required: true
+          schema:
+            type: string
+            description: The ID of the basket to update
+        - in: path
+          name: priceAdjustmentId
+          required: true
+          schema:
+            type: string
+            description: The ID of the price adjustment to update
+        - in: query
+          name: siteId
+          required: false
+          schema:
+            type: string
+            minLength: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - discount
+              properties:
+                discount:
+                  type: object
+                  required:
+                    - value
+                    - type
+                  properties:
+                    value:
+                      type: number
+                      minimum: 0.01
+                      maximum: 100000
+                      description: Discount amount or percentage
+                    type:
+                      type: string
+                      enum: [percentage, amount, fixed_price]
+                      description: Type of discount
+                itemText:
+                  type: string
+                  description: Optional text description for the line item
+                promotionId:
+                  type: string
+                  description: Optional promotion ID associated with this price adjustment
+                reasonCode:
+                  type: string
+                  description: Optional reason code for the adjustment
+      responses:
+        "200":
+          description: Price adjustment updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tier:
+                    type: string
+                  points:
+                    type: integer
+        "404":
+          description: Price adjustment not found
+          content:
+            application/json:
+              examples:
+                not_found:
+                  value:
+                    type: https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/price-adjustment-not-found
+                    title: Price adjustment not found
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              examples:
+                invalid_request:
+                  value:
+                    type: https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/invalid-request
+                    title: Invalid request
 security:
    - ShopperToken: ["c_price_adjustments_rw"]
