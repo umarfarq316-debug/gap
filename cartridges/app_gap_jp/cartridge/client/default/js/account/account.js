@@ -350,3 +350,17 @@ $(document).on('click', '.see-more-btn.profile-btn', function () {
         }
     });
 });
+
+$(document).on("click", ".js-confirm-exchange", function () {
+    var url = $(this).data("action");
+    $.ajax({
+        url: url,
+        type: "POST",
+        dataType: "json",
+        success: function (response) {
+            if (response.success) {
+                window.location.href = response.redirectUrl;
+            }
+        }
+    });
+});

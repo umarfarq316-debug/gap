@@ -48,7 +48,7 @@ function syncRewardBrandsIfMissing(userID) {
                     }
                 };
 
-                var profileUpdateResponse = marigold.updateProfile(profileDataObject, userID);
+                var profileUpdateResponse = marigold.updateProfile(profileDataObject, userID, profileData.membershipNumber);
                 if (profileUpdateResponse.error) {
                     Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                 }

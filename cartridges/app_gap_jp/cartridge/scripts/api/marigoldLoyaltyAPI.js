@@ -47,9 +47,10 @@ function getOAuthMarigoldAPI() {
  * @description Create the Marigold customer profile
  * @param {SfraFormBase} form
  * @param {String} External memberID
+ * @param {String} membershipNumber
  * @returns {Object} Profile data
  */
-function createMarigoldMemberSSO(form, memberID, access_token) {
+function createMarigoldMemberSSO(form, memberID, access_token, membershipNumber) {
     try {
         var formObject = form ? form.toObject() : null;
         var AuthHelper = require("*/cartridge/scripts/login/auth");
@@ -63,7 +64,8 @@ function createMarigoldMemberSSO(form, memberID, access_token) {
                 first_name: formObject.customer.firstname,
                 last_name: formObject.customer.lastname,
                 email: formObject.customer.email,
-                integration_id: externalCustomerID
+                integration_id: externalCustomerID,
+                integration2_id: membershipNumber
             }; 
         } else {
             requestBody = {
@@ -83,6 +85,7 @@ function createMarigoldMemberSSO(form, memberID, access_token) {
         
         if (parsedResponse && parsedResponse.data.access_token) {
             session.privacy.ssoToken = parsedResponse.data.access_token;
+            session.privacy.memberId = parsedResponse.data.member_id;
         }
 
         return parsedResponse;
@@ -96,26 +99,23 @@ function createMarigoldMemberSSO(form, memberID, access_token) {
     }
 }
 
-function updateProfile(form, memberID) {
+function updateProfile(form, memberID, membershipNumber) {
     try {
         var requestBody;
         var brandsArray;
         var receiveRewardBrands;
-        var access_token = session.privacy.ssoToken;
-        if (empty(access_token)) {
-            var oauthResponse = getOAuthMarigoldAPI();
-            // This will internally fetch OAuth token and create SSO token
-            var ssoResponse = createMarigoldMemberSSO(form, memberID, oauthResponse.access_token);
+        var oauthResponse = getOAuthMarigoldAPI();
+        // This will internally fetch OAuth token and create SSO token
+        var ssoResponse = createMarigoldMemberSSO(form, memberID, oauthResponse.access_token, membershipNumber);
 
-            if (!ssoResponse || ssoResponse.error) {
-                Logger.error("Failed to obtain Marigold SSO token for profile update");
-                return { 
-                    error: true 
-                };
-            }
-
-            access_token = session.privacy.ssoToken;
+        if (!ssoResponse || ssoResponse.error) {
+            Logger.error("Failed to obtain Marigold SSO token for profile update");
+            return { 
+                error: true 
+            };
         }
+
+        var access_token = session.privacy.ssoToken;
 
         var httpHeaders = {
             "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
@@ -156,15 +156,49 @@ function updateProfile(form, memberID) {
     }
 }
 
+function getMarigoldSessionData() {
+    var accessToken = session.privacy.marigoldAuthToken;
+    var memberId = session.privacy.member_id;
+
+    // 🔹 Step 1: Ensure access token
+    if (!accessToken) {
+        var authResponse = getOAuthMarigoldAPI(); // your existing logic
+
+        if (!authResponse || !authResponse.access_token) {
+            throw new Error("Unable to fetch access token");
+        }
+
+        accessToken = authResponse.access_token;
+        session.privacy.marigoldAuthToken = accessToken;
+    }
+
+    // 🔹 Step 2: Ensure member_id
+    if (!memberId) {
+        var ssoResponse = createMarigoldMemberSSO(null, null, accessToken, null);
+
+        if (!ssoResponse || !ssoResponse.data || !ssoResponse.data.member_id) {
+            throw new Error("Unable to fetch member_id");
+        }
+
+        memberId = ssoResponse.data.member_id;
+        session.privacy.member_id = memberId;
+    }
+
+    return {
+        accessToken: accessToken,
+        memberId: memberId
+    };
+}
+
 function getAvailablePoints(memberID) {
     try {
         
         var marigoldAuthToken = session.privacy.marigoldAuthToken;
 
-        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken);
+        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken, null);
         if (newTokenResponse && newTokenResponse.error) {
             var authResponse = getOAuthMarigoldAPI();
-            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token);
+            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token, null);
             if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
                 Logger.error("Failed to retrieve new SSO token after token refresh.");
                 Logger.error("Failed to retrieve SSO token after OAuth refresh.");
@@ -205,10 +239,10 @@ function getMarigoldRewards(memberID) {
         
         var marigoldAuthToken = session.privacy.marigoldAuthToken;
 
-        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken);
+        var newTokenResponse = createMarigoldMemberSSO(null, memberID, marigoldAuthToken, null);
         if (newTokenResponse && newTokenResponse.error) {
             var authResponse = getOAuthMarigoldAPI();
-            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token);
+            newTokenResponse = createMarigoldMemberSSO(null, memberID, authResponse.access_token, null);
             if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
                 Logger.error("Failed to retrieve new SSO token after token refresh.");
                 Logger.error("Failed to retrieve SSO token after OAuth refresh.");
@@ -245,7 +279,7 @@ function getMarigoldRewards(memberID) {
 }
 
 function getRewardDetails(rewardID) {
-    var access_token = refreshSSOToken(null);
+    var access_token = refreshSSOToken();
     var reward_ID = rewardID;
 
     var path = ApiConstants.MARIGOLD_REWARDS_ENDPOINT + SEPARATOR + reward_ID + "?result_with_categories=" + true;
@@ -375,7 +409,7 @@ function redeemCoupon(couponID, memberID) {
         var access_token = session.privacy.ssoToken;
         if (!access_token) {
             var oauthResponse = getOAuthMarigoldAPI();
-            var ssoResponse = createMarigoldMemberSSO(null, memberID, oauthResponse.access_token);
+            var ssoResponse = createMarigoldMemberSSO(null, memberID, oauthResponse.access_token, null);
 
             if (!ssoResponse || ssoResponse.error || !session.privacy.ssoToken) {
                 return { error: true, message: "SSO token creation failed" };
@@ -479,6 +513,42 @@ function getMemberSummary() {
     } 
 }
 
+function getPointExchange(rewardID) {
+    var access_token = refreshSSOToken();
+    var reward_ID = rewardID;
+
+    var path = ApiConstants.MARIGOLD_REWARDS_ENDPOINT + SEPARATOR + reward_ID + SEPARATOR + "respond";
+    var httpHeaders = {
+        "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+        "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+        "Authorization": "Bearer " + access_token
+    };
+
+    var pointExchange = GapServicesManager.post(ApiConstants.MARIGOLD_SERVICE)
+        .setPath(path)
+        .setHeaders(httpHeaders)
+        .send();
+    
+    return pointExchange.parseJSON();
+}
+
+function pointToCouponRedeem() {
+    var sessionData = getMarigoldSessionData();
+    var path = ApiConstants.MARIGOLD_PROFILE_ENDPOINT + SEPARATOR + sessionData.memberId + SEPARATOR + "offers"+ SEPARATOR + "responses" + "?include_granting_object=" + true;
+    var httpHeaders = {
+        "Accept": ApiConstants.MARIGOLD_CONTENT_TYPE,
+        "Content-Type": ApiConstants.CONTENT_TYPE_URLENCODED,
+        "Authorization": "Bearer " + sessionData.accessToken
+    };
+
+    var pointRedeem = GapServicesManager.get(ApiConstants.MARIGOLD_SERVICE)
+        .setPath(path)
+        .setHeaders(httpHeaders)
+        .send();
+    
+    return pointRedeem.parseJSON();
+}
+
 function refreshSSOToken() {
     if (session.privacy.ssoToken) {
         return session.privacy.ssoToken;
@@ -486,7 +556,7 @@ function refreshSSOToken() {
 
     var marigoldAuthToken = session.privacy.marigoldAuthToken;
     
-    var newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken);
+    var newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken, null);
 
     if (newTokenResponse && newTokenResponse.error) {
         // OAuth refresh
@@ -496,7 +566,7 @@ function refreshSSOToken() {
             return null;
         }
 
-        newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken.access_token);
+        newTokenResponse = createMarigoldMemberSSO(null, null, marigoldAuthToken.access_token, null);
         if (!newTokenResponse || !newTokenResponse.data || !newTokenResponse.data.access_token) {
             Logger.error("Failed to retrieve SSO token after OAuth refresh.");
             return null;
@@ -664,6 +734,8 @@ module.exports = {
     getCouponDetails: getCouponDetails,
     getMemberProfile: getMemberProfile,
     redeemCoupon: redeemCoupon,
+    getPointExchange: getPointExchange,
+    pointToCouponRedeem: pointToCouponRedeem,
     refreshSSOToken: refreshSSOToken,
     getPointsHistory: getPointsHistory,
     getMemberSummary: getMemberSummary,

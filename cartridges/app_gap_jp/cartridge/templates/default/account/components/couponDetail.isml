@@ -100,15 +100,16 @@
                         </div>
 
                         <div class="exchange-section">
-                            <a href="#" class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white disabled'}">
+                            <button class="btn btn-primary w-100 points-btn ${pdict.isRedeemable ? 'btn-bg-color-blue' : 'btn-bg-color-white disabled'}" data-bs-toggle="modal" data-bs-target="#exchangeConfirmModal">
                                 <isset name="isRedeem" value="${pdict.isRedeemable}" scope="page" />
                                 <isif condition="${isRedeem}">
                                     <isprint value="${Resource.msg('label.button.points.exchange', 'account', null)}" encoding="on"/>
                                 <iselse/>
                                     <isprint value="${Resource.msg('label.button.points.view', 'account', null)}" encoding="on"/>
                                 </isif>
-                            </a>
+                            </button>
                         </div>
+                        <isinclude template="account/components/pointExchange" />
                     </div>
                 <iselse/>
                     <isif condition="${pdict.couponDetails.coupon.hybrid}">
