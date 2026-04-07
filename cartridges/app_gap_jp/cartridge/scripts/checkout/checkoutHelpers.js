@@ -130,6 +130,50 @@ function calculateNonGiftCardAmount(lineItemCtnr) {
     return nonGiftCardAmount;
 }
 
+function calculatePaymentTransaction(currentBasket) {
+    var result = { error: false };
+
+    try {
+        // TODO: This function will need to account for gift certificates at a later date
+        Transaction.wrap(function () {
+            var paymentInstruments = currentBasket.paymentInstruments;
+
+            if (!paymentInstruments.length) {
+                return;
+            }
+
+            // Assuming that there is only one payment instrument used for the total order amount.
+            // TODO: Will have to rewrite this logic once we start supporting multiple payment instruments for same order
+            var orderTotal = currentBasket.totalGrossPrice;
+            var remainingAmount = orderTotal;
+
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var pi = paymentInstruments[i];
+
+                if (pi.paymentMethod === 'GIFT_CARD') {
+                    var gcAmount = pi.paymentTransaction.amount;
+
+                    if (gcAmount && gcAmount.value > 0) {
+                        remainingAmount = remainingAmount.subtract(gcAmount);
+                    }
+                }
+            }
+
+            for (var j = 0; j < paymentInstruments.length; j++) {
+                var calculateNongc = paymentInstruments[j];
+
+                if (calculateNongc.paymentMethod !== 'GIFT_CARD') {
+                    calculateNongc.paymentTransaction.setAmount(remainingAmount);
+                }
+            }
+        });
+    } catch (e) {
+        result.error = true;
+    }
+
+    return result;
+}
+
 /**
 @name prepareGiftCardList- Prepares a list of applied gift cards for display (last 4 digits, amount, uuid, remaining)
 * @param {dw.order.Basket} currentBasket - The current shopping basket
@@ -1059,5 +1103,6 @@ module.exports = Object.assign(module.superModule, {
     getOrderSummary: getOrderSummary,
     calculateNonGiftCardAmount:calculateNonGiftCardAmount,
     prepareGiftCardList: prepareGiftCardList,
-    calculateGiftCardAmount:calculateGiftCardAmount
+    calculateGiftCardAmount:calculateGiftCardAmount,
+    calculatePaymentTransaction: calculatePaymentTransaction
 });
