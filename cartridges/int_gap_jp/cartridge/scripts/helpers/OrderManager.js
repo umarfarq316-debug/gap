@@ -1054,8 +1054,6 @@ OrderManager.prototype = {
                 var amounts = COHelpers.getOrderSummary(this.dwOrder);
                 // Handle Credit Card Instruments
                 var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
-                var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
-                var amounts = COHelpers.getOrderSummary(this.dwOrder);
                 for (var currentPaymentInstrument of ccPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
