@@ -250,7 +250,6 @@
     }
 
     .modal-title {
-        color: $nero;
         font-size: rem-calc(19);
         line-height: rem-calc(32);
         font-weight: 500;
@@ -398,7 +397,6 @@
         }
 
         .modal-title {
-            color: $nero;
             font-size: rem-calc(19);
             line-height: rem-calc(32);
             font-weight: 500;
@@ -409,8 +407,7 @@
         }
 
         .full-name-kana {
-            color: $ivory;
-            font-size: rem-calc(14);
+            font-size: rem-calc(16);
             line-height: rem-calc(24);
             font-weight: 700;
         }
@@ -424,6 +421,11 @@
         .memberqrc-img {
             position: relative;
             right: 0;
+
+            img {
+                width: 160px;
+                height: 160px;
+            }
         }
 
         .barcode-container {
@@ -433,6 +435,12 @@
                 color: $nepal;
                 font-size: rem-calc(16);
                 margin-top: rem-calc(8);
+                font-family: $font-gap-sans;
+            }
+
+            #member-barcode {
+                width: 311px !important;
+                height: 72px;
             }
         }
     }
@@ -440,16 +448,8 @@
     .membership-container {
         .membership-content {
             .membership-header {
-                padding: rem-calc(4);
                 background-color: $geyser;
 
-                .membership-title {
-                    color: $ivory;
-                    font-size: rem-calc(16);
-                    line-height: rem-calc(22);
-                    font-weight: 500;
-
-                }
 
                 &.br-white {
                     background-color: $spring-wood;
@@ -500,7 +500,6 @@
     }
 
     .modal-title {
-        color: $nero;
         font-size: rem-calc(19);
         line-height: rem-calc(32);
         font-weight: 500;
@@ -634,15 +633,16 @@
         }
 
         .modal-title {
-            color: $nero;
             font-size: rem-calc(19);
             line-height: rem-calc(32);
             font-weight: 500;
         }
 
+        .member-detail {
+            color: $nero;
+        }
+
         .full-name-kana {
-            color: $ivory;
-            font-size: rem-calc(14);
             line-height: rem-calc(24);
             font-weight: 700;
         }
@@ -658,7 +658,6 @@
 
             .barcode-number {
                 color: $nepal;
-                font-size: rem-calc(16);
             }
         }
     }
@@ -666,15 +665,14 @@
     .membership-container {
         .membership-content {
             .membership-header {
-                padding: rem-calc(4);
+                padding: rem-calc(10);
                 background-color: $geyser;
 
                 .membership-title {
-                    color: $ivory;
-                    font-size: rem-calc(16);
-                    line-height: rem-calc(22);
-                    font-weight: 500;
-
+                    font-size: rem-calc(14);
+                    line-height: rem-calc(11.489);
+                    font-weight: 700;
+                    font-family: "heisei-kaku-gothic-std";
                 }
 
                 &.br-white {
@@ -735,7 +733,7 @@
         line-height: 32px;
     }
     .barcode-number {
-        font-size: 14px;
+        font-size: 16px;
         font-style: normal;
         font-weight: 300;
         line-height: 20px;
@@ -765,10 +763,12 @@
     .membshipImage {
         width: 100%;
         text-align: center;
-        padding: 20px;
+        padding: rem-calc(20 30);
     }
     .mambernametitle {
         padding-right: 8px;
+        font-family: "heisei-kaku-gothic-std";
+        font-size: rem-calc(14);
     }
     .modal-content {
         border-radius: 4px;

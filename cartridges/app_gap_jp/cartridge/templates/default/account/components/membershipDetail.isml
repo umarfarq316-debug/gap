@@ -10,7 +10,7 @@
             <isprint value="${profile.fullNameKanaFormatted}" encoding="on" />
         </div>
         <div class="bardetails">
-            <div class="barcode-number">
+            <div class="barcode-number align-content-center">
                 <span class="mambernametitle">会員番号</span>
                 <isprint value="${profile.formattedMemberID}" encoding="on" />
             </div>
@@ -44,13 +44,11 @@
                         <img src="${URLUtils.staticURL('/images/gap-br.svg')}" alt="cartlogo" class="cart-page-band"/>
                     </div>
                 </div>
-                <div class="memberqrc-img">
-                    <span class="">
-                        <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
-                    </span>
+                <div class="memberqrc-img pt-2">
+                    <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
                 </div>
             </div>
-            <div class="barcode-container text-center">
+            <div class="barcode-container text-center pt-2">
                 <svg id="member-barcode" class="w-100"></svg>
             </div>
         </div>
