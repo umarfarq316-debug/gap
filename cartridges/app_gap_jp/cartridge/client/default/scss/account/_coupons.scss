@@ -756,7 +756,7 @@
     }
     .modal-body {
         box-shadow: none !important;
-        padding-bottom: 8px !important;
+        padding-bottom: rem-calc(24);
 
         .copontext {
             max-width: 80%;
