@@ -1050,6 +1050,8 @@ OrderManager.prototype = {
                     }
                 }
             } else {
+                var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+                var amounts = COHelpers.getOrderSummary(this.dwOrder);
                 // Handle Credit Card Instruments
                 var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
                 var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
