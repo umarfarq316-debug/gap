@@ -1,0 +1,34 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="modal fade" id="exchangeConfirmModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p>${Resource.msg('label.points.exchange.question', 'account', null)}</p>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <isinlinesvg svg_src="icon-close svg-bg-icon-close" svg_width="20" />
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="points-consume">
+                    <p>${Resource.msgf('label.points.consume', 'account', null, pdict.pointToCoupon.requiredPoints)}</p>
+                </div>
+                <div class="points-exchange-message">
+                    <p>${Resource.msg('label.points.exchange.message', 'account', null)}</p>
+                </div>
+
+                <div class="exchange-button">
+                    <button class="btn btn-secondary w-100 points-btn js-confirm-exchange" data-action="${URLUtils.url('Account-PointExchange', 'rewardID', pdict.pointToCoupon.offerResponseId)}">
+                        <isprint value="${Resource.msg('label.button.points.exchange', 'account', null)}" encoding="on"/>
+                    </button>
+                </div>
+
+                <div class="cancel-exchange">
+                    <a href="javascript:void(0)" class="modal-cancel-link" data-bs-dismiss="modal">
+                        ${Resource.msg('label.points.exchange.cancel', 'account', null)}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

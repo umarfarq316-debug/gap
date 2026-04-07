@@ -311,7 +311,7 @@ server.replace(
                     }
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var profileUpdateResponse = marigold.updateProfile(registrationForm, crmMemberID);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, crmMemberID, crmAccountRes.message.membershipNumber);
 
                         if (profileUpdateResponse.error) {
                             Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
@@ -630,7 +630,7 @@ server.replace(
 
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var profileUpdateResponse = marigold.updateProfile(registrationForm, memberID);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, memberID, null);
 
                         if (profileUpdateResponse.error) {
                             Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
@@ -1400,6 +1400,33 @@ server.post(
             sqrcErrorText: Resource.msg("msg.sqrc.error.msg", "account", null)
         });
 
+        next();
+    }
+);
+
+server.post(
+    "PointExchange",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var rewardID = req.querystring.rewardID;
+        var pointExchangeData = marigold.getPointExchange(rewardID);
+        if (pointExchangeData && pointExchangeData.data) {
+            var pointToCouponRedeem = marigold.pointToCouponRedeem();
+            if (pointToCouponRedeem.data.responses.length > 0) {
+                for (var i = 0; i < pointToCouponRedeem.data.responses.length; i++) {
+                    if (pointToCouponRedeem.data.responses[i].granting_object.id === pointExchangeData.data.reward_response.id) {
+                        var pointToCouponRedeemID = pointToCouponRedeem.data.responses[i].id;
+                        break;
+                    }
+                }
+            }
+        }
+        res.json({
+            success:true,
+            redirectUrl: URLUtils.https("Account-CouponDetail", "couponID", pointToCouponRedeemID).toString(),
+        });
         next();
     }
 );
