@@ -41,6 +41,25 @@
             ${pdict.order.priceTotal}
         </span>
     </span>
+    <div id="giftcard-summary-total" class="giftcard-summary-total d-lg-none ${giftCardAmountParsedValue > 0 ? '' : 'd-none'}">
+        <div class="row mt-2">
+            <div class="col-8">
+                <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
+            </div>
+            <div class="col-4">
+                <p id="giftcard-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.giftCardAmount}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-7">
+                <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
+            </div>
+            <div class="col-5">
+                <p id="difference-payment-amount" class="text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.differencePayment}</p>
+            </div>
+        </div>
+    </div>
+
     <div class="user-acknowledgement-text">
         <isif condition="${IsGAPBrand}">
             <iscontentasset aid="order-review-user-acknowledgement" />
