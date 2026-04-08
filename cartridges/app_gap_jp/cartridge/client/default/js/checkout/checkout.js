@@ -318,19 +318,19 @@ var address = require("../components/address");
             const $stickyPlaceOrderBtn = $(".order-review-actions .sticky-place-order-btn");
             const $stickyPaypayBtn = $(".order-review-actions .paypay-button");
 
-            if (method === "creditCardSection") { 
+            if (method === "creditCardSection" || method === "giftcardCreditcardMixed") {
                 $placeOrderBtn.removeClass("d-none");
                 $paypayBtn.addClass("d-none");
                 $stickyPlaceOrderBtn.removeClass("d-none");
                 $stickyPaypayBtn.addClass("d-none");
                 $(".next-step-button-payment").removeClass("payPaySection");
-            } else if (method === "payPaySection") { 
+            } else if (method === "payPaySection") {
                 $placeOrderBtn.addClass("d-none");
                 $paypayBtn.removeClass("d-none");
                 $stickyPlaceOrderBtn.addClass("d-none");
                 $stickyPaypayBtn.removeClass("d-none");
                 $(".next-step-button-payment").addClass("payPaySection");
-            } 
+            }
 
             if ($(".shipping-summary.card-summary").hasClass("payPayNotSelected")) {
                 $(".shipping-section .submit-shipping").on("click", function () {
@@ -1431,6 +1431,9 @@ var exports = {
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
             var instruments = data.order.billing.payment.selectedPaymentInstruments || [];
             var selectedMethod = instruments.length ? instruments[0].paymentMethod : data.paymentMethod;
+            if (instruments.length > 1) {
+                var selectedMethod = 'GIFT_CARD_CC_MIXED';
+            }
             setTimeout(function () {
                 if (selectedMethod === "PAYPAY") {
                     $(".paypay-button").show();
@@ -1451,7 +1454,20 @@ var exports = {
                     if ($('.check-isBopis').val() < 1) {
                         $('#billingAddressSelector').val('').trigger('change');
                     }
-                } else {
+                } else if (selectedMethod === "GIFT_CARD_CC_MIXED") {
+                    $(".place-order").show();
+                    $(".paypay-button").hide();
+				    $(".paypay-logo-image").hide();
+                    $(".payment-details").show();
+                    $(".place-order").show();
+                    $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
+                    sessionStorage.setItem("selectedPaymentMethod", 'giftcardCreditcardMixed');
+                    $(".next-step-button-payment").removeClass("payPaySection");
+                    if ($('.check-isBopis').val() < 1) {
+                        $('#billingAddressSelector').val('').trigger('change');
+                    }
+                }
+                else {
                     $(".paypay-button").hide();
                     $(".paypay-logo-image").hide();
                 }
