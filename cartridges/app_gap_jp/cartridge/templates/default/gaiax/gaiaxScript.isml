@@ -1,3 +1,4 @@
+<isset name="gaiaxHost" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("gaiaxHost")}" scope="page"/>
 <isloop items=${gaiaxConfiguration.scripts} var="script">
-    <script crossorigin src=${script} data-sb-prod-hosts=${request.httpHost}></script>
+    <script crossorigin src=${script} data-sb-prod-hosts=${gaiaxHost.url}></script>
 </isloop>

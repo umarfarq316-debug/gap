@@ -6901,6 +6901,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="gaiaxHost">
+                <display-name xml:lang="x-default">gaiax host</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="gapApigeeAnonymousApiKey">
                 <display-name xml:lang="x-default">GAP Apigee Services Anonymous API Key</display-name>
                 <description xml:lang="x-default">API Key to be passed in the HTTP request header</description>
@@ -8130,6 +8136,7 @@
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
                 <attribute attribute-id="gaiaxConfiguration"/>
+                <attribute attribute-id="gaiaxHost"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>
