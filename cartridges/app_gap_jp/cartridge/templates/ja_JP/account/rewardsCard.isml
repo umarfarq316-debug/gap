@@ -85,10 +85,17 @@
             </div>
         </isif>
     <iselse>
-        <div class="card-body email-card coupons-block-container pe-3">
-            <span class="card-note d-block mb-3">
-                <isprint value="${Resource.msg('label.coupons.empty','account',null)}" encoding="off"/>
-            </span>
+        <div class="no-coupons-container d-flex flex-column gap-1">
+            <div class="no-coupons-block px-2 py-1">
+                <div class="no-coupons-message py-4">
+                    <isinclude template="/account/errorBlock" sf-toolkit="on" />
+                </div>
+            </div>
+            <div class="view-all-coupon px-2 py-1">
+                <a href="${URLUtils.https('Account-Rewards')}" class="coupon-link">
+                    <isprint value="${Resource.msgf('label.view.all.coupons', 'account', null)}" encoding="on" />
+                </a>
+            </div>
         </div>
     </isif>
 </div>

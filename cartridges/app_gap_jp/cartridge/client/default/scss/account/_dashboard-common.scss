@@ -58,6 +58,18 @@
         margin-bottom: rem-calc(88);
     }
 
+    .error-block {
+        .svg-icon-44-error {
+            height: rem-calc(44);
+        }
+        .error-message {
+            color: $menu-gray;
+            font-family: "heisei-kaku-gothic-std";
+            font-size: 16px;
+            font-weight: 700;
+        }
+    }
+
     .member-card {
         padding: 1.6rem;
         row-gap: 2.4rem;

@@ -1,3 +1,5 @@
+<isset name="isMemberSummaryAvailable" value="${!empty(pdict.memberSummary)}" scope="page" />
+
 <isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
     <isset name="segmentProgress" value="${segment.progress}" scope="page" />
 </isloop>
@@ -8,7 +10,7 @@
                 <div class="label">
                     ${Resource.msg('membership.current.rank.label', 'account', null)}
                 </div>
-                <div class="badge ${pdict.memberSummary.badgeClass} rounded-0">
+                <div class="badge ${pdict.memberSummary.badgeClass} rounded-0 ${isMemberSummaryAvailable ? '' : 'd-none'}">
                     ${Resource.msgf('membership.current.rank.value', 'account', null, pdict.memberSummary.currentTier)}
                 </div>
             </div>
@@ -24,102 +26,107 @@
                 </div>
             </div>
         </div>
-
-        <div class="progress-block">
-            <div class="progress-bar-section">
-                <span class="progress-text">
-                    <isif condition="${pdict.memberSummary.requiredAmount > 0 && !empty(pdict.memberSummary.nextTierName)}">
-                        <span class="prefix">
-                            ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
-                        </span>
-                        <span class="annual-purchase-amount">
-                            <isprint value="${pdict.memberSummary.requiredAmount.toFixed()}" encoding="off" />
-                        </span>
-                        <span class="suffix">
-                            <isif condition="${pdict.memberSummary.rankMessageType === "MAINTAIN"}">
-                                ${Resource.msgf('membership.tier.progress.context.spend.more', 'account', null, pdict.memberSummary.nextTierName)}
-                            <iselse/>
-                                <span class="context">
-                                    ${Resource.msgf('membership.tier.progress.context', 'account', null, pdict.memberSummary.nextTierName)}
-                                </span>
-                            </isif>
-                            <span class="duration">
-                                ${Resource.msgf('membership.tier.progress.duration', 'account', null, '2/1', '1/31')}
+        <isif condition="${isMemberSummaryAvailable}">
+            <div class="progress-block ">
+                <div class="progress-bar-section">
+                    <span class="progress-text">
+                        <isif condition="${pdict.memberSummary.requiredAmount > 0 && !empty(pdict.memberSummary.nextTierName)}">
+                            <span class="prefix">
+                                ${Resource.msg('membership.tier.progress.prefix', 'account', null)}
                             </span>
-                        </span>
-                    <iselse/>
-                        ${Resource.msgf('membership.tier.progress.context.platinum', 'account', null, '2/1', '1/31')}
-                    </isif>
-                </span>
-                <isinlinesvg svg_src="icon-info" svg_width="16" />
-            </div>
+                            <span class="annual-purchase-amount">
+                                <isprint value="${pdict.memberSummary.requiredAmount.toFixed()}" encoding="off" />
+                            </span>
+                            <span class="suffix">
+                                <isif condition="${pdict.memberSummary.rankMessageType === "MAINTAIN"}">
+                                    ${Resource.msgf('membership.tier.progress.context.spend.more', 'account', null, pdict.memberSummary.nextTierName)}
+                                <iselse/>
+                                    <span class="context">
+                                        ${Resource.msgf('membership.tier.progress.context', 'account', null, pdict.memberSummary.nextTierName)}
+                                    </span>
+                                </isif>
+                                <span class="duration">
+                                    ${Resource.msgf('membership.tier.progress.duration', 'account', null, '2/1', '1/31')}
+                                </span>
+                            </span>
+                        <iselse/>
+                            ${Resource.msgf('membership.tier.progress.context.platinum', 'account', null, '2/1', '1/31')}
+                        </isif>
+                    </span>
+                    <isinlinesvg svg_src="icon-info" svg_width="16" />
+                </div>
 
-            <div class="progress-wrapper">
-                <div class="progress rounded-0 tier-progress d-flex" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                    <isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
-                        <div class="segment segment-${loopstatus.count}">
-                            <div class="progress-fill" style="width:${segment.progress}%"></div>
+                <div class="progress-wrapper">
+                    <div class="progress rounded-0 tier-progress d-flex" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                        <isloop items="${pdict.memberSummary.segments}" var="segment" status="loopstatus">
+                            <div class="segment segment-${loopstatus.count}">
+                                <div class="progress-fill" style="width:${segment.progress}%"></div>
+                            </div>
+                        </isloop>
+                    </div>
+                    <div class="tiers d-flex justify-content-between mt-1">
+                        <div class="tier-item d-flex flex-column tire-regular tire-dark">
+                            <span class="tier-amount">
+                                ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[0].formattedThreshold)}
+                            </span>
+                            <span class="tier-label">
+                                ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[0].label}
+                            </span>
                         </div>
-                    </isloop>
-                </div>
-                <div class="tiers d-flex justify-content-between mt-1">
-                    <div class="tier-item d-flex flex-column tire-regular tire-dark">
-                        <span class="tier-amount">
-                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[0].formattedThreshold)}
-                        </span>
-                        <span class="tier-label">
-                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[0].label}
-                        </span>
-                    </div>
 
-                    <div class="tier-item d-flex flex-column tire-silver ${segmentProgress === 100 ? "tire-dark" : ""}">
-                        <span class="tier-amount">
-                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[1].formattedThreshold)}
-                        </span>
-                        <span class="tier-label">
-                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[1].label}
-                        </span>
-                    </div>
+                        <div class="tier-item d-flex flex-column tire-silver ${segmentProgress === 100 ? "tire-dark" : ""}">
+                            <span class="tier-amount">
+                                ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[1].formattedThreshold)}
+                            </span>
+                            <span class="tier-label">
+                                ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[1].label}
+                            </span>
+                        </div>
 
-                    <div class="tier-item d-flex flex-column tire-gold ${segmentProgress === 100 ? "tire-dark" : ""}">
-                        <span class="tier-amount">
-                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[2].formattedThreshold)}
-                        </span>
-                        <span class="tier-label">
-                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[2].label}
-                        </span>
-                    </div>
+                        <div class="tier-item d-flex flex-column tire-gold ${segmentProgress === 100 ? "tire-dark" : ""}">
+                            <span class="tier-amount">
+                                ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[2].formattedThreshold)}
+                            </span>
+                            <span class="tier-label">
+                                ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[2].label}
+                            </span>
+                        </div>
 
-                    <div class="tier-item d-flex flex-column tire-platinum ${segmentProgress === 100 ? "tire-dark" : ""}">
-                        <span class="tier-amount">
-                            ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[3].formattedThreshold)}
-                        </span>
-                        <span class="tier-label">
-                            ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[3].label}
-                        </span>
+                        <div class="tier-item d-flex flex-column tire-platinum ${segmentProgress === 100 ? "tire-dark" : ""}">
+                            <span class="tier-amount">
+                                ${Resource.msgf('membership.tier.regular.threshold', 'account', null, pdict.memberSummary.tiers[3].formattedThreshold)}
+                            </span>
+                            <span class="tier-label">
+                                ${Resource.msgf('membership.tier.regular', 'account', null), pdict.memberSummary.tiers[3].label}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        <iselse/>
+            <isinclude template="/account/errorBlock" sf-toolkit="on" />
+        </isif>
 
         <div class="points-block d-flex justify-content-between align-items-center">
-            <div class="points d-flex flex-column">
+            <isif condition="${isMemberSummaryAvailable}">
+                <div class="points d-flex flex-column">
 
-                <div class="point-context d-flex align-items-end">
-                    <div class="point-value">
-                        ${Resource.msgf('label.points.value', 'account', null, pdict.availablePoints.availablePoint)} <!-- Format the points value based on locale if needed -->
+                    <div class="point-context d-flex align-items-end">
+                        <div class="point-value">
+                            ${Resource.msgf('label.points.value', 'account', null, pdict.availablePoints.availablePoint)} <!-- Format the points value based on locale if needed -->
+                        </div>
+                        <div class="point-label">
+                            ${Resource.msg('label.points.label', 'account', null)}
+                        </div>
                     </div>
-                    <div class="point-label">
-                        ${Resource.msg('label.points.label', 'account', null)}
+                    <div class="point-expiry">
+                        ${Resource.msg('label.points.expiry','account',null)}
+                        <span class="expiry-value">
+                            ${pdict.availablePoints.pointExpirationDate}
+                        </span>
                     </div>
                 </div>
-                <div class="point-expiry">
-                    ${Resource.msg('label.points.expiry','account',null)}
-                    <span class="expiry-value">
-                        ${pdict.availablePoints.pointExpirationDate}
-                    </span>
-                </div>
-            </div>
+            </isif>
             <a class="use-link" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">
                 ${Resource.msg('label.points.use','account',null)}
             </a>
@@ -131,7 +138,7 @@
             </div>
         <iselse/>
             <div class="footer">
-                <a href="${URLUtils.url("Account-GetMemberDetail")}" class="crm-profile-link btn btn-outline-primary button rounded-0 py-1" aria-label="${Resource.msg('label.membership.view', 'account', null)}" data-title="${Resource.msg('label.crm.member', 'account', null)}">
+                <a href="${URLUtils.url("Account-GetMemberDetail", 'isMemberSummaryAvailable', isMemberSummaryAvailable)}" class="crm-profile-link btn btn-outline-primary button rounded-0 py-1" aria-label="${Resource.msg('label.membership.view', 'account', null)}" data-title="${Resource.msg('label.crm.member', 'account', null)}">
                     <isprint value="${Resource.msg('label.membership.view', 'account', null)}" encoding="on" />
                 </a>
             </div>

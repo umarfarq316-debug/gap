@@ -1355,6 +1355,7 @@ server.get(
         var marigoldProfileRes = marigold.getMemberProfile();
         model.marigoldProfile = ((marigoldProfileRes && marigoldProfileRes.success) ? marigoldMemberProfile.GetMembershipDetail(marigoldProfileRes) : null);
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
+        model.isMemberSummaryAvailable = ('isMemberSummaryAvailable' in req.querystring && req.querystring.isMemberSummaryAvailable) == "true";
 
         var content = new Template("account/components/membershipDetail").render(model).text;
         res.json({
