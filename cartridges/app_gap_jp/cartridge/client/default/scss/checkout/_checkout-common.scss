@@ -190,10 +190,29 @@ header {
             }
 
             .rewards-section {
+                border: revert;
                 .rewards-container {
                     .alert {
                         padding: 16px;
                         margin-bottom: 0;
+                    }
+
+                    @include media-breakpoint-down(lg) {
+                        .line-header-divider {
+                            display: none;
+                        }
+                    }
+
+                    .error-block {
+                        padding-block: rem-calc(16);
+                        height: revert;
+                        .svg-icon-44-error {
+                            height: rem-calc(44);
+                            margin-right: revert;
+                        }
+                    }
+                    .error-message {
+                        display: block;
                     }
                 }
             }

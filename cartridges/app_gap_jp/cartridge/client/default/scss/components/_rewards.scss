@@ -1,11 +1,12 @@
 .rewards-section {
     background: $white;
     padding: rem-calc(16) 0 0 0;
-    margin-bottom: rem-calc(0);
+    margin-bottom: rem-calc(16);
+    border: 1px solid #e6e9ef;
 
-    @include media-breakpoint-down(lg) {
-        margin: rem-calc(0);
-    }
+    // @include media-breakpoint-down(lg) {
+    //     margin: rem-calc(0);
+    // }
 
     .rewards-heading {
         font-style: normal;
@@ -45,6 +46,16 @@
             border-radius: rem-calc(10);
             height: 176px;
             background-color: $lavender-gray;
+        }
+
+        .error-block {
+            padding-block: rem-calc(16);
+            height: rem-calc(322);
+            justify-content: center;
+
+            .svg-icon-44-error {
+                height: 44px;
+            }
         }
 
         .rewards-coupon-text {
