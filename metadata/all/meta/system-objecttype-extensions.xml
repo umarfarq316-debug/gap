@@ -3071,11 +3071,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-               <attribute-definition attribute-id="gcRemainingAmount">
-                <display-name xml:lang="x-default">GC Remaining Amount</display-name>
-                <type>double</type>
+            <attribute-definition attribute-id="gcData">
+                <display-name xml:lang="x-default">gcData</display-name>
+                <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>true</externally-managed-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
             </attribute-definition>
              <attribute-definition attribute-id="giftCardPin">
                 <display-name xml:lang="x-default">Gift Card Pin</display-name>
@@ -3095,10 +3096,10 @@
                 <attribute attribute-id="fraudValidationCode"/>
                 <attribute attribute-id="ccAuthResponse"/>
                 <attribute attribute-id="transactionCode"/>
-                <attribute attribute-id="gcRemainingAmount"/>
                 <attribute attribute-id="giftcardNumber"/>
                 <attribute attribute-id="giftcardLastFour"/>
                 <attribute attribute-id="giftCardPin"/>
+                <attribute attribute-id="gcData"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

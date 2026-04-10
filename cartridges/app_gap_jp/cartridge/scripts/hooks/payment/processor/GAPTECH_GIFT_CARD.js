@@ -59,6 +59,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     for (var i = 0; i < result.balance_response_details.length; i++) {
         var details = result.balance_response_details[i];
         var availableBalance = parseFloat(details.balance);
+        var expiryDate = details.expiry_date;
 
         var incomingGC = String(details.gift_card_identifier).trim().toUpperCase();
 
@@ -85,12 +86,16 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                     new Money(applyAmount, basket.currencyCode)
                 );
                 paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
-                paymentInstrument.paymentTransaction.custom.gcRemainingAmount = availableBalance - applyAmount;
+                paymentInstrument.paymentTransaction.custom.gcData =
+                    JSON.stringify({
+                        remainingAmount: availableBalance - applyAmount,
+                        expiryDate: expiryDate
+                    });
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
                 paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : details.last_four;
                 paymentInstrument.paymentTransaction.custom.giftCardPin = giftCardRequest.pin;
             });
- 
+
             if (details.balance >= remainingAmount.value) {
                 isFullAmountGC = true;
             }
