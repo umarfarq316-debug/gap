@@ -1,4 +1,5 @@
 <isinclude template="components/modules" sf-toolkit="on" />
+<isset name="hasRewards" value="${pdict.rewards && pdict.rewards.length > 0}" scope="page" />
 <isif condition="${customer.authenticated}">
     <hr class="total-item-divider summary-reward-point-container-up-divider mb-2" />
     <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between">
@@ -17,7 +18,9 @@
         </div>
         <isif condition="${pdict.earnedRewardPoints}">
             <div class="reward-point">
-                <span id="reward-point-value" class="reward-point-value">${pdict.earnedRewardPoints}</span>
+                <isif condition="${hasRewards}">
+                    <span id="reward-point-value" class="reward-point-value">${pdict.earnedRewardPoints}</span>
+                </isif>
                 <span class="reward-point-label text-subtitle-12 fw-bold">
                     <isprint value="${Resource.msgf("label.expected.reward.point", "common", null)}"/>
                 </span>
