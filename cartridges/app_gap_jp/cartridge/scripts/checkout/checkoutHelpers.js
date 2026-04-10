@@ -188,12 +188,17 @@ function prepareGiftCardList(currentBasket) {
         var pi = paymentInstruments[i];
         var gcNumber = pi.paymentTransaction.custom.giftcardNumber;
         var gcLastFour = pi.paymentTransaction.custom.giftcardLastFour;
+        var gcRemainingAmount = 0;
+        if (pi.paymentTransaction.custom.gcData) {
+            var parsedGCData = JSON.parse(pi.paymentTransaction.custom.gcData);
+            gcRemainingAmount = parsedGCData.remainingAmount || 0;
+        }
         giftDetails.push({
             giftNumber: gcNumber || '',
             lastFour: gcLastFour || (gcNumber ? gcNumber.slice(-4) : ''),
             amount: formatMoney(pi.paymentTransaction.amount),
             uuid: pi.UUID,
-            remainingAmountInGC: formatMoney(new dw.value.Money( pi.paymentTransaction.custom.gcRemainingAmount, currentBasket.getCurrencyCode()))
+            remainingAmountInGC: formatMoney(new dw.value.Money(gcRemainingAmount, currentBasket.getCurrencyCode()))
         });
     }
 
