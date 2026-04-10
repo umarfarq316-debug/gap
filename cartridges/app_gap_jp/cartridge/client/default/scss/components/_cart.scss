@@ -728,6 +728,18 @@
         .order-total-summary {
             padding: rem-calc(16);
 
+            .points-error-msg-block {
+                background: $color-warning;
+
+                .svg-icon-warning-filled {
+                    height: rem-calc(16);
+                }
+
+                .error-msg {
+                    flex: 1 0 0;
+                }
+            }
+
             .order-discount {
                 .promo-summary {
                     padding-right: 0;

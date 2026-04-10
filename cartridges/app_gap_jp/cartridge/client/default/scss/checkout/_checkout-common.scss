@@ -564,6 +564,18 @@ header {
         .summary-reward-point-container-down-divider {
             display: none;
         }
+
+        .points-error-msg-block {
+            background: $color-warning;
+
+            .svg-icon-warning-filled {
+                margin-right: revert;
+            }
+
+            .error-msg {
+                flex: 1 0 0;
+            }
+        }
     }
 
     .container-main {

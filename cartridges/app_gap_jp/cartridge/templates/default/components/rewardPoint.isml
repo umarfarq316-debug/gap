@@ -2,7 +2,7 @@
 <isset name="hasRewards" value="${pdict.rewards && pdict.rewards.length > 0}" scope="page" />
 <isif condition="${customer.authenticated}">
     <hr class="total-item-divider summary-reward-point-container-up-divider mb-2" />
-    <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between">
+    <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between ${!hasRewards ? 'pb-2' : ''}">
         <div class="d-flex">
             <span class="me-1">
                 ${Resource.msg("label.expected.reward.point.title", "common", null)}
@@ -27,5 +27,13 @@
             </div>
         </isif>
     </div>
+    <isif condition="${!hasRewards}">
+        <div class="points-error-msg-block p-1 d-flex gap-1">
+            <isinlinesvg svg_src="icon-warning-filled" svg_width="16" />
+            <span class="error-msg">
+                <isprint value="${Resource.msg('label.points.pending', 'account', null)}" encoding="on" />
+            </span>
+        </div>
+    </isif>
     <hr class="total-item-divider summary-reward-point-container-down-divider mt-2" />
 </isif>
