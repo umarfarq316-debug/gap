@@ -252,7 +252,11 @@ server.replace(
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
-        var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
+        var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
+        var existingCount = paymentInstruments.length;
+        if (paymentInstruments && paymentInstruments.length > 0) {
+            var giftDetails = COHelpers.prepareGiftCardList(currentBasket);
+        }
         if(bopisFlag.pureShip) {
             res.render("checkout/checkout-BOPIS", {
                 order: orderModel,
@@ -282,7 +286,8 @@ server.replace(
                 ACIFraudScript: ACIFraudScript,
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
-                errMsg : errMsg
+                errMsg : errMsg,
+                existingCount: existingCount
             });
         } else {
             var StoreMgr = require("dw/catalog/StoreMgr");
@@ -316,7 +321,8 @@ server.replace(
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
                 errMsg : errMsg,
-                storeDetails: storeDetails
+                storeDetails: storeDetails,
+                existingCount: existingCount
             });
         }
 

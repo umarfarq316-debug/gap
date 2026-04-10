@@ -139,6 +139,7 @@ server.get('RemoveGiftCard', function (req, res, next) {
     }
 
     var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
+    var existingCount= paymentInstruments.length;
     if (paymentInstruments.length > 0) {
         collections.forEach(paymentInstruments, function (item) {
             if (!success && item.UUID === uuid) {
@@ -160,12 +161,14 @@ server.get('RemoveGiftCard', function (req, res, next) {
         isFullAmountGC: isFullAmountGC,
         gcAmount: giftcardTotals.paidWithGiftAmountFormatted,
         dueAmount: giftcardTotals.orderBalanceFormatted,
+        existingCount: existingCount
     }, 'checkout/billing/paymentOptions/giftCards');
     
     res.json({
         renderedTemplate: renderedTemplate,
         giftCardAmount: totalsModel.giftCardAmount,
-        differencePayment: totalsModel.differencePayment
+        differencePayment: totalsModel.differencePayment,
+        existingCount: existingCount
     });
     return next();
 });
