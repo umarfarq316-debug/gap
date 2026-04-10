@@ -71,6 +71,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 return {
                     error: true,
                     isFullAmountGC: false,
+                    isDuplicateGC: true,
                     errorMessage: Resource.msg('error.giftcard.duplicate', 'checkout', null)
                 };
             }
@@ -98,6 +99,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
             // Fail immediately if gift card has no balance
             return {
                 errorMessage: Resource.msg('error.giftcard.no.balance', 'checkout', null),
+                isZeroBalanceGC: true,
                 error: true,
                 isFullAmountGC: isFullAmountGC
             };

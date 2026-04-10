@@ -52,15 +52,21 @@
         </form>
 
         <div class="checkout-gift-card-section mt-3 py-2">
-            <div id="applied-gift-cards" class="applied-gift-cards" data-action="${URLUtils.url('GiftCard-RemoveGiftCard')}">
+            <div id="applied-gift-cards" class="applied-gift-cards mb-2" data-action="${URLUtils.url('GiftCard-RemoveGiftCard')}">
                 <isinclude template="checkout/billing/paymentOptions/giftCards" sf-toolkit="on" />
             </div>
-            <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn" href="#">
+            <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn ${pdict.existingCount <= 5 ? '' : 'd-none'}" href="#">
                 <isinlinesvg svg_src="icon-plus" svg_width="12" />
                 <span class="gift-card-modal-launch-btn-label">
                     ${Resource.msg('label.giftcard.add.btn', 'checkout', null)}
                 </span>
             </a>
+            <div id="giftcard-max-qty-alert" class="notification-bar d-flex align-items-center my-0 ${pdict.existingCount <= 5 ? 'd-none' : ''}">
+                <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
+                <span class="notification-text">
+                    <isprint value="${Resource.msg("giftcard.max.count.error","checkout",null)}" encoding="on" />
+                </span>
+            </div>
         </div>
         <isinclude template="checkout/billing/paymentOptions/giftCardModal" sf-toolkit="on" />
 
