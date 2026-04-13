@@ -168,6 +168,11 @@
             margin: 0;
             max-width: none;
         }
+        &.brPDP{
+            @include media-breakpoint-up(lg){
+                margin-top: 31px;
+            }
+        }
     }
     .recommendations .carousel-inner .glide-slides .glide-slide {
         padding: 0;
@@ -684,6 +689,7 @@ li.swatches__color.has-selected {
         margin-bottom: 0;
         font-family: 'Banana';
         margin-top: 25px;
+        font-weight: 400;
     }
     .pricing-rating-container {
         border: 0;
@@ -954,10 +960,13 @@ li.swatches__color.has-selected {
     .prices .price-value {
         color: #000;
         text-align: center;
-        font-size: 20px;
+        font-size: 19px;
         font-style: normal;
         font-weight: 400;
         line-height: 24px;
+    }
+    .price .strike-through {
+        color: $black;
     }
     .attribute .selected-color-name .selected-color {
         font-weight: 600;
@@ -1168,7 +1177,7 @@ li.swatches__color.has-selected {
 }
 
 .brPDP .product-name {
-    color: #000;
+    color: $ivory;
 }
 .product-detail .prices-add-to-cart-actions .add-to-cart {
     background-color: #000 !important;
@@ -1207,15 +1216,14 @@ li.swatches__color.has-selected {
 .brPDP .pricing-rating-container {
     border-bottom: 0 !important;
     height: revert;
-
-    .prices .price {
-        padding-bottom: 0 !important;
-    }
     .promo-msg {
         width: 240px;
         font-family: Lynstone;
         font-size: 12px;
         line-height: 16px;
+    }
+    .pr-snippet-read-and-write {
+        display: none;
     }
 }
 .product-slide .slick-dots {

@@ -279,7 +279,7 @@
                                 <isinclude template="product/components/marketingFlags" />
                             </div>
                             <div class="attributes px-0 pt-lg-1">
-                                <div class="pricing-rating-container align-items-start mb-lg-3 mb-2">
+                                <div class="pricing-rating-container align-items-start mb-lg-0 mb-2">
                                     <div class="price-promo-callout-msg col-lg-7 col-6 d-flex flex-column gap-1">
                                         <!-- Prices -->
                                         <div class="prices py-0">
