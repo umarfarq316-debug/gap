@@ -33,7 +33,7 @@
                 </div>
 				<div class="ping-row">
 					<div class="field-wrapper required">
-						<input type="email" id="email" name="email" size="36" maxlength="50" required autocorrect="off" autocapitalize="off" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'email') *" onKeyPress="return postOnReturn(event)" onfocusout="phChange()" onfocus="phColorChange()"/>
+						<input type="email" id="email" name="email" size="36" maxlength="50" required pattern="^[A-Za-z0-9]+([\w.\+\-=]*[A-Za-z0-9])?@[\w.\-]+\.[A-Za-z]{2,6}$" autocorrect="off" autocapitalize="off" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'email') *" onKeyPress="return postOnReturn(event)" onfocusout="phChange()" onfocus="phColorChange()"/>
 						<label for="pingGuestLoginEmail"><span>メールアドレス </span></label>
 						<div class="error-message" style="display: none;">正しいメールアドレスを入力してください。</div> 
 					</div>

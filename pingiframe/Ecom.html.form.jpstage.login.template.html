@@ -82,7 +82,7 @@ is not recommended as it may interfere with expected server behavior.
                 <form method="POST" action="$url">
                     <div class="ping-row">
                         <div class="field-wrapper required">
-                            <input id="username" name="$name" maxlength="50" required value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'usernameTitle') *" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
+                            <input id="username" name="$name" maxlength="50" required pattern="^[A-Za-z0-9]+([\w.\+\-=]*[A-Za-z0-9])?@[\w.\-]+\.[A-Za-z]{2,6}$" value="$username" placeholder="$templateMessages.getMessage($messageKeyPrefix, 'usernameTitle') *" type="email" autocapitalize="off" onKeyPress="return postOnReturn(event)" />
                             <label for="pingLoginEmail">
                                 <span>メールアドレス</span>
                             </label>
