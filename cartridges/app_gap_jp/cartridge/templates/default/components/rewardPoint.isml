@@ -1,8 +1,8 @@
 <isinclude template="components/modules" sf-toolkit="on" />
-<isset name="hasRewards" value="${pdict.rewards && pdict.rewards.length > 0}" scope="page" />
+<isset name="showRewards" value="${(pdict.rewards && pdict.rewards.length > 0) || (pdict.action === 'Order-Confirm' && pdict.earnedRewardPoints)}" scope="page" />
 <isif condition="${customer.authenticated}">
     <hr class="total-item-divider summary-reward-point-container-up-divider mb-2" />
-    <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between ${!hasRewards ? 'pb-2' : ''}">
+    <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between ${!showRewards ? 'pb-2' : ''}">
         <div class="d-flex">
             <span class="me-1">
                 ${Resource.msg("label.expected.reward.point.title", "common", null)}
@@ -18,7 +18,7 @@
         </div>
         <isif condition="${pdict.earnedRewardPoints}">
             <div class="reward-point">
-                <isif condition="${hasRewards}">
+                <isif condition="${showRewards}">
                     <span id="reward-point-value" class="reward-point-value">${pdict.earnedRewardPoints}</span>
                 </isif>
                 <span class="reward-point-label text-subtitle-12 fw-bold">
@@ -27,8 +27,8 @@
             </div>
         </isif>
     </div>
-    <isif condition="${!hasRewards}">
-        <div class="points-error-msg-block p-1 d-flex gap-1">
+    <isif condition="${!showRewards}">
+        <div class="points-error-msg-block p-1 d-flex gap-1 align-items-lg-center">
             <isinlinesvg svg_src="icon-warning-filled" svg_width="16" />
             <span class="error-msg">
                 <isprint value="${Resource.msg('label.points.pending', 'account', null)}" encoding="on" />
