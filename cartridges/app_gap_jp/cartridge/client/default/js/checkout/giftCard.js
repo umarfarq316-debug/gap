@@ -35,8 +35,18 @@ module.exports = function () {
                         $('#giftcard-balance-details').removeClass('d-none');
                         $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
                         $('#applied-giftcard-balance').text(response.balance + ' 円');
-                        $('#applied-giftcard-expiry').text(frontendUtils.formatISOLikeDateToJPDate(response.expiry_date));
+                        var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
+                        $('#applied-giftcard-expiry').text($expiryDate);
+                        if (new Date($expiryDate) < new Date()) {
+                            $('#expiry-date-error').removeClass('d-none');
+                        }
+                        if (response.balance == 0) {
+                            $('#giftcard-zero-balance-alert').removeClass('d-none').text('Zero balance card');
+                        }
                         $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
+                    } else {
+                        $giftCardForm[0].reset();
+                        $('#balance__lookup__error').removeClass('d-none');
                     }
                 },
                 complete: function () {
@@ -64,27 +74,41 @@ module.exports = function () {
             data: $formData,
             dataType: "json",
             success: function (response) {
-                $('#applied-gift-cards').empty().append(response.renderedTemplate);
-                var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
-                var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
-                if ($giftCardAmountValue > 0) {
-                    $('#giftcard-summary-total').removeClass('d-none');
-                    if (response.giftCardAmount) {
-                        $('#giftcard-amount').text(response.giftCardAmount);
+                if(!response.result.error && response.result.balanceResponse[0].balance) {
+                    $('#applied-gift-cards').empty().append(response.renderedTemplate);
+                    var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
+                    var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
+                    if ($giftCardAmountValue > 0) {
+                        $('.giftcard-summary-total').removeClass('d-none');
+                        if (response.giftCardAmount) {
+                            $('.giftcard-amount').text(response.giftCardAmount);
+                        }
+                        if (response.differencePayment) {
+                            $('.difference-payment-amount').text(response.differencePayment);
+                        }
+                        $('.paypay-option-wrap').addClass('paypay-payment-disabled');
                     }
-                    if (response.differencePayment) {
-                        $('#difference-payment-amount').text(response.differencePayment);
+                    if (!$remainingBalanceAmount > 0) {
+                        $('.credit-card-new-wrap').addClass('payment-disabled');
+                        $('#dwfrm_billing').find('#saved-payment-security-code').removeAttr('required pattern minlength maxlength');
                     }
-                    $('.paypay-option-wrap').addClass('paypay-payment-disabled');
+                    $giftCardForm[0].reset();
+                    $giftCardForm.removeClass('d-none');
+                    $('#giftcard-balance-details').addClass('d-none');
+                    $('#return-to-checkout').text('購入手続きへ戻る');
+
+                    if (!response.result.error && response.result.existingCount > 4) {
+                        $('#gift-card-modal-launch-btn').addClass('d-none');
+                        $('#giftcard-max-qty-alert').removeClass('d-none');
+                    }
+                    $modal.modal('hide');
+                } else if (response.result.error && response.result.isFullAmountGC) {
+                    $modal.spinner().stop();
+                    $('#giftcard-zero-balance-alert').removeClass('d-none').text('Already amount covered by giftcard');
+                } else if (response.result.error && response.result.isZeroBalanceGC) {
+                    $modal.spinner().stop();
+                    $('#giftcard-zero-balance-alert').removeClass('d-none');
                 }
-                if (!$remainingBalanceAmount > 0) {
-                    $('.credit-card-new-wrap').addClass('payment-disabled');
-                }
-                $giftCardForm[0].reset();
-                $giftCardForm.removeClass('d-none');
-                $('#giftcard-balance-details').addClass('d-none');
-                $('#return-to-checkout').text('購入手続きへ戻る');
-                $modal.modal('hide');
             },
             complete: function () {
                 $modal.spinner().stop();
@@ -113,18 +137,22 @@ module.exports = function () {
                 var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
                 var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
                 if ($giftCardAmountValue == 0) {
-                    $('#giftcard-summary-total').addClass('d-none');
+                    $('.giftcard-summary-total').addClass('d-none');
                     $('.paypay-option-wrap').removeClass('paypay-payment-disabled');
                 } else {
                     if (response.giftCardAmount) {
-                        $('#giftcard-amount').text(response.giftCardAmount);
+                        $('.giftcard-amount').text(response.giftCardAmount);
                     }
                     if (response.differencePayment) {
-                        $('#difference-payment-amount').text(response.differencePayment);
+                        $('.difference-payment-amount').text(response.differencePayment);
                     }
                 }
                 if ($remainingBalanceAmount > 0) {
                     $('.credit-card-new-wrap').removeClass('payment-disabled');
+                }
+                if ((response.existingCount - 1) <= 5 ) {
+                    $('#gift-card-modal-launch-btn').removeClass('d-none');
+                    $('#giftcard-max-qty-alert').addClass('d-none');
                 }
             },
             complete: function () {
