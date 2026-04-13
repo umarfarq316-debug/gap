@@ -1331,6 +1331,60 @@ module.exports = {
             } else {
                 $(".search-results > .row").removeClass("marketingzero");
             }
+
+
+            $('.custom-qty-dropdown').each(function () {
+                const $wrapper = $(this);
+                const $select = $wrapper.find('select');
+                const $list = $wrapper.find('.custom-qty-list');
+                const $selected = $wrapper.find('.selected-value');
+        
+                 
+                $select.find('option').each(function () {
+                    const value = $(this).val();
+                    const text = $(this).text();
+                    const isSelected = $(this).is(':selected');
+        
+                    const li = $('<li>').text(text).attr('data-value', value);
+        
+                    if (isSelected) {
+                        li.addClass('active');
+                        $selected.text(text);
+                    }
+        
+                    $list.append(li);
+                });
+            });
+        
+            // Toggle dropdown
+            $(document).on('click', '.custom-qty-selected', function () {
+                $(this).parent().toggleClass('open');
+            });
+        
+            
+            $(document).on('click', '.custom-qty-list li', function () {
+                const $li = $(this);
+                const value = $li.data('value');
+                const $wrapper = $li.closest('.custom-qty-dropdown');
+        
+                 
+                $wrapper.find('li').removeClass('active');
+                $li.addClass('active');
+                $wrapper.find('.selected-value').text(value);
+        
+                
+                const $select = $wrapper.find('select');
+                $select.val(value).trigger('change');
+        
+                $wrapper.removeClass('open');
+            });
+        
+             
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.custom-qty-dropdown').length) {
+                    $('.custom-qty-dropdown').removeClass('open');
+                }
+            });
         });
 
         function appendOverlayBadge() { 
@@ -1399,9 +1453,9 @@ module.exports = {
 
         $(document).on("click", ".js-attribute-selector ", function () { 
             if ($(".js-attribute-selector").hasClass("selected")) {
-                $(".brPDP .quantity-select").show();
+                $(".brPDP .quantity-select, .brPDP .custom-qty-dropdown").show();
             } else {
-                $("brPDP .quantity-select").hide();
+                $("brPDP .quantity-select, .brPDP .custom-qty-dropdown").hide();
             }
         });
     },
