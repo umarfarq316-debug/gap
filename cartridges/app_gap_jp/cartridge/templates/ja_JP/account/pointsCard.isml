@@ -1,3 +1,5 @@
+<isset name="isMemberSummaryAvailable" value="${!empty(pdict.memberSummary)}" scope="page" />
+
 <div class="card card-summary mb-2">
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="d-flex justify-content-between">
@@ -10,19 +12,24 @@
         </h2>
         <a class="icon-link" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">${Resource.msg('link.history','account',null)}</a>
     </div>
-    <div class="card-body point-card-body p-2">
-        <div class="d-flex align-items-center justify-content-between pb-2 fs-12-xs">
-            <div class='point-label'>
-                <span class="point-count">${pdict.availablePoints.availablePoint}</span>
-                <span class="point-text">
-                    <isprint value=" ${Resource.msg('points.label', 'account', null)}" encoding="on" />
-                </span>
+    <div class="card-body point-card-body p-2 ${isMemberSummaryAvailable ? '' : 'd-flex flex-column gap-2'}">
+        <isif condition="${isMemberSummaryAvailable}">
+            <div class="d-flex align-items-center justify-content-between pb-2 fs-12-xs">
+                <div class='point-label'>
+                    <span class="point-count">${pdict.availablePoints.availablePoint}</span>
+                    <span class="point-text">
+                        <isprint value=" ${Resource.msg('points.label', 'account', null)}" encoding="on" />
+                    </span>
+                </div>
+                <div class="d-flex">
+                    <span class="point-expire"> <isprint value="${Resource.msg('label.expiration', 'account', null)}" encoding="on" /> </span>
+                    <span class="point-date"> <isprint value="${pdict.availablePoints.pointExpirationDate}" encoding="on" /> </span>
+                </div>
             </div>
-            <div class="d-flex">
-                <span class="point-expire"> <isprint value="${Resource.msg('label.expiration', 'account', null)}" encoding="on" /> </span>
-                <span class="point-date"> <isprint value="${pdict.availablePoints.pointExpirationDate}" encoding="on" /> </span>
-            </div>
-        </div>
+        <iselse/>
+            <isinclude template="/account/errorBlock" sf-toolkit="on" />
+        </isif>
+
         <a class="card-link btn no-sign click-me" href="${URLUtils.url('Account-ShowPoints', 'tab', 'home-tab')}" aria-label="${Resource.msg('label.points.history','account',null)}">
             <isprint value="${Resource.msg("label.click.me","account",null)}" />
         </a>

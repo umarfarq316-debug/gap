@@ -1,3 +1,5 @@
+<isset name="hasRewardCoupons" value="${pdict.rewards && pdict.rewards.totalCoupons > 0}" scope="page" />
+
 <div class="card card-summary saved-coupons-list mb-2">
     <div class="card-header d-flex align-items-center justify-content-between">
         <h2 class="card-header-custom email-title">
@@ -6,7 +8,9 @@
             </div>
             <span class="icon-title">
                 <isprint value="${Resource.msg('label.coupons','account',null)}" encoding="off" />
-                <span><isprint value="${Resource.msgf('label.coupons.count', 'account', null, pdict.rewards.totalCoupons)}" encoding="on" /> </span>
+                <isif condition="${hasRewardCoupons}">
+                    <span><isprint value="${Resource.msgf('label.coupons.count', 'account', null, pdict.rewards.totalCoupons)}" encoding="on" /> </span>
+                </isif>
             </span>
         </h2>
         <a href="${URLUtils.https('Account-Rewards')}">
@@ -18,7 +22,7 @@
         <div class="alert alert-danger alert-dismissible fade show mx-3" role="alert">
             <isprint value="${pdict.rewards.serviceErrorMessage}" encoding="off" />
         </div>
-    <iselseif condition="${pdict.rewards && pdict.rewards.totalCoupons > 0}">
+    <iselseif condition="${hasRewardCoupons}">
         <isloop items="${pdict.rewards.coupons}" var="reward" status="loopstatus">
             <div class="card-body email-card coupons-block-container mb-1">
                 <div class="coupon-card d-flex w-100 h-100">
@@ -85,10 +89,17 @@
             </div>
         </isif>
     <iselse>
-        <div class="card-body email-card coupons-block-container pe-3">
-            <span class="card-note d-block mb-3">
-                <isprint value="${Resource.msg('label.coupons.empty','account',null)}" encoding="off"/>
-            </span>
+        <div class="no-coupons-container d-flex flex-column gap-1">
+            <div class="no-coupons-block px-2 py-1">
+                <div class="no-coupons-message py-4">
+                    <isinclude template="/account/errorBlock" sf-toolkit="on" />
+                </div>
+            </div>
+            <div class="view-all-coupon px-2 py-1">
+                <a href="${URLUtils.https('Account-Rewards')}" class="coupon-link">
+                    <isprint value="${Resource.msgf('label.view.all.coupons', 'account', null)}" encoding="on" />
+                </a>
+            </div>
         </div>
     </isif>
 </div>

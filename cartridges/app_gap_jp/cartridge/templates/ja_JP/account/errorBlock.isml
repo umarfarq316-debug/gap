@@ -1,0 +1,8 @@
+<isinclude template="/components/modules" />
+
+<div class="error-block d-flex flex-column align-items-center gap-1">
+    <isinlinesvg svg_src="icon-44-error" svg_width="44" />
+    <span class="error-message">
+        <isprint value="${Resource.msg('error.content.load.failed', 'account', null)}" encoding="on" />
+    </span>
+</div>
