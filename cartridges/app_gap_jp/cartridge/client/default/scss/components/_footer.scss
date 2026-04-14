@@ -189,6 +189,16 @@ footer {
                 right: 0.8rem;
                 bottom: 5px;
             } 
+
+            &.slick-slider {
+                padding-inline: rem-calc(50);
+
+                .slick-slide {
+                    .promo-btn {
+                        width: 28rem;
+                    }
+                }
+            }
         }
     }
 

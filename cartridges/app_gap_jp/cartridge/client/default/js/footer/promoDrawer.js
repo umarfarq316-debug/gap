@@ -111,5 +111,20 @@ module.exports = function () {
         $("#myModalPromo .close").click(function () {
             $("#myModalPromo").modal("hide");
         });
+
+        $(document).ready(function () {
+            var $drawer = $('.promotion-tiles-drawer');
+            if (!$drawer.length) return;
+            var tileCount = parseInt($drawer.data('tile-count'), 10);
+            if (tileCount > 4) {
+                $drawer.slick({
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    infinite: false,
+                    arrows: true,
+                    dots: false
+                });
+            }
+        });
     }
 };

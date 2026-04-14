@@ -32,8 +32,8 @@
                     </div>
                 </a>
                 <div class="drawer-collapse collapse" id="promoDrawerContent">
-                    <div class="promotion-tiles-drawer">
-                        <isloop items="${promotionTiles}" var="promotionTileId" begin="0" end="4">
+                    <div class="promotion-tiles-drawer" data-tile-count="${promotionTiles.length}">
+                        <isloop items="${promotionTiles}" var="promotionTileId">
                             <isset name="promoTileIdBrand" value="${contentHelper.getAssetID(promotionTileId)}" scope="page" />
                             <isset name="promoTileAsset" value="${contentMgr.getContent(promoTileIdBrand)}" scope="page" />
                             <isset name="promoTileAssetCustomAttributes" value="${promoTileAsset && promoTileAsset.custom}" scope="page" />
