@@ -46,11 +46,9 @@
         </div>
     </isif>
     <iscomment> overlay badge on PLP product tile </iscomment>
-    <isif condition="${IsGAPBrand}">
-        <isloop items="${product.marketingFlags}" var="flag">
-            <isif condition="${flag.position == 10}">
-                 <div class="overlay-badge" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
-            </isif>
-        </isloop>
-    </isif>
+    <isloop items="${product.marketingFlags}" var="flag">
+        <isif condition="${flag.position == 10}">
+                <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+        </isif>
+    </isloop>
 </div>

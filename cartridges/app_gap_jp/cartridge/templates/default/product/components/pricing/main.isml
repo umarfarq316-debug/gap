@@ -1,28 +1,30 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+
 <isif condition="${price && price.type === 'tiered'}">
-    <div class="price">
+    <div class="price ${!isGapBrand ? 'pb-1' : ''}">
         <isinclude template="/product/components/pricing/tiered" />
     </div>
 <iselseif condition="${price && price.type === 'range'}">
     <input type="hidden" class="hasRange" value="${price && price.type === 'range'}">
-    <isif condition="${brandHelper.isGAPBrand()}">
+    <isif condition="${isGapBrand}">
         <div class="price">
             <isinclude template="/product/components/pricing/range" />
         </div>
     <iselse>
-        <div class="price ${price && price.type === 'range' ? 'd-none': ''}">
+        <div class="price ${price && price.type === 'range' ? 'd-none': ''} ${!isGapBrand ? 'pb-1' : ''}">
             <isinclude template="/product/components/pricing/range" />
         </div>
     </isif>
 
 <iselse>
     <isif condition="${pdict.shopTheLook && pdict.colorSwatches.groups && pdict.colorSwatches.groups.length <= 1}">
-        <div class="price">
+        <div class="price ${!isGapBrand ? 'pb-1' : ''}">
             <isset name="isLowPrice" value="${}" scope="page" />
             <isinclude template="/product/components/pricing/default" />
         </div>
     <iselseif condition="${!pdict.shopTheLook}">
-        <div class="price">
+        <div class="price ${!isGapBrand ? 'pb-1' : ''}">
             <isset name="isLowPrice" value="${}" scope="page" />
             <isinclude template="/product/components/pricing/default" />
         </div>

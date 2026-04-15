@@ -10,11 +10,7 @@
     <div class="size-category">
         <span class="size-refinement-category-name">
             <isprint value="${refinementCategories.refinementCategoryName}" />
-            <isif condition="${refinementCategories.showRefinementCategorySecondaryName && refinementCategories.refinementCategorySecondaryName}">
-                <span class="label">
-                    <isprint value="${Resource.msgf('label.size.refinement.dimension.name', 'search', null, refinementCategories.refinementCategorySecondaryName)}" />
-                </span>
-            </isif>
+             
         </span>
         <div class="swatches swatches_size facet_swatches pe-2 pb-2 pe-lg-0" data-component="size-swatches" aria-labeledby="label-for-size">
             <ul>

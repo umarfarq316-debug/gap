@@ -1,3 +1,4 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isinclude template="components/modules" sf-toolkit="on" />
 <div class="new-card BOPIS-order-details">
     <div class="new-card-header">
@@ -39,20 +40,11 @@
         <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
             <isprint value="${pdict.storeDetails.storeHours}" encoding="off"/>
         </div>
-        <div class="notification-bar d-flex align-items-center">
-            <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
-            <span class="notification-text">
-                <isprint value="${Resource.msgf('confirmation.pickup.notify.msg',
-                    'confirmation',null,
-                    URLUtils.url(
-                        'CustomerService-ShowContent',
-                        'cid', 'orderdelivery-bopis',
-                        'fid', 'customerServiceContentGap',
-                        'csid', 'contact-us-section-gap'
-                        )
-                    )}" encoding="off"/>
-            </span>
-        </div>
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <iscontentasset aid="note-section-orderhistory-gap" />
+        <iselse/>
+            <iscontentasset aid="note-section-orderhistory-br" />
+        </isif>
     </div>
     <isloop items="${pdict.order.shipping}" var="shippingModel">
         <isloop items="${shippingModel.packages}" var="package" status="loopstatus">
