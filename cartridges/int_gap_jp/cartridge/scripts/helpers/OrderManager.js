@@ -529,7 +529,7 @@ OrderManager.prototype = {
     
                 if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
                     var paymentAuthorization;
-                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.) {
+                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
