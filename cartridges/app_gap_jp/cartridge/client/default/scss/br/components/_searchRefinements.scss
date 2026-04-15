@@ -500,7 +500,6 @@
         @include media-breakpoint-down(lg) {
             padding: 0;
             order: 1;
-            margin-top: 0.4rem;
         }
     }
 
@@ -701,7 +700,7 @@
             }
 
             .search-filter-section {
-                padding-bottom: 12px;
+                padding-bottom: 16px;
             }
 
         }
