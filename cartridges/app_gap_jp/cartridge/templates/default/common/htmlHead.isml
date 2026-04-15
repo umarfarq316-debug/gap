@@ -116,4 +116,9 @@ ${HookMgr.callHook('app.template.htmlHead', 'htmlHead', pdict) || ''}
     <isif condition="${faviconContent.custom.body}">
         <isprint value="${faviconContent.custom.body}" encoding="off" />
     </isif>
+<iselse>
+    <isset name="faviconContent" value="${require('dw/content/ContentMgr').getContent('GAP_FAVICON_SEO_JSON')}" scope="page" />
+    <isif condition="${faviconContent.custom.body}">
+        <isprint value="${faviconContent.custom.body}" encoding="off" />
+    </isif>
 </isif>

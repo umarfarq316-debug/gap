@@ -1451,6 +1451,44 @@
     </folder-links>
   </content>
   
+    <content content-id="GAP_FAVICON_SEO_JSON">
+        <display-name xml:lang="x-default">GAP SEO Json for setting favicon</display-name>
+        <description xml:lang="x-default">GAP SEO Json for setting favicon</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>false</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;script type="application/ld+json"&gt;&#13;
+{&#13;
+  "@context": "https://schema.org",&#13;
+  "@type": "Organization",&#13;
+  "name": "Gap 公式オンラインストア",&#13;
+  "alternateName": "Gap Japan",&#13;
+  "url": "https://www.gap.co.jp/",&#13;
+  "logo": "https://www.gap.co.jp/on/demandware.static/Sites-ShopJP-Site/-/default/dw3e5b4f31/images/logo/gap.svg",&#13;
+  "description": "Gap 公式オンラインストアでは、ウィメンズ (レディース)、メンズ、ガールズ (女の子)、ボーイズ (男の子)、幼児ガールズ、幼児ボーイズ、ベビーガールズ、ベビーボーイズのアパレルファッションを豊富にご用意しています。サンフランシスコで1969年に創業以来、お客様の個性と多様性を大切にし、一人ひとりの生活に寄り添うシンプルでモダンなベーシックアイテムをお届けしています。",&#13;
+  "contactPoint": {&#13;
+    "@type": "ContactPoint",&#13;
+    "contactType": "customer service",&#13;
+    "url": "https://www.gap.co.jp/contactus/"&#13;
+  },&#13;
+  "parentOrganization": {&#13;
+    "@type": "Corporation",&#13;
+    "url": "https://www.gapinc.com",&#13;
+    "name": "Gap Inc."&#13;
+  },&#13;
+  "sameAs": [&#13;
+    "https://www.facebook.com/GapJapan/",&#13;
+    "https://www.instagram.com/gap_jp/",&#13;
+    "https://jp.pinterest.com/gap/",&#13;
+    "https://www.youtube.com/@gap_jp",&#13;
+    "https://x.com/Gap_JP",&#13;
+    "https://page.line.me/444dledz"&#13;
+  ]&#13;
+}&#13;
+&lt;/script&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
 
     <content content-id="22c29488ef0d0abe3e880b274b">
         <display-name xml:lang="x-default">230616_Stories</display-name>
