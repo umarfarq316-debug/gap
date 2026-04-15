@@ -87,17 +87,17 @@
     <hr class="total-divider" />
     <div class="row mt-2">
         <div class="col-8">
-            <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
+            <p class="tax-text-gift">${Resource.msg('label.giftcard.amount', 'common', null)}</p>
         </div>
         <div class="col-4">
             <p id="giftcard-amount" class="giftcard-amount text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.giftCardAmount}</p>
         </div>
     </div>
     <div class="row">
-        <div class="col-7">
-            <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
+        <div class="col-8 pe-0">
+            <p class="tax-text-gift"><isprint value="${Resource.msg('label.payment.balance.after.giftcard', 'common', null)}" encoding="off" /></p>
         </div>
-        <div class="col-5">
+        <div class="col-4 ps-0">
             <p id="difference-payment-amount" class="difference-payment-amount text-right mt-0 label-value tax-text-gift-value">${pdict.order.totals.differencePayment}</p>
         </div>
     </div>
