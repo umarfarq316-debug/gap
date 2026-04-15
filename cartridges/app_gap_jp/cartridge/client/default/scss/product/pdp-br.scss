@@ -189,13 +189,15 @@
     .size-block .attribute-selector-button {
         padding: revert;
         margin-bottom: revert;
-
         display: flex;
         padding: 12px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         gap: 8px;
+        min-width: 53px;
+        font-family: "Lynstone-regular";
+        font-size: 12px;
     }
 
     .variation-attribute-label::after {
@@ -703,7 +705,7 @@ li.swatches__color.has-selected {
         border: 0;
         border: 1px solid black !important;
         border-radius: 0;
-        height: 34px;
+        height: 38px;
         @include media-breakpoint-down(md) { 
             margin-bottom: rem-calc(0);
         }
@@ -790,7 +792,7 @@ li.swatches__color.has-selected {
     }
 
     .attribute-selector-button.not-available {
-        height: 34px;
+        height: 38px;
         border-radius: 0;
 
         &::after {
@@ -808,7 +810,7 @@ li.swatches__color.has-selected {
     }
     .attribute-selector-button.selectable {
         color: black;
-        height: 34px;
+        height: 38px;
 
         border-radius: 0;
         border: 1px solid #EBEBEB !important;
@@ -942,6 +944,9 @@ li.swatches__color.has-selected {
     .textRed .price-value {
         color: $dark-red !important;
     }
+    .price-block {
+        font-family:'Lynstone-regular';
+    }
     .pr-snippet {
         display: flex;
         flex-wrap: wrap;
@@ -1015,24 +1020,24 @@ li.swatches__color.has-selected {
                 position: fixed;
                 bottom: 0;
                 left: 0;
-                border: 12px solid;
-                border-right: 16px solid;
-                border-left: 16px solid;
+                border: 12px solid $white;
+                border-right: 16px solid $white;
+                border-left: 16px solid $white;
                 
                 .add-to-wishlist-icon {
                     display: none;
                 }
             } 
             .form-group .custom-select.svg-bg-icon-arrow-down {
-                background-image: url("../../images/icon-arrow-down-beige.svg");
+                background-image: url($icon-arrow-down-black);
             }
             #quantity-1 {
-                background-color: $black !important;
-                color: $light-gray !important;
+                background-color: $white !important;
+                color: $black !important;
             }
             .add-to-cart {
-                background-color: $light-gray !important;
-                color: $black;
+                background-color: $black !important;
+                color: $white;
                 border-left: 0;
             }
         }
@@ -1506,7 +1511,7 @@ li.swatches__color.has-selected {
 }
 
 .attributeslengthJS .attribute-selector-button:hover {
-    border: 2px solid black !important;
+    border: 1px solid black !important;
     //min-width: 72px;
     background: #F2F2F2;
 }
