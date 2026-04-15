@@ -3050,6 +3050,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="gcAuthResponse">
+                <display-name xml:lang="x-default">GC Auth  Response</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="giftcardNumber">
                 <display-name xml:lang="x-default">Gift Card Number</display-name>
                 <type>string</type>
@@ -3099,6 +3105,7 @@
                 <attribute attribute-id="giftcardNumber"/>
                 <attribute attribute-id="giftcardLastFour"/>
                 <attribute attribute-id="giftCardPin"/>
+                <attribute attribute-id="gcAuthResponse"/>
                 <attribute attribute-id="gcData"/>
             </attribute-group>
         </group-definitions>

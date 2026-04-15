@@ -192,7 +192,6 @@ module.exports = {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
-        var amounts = COHelpers.getOrderSummary(order);
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
@@ -207,22 +206,37 @@ module.exports = {
         var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
         var payment = {};
         var paymentInstruments = order.getPaymentInstruments().toArray();
+        var totalCCAmount = 0;
+        var totalAmount = 0;
+
+        for (var k = 0; k < paymentInstruments.length; k++) {
+            var tempPI = paymentInstruments[k];
+            var amt = tempPI.paymentTransaction.amount.value;
+
+            if (tempPI.getPaymentMethod() === "CREDIT_CARD") {
+                totalCCAmount = amt;
+            } else {
+                totalAmount += amt;
+            }
+        }
+
         for (var i = 0; i < paymentInstruments.length; i++) {
             var pi = paymentInstruments[i];
             if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
                 payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
             payment.type = order.paymentInstruments[0].paymentMethod;
-            payment.amount = amounts.totalGross.toFixed(2);
+            payment.amount = totalAmount.toFixed(2);
             payment.extended_elements = {};
             payment.identifier = resultRedirect;
-            payments.wallet = payment;            } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
+            payments.wallet = payment;            
+        } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
                 var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
                 var server = require("server");
                 var paymentForm = server.forms.getForm("billing");
         
                 if (ccPaymentInstrument && paymentForm) {
-                    payment.amount = amounts.totalGross.toFixed(2);
+                    payment.amount = totalCCAmount.toFixed(2);
                     payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
                     payment.expiry_month = ("0" + ccPaymentInstrument.getCreditCardExpirationMonth()).slice(-2);
                     payment.expiry_year = ccPaymentInstrument.getCreditCardExpirationYear();
@@ -230,8 +244,6 @@ module.exports = {
                     payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
                 }
                 payments.credit_cards = [payment];
-            } else if(pi.getPaymentMethod() === "GIFT_CARD") {
-                payments.gift_cards= this.getGiftCardFraudRequestBody(order);
             }
         }
 
@@ -349,16 +361,14 @@ module.exports = {
 
    getGiftCardObject: function (order) {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
-        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
-        var formatMoney = require("dw/util/StringUtils").formatMoney;
         var giftCards = [];
         var paymentInstruments = order.getPaymentInstruments('GIFT_CARD').toArray();
-        var gcAmount = COHelpers.calculateGiftCardAmount(order);
         paymentInstruments.forEach(function (pi) {
 
-            if (pi.paymentTransaction.amount.value > 0) {
+            var amount= pi.paymentTransaction.amount.value;
+            if (amount > 0) {
                 giftCards.push({
-                    amount: formatMoney(gcAmounttotal),
+                    amount: amount.toFixed(2),
                     identifier: pi.paymentTransaction.custom.giftcardNumber,
                     identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
                     pin_identifier: pi.paymentTransaction.custom.giftCardPin,

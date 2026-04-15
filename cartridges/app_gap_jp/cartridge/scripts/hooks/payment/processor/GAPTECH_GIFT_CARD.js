@@ -79,7 +79,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
         if (availableBalance > 0) {
             // Apply gift card
-            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
+            var applyAmount = availableBalance;
             Transaction.wrap(function () {
                 var paymentInstrument = basket.createPaymentInstrument(
                     "GIFT_CARD",
@@ -88,7 +88,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
                 paymentInstrument.paymentTransaction.custom.gcData =
                     JSON.stringify({
-                        remainingAmount: availableBalance - applyAmount,
+                        remainingAmount: availableBalance,
                         expiryDate: expiryDate
                     });
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
@@ -116,6 +116,78 @@ function Handle(basket, paymentInformation, paymentMethodID) {
         existingCount: existingCount + 1
     };
 } 
+
+/**
+ * Sorts gift card payment instruments by expiry date (soonest first)
+ * and distributes the order total across them accordingly.
+ * Cards with remaining balance after full coverage get their amount reset to 0.
+ *
+ * @param {dw.order.Order} order - The current order
+ * @returns {Object} result - { success: boolean, error: string }
+ */
+function applyGiftCardsByExpiry(order) {
+    try {
+        var paymentInstruments = order.getPaymentInstruments('GIFT_CARD');
+
+        if (!paymentInstruments || paymentInstruments.length === 0) {
+            return { success: true };
+        }
+
+        // Convert to plain array for sorting
+        var gcList = [];
+        var iter = paymentInstruments.iterator();
+        while (iter.hasNext()) {
+            gcList.push(iter.next());
+        }
+
+        gcList.sort(function (giftCardA, giftCardB) {
+            var gcDataA = giftCardA.paymentTransaction.custom.gcData ? JSON.parse(giftCardA.paymentTransaction.custom.gcData): null;
+            var gcDataB = giftCardB.paymentTransaction.custom.gcData ? JSON.parse(giftCardB.paymentTransaction.custom.gcData): null;
+
+            var expiryA = gcDataA && gcDataA.expiryDate ? new Date(gcDataA.expiryDate) : null;
+            var expiryB = gcDataB && gcDataB.expiryDate ? new Date(gcDataB.expiryDate) : null;
+
+            if (!expiryA && !expiryB) return 0;
+            if (!expiryA) return 1;   // no expiry goes last
+            if (!expiryB) return -1;
+
+            return expiryA.getTime() - expiryB.getTime(); // soonest first
+        });
+
+        // Total remaining to cover from gift cards
+        var remainingAmount = order.totalGrossPrice.value;
+        var currencyCode = order.currencyCode;
+        for (var i = 0; i < gcList.length; i++) {
+            var pi = gcList[i];
+           if (pi.paymentTransaction.custom.gcData) {
+                var gcData = JSON.parse(pi.paymentTransaction.custom.gcData);
+                var gcBalance = parseFloat(gcData.remainingAmount) || 0;
+            }
+
+            if (remainingAmount <= 0 || gcBalance <= 0) {
+                // Reset this card — not needed for payment
+                Transaction.wrap(function () {
+                    pi.paymentTransaction.setAmount(new Money(0, currencyCode));
+                });
+                continue;
+            }
+
+            // Deduct as much as possible from this card
+            var deductAmount = Math.min(gcBalance, remainingAmount);
+            remainingAmount -= deductAmount;
+            remainingAmount = parseFloat(remainingAmount.toFixed(2)); // avoid float drift
+
+            Transaction.wrap(function () {
+                pi.paymentTransaction.setAmount(new Money(deductAmount, currencyCode));
+            });
+        }
+
+        return { success: true };
+
+    } catch (e) {
+        return { success: false, error: e.message };
+    }
+}
 
 function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, currentBasket, browserInfoObj, isReserved) {
     var ccAuthFraudHelper = require('*/cartridge/scripts/helpers/authFraudAPIHelper');
@@ -211,7 +283,7 @@ function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, gift
         Transaction.wrap(function () {
             paymentTransactions.setTransactionID(transactionID);
             paymentTransactions.setPaymentProcessor(paymentProcessor);
-            paymentTransactions.custom.ccAuthResponse = authResponseString;
+            paymentTransactions.custom.gcAuthResponse = authResponseString;
         });
 
     } catch (error) {
@@ -239,3 +311,4 @@ function giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, orde
 
 exports.Handle = Handle;
 exports.Authorize = Authorize;
+exports.applyGiftCardsByExpiry = applyGiftCardsByExpiry;

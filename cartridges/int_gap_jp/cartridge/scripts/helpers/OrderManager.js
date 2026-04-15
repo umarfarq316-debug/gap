@@ -158,11 +158,20 @@ OrderManager.prototype = {
      */
     createOrderData: function () {
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
-        var paymentInstrument = this.dwOrder.paymentInstruments[0];
-        var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
-        var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
-        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
-
+        var paymentInstruments = this.dwOrder.getPaymentInstruments().toArray();
+        for (var pi of paymentInstruments) {
+            var paymentTransaction = pi.getPaymentTransaction();
+            var ccAuthResponse = paymentTransaction.custom && paymentTransaction.custom.ccAuthResponse ? paymentTransaction.custom.ccAuthResponse : "";
+            var gcAuthResponse = paymentTransaction.custom && paymentTransaction.custom.gcAuthResponse ? paymentTransaction.custom.gcAuthResponse : "";
+            var  authResponseStr= "" ;
+            if(pi.paymentMethod === PaymentInstrument.METHOD_CREDIT_CARD){
+                authResponseStr = ccAuthResponse;
+            } else if(pi.paymentMethod === "GIFT_CARD"){
+                authResponseStr = gcAuthResponse;
+            }
+            var  authResult = authResponseStr ? JSONHelper.parse(authResponseStr) : null;
+            authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
+        }
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -180,7 +189,7 @@ OrderManager.prototype = {
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
             payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
-            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : null,
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE" || authResult == "ERROR") ? this.getPaymentInfo() : null,
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
@@ -502,24 +511,32 @@ OrderManager.prototype = {
             if (applePayPaymentInst.length > 0) {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : (this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).length > 0 ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray(): this.dwOrder.getPaymentInstruments().toArray());
+                ccPaymentInstruments = this.dwOrder.getPaymentInstruments().toArray();
             }
     
             for (var currentPaymentInstrument of ccPaymentInstruments) {
                 var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                var ccAuthResponse = paymentTransaction.custom.ccAuthResponse;
+                var authResponseStr;
+                
+                if (currentPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                    authResponseStr = paymentTransaction.custom.gcAuthResponse;
+                } else {
+                   authResponseStr = paymentTransaction.custom.ccAuthResponse;
+                }
     
                 // Parse the custom authorization response
-                var paymentGatewayResponse = !empty(ccAuthResponse) ? JSONHelper.parse(ccAuthResponse) : null;
+                var paymentGatewayResponse = !empty(authResponseStr) ? JSONHelper.parse(authResponseStr) : null;
     
                 if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
                     var paymentAuthorization;
-                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
+                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else if (paymentGatewayResponse.auth_response.authorizations.wallet) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.wallet;
+                    } else if (paymentGatewayResponse.auth_response.authorizations.gift_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     }
 
                     paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
@@ -527,7 +544,7 @@ OrderManager.prototype = {
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
-                     
+                    
                     var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
@@ -538,7 +555,7 @@ OrderManager.prototype = {
                             address:address
                         });
                     } else {
-                        return [];
+                       continue;
                     }
                 }
             }
