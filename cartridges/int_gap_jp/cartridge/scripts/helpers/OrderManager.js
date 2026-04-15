@@ -535,8 +535,8 @@ OrderManager.prototype = {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else if (paymentGatewayResponse.auth_response.authorizations.wallet) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.wallet;
-                    } else if (paymentGatewayResponse.auth_response.authorizations.gift_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
+                    } else if (paymentGatewayResponse.auth_response.authorizations.gift_cards && paymentGatewayResponse.auth_response.authorizations.gift_cards[0]) {
+                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.gift_cards[0];
                     }
 
                     paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
