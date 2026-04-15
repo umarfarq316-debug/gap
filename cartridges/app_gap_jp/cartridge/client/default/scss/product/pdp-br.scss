@@ -1619,3 +1619,13 @@ li.swatches__color.has-selected {
 .custom-qty-dropdown.open .custom-qty-list {
     display: block;
 }
+
+.pdp-carousels {
+ 
+    .viewer-box {
+        @include media-breakpoint-up(lg) {
+            width: 820px !important;
+        }
+     }
+
+}
