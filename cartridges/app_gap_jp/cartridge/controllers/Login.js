@@ -408,7 +408,7 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
                 registrationForm.customer.lastname.value = authenticatedCustomerProfile.getLastName();
                 registrationForm.customer.address.postalCode.value = externalProfile.zipCode;
 
-                destination = URLUtils.url("Login-Show", "action", "crm_upgrade", "sign_in", "true").toString();
+                destination = session.custom.login_url;
             }
 
             req.session.privacyCache.set("isGuestCheckout", false);
