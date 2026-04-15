@@ -519,7 +519,7 @@ li.swatches__color.has-selected {
         }
 
         .slick-list.draggable {
-            padding-left: rem-calc(25);
+            padding-left: rem-calc(8);
         }
 
         .slick-arrow.slick-prev,
@@ -556,6 +556,13 @@ li.swatches__color.has-selected {
     .slick-slide.slick-current {
         img, video {
             border: 1px solid black;
+        }
+    }
+    .slick-track {
+        margin-right: 0;
+        margin-left: 0;
+        .slick-slide {
+            width: 48px !important;
         }
     }
 }
