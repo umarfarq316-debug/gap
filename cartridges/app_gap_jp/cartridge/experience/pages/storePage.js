@@ -22,6 +22,10 @@ module.exports.render = function (context, modelIn) {
     model.page = page;
     model.content = context.content;
     model.isHome = page ? page.ID.includes("homepage") : false;
+    // Set the isPageDesignerPreview flag to true if the page is being rendered in Page Designer edit mode, false otherwise
+    model.isPageDesignerPreview = PageRenderHelper.isInEditMode() ? true : false;
+    // Set the isBrBrand flag to true if the page is associated with the BR brand, false otherwise
+    model.isBrBrand = page ? page.ID.includes("br") || page.ID.includes("BR") : false;
 
     // automatically register configured regions
     model.regions = PageRenderHelper.getRegionModelRegistry(page);
