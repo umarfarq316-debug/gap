@@ -659,7 +659,6 @@
         .breadcrumbs-title {
             color: $black;
             padding: 16px 0;
-            margin-left : -6px !important;
             @include media-breakpoint-down(lg) {
                 margin: 0;
             }
