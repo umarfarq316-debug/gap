@@ -942,6 +942,11 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .clear-filters {
         margin-right: 8px;
         border-bottom: 1px solid $black;
+        @include media-breakpoint-down(md) {
+            .secondary-bar {
+                padding-right: 0;
+            }
+        }
     }
     .product-list-section .product-tile .tile-body .pdp-link {
         @include media-breakpoint-down(sm) {
