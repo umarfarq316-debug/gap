@@ -80,7 +80,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
         if (availableBalance > 0) {
             // Apply gift card
-            var applyAmount = availableBalance;
+            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;;
             Transaction.wrap(function () {
                 var paymentInstrument = basket.createPaymentInstrument(
                     "GIFT_CARD",
@@ -89,7 +89,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
                 paymentInstrument.paymentTransaction.custom.gcData =
                     JSON.stringify({
-                        remainingAmount: availableBalance,
+                        remainingAmount: availableBalance - applyAmount,
                         expiryDate: expiryDate
                     });
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
