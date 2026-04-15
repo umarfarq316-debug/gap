@@ -1099,11 +1099,6 @@ li.swatches__color.has-selected {
         pointer-events: none;
         color: #888;
     }
-    .outofstockinsidetotal {
-        a {
-            font-family: $font-primary;
-        }
-    }
 }
 
 .reviews .p-w-r {
@@ -1419,6 +1414,9 @@ li.swatches__color.has-selected {
     color: $black;
     text-decoration-line: underline;
     text-underline-offset: 10px;
+    font-family: $font-primary;
+    font-weight: 500;
+    line-height: 20px;
 }
 .brproducttiles {
     padding: 0 !important;
