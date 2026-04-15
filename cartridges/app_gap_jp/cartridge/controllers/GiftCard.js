@@ -10,6 +10,7 @@ var giftcard = require('*/cartridge/models/giftcard');
 var TotalsModel = require('*/cartridge/models/totals');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
+var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
 
 /**
  * GiftCard-BalanceCheck : Applies a gift card to the current basket using vault entries and payment processor hook
@@ -75,6 +76,10 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
         result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
     }
     var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
+    
+    if (currentBasket.getPaymentInstruments('GIFT_CARD') && currentBasket.getPaymentInstruments('GIFT_CARD').length > 1) {
+        giftCardSort.applyGiftCardsByExpiry(currentBasket);
+    }
 
     if (empty(result)) {
         res.json({
