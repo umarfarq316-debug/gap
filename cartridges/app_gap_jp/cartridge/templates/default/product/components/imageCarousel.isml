@@ -119,7 +119,6 @@
                     </div>
                 </div>
                 <div class="arrow-controls"></div>
-                <div class="zoom-viewer"></div>
             </div>
             <iscomment> overlay badge on PLP product tile </iscomment>
             <isloop items="${product.marketingFlags}" var="flag">
@@ -127,6 +126,7 @@
                         <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
                 </isif>
             </isloop>
+            <div class="zoom-viewer"></div>
         </div>
         
     </div>

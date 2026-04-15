@@ -77,44 +77,46 @@ function initPdpImageEvents() {
     $mainContainers.off("click.pdpImage");
 
     $mainContainers.on("click.pdpImage", "img, video", function (e) {
-        var $this = $(this);
+        if ($('.activeBrandID').val() === 'gap') {
+            var $this = $(this);
 
-        if ($this.closest(".br-carousel").hasClass("slick-slider-thumbnails")) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-        }
+            if ($this.closest(".br-carousel").hasClass("slick-slider-thumbnails")) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
 
-        if (isPdpModalOpen) return;
+            if (isPdpModalOpen) return;
 
-        if (touchtime === 0) {
-            touchtime = Date.now();
-            return;
-        }
+            if (touchtime === 0) {
+                touchtime = Date.now();
+                return;
+            }
 
-        if ((Date.now() - touchtime) < 800) {
-            isPdpModalOpen = true;
+            if ((Date.now() - touchtime) < 800) {
+                isPdpModalOpen = true;
 
-            $(".product-detail").trigger("slick:ClearPDPImageSlides");
+                $(".product-detail").trigger("slick:ClearPDPImageSlides");
 
-            var $clonedCarousel = $("[id^='pdpCarousel-']").clone(false);
-            $clonedCarousel.find(".slick-slider-thumbnails").remove();
+                var $clonedCarousel = $("[id^='pdpCarousel-']").clone(false);
+                $clonedCarousel.find(".slick-slider-thumbnails").remove();
 
-            modal.open({
-                id: "pdp-carousel-modal",
-                content: $clonedCarousel
-            });
+                modal.open({
+                    id: "pdp-carousel-modal",
+                    content: $clonedCarousel
+                });
 
-            $(".product-detail").trigger("slick:InitPDPImageSlides", { isModal: true });
+                $(".product-detail").trigger("slick:InitPDPImageSlides", { isModal: true });
 
-            $(document).one("shown.bs.modal", "#pdp-carousel-modal", function () {
-                $("#pdp-carousel-modal .slick-slider").slick("setPosition");
-            });
+                $(document).one("shown.bs.modal", "#pdp-carousel-modal", function () {
+                    $("#pdp-carousel-modal .slick-slider").slick("setPosition");
+                });
 
-            touchtime = 0;
-        } else {
-            touchtime = Date.now();
-        }
+                touchtime = 0;
+            } else {
+                touchtime = Date.now();
+            }
+        } 
     });
 
     $(document).off("click.pdpModalClose").on("click.pdpModalClose", "#pdp-carousel-modal button.close, #pdp-carousel-modal i.svg-bg-icon-close", function () {
