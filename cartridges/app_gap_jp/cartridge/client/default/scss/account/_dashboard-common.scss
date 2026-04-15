@@ -672,6 +672,10 @@
         .image-wrapper {
             position: relative;
             flex-shrink: 0 !important;
+
+            img.main-image {
+                width: rem-calc(250);
+            }
         }
 
         .brand-image {

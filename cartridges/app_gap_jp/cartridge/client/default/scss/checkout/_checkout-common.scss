@@ -190,10 +190,29 @@ header {
             }
 
             .rewards-section {
+                border: revert;
                 .rewards-container {
                     .alert {
                         padding: 16px;
                         margin-bottom: 0;
+                    }
+
+                    @include media-breakpoint-down(lg) {
+                        .line-header-divider {
+                            visibility: hidden;
+                        }
+                    }
+
+                    .error-block {
+                        padding-block: rem-calc(16);
+                        height: revert;
+                        .svg-icon-44-error {
+                            height: rem-calc(44);
+                            margin-right: revert;
+                        }
+                    }
+                    .error-message {
+                        display: block;
                     }
                 }
             }
@@ -544,6 +563,22 @@ header {
 
         .summary-reward-point-container-down-divider {
             display: none;
+        }
+
+        .points-error-msg-block {
+            background: $color-warning;
+
+            .svg-icon-warning-filled {
+                margin-right: revert;
+            }
+
+            .error-msg {
+                flex: 1 0 0;
+                color: $black;
+                font-family: "Roboto Mono";
+                font-size: rem-calc(12);
+                font-weight: 500;
+            }
         }
     }
 

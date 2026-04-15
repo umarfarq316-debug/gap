@@ -698,11 +698,6 @@
             }
         }
 
-        .promos-coupons {
-            @include media-breakpoint-down(lg) {
-                margin-bottom: 0;
-            }
-        }
 
         .membership-banner {
             background: $white;
@@ -727,6 +722,22 @@
 
         .order-total-summary {
             padding: rem-calc(16);
+
+            .points-error-msg-block {
+                background: $color-warning;
+
+                .svg-icon-warning-filled {
+                    height: rem-calc(16);
+                }
+
+                .error-msg {
+                    flex: 1 0 0;
+                    color: $black;
+                    font-family: "Roboto Mono";
+                    font-size: rem-calc(12);
+                    font-weight: 500;
+                }
+            }
 
             .order-discount {
                 .promo-summary {

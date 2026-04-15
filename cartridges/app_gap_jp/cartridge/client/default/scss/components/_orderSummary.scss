@@ -110,6 +110,22 @@
         }
     }
 
+    .points-error-msg-block {
+        background: $color-warning;
+
+        .svg-icon-warning-filled {
+            margin-right: revert;
+        }
+
+        .error-msg {
+            flex: 1 0 0;
+            color: $black;
+            font-family: "Roboto Mono";
+            font-size: rem-calc(12);
+            font-weight: 500;
+        }
+    }
+
     .product-carousel {
         .carousel-heading {
             .carousel-title {

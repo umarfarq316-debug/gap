@@ -242,7 +242,9 @@ var icons = {
     "icon-44-error":
         "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none'><circle cx='22' cy='22' r='16' stroke='#6B6B6B' stroke-width='2'/><path d='M23 15H21V24H23V15Z' fill='#6B6B6B'/><path d='M23 25.9727H21V27.9727H23V25.9727Z' fill='#6B6B6B'/></svg>",
     "icon-info":
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path fill-rule='evenodd' clip-rule='evenodd' d='M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z' stroke='#6B6B6B' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 10.6667V8' stroke='#6B6B6B' stroke-linecap='square' stroke-linejoin='round'/><path d='M8 4.66663V5.99996' stroke='#6B6B6B'/></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path fill-rule='evenodd' clip-rule='evenodd' d='M7.99992 14.6667C11.6818 14.6667 14.6666 11.6819 14.6666 8.00004C14.6666 4.31814 11.6818 1.33337 7.99992 1.33337C4.31802 1.33337 1.33325 4.31814 1.33325 8.00004C1.33325 11.6819 4.31802 14.6667 7.99992 14.6667Z' stroke='#6B6B6B' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 10.6667V8' stroke='#6B6B6B' stroke-linecap='square' stroke-linejoin='round'/><path d='M8 4.66663V5.99996' stroke='#6B6B6B'/></svg>",
+    "icon-warning-filled":
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'><path d='M16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8Z' fill='#E7A32E'/><path d='M7 11.1C7 10.6029 7.40294 10.2 7.9 10.2C8.39706 10.2 8.8 10.6029 8.8 11.1C8.8 11.5971 8.39706 12 7.9 12C7.40294 12 7 11.5971 7 11.1Z' fill='white'/><path d='M8.6501 8.25C8.6501 8.66421 8.31431 9 7.9001 9C7.48588 9 7.1501 8.66421 7.1501 8.25L7.1501 5.25C7.1501 4.83579 7.48588 4.5 7.9001 4.5C8.31431 4.5 8.6501 4.83579 8.6501 5.25V8.25Z' fill='white'/></svg>"
 };
 
 module.exports.getIcon = function getIcon(src) {
