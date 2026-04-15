@@ -10478,6 +10478,27 @@ The possibilities are endless, not to mention the extensive benefits package, tr
         </folder-links>
     </content>
 
+    <content content-id="paypay-error-message">
+        <display-name xml:lang="x-default">PayPay Error Message</display-name>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p&gt;XXXのため購入が完了ができませんでした。&lt;/p&gt;&#13;
+&lt;p&gt;PayPayで支払い後、購入が完了ができませんでした。&lt;/p&gt;&#13;
+&lt;p&gt;以下に該当する場合、購入は成立しておりません。&lt;/p&gt;&#13;
+&lt;ul&gt;&#13;
+	&lt;li&gt;購入履歴に表示されていない&lt;/li&gt;&#13;
+	&lt;li&gt;購入完了メールが届いていない&lt;/li&gt;&#13;
+&lt;/ul&gt;&#13;
+&lt;p&gt;PayPayでの購入手続きは、端末で標準設定されているブラウザの通常のウィンドウから行っていただく必要があります。 他のブラウザアプリや、プライベートモードでPayPayによる購入手続きを行った場合、購入処理を正常に完了することができません。&lt;/p&gt;&#13;
+&lt;p&gt;お手数ですが、再度購入を行う場合は、端末で設定されているデフォルトブラウザの通常のウィンドウをご利用ください。&lt;/p&gt;&#13;
+&lt;img src="/images/paypayErrorImg/PayPay%5FError%5FImg.svg?$staticlink$"&gt;&#13;
+&lt;p&gt;PayPayアプリ上で一時的に金額が引かれているように見える場合がありますが、一定期間後に自動的に取り消されます。 お客様による返金手続きは不要です。&lt;/p&gt;&#13;
+&lt;p&gt;そのほか、PayPay支払いに関する詳細は、こちらからご確認ください。&lt;/p&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
     <content content-id="privacy-policy">
         <display-name xml:lang="x-default">Privacy Policy</display-name>
         <description xml:lang="x-default">At Salesforce, we respect the privacy of our customers and the visitors to our website. This statement describes the current information gathering, sharing and privacy practices for our website, wwwwww.salesforce.com/products/commerce-cloud.com</description>
