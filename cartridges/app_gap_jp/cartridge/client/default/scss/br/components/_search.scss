@@ -141,7 +141,7 @@
             padding-inline: rem-calc(6);
 
             @include media-breakpoint-down(md) {
-                padding: rem-calc(16) 0;
+                padding: rem-calc(8) 0 rem-calc(8) 0 !important;
                 font-size: 16px;
                 line-height: 2.8rem;
                 font-size: rem-calc(16);
@@ -319,12 +319,44 @@
                     min-width: rem-calc(53);
                     padding: rem-calc(12);
                     border-radius: revert;
+                    font-family: "Lynstone-book";
+                    font-weight: 400;
+                    font-size: rem-calc(12);
+                    height: rem-calc(38);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
 
-                    font-family: $font-lynstone;
-                    font-weight: 350;
+                    &.selectable {
+                        border: 1px solid #ebebeb !important;
+                    }
+
+                    &.unselectable {
+                        svg.oos-slash {
+                            display: block !important;
+                            position: absolute;
+                            inset: 0;
+                            width: 100%;
+                            height: 100%;
+                            pointer-events: none;
+                            color: #888;
+                        }
+
+                        background-color: transparent !important;
+                    }
+
+                    &:hover{
+                        background: #f2f2f2;
+                        border: 1px solid #000 !important;
+                    }
                 }
             }
         }
+    }
+
+    .js-attribute-selector.unselectable:disabled::after ,
+    .js-attribute-selector.not-available:disabled::after {
+        content: none;
     }
 
     .modal-body {
@@ -591,7 +623,7 @@
             padding: rem-calc(8) !important;
 
             .marketing-banner {
-                padding: rem-calc(8) !important;
+                padding-left: rem-calc(8) !important;
             }
 
             .plp-category {
@@ -1019,7 +1051,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .search-result-section .br-section .site-search form.search-box input.inline-search-field {
     @include media-breakpoint-up(lg) {
-        padding: 8px 1.2rem 8px 4rem !important;
+        padding: 8px 1.2rem 8px 1.2rem !important;
     }
 }
 .search-matching-results {
