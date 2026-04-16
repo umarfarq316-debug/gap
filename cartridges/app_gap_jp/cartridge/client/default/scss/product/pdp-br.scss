@@ -1344,7 +1344,7 @@ li.swatches__color.has-selected {
         text-align: left !important;
     }
 
-    #pane-materialone {
+    #pane-materialone ,  #pane-materialtwo ,  #pane-materialthree {
         a {
             padding-top: 8px;
             padding-bottom: 8px;
@@ -1366,52 +1366,6 @@ li.swatches__color.has-selected {
             text-align: left;
             font-weight: 400 !important;
             padding-bottom: 8px !important;
-            margin: 0 !important;
-        }
-    }
-
-    #pane-materialtwo {
-        a {
-            padding-top: 8px;
-            padding-bottom: 8px;
-            background-position-x: 100%;
-            padding-right: 20px;
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 700 !important;
-
-            @include media-breakpoint-down(md) {
-                font-size: 14px;
-            }
-        }
-
-        .collapse-content {
-            text-align: left;
-            font-weight: 400 !important;
-            padding-bottom: 8px !important;
-            margin: 0 !important;
-        }
-    }
-
-    #pane-materialthree {
-        a {
-            padding-top: 8px;
-            padding-bottom: 8px;
-            background-position-x: 100%;
-            padding-right: 20px;
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 700 !important;
-
-            @include media-breakpoint-down(md) {
-                font-size: 14px;
-            }
-        }
-
-        .collapse-content {
-            text-align: left;
-            font-weight: 400 !important;
-            padding-bottom: 16px !important;
             margin: 0 !important;
         }
     }
