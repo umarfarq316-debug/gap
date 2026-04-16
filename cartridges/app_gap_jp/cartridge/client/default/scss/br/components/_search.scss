@@ -141,7 +141,7 @@
             padding-inline: rem-calc(6);
 
             @include media-breakpoint-down(md) {
-                padding: rem-calc(16) 0;
+                padding: rem-calc(8) 0 rem-calc(8) 0 !important;
                 font-size: 16px;
                 line-height: 2.8rem;
                 font-size: rem-calc(16);
@@ -623,7 +623,7 @@
             padding: rem-calc(8) !important;
 
             .marketing-banner {
-                padding: rem-calc(8) !important;
+                padding-left: rem-calc(8) !important;
             }
 
             .plp-category {
