@@ -1459,11 +1459,6 @@ li.swatches__color.has-selected {
 .inventorybreadcrumbs a {
     color: black !important;
 }
-.storeinventorymain {
-    .attribute .selected-color-name {
-        margin: 16px 0 !important;
-    }
-}
 .brproducttiles.brPDP .variation-attribute-label.size {
     margin-top: 33px !important;
     margin-bottom: 16px !important;
@@ -1471,9 +1466,6 @@ li.swatches__color.has-selected {
 .brproducttiles.brPDP .size-block .attribute {
     margin-bottom: 16px !important;
     text-align: center;
-}
-.stote-inventory-msg {
-    padding-bottom: 16px !important;
 }
 .brproducttiles.brPDP .js-attribute-selector.attribute-selector-button.unselectable.not-available {
     border: none;
@@ -1574,6 +1566,79 @@ li.swatches__color.has-selected {
         }
         .result-sec .custom-select.svg-bg-icon-arrow-down:focus {
             height: 48px;
+        }
+    }
+
+    &.product-details-block {
+        .swatches-group {
+            padding-bottom: revert;
+        }
+
+        .attribute {
+            padding-top: rem-calc(24);
+
+            .attribute-selector-button {
+                &:hover {
+                    background: $smoke-white;
+                    border: 1px solid #000 !important;
+                }
+            }
+        }
+
+        .color-block {
+            max-width: revert;
+            .attribute{
+                .selected-color-name {
+                    margin-bottom: 8px !important;
+                }
+                .swatches-group {
+                    margin-bottom: revert;
+                    .pdp-color-swatches {
+                        padding-bottom: revert;
+                    }
+                }
+            }
+        }
+
+        .size-block {
+            .attribute {
+                margin-bottom: revert !important;
+                display: inline-flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                .variation-attribute-label {
+                    text-align: left;
+                    margin-block: revert !important;
+                    width: 100%;
+                }
+            }
+            .attribute-selector-button {
+                display: inline-flex;
+            }
+        }
+
+        .size2-block {
+            .attribute {
+                margin-top: revert;
+                display: inline-flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                .variation-attribute-label {
+                    width: 100%;
+                }
+            }
+        }
+
+        .fit-block {
+            .attribute {
+                margin-top: revert;
+                display: inline-flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                .variation-attribute-label {
+                    width: 100%;
+                }
+            }
         }
     }
 }
