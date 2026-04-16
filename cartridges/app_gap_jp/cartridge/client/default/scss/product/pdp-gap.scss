@@ -830,7 +830,8 @@
     }
 
     .longTextJS {
-        width: 90px !important;
+        min-width: 53px;
+        width: auto;
         padding: 0 !important;
     }
 
