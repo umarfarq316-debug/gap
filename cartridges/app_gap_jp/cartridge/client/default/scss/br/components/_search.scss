@@ -1019,7 +1019,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .search-result-section .br-section .site-search form.search-box input.inline-search-field {
     @include media-breakpoint-up(lg) {
-        padding: 8px 1.2rem 8px 4rem !important;
+        padding: 8px 1.2rem 8px 1.2rem !important;
     }
 }
 .search-matching-results {
