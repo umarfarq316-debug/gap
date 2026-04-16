@@ -426,9 +426,6 @@ $(window).on("load", function () {
         }
     });
 
-    if ($('.activeBrandID').val() === 'br' && base && typeof base.normalizeAttributeWidths === 'function') {
-        base.normalizeAttributeWidths();
-    }
 });
 var $slider = $(".add-to-cart-modal-carousel .glide-slides");
 $("#addToCartSuccess").on("shown.bs.modal", function () {
