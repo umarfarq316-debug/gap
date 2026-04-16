@@ -1247,9 +1247,6 @@ li.swatches__color.has-selected {
     border-radius: 0 !important;
 }
 
-.brPDP .attribute-selector-button.selectable.selected {
-    font-weight: bold !important;
-}
 .brPDP .ratings.pull-right span.sr-only {
     display: none;
 }
@@ -1353,9 +1350,12 @@ li.swatches__color.has-selected {
             padding-bottom: 8px;
             background-position-x: 100%;
             padding-right: 20px;
-            font-size: 16px;
+            font-size: 14px;
             font-style: normal;
-            font-weight: 700 !important;
+            font-weight: 500 !important;
+            img {
+                margin-right: 8px;
+            }
 
             @include media-breakpoint-down(md) {
                 font-size: 14px;
