@@ -236,6 +236,9 @@
         }
     }
 }
+.static-links {
+    .nav-item { border-bottom: 0; }
+}
 
 .scrollable-menu {
     display: none;
@@ -244,7 +247,7 @@
 .menu-toggleable-left {
     @include media-breakpoint-down($breakpoint-name) {
         .bg-inverse {
-            background-color: $smoke-white !important;
+            background-color: $white !important;
             color: $black;
         }
         .menu-group {
@@ -281,8 +284,22 @@
     .static-links .dropdown-item .dropdown-link, .static-links .dropdown-item .nav-link, .static-links .nav-item .dropdown-link, .static-links .nav-item .nav-link {
         color: #666;
     }
-    .menu-toggleable-left .bg-inverse , .bg-color-smoke-white {
+    .bg-color-smoke-white {
         background: #F2F1EF !important;
+    }
+    .menu-toggleable-left .bg-inverse {
+        background: $white !important;
+    }
+    .menu-group {
+        .navbar-nav {
+            .static-links {
+                .nav-item {
+                    .fa.fa-sign-in {
+                        display: none;
+                    }
+                }
+            }
+        }
     }
 }
 
