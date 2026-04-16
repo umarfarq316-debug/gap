@@ -53,6 +53,9 @@
                             <div class="giftcard-details-label col-5">${Resource.msg('giftcard.expiry.date.label', 'checkout', null)}</div>
                             <div id="applied-giftcard-expiry" class="giftcard-details-value col-7"></div>
                         </div>
+                        <iscomment> <a href="#" id="add-to-apple-pay-wallet" class="add-to-apple-pay-wallet d-flex justify-content-center text-decoration-none mt-4">
+                            <img src="${URLUtils.staticURL('/images/add-to-apple-wallet-logo.png')}" alt="applePay" onclick="return false;" />
+                        </a> </iscomment>
                     </div>
                 </div>
                 <div class="return-to-balance__lookup__form mt-3 text-center d-none">

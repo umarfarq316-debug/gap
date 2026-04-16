@@ -1,27 +1,14 @@
-<isif condition="${pdict.giftDetails && pdict.giftDetails.length > 0}">
-    <div class="card-section gift-items-shipping">
-        <div class="">
-            <!-- Gift Card Section -->
-            <div class="border-0">
-                <!-- Section Title -->
-                <p class="mb-1 card-text-summary">
-                    <isprint value="${Resource.msg('gift.card.text', 'confirmation', null)}" encoding="on" />
-                </p>
-                <!-- Gift Card Row -->
-                <div class="d-flex align-items-center">
-                    <!-- Gift Icon -->
-                    <div class="me-1 gift-icon">
-                        <img src="${URLUtils.staticURL('/images/gift-card-new.svg')}" alt="giftcard" class="gift-cart-img"/>
-                    </div>
-                    <!-- Gift Card Number -->
-                    <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
-                        <div class="card-coupon-text">
-                            <span class="text-muted me-1"><isprint value="${Resource.msg('gift.card.price', 'confirmation', null)}" encoding="on" /></span>
-                            <isprint value="${giftCard.lastFour}" encoding="on" />
-                        </div>
-                    </isloop>
-                </div>
-            </div>
+<isif condition="${!empty(pdict.giftDetails)}">
+    <div class="gift-card-billing-details py-2">
+        <div class="gift-card-billing-details-title mb-1">
+            ${Resource.msg('giftcard.information.title', 'checkout', null)}
         </div>
+        <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
+            <div class="gift-card-number-billing-details d-flex">
+                <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
+                ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
+                <span>${giftCard.lastFour}</span>
+            </div>
+        </isloop>
     </div>
 </isif>
