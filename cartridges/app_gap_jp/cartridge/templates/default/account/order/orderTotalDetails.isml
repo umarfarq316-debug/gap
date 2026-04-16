@@ -61,7 +61,7 @@
             <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
         </div>
         <div class="col-6">
-            <p class="text-right mt-0 label-value grand-total">${pdict.order.totals.grandTotal}</p>
+            <p class="text-right mt-0 label-value grand-total">${pdict.order.giftCardAmount}</p>
         </div>
     </div>
     <div class="row mt-1">
@@ -69,7 +69,7 @@
             <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
         </div>
         <div class="col-6">
-            <p class="text-right mt-0 label-value grand-total">${pdict.order.totals.grandTotal}</p>
+            <p class="text-right mt-0 label-value grand-total">${pdict.order.differencePayment}</p>
         </div>
     </div>
 </div>
