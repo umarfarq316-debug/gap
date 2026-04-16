@@ -486,6 +486,7 @@ function getOrderDetails(req) {
     //API includes
     var Calendar = require("dw/util/Calendar");
     var StringUtils = require("dw/util/StringUtils");
+    var Money = require("dw/value/Money");
     var linkedOrderID = [];
 
     var orderModel = {
@@ -566,6 +567,17 @@ function getOrderDetails(req) {
         orderModel.linkedOrders = orderDetails.associatedOrders ? orderDetails.associatedOrders : "";
         orderModel.isPureBopis = lineItems.pickupItems.length > 0 && lineItems.shipItems.length === 0;
 
+        var giftCardAmount = 0;
+        orderDetails.paymentTransactions.forEach(function(transaction) {
+            if (transaction.modeType === "REGULAR") {
+                 giftCardAmount += transaction.amount || 0;
+            }
+        });
+        orderModel.giftCardAmount = getFormattedPrice(giftCardAmount);
+        var differencePayment = subTotal - giftCardAmount;
+        differencePayment = new Money(differencePayment, session.currency.currencyCode);
+        differencePayment = StringUtils.formatMoney(differencePayment).replace(" ", "");
+        orderModel.differencePayment = differencePayment;
         var returnDate = [];
         var timeStamp;
         orderDetails.lineItems.forEach(function(lineItem) {
