@@ -18,15 +18,13 @@
         <isif condition="${Site.getCurrent().getCustomPreferenceValue("enablePLPCategoryMarketingBanner")}">
             <div class="marketing-banner">
                 <isif condition="${!subCategoryCustom.hideSubCategoryLabel}">
-                    <h4 class="marketing-heading">
-                        <isif condition="${subCategoryCustom.marketingBannerHeading}">
-                            <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" />
-                        <iselse>
-                            <isif condition="${empty(productSearchCategory.isNotSubCategory) || !empty(subCategory.subCategories)}">
-                                <isprint value="${subCategory.displayName}" encoding="on" />
-                            </isif>
+                    <isif condition="${subCategoryCustom.marketingBannerHeading}">
+                        <h4 class="marketing-heading"> <isprint value="${subCategoryCustom.marketingBannerHeading}" encoding="on" /> </h4>
+                    <iselse>
+                        <isif condition="${empty(productSearchCategory.isNotSubCategory) || !empty(subCategory.subCategories)}">
+                            <h4 class="marketing-heading"> <isprint value="${subCategory.displayName}" encoding="on" /> </h4>
                         </isif>
-                    </h4>
+                    </isif>
                 </isif>
                 <isif condition="${empty(productSearchCategory.isNotSubCategory)}">
                     <isslot id="sub-category-banner" context="category" description="Sub Category Banner" context-object="${subCategory}"/>
