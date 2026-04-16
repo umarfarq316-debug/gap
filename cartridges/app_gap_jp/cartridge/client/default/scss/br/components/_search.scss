@@ -319,12 +319,44 @@
                     min-width: rem-calc(53);
                     padding: rem-calc(12);
                     border-radius: revert;
+                    font-family: "Lynstone-book";
+                    font-weight: 400;
+                    font-size: rem-calc(12);
+                    height: rem-calc(38);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
 
-                    font-family: $font-lynstone;
-                    font-weight: 350;
+                    &.selectable {
+                        border: 1px solid #ebebeb !important;
+                    }
+
+                    &.unselectable {
+                        svg.oos-slash {
+                            display: block !important;
+                            position: absolute;
+                            inset: 0;
+                            width: 100%;
+                            height: 100%;
+                            pointer-events: none;
+                            color: #888;
+                        }
+
+                        background-color: transparent !important;
+                    }
+
+                    &:hover{
+                        background: #f2f2f2;
+                        border: 1px solid #000 !important;
+                    }
                 }
             }
         }
+    }
+
+    .js-attribute-selector.unselectable:disabled::after ,
+    .js-attribute-selector.not-available:disabled::after {
+        content: none;
     }
 
     .modal-body {
