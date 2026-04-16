@@ -1001,9 +1001,16 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .navbar-header .search .suggestions-wrapper {
     @include media-breakpoint-up(md) {
-        border-top: 0.1rem solid #ccc;
+        border-top: 0.1rem solid #000;
         min-width: 19.5rem !important;
         margin-right: 0 !important;
+        box-shadow: 0rem 0.4rem 0.8rem 0rem rgba(0, 0, 0, 0.1);
+        .suggestions .suggest-product-grid .header {
+            padding-left: 0;
+        }
+        .swatches-slider .swatch-item {
+            width: 24px;
+        }
     }
 }
 .search-result-section .result-heading {
@@ -1808,5 +1815,12 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .suggestions-wrapper .slick-slider.arrows-visible .slick-arrow {
         top: 1px;
+    }
+}
+
+.header-desktop-search {
+    .product-tile .tile-body .color-swatches {
+        padding-left: 0;
+        margin-left: 0;
     }
 }
