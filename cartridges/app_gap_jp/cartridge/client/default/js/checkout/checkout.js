@@ -652,7 +652,7 @@ var address = require("../components/address");
 
                     $("body").trigger("checkout:disableButton", ".next-step-button button");
 
-                    if (selectedPI !== "CREDIT_CARD") {
+                    if (selectedPI === "PAYPAY") {
                         defer.resolve();
                         // Background call to SubmitPayment to update basket
                         var csrfToken = $("input[name=csrf_token]").val();
