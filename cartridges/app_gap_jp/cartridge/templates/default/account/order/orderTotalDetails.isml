@@ -53,23 +53,22 @@
         </span>
     </div>
 </div>
-<div class="gift-card-section">
-    <hr class="total-divider">
-
-    <div class="row mt-2">
-        <div class="col-6">
-            <p class="tax-text-gift">${Resource.msg('label.gift.included', 'cart', null)}</p>
+<div class="gift-card-section text-subtitle-16">
+    <hr class="total-divider my-2">
+    <div class="row">
+        <div class="col-9">
+            <div class="tax-text-gift">${Resource.msg('label.giftcard.amount', 'common', null)}</div>
         </div>
-        <div class="col-6">
-            <p class="text-right mt-0 label-value grand-total">${pdict.order.giftCardAmount}</p>
+        <div class="col-3">
+            <div class="text-right mt-0 label-value grand-total">${pdict.order.giftCardAmount}</div>
         </div>
     </div>
     <div class="row mt-1">
-        <div class="col-6">
-            <p class="tax-text-gift">${Resource.msg('label.gift.price', 'cart', null)}</p>
+        <div class="col-9">
+            <div class="tax-text-gift"><isprint value="${Resource.msg('label.payment.balance.after.giftcard', 'common', null)}" encoding="off" /></div>
         </div>
-        <div class="col-6">
-            <p class="text-right mt-0 label-value grand-total">${pdict.order.differencePayment}</p>
+        <div class="col-3 ps-0">
+            <div class="text-right mt-0 label-value grand-total">${pdict.order.differencePayment}</div>
         </div>
     </div>
 </div>
