@@ -573,9 +573,8 @@
             z-index: 3;
             
             @include media-breakpoint-up(lg) {
-                background: white;
+                background: rgba(255, 255, 255, 0.4);
                 border-radius: 50%;
-                opacity: 40%;
             }
         }
 
@@ -1268,16 +1267,16 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .product-quickview.js-quickview-popup {
     .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
         position: absolute;
-        left: -9px;
+        left: -12px;
         top: 14px;
-        background: #BCBCBC;
+        background: $black;
         border: 0.889px solid white;
         border-radius: 0.2rem;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
         z-index: 1;
-        width: 6rem;
-        height: 0.271rem;
+        width: 5.4rem;
+        height: 0.3rem;
     }
 }
 
@@ -1285,11 +1284,11 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
         position: absolute;
         width: 5.4rem;
-        height: 0.271rem;
+        height: 0.3rem;
         left: -12px !important;
         top: 14px;
         border-radius: 0.2rem;
-        background: #BCBCBC;
+        background: $black;
         border: 0.889px solid white;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
@@ -1737,10 +1736,10 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 
 #shopLookModal .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
-    background: #fff;
-    border: .1rem solid #404040;
+    background: $black;
+    border: .1rem solid $white;
     border-radius: .2rem;
-    height: .271rem;
+    height: .3rem;
     left: -12px;
     position: absolute;
     top: 15px;

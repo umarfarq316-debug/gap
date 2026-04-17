@@ -1207,10 +1207,11 @@ li.swatches__color.has-selected {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     &:first-child {
-        margin-top: 8px !important;
+        margin-top: 0 !important;
+        padding-bottom: 0 !important;
     }
     &:last-child {
-        margin-bottom: 8px !important;
+        margin-bottom: 16px !important;
     }
 }
 .pdp-attributes-section li {

@@ -243,10 +243,7 @@
                             <iselse>
                                 <isprint value="${product.productName}"/>
                             </isif>
-                        </h2>
-                        <div class="flex-wrap marketing-flag-mobile pdp-flag d-md-none">
-                            <isinclude template="product/components/marketingFlags" />
-                        </div>
+                        </h2> 
                     </div>
                 </div>
                 <div class="row product-details-section">
@@ -275,11 +272,9 @@
                                     </isif>
                                 </h1>
                             </div>
-                            <div class="d-flex flex-wrap marketing-flags pdp-flag d-none d-md-flex">
-                                <isinclude template="product/components/marketingFlags" />
-                            </div>
+                            
                             <div class="attributes px-0 pt-lg-1">
-                                <div class="pricing-rating-container align-items-start mb-lg-0 mb-2">
+                                <div class="pricing-rating-container align-items-start">
                                     <div class="price-promo-callout-msg col-lg-7 col-6 d-flex flex-column gap-1">
                                         <!-- Prices -->
                                         <div class="prices py-0">
@@ -287,15 +282,15 @@
                                             <isset name="brand" value="${product.brand}" scope="page" />
                                             <isinclude template="product/components/pricing/main" />
                                         </div>
-                                        <iscomment> promo msg </iscomment>
-                                        <div class="promo-msg">
-                                            <isinclude template="product/components/promotions" />
-                                        </div>
                                     </div>
 
                                     <div class="review-section">
                                         <isinclude template="product/components/pidRating" />
                                     </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap marketing-flags pdp-flag">
+                                    <isinclude template="product/components/marketingFlags" />
                                 </div>
 
                                 <!-- Attributes and Quantity -->
