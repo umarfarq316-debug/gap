@@ -736,16 +736,12 @@ li.swatches__color.has-selected {
         overflow: visible;
     }
     .selected-color-name {
-        margin-bottom: 7px !important;
+        margin-bottom: 12px !important;
         color: #000;
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
-
-        @include media-breakpoint-down(sm) {
-            margin-bottom: 7px !important;
-        }
     }
     .size-block .attribute {
         margin-top: 0;
@@ -1207,10 +1203,11 @@ li.swatches__color.has-selected {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     &:first-child {
-        margin-top: 8px !important;
+        margin-top: 0 !important;
+        padding-bottom: 0 !important;
     }
     &:last-child {
-        margin-bottom: 8px !important;
+        margin-bottom: 16px !important;
     }
 }
 .pdp-attributes-section li {
@@ -1263,7 +1260,7 @@ li.swatches__color.has-selected {
     }
     .non-input-label{
         @include media-breakpoint-up(md) {
-            padding-top: 12px;
+            padding-top: 8px;
         }
     }
 }
@@ -1666,4 +1663,8 @@ li.swatches__color.has-selected {
         }
      }
 
+}
+
+.attribute .swatches-group .swatches-pricing {
+    margin-bottom: 12px;
 }

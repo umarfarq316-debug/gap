@@ -102,15 +102,6 @@
                                 </isif>
                             </div>
                         </isif>
-                    <iselseif condition="${!isGapBrand}">
-                        <div class="pricing-rating-container">
-                            <!-- Prices -->
-                            <div class="prices">
-                                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
-                                <isset name="brand" value="${product.brand}" scope="page" />
-                                <isinclude template="product/components/pricing/main" />
-                            </div>
-                        </div>
                     </isif>
                     <div class="swatches__scroll pdp-color-swatches">
                         <ul class="swatches-group-items">
