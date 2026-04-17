@@ -1,5 +1,6 @@
 "use strict";
 var focusHelper = require("base/components/focus");
+var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
 require("slick-carousel/slick/slick");
 var Promise = require("promise");
@@ -479,7 +480,14 @@ function createCarousel(imgs, $productContainer) {
 
     var findMinecontent = $("#findmine-app-container section div");
     if ($("#findmine-app-container").length && findMinecontent.length > 0 && findMinecontent.text().trim()) {
-        $(".fm-container").removeClass("d-none");
+        var isLargeDevice = $(window).width() > breakpointUtil.breakpoints.lg;
+        var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
+        if (isLargeDevice) {
+            $(".fm-container.fm-container-desktop").removeClass("d-none");
+        }
+        if (isMobileDevice) {
+            $(".fm-container.fm-container-mobile").removeClass("d-none");
+        }
     }
 
     if (imgs.length > 1) {
