@@ -24,9 +24,11 @@
         <isif condition="${!pdict.bopisFlag.purePickup}">
             <div class="shipping-address">
                 <isif condition="${pdict.customer.registeredUser}">
-                    <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
-                        <isinclude template="checkout/shipping/shipmentSelector" />
-                    </fieldset>
+                    <isif condition="${!pdict.hideAddress}">
+                        <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
+                            <isinclude template="checkout/shipping/shipmentSelector" />
+                        </fieldset>
+                    </isif>
                 </isif>
 
                 <fieldset class="shipping-address-block bopis-shipping-address-block">
