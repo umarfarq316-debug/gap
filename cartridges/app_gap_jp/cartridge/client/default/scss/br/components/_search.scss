@@ -1285,9 +1285,9 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .product-detail .brPDP {
     .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
         position: absolute;
-        width: 6.365rem;
+        width: 5.4rem;
         height: 0.271rem;
-        left: -9px;
+        left: -12px !important;
         top: 14px;
         border-radius: 0.2rem;
         background: #BCBCBC;
