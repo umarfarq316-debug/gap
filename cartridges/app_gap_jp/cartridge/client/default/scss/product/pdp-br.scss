@@ -1488,9 +1488,6 @@ li.swatches__color.has-selected {
         .product-detail .attributes {
             margin-top: 0;
         }
-        .attribute {
-            margin-top: 8px;
-        }
     }
     @include media-breakpoint-up(md) {
         .container.product-detail {
@@ -1521,6 +1518,11 @@ li.swatches__color.has-selected {
         .result-sec .custom-select.svg-bg-icon-arrow-down:focus {
             height: 48px;
         }
+    }
+
+    .main-images img {
+        width: 100vm;
+        height: revert;
     }
 
     &.product-details-block {
