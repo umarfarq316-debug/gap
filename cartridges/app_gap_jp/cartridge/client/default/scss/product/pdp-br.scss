@@ -1186,7 +1186,7 @@ li.swatches__color.has-selected {
 }
 .pdp-attributes-section .tabs-br .tablinks {
     @include media-breakpoint-down(sm) {
-        box-shadow: inset 0 -0.1rem 0 #ccc;
+        box-shadow: none;
     }
 }
 
@@ -1488,9 +1488,6 @@ li.swatches__color.has-selected {
         .product-detail .attributes {
             margin-top: 0;
         }
-        .attribute {
-            margin-top: 8px;
-        }
     }
     @include media-breakpoint-up(md) {
         .container.product-detail {
@@ -1521,6 +1518,11 @@ li.swatches__color.has-selected {
         .result-sec .custom-select.svg-bg-icon-arrow-down:focus {
             height: 48px;
         }
+    }
+
+    .main-images img {
+        width: 100vw;
+        height: revert;
     }
 
     &.product-details-block {
