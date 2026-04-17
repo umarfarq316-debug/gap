@@ -120,6 +120,10 @@
         {
             "name":"dw.ocapi.shop.product.modifyGETResponse",
             "script": "./cartridge/scripts/hooks/scapi/product/productResponseHook.js"
+        },
+        {
+            "name": "dw.ocapi.shop.basket.payment_instrument.beforePOST",
+            "script": "./cartridge/scripts/hooks/scapi/basket/basketPaymentsHook.js"
         }
     ]
 }
