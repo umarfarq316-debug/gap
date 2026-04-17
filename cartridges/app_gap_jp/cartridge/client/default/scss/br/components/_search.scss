@@ -344,10 +344,11 @@
 
                         background-color: transparent !important;
                     }
-
-                    &:hover{
-                        background: #f2f2f2;
-                        border: 1px solid #000 !important;
+                    @include media-breakpoint-up (lg) {
+                        &:hover{
+                            background: #f2f2f2;
+                            border: 1px solid #000 !important;
+                        }
                     }
                 }
             }
