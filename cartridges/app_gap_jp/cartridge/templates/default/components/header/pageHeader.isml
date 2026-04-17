@@ -2,7 +2,7 @@
 <isset name="isGAPBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isset name="IsWishlistEnabled" value="${require('*/cartridge/scripts/helpers/preference').isWishlistEnabled()}" scope="page" />
 <isset name="isHome" value="${(!empty(pdict.isHome) && pdict.isHome) || (pdict.page && pdict.page.ID.includes("homepage"))}" scope="page" />
-<isset name="isBrBrand" value="${(!empty(pdict.isBrBrand) && pdict.isBrBrand) || (pdict.page && (pdict.page.ID.includes("br")) || pdict.page.ID.includes("BR"))}" scope="page" />
+<isset name="isBrBrand" value="${(!empty(pdict.isBrBrand) && pdict.isBrBrand) || (pdict.page && (pdict.page.ID.includes("br") || pdict.page.ID.includes("BR")))}" scope="page" />
 <isset name="isPageDesignerPreview" value="${!empty(pdict.isPageDesignerPreview) && pdict.isPageDesignerPreview}" scope="page" />
 <isset name="newsLink" value="${require('*/cartridge/scripts/helpers/preference').getValueFromBrandSpecificJson("newsLink")}" scope="page" />
 <isset name="appDownloadDetails" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("appDownloadDetails")}" scope="page"/>
