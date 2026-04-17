@@ -110,15 +110,19 @@
                                 />
                             </isif>
                         </div>
-                        
                     </isloop>
-                    <div class="fm-container d-none">
+                    <div class="fm-container fm-container-desktop d-none">
                         <button type="button" class="fm-button">
                             <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
                         </button>
                     </div>
                 </div>
                 <div class="arrow-controls"></div>
+                <div class="fm-container fm-container-mobile d-none">
+                    <button type="button" class="fm-button">
+                        <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
+                    </button>
+                </div>
             </div>
             <iscomment> overlay badge on PLP product tile </iscomment>
             <isloop items="${product.marketingFlags}" var="flag">
