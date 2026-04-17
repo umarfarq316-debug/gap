@@ -250,7 +250,7 @@ server.replace(
         }
 
         var hideAddress = false;
-        if(currentBasket.defaultShipment && currentBasket.defaultShipment.shippingMethodID == 'standardShipping' && customer && customer.profile && customer.profile.addressBook && customer.profile.addressBook.addresses.length == 0) {
+        if(currentBasket.defaultShipment && currentBasket.defaultShipment.shippingMethodID == 'standardShipping' && addressList.length == 0) {
             var shipments = currentBasket.shipments.toArray();
             var pickupShipment = null;
             for (var i = 0; i < shipments.length; i++) {

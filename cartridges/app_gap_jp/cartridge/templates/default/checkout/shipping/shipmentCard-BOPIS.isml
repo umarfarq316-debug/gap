@@ -24,7 +24,7 @@
         <isif condition="${!pdict.bopisFlag.purePickup}">
             <div class="shipping-address">
                 <isif condition="${pdict.customer.registeredUser}">
-                    <isif condition="${!pdict.hideAddress}">
+                    <isif condition="${!pdict.hideAddress && pdict.addressList.length > 0}">
                         <fieldset class="shipment-selector-block ${(pdict.order.usingMultiShipping || shipmentLoopState) || pdict.addressList.length != 0 ? '' : 'd-none'} ">
                             <isinclude template="checkout/shipping/shipmentSelector" />
                         </fieldset>
