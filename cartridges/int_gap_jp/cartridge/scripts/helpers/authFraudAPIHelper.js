@@ -271,7 +271,7 @@ module.exports = {
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
-        if(paymentInstrument.paymentMethod === "CREDIT_CARD") {
+        if(paymentInstrument && paymentInstrument.paymentMethod === "CREDIT_CARD") {
             var clientInfo = customerObj.client_info = {};
             if (basket.custom.applePayOrder === "yes") {
                 if (basket && basket.custom.blackboxdeviceid) {

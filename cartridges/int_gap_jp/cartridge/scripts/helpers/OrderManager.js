@@ -529,14 +529,29 @@ OrderManager.prototype = {
     
                 if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
                     var paymentAuthorization;
-                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
+                    if (currentPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                        if (paymentGatewayResponse.auth_response.authorizations.gift_cards && (paymentGatewayResponse.auth_response.authorizations.gift_cards.length > 0)) {
+                            for (var gc of paymentGatewayResponse.auth_response.authorizations.gift_cards) {
+                                gc.status = (gc.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : gc.status;
+                                var gcGuid = gc.payment_transaction_guid;
+                                if (!empty(gcGuid)) {
+                                    transactions.push({
+                                        id: gcGuid,
+                                        status: gc.status || this.paymentStatus.ERROR,
+                                        mode: gc.payment_mode,
+                                        address: address
+                                    });
+                                }
+                            }
+                        }
+                        continue;
+                    } else if(paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
                     } else if (paymentGatewayResponse.auth_response.authorizations.wallet) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.wallet;
-                    } else if (paymentGatewayResponse.auth_response.authorizations.gift_cards && paymentGatewayResponse.auth_response.authorizations.gift_cards[0]) {
-                        paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.gift_cards[0];
                     }
 
                     paymentAuthorization.status = (paymentAuthorization.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : paymentAuthorization.status;
@@ -545,14 +560,13 @@ OrderManager.prototype = {
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
                     
-                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
                             id: transactionGuid,
                             status: paymentStatus,
                             mode:mode,
-                            address:address
+                            address: address
                         });
                     } else {
                        continue;

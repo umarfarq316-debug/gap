@@ -80,7 +80,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
         if (availableBalance > 0) {
             // Apply gift card
-            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;;
+            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
             Transaction.wrap(function () {
                 var paymentInstrument = basket.createPaymentInstrument(
                     "GIFT_CARD",
@@ -228,8 +228,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             };
         }
 
-       var giftCards = giftCardAuthFraudResponse.auth_response.authorizations && giftCardAuthFraudResponse.auth_response.authorizations.gift_cards;
-       var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
+        var giftCards = giftCardAuthFraudResponse.auth_response.authorizations && giftCardAuthFraudResponse.auth_response.authorizations.gift_cards;
+        var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
 
         if (!giftCardAuth) {
             return {
@@ -264,7 +264,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
     } catch (e) {
-           Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
+        Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
         return {
             error: true,
             serverErrors: ["Technical error during Gift Card authorization."],
