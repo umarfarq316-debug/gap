@@ -80,7 +80,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
         if (availableBalance > 0) {
             // Apply gift card
-            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;;
+            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
             Transaction.wrap(function () {
                 var paymentInstrument = basket.createPaymentInstrument(
                     "GIFT_CARD",
@@ -143,8 +143,8 @@ function applyGiftCardsByExpiry(order) {
         }
 
         gcList.sort(function (giftCardA, giftCardB) {
-            var gcDataA = giftCardA.paymentTransaction.custom.gcData ? JSON.parse(giftCardA.paymentTransaction.custom.gcData): null;
-            var gcDataB = giftCardB.paymentTransaction.custom.gcData ? JSON.parse(giftCardB.paymentTransaction.custom.gcData): null;
+            var gcDataA = giftCardA.paymentTransaction.custom.gcData ? JSON.parse(giftCardA.paymentTransaction.custom.gcData) : null;
+            var gcDataB = giftCardB.paymentTransaction.custom.gcData ? JSON.parse(giftCardB.paymentTransaction.custom.gcData) : null;
 
             var expiryA = gcDataA && gcDataA.expiryDate ? new Date(gcDataA.expiryDate) : null;
             var expiryB = gcDataB && gcDataB.expiryDate ? new Date(gcDataB.expiryDate) : null;
@@ -156,28 +156,28 @@ function applyGiftCardsByExpiry(order) {
             return expiryA.getTime() - expiryB.getTime(); // soonest first
         });
 
-        // Total remaining to cover from gift cards
         var remainingAmount = order.totalGrossPrice.value;
         var currencyCode = order.currencyCode;
         for (var i = 0; i < gcList.length; i++) {
             var pi = gcList[i];
-           if (pi.paymentTransaction.custom.gcData) {
+            var gcBalance = 0;
+
+            if (pi.paymentTransaction.custom.gcData) {
                 var gcData = JSON.parse(pi.paymentTransaction.custom.gcData);
-                var gcBalance = parseFloat(gcData.remainingAmount) || 0;
+                gcBalance = parseFloat(gcData.remainingAmount) || 0;
             }
 
+            // Remove the payment instrument entirely if it's not needed
             if (remainingAmount <= 0 || gcBalance <= 0) {
-                // Reset this card — not needed for payment
                 Transaction.wrap(function () {
-                    pi.paymentTransaction.setAmount(new Money(0, currencyCode));
+                    order.removePaymentInstrument(pi);
                 });
                 continue;
             }
 
-            // Deduct as much as possible from this card
             var deductAmount = Math.min(gcBalance, remainingAmount);
             remainingAmount -= deductAmount;
-            remainingAmount = parseFloat(remainingAmount.toFixed(2)); // avoid float drift
+            remainingAmount = parseFloat(remainingAmount.toFixed(2));
 
             Transaction.wrap(function () {
                 pi.paymentTransaction.setAmount(new Money(deductAmount, currencyCode));
@@ -228,8 +228,8 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             };
         }
 
-       var giftCards = giftCardAuthFraudResponse.auth_response.authorizations && giftCardAuthFraudResponse.auth_response.authorizations.gift_cards;
-       var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
+        var giftCards = giftCardAuthFraudResponse.auth_response.authorizations && giftCardAuthFraudResponse.auth_response.authorizations.gift_cards;
+        var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
 
         if (!giftCardAuth) {
             return {
@@ -264,7 +264,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
     } catch (e) {
-           Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
+        Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
         return {
             error: true,
             serverErrors: ["Technical error during Gift Card authorization."],
