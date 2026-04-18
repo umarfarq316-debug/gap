@@ -221,14 +221,21 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         giftCardAuthFraudResponse = giftCardAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(giftCardAuthFraudResponse.response) : giftCardAuthFraudResponse;
         var authResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
 
-        if (!giftCardAuthFraudResponse || !authResponse) {
-            return {
-                error: true,
-                errorMessage: Resource.msg("error.technical", "checkout", null)
-            };
+        if (giftCardAuthFraudResponse && 'error' in giftCardAuthFraudResponse) {
+            rescode = ccAuthFraudResBody.responseCode;
+            if (rescode !== 400) {
+                error = false;
+            }
+            if (!isApplePayOrder) {
+                var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+                cancelAuthStatusHelper.cancelAuthorization(order);
+            }
+            //let the order get placed. Do not throw error
+        } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            error = true;
         }
 
-        var giftCards = giftCardAuthFraudResponse.auth_response.authorizations && giftCardAuthFraudResponse.auth_response.authorizations.gift_cards;
+        var giftCards = authResponse.authorizations && authResponse.authorizations.gift_cards ? authResponse.authorizations.gift_cards : null;
         var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
 
         if (!giftCardAuth) {
@@ -253,11 +260,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
            fraudValidationCode =giftCardAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code;
         }
 
-        if (!(authResponse && authResponse.three_ds_response)) {
-            giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse);
-            //set fraud status code
-            giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        } else if (authResponse && "three_ds_response" in authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
+        if (authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
             giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse);
             //set fraud status code
             giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
