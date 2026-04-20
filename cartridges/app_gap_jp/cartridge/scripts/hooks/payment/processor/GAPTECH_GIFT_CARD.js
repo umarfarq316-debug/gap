@@ -90,6 +90,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 paymentInstrument.paymentTransaction.custom.gcData =
                     JSON.stringify({
                         remainingAmount: availableBalance - applyAmount,
+                        availableBalance: availableBalance,
                         expiryDate: expiryDate
                     });
                 paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
@@ -127,7 +128,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
  * @param {dw.order.Order} order - The current order
  * @returns {Object} result - { success: boolean, error: string }
  */
-function applyGiftCardsByExpiry(order) {
+function applyGiftCardsByExpiry(order, removeGCData) {
     try {
         var paymentInstruments = order.getPaymentInstruments('GIFT_CARD');
 
@@ -139,51 +140,62 @@ function applyGiftCardsByExpiry(order) {
         var gcList = [];
         var iter = paymentInstruments.iterator();
         while (iter.hasNext()) {
-            gcList.push(iter.next());
+            if (removeGCData) {
+                order.removePaymentInstrument(iter.next());
+            } else {
+                gcList.push(iter.next());
+            }
         }
 
-        gcList.sort(function (giftCardA, giftCardB) {
-            var gcDataA = giftCardA.paymentTransaction.custom.gcData ? JSON.parse(giftCardA.paymentTransaction.custom.gcData) : null;
-            var gcDataB = giftCardB.paymentTransaction.custom.gcData ? JSON.parse(giftCardB.paymentTransaction.custom.gcData) : null;
+        if (gcList.length > 1) {
+            gcList.sort(function (giftCardA, giftCardB) {
+                var gcDataA = giftCardA.paymentTransaction.custom.gcData ? JSON.parse(giftCardA.paymentTransaction.custom.gcData) : null;
+                var gcDataB = giftCardB.paymentTransaction.custom.gcData ? JSON.parse(giftCardB.paymentTransaction.custom.gcData) : null;
 
-            var expiryA = gcDataA && gcDataA.expiryDate ? new Date(gcDataA.expiryDate) : null;
-            var expiryB = gcDataB && gcDataB.expiryDate ? new Date(gcDataB.expiryDate) : null;
+                var expiryA = gcDataA && gcDataA.expiryDate ? new Date(gcDataA.expiryDate) : null;
+                var expiryB = gcDataB && gcDataB.expiryDate ? new Date(gcDataB.expiryDate) : null;
 
-            if (!expiryA && !expiryB) return 0;
-            if (!expiryA) return 1;   // no expiry goes last
-            if (!expiryB) return -1;
+                // Primary sort: soonest expiry first
+                if (!expiryA && !expiryB) {
+                    // both have no expiry — fall through to balance sort
+                } else {
+                    if (!expiryA) return 1;   // no expiry goes last
+                    if (!expiryB) return -1;
 
-            return expiryA.getTime() - expiryB.getTime(); // soonest first
-        });
+                    var expiryDiff = expiryA.getTime() - expiryB.getTime();
+                    if (expiryDiff !== 0) return expiryDiff;
+                    // expiry is equal — fall through to balance sort
+                }
 
-        var remainingAmount = order.totalGrossPrice.value;
-        var currencyCode = order.currencyCode;
-        for (var i = 0; i < gcList.length; i++) {
-            var pi = gcList[i];
-            var gcBalance = 0;
-
-            if (pi.paymentTransaction.custom.gcData) {
-                var gcData = JSON.parse(pi.paymentTransaction.custom.gcData);
-                gcBalance = parseFloat(gcData.remainingAmount) || 0;
-            }
-
-            // Remove the payment instrument entirely if it's not needed
-            if (remainingAmount <= 0 || gcBalance <= 0) {
-                Transaction.wrap(function () {
-                    order.removePaymentInstrument(pi);
-                });
-                continue;
-            }
-
-            var deductAmount = Math.min(gcBalance, remainingAmount);
-            remainingAmount -= deductAmount;
-            remainingAmount = parseFloat(remainingAmount.toFixed(2));
-
-            Transaction.wrap(function () {
-                pi.paymentTransaction.setAmount(new Money(deductAmount, currencyCode));
+                // Secondary sort: higher available balance first (when expiry is equal or both null)
+                var gcBalanceA = gcDataA && gcDataA.availableBalance ? parseFloat(gcDataA.availableBalance) : 0;
+                var gcBalanceB = gcDataB && gcDataB.availableBalance ? parseFloat(gcDataB.availableBalance) : 0;
+                return gcBalanceB - gcBalanceA; // descending — higher balance first
             });
         }
+        if (gcList.length >= 1) {
+            var remainingAmount = order.totalGrossPrice.value;
+            var currencyCode = order.currencyCode;
+            for (var i = 0; i < gcList.length; i++) {
+                var pi = gcList[i];
+                var gcData = pi.paymentTransaction.custom.gcData ? JSON.parse(pi.paymentTransaction.custom.gcData) : null;
+                var gcBalance = gcData && gcData.availableBalance ? parseFloat(gcData.availableBalance) : 0;
+                if (remainingAmount <= 0) {
+                    Transaction.wrap(function () {
+                        order.removePaymentInstrument(pi);
+                    });
+                    continue;
+                }
 
+                var deductAmount = Math.min(gcBalance, remainingAmount);
+                remainingAmount -= deductAmount;
+                remainingAmount = parseFloat(remainingAmount.toFixed(2));
+
+                Transaction.wrap(function () {
+                    pi.paymentTransaction.setAmount(new Money(deductAmount, currencyCode));
+                });
+            }
+        }
         return { success: true };
 
     } catch (e) {

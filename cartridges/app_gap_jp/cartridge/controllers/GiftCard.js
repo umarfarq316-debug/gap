@@ -78,7 +78,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
     
     if (currentBasket.getPaymentInstruments('GIFT_CARD') && currentBasket.getPaymentInstruments('GIFT_CARD').length > 1) {
-        giftCardSort.applyGiftCardsByExpiry(currentBasket);
+        giftCardSort.applyGiftCardsByExpiry(currentBasket, false);
     }
 
     if (empty(result)) {
