@@ -187,7 +187,7 @@
                 }
             }
             
-            .br-carousel {
+            .br-carousel , .main-slider-mobile {
                 .fm-container,
                 & ~ .fm-container {
                     background: $white;
@@ -199,12 +199,13 @@
                     padding: rem-calc(10 12);
                     position: absolute;
                     right: 8px;
+                    line-height: 1;
                     @include media-breakpoint-between(sm, lg) {
-                        bottom: rem-calc(72) !important;
-                        right: rem-calc(90);
+                        bottom: rem-calc(8) !important;
+                        right: rem-calc(8);
                     }
                     @include media-breakpoint-down(lg) {
-                        bottom: rem-calc(68);
+                        bottom: rem-calc(8);
                     }
                     button {
                         background: transparent;
