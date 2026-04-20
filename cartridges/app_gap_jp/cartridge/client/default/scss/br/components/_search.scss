@@ -1909,3 +1909,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .pdp-color-swatches .color-attribute .swatch-circle {
     overflow: visible !important;
 }
+#quickViewModal .modal-body .attributeslengthJS .attribute-selector-button.unselectable:disabled .oos-slash {
+    display: block !important;
+}
