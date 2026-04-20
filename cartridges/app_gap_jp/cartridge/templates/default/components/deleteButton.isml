@@ -5,5 +5,5 @@
     data-uuid="${lineItem.UUID}"
     aria-label="${Resource.msgf('text.remove.line.item','cart', null, lineItem.productName)}"
 >
-    <img src="${URLUtils.staticURL('/images/x-feature.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, product.productName)}">
+    <img src="${URLUtils.staticURL('/images/x-feature.svg')}" style=" " alt="${Resource.msgf('label.social.link', 'product', null, lineItem.productName)}">
 </button>
