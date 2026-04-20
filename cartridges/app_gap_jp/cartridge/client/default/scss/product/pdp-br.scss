@@ -459,9 +459,9 @@ li.swatches__color.has-selected {
         padding-bottom: rem-calc(16);
 
         .swatches-pricing {
-            .swatches-pricing-sale {
-                font-weight: 600;
-                font-family: $font-primary;
+            .swatches-pricing-sale { 
+                font-family: "Lynstone-regular";
+                font-size: 14px;
             }
         }
     }
@@ -1667,6 +1667,12 @@ li.swatches__color.has-selected {
 
 .attribute .swatches-group .swatches-pricing {
     margin-bottom: 12px;
+    align-items: center;
+    .swatches-pricing-list {
+        line-height: 21px;
+        font-family: "Lynstone-regular";
+        margin-top: 0;
+    }
 }
 
 .product-slide , .pdp-carousels {
