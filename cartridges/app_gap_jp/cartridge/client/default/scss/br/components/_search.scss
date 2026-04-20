@@ -345,7 +345,6 @@
                 &.unselectable,
                 &.not-available {
                     svg.oos-slash {
-                        display: block !important;
                         position: absolute;
                         inset: 0;
                         width: 100%;
@@ -373,6 +372,26 @@
 
     .modal-body {
         padding-top: 0;
+    }
+    .swatches-pricing {
+        align-items: center;
+        font-family: "Lynstone-regular";
+        .swatches-pricing-list, .sale-text, .now-label {
+            font-size: 12px;
+        }
+        .swatches-pricing-list {
+            margin-top: 0;
+        }
+    }
+    .swatches-pricing-sale  {
+        font-size: 14px;
+    }
+    .product-detail .attributes {
+        box-shadow: none;
+        margin-top: 0;
+    }
+    .quick-view-selected-color {
+        font-weight: 600;
     }
 }
 
