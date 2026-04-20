@@ -1688,10 +1688,25 @@ li.swatches__color.has-selected {
 .product-slide , .pdp-carousels {
     .overlay-badge {
         left: 8px;
-        bottom: 28px;
+        bottom: 8px;
+        font-size: 12px;
+        font-family: "Lynstone-regular";
         @include media-breakpoint-up(lg) {
             left: 8px;
             bottom: 8px;
+        }
+    }
+}
+.main-slider-mobile {
+    position: relative;
+     
+}
+
+.br-carousel {
+     
+    @include media-breakpoint-down(md) { 
+        .overlay-badge {
+            display: none !important;
         }
     }
 }

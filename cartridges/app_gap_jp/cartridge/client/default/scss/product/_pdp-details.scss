@@ -187,7 +187,7 @@
                 }
             }
             
-            .br-carousel {
+            .br-carousel , .main-slider-mobile {
                 .fm-container,
                 & ~ .fm-container {
                     background: $white;
@@ -196,20 +196,22 @@
                     height: fit-content;
                     left: initial;
                     max-width: fit-content;
-                    padding: rem-calc(0 10 12);
+                    padding: rem-calc(10 12);
                     position: absolute;
                     right: 8px;
+                    line-height: 1;
                     @include media-breakpoint-between(sm, lg) {
-                        bottom: rem-calc(72) !important;
-                        right: rem-calc(90);
+                        bottom: rem-calc(8) !important;
+                        right: rem-calc(8);
                     }
                     @include media-breakpoint-down(lg) {
-                        bottom: rem-calc(68);
+                        bottom: rem-calc(8);
                     }
                     button {
                         background: transparent;
                         color: $black;
-                        padding: rem-calc(12 2 0);
+                        padding: 0;
+                        line-height: rem-calc(13);
                         border-bottom: 0;
                         font-size: rem-calc(12);
                         font-weight: 500;

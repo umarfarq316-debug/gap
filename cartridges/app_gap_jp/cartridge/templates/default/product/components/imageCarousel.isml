@@ -87,51 +87,62 @@
     <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0 br-img-pdp pb-1 pb-md-0">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
             <div class="product-image-container d-md-flex">
-                <div class="product-image-tile slick-slider-main mb-1"></div>
-                <div class="br-carousel main-images pdp-images ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''} slick-slider-thumbnails px-1 px-sm-0">
-                    <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
-                        <div class="product-image col-12" id="img-container">
-                            <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
-                                <video class="product-video w-100" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
-                                    <source src="${carouselObject.url}" type="video/mp4">
-                                </video>
-                                <div class="video-play-button d-none">
-                                    <div class="video-play-icon">
-                                        <i class="svg-icon svg-bg-icon-play"></i>
-                                    </div>
-                                </div>
-                            <iselse />
-                                <ispicture
-                                    p_img_class="${'d-block img-fluid'}"
-                                    p_src="${carouselObject.url}"
-                                    p_alt="${carouselObject.alt + '-' + carouselObject.index}"
-                                    p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
-                                    p_data_attrs="${'ref=' + carouselObject.url}"
-                                />
-                            </isif>
-                        </div>
-                    </isloop>
-                    <div class="fm-container fm-container-desktop d-none">
+                <div class="main-slider-mobile">
+                    <div class="product-image-tile slick-slider-main mb-1"></div>
+                    <div class="fm-container fm-container-mobile d-none">
                         <button type="button" class="fm-button">
                             <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
                         </button>
                     </div>
+                    <iscomment> overlay badge on PLP product tile </iscomment>
+                    <isloop items="${product.marketingFlags}" var="flag">
+                        <isif condition="${flag.position == 10}">
+                                <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+                        </isif>
+                    </isloop>
+            
                 </div>
-                <div class="arrow-controls"></div>
-                <div class="fm-container fm-container-mobile d-none">
-                    <button type="button" class="fm-button">
-                        <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
-                    </button>
+                <div class="mobile-small-slider w-100">
+                    <div class="br-carousel main-images pdp-images ${pdict.carouselObjects && pdict.carouselObjects.length > 1 ? 'js-br-carousel': ''} slick-slider-thumbnails px-1 px-sm-0">
+                        <isloop items="${pdict.carouselObjects}" var="carouselObject" status="loopStatus">
+                            <div class="product-image col-12" id="img-container">
+                                <isif condition="${loopStatus.index == 1 && carouselObject.isVideo}">
+                                    <video class="product-video w-100" alt="${carouselObject.alt}-${carouselObject.index} controls" autoplay muted loop playsinline>
+                                        <source src="${carouselObject.url}" type="video/mp4">
+                                    </video>
+                                    <div class="video-play-button d-none">
+                                        <div class="video-play-icon">
+                                            <i class="svg-icon svg-bg-icon-play"></i>
+                                        </div>
+                                    </div>
+                                <iselse />
+                                    <ispicture
+                                        p_img_class="${'d-block img-fluid'}"
+                                        p_src="${carouselObject.url}"
+                                        p_alt="${carouselObject.alt + '-' + carouselObject.index}"
+                                        p_img_type="${product.carouselObject && product.carouselObject.length > 1 ? 'pdpMain' : ''}"
+                                        p_data_attrs="${'ref=' + carouselObject.url}"
+                                    />
+                                </isif>
+                            </div>
+                        </isloop>
+                        <div class="arrow-controls"></div>
+                        <div class="fm-container fm-container-desktop d-none">
+                            <button type="button" class="fm-button">
+                                <isprint value="${Resource.msg('findmine.btn.label', 'common', null)}" encoding="on" />
+                            </button>
+                        </div>
+                        <iscomment> overlay badge on PLP product tile </iscomment>
+                        <isloop items="${product.marketingFlags}" var="flag">
+                            <isif condition="${flag.position == 10}">
+                                    <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+                            </isif>
+                        </isloop>
+            
+                        <div class="zoom-viewer"></div>
+                    </div>
                 </div>
             </div>
-            <iscomment> overlay badge on PLP product tile </iscomment>
-            <isloop items="${product.marketingFlags}" var="flag">
-                <isif condition="${flag.position == 10}">
-                        <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
-                </isif>
-            </isloop>
-            <div class="zoom-viewer"></div>
         </div>
-        
     </div>
 </isif>
