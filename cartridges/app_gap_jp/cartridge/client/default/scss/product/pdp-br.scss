@@ -1666,12 +1666,22 @@ li.swatches__color.has-selected {
 }
 
 .attribute .swatches-group .swatches-pricing {
+    font-family: "Lynstone-regular";
     margin-bottom: 12px;
     align-items: center;
     .swatches-pricing-list {
         line-height: 21px;
         font-family: "Lynstone-regular";
         margin-top: 0;
+    }
+    .sale-text{
+        font-size: 12px;
+    }
+}
+.attribute {
+    .now-label {
+        font-size: 12px;
+        font-family: "Lynstone-regular";
     }
 }
 
