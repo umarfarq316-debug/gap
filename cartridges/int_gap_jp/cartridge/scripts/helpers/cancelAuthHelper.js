@@ -42,6 +42,12 @@ module.exports = {
                 });
             }
 
+            if (!orderPaymentInstrument) {
+                orderPaymentInstrument = Collection.find(order.paymentInstruments, function (pi) {
+                    return pi.paymentMethod === 'GIFT_CARD';
+                });
+            }
+
             //header
             cancelAuthReqBody.header = getHeaders({}, order, paymentApiAttributes);
 
