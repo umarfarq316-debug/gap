@@ -2,7 +2,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="IsGAPBrand" value="${require('*/cartridge/scripts/helpers/brand').isGAPBrand()}" scope="page" />
 <isset name="overlayBadgeColorConfig" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("overlayBadgeColor")}" scope="page" />
-<div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig.bgColor}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig.fontColor} </div>
+<div class="overlayBadgeColorConfigBgColor d-none">${overlayBadgeColorConfig ? overlayBadgeColorConfig.bgColor : ""}</div> <div class="overlayBadgeColorConfigFontColor d-none">${overlayBadgeColorConfig ? overlayBadgeColorConfig.fontColor : ""} </div>
 <isif condition="${brandHelper.isGAPBrand()}">
     <div class="col-12 col-sm-12 col-md-12 col-lg-7 col-xl pe-lg-0 imagepdp ${!brandHelper.isGAPBrand() ? "px-0 ps-lg-3" : ""}">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
@@ -66,7 +66,7 @@
                         <iscomment> overlay badge on PLP product tile </iscomment>
                         <isloop items="${product.marketingFlags}" var="flag">
                             <isif condition="${flag.position == 10}">
-                                <div class="overlay-badge" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
+                                <div class="overlay-badge" style="background:${overlayBadgeColorConfig ? overlayBadgeColorConfig.bgColor : ""}; color: ${overlayBadgeColorConfig ? overlayBadgeColorConfig.fontColor: ""} ">${flag.value}</div>
                             </isif>
                         </isloop>
                     </div>
