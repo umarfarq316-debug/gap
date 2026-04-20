@@ -637,12 +637,17 @@ var address = require("../components/address");
                     //
                     var paymentMethodMap = {
                         creditCardSection: "CREDIT_CARD",
-                        payPaySection: "PAYPAY"
+                        payPaySection: "PAYPAY",
+                        giftCardOnlySection: "GIFT_CARD"
                     };
-
-                    var selectedInput = $("input[name=payment-method]:checked");
-                    var selectedId = selectedInput.attr("id");
-                    var selectedPI = paymentMethodMap[selectedId] || null;
+                    if ($("input[name=payment-method]:checked").length) {
+                        var selectedInput = $("input[name=payment-method]:checked");
+                        var selectedId = selectedInput.attr("id");
+                        var selectedPI = paymentMethodMap[selectedId] || null;
+                    } else {
+                        var selectedPI = paymentMethodMap['giftCardOnlySection'];
+                    }
+                    var remainingAmount = $('.checkout-gift-card-section').data('remainingamountaftergiftcard');
 
                     if (!selectedPI) {
                         console.error("Unknown payment method selected:", selectedId);
@@ -702,7 +707,27 @@ var address = require("../components/address");
                         $("body").trigger("checkout:enableButton", ".next-step-button button");
                         return defer;
                     }
-                    
+
+                    if (
+                        stage === 'payment' &&
+                        selectedPI === 'GIFT_CARD' &&
+                        remainingAmount == 0
+                    ) {
+                        var paymentForm = {
+                            paymentMethod: selectedPI,
+                            csrf_token: $("input[name=csrf_token]").val()
+                        }
+                        $.ajax({
+                            url: $("#dwfrm_billing").attr("action"),
+                            method: "POST",
+                            data: paymentForm,
+                            success: function (data) {
+                                $("body").trigger("checkout:enableButton", ".next-step-button button");
+                            }
+                        });
+                        return true;
+                    }
+
                     $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
                         if ($(".paypay-logo-image").length > 0) {
                             $(".paypay-logo-placeholder").empty();
