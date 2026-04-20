@@ -196,7 +196,7 @@
                     height: fit-content;
                     left: initial;
                     max-width: fit-content;
-                    padding: rem-calc(0 10 12);
+                    padding: rem-calc(10 12);
                     position: absolute;
                     right: 8px;
                     @include media-breakpoint-between(sm, lg) {
@@ -209,7 +209,8 @@
                     button {
                         background: transparent;
                         color: $black;
-                        padding: rem-calc(12 2 0);
+                        padding: 0;
+                        line-height: rem-calc(13);
                         border-bottom: 0;
                         font-size: rem-calc(12);
                         font-weight: 500;
