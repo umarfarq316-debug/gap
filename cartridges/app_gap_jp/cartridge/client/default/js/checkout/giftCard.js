@@ -85,11 +85,13 @@ module.exports = function () {
                         }
                         if (response.differencePayment) {
                             $('.difference-payment-amount').text(response.differencePayment);
+                            $('.checkout-gift-card-section').attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
                         }
                         $('.paypay-option-wrap').addClass('paypay-payment-disabled');
                     }
                     if (!$remainingBalanceAmount > 0) {
                         $('.credit-card-new-wrap').addClass('payment-disabled');
+                        $('#gift-card-modal-launch-btn').addClass('d-none');
                         $('#dwfrm_billing').find('#saved-payment-security-code').removeAttr('required pattern minlength maxlength');
                     }
                     // else {
@@ -144,6 +146,7 @@ module.exports = function () {
                 $appliedGiftCard.empty().append(response.renderedTemplate);
                 var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
                 var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
+                $('.checkout-gift-card-section').attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
                 if ($giftCardAmountValue == 0) {
                     $('.giftcard-summary-total').addClass('d-none');
                     $('.paypay-option-wrap').removeClass('paypay-payment-disabled');
@@ -158,6 +161,7 @@ module.exports = function () {
                 }
                 if ($remainingBalanceAmount > 0) {
                     $('.credit-card-new-wrap').removeClass('payment-disabled');
+                    $('#gift-card-modal-launch-btn').removeClass('d-none');
                 }
                 if ((response.existingCount - 1) <= 5 ) {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
