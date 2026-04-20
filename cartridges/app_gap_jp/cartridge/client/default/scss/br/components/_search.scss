@@ -326,6 +326,7 @@
                 margin-bottom: revert !important;
                 background: $white;
                 border-radius: 0;
+                position: relative;
 
                 &.selectable {
                     border: 1px solid $gallery-silver !important;
