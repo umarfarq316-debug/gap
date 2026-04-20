@@ -220,12 +220,6 @@
         }
     }
 
-    .product-image-tile .slick-list.draggable{
-        @media (max-width: 767px) {
-            max-height: rem-calc(500);
-        }
-    }
-
     .pdp-carousels {
         @media (min-width: 768px) and (max-width: 1023px){
             .product-image-container {
