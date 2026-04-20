@@ -304,51 +304,56 @@
     .modal-body {
         background-color: $white;
 
-        .size-block {
-            .attributeslengthJS {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
+        .attributeslengthJS {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
 
-                label {
-                    width: 100%;
-                    margin-bottom: revert;
+            label {
+                width: 100%;
+                margin-bottom: revert;
+            }
+
+            .attribute-selector-button {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                font-family: "Lynstone";
+                font-weight: 400;
+                font-size: rem-calc(12);
+                min-width: rem-calc(53);
+                padding: rem-calc(12);
+                margin-bottom: revert !important;
+                background: $white;
+                border-radius: 0;
+
+                &.selectable {
+                    border: 1px solid $gallery-silver !important;
                 }
 
-                .attribute-selector-button {
-                    min-width: rem-calc(53);
-                    padding: rem-calc(12);
-                    border-radius: revert;
-                    font-family: "Lynstone-regular";
-                    font-weight: 400;
-                    font-size: rem-calc(12);
-                    height: rem-calc(38);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
+                &.selected {
+                    color: $black !important;
+                    border: 1px solid $black !important;
+                }
 
-                    &.selectable {
-                        border: 1px solid #ebebeb !important;
+                &.unselectable,
+                &.not-available {
+                    svg.oos-slash {
+                        display: block !important;
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                        color: #888;
                     }
 
-                    &.unselectable {
-                        svg.oos-slash {
-                            display: block !important;
-                            position: absolute;
-                            inset: 0;
-                            width: 100%;
-                            height: 100%;
-                            pointer-events: none;
-                            color: #888;
-                        }
-
-                        background-color: transparent !important;
-                    }
-                    @include media-breakpoint-up (lg) {
-                        &:hover{
-                            background: #f2f2f2;
-                            border: 1px solid #000 !important;
-                        }
+                    background-color: transparent !important;
+                }
+                @include media-breakpoint-up (lg) {
+                    &:hover{
+                        background: $smoke-white;
+                        border: 1px solid $black !important;
                     }
                 }
             }
