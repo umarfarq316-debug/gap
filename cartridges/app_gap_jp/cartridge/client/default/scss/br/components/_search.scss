@@ -1883,5 +1883,5 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
 }
 .pdp-color-swatches .color-attribute .swatch-circle {
-    overflow: visible;
+    overflow: visible !important;
 }
