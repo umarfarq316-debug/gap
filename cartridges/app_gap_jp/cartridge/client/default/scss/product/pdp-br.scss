@@ -1682,7 +1682,7 @@ li.swatches__color.has-selected {
 .product-slide , .pdp-carousels {
     .overlay-badge {
         left: 8px;
-        bottom: 8px;
+        bottom: 13px;
         font-size: 12px;
         font-family: "Lynstone-regular";
         @include media-breakpoint-up(lg) {
@@ -1703,4 +1703,7 @@ li.swatches__color.has-selected {
             display: none !important;
         }
     }
+}
+#quickViewModal .modal-body .attributeslengthJS .attribute-selector-button.unselectable svg.oos-slash {
+    display: block !important;
 }
