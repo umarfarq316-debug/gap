@@ -1,3 +1,4 @@
+<isset name="mariGoldProfile" value="${pdict.marigoldProfile}" scope="page" />
 <input type="hidden" name="membershipID" value="${pdict.couponDetails.membershipID}">
 
 <div class="modal fade" id="memberCardModal" tabindex="-1" aria-hidden="true">
