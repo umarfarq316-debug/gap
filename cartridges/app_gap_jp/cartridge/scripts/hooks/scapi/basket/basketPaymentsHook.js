@@ -58,7 +58,6 @@ exports.beforePOST = function (basket, paymentInstrument) {
                     basket.removePaymentInstrument(item);
                 });
             });
-            return new Status(Status.OK);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.payment_instrument.beforePOST: ' + error.message);
             return new Status(Status.ERROR);
