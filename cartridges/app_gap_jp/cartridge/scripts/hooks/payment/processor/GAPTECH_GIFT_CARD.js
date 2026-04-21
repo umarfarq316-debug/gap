@@ -232,7 +232,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var giftCardAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": giftCardrequestBody});
         giftCardAuthFraudResponse = giftCardAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(giftCardAuthFraudResponse.response) : giftCardAuthFraudResponse;
         var authResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
-
+        var isApplePayOrder = currentBasket && currentBasket.custom.applePayOrder === "yes" ? true : false;
         if (giftCardAuthFraudResponse && 'error' in giftCardAuthFraudResponse) {
             rescode = ccAuthFraudResBody.responseCode;
             if (rescode !== 400) {
@@ -272,10 +272,12 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
            fraudValidationCode =giftCardAuthFraudResponse.fraud_response.fraud_validation_response_detail.validation_code;
         }
 
-        if (authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
-            giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse);
-            //set fraud status code
-            giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        if (authResponse && "result" in authResponse) {
+            if(authResponse.result == "SUCCESS" || authResponse.result == "SOFTDECLINE") {
+                giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse);
+                //set fraud status code
+                giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+            }
         }
 
     } catch (e) {

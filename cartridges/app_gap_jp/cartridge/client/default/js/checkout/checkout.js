@@ -723,6 +723,9 @@ var address = require("../components/address");
                             data: paymentForm,
                             success: function (data) {
                                 if (!data.error) {
+                                    // enable the next:Place Order button here
+                                    $(".js-place-order").css("display", "").show();
+                                    $(".js-place-order").removeClass("d-none");
                                     $("body").trigger("checkout:enableButton", ".next-step-button button");
                                     $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment" });
                                     scrollAnimate();
