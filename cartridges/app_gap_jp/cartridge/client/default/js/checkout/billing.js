@@ -172,7 +172,7 @@ function updateBillingAddressSummary(order) {
     if (order.billing.payment.selectedPaymentInstruments.length > 0) {
         for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
             var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
-            if (paymentInstrument.paymentMethod === "CREDIT_CARD") {
+            if (paymentInstrument.paymentMethod === "CREDIT_CARD" || paymentInstrument.paymentMethod === "GIFT_CARD" ) {
                 if ($(".billing .address-summary").length === 0) {
                     addressSummary = "<div class=\"summary-details billing card-section card-items-billing-address pt-2\">" +
                         "<span class=\"summary-section-label billing-addr-label card-info-title d-block pb-1\">" + order.resources.billingAddressHeader + "</span>" +
