@@ -423,12 +423,10 @@ function updateOptions(optionsHtml, $productContainer) {
 function createCarousel(imgs, $productContainer) {
     var thumbnails = $productContainer.find(".thumbnails");
     var gapCarousel = $productContainer.find(".gap-carousel");
-    var brCarousel = $productContainer.find(".br-carousel"); 
-    var brImageContainer = $productContainer.find(".product-image-container");
+    var brCarousel = $productContainer.find(".br-carousel");
     var $fmContainer = gapCarousel.find(".fm-container").clone();
     var $fmContainerBr = brCarousel.find(".fm-container").clone();
-    var $overlayBadge = gapCarousel.find(".overlay-badge").clone();
-    // var $brOverlayBadge = brImageContainer.find(".overlay-badge").clone();
+    var $overlayBadge = gapCarousel.find(".overlay-badge").clone(); 
 
     var thumbImgSize = "?q=h&w=105";
     var mainImgSize = "?q=h&w=655";
@@ -483,11 +481,6 @@ function createCarousel(imgs, $productContainer) {
     if (brCarousel.find(".product-image").first().find(".overlay-badge").length === 0) {
         brCarousel.find(".product-image").first().append(`<div class="overlay-badge br-bgcolor" style="background: ${bgColor}; color: ${fontColor};"></div>`);
     }
-    if ($(".main-slider-mobile .overlay-badge").length === 0) {
-        $(".main-slider-mobile").append(`<div class="overlay-badge br-bgcolor" style="background: ${bgColor}; color: ${fontColor};"></div>`);
-    }
-    
-
 
     var findMinecontent = $("#findmine-app-container section div");
     if ($("#findmine-app-container").length && findMinecontent.length > 0 && findMinecontent.text().trim()) {
@@ -1368,30 +1361,6 @@ module.exports = {
             });
         });
 
-        function appendOverlayBadge() { 
-            const $badge = $(".overlay-badge.br-bgcolor");
-
-            const $carouselFirstImage =
-                $(".br-img-pdp .br-carousel.main-images .product-image").first();
-
-            const $tileFirstImage =
-                $(".br-img-pdp .product-image-tile .product-image").first();
-
-            if ($badge.length) { 
-                if ($carouselFirstImage.length) {
-                    $badge.prependTo($carouselFirstImage);
-                }
-
-                if ($tileFirstImage.length) {
-                    $badge.clone(true, true).prependTo($tileFirstImage);
-                }
-            }
-        }
- 
-        setTimeout(appendOverlayBadge, 3000);
-        
-                
-    
 
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop

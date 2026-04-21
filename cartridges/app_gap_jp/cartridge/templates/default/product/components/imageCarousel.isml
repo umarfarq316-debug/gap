@@ -87,7 +87,7 @@
     <div class="col-12 col-sm-12 col-md-12 col-lg-6 pe-lg-0 px-0 br-img-pdp pb-1 pb-md-0">
         <div id="pdpCarousel-${product.id}" class="pdp-carousels carousel slide" data-interval="0" data-prev="${Resource.msg('button.previous', 'common', null)}" data-next="${Resource.msg('button.next', 'common', null)}">
             <div class="product-image-container d-md-flex">
-                <div class="main-slider-mobile">
+                <div class="main-slider-mobile d-lg-none">
                     <div class="product-image-tile slick-slider-main mb-1"></div>
                     <div class="fm-container fm-container-mobile d-none">
                         <button type="button" class="fm-button">
@@ -138,10 +138,9 @@
                                     <div class="overlay-badge ${IsGAPBrand ? '' : 'br-bgcolor'}" style="background:${overlayBadgeColorConfig.bgColor}; color: ${overlayBadgeColorConfig.fontColor} ">${flag.value}</div>
                             </isif>
                         </isloop>
-            
-                        <div class="zoom-viewer"></div>
                     </div>
                 </div>
+                <div class="zoom-viewer"></div>
             </div>
         </div>
     </div>
