@@ -52,7 +52,7 @@ server.replace(
         var remainingAmount = COHelpers.calculateNonGiftCardAmount(currentBasket);
         var selectedPaymentMethod = req.form.paymentMethod || req.form.dwfrm_billing_paymentMethod;
         var PaymentInstrument = require("dw/order/PaymentInstrument");
-        if (!empty(selectedPaymentMethod && selectedPaymentMethod != "GIFT_CARD")) {
+        if (!empty(selectedPaymentMethod) && selectedPaymentMethod != "GIFT_CARD") {
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments(
                     PaymentInstrument.METHOD_CREDIT_CARD
