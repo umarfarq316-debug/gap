@@ -10,18 +10,18 @@
 
     <isset name="product" value="${pdict.product}" scope="page" />
     <isobject object="${product.raw}" view="detail">
-        <div class="container product-detail product-wrapper productmainstore" data-pid="${product.id}">
+        <div class="container product-detail product-wrapper productmainstore mt-0" data-pid="${product.id}">
             <div class="row">
                 <div class="col-12">
                     <!--Breadcrumbs-->
-                    <div class="product-breadcrumb inventorybreadcrumbs">
+                    <div class="product-breadcrumb inventorybreadcrumbs mb-md-2 mx-md-3">
                         <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
                     </div>
                 </div>
             </div>
 
             <!-- Product Name -->
-            <h5 class="inventorynamestore">
+            <h5 class="inventorynamestore mb-2 mb-md-4">
                 ${Resource.msg('search.store.inventory', 'storeInventory', null)}
             </h5>
             <div class="row storemain">
@@ -45,7 +45,7 @@
                                     <isset name="isBundle" value="${false}" scope="page" />
                                     <isset name="loopState" value="${{count: 1}}" scope="page" />
                                     <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
-                                        <div class="${attr.id}-block" data-attr="${attr.id}">
+                                        <div class="${attr.id}-block ${attr.hideAttribute ? 'd-none' : ''}" data-attr="${attr.id}">
                                             <isinclude template="store/storeInventoryVariationAttr" />
                                         </div>
                                     </isloop>
@@ -53,7 +53,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="stote-inventory-msg py-1 d-none d-md-block" style="font-size: 14px;">
+                    <div class="stote-inventory-msg py-3 d-none d-md-block" style="font-size: 14px;">
                         <isif condition="${brandHelper.isGAPBrand()}">
                             <iscontentasset aid="store_inventory_msg" />
                         <iselse/>

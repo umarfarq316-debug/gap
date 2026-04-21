@@ -49,6 +49,62 @@
         </triggers>
     </job>
 
+    <job job-id="importBopisStores">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="DownloadLasFile" type="custom.StartupKit.FtpDownload" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ServiceID">gaptech.sftp</parameter>
+                    <parameter name="KeyAlias">sftp.gap.com</parameter>
+                    <parameter name="FilePattern">BOPIS_Las_GAPBR*.*</parameter>
+                    <parameter name="SourceFolder">/outbound/LasStore_Updates</parameter>
+                    <parameter name="TargetFolder">import/staging/las</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="UnzipLasArchives" type="custom.StartupKit.UnzipFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFolder">import/staging/las</parameter>
+                    <parameter name="FilePattern">.*\.zip</parameter>
+                    <parameter name="TargetFolder">import/staging/las</parameter>
+                    <parameter name="RemoveArchivesAfterCompletion">true</parameter>
+                    <parameter name="UseArchiveNameAsFolder">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="ShopJP"/>
+            <step step-id="importBopisStores" type="ImportStores" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">import/staging/las</parameter>
+                    <parameter name="FileNamePattern">BOPIS_Las_GAPBR*.*</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive/staging/las</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-12-08Z</date>
+                <time>17:29:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>    
+
     <job job-id="ProductAssignedCategoriesFilterUpdate" priority="0">
         <description>Assigning online category ids of the products to the assignedCategoryIds custom attributeat product level for search refinements</description>
         <parameters/>

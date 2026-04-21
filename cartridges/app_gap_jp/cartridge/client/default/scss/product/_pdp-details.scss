@@ -158,7 +158,7 @@
                 }
                 
             }
-            
+
             .gap-carousel {
                 position: relative;
 
@@ -187,20 +187,34 @@
                 }
             }
             
-            .br-carousel {
-                .fm-container {
-                    background: rgba(246, 244, 235, 0.7);;
-                    border-radius: rem-calc(1);
+            .br-carousel , .main-slider-mobile {
+                .fm-container,
+                & ~ .fm-container {
+                    background: $white;
+                    border-radius: rem-calc(2);
                     bottom: rem-calc(8);
                     height: fit-content;
                     left: initial;
                     max-width: fit-content;
-                    padding: rem-calc(0 8 6);
+                    padding: rem-calc(10 12);
                     position: absolute;
                     right: 8px;
+                    line-height: 1; 
+                    @include media-breakpoint-between(sm, lg) {
+                        bottom: rem-calc(13) !important;
+                        right: rem-calc(8);
+                    }
+                    @include media-breakpoint-down(lg) {
+                        bottom: rem-calc(13);
+                    }
                     button {
                         background: transparent;
                         color: $black;
+                        padding: 0;
+                        line-height: rem-calc(13);
+                        border-bottom: 0;
+                        font-size: rem-calc(12);
+                        font-weight: 600;
                     }
                 }
             }
@@ -650,6 +664,12 @@
         background-image: none;
     }
     .storeGroupStatus {
+        .badge-bopis {
+            width: 20px;
+            height: 20px;
+            background-repeat: no-repeat ;
+            background-size: 100% ;
+        }
         .status-icon {
             width: 20px;
             height: 20px;
@@ -778,3 +798,16 @@
     }
 }
 
+.storeClassTop {
+    margin-top: 4px; 
+    display: flex;
+}
+
+.storeClassBottom {
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat ;
+    background-size: 100% ;
+    margin-right: 16px;
+    background-image: url("../../images/Store-Outline-Gap.svg");
+}

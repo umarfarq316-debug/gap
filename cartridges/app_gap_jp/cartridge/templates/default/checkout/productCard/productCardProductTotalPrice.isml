@@ -1,5 +1,5 @@
 <span class="line-item-total-text line-item-total-price-label">
-    ${Resource.msg('label.total.price', 'cart', null)}:
+    ${Resource.msg('label.total.price', 'cart', null)}
 </span>
 
 <div class="pricing line-item-total-price-amount item-total-${lineItem.UUID}">${lineItem.priceTotal.price}</div>

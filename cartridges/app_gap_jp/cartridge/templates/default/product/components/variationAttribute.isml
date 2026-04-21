@@ -102,15 +102,6 @@
                                 </isif>
                             </div>
                         </isif>
-                    <iselseif condition="${!isGapBrand}">
-                        <div class="pricing-rating-container">
-                            <!-- Prices -->
-                            <div class="prices">
-                                <isset name="price" value="${!empty(product.rangePrice) ? product.rangePrice : product.price}" scope="page" />
-                                <isset name="brand" value="${product.brand}" scope="page" />
-                                <isinclude template="product/components/pricing/main" />
-                            </div>
-                        </div>
                     </isif>
                     <div class="swatches__scroll pdp-color-swatches">
                         <ul class="swatches-group-items">
@@ -187,11 +178,16 @@
         </isif>
     <iselse>
 
+    <!-- Select <Attribute> Label -->
+    <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
+        <isprint value="${attr.displayName}" encoding="off" />
+    </label>
+
     <div class="attributeslengthJS">
         <!-- Select <Attribute> Label -->
-        <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
+        <iscomment> <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
             <isprint value="${attr.displayName}" encoding="off" />
-        </label>
+        </label> </iscomment>
 
         <!-- Attribute Values Drop Down Menu -->
         <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedSwatches(attr.values)}" var="attrValue">
@@ -201,6 +197,11 @@
                     ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""} ${attrValue.clientSelectable ? "client-selectable" : ""}"
             >
                 <isprint value="${attrValue.displayValue}" encoding="off" />
+                <isif condition="${!isGapBrand}">
+                    <svg class="oos-slash d-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </isif>
             </button>
         </isloop>
     </div>

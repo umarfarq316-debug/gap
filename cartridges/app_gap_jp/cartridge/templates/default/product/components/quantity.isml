@@ -1,12 +1,35 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <label for="quantity-${loopState && loopState.count ? loopState.count : '1' }" class="variation-attribute-label">${Resource.msg('label.quantity', 'common', null)}</label>
-<select class="quantity-select custom-select form-control svg-bg-icon-arrow-down " id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
-    <isloop items="${product.quantities}" var="quantity">
-        <isset name="quantityurl" value="${pdict.shopTheLook ? quantity.url+"&shopTheLook=true" : quantity.url}" scope="page" />
-        <option value="${quantity.value}"
-            <isif condition="${product.productType !== 'bundle'}">data-url="${quantityurl}"</isif>
-            ${quantity.selected ? 'selected' : ''}
-        >
-            <isprint value="${quantity.value}" encoding="off" />
-        </option>
-    </isloop>
-</select>
+<isif condition="${brandHelper.isGAPBrand()}">
+    <select class="quantity-select custom-select form-control svg-bg-icon-arrow-down " id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
+        <isloop items="${product.quantities}" var="quantity">
+            <isset name="quantityurl" value="${pdict.shopTheLook ? quantity.url+"&shopTheLook=true" : quantity.url}" scope="page" />
+            <option value="${quantity.value}"
+                <isif condition="${product.productType !== 'bundle'}">data-url="${quantityurl}"</isif>
+                ${quantity.selected ? 'selected' : ''}
+            >
+                <isprint value="${quantity.value}" encoding="off" />
+            </option>
+        </isloop>
+    </select>
+<iselse>
+      <div class="custom-qty-dropdown">
+        <div class="custom-qty-selected svg-bg-icon-arrow-down">
+            <span class="selected-value">1</span>
+        </div>
+
+        <ul class="custom-qty-list"></ul>
+
+        <!-- Original select (hidden but used for mobile) -->
+        <select class="quantity-select custom-select form-control svg-bg-icon-arrow-down d-md-none" id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
+            <isloop items="${product.quantities}" var="quantity">
+                <isset name="quantityurl" value="${pdict.shopTheLook ? quantity.url+"&shopTheLook=true" : quantity.url}" scope="page" />
+                <option value="${quantity.value}"
+                    <isif condition="${product.productType !== 'bundle'}">data-url="${quantityurl}"</isif>
+                    ${quantity.selected ? 'selected' : ''}>
+                    <isprint value="${quantity.value}" encoding="off" />
+                </option>
+            </isloop>
+        </select>
+    </div>
+</isif>

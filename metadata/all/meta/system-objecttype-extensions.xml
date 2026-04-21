@@ -158,6 +158,13 @@
             <attribute-definition attribute-id="lastModified"/>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisSelectedStoreId">
+                <display-name xml:lang="x-default">BOPIS Selected Store ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="sessionAddressBook">
                 <display-name xml:lang="x-default">Session Address Book</display-name>
                 <type>text</type>
@@ -177,6 +184,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="icmReserved">
+                <display-name xml:lang="x-default">icmReserved</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="payPayOrderNumber">
                 <display-name xml:lang="x-default">PayPay Order Number</display-name>
@@ -199,6 +212,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisSelectedStoreId"/>
+                <attribute attribute-id="icmReserved"/>
+            </attribute-group>
             <attribute-group group-id="Status">
                 <display-name xml:lang="x-default">Status</display-name>
                 <attribute attribute-id="applePayOrder"/>
@@ -2598,6 +2616,12 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="icmReserved">
+                <display-name xml:lang="x-default">icmReserved</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="isSyntheticOrder">
                 <display-name xml:lang="x-default">isSyntheticOrder</display-name>
                 <type>boolean</type>
@@ -2654,6 +2678,7 @@
                 <attribute attribute-id="threeDSReqData"/>
                 <attribute attribute-id="applePayOrder"/>
                 <attribute attribute-id="customPaymentData"/>
+                <attribute attribute-id="icmReserved"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -3396,6 +3421,18 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
+            <attribute-definition attribute-id="bopisExclusionStartDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion Start</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisExclusionEndDate">
+                <display-name xml:lang="x-default">BOPIS Exclusion End</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="SizeCode">
                 <display-name xml:lang="x-default">SizeCode</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory SizeCode for men, women and kids products.</description>
@@ -4817,6 +4854,11 @@
             </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
+            <attribute-group group-id="BOPIS">
+                <display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="bopisExclusionStartDate"/>
+                <attribute attribute-id="bopisExclusionEndDate"/>
+            </attribute-group>
             <attribute-group group-id="ExternalSearch">
                 <display-name xml:lang="x-default">Search Engine Optimization Support</display-name>
                 <attribute attribute-id="pageTitle" system="true"/>
@@ -5150,9 +5192,23 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="bopisReservationId">
+                <display-name xml:lang="x-default">bopisReservationId</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="fromStoreId">
                 <display-name xml:lang="x-default">From Store ID</display-name>
                 <description xml:lang="x-default">Links the store to the product line item for grouping shipments in the checkout process.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="fulfillmentType">
+                <display-name xml:lang="x-default">Fulfillment Type</display-name>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -6583,6 +6639,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>true</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="enableBOPIS">
+                <display-name xml:lang="x-default">to enable/disable Bopsi feature for site</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enable3DSFeature">
                 <display-name xml:lang="x-default">Enable_3DS_Feature</display-name>
                 <type>boolean</type>
@@ -6640,6 +6703,13 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>31536000</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="maxFilteredPopularSuggestions">
+                <display-name xml:lang="x-default">Max Filtered Popular Suggestions</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>2</default-value>
             </attribute-definition>
             <attribute-definition attribute-id="enableInfiniteScroll">
                 <display-name xml:lang="x-default">Enable Infinite Scroll</display-name>
@@ -6811,6 +6881,12 @@
             </attribute-definition>
             <attribute-definition attribute-id="gaiaxConfiguration">
                 <display-name xml:lang="x-default">Gaiax Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gaiaxHost">
+                <display-name xml:lang="x-default">gaiax host</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -7689,6 +7765,20 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="maxBopisQty">
+                <display-name xml:lang="x-default">Maximum quantity allowed for BOPIS</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>20</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="bopisRegionOrderObj">
+                <display-name xml:lang="x-default">Bopis Region Order Object</display-name>
+                <description xml:lang="x-default">Controls the BOPIS store display order based on the region sequence set in this configuration.</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="maxOrderQty">
                 <display-name xml:lang="x-default">MaximumOrderQuantity</display-name>
                 <type>text</type>
@@ -7755,6 +7845,11 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
+            </attribute-definition>
+                <attribute-definition attribute-id="bopisConfiguration">
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="cardTypeMap">
                 <display-name xml:lang="x-default">CardTypeMap</display-name>
@@ -7939,6 +8034,7 @@
                 <attribute attribute-id="packageTrackingURL"/>
                 <attribute attribute-id="mLinkTracking"/>
                 <attribute attribute-id="enableApplePay"/>
+                <attribute attribute-id="enableBOPIS"/>
                 <attribute attribute-id="cookieDomain"/>
                 <attribute attribute-id="enable3DSFeature"/>
                 <attribute attribute-id="3DSTimeoutSetting"/>
@@ -7978,6 +8074,7 @@
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
                 <attribute attribute-id="recentSearchCookieMaxAge"/>
+                <attribute attribute-id="maxFilteredPopularSuggestions"/>
             </attribute-group>
             <attribute-group group-id="Synthetic Config">
                 <display-name xml:lang="x-default">Synthetic Config</display-name>
@@ -8024,6 +8121,7 @@
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
                 <attribute attribute-id="gaiaxConfiguration"/>
+                <attribute attribute-id="gaiaxHost"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>
@@ -8185,6 +8283,10 @@
                 <display-name xml:lang="x-default">Card Type Mapping</display-name>
                 <attribute attribute-id="cardTypeMap"/>
             </attribute-group>
+            <attribute-group group-id="ICM">
+                <display-name xml:lang="x-default">ICM Configs</display-name>
+                <attribute attribute-id="bopisConfiguration"/>
+            </attribute-group>
             <attribute-group group-id="New Relic">
                 <display-name xml:lang="x-default">New Relic</display-name>
                 <attribute attribute-id="newRelicEnabled"/>
@@ -8197,6 +8299,11 @@
             <attribute-group group-id="FindMine">
                 <display-name xml:lang="x-default">FindMine Configuration</display-name>
                 <attribute attribute-id="fmConfiguration"/>
+            </attribute-group>
+            <attribute-group group-id="BOPIS Configurations">
+                <display-name xml:lang="x-default">BOPIS Configurations</display-name>
+                <attribute attribute-id="bopisRegionOrderObj"/>
+                <attribute attribute-id="maxBopisQty"/>
             </attribute-group>
         </group-definitions>
     </type-extension>

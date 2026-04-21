@@ -8,7 +8,7 @@
 >
     ${Resource.msg('msg.add.new.address', 'checkout', null)}
 </option>
-<isif condition="${pdict.order.shipping[0].shippingAddress}">
+<isif condition="${pdict.order.shipping[0].shippingAddress && !pdict.hideAddress && pdict.addressList.length > 0}">
     <option class="multi-shipping" disabled>${Resource.msg('msg.shipping.addresses', 'checkout', null)}</option>
     <isloop items="${pdict.order.shipping}" var="aShippingModel">
         <option class="multi-shipping" value="${aShippingModel.UUID}"

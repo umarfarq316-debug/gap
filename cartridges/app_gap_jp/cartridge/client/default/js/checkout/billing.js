@@ -36,17 +36,20 @@ function updateBillingAddressSelector(order, customer) {
         }
 
         shippings.forEach(function (aShipping) {
+            if (!order.billing.billingAddress.address) return;
             var isSelected = order.billing.matchingAddressId === aShipping.UUID;
             hasSelectedAddress = hasSelectedAddress || isSelected;
-            // Shipping Address option
-            $billingAddressSelector.append(
-                addressHelpers.methods.optionValueForAddress(aShipping, isSelected, order,
-                    {
-                        // className: "multi-shipping",
-                        type: "billing"
-                    }
-                )
-            );
+            if(!aShipping.bopisAddress) {
+                // Shipping Address option
+                $billingAddressSelector.append(
+                    addressHelpers.methods.optionValueForAddress(aShipping, isSelected, order,
+                        {
+                            // className: "multi-shipping",
+                            type: "billing"
+                        }
+                    )
+                );
+            }
         });
 
         if (customer.addresses && customer.addresses.length > 0) {

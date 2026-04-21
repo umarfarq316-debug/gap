@@ -811,6 +811,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {
@@ -1311,6 +1312,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }</preference>
             <preference preference-id="cancelReasons">[
@@ -2209,6 +2218,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {
@@ -2718,6 +2728,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }</preference>
             <preference preference-id="cancelReasons">[
@@ -3561,6 +3579,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {
@@ -4068,6 +4087,14 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
+	},
+  "express": {
+		"maxDaysToDeliver": 3,
+		"minDaysToDeliver": 2,
+		"inBusinessDays": true,
+		"withinCutoff": "-1",
+    "method": "EXPRESS",
+    "type": "PICK_UP"
 	}
 }
 </preference>
@@ -4169,6 +4196,40 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
                     "instanceGroup": "prod"
                 }
           }</preference>
+            <preference preference-id="bopisConfiguration">{
+                "gap": {
+                  "enabled": true,
+                  "market": "JP",
+                  "brand": "GAP",
+                  "dropship": false,
+                  "backorder": false,
+                  "icm": {
+                    "reserveTTLMin": 15,
+                    "client": "SFCC"
+                    }
+                  },
+                  "br": {
+                  "enabled": true,
+                  "market": "JP",
+                  "brand": "BR",
+                  "dropship": false,
+                  "backorder": false,
+                  "icm": {
+                    "reserveTTLMin": 15,
+                    "client": "SFCC"
+                    }
+                }
+          }</preference>
+            <preference preference-id="bopisRegionOrderObj">{
+              "東京": 1,
+              "関東": 2,
+              "近畿": 3,
+              "中部": 4,
+              "北海道・東北": 5,
+              "中国・四国": 6,
+              "九州・沖縄": 7
+            }</preference>
+            <preference preference-id="maxBopisQty">20</preference>
             <preference preference-id="trustKey">1798415</preference>
             <preference preference-id="user_agent_name">Gid_synthetic</preference>
             <preference preference-id="user_agent_value">Gid_Synthetic</preference>

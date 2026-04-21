@@ -809,7 +809,7 @@
         bottom: 0%;
     }
     .js-attribute-selector.attribute-selector-button.selectable.selected {
-        width: 50px;
+        min-width: 50px;
     }
 }
 
@@ -830,7 +830,8 @@
     }
 
     .longTextJS {
-        width: 90px !important;
+        min-width: 53px;
+        width: auto;
         padding: 0 !important;
     }
 
@@ -1362,5 +1363,43 @@
 
     .pr-headline {
         color: #2B2B2B !important;
+    }
+}
+
+.page[data-action="StoreInventorySearch-Show"] {
+    @include media-breakpoint-down(sm) {
+        .productmainstore .product-breadcrumb .breadcrumbs {
+            border: none !important;
+        }
+        .inventorynamestore {
+            padding-top: 16px;
+            margin-bottom: 0;
+        }
+        .product-detail .attributes {
+            margin-top: 0;
+        }
+        .attribute {
+            margin-top: 8px;
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        .inventorynamestore {
+            margin-left: 25px;
+        }
+    }
+}
+
+.storeinventorymain {
+    @include media-breakpoint-down(sm) {
+        .result-sec {
+            margin-top: 16px;
+        }
+        .form-group .custom-select.svg-bg-icon-arrow-down {
+            height: 48px;
+        }
+        .result-sec .custom-select.svg-bg-icon-arrow-down:focus {
+            height: 48px;
+        }
     }
 }

@@ -53,6 +53,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
+        var isReserved = order.custom.icmReserved;
         var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
@@ -76,7 +77,8 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj
+                            browserInfoObj,
+                            isReserved
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -547,7 +549,30 @@ function getFMOrderData(orderModel) {
  */
 function sendConfirmationEmail(order) {
     var customerNotifications  = require("*/cartridge/scripts/helpers/customerNotificationPlatform");
-    return customerNotifications.sendOrderConfirmationEmail(order);
+    var customerNotificationsBopis = require("*/cartridge/scripts/helpers/customerNotificationPlatformBopis");
+
+    var hasBopisPli = false;
+    var hasShipPli = false;
+    var shipments = order.getShipments().toArray();
+
+    shipments.forEach(function (shipment) {
+        shipment.productLineItems.toArray().forEach(function (pli) {
+            if (pli.custom.fulfillmentType === "pickup") {
+                hasBopisPli = true;
+            } else {
+                hasShipPli = true;
+            }
+        });
+    });
+
+    var isPureBopis = hasBopisPli && !hasShipPli;
+    var isMixed = hasBopisPli && hasShipPli;
+
+    if (isPureBopis || isMixed) {
+        return customerNotificationsBopis.sendBopisOrderConfirmationEmail(order);
+    } else {
+        return customerNotifications.sendOrderConfirmationEmail(order);
+    }
 }
 
 /**
@@ -924,6 +949,42 @@ function threedsHandlePayment(postAuthCustomizations, order) {
     }
 }
 
+function getOrderSummary(order) {
+    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
+    var isBopis = invHelper.getBopisFlags(order);
+
+    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
+    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
+    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
+    var shippingTax = Number(order.getAdjustedShippingTotalTax().value);
+
+    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
+    var qualifiesFreeShipping = false;
+
+    if (isBopis.purePickup) {
+        qualifiesFreeShipping = true;
+    } else if (isBopis.mixed && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
+        qualifiesFreeShipping = true;
+    }
+
+    if (qualifiesFreeShipping) {
+        shippingNet = 0;
+        shippingTax = 0;
+    }
+
+    return {
+        merchGross: merchGross,
+        merchTax: merchTax,
+        shippingNet: shippingNet,
+        shippingTax: shippingTax,
+        totalGross: merchGross + shippingNet + shippingTax,
+        totalTax: merchTax + shippingTax,
+        shippingPrice: shippingNet + shippingTax
+    };
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -939,5 +1000,6 @@ module.exports = Object.assign(module.superModule, {
     getFMOrderData: getFMOrderData,
     handle3dsPayment: handle3dsPayment,
     handleIdentifyResponse: handleIdentifyResponse,
-    threedsHandlePayment: threedsHandlePayment
+    threedsHandlePayment: threedsHandlePayment,
+    getOrderSummary: getOrderSummary
 });

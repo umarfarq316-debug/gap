@@ -69,14 +69,16 @@ module.exports = {
         return request;
     },
     recalculateApplePayTotals: function (basket, totalObj, request) {
-        var amount, tax = 0, standardShipping, total;
+        var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+        basketCalculationHelpers.calculateTaxes(basket);
+        var amount = 0, tax = 0, standardShipping = 0, total = 0;
         request.forEach(function (lineItem) {
             if (lineItem.label == "Merchandise" || lineItem.label == "商品合計") {
-                amount = parseInt(lineItem.amount);
+                amount = parseInt(basket.adjustedMerchandizeTotalGrossPrice.value - basket.adjustedMerchandizeTotalTax.value);
             } else if (lineItem.label == "Tax" || lineItem.label == "消費税") {
-                tax = parseInt(lineItem.amount);
+                tax = parseInt(basket.adjustedMerchandizeTotalTax.value);
             } else if (lineItem.label == "Standard Shipping" || lineItem.label == "通常配送") {
-                standardShipping = parseInt(lineItem.amount);
+                standardShipping = parseInt(basket.adjustedShippingTotalPrice.value);
             }
         });
         total = amount + tax + standardShipping;

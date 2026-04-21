@@ -1,0 +1,80 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="miniCart" value="${false}" scope="page" />
+<div class="card order-product-summary">
+    <div class="card-body">
+        <div class="row leading-lines d-none">
+            <div class="col-6 start-lines">
+                <span class="order-receipt-label grand-total-label">${Resource.msgf('label.number.items.in.cart','cart', null, pdict.order.items.totalQuantity)}</span>
+            </div>
+            <div class="col-6 end-lines">
+                <span class="grand-total-price">${pdict.order.totals.subTotal}</span>
+            </div>
+        </div>
+        <div class="product-summary-block">
+            <h4 class="title bxsh-bottom d-none">
+                <isprint value="${Resource.msg('ordered.items', 'checkout', null)}" encoding="on" />
+            </h4>
+            <div class="new-card-header">
+                <span class="prod-count">${Resource.msgf('heading.order.confirmation.pickup', 'checkout', null, pdict.pickupCount)}</span>
+            </div>
+            <div class="store-info-wrap">
+                <div class="store-address-wrap mb-2">
+                    <div class="store-address-label"><isprint value="${Resource.msg("label.input.name.profile", "forms", null)}" /> </div>
+                    <div class="store-address-details">
+                       <isprint value="${pdict.pickupFullName}" encoding="on" />
+                    </div>
+                </div>
+                <div class="store-address">
+                    <div class="store-name" >${pdict.store.name}</div>
+                </div>
+                <div class="store-address-wrap">
+                    <div class="store-address-label">${Resource.msg('heading.store.address.label', 'checkout', null)}</div>
+                    <div class="store-address-details">
+                        <p><isprint value="${'〒' + pdict.store.postalCode.replace('-', '&#8209;')}" encoding="off" /></p>
+                        <p>
+                            <isprint value="${pdict.store.stateCode}" encoding="on" />
+                            <isprint value="${pdict.store.city}" encoding="on" />
+                            <isprint value="${pdict.store.address1}" encoding="on" />
+                            <isprint value="${pdict.store.address2}" encoding="on" />
+                        </p>
+                    </div>
+                </div>
+                <div id="store-open-hours-details" class="store-open-hours-details">
+                    <a data-bs-toggle="collapse" href="#bopis-slected-store-opening-hour-collapse" aria-expanded="false" aria-controls="bopis-slected-store-opening-hour-collapse" class="bg-white text-left bopisTabCart tablinks mobile-collapsible">
+                        <div class="d-flex text-black-100">
+                            <div class="today-store-hour-label">
+                                <div id="selected-store-name">${Resource.msg('heading.store.hours.today.label', 'checkout', null)}</div>
+                            </div>
+                            <div class="right-header p-0" id="current-day-opening-time"></div>
+                        </div>
+                    </a>
+                    <div id="bopis-slected-store-opening-hour-collapse" class="bopis-slected-store-opening-hour-collapse mt-1 collapse collapse-content" data-parent="#bopis-slected-store-opening-hour-collapse" role="tabpanel" aria-labelledby="heading-material">
+                        <isprint value="${pdict.store.storeHours}" encoding="off"/>
+                    </div>
+                </div>
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <iscontentasset aid="note-section-orderconfirmation-gap" />
+                <iselse/>
+                    <iscontentasset aid="note-section-orderconfirmation-br" />
+                </isif>
+            </div>
+            <isloop items="${pdict.order.shipping}" var="shippingModel">
+                <div class="shipment-block">
+                    <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                        <isif condition="${lineItem.bopis.fulfillmentType === "pickup"}">
+                            <isif condition="${lineItem.bonusProductLineItemUUID === 'bonus'}">
+                                <div class="card ${miniCart ? 'bonus-product-line-item' : ''} uuid-${lineItem.UUID}">
+                                    <div class="card-body">
+                                        <isinclude template="checkout/productCard/bonusProductCard" />
+                                    </div>
+                                </div>
+                            <iselse>
+                                <isinclude template="checkout/productCard/summaryProductCardBopis" />
+                            </isif>
+                        </isif>
+                    </isloop>
+                </div>
+            </isloop>
+        </div>
+    </div>
+</div>
