@@ -141,6 +141,17 @@ server.replace(
 
         COHelpers.recalculateBasket(currentBasket);
 
+        if (!empty(currentBasket.paymentInstrument)) {
+            Transaction.wrap(function () {
+                var paymentInstruments = currentBasket.getPaymentInstruments();
+                collections.forEach(paymentInstruments, function (item) {
+                    if (item.getPaymentMethod() == "GIFT_CARD") {
+                        currentBasket.removePaymentInstrument(item);
+                    }
+                });
+            });
+        }
+
         var guestCustomerForm = COHelpers.prepareCustomerForm("coCustomer");
         var registeredCustomerForm = COHelpers.prepareCustomerForm("coRegisteredCustomer");
         var shippingForm = server.forms.getForm("shipping");
