@@ -53,7 +53,7 @@
                 <isprint value="${pdict.couponDetails.coupon.content}" encoding="off" />
             </p>
             <div class="">
-                <div class="mt-0">
+                <div class="mt-0 copytextcoupon">
                     <label class="form-label fw-bold labelboldloya">オンラインストアクーポンコード</label>
                     <div class="input-group" style="height: 56px;">
                         <input type="text" id="couponCode" class="form-control" style="background: #F7F7F8;" value="${pdict.couponDetails.coupon.couponCode}" readonly>
