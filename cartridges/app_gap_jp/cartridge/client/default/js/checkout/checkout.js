@@ -318,7 +318,7 @@ var address = require("../components/address");
             const $stickyPlaceOrderBtn = $(".order-review-actions .sticky-place-order-btn");
             const $stickyPaypayBtn = $(".order-review-actions .paypay-button");
 
-            if (method === "creditCardSection" || method === "giftcardCreditcardMixed") {
+            if (method === "creditCardSection" || method === "giftcardCreditcardMixed" || method === "giftcardonly") {
                 $placeOrderBtn.removeClass("d-none");
                 $paypayBtn.addClass("d-none");
                 $stickyPlaceOrderBtn.removeClass("d-none");
@@ -722,10 +722,22 @@ var address = require("../components/address");
                             method: "POST",
                             data: paymentForm,
                             success: function (data) {
+                                if (!data.error) {
+                                    $("body").trigger("checkout:enableButton", ".next-step-button button");
+                                    $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment" });
+                                    scrollAnimate();
+                                    defer.resolve(data);
+                                } else {
+                                    $("body").trigger("checkout:enableButton", ".next-step-button button");
+                                    defer.reject(data);
+                                }
+                            },
+                            error: function (err) {
                                 $("body").trigger("checkout:enableButton", ".next-step-button button");
+                                defer.reject(err.responseJSON);
                             }
                         });
-                        return true;
+                        return defer;
                     }
 
                     $(document).off("after:tokenize").on("after:tokenize", function (event, creditCardData) { // eslint-disable-line
@@ -1487,6 +1499,18 @@ var exports = {
                     $(".place-order").show();
                     $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
                     sessionStorage.setItem("selectedPaymentMethod", 'giftcardCreditcardMixed');
+                    $(".next-step-button-payment").removeClass("payPaySection");
+                    if ($('.check-isBopis').val() < 1) {
+                        $('#billingAddressSelector').val('').trigger('change');
+                    }
+                } else if (selectedMethod === "GIFT_CARD"){
+                    $(".place-order").show();
+                    $(".paypay-button").hide();
+				    $(".paypay-logo-image").hide();
+                    $(".payment-details").show();
+                    $(".place-order").show();
+                    $(".order-review-actions .sticky-place-order-btn").show().removeClass("d-none");
+                    sessionStorage.setItem("selectedPaymentMethod", 'giftcardonly');
                     $(".next-step-button-payment").removeClass("payPaySection");
                     if ($('.check-isBopis').val() < 1) {
                         $('#billingAddressSelector').val('').trigger('change');
