@@ -5,7 +5,7 @@
             <isif condition="${attr.id === 'color'}">
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                     <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
-                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                        <isprint value="${Resource.msg("label.color", "common", null)}" />
                         <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
                             <span class="selected-color">
                                 <isprint value="${pdict.colorSwatches.selectedColor.displayValue + ' (' + pdict.colorSwatches.selectedColor.displayColorCode + ')'}" />
@@ -64,7 +64,7 @@
     <iselse>
         <!-- Select <Attribute> Label -->
         <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
-            <isprint value="${attr.displayName}" encoding="off" /> : <span class="please-select ${attr.id} ${attr.hideAttribute ? 'd-none': ''}"> ${Resource.msg("label.please.select", "common", null)} </span>
+            <isprint value="${attr.displayName}" encoding="off" />  <span class="please-select ${attr.id} ${attr.hideAttribute ? 'd-none': ''}"> ${Resource.msg("label.please.select", "common", null)} </span>
         </label>
 
         <!-- Attribute Values Drop Down Menu -->

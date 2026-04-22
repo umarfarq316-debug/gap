@@ -2236,8 +2236,11 @@
             }
         }
     }
-    .storebopislabel {
+    label.storebopislabel {
         margin-top: -3px;
+        color: $davy;
+        font-size: 16px !important;
+        font-weight: 400;
     }
     .bopisSelectorMobile {
         .line-item-total-price, hr.line-header-divider {
@@ -2329,6 +2332,7 @@
                 background-image: url($icon-arrow-black);
                 box-shadow: none;
                 border-radius: 6px 6px 0 0;
+                margin-bottom: 0;
             }
         }
     }

@@ -5,7 +5,7 @@
             <isif condition="${attr.id === 'color'}">
                 <isif condition="${pdict.colorSwatches && pdict.colorSwatches.groups.length > 0}">
                     <div class="selected-color-name ${pdict.colorSwatches.selectedColor ? "" : "d-none"}">
-                        <isprint value="${Resource.msg("label.color", "common", null)}" />:
+                        <span class="selected-color-label"> <isprint value="${Resource.msg("label.color", "common", null)}" /> </span>
                         <isif condition="${pdict.colorSwatches.selectedColor && pdict.colorSwatches.selectedColor.displayValue}">
                             <span class="quick-view-selected-color">
                                 <isprint value="${pdict.colorSwatches.selectedColor.displayValue}" />
@@ -101,7 +101,7 @@
         <div class="attributeslengthJS">
             <!-- Select <Attribute> Label -->
             <label class="variation-attribute-label ${attr.id} ${attr.hideAttribute ? "d-none": ""} ${(attr.id === "size2" && attr.values.length == 1) ? "d-none" :""}" for="${attr.id}-${loopState && loopState.count ? loopState.count : "1" }">
-                <isprint value="${attr.displayName}" encoding="off" />:
+                <isprint value="${attr.displayName}" encoding="off" />
             </label>
 
             <!-- Attribute Values Drop Down Menu -->
@@ -112,6 +112,11 @@
                         ${attr.hideAttribute ? "d-none default-attr": ""} ${attrValue.selected ? "selected" : ""} ${attrValue.clientSelectable ? "client-selectable" : ""} ${(attr.id === "size2" && attr.values.length == 1) ? "d-none" :""}"
                 >
                     <isprint value="${attrValue.displayValue}" encoding="off" />
+                    <isif condition="${!isGapBrand}">
+                        <svg class="oos-slash d-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </isif>
                 </button>
             </isloop>
         </div>
