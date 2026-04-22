@@ -1543,4 +1543,20 @@ server.get(
     }
 );
 
+server.get("ReturnPage", function(req, res, next) {
+    res.render("account/returnPage", {
+        breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.edit", "account", null),
+                    url: URLUtils.url("Account-ReturnPage").toString()
+                }
+            ]
+    });
+    next();
+});
+
 module.exports = server.exports();

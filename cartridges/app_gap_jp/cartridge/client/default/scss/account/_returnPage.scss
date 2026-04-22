@@ -1,0 +1,71 @@
+.return-form {
+    .breadcrumbs {
+        padding: rem-calc(16 48) !important;
+        margin: rem-calc(0);
+    }
+
+    .breadcrumb {
+        border-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding-left: rem-calc(30);
+        }
+
+        a {
+            text-decoration: none;
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+            color: $tundora;
+        }
+
+        .separator {
+            display: inline-block;
+
+            &:last-of-type {
+                display: none;
+            }
+
+            color: $gray42;
+            font-family: $font-helvetica-neue-lt-pro;
+        }
+    }
+
+    .breadcrumb-item {
+        color: $davy;
+        font-family: "heisei-kaku-gothic-std";
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .title {
+        font-size: rem-calc(23);
+        font-weight: 300;
+        color: $nero;
+    }
+
+    .return-form-body {
+        border-radius: rem-calc(4);
+        border: 1px solid $bright-gray;
+
+        .info {
+            font-size: rem-calc(16);
+            color: $tundora;
+            line-height: 1.5;
+
+            .link {
+                font-size: rem-calc(12);
+                text-decoration: underline;
+                color: $tundora;
+
+                &:hover {
+                    color: $black;
+                }
+            }
+        }
+
+        .disclaimer {
+            font-size: rem-calc(12);
+            color: $nero;
+        }
+    }
+}

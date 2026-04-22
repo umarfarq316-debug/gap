@@ -1,0 +1,87 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+
+
+    <div class="Wrapper return-form">
+
+        <!---Breadcrumbs--->
+        <isif condition="${isGapBrand}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap" />
+        <iselse/>
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs" />
+        </isif>
+
+        <div class="container my-5 col-lg-6">
+            <!-- Title -->
+            <h1 class="title mb-2">
+                返品受付フォーム
+            </h1>
+
+            <div class="return-form-body p-4 d-flex flex-column gap-3">
+                <!-- Info Section -->
+                <div class="info">
+                    <p class="mb-1">
+                        2種類ベンダーあるよ の説明。お店で返したい人はこちら。ヤマトなら、すぐ 次へ<br />
+                        SMARIなら、どのオーダーID？
+                    </p>
+                    <a href="#" class="link">
+                        SMARIサービスのご利用方法
+                    </a>
+                </div>
+
+                <!-- Vendor Selection -->
+                <div class="form-group">
+                    <label class="form-label font-weight-bold">
+                        返品ベンダーを選択する *
+                    </label>
+
+                    <!-- Yamato -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="vendor" id="yamato">
+                        <label class="form-check-label" for="yamato">
+                            ヤマト
+                        </label>
+                        <div class="mt-2 ml-4">
+                            <img src="https://placehold.co/181x20" alt="Yamato Logo">
+                        </div>
+                    </div>
+
+                    <!-- Smari -->
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="vendor" id="smari">
+                        <label class="form-check-label" for="smari">
+                            スマリ(Smari)
+                        </label>
+
+                        <div class="mt-2 ml-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div>
+                                    <img src="https://placehold.co/96x17" alt="">
+                                    <div class="small text-muted">一部店舗のみ</div>
+                                </div>
+                                <img src="https://placehold.co/59x17" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <button class="btn btn-primary btn-block">
+                    返品手続きを進める
+                </button>
+
+                <!-- Disclaimer -->
+                <p class="disclaimer">
+                    上記はヤマトホールディングス株式会社の登録商標です。
+                </p>
+            </div>
+        </div>
+    </div>
+</isdecorate>

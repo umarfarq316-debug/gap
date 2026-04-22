@@ -8,7 +8,7 @@
                 <isprint value="${Resource.msg('label.returns','account',null)}" encoding="on" />
             </span>
         </h2>
-        <a href="${pdict.returnLink}">
+        <a href="${URLUtils.url('Account-ReturnPage')}" class="btn btn-link">
             <isinlinesvg svg_src="icon-chevron-down" svg_width="24" />
         </a>
     </div>
