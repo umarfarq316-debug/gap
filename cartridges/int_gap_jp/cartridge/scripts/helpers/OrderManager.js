@@ -1080,6 +1080,39 @@ OrderManager.prototype = {
                         }
                     }
                 }
+            } else if (this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray().length > 0){
+                var  gcPaymentInstruments =this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray();
+                for (var currentPaymentInstrument of gcPaymentInstruments) {
+                    var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.gcAuthResponse);
+    
+                    var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.gift_cards[0];
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
+                    paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
+                    var payment_status = paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE;
+                    payment_status == Enums.PaymentStatus.SOFTDECLINE ? Enums.PlaceOrderStatus.SOFTDECLINE : payment_status;
+                    var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
+                    var gcData = JSONHelper.parse(paymentTransaction.custom.gcData);
+                    var expiryDate = null;
+                    if (!empty(gcData) && !empty(gcData.expiryDate)) {
+                        var dateObj = new Date(gcData.expiryDate);
+                        var month = ('0' + (dateObj.getMonth() + 1)).slice(-2); // MM
+                        var year = dateObj.getFullYear();
+                        expiryDate = month + '/' + year;
+                    }
+                   
+                    paymentInfo.push({
+                        status: payment_status,
+                        mode: mode,
+                        identifier: paymentTransaction.custom.giftcardNumber,
+                        identifier_format: Enums.GiftCard.identifier_format,
+                        identifier_type:Enums.GiftCard.identifier_type,
+                        amount: paymentTransaction.amount.value,
+                        expiry: expiryDate,
+                        display_number: paymentTransaction.custom.giftcardLastFour,
+                        address: address
+                    });
+                }
             } else {
                 // Handle Credit Card Instruments
                 var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
