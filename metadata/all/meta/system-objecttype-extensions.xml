@@ -165,13 +165,6 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
-            <attribute-definition attribute-id="bopisSelectedBrand">
-                <display-name xml:lang="x-default">BOPIS Selected Brand</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="sessionAddressBook">
                 <display-name xml:lang="x-default">Session Address Book</display-name>
                 <type>text</type>
@@ -222,7 +215,6 @@
             <attribute-group group-id="BOPIS">
                 <display-name xml:lang="x-default">BOPIS</display-name>
                 <attribute attribute-id="bopisSelectedStoreId"/>
-                <attribute attribute-id="bopisSelectedBrand"/>
                 <attribute attribute-id="icmReserved"/>
             </attribute-group>
             <attribute-group group-id="Status">
@@ -5215,6 +5207,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="fulfillmentType">
+                <display-name xml:lang="x-default">Fulfillment Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="preOrderUUID">
                 <display-name xml:lang="x-default">pre order uuid</display-name>
                 <description xml:lang="x-default">this custom attribute captures the original product line item uuid before it is part of an placed order</description>
@@ -5420,27 +5419,6 @@
             </attribute-definition>
         </system-attribute-definitions>
         <custom-attribute-definitions>
-            <attribute-definition attribute-id="fulfillmentType">
-                <display-name xml:lang="x-default">Fulfillment Type</display-name>
-                <type>enum-of-string</type>
-                <value-definitions>
-                    <value-definition default="true">
-                        <display xml:lang="x-default">Ship</display>
-                        <value>ship</value>
-                    </value-definition>
-                    <value-definition>
-                        <display xml:lang="x-default">Pickup</display>
-                        <value>pickup</value>
-                    </value-definition>
-                </value-definitions>
-            </attribute-definition>
-            <attribute-definition attribute-id="storeId">
-                <display-name xml:lang="x-default">Pickup Store ID</display-name>
-                <type>string</type>
-                <mandatory-flag>false</mandatory-flag>
-                <externally-managed-flag>false</externally-managed-flag>
-                <min-length>0</min-length>
-            </attribute-definition>
             <attribute-definition attribute-id="familyStatus">
                 <display-name xml:lang="x-default">Family Status</display-name>
                 <type>enum-of-string</type>
@@ -6727,6 +6705,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>31536000</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="maxFilteredPopularSuggestions">
+                <display-name xml:lang="x-default">Max Filtered Popular Suggestions</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>2</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableInfiniteScroll">
                 <display-name xml:lang="x-default">Enable Infinite Scroll</display-name>
                 <description xml:lang="x-default">This Boolean toggles the option for infinite scrolling or pagination from within the search grid.</description>
@@ -6897,6 +6882,12 @@
             </attribute-definition>
             <attribute-definition attribute-id="gaiaxConfiguration">
                 <display-name xml:lang="x-default">Gaiax Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gaiaxHost">
+                <display-name xml:lang="x-default">gaiax host</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -8084,6 +8075,7 @@
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
                 <attribute attribute-id="recentSearchCookieMaxAge"/>
+                <attribute attribute-id="maxFilteredPopularSuggestions"/>
             </attribute-group>
             <attribute-group group-id="Synthetic Config">
                 <display-name xml:lang="x-default">Synthetic Config</display-name>
@@ -8130,6 +8122,7 @@
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
                 <attribute attribute-id="gaiaxConfiguration"/>
+                <attribute attribute-id="gaiaxHost"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>

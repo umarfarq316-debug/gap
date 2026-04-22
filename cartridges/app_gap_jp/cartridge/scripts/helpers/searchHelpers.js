@@ -476,31 +476,39 @@ base.search = function (req, res) {
 };
 
 base.getFilteredSuggestions = function (popularSuggestions, regex) {
+    // Get max number of suggestions from preferences
+    var maxFilteredPopularSuggestions = preferences.getValue("maxFilteredPopularSuggestions");
     var filteredPopularSuggestions = [];
-    filteredPopularSuggestions.available = true;
-    for (var i = 0; i < popularSuggestions.phrases.length; i++) {
-        var p_suggestion = popularSuggestions.phrases[i];
-        let parts = p_suggestion.value.split(regex);
-        parts.map(part => {
-            if (part.match(regex)) {
-                filteredPopularSuggestions.push(p_suggestion);
-            }
+    var phrases = (popularSuggestions && popularSuggestions.phrases) || [];
+    
+    for (var i = 0; i < phrases.length && filteredPopularSuggestions.length < maxFilteredPopularSuggestions; i++) {
+        var suggestion = phrases[i].value;
+
+        regex.lastIndex = 0;
+        if (!regex.test(suggestion)) continue; 
+
+        // Reset and build highlighted string
+        regex.lastIndex = 0;
+        var highlighted = "";
+        var last = 0, match;
+        
+        while ((match = regex.exec(suggestion))) {  
+            highlighted += "<b>" + suggestion.slice(last, match.index) + "</b>"; // 
+            highlighted += match[0];    // matched part normal
+            last = regex.lastIndex;
+        }
+
+        // Add remaining part
+        highlighted += "<b>" + suggestion.slice(last) + "</b>";
+
+        filteredPopularSuggestions.push({
+            url: phrases[i].url,
+            value: highlighted
+           
         });
     }
 
-    filteredPopularSuggestions.forEach(popular => {
-        // Wrap the unmatched parts with <b> tags
-        let parts = popular.value.split(regex);
-        popular.value = parts.map(part => {
-            // If the part matches the search terms, leave it unbolded
-            if (part.match(regex)) {
-                return part;
-            }
-            // Otherwise, wrap it in <b> tags
-            return `<b>${part}</b>`;
-        }).join('');
-    });
-
+    filteredPopularSuggestions.available = filteredPopularSuggestions.length > 0;
     return filteredPopularSuggestions;
 };
 

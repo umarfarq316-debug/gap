@@ -495,8 +495,7 @@
         top: 0;
         display: none;
         overflow: hidden;
-        z-index: 9;
-
+        z-index: 30;
         @include media-breakpoint-down(lg) {
             display: none;
         }

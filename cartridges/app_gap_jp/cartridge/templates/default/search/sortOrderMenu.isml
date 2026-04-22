@@ -8,19 +8,35 @@
         <iselse>
             <isinlinesvg svg_src="icon-sort" class="icon-sort" svg_width="24" />
         </isif>
-        <select name="sort-order" class="sort-by-list custom-select form-custom-select" aria-label="${Resource.msg('label.sort.by', 'search', null)}">
-            <option value="" data-id="" disabled selected hidden>
-                <isprint value="${Resource.msg('label.sort.by', 'search', null)}" encoding="off" />
-            </option>
-            <isloop items="${pdict.productSearch.productSort.options}" var="option">
-                <option class="sort-options ${option.id}" value="${option.url}"
-                    data-id="${option.id}"
-                    ${pdict.productSearch.productSort.ruleId === option.id ? 'selected' : '' }
-                >
-                    <isprint value="${option.displayName}" encoding="off" />
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <select name="sort-order" class="sort-by-list custom-select form-custom-select" aria-label="${Resource.msg('label.sort.by', 'search', null)}">
+                <option value="" data-id="" disabled selected hidden>
+                    <isprint value="${Resource.msg('label.sort.by', 'search', null)}" encoding="off" />
                 </option>
-            </isloop>
-        </select>
+                <isloop items="${pdict.productSearch.productSort.options}" var="option">
+                    <option class="sort-options ${option.id}" value="${option.url}"
+                        data-id="${option.id}"
+                        ${pdict.productSearch.productSort.ruleId === option.id ? 'selected' : '' }
+                    >
+                        <isprint value="${option.displayName}" encoding="off" />
+                    </option>
+                </isloop>
+            </select>
+        <iselse/>
+            <span name="sort-order" id="sortByBtn" class="sort-by-list custom-select form-custom-select" aria-label="${Resource.msg('label.sort.by', 'search', null)}" aria-haspopup="listbox" aria-expanded="false">
+                <isprint value="${Resource.msg('label.sort.by', 'search', null)}" />
+                <ul role="listbox">
+                    <isloop items="${pdict.productSearch.productSort.options}" var="option">
+                        <li role="option" aria-selected="${pdict.productSearch.productSort.ruleId === option.id}" >
+                            <a href="${option.url}">
+                                <isprint value="${option.displayName}" />
+                            </a>
+                        </li>
+                    </isloop>
+                </ul>
+            </span>
+        </isif>
+
         <isif condition="${brandHelper.isGAPBrand()}">
             <div class="sort-by-arrows triangle triangle-up"><img src="${URLUtils.staticURL('/images/chevron-down.svg')}" style="width: 24px; margin-top: -8px; height: 24px;"  alt="cart icon" /></div>
         <iselse>

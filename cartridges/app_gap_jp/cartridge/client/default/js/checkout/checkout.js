@@ -177,9 +177,25 @@ var address = require("../components/address");
                 $("#shipping-lname").val(lastName);
             }
 
+            function updateNameFromSelectAddress() {
+                const $select = $("#shipmentSelector-default");
+                const $selected = $select.find("option:selected");
+                if ($("#shipping-lname").val() == "" || $("#shipping-fname").val() == "") {
+                    // Get values from data attributes
+                    const firstName = $selected.data("first-name") || "";
+                    const lastName  = $selected.data("last-name") || "";
+
+                    // Clear and apply
+                    $("#shipping-fname").val("");  
+                    $("#shipping-fname").val(firstName);
+                    $("#shipping-lname").val("");
+                    $("#shipping-lname").val(lastName);
+                }
+            }
+
             // Run on page load
             $(document).ready(function () {
-                updateNameFromSelect();
+                updateNameFromSelectAddress();
             });
 
             // Run on change
@@ -288,6 +304,10 @@ var address = require("../components/address");
                         if (data.error) {
                             window.location.href = data.redirectUrl;
                         }
+                    },
+                    complete: function () {
+                        $.spinner().stop();
+                        $(".custom-spinner-text").remove();
                     }
                 });
             });
@@ -353,6 +373,7 @@ var address = require("../components/address");
         function resetBillingAddressBOPIS() {
             if ($('.check-isBopis').val() < 1) {
                 $('#billingAddressSelector').val('').trigger('change');  
+                $(".address-selector-block").remove();
             }
         }
 

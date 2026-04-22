@@ -1,10 +1,10 @@
-<div class="applied-filters d-flex align-items-center">
+<div class="applied-filters d-flex ${IsGAPBrand ? 'align-items-center' : 'flex-lg-row-reverse'}">
     <div class="applied-filters-container">
         <isset name="selectedFilters" value="${require("*/cartridge/scripts/helpers/refinements").getSelectedRefinements(pdict.productSearch.refinements)}" scope="page" />
         <div class="applied-filters-chips d-flex justify-content-start">
             <isloop items="${selectedFilters}" var="filter" status="loopstatus">
                 <isif condition="${filter.type!=="category"}">
-                    <div class="selected-refinement badge rounded-pill border-1" data-href="${filter.url}">
+                    <div class="selected-refinement badge ${IsGAPBrand ? 'rounded-pill' : ''} border-1" data-href="${filter.url}">
                         <span>
                             <isprint value="${filter.displayValue}" encoding="off" />
                         </span>

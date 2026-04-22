@@ -209,7 +209,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             }
             li.dropdown-item.dropdown.nav-subcategory a.dropdown-collapse {
                 color: $black;
-                font-family: 'Lynstone';
+                font-family: $font-primary;
                 &:hover {
                     color: $grey5;
                     text-decoration: none;
@@ -222,6 +222,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                 }
                 @include media-breakpoint-up(md) {
                     border-bottom: 0.5px solid #929292;
+                    font-weight: 700;
                 }
             }
         }
@@ -317,7 +318,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
             position: fixed;
             top: 0;
             width: 100%;
-            z-index: 9;
+            z-index: 42;
             color: $black;
 
             .header-logo {
