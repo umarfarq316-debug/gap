@@ -234,7 +234,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var authResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
         var isApplePayOrder = currentBasket && currentBasket.custom.applePayOrder === "yes" ? true : false;
         if (giftCardAuthFraudResponse && 'error' in giftCardAuthFraudResponse) {
-            rescode = ccAuthFraudResBody.responseCode;
+            rescode = giftCardAuthFraudResponse.responseCode;
             if (rescode !== 400) {
                 error = false;
             }
@@ -245,26 +245,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             //let the order get placed. Do not throw error
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
-        }
-
-        var giftCards = authResponse.authorizations && authResponse.authorizations.gift_cards ? authResponse.authorizations.gift_cards : null;
-        var giftCardAuth = giftCards && giftCards.length > 0 ? giftCards[0]: null;
-
-        if (!giftCardAuth) {
-            return {
-                error: true,
-                errorMessage: Resource.msg("error.technical", "checkout", null),
-            };
-        }
-
-        // Validate GC authorization
-        if (!giftCardAuth.details ||
-            giftCardAuth.details.response_code !== "AUTHORIZED") {
-            return {
-                error: true,
-                rescode: giftCardAuth.details ? giftCardAuth.details.response_code: null,
-                errorMessage: Resource.msg("error.technical", "checkout", null),
-            };
         }
 
         // Extract fraud result
@@ -278,6 +258,12 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
                 //set fraud status code
                 giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
             }
+        }
+
+        if(giftCardAuthFraudResponse.status = "SERVICE_UNAVAILABLE"){
+            giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse);
+            //set fraud status code
+            giftCardsetFraudStatusCode(paymentInstrument, fraudValidationCode, order);
         }
 
     } catch (e) {
