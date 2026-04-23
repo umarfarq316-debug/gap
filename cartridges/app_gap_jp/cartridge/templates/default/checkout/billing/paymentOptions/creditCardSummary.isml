@@ -1,4 +1,7 @@
-<div class="credit-card-general-info d-flex">
+<span class="card-info-title d-block pb-1">
+    <isprint value="${Resource.msg('payment.credit.card.title', 'payment', null)}" encoding="on" />
+</span>
+<div class="credit-card-general-info d-flex mb-1">
     <isif condition="${payment.cardTypeImage}">
         <span class="credit-card-image d-inline-block">
             <img class="card-image card-image-${payment.cardTypeImage.alt.toLowerCase()}" src="${payment.cardTypeImage.src}" alt="${payment.cardTypeImage.alt}">

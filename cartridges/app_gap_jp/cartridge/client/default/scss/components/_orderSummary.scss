@@ -453,10 +453,6 @@
     }
 
     .payment-details {
-        display: flex;
-        gap: 1.6rem;
-        margin-top: rem-calc(4);
-
         .card-type {
             width: 4rem;
             background-repeat: no-repeat;
@@ -651,3 +647,21 @@
 .store-timmings-details .right-header {
         padding-right: 32px;
     }
+
+.gift-card-billing-details {
+    box-shadow: inset 0 0.1rem 0 $bright-gray;
+
+    .gift-card-billing-details-title {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+    }
+    .gift-card-number-billing-details {
+        line-height: rem-calc(20);
+        .svg-icon-gift-card {
+            display: flex;
+            height: rem-calc(20);
+            margin-right: 8px;
+        }
+    }
+}

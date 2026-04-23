@@ -1,10 +1,7 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <iscomment>  Payment information  </iscomment>
 <isif condition="${!empty(pdict.order.billing.payment.selectedPaymentInstruments)}">
-    <div class="summary-details card-section card-items-billing pt-2">
-        <span class="summary-section-label payment-info-label card-info-title d-block pb-1">
-            <isprint value="${Resource.msg('label.order.payment.title', 'confirmation', null)}" encoding="off" />
-        </span>
+    <div class="summary-details card-section card-items-billing">
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
         <isif condition="${pdict.paymentMode === 'APPLE_PAY'}">
             <div class="confirm-msg-conent-asset mt-2">
@@ -31,19 +28,18 @@
 </isif>
 
 <iscomment> Billing Address Details </iscomment>
-<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
-    <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
-        <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
-        <isif condition="${address && (!empty(address.firstName) || !empty(address.lastName) || !empty(address.postalCode))}">
-            <div class="summary-details billing card-section card-items-billing-address pt-2">
-                <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
-                <isinclude template="checkout/billing/billingAddressSummary" />
-                <isif condition="${address && address.phone}">
-                    <div class="billing-phone">
-                        <isprint value="${address.phone}" encoding="on" />
-                    </div>
-                </isif>
-            </div>
-        </isif>
+<isset name="showBillingAddress" value="${pdict.order.billing.payment.selectedPaymentInstruments && pdict.order.billing.payment.selectedPaymentInstruments.some(p => p.paymentMethod === 'CREDIT_CARD' || p.paymentMethod === 'REDEEM')}" scope="page"/>
+<isif condition="${showBillingAddress}">
+    <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
+    <isif condition="${address && (!empty(address.firstName) || !empty(address.lastName) || !empty(address.postalCode))}">
+        <div class="summary-details billing card-section card-items-billing-address pt-2">
+            <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
+            <isinclude template="checkout/billing/billingAddressSummary" />
+            <isif condition="${address && address.phone}">
+                <div class="billing-phone">
+                    <isprint value="${address.phone}" encoding="on" />
+                </div>
+            </isif>
+        </div>
     </isif>
-</isloop>
+</isif>

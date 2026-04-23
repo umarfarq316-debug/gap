@@ -613,8 +613,13 @@
 }
 
 .confirm-details.new-card {
-    .card-items-billing, .card-items-billing-address {
+    .card-items-billing-address{
         padding-bottom: 16px;
+        border-bottom: 1px solid #e6e9e7;
+    }
+
+    .card-items-billing:has(.payment-details > *) {
+        padding: 16px 0;
         border-bottom: 1px solid #e6e9e7;
     }
     .card-section-order-details {
