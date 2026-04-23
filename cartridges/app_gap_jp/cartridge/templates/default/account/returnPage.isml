@@ -1,5 +1,6 @@
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+<isset name="brandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
 
 <isdecorate template="common/layout/page">
     <isscript>
@@ -19,67 +20,78 @@
         </isif>
 
         <div class="container my-5 col-lg-6">
-            <!-- Title -->
             <h1 class="title mb-2">
-                返品受付フォーム
+                ${Resource.msg('return.title', 'returnPage', null)}
             </h1>
 
-            <div class="return-form-body p-4 d-flex flex-column gap-3">
-                <!-- Info Section -->
+            <div class="return-form-body p-4 d-flex flex-column gap-4">
                 <div class="info">
-                    <p class="mb-1">
-                        2種類ベンダーあるよ の説明。お店で返したい人はこちら。ヤマトなら、すぐ 次へ<br />
-                        SMARIなら、どのオーダーID？
-                    </p>
+                    <div class="mb-1">
+                        <div class="line1">
+                            ${Resource.msg('return.info.description.line1', 'returnPage', null)}
+                        </div>
+                        <div class="line2">
+                            ${Resource.msg('return.info.description.line2', 'returnPage', null)}
+                        </div>
+                    </div>
                     <a href="#" class="link">
-                        SMARIサービスのご利用方法
+                        ${Resource.msg('return.info.smari.link', 'returnPage', null)}
                     </a>
                 </div>
 
-                <!-- Vendor Selection -->
-                <div class="form-group">
-                    <label class="form-label font-weight-bold">
-                        返品ベンダーを選択する *
-                    </label>
+                <form class="return-form" method="POST" action="${URLUtils.url('Account-Test')}">
+                    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+                    <div class="form-group">
+                        <h1 class="title mb-2">
+                            ${Resource.msg('return.vendor.label', 'returnPage', null)}
+                        </h1>
 
-                    <!-- Yamato -->
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="radio" name="vendor" id="yamato">
-                        <label class="form-check-label" for="yamato">
-                            ヤマト
-                        </label>
-                        <div class="mt-2 ml-4">
-                            <img src="https://placehold.co/181x20" alt="Yamato Logo">
-                        </div>
-                    </div>
-
-                    <!-- Smari -->
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="vendor" id="smari">
-                        <label class="form-check-label" for="smari">
-                            スマリ(Smari)
-                        </label>
-
-                        <div class="mt-2 ml-4">
-                            <div class="d-flex align-items-center gap-3">
-                                <div>
-                                    <img src="https://placehold.co/96x17" alt="">
-                                    <div class="small text-muted">一部店舗のみ</div>
+                        <div class="form-options">
+                            <div class="option">
+                                <div class="info">
+                                    <input type="hidden" name="redirect_url" value="${pdict.returnLink}" />
+                                    <input type="radio" name="vendor" id="yamato" value="yamato" class="radio_btn" checked />
+                                    <span class="label">
+                                        ${Resource.msg('return.vendor.yamato', 'returnPage', null)}
+                                    </span>
                                 </div>
-                                <img src="https://placehold.co/59x17" alt="">
+
+                                <div class="banner d-inline-flex align-items-start ">
+                                    <img src="${URLUtils.staticURL('/images/yamato.png')}" alt="yamato"
+                                        class="yamato ps-4" />
+                                    <span class="trademark">
+                                        ${Resource.msg('return.vendor.trademark', 'returnPage', null)}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="option">
+                                <div class="info">
+                                    <input type="radio" name="vendor" id="smari" value="smari" class="radio_btn" />
+                                    <span class="label">
+                                        ${Resource.msg('return.vendor.smari', 'returnPage', null)}
+                                    </span>
+                                </div>
+                                <div class="banner d-flex px-4 gap-2 align-items-start ">
+                                    <div class="lawson-block d-inline-flex flex-column">
+                                        <img src="${URLUtils.staticURL('/images/lawson.png')}" alt="lawson"
+                                            class="lawson" />
+                                        <span>
+                                            ${Resource.msg('return.vendor.smari.note', 'returnPage', null)}
+                                        </span>
+                                    </div>
+                                    <img src="${URLUtils.staticURL('/images/smari.png')}" alt="smari" class="smari" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- CTA -->
-                <button class="btn btn-primary btn-block">
-                    返品手続きを進める
-                </button>
+                    <button type="submit" class="btn btn-primary w-100 return-process-btn mt-3">
+                        ${Resource.msg('return.cta.submit', 'returnPage', null)}
+                    </button>
+                </form>
 
-                <!-- Disclaimer -->
-                <p class="disclaimer">
-                    上記はヤマトホールディングス株式会社の登録商標です。
+                <p class="disclaimer mb-0">
+                    ${Resource.msg('return.disclaimer', 'returnPage', null)}
                 </p>
             </div>
         </div>

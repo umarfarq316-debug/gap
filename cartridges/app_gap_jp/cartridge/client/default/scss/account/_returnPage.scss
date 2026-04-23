@@ -5,11 +5,7 @@
     }
 
     .breadcrumb {
-        border-bottom: 0;
-
-        @include media-breakpoint-up(lg) {
-            padding-left: rem-calc(30);
-        }
+        border-bottom: rem-calc(0);
 
         a {
             text-decoration: none;
@@ -33,14 +29,16 @@
     .breadcrumb-item {
         color: $davy;
         font-family: "heisei-kaku-gothic-std";
-        font-size: 12px;
-        line-height: 16px;
+        font-size: rem-calc(12);
+        line-height: rem-calc(16);
     }
 
     .title {
         font-size: rem-calc(23);
         font-weight: 300;
         color: $nero;
+        font-family: "heisei-kaku-gothic-std";
+        line-height: rem-calc(32);
     }
 
     .return-form-body {
@@ -63,9 +61,79 @@
             }
         }
 
+        .form-group {
+            .title {
+                font-family: $font-helvetica;
+                font-size: rem-calc(16);
+                font-weight: 500;
+                line-height: rem-calc(24);
+            }
+
+            .form-options {
+                display: flex;
+                flex-direction: column;
+                gap: rem-calc(20);
+
+                .option {
+                    display: flex;
+                    flex-direction: column;
+                    gap: rem-calc(8);
+
+                    .info {
+                        display: inline-flex;
+                        gap: rem-calc(8);
+                        align-items: center;
+                    }
+
+                    .banner {
+                        gap: rem-calc(4);
+
+                        .yamato {
+                            display: block;
+                            max-width: 100%;
+                            height: auto;
+                        }
+
+                        .trademark {
+                            font-family: "heisei-kaku-gothic-std";
+                            font-size: rem-calc(9);
+                            line-height: rem-calc(1);
+                            color: $tundora;
+                            font-weight: 300;
+                            position: relative;
+                            top: rem-calc(2);
+                        }
+
+                        .lawson {
+                            margin-bottom: rem-calc(2);
+                            width: rem-calc(96);
+                            height: rem-calc(17);
+                        }
+
+                        .smari {
+                            width: rem-calc(59);
+                            height: rem-calc(17);
+                            aspect-ratio: 59/17;
+                        }
+                    }
+                }
+            }
+
+        }
+
         .disclaimer {
             font-size: rem-calc(12);
             color: $nero;
+        }
+
+        .btn {
+            background-color: $prussian-blue;
+        }
+
+        @media (min-width: 1200px) {
+            .btn {
+                padding: rem-calc(8 16);
+            }
         }
     }
 }

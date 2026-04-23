@@ -1543,8 +1543,15 @@ server.get(
     }
 );
 
-server.get("ReturnPage", function(req, res, next) {
+server.get("ReturnPage",
+    server.middleware.https,
+    csrfProtection.generateToken,
+    // userLoggedIn.validateLoggedIn,
+    consentTracking.consent,
+    function(req, res, next) {
+
     res.render("account/returnPage", {
+        returnLink: preferenceHelper.getValue("returnPortalUrl") || null,
         breadcrumbs: [
                 {
                     htmlValue: Resource.msg("dashboard.header.title", "account", null),
@@ -1556,6 +1563,23 @@ server.get("ReturnPage", function(req, res, next) {
                 }
             ]
     });
+    next();
+});
+
+server.post("Test", server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    // userLoggedIn.validateLoggedIn,
+    function(req, res, next) {
+    var params = req.form;
+
+    if (params.vendor === 'yamato' && !empty(params.redirect_url)) {
+        res.redirect(params.redirect_url);
+        return next();
+    }
+
+    // code to fetch latest 30 order ID
+
+    res.json({success: true});
     next();
 });
 
