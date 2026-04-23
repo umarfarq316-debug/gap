@@ -1677,6 +1677,9 @@ li.swatches__color.has-selected {
         font-size: 12px;
         font-family: "Lynstone-regular";
     }
+    button:disabled, button .disabled {
+        background: transparent !important;
+    }
 }
 
 .product-slide , .pdp-carousels {
