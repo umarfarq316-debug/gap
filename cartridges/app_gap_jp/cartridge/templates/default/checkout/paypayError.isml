@@ -15,7 +15,7 @@
                 <iselse/>
                     <isslot id="paypay-error-content-br" description="PayPay Error Page Content" context="global" />
                 </isif>
-                <a href="${URLUtils.url('Cart-Show')}" class="btn btn-primary">
+                <a href="${URLUtils.url('Home-Show')}" class="btn btn-primary">
                     ${Resource.msg("paypay.error.backtocart", "checkout", null)}
                 </a>
             </div>
