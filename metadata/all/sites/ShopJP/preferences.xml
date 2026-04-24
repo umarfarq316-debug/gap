@@ -811,6 +811,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {
@@ -2217,6 +2218,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {
@@ -3577,6 +3579,7 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="gapStoreInventoryApiKey"></preference>
             <preference preference-id="gapTechSizeRefinementIDsAttributeID">gapIncSizeFacetIds</preference>
             <preference preference-id="recentSearchCookieMaxAge">31,536,000</preference>
+            <preference preference-id="maxFilteredPopularSuggestions">2</preference>
             <preference preference-id="gapTechSizeRefinementValuesAttributeID">gapIncSizeFacetValues</preference>
             <preference preference-id="imageConfig">{
 	"gap": {

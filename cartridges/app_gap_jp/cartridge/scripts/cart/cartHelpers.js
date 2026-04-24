@@ -29,7 +29,7 @@ function checkStock(product) {
         });
         canBeAdded = inStockVariants.length > 0;
     } else {
-        Logger.error(Resource.msgf("product.offline.or.not.master.variant", "cart", null, product.ID));
+        // Logger.error(Resource.msgf("product.offline.or.not.master.variant", "cart", null, product.ID));
     }
     return canBeAdded;
 }

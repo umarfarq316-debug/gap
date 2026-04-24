@@ -6751,6 +6751,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>31536000</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="maxFilteredPopularSuggestions">
+                <display-name xml:lang="x-default">Max Filtered Popular Suggestions</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>2</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="enableInfiniteScroll">
                 <display-name xml:lang="x-default">Enable Infinite Scroll</display-name>
                 <description xml:lang="x-default">This Boolean toggles the option for infinite scrolling or pagination from within the search grid.</description>
@@ -6921,6 +6928,12 @@
             </attribute-definition>
             <attribute-definition attribute-id="gaiaxConfiguration">
                 <display-name xml:lang="x-default">Gaiax Configuration</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gaiaxHost">
+                <display-name xml:lang="x-default">gaiax host</display-name>
                 <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -8108,6 +8121,7 @@
                 <attribute attribute-id="sizeAttributeOrder"/>
                 <attribute attribute-id="enableCategorySuggestion"/>
                 <attribute attribute-id="recentSearchCookieMaxAge"/>
+                <attribute attribute-id="maxFilteredPopularSuggestions"/>
             </attribute-group>
             <attribute-group group-id="Synthetic Config">
                 <display-name xml:lang="x-default">Synthetic Config</display-name>
@@ -8154,6 +8168,7 @@
             <attribute-group group-id="Gaiax">
                 <display-name xml:lang="x-default">Gaiax Configurations</display-name>
                 <attribute attribute-id="gaiaxConfiguration"/>
+                <attribute attribute-id="gaiaxHost"/>
             </attribute-group>
             <attribute-group group-id="PowerReviews">
                 <display-name xml:lang="x-default">Power Reviews</display-name>

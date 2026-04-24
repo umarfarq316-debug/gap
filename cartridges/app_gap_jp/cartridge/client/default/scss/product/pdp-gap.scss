@@ -809,7 +809,7 @@
         bottom: 0%;
     }
     .js-attribute-selector.attribute-selector-button.selectable.selected {
-        width: 50px;
+        min-width: 50px;
     }
 }
 
@@ -830,7 +830,8 @@
     }
 
     .longTextJS {
-        width: 90px !important;
+        min-width: 53px;
+        width: auto;
         padding: 0 !important;
     }
 

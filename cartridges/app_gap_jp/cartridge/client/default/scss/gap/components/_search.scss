@@ -879,10 +879,12 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     height: 42px !important;
 }
 
-button.js-attribute-selector.longTextJS {
-    width: 90px !important;
-    padding: 0 !important;
-    height: 42px !important;
+.search-results {
+    button.js-attribute-selector.longTextJS {
+        width: 90px !important;
+        padding: 0 !important;
+        height: 42px !important;
+    }
 }
 
 #quickViewModal {

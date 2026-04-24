@@ -141,18 +141,23 @@
             padding-inline: rem-calc(6);
 
             @include media-breakpoint-down(md) {
-                padding: rem-calc(16) 0;
+                padding: rem-calc(8) 0 rem-calc(8) 0 !important;
                 font-size: 16px;
                 line-height: 2.8rem;
                 font-size: rem-calc(16);
             }
         }
 
-        .marketing-banner,
-        [class*="col-"] {
+        .marketing-banner {
             padding: 0;
             @include media-breakpoint-up(lg) {
                 padding: 0 ;
+            }
+        }
+        [class*="col-"] {
+            padding: .8rem!important;
+            @include media-breakpoint-up(lg) {
+                padding: 1.6rem .8rem!important;
             }
         }
     }
@@ -303,10 +308,90 @@
     .modal-header,
     .modal-body {
         background-color: $white;
+
+        .attributeslengthJS {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            label {
+                width: 100%;
+                margin-bottom: revert;
+            }
+
+            .attribute-selector-button {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                font-family: "Lynstone";
+                font-weight: 400;
+                font-size: rem-calc(12);
+                min-width: rem-calc(53);
+                padding: rem-calc(12);
+                margin-bottom: revert !important;
+                background: $white;
+                border-radius: 0;
+                position: relative;
+
+                &.selectable {
+                    border: 1px solid $gallery-silver !important;
+                }
+
+                &.selected {
+                    color: $black !important;
+                    border: 1px solid $black !important;
+                }
+
+                &.unselectable,
+                &.not-available {
+                    svg.oos-slash {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                        color: #888;
+                    }
+
+                    background-color: transparent !important;
+                }
+                @include media-breakpoint-up (lg) {
+                    &:hover{
+                        background: $smoke-white;
+                        border: 1px solid $black !important;
+                    }
+                }
+            }
+        }
+    }
+
+    .js-attribute-selector.unselectable:disabled::after ,
+    .js-attribute-selector.not-available:disabled::after {
+        content: none;
     }
 
     .modal-body {
         padding-top: 0;
+    }
+    .swatches-pricing {
+        align-items: center;
+        font-family: "Lynstone-regular";
+        .swatches-pricing-list, .sale-text, .now-label {
+            font-size: 12px;
+        }
+        .swatches-pricing-list {
+            margin-top: 0;
+        }
+    }
+    .swatches-pricing-sale  {
+        font-size: 14px;
+    }
+    .product-detail .attributes {
+        box-shadow: none;
+        margin-top: 0;
+    }
+    .quick-view-selected-color {
+        font-weight: 600;
     }
 }
 
@@ -519,7 +604,7 @@
             z-index: 3;
             
             @include media-breakpoint-up(lg) {
-                background: white;
+                background: rgba(255, 255, 255, 0.4);
                 border-radius: 50%;
             }
         }
@@ -568,7 +653,7 @@
             padding: rem-calc(8) !important;
 
             .marketing-banner {
-                padding: rem-calc(8) !important;
+                padding-left: rem-calc(8) !important;
             }
 
             .plp-category {
@@ -628,7 +713,7 @@
 
     .breadcrumbs {
         margin: 0;
-        padding-left: 16px;
+        padding-left: rem-calc(8);
         .breadcrumbs-item {
             color: $charcoal-gray;
         }
@@ -646,7 +731,7 @@
 .top-category-content {
     .content-asset-slot,
     .html-slot-container {
-        margin-top: rem-calc(17);
+        margin-top: rem-calc(0);
     .catEbb {
         max-width: 100% !important;
     }
@@ -657,10 +742,6 @@
 }
 .search-box .search-field:focus {
     background: white !important;
-}
-
-.form-control.search-field {
-    padding-left: 4rem;
 }
 
 .soldout-plp {
@@ -867,9 +948,6 @@ input#newPasswordConfirm:not(:invalid) ~ label {
             }
         }
     }
-    .breadcrumbs .breadcrumbs-title {
-        margin: 0 !important;
-    }
     #product-search-results .matching-result-count {
         padding: 10px 0;
         @include media-breakpoint-down(md) {
@@ -944,6 +1022,11 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .clear-filters {
         margin-right: 8px;
         border-bottom: 1px solid $black;
+        @include media-breakpoint-down(md) {
+            .secondary-bar {
+                padding-right: 0;
+            }
+        }
     }
     .product-list-section .product-tile .tile-body .pdp-link {
         @include media-breakpoint-down(sm) {
@@ -980,9 +1063,16 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .navbar-header .search .suggestions-wrapper {
     @include media-breakpoint-up(md) {
-        border-top: 0.1rem solid #ccc;
+        border-top: 0.1rem solid #000;
         min-width: 19.5rem !important;
         margin-right: 0 !important;
+        box-shadow: 0rem 0.4rem 0.8rem 0rem rgba(0, 0, 0, 0.1);
+        .suggestions .suggest-product-grid .header {
+            padding-left: 0;
+        }
+        .swatches-slider .swatch-item {
+            width: 24px;
+        }
     }
 }
 .search-result-section .result-heading {
@@ -991,7 +1081,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 .search-result-section .br-section .site-search form.search-box input.inline-search-field {
     @include media-breakpoint-up(lg) {
-        padding: 8px 1.2rem 8px 4rem !important;
+        padding: 8px 1.2rem 8px 1.2rem !important;
     }
 }
 .search-matching-results {
@@ -1208,28 +1298,28 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .product-quickview.js-quickview-popup {
     .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
         position: absolute;
-        left: -9px;
-        top: 14px;
-        background: #BCBCBC;
+        left: -12px;
+        top: 18px;
+        background: #000;
         border: 0.889px solid white;
         border-radius: 0.2rem;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
         z-index: 1;
-        width: 6.365rem;
-        height: 0.271rem;
+        width: 6rem;
+        height: 0.3rem;
     }
 }
 
 .product-detail .brPDP {
     .pdp-color-swatches .color-attribute .swatch-circle.unselectable .slash-line {
         position: absolute;
-        width: 6.365rem;
-        height: 0.271rem;
-        left: -9px;
+        width: 5.4rem;
+        height: 0.3rem;
+        left: -12px !important;
         top: 14px;
         border-radius: 0.2rem;
-        background: #BCBCBC;
+        background: $black;
         border: 0.889px solid white;
         -webkit-transform: rotate(-45deg);
         transform: rotate(-45deg);
@@ -1677,10 +1767,10 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 
 #shopLookModal .pdp-color-swatches .color-attribute .swatch-circle .slash-line {
-    background: #fff;
-    border: .1rem solid #404040;
+    background: $black;
+    border: .1rem solid $white;
     border-radius: .2rem;
-    height: .271rem;
+    height: .3rem;
     left: -12px;
     position: absolute;
     top: 15px;
@@ -1788,4 +1878,37 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     .suggestions-wrapper .slick-slider.arrows-visible .slick-arrow {
         top: 1px;
     }
+}
+
+.header-desktop-search {
+    .product-tile .tile-body .color-swatches {
+        padding-left: 0;
+        margin-left: 0;
+    }
+}
+
+.marketingzero {
+    .top-category-content .content-asset-slot {
+        margin: 0;
+    }
+    .breadcrumbs {
+        padding: 0;
+    }
+}
+
+#quickViewModal {
+    .oos-slash {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        color: #888;
+    }
+}
+.pdp-color-swatches .color-attribute .swatch-circle {
+    overflow: visible !important;
+}
+#quickViewModal .modal-body .attributeslengthJS .attribute-selector-button.unselectable:disabled .oos-slash {
+    display: block !important;
 }

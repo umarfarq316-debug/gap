@@ -12,7 +12,7 @@
             <isinclude template="/product/components/pricing/range" />
         </div>
     <iselse>
-        <div class="price ${price && price.type === 'range' ? 'd-none': ''} ${!isGapBrand ? 'pb-1' : ''}">
+        <div class="price ${!isGapBrand ? 'pb-1' : ''}">
             <isinclude template="/product/components/pricing/range" />
         </div>
     </isif>

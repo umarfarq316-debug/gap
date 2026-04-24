@@ -1067,7 +1067,7 @@ function getOrderSummary(order) {
     var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
     var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
     var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
-    var shippingTax = Number(order.getShippingTotalTax().value);
+    var shippingTax = Number(order.getAdjustedShippingTotalTax().value);
 
     var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
     var qualifiesFreeShipping = false;

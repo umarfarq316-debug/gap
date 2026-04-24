@@ -45,7 +45,7 @@
                                     <isset name="isBundle" value="${false}" scope="page" />
                                     <isset name="loopState" value="${{count: 1}}" scope="page" />
                                     <isloop items="${require("*/cartridge/scripts/helpers/productHelpers").sortedVariationAttributes(product.variationAttributes)}" var="attr" status="attributeStatus">
-                                        <div class="${attr.id}-block" data-attr="${attr.id}">
+                                        <div class="${attr.id}-block ${attr.hideAttribute ? 'd-none' : ''}" data-attr="${attr.id}">
                                             <isinclude template="store/storeInventoryVariationAttr" />
                                         </div>
                                     </isloop>
@@ -53,7 +53,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="stote-inventory-msg py-1 d-none d-md-block" style="font-size: 14px;">
+                    <div class="stote-inventory-msg py-3 d-none d-md-block" style="font-size: 14px;">
                         <isif condition="${brandHelper.isGAPBrand()}">
                             <iscontentasset aid="store_inventory_msg" />
                         <iselse/>

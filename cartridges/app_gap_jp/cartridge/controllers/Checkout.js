@@ -260,6 +260,22 @@ server.replace(
             }
         }
 
+        var hideAddress = false;
+        if(currentBasket.defaultShipment && currentBasket.defaultShipment.shippingMethodID == 'standardShipping' && addressList.length == 0) {
+            var shipments = currentBasket.shipments.toArray();
+            var pickupShipment = null;
+            for (var i = 0; i < shipments.length; i++) {
+                if (shipments[i].ID === "pickup") {
+                    pickupShipment = shipments[i];
+                    break;
+                }
+            }
+            
+            if (currentBasket.defaultShipment.shippingAddress && pickupShipment && currentBasket.defaultShipment.shippingAddress.address1 === pickupShipment.shippingAddress.address1) {
+                hideAddress = true;
+            }
+        }
+
         var totalShippingCost = totalsModel && totalsModel.totalShippingCost ? parseInt(totalsModel.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
         var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
         var pageId = currentStage;
@@ -298,7 +314,8 @@ server.replace(
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
                 errMsg : errMsg,
-                existingCount: existingCount
+                existingCount: existingCount,
+                hideAddress: hideAddress
             });
         } else {
             var StoreMgr = require("dw/catalog/StoreMgr");
@@ -333,7 +350,8 @@ server.replace(
                 stage : pageId,
                 errMsg : errMsg,
                 storeDetails: storeDetails,
-                existingCount: existingCount
+                existingCount: existingCount,
+                hideAddress: hideAddress
             });
         }
 
