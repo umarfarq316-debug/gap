@@ -21,6 +21,11 @@ Handle gift card payment — creates one payment instrument per gift card.
  */
 function Handle(basket, paymentInformation, paymentMethodID) {
     var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
+    var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    Transaction.wrap(function() {
+        basketCalculationHelpers.calculateTotals(basket);
+    });
+
     var remainingAmount = COHelpers.calculateNonGiftCardAmount(basket);
     var isFullAmountGC = false, error = false;
 
