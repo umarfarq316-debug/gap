@@ -126,7 +126,9 @@ module.exports = function () {
         });
     });
 
-    $(document).on('click', '.gift-card-remove-button', function () {
+    $(document).on('click', '.gift-card-remove-button', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
         var $appliedGiftCard = $('#applied-gift-cards');
         var $url = $appliedGiftCard.data('action');
         var $giftCardNumber = $(this).closest('.gift-card-details').data('giftcardnumber');
