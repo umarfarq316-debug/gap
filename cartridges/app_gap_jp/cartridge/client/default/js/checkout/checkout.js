@@ -256,13 +256,11 @@ var address = require("../components/address");
             
                 $.spinner().start();
                 // Add custom text below the spinner
+                var msg = $("#paypay-msg").html();
                 if ($(".custom-spinner-text").length === 0) {
                     $("body").append(`
                         <div class="custom-spinner-text">
-                            PayPayアプリ起動中<br>
-                            標準ブラウザ以外やシークレットモードでは、注文が正常に完了しません。<br>
-                            必ず標準ブラウザでPayPayをご利用ください。<br>
-                            お支払い完了まで、画面の更新や戻る操作は行わないでください。
+                            ${msg}
                         </div>
                     `);
                 }
