@@ -173,6 +173,13 @@ server.replace(
                                         shipment.shippingAddress, currentBasket);
                                 }
                             });
+                        } else if (bopisFlag.purePickup) {
+                            var shipments = currentBasket.shipments;
+                            var collections = require("*/cartridge/scripts/util/collections");
+                            collections.forEach(shipments, function (shipment) {
+                                COHelpers.copyBillingAddressToBasket(
+                                    shipment.shippingAddress, currentBasket);
+                            });
                         }
                     }
                 }
