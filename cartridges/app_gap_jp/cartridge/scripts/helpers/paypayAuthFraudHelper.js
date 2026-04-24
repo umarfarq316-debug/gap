@@ -71,6 +71,8 @@ function processPayPayAuthFraud(order, currentBasket, redirectResult) {
 
     try {
         // Build request + call service
+        var BasketMgr = require('dw/order/BasketMgr');
+        currentBasket = BasketMgr.getCurrentBasket() || order;
         var paypayAuthFraudRequestBody = authFraudHelper.getAuthFraudValidationRequestBody(
             order,
             null,
