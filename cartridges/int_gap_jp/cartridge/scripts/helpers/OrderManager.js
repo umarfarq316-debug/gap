@@ -366,6 +366,11 @@ OrderManager.prototype = {
             };
 
             brandCode = brandMap[brandCode] || brandCode;
+            // If brand code is not found for the product, log an error and set it to default brand code to avoid order export failure.
+            if (!brandCode) {
+                Logger.error("Brand code is null or undefined for product: " + lineProduct.ID + " OrderNo: " + this.dwOrder.getOrderNo());
+                brandCode = this.defaultBrandCode;
+            }
 
             // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
             var colorValue = productHelper.getProductVariationValue(lineProduct, "color");
@@ -1050,6 +1055,8 @@ OrderManager.prototype = {
                     }
                 }
             } else {
+                var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+                var amounts = COHelpers.getOrderSummary(this.dwOrder);
                 // Handle Credit Card Instruments
                 var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
                 for (var currentPaymentInstrument of ccPaymentInstruments) {
@@ -1075,7 +1082,7 @@ OrderManager.prototype = {
                             identifier_format: require("*/cartridge/scripts/PaymentAPIConstants").PAYMENT_ID_FORMAT,
                             expiry: expiryDate,
                             identifier_type: paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            amount: amounts.totalGross,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             mode: mode,
                             address: address
@@ -1087,7 +1094,7 @@ OrderManager.prototype = {
                             identifier: paymentAuthorization.payment_identifier,
                             identifier_format: paymentAuthorization.payment_identifier_format,
                             identifier_type: paymentAuthorization.card_type || paymentRequestDataHelper.getGapCreditCardType(PaymentInstrument, currentPaymentInstrument.creditCardType),
-                            amount: this.dwOrder.merchandizeTotalGrossPrice.value,
+                            amount: amounts.totalGross,
                             expiry: expiryDate,
                             display_number: currentPaymentInstrument.creditCardNumberLastDigits,
                             address: address

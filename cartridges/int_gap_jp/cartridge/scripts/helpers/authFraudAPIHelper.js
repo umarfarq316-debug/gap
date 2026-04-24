@@ -8,41 +8,6 @@ var GapServicesManager = require("*/cartridge/scripts/services/GapServicesManage
 var URLUtils = require("dw/web/URLUtils");
 var Transaction = require("dw/system/Transaction");
 
-function getAuthChargeSummary(order) {
-    var invHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
-    var isBopis = invHelper.getBopisFlags(order);
-
-    var merchGross = Number(order.getAdjustedMerchandizeTotalGrossPrice().value);
-    var merchTax = Number(order.getAdjustedMerchandizeTotalTax().value);
-    var shippingNet = Number(order.getAdjustedShippingTotalNetPrice().value);
-    var shippingTax = Number(order.getShippingTotalTax().value);
-
-    var threshold = order.getDefaultShipment().shippingMethod.custom.freeShippingAmount;
-    var qualifiesFreeShipping = false;
-
-    if (isBopis.purePickup) {
-        qualifiesFreeShipping = true;
-    } else if (isBopis.mixed && merchGross >= threshold) {
-        qualifiesFreeShipping = true;
-    } else if (!isBopis.mixed && !isBopis.purePickup && merchGross >= threshold) {
-        qualifiesFreeShipping = true;
-    }
-
-    if (qualifiesFreeShipping) {
-        shippingNet = 0;
-        shippingTax = 0;
-    }
-
-    return {
-        merchGross: merchGross,
-        merchTax: merchTax,
-        shippingNet: shippingNet,
-        shippingTax: shippingTax,
-        totalGross: merchGross + shippingNet + shippingTax,
-        totalTax: merchTax + shippingTax
-    };
-}
-
 /**
  * Builds Order Lines/product line items object for auth/fraud check API
  * @param {Object} orderLines
@@ -150,7 +115,7 @@ function getPromotionIDs(promotionIDs, order) {
  */
 function getOrderNewAPIInfo(orderInfo, order) {
     var customer = order.customer;
-
+    var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
     var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
     
@@ -158,12 +123,10 @@ function getOrderNewAPIInfo(orderInfo, order) {
     var StringUtils = require("dw/util/StringUtils");
     var Calendar = require("dw/util/Calendar");
     var brandHelper = require("*/cartridge/scripts/helpers/brand");
-    var invHelper = require('*/cartridge/scripts/helpers/bopisInventoryHelper');
-    var isBopis = invHelper.getBopisFlags(order);
    
     orderInfo.order_date = StringUtils.formatCalendar(new Calendar(order.getCreationDate()), "YYYY-MM-dd HH:mm:ss");
     orderInfo.shipping_method = paymentApiAttributes && paymentApiAttributes.shippingMethod ? paymentApiAttributes.shippingMethod : "Standard Shipping"; //default is Standard Shipping
-    var amounts = getAuthChargeSummary(order);
+    var amounts = COHelpers.getOrderSummary(order);
 
     orderInfo.order_total = amounts.totalGross.toFixed(2);
     orderInfo.entry_type = entryType;
@@ -226,10 +189,10 @@ module.exports = {
     getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var customerFraudStatusHelper = require("*/cartridge/scripts/helpers/customerFraudStatusHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
-        var amounts = getAuthChargeSummary(order);
+        var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
+        var amounts = COHelpers.getOrderSummary(order);
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
