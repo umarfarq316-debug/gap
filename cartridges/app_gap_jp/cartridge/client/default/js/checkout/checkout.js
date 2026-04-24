@@ -259,7 +259,10 @@ var address = require("../components/address");
                 if ($(".custom-spinner-text").length === 0) {
                     $("body").append(`
                         <div class="custom-spinner-text">
-                            PayPayに移行しています。 画面を閉じたり、リフレッシュしたりしないでください。
+                            PayPayアプリ起動中<br>
+                            標準ブラウザ以外やシークレットモードでは、注文が正常に完了しません。<br>
+                            必ず標準ブラウザでPayPayをご利用ください。<br>
+                            お支払い完了まで、画面の更新や戻る操作は行わないでください。
                         </div>
                     `);
                 }
