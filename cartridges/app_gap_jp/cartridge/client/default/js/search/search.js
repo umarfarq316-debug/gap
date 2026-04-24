@@ -710,7 +710,61 @@ Object.assign(search, {
                 $(sortSelected).html($(el).html());
             }
         });
-    },
+
+        if ($('header').attr('class') === 'br') {
+            $('.container').on('click', '#sortByBtn ul a', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $.spinner().start();
+                $(this).trigger("search:sort", this.href);
+                var updateUrl = this.href;
+                $.ajax({
+                    url: updateUrl,
+                    data: { selectedUrl: updateUrl },
+                    method: "GET",
+                    success: function (response) {
+                        showOrHideResetLink(updateUrl, true);
+                        parseResults(response, false);
+                        initPriceFilterSlider();
+                        var params = urlParams(updateUrl);
+                        var persistenceUrl = $(".persistence-link").data("persistenceurl");
+                        if (persistenceUrl != null) {
+                            window.router.update({ url: persistenceUrl + "?" + params });
+                        }
+                        var containerAction = $(response).find(".product-grid").length ? "removeClass" : "addClass";
+                        $("#maincontent")[containerAction]("no-result-container");
+                        lazyInstance.update();
+                        $(document).trigger("refresh:wishlistIcon");
+                        removeEmptySizeFilters();
+                        applyCustomSelectSort();
+                        $.spinner().stop();
+                        swatchesSlider();
+                        checkArrowsVisibility();
+                    },
+                    error: function () {
+                        $.spinner().stop();
+                    },
+                });
+            });
+
+            $('.container').on('click', '.sort-by', function (e) {
+                e.stopPropagation();
+                var $sortByBtn = $(this).find('#sortByBtn')
+                $sortByBtn.toggleClass('is-open');
+                $sortByBtn.attr(
+                    'aria-expanded',
+                    $sortByBtn.hasClass('is-open')
+                );
+            });
+
+            $(document).on('click', function () {
+                $('#sortByBtn')
+                    .removeClass('is-open')
+                    .attr('aria-expanded', 'false');
+            });
+        }
+    }
+,
 
     showMore: function () {
         // Show more products
@@ -740,36 +794,51 @@ function swatchesSlider() {
     var windowWidth = $(window).width();
     var IsMobile = windowWidth < breakpointSize;
     var swatchesLimit = 0;
+    var maxSwatchesInATile = 5;
+    var initializeSlick = true;
+    var swatchWidth, space, totalSwatches, obj;
+    var isBR = $('.page').find('header').hasClass('br');
     if(IsMobile){
         swatchesLimit = 4;
     } else {
         swatchesLimit = 5;
     }
     $(".swatches-slider").each(function(){
-        if ($(this).parent().hasClass("enable-swatch-true")) {
+        if(isBR){
+            IsMobile = windowWidth < breakpointUtil.breakpoints.sm;
+            swatchWidth = 30;
+            space = 3;
+            totalSwatches = $(this).find('.swatch-item').length;
+            maxSwatchesInATile = IsMobile ? 5 : Math.floor($(this).width() / (swatchWidth + space));
+            initializeSlick = totalSwatches > maxSwatchesInATile;
+        }
+
+        if (initializeSlick && $(this).parent().hasClass("enable-swatch-true")) {
             if ($(this).children().length > swatchesLimit) {
-                $(this).slick({
+                obj = {
                   dots: false,
                   infinite: false,
                   speed: 300,
-                  slidesToShow: 5,
-                  slidesToScroll: 5,
-                  responsive: [
+                  slidesToShow: maxSwatchesInATile,
+                  slidesToScroll: maxSwatchesInATile
+                }
+                if(!isBR){
+                    obj.responsive = [
                       {
                           breakpoint: 768,
                           settings: {
-                              slidesToShow: 4,
-                              slidesToScroll: 4,
+                              slidesToShow: 5,
+                              slidesToScroll: 5,
                               infinite: false,
                               dots: false,
                           },
                       },
-                  ],
-                });
-              }
+                  ]
+                }
+                $(this).slick(obj);
+            }
         }
-      });
-
+    });
 }
 
 function applyCustomSelectSort() {
