@@ -574,7 +574,7 @@ function getOrderDetails(req) {
             }
         });
         orderModel.giftCardAmount = getFormattedPrice(giftCardAmount);
-        var differencePayment = subTotal - giftCardAmount;
+        var differencePayment = summaryOfCharges.total - giftCardAmount;
         differencePayment = new Money(differencePayment, session.currency.currencyCode);
         differencePayment = StringUtils.formatMoney(differencePayment).replace(" ", "");
         orderModel.differencePayment = differencePayment;
