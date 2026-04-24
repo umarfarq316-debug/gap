@@ -6,6 +6,7 @@
     <isscript>
         var assets = require("*/cartridge/scripts/assets.js");
         var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        assets.addJs("/js/account/returnRequest.js");
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
 
@@ -21,21 +22,21 @@
 
         <div class="container my-5 col-lg-6">
             <h1 class="title mb-2">
-                ${Resource.msg('return.title', 'returnPage', null)}
+                ${Resource.msg('return.title', 'returnRequest', null)}
             </h1>
 
             <div class="return-form-body p-4 d-flex flex-column gap-4">
                 <div class="info">
                     <div class="mb-1">
                         <div class="line1">
-                            ${Resource.msg('return.info.description.line1', 'returnPage', null)}
+                            ${Resource.msg('return.info.description.line1', 'returnRequest', null)}
                         </div>
                         <div class="line2">
-                            ${Resource.msg('return.info.description.line2', 'returnPage', null)}
+                            ${Resource.msg('return.info.description.line2', 'returnRequest', null)}
                         </div>
                     </div>
                     <a href="#" class="link">
-                        ${Resource.msg('return.info.smari.link', 'returnPage', null)}
+                        ${Resource.msg('return.info.smari.link', 'returnRequest', null)}
                     </a>
                 </div>
 
@@ -43,7 +44,7 @@
                     <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
                     <div class="form-group">
                         <h1 class="title mb-2">
-                            ${Resource.msg('return.vendor.label', 'returnPage', null)}
+                            ${Resource.msg('return.vendor.label', 'returnRequest', null)}
                         </h1>
 
                         <div class="form-options">
@@ -52,7 +53,7 @@
                                     <input type="hidden" name="redirect_url" value="${pdict.returnLink}" />
                                     <input type="radio" name="vendor" id="yamato" value="yamato" class="radio_btn" checked />
                                     <span class="label">
-                                        ${Resource.msg('return.vendor.yamato', 'returnPage', null)}
+                                        ${Resource.msg('return.vendor.yamato', 'returnRequest', null)}
                                     </span>
                                 </div>
 
@@ -60,7 +61,7 @@
                                     <img src="${URLUtils.staticURL('/images/yamato.png')}" alt="yamato"
                                         class="yamato ps-4" />
                                     <span class="trademark">
-                                        ${Resource.msg('return.vendor.trademark', 'returnPage', null)}
+                                        ${Resource.msg('return.vendor.trademark', 'returnRequest', null)}
                                     </span>
                                 </div>
                             </div>
@@ -68,7 +69,7 @@
                                 <div class="info">
                                     <input type="radio" name="vendor" id="smari" value="smari" class="radio_btn" />
                                     <span class="label">
-                                        ${Resource.msg('return.vendor.smari', 'returnPage', null)}
+                                        ${Resource.msg('return.vendor.smari', 'returnRequest', null)}
                                     </span>
                                 </div>
                                 <div class="banner d-flex px-4 gap-2 align-items-start ">
@@ -76,7 +77,7 @@
                                         <img src="${URLUtils.staticURL('/images/lawson.png')}" alt="lawson"
                                             class="lawson" />
                                         <span>
-                                            ${Resource.msg('return.vendor.smari.note', 'returnPage', null)}
+                                            ${Resource.msg('return.vendor.smari.note', 'returnRequest', null)}
                                         </span>
                                     </div>
                                     <img src="${URLUtils.staticURL('/images/smari.png')}" alt="smari" class="smari" />
@@ -86,12 +87,12 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 return-process-btn mt-3">
-                        ${Resource.msg('return.cta.submit', 'returnPage', null)}
+                        ${Resource.msg('return.cta.submit', 'returnRequest', null)}
                     </button>
                 </form>
 
                 <p class="disclaimer mb-0">
-                    ${Resource.msg('return.disclaimer', 'returnPage', null)}
+                    ${Resource.msg('return.disclaimer', 'returnRequest', null)}
                 </p>
             </div>
         </div>

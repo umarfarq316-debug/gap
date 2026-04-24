@@ -1543,14 +1543,14 @@ server.get(
     }
 );
 
-server.get("ReturnPage",
+server.get("ReturnRequest",
     server.middleware.https,
     csrfProtection.generateToken,
     // userLoggedIn.validateLoggedIn,
     consentTracking.consent,
     function(req, res, next) {
 
-    res.render("account/returnPage", {
+    res.render("account/returnRequest", {
         returnLink: preferenceHelper.getValue("returnPortalUrl") || null,
         breadcrumbs: [
                 {
@@ -1558,8 +1558,8 @@ server.get("ReturnPage",
                     url: URLUtils.url("Account-Show").toString()
                 },
                 {
-                    htmlValue: Resource.msg("label.profile.edit", "account", null),
-                    url: URLUtils.url("Account-ReturnPage").toString()
+                    htmlValue: Resource.msg("label.profile.edit", "returnRequest", null),
+                    url: URLUtils.url("Account-ReturnRequest").toString()
                 }
             ]
     });
