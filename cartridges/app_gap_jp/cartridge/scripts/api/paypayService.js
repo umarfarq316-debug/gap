@@ -9,6 +9,7 @@ var brandHelper = require("*/cartridge/scripts/helpers/brand");
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 
 function initiateToken(basket, orderNo) {
     var headers = {
@@ -26,6 +27,8 @@ function initiateToken(basket, orderNo) {
     }
 
     var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
+    var amounts = COHelpers.getOrderSummary(basket);
+
     var response = GapServicesManager.post(APIConstants.PAYPAY_TOKEN_SERVICE)
         .setHeaders(headers)
         .send({
@@ -43,7 +46,7 @@ function initiateToken(basket, orderNo) {
                     redirect_cancel_url: URLUtils.https("Cart-Show").toString()  
                 },
                 order_details: {
-                    order_total: basket.totalGrossPrice.value
+                    order_total: amounts.totalGross
                 },
                 customer_details: {
                     id: paymentRequestDataHelper.getExternalCustomerID(basket.customer),
