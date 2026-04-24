@@ -1,4 +1,6 @@
 .return-form {
+    font-family: "heisei-kaku-gothic-std";
+
     .breadcrumbs {
         padding: rem-calc(16 48) !important;
         margin: rem-calc(0);
@@ -28,7 +30,7 @@
 
     .breadcrumb-item {
         color: $davy;
-        font-family: "heisei-kaku-gothic-std";
+        // font-family: "heisei-kaku-gothic-std";
         font-size: rem-calc(12);
         line-height: rem-calc(16);
     }
@@ -37,7 +39,7 @@
         font-size: rem-calc(23);
         font-weight: 300;
         color: $nero;
-        font-family: "heisei-kaku-gothic-std";
+        // font-family: "heisei-kaku-gothic-std";
         line-height: rem-calc(32);
     }
 
@@ -95,7 +97,7 @@
                         }
 
                         .trademark {
-                            font-family: "heisei-kaku-gothic-std";
+                            // font-family: "heisei-kaku-gothic-std";
                             font-size: rem-calc(9);
                             line-height: rem-calc(1);
                             color: $tundora;
@@ -119,6 +121,33 @@
                 }
             }
 
+            .smari-orders {
+                font-family: $font-helvetica;
+                .info {
+                    display: inline-flex;
+                    gap: rem-calc(8);
+                    align-items: center;
+                }
+                .section-title {
+                    font-size: rem-calc(16);
+                    font-weight: 500;
+                    line-height: rem-calc(24);
+                }
+                .label {
+                    font-size: rem-calc(14);
+                    font-weight: 400;
+                    line-height: rem-calc(20);
+                }
+
+                .custom-order-no {
+                    width: rem-calc(343);
+                    height: rem-calc(48);
+                    padding: rem-calc(8 16);
+                    gap: rem-calc(10);
+                    border: 1px solid $lavender-gray;
+                    background-image: none;
+                }
+            }
         }
 
         .disclaimer {

@@ -360,23 +360,24 @@ server.replace(
         return next();
     }
 );
-/**
- * Account-Show : The Account-Show endpoint will render the shopper's account page. Once a shopper logs in they will see is a dashboard that displays profile, address, payment and order information.
- * @name Base/Account-Show
- * @function
- * @memberof Account
- * @param {category} - senstive
- * @param {renders} - isml
- * @param {serverfunction} - get
- */
-server.append("Show", function (req, res, next) {
-    var viewData = res.getViewData();
 
-    viewData.returnLink = preferenceHelper.getValue("returnPortalUrl") || " ";
-    res.setViewData(viewData);
+// /**
+//  * Account-Show : The Account-Show endpoint will render the shopper's account page. Once a shopper logs in they will see is a dashboard that displays profile, address, payment and order information.
+//  * @name Base/Account-Show
+//  * @function
+//  * @memberof Account
+//  * @param {category} - senstive
+//  * @param {renders} - isml
+//  * @param {serverfunction} - get
+//  */
+// server.append("Show", function (req, res, next) {
+//     var viewData = res.getViewData();
 
-    next();
-});
+//     viewData.returnLink = preferenceHelper.getValue("returnPortalUrl") || " ";
+//     res.setViewData(viewData);
+
+//     next();
+// });
 
 
 /**
@@ -1543,16 +1544,27 @@ server.get(
     }
 );
 
+/**
+ * Account-ReturnRequest : Renders Return Request page with optional pre-selected order.
+ * @name Base/Account-ReturnRequest
+ * @function
+ * @memberof Account
+ * @param {middleware} server.middleware.https
+ * @param {middleware} csrfProtection.generateToken
+ * @param {middleware} userLoggedIn.validateLoggedIn
+ * @param {middleware} consentTracking.consent
+ * @param {serverfunction} get
+ */
 server.get("ReturnRequest",
     server.middleware.https,
     csrfProtection.generateToken,
-    // userLoggedIn.validateLoggedIn,
+    userLoggedIn.validateLoggedIn,
     consentTracking.consent,
-    function(req, res, next) {
-
-    res.render("account/returnRequest", {
-        returnLink: preferenceHelper.getValue("returnPortalUrl") || null,
-        breadcrumbs: [
+    function (req, res, next) {
+        var preSelectedOrderNo = req.querystring.orderNo || null;
+        res.render("account/returnRequest", {
+            preSelectedOrderNo: preSelectedOrderNo,
+            breadcrumbs: [
                 {
                     htmlValue: Resource.msg("dashboard.header.title", "account", null),
                     url: URLUtils.url("Account-Show").toString()
@@ -1562,25 +1574,119 @@ server.get("ReturnRequest",
                     url: URLUtils.url("Account-ReturnRequest").toString()
                 }
             ]
-    });
-    next();
-});
+        });
 
-server.post("Test", server.middleware.https,
-    csrfProtection.validateAjaxRequest,
-    // userLoggedIn.validateLoggedIn,
-    function(req, res, next) {
-    var params = req.form;
-
-    if (params.vendor === 'yamato' && !empty(params.redirect_url)) {
-        res.redirect(params.redirect_url);
         return next();
     }
+);
 
-    // code to fetch latest 30 order ID
+/**
+ * Account-GetRecentOrders : Returns last 30 days customer orders (max 30).
+ * @name Base/Account-GetRecentOrders
+ * @function
+ * @memberof Account
+ * @param {middleware} server.middleware.https
+ * @param {middleware} userLoggedIn.validateLoggedIn
+ * @param {serverfunction} get
+ */
+server.get(
+    "GetRecentOrders",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
 
-    res.json({success: true});
-    next();
-});
+        var OrderMgr = require("dw/order/OrderMgr");
+        var Calendar = require("dw/util/Calendar");
+
+        var customer = req.currentCustomer.profile;
+        var orders = [];
+
+        if (!customer) {
+            res.json({ success: false, orders: [] });
+            return next();
+        }
+
+        var calendar = new Calendar();
+        calendar.add(Calendar.DAY_OF_MONTH, -30);
+        var fromDate = calendar.getTime();
+
+        var orderIterator = OrderMgr.searchOrders(
+            "customerNo = {0} AND creationDate >= {1}",
+            "creationDate desc",
+            customer.customerNo,
+            fromDate
+        );
+
+        var count = 0;
+
+        while (orderIterator.hasNext() && count < 30) {
+            var order = orderIterator.next();
+
+            orders.push({
+                orderNo: order.orderNo
+            });
+
+            count++;
+        }
+
+        orderIterator.close();
+
+        res.json({
+            success: true,
+            orders: orders
+        });
+
+        return next();
+    }
+);
+
+/**
+ * Account-SubmitReturnRequest : Processes return request and returns vendor redirect URL.
+ * @name Base/Account-SubmitReturnRequest
+ * @function
+ * @memberof Account
+ * @param {middleware} server.middleware.https
+ * @param {middleware} csrfProtection.validateAjaxRequest
+ * @param {middleware} userLoggedIn.validateLoggedIn
+ * @param {serverfunction} post
+ */
+server.post(
+    "SubmitReturnRequest",
+    server.middleware.https,
+    csrfProtection.validateAjaxRequest,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+
+        var params = req.form;
+        var vendor = params.vendor;
+        var orderNo = params.orderNo || null;
+
+        var redirectUrl = "";
+        var returnPortal = null;
+
+        try {
+            returnPortal = JSON.parse(preferenceHelper.getValue("returnPortalUrl"));
+        } catch (e) {
+            returnPortal = null;
+        }
+
+        if (returnPortal && vendor) {
+            if (vendor === "yamato") {
+                redirectUrl = returnPortal.yamato || "";
+            }
+
+            if (vendor === "smari" && orderNo) {
+                redirectUrl = (returnPortal.smari || "") + orderNo;
+            }
+        }
+
+        res.json({
+            success: true,
+            redirectUrl: redirectUrl
+        });
+
+        return next();
+    }
+);
 
 module.exports = server.exports();

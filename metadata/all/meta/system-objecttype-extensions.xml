@@ -7151,7 +7151,7 @@
             </attribute-definition>
             <attribute-definition attribute-id="returnPortalUrl">
                 <display-name xml:lang="x-default">Return Portal URL</display-name>
-                <type>string</type>
+                <type>text</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
                 <min-length>0</min-length>

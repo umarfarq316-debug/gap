@@ -34,6 +34,7 @@ $(document).ready(function () { // eslint-disable-line no-undef
     processInclude(require("./product/shopLook"));
     processInclude(require("./store/storeSearch"));
     processInclude(require("./recentlyViewedRec"));
+    processInclude(require("./account/returnRequest"));
 });
 
 require("./util/global");
