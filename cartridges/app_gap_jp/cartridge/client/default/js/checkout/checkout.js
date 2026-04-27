@@ -900,7 +900,7 @@ var address = require("../components/address");
                                     }
 
                                     if (data.customer.registeredUser
-                                        && data.customer.customerPaymentInstruments.length
+                                        && data.customer.customerPaymentInstruments && data.customer.customerPaymentInstruments.length
                                     ) {
                                         $(".cancel-new-payment").removeClass("checkout-hidden");
                                     }
