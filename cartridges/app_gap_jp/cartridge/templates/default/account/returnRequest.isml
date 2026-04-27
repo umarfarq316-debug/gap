@@ -20,12 +20,12 @@
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs" />
         </isif>
 
-        <div class="container my-5 col-lg-6">
+        <div class="container my-lg-5 col-lg-6 pt-lg-0 pb-lg-0 pt-2 pb-10">
             <h1 class="title mb-2">
                 ${Resource.msg('return.title', 'returnRequest', null)}
             </h1>
 
-            <div class="return-form-body p-4 d-flex flex-column gap-4">
+            <div class="return-form-body p-lg-4 d-flex flex-column gap-4">
                 <div class="info">
                     <div class="mb-1">
                         <div class="line1">
@@ -76,7 +76,7 @@
                                     <div class="lawson-block d-inline-flex flex-column">
                                         <img src="${URLUtils.staticURL('/images/lawson.png')}" alt="lawson"
                                             class="lawson" />
-                                        <span>
+                                        <span class="d-flex flex-row justify-content-center">
                                             ${Resource.msg('return.vendor.smari.note', 'returnRequest', null)}
                                         </span>
                                     </div>

@@ -4,6 +4,10 @@
     .breadcrumbs {
         padding: rem-calc(16 48) !important;
         margin: rem-calc(0);
+
+        @include media-breakpoint-down(sm) {
+            padding: rem-calc(16) !important;
+        }
     }
 
     .breadcrumb {
@@ -28,29 +32,39 @@
         }
     }
 
-    .breadcrumb-item {
-        color: $davy;
-        // font-family: "heisei-kaku-gothic-std";
+    .breadcrumb-item,
+    .breadcrumb-item a {
+        color: $davy !important;
         font-size: rem-calc(12);
         line-height: rem-calc(16);
+        font-weight: 300 !important;
     }
 
     .title {
         font-size: rem-calc(23);
         font-weight: 300;
         color: $nero;
-        // font-family: "heisei-kaku-gothic-std";
         line-height: rem-calc(32);
+
+        @include media-breakpoint-down(lg) {
+            color: $tundora;
+            font-family: "Helvetica Neue";
+            font-weight: 400;
+        }
     }
 
     .return-form-body {
-        border-radius: rem-calc(4);
-        border: 1px solid $bright-gray;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: rem-calc(4);
+            border: 1px solid $bright-gray;
+        }
 
         .info {
             font-size: rem-calc(16);
             color: $tundora;
-            line-height: 1.5;
+            line-height: rem-calc(22);
+            font-weight: 300;
 
             .link {
                 font-size: rem-calc(12);
@@ -61,6 +75,46 @@
                     color: $black;
                 }
             }
+
+            .radio_btn {
+                padding: rem-calc(0);
+                appearance: none;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: 1px solid $cloud-gray;
+                background-color: #fff;
+                background-image: none;
+                position: relative;
+                cursor: pointer;
+                outline: none;
+                transition: all 0.2s ease;
+
+                display: inline-block;
+                vertical-align: middle;
+
+                &:checked {
+                    background-color: $prussian-blue;
+                    border-color: $prussian-blue;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        width: 12px;
+                        height: 12px;
+                        background-color: #fff;
+                        border-radius: 50%;
+                        transform: translate(-50%, -50%);
+                    }
+                }
+
+                &:focus-visible {
+                    outline: 2px solid rgba(0, 37, 84, 0.4);
+                    outline-offset: 2px;
+                }
+            }
         }
 
         .form-group {
@@ -69,6 +123,7 @@
                 font-size: rem-calc(16);
                 font-weight: 500;
                 line-height: rem-calc(24);
+                color: $nero;
             }
 
             .form-options {
@@ -85,19 +140,24 @@
                         display: inline-flex;
                         gap: rem-calc(8);
                         align-items: center;
+
+                        span.label {
+                            font-family: "Helvetica Neue";
+                            font-weight: 400;
+                            color: $nero;
+                        }
                     }
 
                     .banner {
                         gap: rem-calc(4);
 
                         .yamato {
-                            display: block;
-                            max-width: 100%;
-                            height: auto;
+                            width: rem-calc(181);
+                            height: rem-calc(20);
+                            aspect-ratio: 181 / 20;
                         }
 
                         .trademark {
-                            // font-family: "heisei-kaku-gothic-std";
                             font-size: rem-calc(9);
                             line-height: rem-calc(1);
                             color: $tundora;
@@ -105,11 +165,21 @@
                             position: relative;
                             top: rem-calc(2);
                         }
-
-                        .lawson {
-                            margin-bottom: rem-calc(2);
-                            width: rem-calc(96);
-                            height: rem-calc(17);
+                        .lawson-block {
+                            .lawson {
+                                margin-bottom: rem-calc(2);
+                                width: rem-calc(96);
+                                height: rem-calc(17);
+                                aspect-ratio: 96 / 17;
+                            }
+                            span {
+                                width: rem-calc(54);
+                                height: rem-calc(14);
+                                color: $tundora;
+                                font-size: rem-calc(9);
+                                font-weight: 300;
+                                line-height: rem-calc(22);
+                            }
                         }
 
                         .smari {
@@ -127,6 +197,8 @@
                     display: inline-flex;
                     gap: rem-calc(8);
                     align-items: center;
+                    color: $nero;
+                    line-height: rem-calc(20);
                 }
                 .section-title {
                     font-size: rem-calc(16);
@@ -146,23 +218,31 @@
                     gap: rem-calc(10);
                     border: 1px solid $lavender-gray;
                     background-image: none;
+                    color: $davy;
+                    font-family: "Helvetica Neue";
+                    font-weight: 400;
                 }
+            }
+        }
+
+        .return-process-btn {
+            background-color: $prussian-blue;
+            font-family: "Helvetica Neue";
+            letter-spacing: rem-calc(0.28);
+        }
+
+        @media (min-width: 1200px) {
+            .return-process-btn {
+                padding: rem-calc(8 16);
             }
         }
 
         .disclaimer {
             font-size: rem-calc(12);
             color: $nero;
-        }
-
-        .btn {
-            background-color: $prussian-blue;
-        }
-
-        @media (min-width: 1200px) {
-            .btn {
-                padding: rem-calc(8 16);
-            }
+            font-family: "Helvetica Neue";
+            line-height: rem-calc(22);
+            align-self: stretch;
         }
     }
 }
