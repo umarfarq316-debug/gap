@@ -361,25 +361,6 @@ server.replace(
     }
 );
 
-// /**
-//  * Account-Show : The Account-Show endpoint will render the shopper's account page. Once a shopper logs in they will see is a dashboard that displays profile, address, payment and order information.
-//  * @name Base/Account-Show
-//  * @function
-//  * @memberof Account
-//  * @param {category} - senstive
-//  * @param {renders} - isml
-//  * @param {serverfunction} - get
-//  */
-// server.append("Show", function (req, res, next) {
-//     var viewData = res.getViewData();
-
-//     viewData.returnLink = preferenceHelper.getValue("returnPortalUrl") || " ";
-//     res.setViewData(viewData);
-
-//     next();
-// });
-
-
 /**
  * Account-EditProfile : The Account-EditProfile endpoint renders the page that allows a shopper to edit their profile.
  * @name Account-EditProfile
