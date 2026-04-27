@@ -60,7 +60,11 @@ server.replace(
                 collections.forEach(paymentInstruments, function (item) {
                     currentBasket.removePaymentInstrument(item);
                 });
-                currentBasket.createPaymentInstrument(selectedPaymentMethod, remainingAmount);
+                if(remainingAmount.value > 0) {
+                    currentBasket.createPaymentInstrument(selectedPaymentMethod, remainingAmount);
+                } else {
+                    selectedPaymentMethod = "GIFT_CARD";
+                }
             });
         }
         
