@@ -499,8 +499,8 @@ module.exports = {
             var billingAddress = basket.getBillingAddress();
             guestInfo = {
                 emailAddress: basket.getCustomerEmail(),
-                firstName: billingAddress.firstName,
-                lastName: billingAddress.lastName,
+                firstName: billingAddress ? billingAddress.firstName : basket.defaultShipment.shippingAddress.firstName,
+                lastName: billingAddress ? billingAddress.lastName : basket.defaultShipment.shippingAddress.lastName,
                 nickname: "",
                 registrationBrand: brandCode,
                 marketCode: marketCode,

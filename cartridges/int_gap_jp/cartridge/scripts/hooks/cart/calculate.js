@@ -40,10 +40,15 @@ base.calculateTax = function (basket) {
     collections.forEach(lineItems, function (lineItem) {
         var tax = taxesMap[lineItem.UUID];
         if (tax) {
-            if (tax.amount) {
+            if (tax.amount === true && tax.value != null) {
                 lineItem.updateTaxAmount(tax.value);
-            } else {
+            } else if (tax.value != null) {
                 lineItem.updateTax(tax.value);
+            } else {
+                var taxClassId = lineItem.taxClassID || TaxMgr.defaultTaxClassID;
+                var taxJuridictionId = TaxMgr.defaultTaxJurisdictionID || "JP";
+                var taxRate = TaxMgr.getTaxRate(taxClassId, taxJuridictionId);
+                lineItem.updateTax(taxRate || 0.1);
             }
         }
         else {
