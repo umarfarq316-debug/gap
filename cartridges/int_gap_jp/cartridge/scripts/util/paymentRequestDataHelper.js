@@ -457,10 +457,6 @@ function resolveExternalCustomerID(basket, customer) {
         externalCustomerID = session.privacy.externalCustomerID;
     }
  
-    if (empty(externalCustomerID) && basket && basket.custom && basket.custom.externalCustomerID) {
-        externalCustomerID = basket.custom.externalCustomerID;
-    }
- 
     if (empty(externalCustomerID) && customer && customer.authenticated) {
         externalCustomerID = customer.profile &&
             customer.profile.credentials &&
