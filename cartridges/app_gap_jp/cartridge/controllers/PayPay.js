@@ -76,6 +76,12 @@ server.get("Initiate", function (req, res, next) {
             basketCalculationHelpers.calculateTotals(currentBasket);
         });
 
+        Transaction.wrap(function () {
+            if (session.privacy.externalCustomerID && currentBasket) {
+                currentBasket.custom.externalCustomerID = session.privacy.externalCustomerID;
+            }
+        });
+
         var bopisFlag = invHelper.getBopisFlags(currentBasket);
         if (bopisFlag.purePickup || !currentBasket.billingAddress) {
             COHelpers.copyBillingAddressToBasket(currentBasket.defaultShipment.shippingAddress, currentBasket);
