@@ -272,7 +272,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         }
 
     } catch (e) {
-        Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", order.orderNumber, e.message, e.stack);
+        Logger.error("Error while authorizing GC payment method. Order {0}, Error- {1}, Stack - {2}", orderNumber, e.message, e.stack);
         return {
             error: true,
             serverErrors: ["Technical error during Gift Card authorization."],
