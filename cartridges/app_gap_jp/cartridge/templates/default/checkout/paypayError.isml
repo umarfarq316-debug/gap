@@ -1,0 +1,25 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = brandHelper.getActiveBrandId();
+        assets.addCss("/css/checkout-" + brandID + ".css");
+    </isscript>
+
+    <div class="container paypay-error-page">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 text-center py-5">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <isslot id="paypay-error-content-gap" description="PayPay Error Page Content" context="global" />
+                <iselse/>
+                    <isslot id="paypay-error-content-br" description="PayPay Error Page Content" context="global" />
+                </isif>
+                <a href="${URLUtils.url('Home-Show')}" class="btn btn-primary">
+                    ${Resource.msg("paypay.error.backtocart", "checkout", null)}
+                </a>
+            </div>
+        </div>
+    </div>
+
+</isdecorate>
