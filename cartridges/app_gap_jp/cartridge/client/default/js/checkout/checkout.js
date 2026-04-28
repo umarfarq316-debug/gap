@@ -256,10 +256,11 @@ var address = require("../components/address");
             
                 $.spinner().start();
                 // Add custom text below the spinner
+                var msg = $("#paypay-msg").html();
                 if ($(".custom-spinner-text").length === 0) {
                     $("body").append(`
                         <div class="custom-spinner-text">
-                            PayPayに移行しています。 画面を閉じたり、リフレッシュしたりしないでください。
+                            ${msg}
                         </div>
                     `);
                 }
