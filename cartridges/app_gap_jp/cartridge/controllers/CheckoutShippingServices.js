@@ -173,6 +173,13 @@ server.replace(
                                         shipment.shippingAddress, currentBasket);
                                 }
                             });
+                        } else if (bopisFlag.purePickup) {
+                            var shipments = currentBasket.shipments;
+                            var collections = require("*/cartridge/scripts/util/collections");
+                            collections.forEach(shipments, function (shipment) {
+                                COHelpers.copyBillingAddressToBasket(
+                                    shipment.shippingAddress, currentBasket);
+                            });
                         }
                     }
                 }
@@ -351,7 +358,9 @@ server.append("SubmitShipping", function (req, res, next) {
                 Transaction.wrap(function () {
                     var paymentInstruments = currentBasket.getPaymentInstruments();
                     collections.forEach(paymentInstruments, function (item) {
-                        currentBasket.removePaymentInstrument(item);
+                        if (item.getPaymentMethod() != "GIFT_CARD") {
+                            currentBasket.removePaymentInstrument(item);
+                        }
                     });
                 });
             }        

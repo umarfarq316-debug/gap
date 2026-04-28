@@ -1,3 +1,9 @@
+<isscript>
+    var giftCardAmount = pdict.order.giftCardAmount;
+    var remainingAmountAfterGiftcard = pdict.order.differencePayment;
+    var giftCardAmountParsedValue = parseInt(giftCardAmount.replace(/[^\d]/g, ''), 10) || 0;
+    var remainingAmountAfterGiftcardParsed = parseInt(remainingAmountAfterGiftcard.replace(/[^\d]/g, ''), 10) || 0;
+</isscript>
 <div class="card-section card-section-order-details">
     <div class="pb-1 d-flex justify-content-between">
         <span class="">
@@ -53,3 +59,24 @@
         </span>
     </div>
 </div>
+<isif condition="${giftCardAmountParsedValue > 0}">
+    <div class="gift-card-section text-subtitle-16">
+        <hr class="total-divider my-2">
+        <div class="row">
+            <div class="col-9">
+                <div class="tax-text-gift">${Resource.msg('label.giftcard.amount', 'common', null)}</div>
+            </div>
+            <div class="col-3">
+                <div class="text-right mt-0 label-value grand-total">${pdict.order.giftCardAmount}</div>
+            </div>
+        </div>
+        <div class="row mt-1">
+            <div class="col-9">
+                <div class="tax-text-gift"><isprint value="${Resource.msg('label.payment.balance.after.giftcard', 'common', null)}" encoding="off" /></div>
+            </div>
+            <div class="col-3 ps-0">
+                <div class="text-right mt-0 label-value grand-total">${pdict.order.differencePayment}</div>
+            </div>
+        </div>
+    </div>
+</isif>

@@ -210,6 +210,18 @@
         <password/>
     </service-credential>
 
+    <service-credential service-credential-id="gaptech.giftCard.post.credential">
+        <url>https://stage.api.gap.com/gift_cards/v2/balances</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">5WzBv/tSMK+cYsVa5hA/DkiVoij9BctdeJ5kWsKRUz0=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="gaptech.vault.tokenize.giftcard.credentials">
+        <url>https://stage.api.gap.com/commerce/vault/vault-entries</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">Ve9497Fr/BR2RvSbY/QLrztXYUUCZuH70+9nqS1kpEfrAF7BBtOL+HsqQNRwnIZy</password>
+    </service-credential>
+
      <service-profile service-profile-id="marigold.api.offers.profile">
         <timeout-millis>30000</timeout-millis>
         <rate-limit-enabled>false</rate-limit-enabled>
@@ -611,6 +623,26 @@
         <cb-enabled>true</cb-enabled>
         <cb-calls>10</cb-calls>
         <cb-millis>20000</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.giftCard.post.profile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="gaptech.vault.tokenize.giftcard.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
     </service-profile>
 
      <service service-id="marigold.api.offers.get">
@@ -1153,6 +1185,28 @@
         <mock-mode-enabled>false</mock-mode-enabled>
         <profile-id>gaptech.headless.place.order.post.profile</profile-id>
         <credential-id>gaptech.headless.place.order.post.credential</credential-id>
+    </service>
+
+     <service service-id="gaptech.giftCard.post">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>giftCard</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.giftCard.post.profile</profile-id>
+        <credential-id>gaptech.giftCard.post.credential</credential-id>
+    </service>
+
+    <service service-id="gaptech.vault.tokenize.giftcard">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>giftCardvault</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>gaptech.vault.tokenize.giftcard.profile</profile-id>
+        <credential-id>gaptech.vault.tokenize.giftcard.credentials</credential-id>
     </service>
 
 </services>

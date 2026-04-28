@@ -158,11 +158,20 @@ OrderManager.prototype = {
      */
     createOrderData: function () {
         var orderDateCal = this.getOrderCalendar(this.dwOrder.getCreationDate());
-        var paymentInstrument = this.dwOrder.paymentInstruments[0];
-        var authResponseStr = paymentInstrument.paymentTransaction.custom && paymentInstrument.paymentTransaction.custom.ccAuthResponse ? paymentInstrument.paymentTransaction.custom.ccAuthResponse : "";
-        var authResult = authResponseStr ? JSON.parse(authResponseStr) : null;
-        authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
-
+        var paymentInstruments = this.dwOrder.getPaymentInstruments().toArray();
+        for (var pi of paymentInstruments) {
+            var paymentTransaction = pi.getPaymentTransaction();
+            var ccAuthResponse = paymentTransaction.custom && paymentTransaction.custom.ccAuthResponse ? paymentTransaction.custom.ccAuthResponse : "";
+            var gcAuthResponse = paymentTransaction.custom && paymentTransaction.custom.gcAuthResponse ? paymentTransaction.custom.gcAuthResponse : "";
+            var  authResponseStr= "" ;
+            if(pi.paymentMethod === PaymentInstrument.METHOD_CREDIT_CARD){
+                authResponseStr = ccAuthResponse;
+            } else if(pi.paymentMethod === "GIFT_CARD"){
+                authResponseStr = gcAuthResponse;
+            }
+            var  authResult = authResponseStr ? JSONHelper.parse(authResponseStr) : null;
+            authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
+        }
         return {
             order_number: this.dwOrder.getOrderNo(),
             order_date: this.formatDate(orderDateCal),
@@ -180,7 +189,7 @@ OrderManager.prototype = {
             fulfillment_preferences: this.getShipmentPreference(),
             additional_charges: [],
             payment_transactions: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? [] : this.getTransactions(),
-            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE") ? this.getPaymentInfo() : null,
+            payments: (authResult == Enums.PaymentStatus.SOFTDECLINE || authResult == "SERVICE_UNAVAILABLE" || authResult == "ERROR") ? this.getPaymentInfo() : null,
             tags: ["ORDER_PURPOSE_REGULAR"]
         };
     },
@@ -507,19 +516,42 @@ OrderManager.prototype = {
             if (applePayPaymentInst.length > 0) {
                 ccPaymentInstruments = applePayPaymentInst.toArray();
             } else {
-                ccPaymentInstruments = applePayPaymentInst && applePayPaymentInst.length > 0 ? applePayPaymentInst.toArray() : (this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).length > 0 ? this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray(): this.dwOrder.getPaymentInstruments().toArray());
+                ccPaymentInstruments = this.dwOrder.getPaymentInstruments().toArray();
             }
     
             for (var currentPaymentInstrument of ccPaymentInstruments) {
                 var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                var ccAuthResponse = paymentTransaction.custom.ccAuthResponse;
+                var authResponseStr;
+                
+                if (currentPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                    authResponseStr = paymentTransaction.custom.gcAuthResponse;
+                } else {
+                   authResponseStr = paymentTransaction.custom.ccAuthResponse;
+                }
     
                 // Parse the custom authorization response
-                var paymentGatewayResponse = !empty(ccAuthResponse) ? JSONHelper.parse(ccAuthResponse) : null;
+                var paymentGatewayResponse = !empty(authResponseStr) ? JSONHelper.parse(authResponseStr) : null;
     
                 if (!empty(paymentGatewayResponse) && !empty(paymentGatewayResponse.auth_response.authorizations)) {
                     var paymentAuthorization;
-                    if (paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards[0]) {
+                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
+                    if (currentPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                        if (paymentGatewayResponse.auth_response.authorizations.gift_cards && (paymentGatewayResponse.auth_response.authorizations.gift_cards.length > 0)) {
+                            for (var gc of paymentGatewayResponse.auth_response.authorizations.gift_cards) {
+                                gc.status = (gc.status === AUTHORIZED) ? this.paymentStatus.AUTHORIZED : gc.status;
+                                var gcGuid = gc.payment_transaction_guid;
+                                if (!empty(gcGuid)) {
+                                    transactions.push({
+                                        id: gcGuid,
+                                        status: gc.status || this.paymentStatus.ERROR,
+                                        mode: gc.payment_mode,
+                                        address: address
+                                    });
+                                }
+                            }
+                        }
+                        continue;
+                    } else if(paymentGatewayResponse.auth_response.authorizations.credit_cards && paymentGatewayResponse.auth_response.authorizations.credit_cards) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.credit_cards[0];
                     } else if (paymentGatewayResponse.auth_response.authorizations.apple_pay) {
                         paymentAuthorization = paymentGatewayResponse.auth_response.authorizations.apple_pay;
@@ -532,18 +564,17 @@ OrderManager.prototype = {
                     var transactionGuid = paymentAuthorization.payment_transaction_guid;
                     var paymentStatus = paymentAuthorization.status || this.paymentStatus.ERROR;
                     var mode= paymentAuthorization.payment_mode;
-                     
-                    var address = paymentRequestDataHelper.copyAddressToObjectOMSAPI(this.dwOrder, this.dwBillingAddress, this.customerEmail, "email");
+                    
     
                     if (!empty(transactionGuid)) {
                         transactions.push({
                             id: transactionGuid,
                             status: paymentStatus,
                             mode:mode,
-                            address:address
+                            address: address
                         });
                     } else {
-                        return [];
+                       continue;
                     }
                 }
             }
@@ -1053,6 +1084,39 @@ OrderManager.prototype = {
                             });
                         }
                     }
+                }
+            } else if (this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray().length > 0){
+                var  gcPaymentInstruments =this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray();
+                for (var currentPaymentInstrument of gcPaymentInstruments) {
+                    var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
+                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.gcAuthResponse);
+    
+                    var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.gift_cards[0];
+                    paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
+                    paymentGatewayResponse = paymentGatewayResponse.error ? "" : paymentGatewayResponse;
+                    var payment_status = paymentAuthorization.status || Enums.PlaceOrderStatus.SOFTDECLINE;
+                    payment_status == Enums.PaymentStatus.SOFTDECLINE ? Enums.PlaceOrderStatus.SOFTDECLINE : payment_status;
+                    var mode = "payment_mode" in paymentAuthorization && !empty(paymentAuthorization.payment_mode) ? paymentAuthorization.payment_mode : paymentTransaction.paymentInstrument.paymentMethod;
+                    var gcData = JSONHelper.parse(paymentTransaction.custom.gcData);
+                    var expiryDate = null;
+                    if (!empty(gcData) && !empty(gcData.expiryDate)) {
+                        var dateObj = new Date(gcData.expiryDate);
+                        var month = ('0' + (dateObj.getMonth() + 1)).slice(-2); // MM
+                        var year = dateObj.getFullYear();
+                        expiryDate = month + '/' + year;
+                    }
+                   
+                    paymentInfo.push({
+                        status: payment_status,
+                        mode: mode,
+                        identifier: paymentTransaction.custom.giftcardNumber,
+                        identifier_format: Enums.GiftCard.identifier_format,
+                        identifier_type:Enums.GiftCard.identifier_type,
+                        amount: paymentTransaction.amount.value,
+                        expiry: expiryDate,
+                        display_number: paymentTransaction.custom.giftcardLastFour,
+                        address: address
+                    });
                 }
             } else {
                 var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');

@@ -861,3 +861,91 @@
 .card-body.order-history-card-body .card-section:nth-last-of-type(1) {
     box-shadow: none;
 }
+
+.giftcard-page {
+    margin-bottom: rem-calc(56);
+
+    @include media-breakpoint-up(md) {
+        margin-bottom: rem-calc(88);
+    }
+
+    .breadcrumbs {
+        margin-bottom: rem-calc(32);
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem-calc(56);
+        }
+        .breadcrumb {
+            margin-bottom: 0;
+            .separator:last-of-type {
+                display: none;
+            }
+        }
+    }
+
+    .giftcard-page__balance__lookup {
+        .balance__lookup__title {
+            font-size: rem-calc(23);
+            line-height: rem-calc(32);
+            font-weight: 300;
+        }
+        .giftcard__form__wrapper {
+            @include media-breakpoint-up(sm) {
+                border: 1px solid $bright-gray;
+                border-radius: 4px;
+            }
+
+            .gift-card-add-form input[type=text] {
+                padding: 0.8rem 1.6rem;
+                font-size: rem-calc(16);
+                font-weight: 400;
+                & ~ label {
+                    color: $davy !important;
+                    cursor: text;
+                    font-size: rem-calc(16);
+                    line-height: rem-calc(24);
+                    top: 1rem;
+                    font-weight: 400;
+                }
+                &:focus,
+                &:not(:placeholder-shown) {
+                    + label {
+                        top: rem-calc(-12);
+                    }
+                }
+            }
+
+            .giftcard-balance-check-btn{
+                background-color: $prussian-blue;
+                font-weight: 400;
+            }
+
+            .giftcard-balance-details {
+                font-size: rem-calc(16);
+                .giftcard-number {
+                    line-height: rem-calc(22);
+                    font-weight: 300;
+                }
+
+                .giftcard-details-label,
+                .giftcard-details-value {
+                    line-height: rem-calc(20);
+                }
+            }
+        }
+
+        .return-to-balance__lookup__form {
+            a {
+                font-size: rem-calc(14);
+                line-height: rem-calc(24);
+                font-weight: 300;
+            }
+        }
+    }
+
+    .add-to-apple-pay-wallet {
+        img {
+            width: rem-calc(181);
+            height: rem-calc(56);
+        }
+    }
+}

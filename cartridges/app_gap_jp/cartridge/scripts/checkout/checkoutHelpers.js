@@ -19,6 +19,7 @@ var Enums = require("*/cartridge/scripts/helpers/enum");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
 var Collection = require("app_storefront_base/cartridge/scripts/util/collections");
+var PaymentInstrument = require("dw/order/PaymentInstrument");
 
 /**
  * handles the payment authorization for each payment instrument
@@ -55,12 +56,19 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
         }
         var isReserved = order.custom.icmReserved;
         var authorizationResult;
+        var giftCardProcessed = false;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
                 var paymentInstrument = paymentInstruments[i];
                 var paymentProcessor = PaymentMgr
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
+                    if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
+                        if (giftCardProcessed) {
+                            continue; // skip subsequent GC instruments
+                        }
+                        giftCardProcessed = true;
+                    }
                 
                 if (paymentProcessor === null) {
                     Transaction.begin();
@@ -77,8 +85,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj,
-                            isReserved
+                            browserInfoObj
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(
@@ -100,6 +107,110 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
 
     return authorizationResult;
 }
+
+/**
+calculateGiftCardAmount : Calculates the total amount applied by gift card payment instruments on the given container
+* @param {dw.order.LineItemCtnr} lineItemCtnr - The order or basket container to evaluate
+* @returns {dw.value.Money} - The total Money amount applied from gift card payment instruments
+*/
+function calculateGiftCardAmount(lineItemCtnr) {
+    var total = new dw.value.Money(0, lineItemCtnr.currencyCode);
+    var instruments = lineItemCtnr.getPaymentInstruments('GIFT_CARD');
+
+    var iterator = instruments.iterator();
+    while (iterator.hasNext()) {
+        var pi = iterator.next();
+        total = total.add(pi.paymentTransaction.amount);
+    }
+    return total;
+}
+
+/**
+calculateNonGiftCardAmount : Calculates the non-gift-card portion of the order total
+* @param {dw.order.LineItemCtnr} lineItemCtnr - The order or basket container to evaluate
+* @returns {dw.value.Money} - The remaining Money amount not covered by gift cards
+*/
+function calculateNonGiftCardAmount(lineItemCtnr) {
+    var orderTotal = lineItemCtnr.totalGrossPrice;
+    var giftCardTotal = calculateGiftCardAmount(lineItemCtnr);
+    var nonGiftCardAmount = orderTotal.subtract(giftCardTotal);
+    return nonGiftCardAmount;
+}
+
+function calculatePaymentTransaction(currentBasket) {
+    var result = { error: false };
+
+    try {
+        // TODO: This function will need to account for gift certificates at a later date
+        Transaction.wrap(function () {
+            var paymentInstruments = currentBasket.paymentInstruments;
+
+            if (!paymentInstruments.length) {
+                return;
+            }
+
+            // Assuming that there is only one payment instrument used for the total order amount.
+            // TODO: Will have to rewrite this logic once we start supporting multiple payment instruments for same order
+            var orderTotal = currentBasket.totalGrossPrice;
+            var remainingAmount = orderTotal;
+
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var pi = paymentInstruments[i];
+
+                if (pi.paymentMethod === 'GIFT_CARD') {
+                    var gcAmount = pi.paymentTransaction.amount;
+
+                    if (gcAmount && gcAmount.value > 0) {
+                        remainingAmount = remainingAmount.subtract(gcAmount);
+                    }
+                }
+            }
+
+            for (var j = 0; j < paymentInstruments.length; j++) {
+                var calculateNongc = paymentInstruments[j];
+
+                if (calculateNongc.paymentMethod !== 'GIFT_CARD') {
+                    calculateNongc.paymentTransaction.setAmount(remainingAmount);
+                }
+            }
+        });
+    } catch (e) {
+        result.error = true;
+    }
+
+    return result;
+}
+
+/**
+@name prepareGiftCardList- Prepares a list of applied gift cards for display (last 4 digits, amount, uuid, remaining)
+* @param {dw.order.Basket} currentBasket - The current shopping basket
+* @returns {Array<Object>} - Array of gift card detail objects (giftNumber, amount, uuid, remainingAmountInGC)
+*/
+function prepareGiftCardList(currentBasket) {
+    var formatMoney = require('dw/util/StringUtils').formatMoney;
+    var giftDetails = [];
+    // getting the all gift card payment instruments
+    var paymentInstruments = currentBasket.getPaymentInstruments('GIFT_CARD').toArray();
+    for (var i = 0; i < paymentInstruments.length; i++) {
+        var pi = paymentInstruments[i];
+        var gcNumber = pi.paymentTransaction.custom.giftcardNumber;
+        var gcLastFour = pi.paymentTransaction.custom.giftcardLastFour;
+        var gcRemainingAmount = 0;
+        if (pi.paymentTransaction.custom.gcData) {
+            var parsedGCData = JSON.parse(pi.paymentTransaction.custom.gcData);
+            gcRemainingAmount = parsedGCData.remainingAmount || 0;
+        }
+        giftDetails.push({
+            giftNumber: gcNumber || '',
+            lastFour: gcLastFour || (gcNumber ? gcNumber.slice(-4) : ''),
+            amount: formatMoney(pi.paymentTransaction.amount),
+            uuid: pi.UUID,
+            remainingAmountInGC: formatMoney(new dw.value.Money(gcRemainingAmount, currentBasket.getCurrencyCode()))
+        });
+    }
+
+    return giftDetails;
+};
 
 /**
  * Updates the email address of the customer associated with the given container
@@ -1001,5 +1112,9 @@ module.exports = Object.assign(module.superModule, {
     handle3dsPayment: handle3dsPayment,
     handleIdentifyResponse: handleIdentifyResponse,
     threedsHandlePayment: threedsHandlePayment,
-    getOrderSummary: getOrderSummary
+    getOrderSummary: getOrderSummary,
+    calculateNonGiftCardAmount:calculateNonGiftCardAmount,
+    prepareGiftCardList: prepareGiftCardList,
+    calculateGiftCardAmount:calculateGiftCardAmount,
+    calculatePaymentTransaction: calculatePaymentTransaction
 });

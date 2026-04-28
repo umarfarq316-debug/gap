@@ -155,7 +155,7 @@
     .order-details-paid-amount {
         font-size: rem-calc(19);
         line-height: rem-calc(24);
-        padding-top: rem-calc(10);
+        padding-top: rem-calc(16);
     }
 
     .card-items-billing {
@@ -460,6 +460,24 @@
     text-decoration: none;
 }
 
+.gift-card-billing-details {
+    box-shadow: inset 0 -0.1rem 0 $bright-gray;
+
+    .gift-card-billing-details-title {
+        font-size: rem-calc(16);
+        line-height: rem-calc(24);
+        font-weight: 500;
+    }
+    .gift-card-number-billing-details {
+        line-height: rem-calc(20);
+        .svg-icon-gift-card {
+            display: flex;
+            height: rem-calc(20);
+            margin-right: 8px;
+        }
+    }
+}
+
 .new-card{
     border-radius: 4px;
     box-shadow: 1px 0 0 0 #E6E9EF inset, -1px 0 0 0 #E6E9EF inset, 0 -1px 0 0 #E6E9EF inset;
@@ -595,8 +613,13 @@
 }
 
 .confirm-details.new-card {
-    .card-items-billing, .card-items-billing-address {
+    .card-items-billing-address{
         padding-bottom: 16px;
+        border-bottom: 1px solid #e6e9e7;
+    }
+
+    .card-items-billing:has(.payment-details > *) {
+        padding: 16px 0;
         border-bottom: 1px solid #e6e9e7;
     }
     .card-section-order-details {

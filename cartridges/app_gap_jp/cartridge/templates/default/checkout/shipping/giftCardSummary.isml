@@ -1,0 +1,14 @@
+<isif condition="${!empty(pdict.giftDetails)}">
+    <div class="gift-card-billing-details py-2">
+        <div class="gift-card-billing-details-title mb-1">
+            ${Resource.msg('giftcard.information.title', 'checkout', null)}
+        </div>
+        <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
+            <div class="gift-card-number-billing-details d-flex">
+                <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
+                ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
+                <span>${giftCard.lastFour}</span>
+            </div>
+        </isloop>
+    </div>
+</isif>

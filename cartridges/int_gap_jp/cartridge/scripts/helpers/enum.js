@@ -113,5 +113,10 @@ module.exports = {
     },
     PaymentMethod: {
         mode: "APPLE_PAY"
+    },
+    GiftCard: {
+        identifier_format: "VAULT_ID",
+        identifier_type: "GIFT_CARD"
+
     }
 };

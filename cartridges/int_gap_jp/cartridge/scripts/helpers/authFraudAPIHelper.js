@@ -186,13 +186,12 @@ module.exports = {
      * @param {dw.order.Order} order
      * @returns {Object}
      */
-    getAuthFraudValidationRequestBody: function (order, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
+    getAuthFraudValidationRequestBody: function (order, paymentInstrument, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
         
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
-        var amounts = COHelpers.getOrderSummary(order);
 
         var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
         var customer = order.customer;
@@ -206,28 +205,46 @@ module.exports = {
 
         var isApplePayOrder = basket && basket.custom.applePayOrder === "yes" ? true : false;
         var payment = {};
-        if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
-            payments.apple_pay = authApplePayInfo;
+        var paymentInstruments = order.getPaymentInstruments().toArray();
+        var totalCCAmount = 0;
+        var totalAmount = 0;
+
+        for (var k = 0; k < paymentInstruments.length; k++) {
+            var tempPI = paymentInstruments[k];
+            var amt = tempPI.paymentTransaction.amount.value;
+
+            if (tempPI.getPaymentMethod() === "CREDIT_CARD") {
+                totalCCAmount = amt;
+            } else {
+                totalAmount += amt;
+            }
+        }
+
+        for (var i = 0; i < paymentInstruments.length; i++) {
+            var pi = paymentInstruments[i];
+            if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
+                payments.apple_pay = authApplePayInfo;
         } else if (!empty(resultRedirect)) {
             payment.type = order.paymentInstruments[0].paymentMethod;
-            payment.amount = amounts.totalGross.toFixed(2);
+            payment.amount = totalAmount.toFixed(2);
             payment.extended_elements = {};
             payment.identifier = resultRedirect;
-            payments.wallet = payment;
-        } else {
-            var paymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
-            var server = require("server");
-            var paymentForm = server.forms.getForm("billing");
-    
-            if (paymentInstrument && paymentForm) {
-                payment.amount = amounts.totalGross.toFixed(2);
-                payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
-                payment.expiry_month = ("0" + paymentInstrument.getCreditCardExpirationMonth()).slice(-2);
-                payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
-                payment.identifier = paymentInstrument.getCreditCardToken();
-                payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+            payments.wallet = payment;            
+        } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
+                var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
+                var server = require("server");
+                var paymentForm = server.forms.getForm("billing");
+        
+                if (ccPaymentInstrument && paymentForm) {
+                    payment.amount = totalCCAmount.toFixed(2);
+                    payment.cvv = paymentForm.creditCardFields.securityCode.htmlValue;
+                    payment.expiry_month = ("0" + ccPaymentInstrument.getCreditCardExpirationMonth()).slice(-2);
+                    payment.expiry_year = ccPaymentInstrument.getCreditCardExpirationYear();
+                    payment.identifier = ccPaymentInstrument.getCreditCardToken();
+                    payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
+                }
+                payments.credit_cards = [payment];
             }
-            payments.credit_cards = [payment];
         }
 
         //orderDetail
@@ -254,9 +271,9 @@ module.exports = {
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
-        var clientInfo = customerObj.client_info = {};
-        if (empty(resultRedirect)) {
-            if (isApplePayOrder) {
+        if(paymentInstrument && paymentInstrument.paymentMethod === "CREDIT_CARD") {
+            var clientInfo = customerObj.client_info = {};
+            if (basket.custom.applePayOrder === "yes") {
                 if (basket && basket.custom.blackboxdeviceid) {
                     clientInfo.black_box_id = basket.custom.blackboxdeviceid;
                 } else {
@@ -266,8 +283,8 @@ module.exports = {
                 var blackboxForm = server.forms.getForm("blackbox");//breaking
                 clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
             }
+            clientInfo.ip_address = request.getHttpRemoteAddress();
         }
-        clientInfo.ip_address = request.getHttpRemoteAddress();
         //orderInfo
         fvReqBody.customer_details = customerObj;
 
@@ -288,6 +305,78 @@ module.exports = {
         });
 
         return fvReqBody;
-    }
+    },
 
+    getGiftCardFraudRequestBody: function (order, paymentInstrument,paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var StringUtils = require("dw/util/StringUtils");
+
+        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
+        var customer = order.customer;
+        //request object for Auth/fraud validation check
+        var fvReqBody = {};
+
+        //header
+        fvReqBody.order_header = paymentRequestDataHelper.getHeaders({}, order, paymentApiAttributes);
+        //payments
+        var payments = fvReqBody.payments = {};
+        
+        payments.gift_cards= this.getGiftCardObject(order);
+        
+        //orderDetail
+        var customerObj = {};
+        fvReqBody.order_details = getOrderNewAPIInfo({}, order);
+
+        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture, basket);
+        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture, basket);         
+        customerObj.first_name = order.billingAddress && order.billingAddress.firstName ? order.billingAddress.firstName : (customer && customer.profile && customer.profile.firstName); //for logged in user get details from session profile else get it from billing address
+        customerObj.last_name =  order.billingAddress && order.billingAddress.lastName ? order.billingAddress.lastName : (customer && customer.profile && customer.profile.lastName);
+        customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() :  (customer && customer.profile && customer.profile.email);
+        // gaptech.customer.fraud.status.get service is disabled in Prod
+        customerObj.internal_fraud_status = "B";
+        customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
+        if (basket.custom.applePayOrder === "yes") {
+            customerObj.id = session.custom.externalCustomerId;
+            customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
+        } else {
+            customerObj.phone_number = order.billingAddress.phone;
+            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+        }
+        customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
+        customerObj.billing_address = [billingAddress];
+        customerObj.shipping_address = [shippingAddress];
+
+        //orderInfo
+        fvReqBody.customer_details = customerObj;
+
+        //auditData
+        fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
+        var encodedThreeDSReqData = StringUtils.encodeBase64(JSON.stringify(fvReqBody));
+        Transaction.wrap(function () { 
+            order.custom.threeDSReqData = encodedThreeDSReqData;
+        });
+
+        return fvReqBody;
+    },
+
+   getGiftCardObject: function (order) {
+        var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
+        var giftCards = [];
+        var paymentInstruments = order.getPaymentInstruments('GIFT_CARD').toArray();
+        paymentInstruments.forEach(function (pi) {
+
+            var amount= pi.paymentTransaction.amount.value;
+            if (amount > 0) {
+                giftCards.push({
+                    amount: amount.toFixed(2),
+                    identifier: pi.paymentTransaction.custom.giftcardNumber,
+                    identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
+                    pin_identifier: pi.paymentTransaction.custom.giftCardPin,
+                    pin_identifier_format: PaymentApiConst.PAYMENT_ID_FORMAT,
+                });
+            }
+        });
+
+        return giftCards;
+    }
 };

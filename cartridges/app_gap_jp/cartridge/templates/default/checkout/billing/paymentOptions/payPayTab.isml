@@ -1,6 +1,6 @@
 <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paypayEnable')}">
-    <div class="form-group custom-control custom-radio paypay-option-wrap active">
-        <input type="radio" class="custom-control-input paypay-option paypay-radio-input d-none" name="payment-method"  id="payPaySection" value="true" tabindex="0" checked role="radio" aria-checked="false" >
+    <div class="form-group custom-control custom-radio paypay-option-wrap ${(pdict.giftDetails && pdict.giftDetails.length > 0) || giftCardAmountParsedValue > 0 ? 'paypay-payment-disabled' : 'active'}">
+        <input type="radio" class="custom-control-input paypay-option paypay-radio-input d-none" name="payment-method"  id="payPaySection" value="true" tabindex="0" role="radio" aria-checked="false" ${(pdict.giftDetails && pdict.giftDetails.length > 0) || giftCardAmountParsedValue > 0 ? '': 'checked'} />
         <label class="custom-control-label pay-pay-option-label" for="payPaySection">
             <img src="${URLUtils.staticURL('/images/paypay_1_rgb.svg')}" alt="${Resource.msg('label.paypay.paytext', 'common', null)}"/>
         </label>

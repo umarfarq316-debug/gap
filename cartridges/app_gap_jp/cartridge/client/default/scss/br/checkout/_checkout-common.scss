@@ -8,4 +8,10 @@
             height: auto;
         }
     }
+    .checkout-gift-card-modal .modal-dialog .modal-content {
+        .giftcard-balance-check-btn,
+        .giftcard-apply-btn {
+            background-color: $black;
+        }
+    }
 }

@@ -178,6 +178,8 @@ server.replace(
     function (req, res, next) {
         var orderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var OrderMgr = require("dw/order/OrderMgr");
         var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
 
@@ -202,12 +204,18 @@ server.replace(
             var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA  && !orderModel.isPureBopis;
             showCancelButton = customer.profile ? showCancelButton : false;
             var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
+            var orderObj = OrderMgr.getOrder(orderModel.orderNo);
+            var giftDetails = null;
+            if (orderObj) {
+                giftDetails = COHelpers.prepareGiftCardList(orderObj);
+            }
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 email: req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null,
                 showCancelButton: showCancelButton,
-                storeDetails: storeDetails
+                storeDetails: storeDetails,
+                giftDetails: giftDetails
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));
@@ -590,6 +598,7 @@ server.append("Confirm", function (req, res, next) {
     var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
     var Money = require("dw/value/Money");
     var StoreMgr = require("dw/catalog/StoreMgr");
+    var OrderMgr = require("dw/order/OrderMgr");
     seoHelper.getSeoPageTitle(req.pageMetaData, "order.confirm");
     var isStoreLineItem = false;
     var isShipLineItem = false;
@@ -598,6 +607,8 @@ server.append("Confirm", function (req, res, next) {
     var store;
 
     var viewData = res.getViewData();
+    var orderObj = OrderMgr.getOrder(viewData.order.orderNumber);
+    var giftDetails = COHelpers.prepareGiftCardList(orderObj);
     var totalShippingCost = viewData.order.totals && viewData.order.totals.totalShippingCost ? parseInt(viewData.order.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10) : 0;
     var totalShippingCostMoney = totalShippingCost ? new Money(totalShippingCost, session.currency.currencyCode) : new Money(0, session.currency.currencyCode);
     viewData.totalShippingCost = require("dw/util/StringUtils").formatMoney(totalShippingCostMoney);
@@ -632,6 +643,7 @@ server.append("Confirm", function (req, res, next) {
     viewData.shippingCount = shippingCount;
     viewData.store = !empty(store) ? store : null;
     viewData.pickupFullName = !empty(pickup) ? pickup.join(', ') : "";
+    viewData.giftDetails = giftDetails;
 
     res.setViewData(viewData);
 

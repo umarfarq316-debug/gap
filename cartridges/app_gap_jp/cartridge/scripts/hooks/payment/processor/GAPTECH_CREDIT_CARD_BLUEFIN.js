@@ -9,6 +9,7 @@ var PaymentStatusCodes = require("dw/order/PaymentStatusCodes");
 var Resource = require("dw/web/Resource");
 var Transaction = require("dw/system/Transaction");
 var Logger = require("dw/system/Logger").getLogger("GapCCPayment");
+var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
 
 var GAPTECH_CREDITCARD = require("./GAPTECH_CREDIT_CARD");
 
@@ -37,6 +38,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
     var cardType = paymentInformation.cardType.value;
     var paymentCard = PaymentMgr.getPaymentCard(cardType);
+    var orderBalance = COHelpers.calculateNonGiftCardAmount(basket);
 
     // Validates payment instrument
     if (paymentMethodID === PaymentInstrument.METHOD_CREDIT_CARD) {
@@ -160,7 +162,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
                 });
 
                 var paymentInstrument = currentBasket.createPaymentInstrument(
-                    PaymentInstrument.METHOD_CREDIT_CARD, currentBasket.totalGrossPrice
+                    PaymentInstrument.METHOD_CREDIT_CARD, orderBalance
                 );
 
                 paymentInstrument.setCreditCardHolder(currentBasket.billingAddress.fullName);

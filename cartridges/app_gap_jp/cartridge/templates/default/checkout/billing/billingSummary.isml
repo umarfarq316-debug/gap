@@ -12,10 +12,11 @@
     <isinclude template="checkout/billing/paymentOptions/paymentOptionsSummary" />
 </div>
 <iscomment> Billing Address Details </iscomment>
-<isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
-    <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
-        <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
-        <div class="summary-details billing card-section card-items-billing-address pt-2">
+<isset name="showBillingAddress" value="${pdict.order.billing.payment.selectedPaymentInstruments && pdict.order.billing.payment.selectedPaymentInstruments.some(p => p.paymentMethod === 'CREDIT_CARD' || p.paymentMethod === 'GIFT_CARD')}" scope="page"/>
+<isif condition="${showBillingAddress}">
+    <isset name="address" value="${pdict.order.billing.billingAddress.address || ' '}" scope="page"/>
+    <isif condition="${address && (!empty(address.firstName) || !empty(address.lastName) || !empty(address.postalCode))}">
+        <div class="09 summary-details billing card-section card-items-billing-address pt-2">
             <span class="summary-section-label billing-addr-label card-info-title d-block pb-1">${Resource.msg('label.order.billing.address', 'confirmation', null)}</span>
             <isinclude template="checkout/billing/billingAddressSummary" />
             <isif condition="${address && address.phone}">
@@ -25,4 +26,18 @@
             </isif>
         </div>
     </isif>
-</isloop>
+</isif>
+<isif condition="${!empty(pdict.giftDetails)}">
+    <div class="gift-card-billing-details pt-2 mt-2">
+        <div class="gift-card-billing-details-title mb-1">
+            ${Resource.msg('giftcard.information.title', 'checkout', null)}
+        </div>
+        <isloop items="${pdict.giftDetails}" var="giftCard" status="loopstatus">
+            <div class="gift-card-number-billing-details d-flex">
+                <isinlinesvg svg_src="icon-gift-card" svg_width="20" />
+                ${Resource.msg('label.giftcard.last.four.number.title', 'checkout', null)}
+                <span>${giftCard.lastFour}</span>
+            </div>
+        </isloop>
+    </div>
+</isif>
