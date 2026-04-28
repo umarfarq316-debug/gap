@@ -202,7 +202,6 @@ server.replace(
             var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA  && !orderModel.isPureBopis;
             showCancelButton = customer.profile ? showCancelButton : false;
             var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
-
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
