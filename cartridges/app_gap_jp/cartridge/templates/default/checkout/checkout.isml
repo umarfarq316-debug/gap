@@ -232,6 +232,9 @@
                     </div>
                 </div>
             </div>
+            <div id="paypay-msg" style="display:none;">
+                <isprint value="${Resource.msg('PayPay.supplement.text.paypay.error', 'checkout', null)}" encoding="off" />
+            </div>
 
             <!----------------------------------------------------------------------------------->
             <!-- Order Totals, Details and Summary -->

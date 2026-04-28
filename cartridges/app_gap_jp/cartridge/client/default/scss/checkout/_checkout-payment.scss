@@ -405,7 +405,7 @@
 
 .custom-spinner-text {
     position: fixed;
-    top: 60%;
+    top: 72%;
     left: 50%;
     transform: translate(-50%, -50%);
     color: #fff;
@@ -415,4 +415,9 @@
     max-width: 90%;
     line-height: 1.5;
     font-weight: 700;
+
+    @include media-breakpoint-down(sm) {
+        top: 69%;
+        width: 100%;
+    }
 }

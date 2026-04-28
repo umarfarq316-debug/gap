@@ -1445,10 +1445,6 @@ module.exports = {
             var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
             tokenValue  = $(".api-true.tracking-consent").attr("data-token");
-            var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
-            var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
-            var storeId = $('#selected-store-name').data('storeid');
-            var isBopisStoreSelected = storeId ? true : false;
 
             var form = {
                 pid: pid,
@@ -1456,10 +1452,17 @@ module.exports = {
                 childProducts: getChildProducts(),
                 quantity: getQuantitySelected($(this)),
                 isSaveLater : isSaveLater,
-                csrf_token: tokenValue,
-                storeId: storeId,
-                brand: brand
+                csrf_token: tokenValue
             };
+
+            if (isSaveLater) {
+                var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
+                var storeId = $('#selected-store-name').data('storeid');
+                var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+                var isBopisStoreSelected = storeId ? true : false;
+                form.storeId = storeId;
+                form.brand = brand;
+            }
 
             if (!$(".bundle-item").length) {
                 form.options = getOptions($productContainer);
