@@ -366,6 +366,11 @@ OrderManager.prototype = {
             };
 
             brandCode = brandMap[brandCode] || brandCode;
+            // If brand code is not found for the product, log an error and set it to default brand code to avoid order export failure.
+            if (!brandCode) {
+                Logger.error("Brand code is null or undefined for product: " + lineProduct.ID + " OrderNo: " + this.dwOrder.getOrderNo());
+                brandCode = this.defaultBrandCode;
+            }
 
             // Get color, size and size2 attribute values from variation attribute if available or fall backs to custom attribute value
             var colorValue = productHelper.getProductVariationValue(lineProduct, "color");

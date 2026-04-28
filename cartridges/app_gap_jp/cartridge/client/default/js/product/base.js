@@ -1,5 +1,6 @@
 "use strict";
 var focusHelper = require("base/components/focus");
+var breakpointUtil = require("../util/breakpoints");
 var utils = require("../utils");
 require("slick-carousel/slick/slick");
 var Promise = require("promise");
@@ -283,9 +284,16 @@ function processNonSwatchValues(attr, $productContainer, shopTheLook) {
         }
         $attrValue.removeClass("not-available");
 
+        if (attrValue.selectable) {
+            $attrValue.addClass('selectable');
+            $attrValue.find('svg').length ? $attrValue.find('svg').addClass('d-none') : '';
+        }
+
         if (!attrValue.selectable) {
             $attrValue.attr("disabled", true);
             $attrValue.addClass("not-available");
+            $attrValue.find('svg').length ? $attrValue.find('svg').removeClass('d-none') : '';
+            $attrValue.removeClass('selectable');
         }
 
         $attrValue.removeClass("selected");
@@ -418,7 +426,7 @@ function createCarousel(imgs, $productContainer) {
     var brCarousel = $productContainer.find(".br-carousel");
     var $fmContainer = gapCarousel.find(".fm-container").clone();
     var $fmContainerBr = brCarousel.find(".fm-container").clone();
-    var $overlayBadge = gapCarousel.find(".overlay-badge").clone();
+    var $overlayBadge = gapCarousel.find(".overlay-badge").clone(); 
 
     var thumbImgSize = "?q=h&w=105";
     var mainImgSize = "?q=h&w=655";
@@ -427,10 +435,15 @@ function createCarousel(imgs, $productContainer) {
         brCarousel.slick("unslick");
     }
 
+    if ($('.product-image-tile') && $('.product-image-tile').hasClass("slick-initialized")) {
+        $('.product-image-tile').slick("unslick");
+    }
+
     thumbnails.empty().append("<ol class=\"carousel-indicators\"></ol>");
     gapCarousel.empty().append("<div class=\"carousel-inner pdp-main-carousel js-carousel-init\"></div>");
     brCarousel.empty();
-    if($productContainer.hasClass("js-shoplook-popup")) {
+    $('.product-image-tile').empty();
+    if ($productContainer.hasClass("js-shoplook-popup")) {
         gapCarousel.find(".pdp-main-carousel").append("<div class=\" item  \"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /><div class=\" soldout-plp  \">SOLD OUT</div></div>");
     } else {
         if (($(".PDP-page").length > 0) || $(".search-results").length > 0) {
@@ -438,20 +451,24 @@ function createCarousel(imgs, $productContainer) {
                 if (imgs[i].isVideo && i==1) {
                     thumbnails.find(".carousel-indicators").append("<li><div class=\"carousel-item\"><video class=\"d-block thumbnail-video\"><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"thumbnail-video-play-button\"><div class=\"thumbnail-video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div></li>");
                     gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
-                    brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
+                    brCarousel.append("<div class=\"product-image image-video-section\"><video class=\"product-video w-100\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
+                    $('.product-image-tile').append("<div class=\"product-image image-video-section\"><video class=\"product-video w-100\" autoplay muted loop playsinline><source src=\"" + imgs[i].url + "\" type=\"video/mp4\"></video><div class=\"video-play-button d-none\"><div class=\"video-play-icon\"><i class=\"svg-icon svg-bg-icon-play\"></i></div></div></div>");
                 }
                 else {
                     thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[i].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></li>");
                     gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item zoom-box\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
-                    brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+                    brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
+                    $('.product-image-tile').append("<div class=\"product-image col-12\"><img src=\"" + imgs[i].url + mainImgSize + "\" ref=\"" + imgs[i].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[i].alt + "-" + parseInt(imgs[i].index, 10) + "\" title=\"" + imgs[i].title + "\" itemprop=\"image\" /></div>");
                 }
             }
         } else {
             thumbnails.find(".carousel-indicators").append("<li><img src=\"" + imgs[0].url + thumbImgSize + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></li>");
             gapCarousel.find(".pdp-main-carousel").append("<div class=\"carousel-item\"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
-            brCarousel.append("<div class=\"product-image col-12\"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
+            brCarousel.append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
+            $('.product-image-tile').append("<div class=\"product-image zoom-box col-12\"><img src=\"" + imgs[0].url + mainImgSize + "\" ref=\"" + imgs[0].url + "\" class=\"d-block img-fluid\" alt=\"" + imgs[0].alt + "-" + parseInt(imgs[0].index, 10) + "\" title=\"" + imgs[0].title + "\" itemprop=\"image\" /></div>");
         }    
     }
+    
 
     gapCarousel.append($fmContainer);
     gapCarousel.append($overlayBadge);
@@ -461,10 +478,20 @@ function createCarousel(imgs, $productContainer) {
         gapCarousel.append(`<div class="overlay-badge" style="background: ${bgColor}; color: ${fontColor};"></div>`);
     }
     brCarousel.find(".product-image").first().append($fmContainerBr);
+    if (brCarousel.find(".product-image").first().find(".overlay-badge").length === 0) {
+        brCarousel.find(".product-image").first().append(`<div class="overlay-badge br-bgcolor" style="background: ${bgColor}; color: ${fontColor};"></div>`);
+    }
 
     var findMinecontent = $("#findmine-app-container section div");
     if ($("#findmine-app-container").length && findMinecontent.length > 0 && findMinecontent.text().trim()) {
-        $(".fm-container").removeClass("d-none");
+        var isLargeDevice = $(window).width() > breakpointUtil.breakpoints.lg;
+        var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
+        if (isLargeDevice) {
+            $(".fm-container.fm-container-desktop").removeClass("d-none");
+        }
+        if (isMobileDevice) {
+            $(".fm-container.fm-container-mobile").removeClass("d-none");
+        }
     }
 
     if (imgs.length > 1) {
@@ -481,7 +508,7 @@ function createCarousel(imgs, $productContainer) {
     // Check if it's desktop or mobile
     var isDesktop = $(window).width() >= 991;
     $(".product-container-grid").empty();
-    if (products.length > 2 && isDesktop) {
+    if (products.length > 8 && isDesktop) {
         if (products.length % 2 === 0) {
             // Even number of products
             var splitIndex = 2;
@@ -1278,7 +1305,62 @@ module.exports = {
             } else {
                 $(".search-results > .row").removeClass("marketingzero");
             }
+
+
+            $('.custom-qty-dropdown').each(function () {
+                const $wrapper = $(this);
+                const $select = $wrapper.find('select');
+                const $list = $wrapper.find('.custom-qty-list');
+                const $selected = $wrapper.find('.selected-value');
+        
+                 
+                $select.find('option').each(function () {
+                    const value = $(this).val();
+                    const text = $(this).text();
+                    const isSelected = $(this).is(':selected');
+        
+                    const li = $('<li>').text(text).attr('data-value', value);
+        
+                    if (isSelected) {
+                        li.addClass('active');
+                        $selected.text(text);
+                    }
+        
+                    $list.append(li);
+                });
+            });
+        
+            // Toggle dropdown
+            $(document).on('click', '.custom-qty-selected', function () {
+                $(this).parent().toggleClass('open');
+            });
+        
+            
+            $(document).on('click', '.custom-qty-list li', function () {
+                const $li = $(this);
+                const value = $li.data('value');
+                const $wrapper = $li.closest('.custom-qty-dropdown');
+        
+                 
+                $wrapper.find('li').removeClass('active');
+                $li.addClass('active');
+                $wrapper.find('.selected-value').text(value);
+        
+                
+                const $select = $wrapper.find('select');
+                $select.val(value).trigger('change');
+        
+                $wrapper.removeClass('open');
+            });
+        
+             
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.custom-qty-dropdown').length) {
+                    $('.custom-qty-dropdown').removeClass('open');
+                }
+            });
         });
+
 
         if ($(window).width() > 768) { 
             $('#showMobileCart').empty(); // Clear the content for desktop
@@ -1321,9 +1403,9 @@ module.exports = {
 
         $(document).on("click", ".js-attribute-selector ", function () { 
             if ($(".js-attribute-selector").hasClass("selected")) {
-                $(".brPDP .quantity-select").show();
+                $(".brPDP .quantity-select, .brPDP .custom-qty-dropdown").show();
             } else {
-                $("brPDP .quantity-select").hide();
+                $("brPDP .quantity-select, .brPDP .custom-qty-dropdown").hide();
             }
         });
     },
@@ -1363,10 +1445,6 @@ module.exports = {
             var isSaveLater = $(this).data("savelater") ? $(this).data("savelater") : false;
             addToCartUrl = getAddToCartUrl();
             tokenValue  = $(".api-true.tracking-consent").attr("data-token");
-            var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
-            var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
-            var storeId = $('#selected-store-name').data('storeid');
-            var isBopisStoreSelected = storeId ? true : false;
 
             var form = {
                 pid: pid,
@@ -1374,10 +1452,17 @@ module.exports = {
                 childProducts: getChildProducts(),
                 quantity: getQuantitySelected($(this)),
                 isSaveLater : isSaveLater,
-                csrf_token: tokenValue,
-                storeId: storeId,
-                brand: brand
+                csrf_token: tokenValue
             };
+
+            if (isSaveLater) {
+                var selectedProductCard = $(this).closest('.product-info.save-later-product-detail');
+                var storeId = $('#selected-store-name').data('storeid');
+                var brand = selectedProductCard.hasClass('has-gap') ? 'GAP' : 'BR';
+                var isBopisStoreSelected = storeId ? true : false;
+                form.storeId = storeId;
+                form.brand = brand;
+            }
 
             if (!$(".bundle-item").length) {
                 form.options = getOptions($productContainer);

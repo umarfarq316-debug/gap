@@ -51,7 +51,7 @@
         <div class="popular-results">
             <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available}">
                 <ul class="items">
-                    <isloop items="${pdict.suggestions.popular}" var="popular" status="listindex" begin="0" end="1">
+                    <isloop items="${pdict.suggestions.popular}" var="popular" status="listindex">
                         <li class="item"  id="phrase-3-${listindex.index}" role="option">
                             <a class="suggestion-link d-flex" href="${popular.url}" title="${popular.value}"><isprint value="${popular.value}" encoding="off" /></a>
                         </li>

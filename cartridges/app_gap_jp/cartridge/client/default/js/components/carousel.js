@@ -181,9 +181,56 @@ function destroySliders() {
     if ($brCarousels.hasClass("slick-initialized")) {
         $brCarousels.slick("unslick");
     }
+
+    if ($brCarousels.prev('.product-image-tile') && $brCarousels.prev('.product-image-tile').hasClass("slick-initialized")) {
+        $brCarousels.prev('.product-image-tile').slick("unslick");
+    }
 }
 
 // Initializes the PDP image slick slider
+function initBRProductImageSliders(isModal) {
+
+    var $main = $('.slick-slider-main');
+    var $thumbs = $('.slick-slider-thumbnails');
+    var isDesktop = $(window).width() >= 991;
+
+    if (!$main.length || !$thumbs.length || isDesktop) {
+        return;
+    }
+
+    if (!$main.children().length || !$thumbs.children().length) {
+        return;
+    }
+
+    if(isModal){
+        $main = $('.pdp-carousel-modal .product-image-tile');
+    }
+
+    if (!$main.hasClass('slick-initialized')) {
+        $main.slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: false,
+            dots: false,
+            asNavFor: isModal ? '' : '.slick-slider-thumbnails',
+            adaptiveHeight: true,
+            infinite: false
+        });
+    }
+
+    if (!$thumbs.hasClass('slick-initialized')) {
+        $thumbs.slick({
+            slidesToShow: 7,
+            slidesToScroll: 1,
+            arrows: true,
+            infinite: false,
+            dots: false,
+            asNavFor: '.slick-slider-main',
+            focusOnSelect: true,
+        });
+    }
+}
+
 function initProductImageSliders(isModal) {
     var isMobileDevice = $(window).width() < breakpointUtil.breakpoints.lg;
 
@@ -228,6 +275,7 @@ function initProductImageSliders(isModal) {
     }
 }
 
+
 module.exports = function () {
     $(".slick-carousel").each(function () {
         var config = $(this).data("slick");
@@ -263,7 +311,11 @@ module.exports = function () {
 
         // Initializes the slider for PDP image modal
         $(".product-detail").on("slick:InitPDPImageSlides", function (e, data) {
-            initProductImageSliders(data.isModal);
+            if ($('.product-detail').find('.br-carousel').length > 0) {
+                initBRProductImageSliders(data.isModal);
+            } else {
+                initProductImageSliders(data.isModal);
+            }
         });
 
         $(".product-detail").trigger("slick:ClearPDPImageSlides");

@@ -31,10 +31,6 @@
                 div.pr-star-v4-25-filled {
                     background-image: url($icon-star-rating-br-quarter);
                 }
-
-                .pr-snippet-rating-decimal {
-                    display: none;
-                }
             }
 
             /* stylelint-disable selector-class-pattern */
@@ -142,7 +138,7 @@
             }
         }
         .pr-review-snapshot-block, .pr-review-snapshot-block {
-            background: $light-gray !important;
+            background: $white !important;
         }
     }
     .pr-review-display , .pr-snippet-stars , 
@@ -200,3 +196,12 @@
     background-color: $black;
 }
 /* stylelint-enable selector-class-pattern */
+
+.review-section {
+    .product-number-rating {
+        .ratings {
+            margin-top: -2px;
+        }
+    }
+}
+ 
