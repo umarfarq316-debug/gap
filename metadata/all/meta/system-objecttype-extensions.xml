@@ -3099,8 +3099,6 @@
             </attribute-group>
             <attribute-group group-id="GapPaymentAttributes">
                 <display-name xml:lang="x-default">Gap Payment Attributes</display-name>
-                <attribute attribute-id="fraudValidationCode"/>
-                <attribute attribute-id="ccAuthResponse"/>
                 <attribute attribute-id="transactionCode"/>
                 <attribute attribute-id="giftcardNumber"/>
                 <attribute attribute-id="giftcardLastFour"/>
