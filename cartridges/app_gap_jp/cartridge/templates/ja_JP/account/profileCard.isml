@@ -139,20 +139,22 @@
                                     </span>
                                 </isif>
                             </div>
-                            <div class="profile-detail">
-                                <span class="profile-label">
-                                    <isprint value="${Resource.msg('label.profile.home','account',null)}" />
-                                </span>
-                                <span>
-                                    <isloop items="${profileAttribute.livesWith}" var="familyMembers" status="loopstatus">
-                                        <isprint value="${Resource.msg("display."+familyMembers+".lives.with",'account',null)}" />
-                                        <isif condition="${profileAttribute.livesWith.length-1 != loopstatus.index}">
-                                            <isprint value="${Resource.msg('seperator.comma','account',null)}" encoding="on" />
-                                        </isif>
-                                    </isloop>
-                                </span>
-                            </div>
-                            <div class="profile-detail">
+                            <isif condition="${!empty(profileAttribute.livesWith) && profileAttribute.livesWith.length > 0}">
+                                <div class="profile-detail">
+                                    <span class="profile-label">
+                                        <isprint value="${Resource.msg('label.profile.home','account',null)}" />
+                                    </span>
+                                    <span>
+                                        <isloop items="${profileAttribute.livesWith}" var="familyMembers" status="loopstatus">
+                                            <isprint value="${Resource.msg("display."+familyMembers+".lives.with",'account',null)}" />
+                                            <isif condition="${profileAttribute.livesWith.length-1 != loopstatus.index}">
+                                                <isprint value="${Resource.msg('seperator.comma','account',null)}" encoding="on" />
+                                            </isif>
+                                        </isloop>
+                                    </span>
+                                </div>
+                            </isif>
+                            <iscomment> <div class="profile-detail">
                                 <isif condition="${!empty(profileAttribute.receiveRewardBrands)}">
                                     <span class="profile-label">
                                         <isprint value="${Resource.msg('label.profile.brand','account',null)}" />
@@ -166,7 +168,7 @@
                                         </isloop>
                                     </span>
                                 </isif>
-                            </div>
+                            </div> </iscomment>
                             <div class="profile-detail">
                                 <span class="profile-label">
                                     <isprint value="${Resource.msg('label.profile.magazine','account',null)}" />

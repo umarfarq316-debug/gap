@@ -175,38 +175,7 @@
         </div>
     </div>
 
-    <div class="row split-fields brand-preference-field mt-2">
-        <div class="form-control-label-main pb-0 col-12">
-            <isprint value="${pdict.registrationForm.customer.brandpreference.label}" encoding="htmlcontent" />
-            <isprint value="${Resource.msg('label.mandatory.mark','account',null)}" encoding="off"/>
-        </div>
-        <iscontentasset aid="brand-pref-help-text" />
-        <div class="form-group crm-form-field brand-preference col-12 mb-0 d-flex flex-row justify-conetent-center gap-4">
-            <isset name="brandprefval" value="" scope="page" />
-            <isset name="CRMHelper" value="${require("*/cartridge/scripts/helpers/CRMProfileHelper")}" scope="page" />
-
-            <isloop items="${pdict.registrationForm.customer.brandpreference.options}" var="brandpreference" status="loopstatus">
-                <div class="checkbox-options d-flex align-items-center" data-editform="${pdict.isEditForm}">
-                    <input type="checkbox" name="brandpreference-${loopstatus.index}"
-                        id="brandpreference-${brandpreference.value.toLowerCase().replace(/ /g, "-")}"
-                        ${pdict.isEditForm ? (brandpreference.checked ? "checked disabled" :"") : "checked"}
-                        data-mail-subscription="${CRMHelper.getEmailSubscriptionValues(brandpreference.value)}"
-                        value="${brandpreference.value}"
-                        >
-                    <label class="form-control-label ms-1 position-static" for="brandpreference-${brandpreference.value.toLowerCase().replace(/ /g, "-")}">
-                        <isprint value="${brandpreference.label}" />
-                    </label>
-                    <isset name="brandprefval" value="${brandprefval + (!loopstatus.first ? "," : '') + brandpreference.value}" scope="page" />
-                </div>
-            </isloop>
-            <input type="text" class="d-none" name="${pdict.registrationForm.customer.brandpreference.htmlName}" required value="${brandprefval}">
-            <div class="invalid-feedback" id="State">
-                <isprint value="${pdict.registrationForm.customer.brandpreference.error}" />
-            </div>
-        </div>
-    </div>
-
-    <div class="row split-fields email-subscription mt-4 <isif condition="${!!pdict.registrationForm.customer.emailsubscription.mandatory === true}">required</isif>">
+    <div class="row split-fields email-subscription mt-2 <isif condition="${!!pdict.registrationForm.customer.emailsubscription.mandatory === true}">required</isif>">
         <div class="form-control-label-main pb-0 col-12 mb-2">
             <isprint value="${pdict.registrationForm.customer.emailsubscription.label}" encoding="htmlcontent" />
         </div>
