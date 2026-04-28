@@ -1,0 +1,113 @@
+<isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
+<isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
+<isset name="brandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
+
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require("*/cartridge/scripts/assets.js");
+        var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
+        assets.addJs("/js/account/returnRequest.js");
+        assets.addCss("/css/account/dashboard-" + brandID + ".css");
+    </isscript>
+
+
+    <div class="Wrapper return-form">
+
+        <!---Breadcrumbs--->
+        <isif condition="${isGapBrand}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap" />
+        <iselse/>
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs" />
+        </isif>
+
+        <div class="container my-lg-5 col-lg-6 pt-lg-0 pb-lg-0 pt-2 pb-10">
+            <h1 class="title mb-2">
+                ${Resource.msg('return.title', 'returnRequest', null)}
+            </h1>
+
+            <div class="return-form-body p-lg-4 d-flex flex-column gap-4">
+                <div class="info">
+                    <div class="mb-1">
+                        <div class="line1">
+                            ${Resource.msg('return.info.description.line1', 'returnRequest', null)}
+                        </div>
+                        <div class="line2">
+                            ${Resource.msg('return.info.description.line2', 'returnRequest', null)}
+                        </div>
+                    </div>
+                    <a href="#" class="link">
+                        ${Resource.msg('return.info.smari.link', 'returnRequest', null)}
+                    </a>
+                </div>
+
+                <form class="return-form" method="POST" action="${URLUtils.url('Account-SubmitReturnRequest')}">
+                    <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+                    <div class="form-group">
+                        <h1 class="title mb-2">
+                            ${Resource.msg('return.vendor.label', 'returnRequest', null)}
+                        </h1>
+
+                        <div class="form-options">
+                            <div class="option">
+                                <div class="info">
+                                    <input type="radio" name="vendor" id="yamato" value="yamato" class="radio_btn"
+                                        checked />
+                                    <span class="label">
+                                        ${Resource.msg('return.vendor.yamato', 'returnRequest', null)}
+                                    </span>
+                                </div>
+
+                                <div class="banner d-inline-flex align-items-start ">
+                                    <img src="${URLUtils.staticURL('/images/yamato.png')}" alt="yamato"
+                                        class="yamato ps-4" />
+                                    <span class="trademark">
+                                        ${Resource.msg('return.vendor.trademark', 'returnRequest', null)}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="option">
+                                <div class="info">
+                                    <input type="radio" name="vendor" id="smari" value="smari" class="radio_btn" />
+                                    <span class="label">
+                                        ${Resource.msg('return.vendor.smari', 'returnRequest', null)}
+                                    </span>
+                                </div>
+                                <div class="banner d-flex px-4 gap-2 align-items-start ">
+                                    <div class="lawson-block d-inline-flex flex-column">
+                                        <img src="${URLUtils.staticURL('/images/lawson.png')}" alt="lawson"
+                                            class="lawson" />
+                                        <span class="d-flex flex-row justify-content-center">
+                                            ${Resource.msg('return.vendor.smari.note', 'returnRequest', null)}
+                                        </span>
+                                    </div>
+                                    <img src="${URLUtils.staticURL('/images/smari.png')}" alt="smari" class="smari" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <input type="hidden" class="js-get-orders-url" value="${URLUtils.url('Account-GetRecentOrders')}" />
+                        <div class="smari-orders mt-4 d-none">
+                            <h1 class="section-title">
+                                ${Resource.msg('return.order.select.label', 'returnRequest', null)}
+                            </h1>
+                            <div class="orders-container d-flex flex-column gap-3 py-2"></div>
+                            <input type="text" name="orderNo" value=""
+                                class="custom-order-no d-flex flex-column justify-content-center align-items-start px-2 py-1 d-none"
+                                placeholder="${Resource.msg('return.order.id.label', 'returnRequest', null)}" maxlength="8"
+                                pattern="[A-Za-z0-9]{7,8}" autocomplete="off"
+                                inputmode="text" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 return-process-btn mt-4">
+                        ${Resource.msg('return.cta.submit', 'returnRequest', null)}
+                    </button>
+                </form>
+
+                <p class="disclaimer mb-0">
+                    ${Resource.msg('return.disclaimer', 'returnRequest', null)}
+                </p>
+            </div>
+        </div>
+    </div>
+</isdecorate>
