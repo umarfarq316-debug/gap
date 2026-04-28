@@ -9,6 +9,8 @@ var urlHelper = require("*/cartridge/scripts/helpers/url");
 var barcodeCountMap = {};
 var seenInstanceMap = {};
 var deduplicatedCoupons = [];
+var brandMap = {};
+var brandArray = [];
 function MarigoldCouponDetails(obj) {
     this.empty = false;
     this.raw = obj || null;
@@ -50,6 +52,7 @@ MarigoldCouponDetails.prototype.init = function () {
         }
 
         var applicableCouponBrands = require("*/cartridge/scripts/helpers/brandCouponHelper");
+        var couponBrandIDs=require("*/cartridge/scripts/helpers/brandCouponHelper").getValidCouponBrands(coupon.offer.categories);
         var applicableBrands = applicableCouponBrands.getApplicableBrands();
         var appliedCoupons = applicableCouponBrands.getAppliedCoupons();
         var availableStoreTypes = coupon ? coupon.offer.subheading : [];
@@ -58,12 +61,24 @@ MarigoldCouponDetails.prototype.init = function () {
         var hasOnlineCoupon = availableStoreTypes.toLowerCase()
             .split(",")
             .some(storeType => storeType.trim().includes("online"));    
+            
+        var items = availableStoreTypes.split(",");
+
+        items.forEach(function(item) {
+            var brand = item.trim().split(" ")[0].toUpperCase();
+            if (!brandMap[brand]) {
+                brandMap[brand] = true;
+                brandArray.push(brand);
+            }
+        });
+
         this.id = coupon.offer.integration_id;
         this.offerResponseId = coupon.id;
         this.name = coupon.offer.label;
         this.notes = coupon.offer.details;
         this.content = coupon.offer.body;
-        this.brandID = coupon.offer.categories[0].toUpperCase() === activeBrand ? activeBrand : coupon.offer.categories[0].toUpperCase();
+        this.brandIDs = brandArray;
+        this.brandIDsJSON = JSON.stringify(couponBrandIDs);
         this.applicableOnCurrentBasket = applicableBrands.some(brand => availableCouponCategories.map(couponCategory => couponCategory.toUpperCase()).includes(brand));
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");
@@ -91,18 +106,7 @@ MarigoldCouponDetails.prototype.getCoupon = function (couponID) {
     var Logger = require("dw/system/Logger");
 
     try {
-        var ssoToken = marigold.refreshSSOToken(null);
-        if (!ssoToken) {
-            Logger.error("Failed to refresh SSO token.");
-            return this;
-        }
-        var couponDetail = marigold.getCouponDetails(ssoToken, couponID);
-        if (couponDetail && couponDetail.error && (couponDetail.error.message.name)) {
-            var newSSOToken = marigold.refreshSSOToken(couponDetail.error.message.name);
-            if (newSSOToken && newSSOToken.access_token) {
-                couponDetail = marigold.getCouponDetails(newSSOToken.access_token, couponID);
-            }
-        }
+        var couponDetail = marigold.getCouponDetails(couponID);
 
         this.raw = couponDetail && !couponDetail.error && !empty(couponDetail.data) ? couponDetail.data : null;
 

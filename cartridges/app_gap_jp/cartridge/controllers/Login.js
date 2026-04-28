@@ -12,7 +12,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
 var AuthHelper = require("*/cartridge/scripts/login/auth");
 var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
-var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+var marigoldMemberProfile = require("*/cartridge/scripts/helpers/marigoldProfile");
 
 /**
  * Login-Show : This endpoint is called to load the login page
@@ -408,44 +408,13 @@ server.post("OAuthReentryPost", server.middleware.https, consentTracking.consent
                 registrationForm.customer.lastname.value = authenticatedCustomerProfile.getLastName();
                 registrationForm.customer.address.postalCode.value = externalProfile.zipCode;
 
-                destination = URLUtils.url("Login-Show", "action", "crm_upgrade", "sign_in", "true").toString();
+                destination = session.custom.login_url;
             }
 
             req.session.privacyCache.set("isGuestCheckout", false);
 
-            // Sync receive_reward_brands from CRM to Marigold if missing
-            var authResponse = marigold.getOAuthMarigoldAPI();
-            if (authResponse && authResponse.access_token) {
-                var marigoldAccount = marigold.createMarigoldMemberSSO(null, userID, authResponse.access_token);
-                if (marigoldAccount && marigoldAccount.data) {
-                    var marigoldProfileRes = marigold.getMemberProfile(marigoldAccount.data.access_token);
-                    var rewardsBrandsValue = marigoldProfileRes.data.receive_reward_brands;
-                    if (empty(rewardsBrandsValue)) {
-                        var crmProfileData = CRMProfileHelper.getCustomerProfile(userID, false);
-                        var crmProfileDataResponse = crmProfileData.error == null && crmProfileData.response ?
-                            JSONHelper.parse(crmProfileData.response) : null;
-                        var profileData = crmProfileDataResponse != null && crmProfileDataResponse.message ? crmProfileDataResponse.message : null;
-                        if (profileData && profileData.receiveRewardBrands) {
-                            var rewardsBrandsArray = profileData.receiveRewardBrands;
-                            var rewardsBrandsValueArray = [];
-                            for (var i = 0; i < rewardsBrandsArray.length; i++) {
-                                rewardsBrandsValueArray.push(rewardsBrandsArray[i]);
-                            }
-                            rewardsBrandsValue = rewardsBrandsValueArray.join(",");
-                            var profileDataObject = {
-                                customer: {
-                                    brandpreference: rewardsBrandsValue
-                                }
-                            };
-
-                            var profileUpdateResponse = marigold.updateProfile(profileDataObject, marigoldAccount.data.access_token);
-                            if (profileUpdateResponse.error) {
-                                Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
-                            }
-                        }
-                    }
-                }
-            }
+            // Sync receive_reward_brands from CRM to Marigold if missing  
+            marigoldMemberProfile.syncRewardBrandsIfMissing(userID);
 
             // renders success page after login successfully
             res.render("/login/success", {

@@ -15,6 +15,15 @@
     </div>
     <div class="customer-error"></div>
     <div id="checkout-login-card" class="customer-login-card customer-card">
+         <!-- key visual image -->
+            <div class="checkout-keyvisual-wrap text-center">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <iscontentasset aid="login-keyvisual-gap" />
+                <iselse/>
+                    <iscontentasset aid="login-keyvisual-br" />
+                </isif>
+                <p><isprint value="${Resource.msg("checkout.keyvisual.text", "login", '35')}" encoding="off"/> </p>
+            </div>
         <isinclude template="login/loginIframeInclude" />
         <isinclude template="checkout/customer/customerCard" />
     </div>

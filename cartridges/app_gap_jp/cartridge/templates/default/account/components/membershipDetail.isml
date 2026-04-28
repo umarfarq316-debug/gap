@@ -9,29 +9,52 @@
         <div class="full-name-kana mb-2">
             <isprint value="${profile.fullNameKanaFormatted}" encoding="on" />
         </div>
+        <div class="bardetails">
+            <div class="barcode-number align-content-center">
+                <span class="mambernametitle">会員番号</span>
+                <isprint value="${profile.formattedMemberID}" encoding="on" />
+            </div>
+            <isif condition="${pdict.isMemberSummaryAvailable == true}">
+                <div class="titlelabel">
+                    <iscomment> <isprint value="${profile.memberShip[0].subSectionLabel}" encoding="on" /> </iscomment>
+                    <div class="membership-container">
+                        <isloop items="${profile.memberShip}" var="membership" status="membershipLoop">
+                            <div class="m-0">
+                                <div class="membership-content col-12">
+                                    <div class="membership-header ${(membership.brandID + "-" + (membership.stage || "default")).toLowerCase()}">
+                                        <span class="membership-title">
+                                            <isprint value="${membership.subSectionLabel}" encoding="on" />
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <isbreak/>
+                        </isloop>
+                    </div>
+                </div>
+            </isif>
+        </div>
         <div class="member-card">
-            <div class="d-flex flex-row justify-content-between">
+            <div class="flex-row justify-content-between">
                 <div class="d-flex mt-2 gap-2">
                     <isloop items="${mariGoldProfile}" var="memberShip">
-                        <div class="">
+                        <div class="d-none">
                             <img src="${memberShip.memberLogo}" alt="${memberShip.brandID}" />
                         </div>
                     </isloop>
+                    <div class="membshipImage">
+                        <img src="${URLUtils.staticURL('/images/gap-br.svg')}" alt="cartlogo" class="cart-page-band"/>
+                    </div>
                 </div>
-                <div class="memberqrc-img">
-                    <span class="">
-                        <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
-                    </span>
+                <div class="memberqrc-img pt-2">
+                    <img src="${profile.sqrcImg}" alt="${profile.membershipNumber}" />
                 </div>
             </div>
-            <div class="barcode-container text-center">
+            <div class="barcode-container text-center pt-2">
                 <svg id="member-barcode" class="w-100"></svg>
-                <div class="barcode-number">
-                    <isprint value="${profile.formattedMemberID}" encoding="on" />
-                </div>
             </div>
         </div>
-        <div class="membership-container">
+        <div class="membership-container d-none">
             <isloop items="${mariGoldProfile}" var="membership" status="membershipLoop">
                 <div class="d-flex justify-content-between gap-1 my-2">
                     <div class="membership-content col-10">
@@ -82,7 +105,7 @@
             </isloop>
         </div>
 
-        <div class="close-container mt-4 mb-2">
+        <div class="close-container mt-4 mb-2 d-none">
             <button type="button" class="btn btn-outline-primary w-100" data-bs-dismiss="modal">
                 <isprint value="${Resource.msg("link.header.menu.close", "common", null)}" encoding="on" />
             </button>

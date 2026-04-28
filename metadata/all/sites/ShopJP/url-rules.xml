@@ -33,6 +33,7 @@
         <pipeline-alias pipeline="Login-OAuthReentryPost">oauthreentry</pipeline-alias>
         <pipeline-alias pipeline="Cart-Show">cart</pipeline-alias>
         <pipeline-alias pipeline="Account-EditProfile">editprofile</pipeline-alias>
+        <pipeline-alias pipeline="Account-ShowPoints">points</pipeline-alias>
         <pipeline-alias pipeline="StaffStyling-GaiaxShowThumbnail">staffstyling-post</pipeline-alias>
         <pipeline-alias pipeline="PaymentInstruments-EditPayment">editpaymentcard</pipeline-alias>
         <pipeline-alias pipeline="Address-EditAddress">editaddress</pipeline-alias>

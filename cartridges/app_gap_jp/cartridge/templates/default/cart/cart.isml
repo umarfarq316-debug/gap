@@ -14,6 +14,7 @@
             .reduce((total, item) => total + (item.requestedQty || 0), 0);
         var lineItemsLength = (pdict.summary && pdict.summary.lineItems) ? Object.keys(pdict.summary.lineItems).length : 0;
     </isscript>
+    <isset name="earnedRewardPoints" value="${pdict.earnedRewardPoints}" scope="page" />
     <isset name="preferences" value="${require("*/cartridge/scripts/helpers/preference")}" scope="page" />
     <isset name="bopisMaxQty" value="${preferences.getValue('maxBopisQty') != null ? preferences.getValue('maxBopisQty') : 20}" scope="page" />
     <div class="cart-components">

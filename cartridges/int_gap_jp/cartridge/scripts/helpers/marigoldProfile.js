@@ -23,6 +23,42 @@ function createIconUrl(name) {
     return URLUtils.staticURL("/images/brand/" + name.toLowerCase() + ".svg");
 }
 
+function syncRewardBrandsIfMissing(userID) {
+    var marigold = require('*/cartridge/scripts/api/marigoldLoyaltyAPI');
+    var CRMProfileHelper = require('*/cartridge/scripts/helpers/CRMProfileHelper');
+    var JSONHelper = require('*/cartridge/scripts/helpers/json');
+    try {
+        var marigoldProfileRes = marigold.getMemberProfile();
+        var rewardsBrandsValue = marigoldProfileRes.data.receive_reward_brands;
+        if (empty(rewardsBrandsValue)) {
+            var crmProfileData = CRMProfileHelper.getCustomerProfile(userID, false);
+            var crmProfileDataResponse = crmProfileData.error == null && crmProfileData.response ?
+                JSONHelper.parse(crmProfileData.response) : null;
+            var profileData = crmProfileDataResponse != null && crmProfileDataResponse.message ? crmProfileDataResponse.message : null;
+            if (profileData && profileData.receiveRewardBrands) {
+                var rewardsBrandsArray = profileData.receiveRewardBrands;
+                var rewardsBrandsValueArray = [];
+                for (var i = 0; i < rewardsBrandsArray.length; i++) {
+                    rewardsBrandsValueArray.push(rewardsBrandsArray[i]);
+                }
+                rewardsBrandsValue = rewardsBrandsValueArray.join(",");
+                var profileDataObject = {
+                    customer: {
+                        brandpreference: rewardsBrandsValue
+                    }
+                };
+
+                var profileUpdateResponse = marigold.updateProfile(profileDataObject, userID, profileData.membershipNumber);
+                if (profileUpdateResponse.error) {
+                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
+                }
+            }
+        }
+    } catch (error) {
+        Logger.error("Error in syncRewardBrandsIfMissing: {0}", error.message);
+    }
+}
+
 function GetMembershipDetail(marigoldProfileRes) {
     var memberShip = [];
     var receiveRewardBrands = marigoldProfileRes.data.receive_reward_brands;
@@ -112,5 +148,6 @@ function GetMembershipDetail(marigoldProfileRes) {
 }
 
 module.exports = { 
-    GetMembershipDetail: GetMembershipDetail
+    GetMembershipDetail: GetMembershipDetail,
+    syncRewardBrandsIfMissing: syncRewardBrandsIfMissing
 };

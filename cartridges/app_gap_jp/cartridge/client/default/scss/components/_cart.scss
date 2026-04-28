@@ -698,11 +698,6 @@
             }
         }
 
-        .promos-coupons {
-            @include media-breakpoint-down(lg) {
-                margin-bottom: 0;
-            }
-        }
 
         .membership-banner {
             background: $white;
@@ -727,6 +722,22 @@
 
         .order-total-summary {
             padding: rem-calc(16);
+
+            .points-error-msg-block {
+                background: $color-warning;
+
+                .svg-icon-warning-filled {
+                    height: rem-calc(16);
+                }
+
+                .error-msg {
+                    flex: 1 0 0;
+                    color: $black;
+                    font-family: "Roboto Mono";
+                    font-size: rem-calc(12);
+                    font-weight: 500;
+                }
+            }
 
             .order-discount {
                 .promo-summary {
@@ -802,6 +813,10 @@
                 p {
                     margin-bottom: 0;
                 }
+            }
+
+            .summary-reward-point-container-up-divider {
+                display: none;
             }
 
             .continue-checkout-btn {
@@ -1954,6 +1969,35 @@
         }
     }
 }
+
+.rewards-redeem-text {
+    line-height: rem-calc(20);
+
+    span a {
+        color: $venice-blue; 
+    }
+}
+
+
+.totals .promos-coupons .coupon-main .promo-code-input .coupon-code-field {
+    margin-right: 8px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+    border-color: #C5C7D0 !important;
+}
+.promos-coupons .promo-code-btn {
+    background: transparent !important;
+    color: black !important;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 171.429% */
+    letter-spacing: 0.28px;
+}
+
+
 
 .page[data-action=Cart-Show] {
     .errorqty-text {

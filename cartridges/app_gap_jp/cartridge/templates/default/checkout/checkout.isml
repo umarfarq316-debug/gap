@@ -10,6 +10,7 @@
         assets.addJs("/js/checkout.js");
         assets.addCss("/css/checkout-" + brandID + ".css");
     </isscript>
+    <isset name="earnedRewardPoints" value="${pdict.earnedRewardPoints}" scope="page" />
 
     <isinclude template="/components/modules" sf-toolkit="off" />
 

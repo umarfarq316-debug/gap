@@ -77,4 +77,5 @@
         <p class="text-right label-value grand-total">${pdict.order.totals.grandTotal}</p>
     </div>
 </div>
+<isinclude template="components/rewardPoint" sf-toolkit="on" />
 

@@ -18,6 +18,15 @@
             <isif condition="${!empty(pdict.isCRMEnabled) && pdict.isCRMEnabled}">
                 <iscontentasset aid="${pdict.informationBannerAsset}" />
             </isif>
+            <!-- key visual image -->
+            <div class="login-keyvisual-wrap text-center">
+                <isif condition="${brandHelper.isGAPBrand()}">
+                    <iscontentasset aid="login-keyvisual-gap" />
+                <iselse/>
+                    <iscontentasset aid="login-keyvisual-br" />
+                </isif>
+                <p> ${Resource.msg('login.keyvisual.text', 'login', null)}</p>
+            </div>
             <div class="row">
                 <div class="col-lg-6 flex-column login-frame">
                 <isif condition="${enableLoginAndAccountSection}">
@@ -74,13 +83,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-footer d-lg-none">
-                                <div class="pb-2">
+                            <div class="card-footer d-lg-none text-left">
+                                <div class="pb-2 new-register-head">
                                     <isprint value="${Resource.msg('login.create.account.title', 'account', null)}" encoding="on" />
                                 </div>
                                 <a href="${URLUtils.url("Login-Show", "action", "register","sourceApp", pdict.sourceApp)}" class="btn btn-outline-primary w-100">
                                     <isprint value="${Resource.msg('login.create.account.link', 'account', null)}" encoding="on" />
                                 </a>
+                                <a href="#" class="new-register-link" > ${Resource.msg('login.create.account.new.link', 'account', null)}</a>
                             </div>
                         </div>
                     </div>

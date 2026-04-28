@@ -194,6 +194,23 @@
             }
         }
     }
+
+    @include media-breakpoint-up(md) {
+        .order-review-step {
+            .order-summary-step-4 {
+                .order-review {
+                    .summary-reward-point-container {
+                        display: none !important;
+                    }
+
+                    .summary-reward-point-container-up-divider,
+                    .summary-reward-point-container-down-divider {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
     .payment-form {
         border-bottom: 0;
     }
@@ -208,6 +225,13 @@
 
             .email-card {
                 padding-top: 0;
+
+                .order-review {
+                    .summary-reward-point-container-up-divider {
+                        opacity: 0;
+                        margin-top: 0;
+                    }
+                }
             }
 
             .summary-details.billing {

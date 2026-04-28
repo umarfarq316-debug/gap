@@ -305,6 +305,61 @@ body {
     }
 }
 
+
+.text-subtitle-12 {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.text-subtitle-16 {
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+
+    .tooltip-trigger {
+        cursor: pointer;
+    }
+
+    .svg-wrapper.svg-icon-info  {
+        margin-right: 0;
+        display: flex;
+    }
+}
+
+.custom-tooltip-body {
+    position: absolute;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 300;
+    min-width: 340px;
+    max-width: 480px;
+    text-align: center;
+    display: none;
+    z-index: 1000;
+}
+
+.custom-tooltip-body::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #333;
+}
+
 //Custom tooltip
 .custom-tooltip {
   position: relative;

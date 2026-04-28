@@ -1,0 +1,20 @@
+<div class="row ps-sm-0 px-2">
+    <div class="col breadcrumbs p-lg-0" role="navigation" aria-label="Breadcrumb">
+        <ol class="breadcrumb align-items-center mb-0">
+            <isloop items="${pdict.breadcrumbs}" var="breadcrumbValue" status="loopState">
+                <li class="breadcrumb-item">
+                    <isif condition="${loopState.last}">
+                        <isprint value="${breadcrumbValue.htmlValue}" />
+                    <iselse/>
+                        <a href="${breadcrumbValue.url}">
+                            <isprint value="${breadcrumbValue.htmlValue}" />
+                        </a>
+                    </isif>
+                </li>
+                <div class="separator mx-1">
+                    <isprint value="${Resource.msg('seperator.forward.slash', 'account', null)}" encoding="on" />
+                </div>
+            </isloop>
+        </ol>
+    </div>
+</div>

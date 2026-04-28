@@ -9,19 +9,70 @@
 @import "account-modals";
 @import "order-history";
 @import "coupons";
+@import "points";
 @import "../br/variables";
 
 .account-dashboard-container {
     .member-card {
+        font-family: "kozuka-gothic-pro";
+
         .membership-number,
         .card-link {
             color: $onyx;
+        }
+
+        .progress-text {
+           font-family: "kozuka-gothic-pro";
+           .suffix {
+                .duration {
+                    font-family: revert;
+                }
+            }
+        }
+
+        .annual-purchase-amount {
+            font-family: $font-lynstone;
+        }
+
+        .tiers {
+            .tier-item {
+                color: $gray42;
+            }
+            .tier-amount {
+                font-family: $font-lynstone;
+            }
+        }
+
+        .points {
+            .point-value {
+                font-family: $font-lynstone;
+            }
+            .expiry-value {
+                font-size: 0.9rem;
+                font-family: $font-lynstone
+            }
+        }
+
+        .crm-profile-link {
+            font-family: "kozuka-gothic-pro";
+
+            &:hover {
+                background-color: revert;
+                color: $nero;
+            }
         }
     }
 }
 
 .account-dashboard-container {
     .member-card {
+        .header {
+            .value {
+                font-family: $font-lynstone;
+                color: $ivory;
+            }
+        }
+
         .membership-number,
         .card-link {
             color: $onyx;
@@ -52,7 +103,7 @@
 
     .profile-label {
         color: $ivory;
-        font-weight: 600;
+        font-weight: 500;
 
         ~ span {
             color: $onyx;
@@ -75,7 +126,7 @@
 
 .profile-detail-crm {
     .btn-get-crm-details {
-        color: $menu-item;
+        color: $venice-blue;
     }
 }
 
@@ -128,6 +179,10 @@
         .breadcrumb-item a {
             color: $onyx;
         }
+
+        .breadcrumb-item {
+            font-family: $font-lynstone;
+        }
     }
 
     .back-to-account a {
@@ -160,6 +215,16 @@
     font-weight: 400;
 }
 
+.account-customer-name-kana {
+    line-height: rem-calc(22);
+    font-family: "heisei-kaku-gothic-std";
+    color: var(--Brand-Accent-B1-000, #000);
+
+    @include media-breakpoint-up(md) {
+        line-height: rem-calc(24);
+    }
+}
+
 .card-header-custom,
 .profile-detail {
     color: $onyx;
@@ -183,10 +248,6 @@
     .returns-label {
         font-weight: 600;
         color: $onyx;
-
-        .reload-icon-section {
-            background-color: $ivory;
-        }
     }
 
     .return-static-text {
@@ -561,5 +622,14 @@
                 }
             }
         }
+    }
+}
+
+.points-tabs-section {
+    .nav-tabs .nav-link {
+        border: 0;
+    }
+    .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+        box-shadow: 0 -4px 0 0 #000 inset;
     }
 }

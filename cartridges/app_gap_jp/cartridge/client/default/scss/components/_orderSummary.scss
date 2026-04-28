@@ -63,6 +63,16 @@
                 padding: 16px 0 !important;
             }
         }
+        .checkout-order-total-summary {
+            .order-total-summary {
+                .summary-reward-point-container-up-divider {
+                    margin-top: 16px;
+                }
+                .summary-reward-point-container-down-divider {
+                    display: none;
+                }
+            }
+        }
     }
 
     .card-header {
@@ -97,6 +107,22 @@
 
         .order-no {
             font-weight: 700;
+        }
+    }
+
+    .points-error-msg-block {
+        background: $color-warning;
+
+        .svg-icon-warning-filled {
+            margin-right: revert;
+        }
+
+        .error-msg {
+            flex: 1 0 0;
+            color: $black;
+            font-family: "Roboto Mono";
+            font-size: rem-calc(12);
+            font-weight: 500;
         }
     }
 
@@ -179,6 +205,17 @@
                 .product-image {
                     height: rem-calc(116);
                 }
+            }
+        }
+    }
+
+    .checkout-order-total-summary {
+        .order-total-summary {
+            .summary-reward-point-container-up-divider {
+                margin-top: 16px;
+            }
+            .summary-reward-point-container-down-divider {
+                display: none;
             }
         }
     }

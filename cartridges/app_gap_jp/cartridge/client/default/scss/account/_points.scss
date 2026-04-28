@@ -1,0 +1,390 @@
+@import "../variables";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.points-page {
+    color: $tundora;
+
+    @media (max-height: 430px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 820px) {
+        .points-section-container.col-md-6 {
+            width: 100% !important;
+        }
+    }
+
+    @media (min-width: 853px) and (max-width: 912px) {
+        .points-section-container.col-md-6 {
+            width: 89% !important;
+        }
+    }
+
+    @media (min-width: 1180px) and (max-width: 1366px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 85% !important;
+        }
+    }
+
+    @media (width: 1024px) {
+        .points-section-container.col-md-6 {
+            width: 80% !important;
+        }
+    }
+
+    @media (width: 1368px) and (orientation: landscape) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
+        }
+    }
+
+    @media (width: 1280px) {
+        .points-section-container.col-md-6 {
+            width: 66% !important;
+        }
+    }
+
+    @media (width: 1440px) {
+        .points-section-container.col-md-6 {
+            width: 52% !important;
+        }
+    }
+
+    .breadcrumbs {
+        padding-inline: revert;
+    }
+
+    .points-section-container {
+        &:has(.see-more-wrap.d-none) .return-to-account{
+            margin-top: 16px;
+        }
+
+        &:has(.tab-pane#home.active) {
+            .home-btn-wrap {
+                display: none;
+                &.show {
+                    display: block !important;
+                }
+            }
+            .profile-btn-wrap {
+                display: none !important;
+            }
+        }
+
+        &:has(.tab-pane#profile.active) {
+            .profile-btn-wrap {
+                display: none;
+                &.show {
+                    display: block !important;
+                }
+            }
+            .home-btn-wrap {
+                display: none !important;
+            }
+        }
+    }
+
+    .no-coupon-msg {
+        color: #808080;
+        font-family: "Heisei Kaku Gothic Std";
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    .svg-icon-44-error {
+        width: revert !important;
+        height: revert;
+    }
+}
+
+.points-header-section {
+    .points-header-title {
+        color: $onyx;
+        font-size: 23px; 
+        font-weight: 400;
+        line-height: 32px;
+    }
+
+}
+.points-count-details {
+    color: #2B2B2B;
+    .available-text {
+        font-size: 12px;  
+        font-weight: 300;
+        line-height: 16px;
+    }
+    .points-count {
+        font-size: 23px; 
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.69px;
+    }
+    .point-label {
+        font-size: 12px; 
+        font-weight: 700;
+        line-height: 16px;
+    }
+}
+.points-details-section {
+    border-radius: 4px;
+    border: 1px solid $gallery-silver;
+    padding: rem-calc(16);
+}
+
+.points-tabs-section {
+    .nav-tabs{
+        display: flex;
+        .nav-item {
+            flex: 1;
+        }
+    }
+    .nav-tabs .nav-link {
+        border: 0;
+        padding: 16px 24px;
+        width: 100%;
+        font-size: 14px; 
+        font-weight: 700;
+        line-height: 24px;
+        color: #6B6B6B;
+    }
+    .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+        box-shadow: 0 -4px 0 0 #002554 inset;
+        color: #2B2B2B;
+    }
+
+    .points-messages {
+        margin-top: 10px;
+        font-size: 12px; 
+        font-weight: 400;
+        line-height: 20px; 
+        color: #6B6B6B;
+    }
+
+    .points-note {
+        padding-block: 10px;
+    }
+
+    img.brand-image {
+        aspect-ratio: 295/166;
+    }
+
+    
+}
+
+.static-msg {
+    font-size: 14px; 
+    font-weight: 300;
+    line-height: 24px; 
+}
+.points-tabs-section {
+    margin-top: 10px;
+}
+.points-history-row  {
+    border-bottom: 1px solid $gallery-silver;
+    padding-bottom: 16px;
+    margin: 10px 0;
+    &:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+    }
+    .points-history-header {
+        padding-bottom: 16px;
+        .points-history-header-text {
+            color:   #2B2B2B;
+            font-size: 16px; 
+            font-weight: 700;
+            line-height: 22px;
+        }
+        .points-history-logo {
+            width: 25px;
+        }
+    }
+    .points-history-details{ 
+        font-size: 16px; 
+        font-weight: 400;
+        line-height: normal;
+        letter-spacing: 0.48px;
+    }
+    .points-history-badge{
+        padding: 8px;
+        background-color: #F7F7F8;
+        font-size: 9px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 12px; 
+        color: #2B2B2B;
+    }
+}
+
+.see-more-wrap{
+    margin: 16px 0;
+    .see-more-btn { 
+        height: 48px;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #2B2B2B;
+        color: #2B2B2B;
+        font-size: 14px; 
+        font-weight: 400;
+        line-height: 24px;  
+        letter-spacing: 0.28px;
+        text-align: center;
+        cursor: pointer;
+    }
+}
+.return-to-account {
+    padding: 8px 16px;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.points-tabs-section , .coupon-detail-wrap {
+
+    .points-body {
+        font-family: "Helvetica Neue";
+
+        .fs-16 {
+            font-size: 1.6rem;
+        }
+
+        .points-title span {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            line-height: rem-calc(22);
+        }
+
+        .points-label {
+            width: rem-calc(100);
+        }
+
+        .points-label, .points-value {
+            line-height: rem-calc(20);
+        }
+
+        .points-badge-icon {
+            width: rem-calc(25);
+            max-width: revert;
+        }
+
+        .points-badge {
+            gap: rem-calc(3.06);
+        }
+
+        .points-error {
+            color: var(--Color-Type-Error, #D00000);
+            font-size: rem-calc(12);
+            line-height: rem-calc(20);
+        }
+
+        .points-btn {
+            letter-spacing: rem-calc(0.28);
+            height: rem-calc(48);
+        }
+
+        .btn-bg-color-blue {
+            background-color: $prussian-blue;
+            color: $white;
+        }
+
+        .btn-bg-color-white {
+            color: $nero;
+            background-color: $white;
+        }
+
+        .points-store {
+            margin-bottom: rem-calc(4);
+        }
+    }
+
+    .custom-my-10 {
+        margin-top: rem-calc(10);
+        margin-bottom: rem-cacl(10);
+
+        &:not(:last-child) {
+            border-bottom: 1px solid $gallery-silver;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .custom-my-10 {
+            margin-top: revert;
+        }
+
+        .custom-my-10 .brand-image {
+            margin-bottom: rem-calc(8);
+        }
+
+        .points-body .info-block {
+            margin-right: revert !important;
+        }
+
+    }
+
+    @media (max-width: 767.98px) and (orientation: portrait) {
+        .custom-my-10 .brand-image {
+            margin-right: revert !important;
+        }
+    }
+
+    /* Reduced the font size to adjust the text (For IPhone SE) */
+    @media (max-width: 667px) and (orientation: landscape) {
+        .points-body .points-label {
+            width: 8rem;
+        }
+
+        .info-block .points-store,
+        .points-count {
+            font-size: rem-calc(12);
+        }
+    } /* End */
+}
+
+.coupon-detail-wrap {
+    border-bottom: 1px solid $gallery-silver;
+    padding-bottom: rem-calc(16);
+}
+.coupon-error-text {
+    font-size: 12px; 
+    font-weight: 700;
+    line-height: 20px;
+    color: #D00000;
+}
+
+.coupon-static-text {
+    color: #404040;
+    font-size: 14px; 
+    font-weight: 400;
+    line-height: 20px;
+    margin-top: 16px;
+}
+.QR-btn .btn
+{
+    font-size: 14px; 
+    font-weight: 300;
+    line-height: 24px;
+    color: #2B2B2B;
+    background-color: transparent;
+    border: 1px solid #2B2B2B;
+}
+
+ .notification-bar.d-flex.align-items-center {
+        background: #FFFBE3;
+        padding: 8px;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .notification-text {
+        font-size: 12px;
+        color: $black;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing:0;
+    }

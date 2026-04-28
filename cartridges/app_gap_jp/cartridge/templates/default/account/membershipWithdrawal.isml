@@ -6,18 +6,22 @@
 
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
+
+    <isset name="brandHelper" value="${require("*/cartridge/scripts/helpers/brand")}" scope="page" />
     <div class="container g-0 crm-account-page">
         <!---Breadcrumbs--->
-        <div class="d-none d-lg-block">
+        <isif condition="${brandHelper.isGAPBrand()}">
+            <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbsGap"/>
+        <iselse/>
             <isinclude template="components/breadcrumbs/myAccountPageBreadcrumbs"/>
-        </div>
+        </isif>
 
         <div class="col-sm-12 col-md-7 mx-auto px-lg-4">
-            <div class="card card-summary mt-1 profile-card">
+            <div class="withdrawal-section-heading card-header px-lg-0 py-lg-2 p-2">
+                <iscontentasset aid="${pdict.withdrawalHeading}" />
+            </div>
+            <div class="card card-summary profile-card">
                 <!---Ecom customer withdrawal section--->
-                <div class="withdrawal-section-heading card-header">
-                    <iscontentasset aid="${pdict.withdrawalHeading}" />
-                </div>
                 <div class="card-body">
                     <div class="withdrawal-body">
                         <iscontentasset aid="${pdict.withdrawalDescription}" />
@@ -28,15 +32,15 @@
                         </div>
                     </isif>
                     <isif condition="${pdict.isCRMCustomer}">
-                        <form action="${URLUtils.url('Account-MemberWithdrawal')}" class="crm-withdrawal" method="POST">
-                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-2">
+                        <form action="${URLUtils.url('Account-MemberWithdrawal')}" class="crm-withdrawal mt-lg-2" method="POST">
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-lg-2">
                                 <input type="checkbox" class="col-2" name="order-history-withdrawal" autocomplete="off" id="order-history-withdrawal"
                                     <isprint value=${pdict.withdrawalForm.orderhistorywithdrawal.attributes} encoding="off" /> selected=false>
                                 <label class="order-history-withdrawal" for="order-history-withdrawal">
                                     <iscontentasset aid="${pdict.orderHistory}" />
                                 </label>
                             </div>
-                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-4">
+                            <div class="custom-control custom-checkbox d-flex align-items-center gap-1 mb-lg-2">
                                 <input type="checkbox" autocomplete="off" class="col-10" name="reactivate" id="reactivate"
                                     <isprint value=${pdict.withdrawalForm.reactivate.attributes} encoding="off" /> selected=false>
                                 <label class="order-history-withdrawal" for="order-history-withdrawal">
@@ -44,7 +48,7 @@
                                 </label>
                             </div>
                             <button type="submit" class="btn btn-primary w-100" disabled>
-                                <isprint value="${Resource.msg('button.account.withdrawal.registration', 'registration', null)}" encoding="on" />
+                                <isprint value="${Resource.msg('checkbox.account.btn', 'account', null)}" encoding="on" />
                             </button>
                         </form>
                     </isif>
@@ -52,9 +56,9 @@
 
             </div>
         </div>
-        <div class="back-to-account text-center">
+        <div class="back-to-account text-center mb-10">
             <a href="${pdict.breadcrumbs[0].url}">
-                <isprint value="${Resource.msg("membership.withdrawal.back.link", "account", null)}" encoding="on" />
+                <isprint value="${Resource.msg('checkbox.account.backurl', 'account', null)}" encoding="on" />
             </a>
         </div>
     </div>

@@ -113,5 +113,8 @@ module.exports = {
     },
     PaymentMethod: {
         mode: "APPLE_PAY"
-    }
+    },
+    IDENTIFIER_TYPE: "integration_id",
+    ASSIGN_STATUS: "assign_member",
+    UNASSIGN_STATUS: "unassign_member"
 };

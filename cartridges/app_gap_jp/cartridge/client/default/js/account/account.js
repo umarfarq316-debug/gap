@@ -65,6 +65,21 @@ function validateCardExpiryDate() {
     }
 }
 
+/**
+ * appends params to a url
+ * @param {string} url - Original url
+ * @param {Object} params - Parameters to append
+ * @returns {string} result url with appended parameters
+ */
+function appendToUrl(url, params) {
+    var newUrl = url;
+    newUrl += (newUrl.indexOf('?') !== -1 ? '&' : '?') + Object.keys(params).map(function (key) {
+        return key + '=' + encodeURIComponent(params[key]);
+    }).join('&');
+
+    return newUrl;
+}
+
 function todaysStoreOpeningHourHistory () {
     const days = [
         { class: "sun", label: "日" },
@@ -240,4 +255,112 @@ $(window).on("load", function () {
             zipInput.val(""); // or use ' ' if you want a space
         }
     }
+
+    if($('.page').data('action') === 'Account-CouponDetail') {
+        var JsBarcode = require("jsbarcode");
+        var membershipID = $('input[name="membershipID"]').val();
+        var ele = $('#memberCardModal #member-barcode')[0];
+        JsBarcode(ele, membershipID, {
+            displayValue: false,
+            width: 1.5,
+            height: 30,
+            margin: 0
+        });
+    }
+});
+
+$(document).on('click', '.see-more-btn.home-btn', function () {
+    var $btn = $(this);
+    var $parent = $btn.closest('.home-btn-wrap');
+    var params = $parent.hasClass('show') ? $btn.data() : '';
+    var nextPage = params.start + params.pageSize;
+
+    if (!params.hasMorePoints) {
+        $btn.closest('.see-more-wrap').removeClass('show');
+        return;
+    }
+
+    var url = $btn.data('action-url');
+
+    var urlParams = {
+        start: params.start
+    };
+
+    url = appendToUrl(url, urlParams);
+
+    $.spinner().start();
+    $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'html',
+        success: function (response) {
+            $('.tab-pane.use-points-tab .custom-my-10:last').addClass('pb-2');
+            $('.tab-pane.use-points-tab').append(response);
+
+            $btn.data('start', nextPage);
+
+            if (nextPage >= Math.floor(params.totalPoints)) {
+                $btn.closest('.see-more-wrap').removeClass('show');
+            }
+        },
+        complete: function () {
+            $.spinner().stop();
+        }
+    });
+});
+
+$(document).on('click', '.see-more-btn.profile-btn', function () {
+    var $btn = $(this);
+    var currentPage = parseInt($btn.attr('data-current-page'), 10);
+    var totalPages = parseInt($btn.attr('data-total-pages'), 10);
+    var nextPage = currentPage + 1;
+
+    // If all pages are already loaded, hide the button immediately
+    if (currentPage >= totalPages) {
+        $btn.closest('.see-more-wrap').hide();
+        return;
+    }
+
+    var url = $btn.data('action-url');
+
+    var urlParams = {
+        pageNumber: nextPage
+    };
+
+    url = appendToUrl(url, urlParams);
+
+    $.spinner().start();
+    $.ajax({
+        url: url,
+        type: 'GET',
+        dataType: 'html',
+        success: function (response) {
+            $('.points-history-wrapper ul').append(response);
+
+            // To update current page attribute
+            $btn.attr('data-current-page', nextPage);
+
+            // To hide or disable button if we have reached last page
+            if (nextPage >= totalPages) {
+                $btn.closest('.see-more-wrap').hide();
+            }
+        },
+        complete: function () {
+            $.spinner().stop();
+        }
+    });
+});
+
+$(document).on("click", ".js-confirm-exchange", function () {
+    var url = $(this).data("action");
+    $.ajax({
+        url: url,
+        type: "POST",
+        dataType: "json",
+        success: function (response) {
+            if (response.success) {
+                window.location.href = response.redirectUrl;
+            }
+        }
+    });
 });

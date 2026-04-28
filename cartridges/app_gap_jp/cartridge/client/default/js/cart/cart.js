@@ -1485,6 +1485,7 @@ module.exports = function () {
                     $(document).trigger("utag:savedForLater", productID);
                     $(document).trigger("utag:afterSavedForLater", productID);
                 }
+                $("#reward-point-value").html(data.earnedRewardPoints);
                 $('.stock-availability-message').text(`${data.summary.totalSkus} 点中 ${data.summary.inStockCount} 点 店舗受け取り可能`);
                 updateBopisAvailability(data.summary);
 
@@ -1637,6 +1638,7 @@ module.exports = function () {
                         $(".free_shipping_value").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_value_popup").empty().append(data.freeShippingAmountFormatted);
                         $(".free_shipping_thershold").empty().append(data.freeShippingAmount);
+                        $("#reward-point-value").html(data.earnedRewardPoints);
                         freeShippingVal1= data.freeShippingAmount;
                         updateCartTotals(data);
                         updateBopisAvailability(data.summary);
@@ -2185,6 +2187,15 @@ $(window).on('load', function() {
         var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
         return match ? match[2] : null;
     }
-    todaysStoreOpeningHourCart();
-    checkIfBopisSelectedandHideApplepay();
+
+
+});
+
+$(document).on("click", ".btnclickloyal", function () {
+    var couponText = $(this)
+        .closest(".copytextcoupon")
+        .find("input")
+        .val();
+
+    navigator.clipboard.writeText(couponText);
 });

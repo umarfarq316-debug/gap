@@ -1,11 +1,9 @@
 .rewards-section {
     background: $white;
     padding: rem-calc(16) 0 0 0;
-    margin-bottom: rem-calc(0);
+    margin-bottom: rem-calc(16);
+    border: 1px solid #e6e9ef;
 
-    @include media-breakpoint-down(lg) {
-        margin: rem-calc(0);
-    }
 
     .rewards-heading {
         font-style: normal;
@@ -47,6 +45,16 @@
             background-color: $lavender-gray;
         }
 
+        .error-block {
+            padding-block: rem-calc(16);
+            height: rem-calc(322);
+            justify-content: center;
+
+            .svg-icon-44-error {
+                height: 44px;
+            }
+        }
+
         .rewards-coupon-text {
             color: $nero;
             font-size: rem-calc(16);
@@ -59,8 +67,7 @@
             line-height: rem-calc(20);
 
             span a {
-                color: $venice-blue;
-                text-decoration: none;
+                color: $venice-blue; 
             }
         }
 
@@ -71,9 +78,11 @@
         }
 
         .coupon-info-card {
+            position: relative;
             .coupon-info-item {
                 line-height: rem-calc(20);
                 max-width: 100%;
+                z-index: 1;
             }
 
             .offer-details {
@@ -105,4 +114,158 @@
             color: $dark-red;
         }
     }
+}
+
+.rewards-block {
+    padding: 16px;
+}
+.no-coupon-icon {
+    text-align: center;
+    img {
+        width: rem-calc(72);
+        margin-bottom: 8px;
+    }
+}
+.no-coupon-text {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 22px; 
+    color: #808080;
+}
+.link-to-points-page {
+    .btn {
+        width: rem-calc(280);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 300;
+        line-height: 24px;
+        color: #2b2b2b;
+    }
+    margin-bottom: 16px;
+}
+.rewards-header {
+    font-size: 23px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 32px;
+    color: #404040;
+    margin-bottom: 10px;
+    margin-top: 16px;
+}
+.header-text {
+    color: #404040;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 16px; 
+}
+.coupons-list {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 16px;
+    flex-direction: row;
+    @include media-breakpoint-down(md) {
+        flex-direction: column;
+    }
+    &:last-child {
+        margin-bottom: 0;
+    }
+    .card-header-small {
+        margin: 0 !important;
+        padding-bottom: 8px;
+        .card-header-custom {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 22px; 
+            color: #2b2b2b;
+            max-width: 85%;
+        }
+
+        .brand-image-block {
+            gap: 4px;
+            .brand-icon {
+                width: 25px;
+            }
+        }
+    }
+    .card-body {
+        padding-bottom: 0;
+    }
+    .coupon-info-card {
+        position: relative;
+    }
+    .brand-icon {
+        display: flex;
+        gap: 3.5px;
+        img {
+            width: rem-calc(25);
+            height: auto;
+        }
+    }
+    .coupon-img-block, .coupon-info-card  {
+        flex: 1;
+    }
+    .coupon-img-block {
+        .banner-image {
+            aspect-ratio: 427 / 200;
+        }
+    }
+    .coupon-detail-link {
+        width: 100%;
+        margin-top: 8px;
+    }
+    .coupon-info-card .card-body {
+        margin: 0 !important;
+    }
+    .coupon-info-item {
+        margin-bottom: 4px;
+        .coupon-label {
+            min-width: rem-calc(100);
+        }
+    }
+    .coupon-info-item, .coupon-title {
+        color: #404040;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+    }
+}
+
+.rewards-heading.d-flex.align-items-center {
+    font-size: 19px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 24px;
+}
+.rewards-redeem-text.mb-1 {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 22px;
+}
+
+.rewards-section .rewards-content .apply-reward-btn {
+    width: 133%;
+}
+.coupon-info.instrument-info {
+    display: flex;
+    width: 133%;
+    justify-content: space-between;
+    padding-right: 0 !important;
+}
+.rewards-section .rewards-content .coupon-info-card .offer-details a {
+    color: black;
+    text-decoration: underline;
+}
+.brand-icon img {
+    width: 25px;
+    height: 25px;
 }

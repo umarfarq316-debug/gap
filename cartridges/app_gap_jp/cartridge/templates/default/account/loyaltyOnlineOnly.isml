@@ -1,0 +1,94 @@
+<isset name="profile" value="${pdict.CRMProfile}" scope="page" />
+<isset name="reward"  value="${pdict.couponDetails.coupon}" scope="page"/>
+<isscript>
+    var brandIDsArray = reward.brandIDsJSON ? JSON.parse(reward.brandIDsJSON) : [];
+</isscript>
+
+<div class="loyaltyCouponsSection">
+    <div class="container py-4 onlineonly pt-0">
+        <!-- Coupon Card -->
+        <div class="card p-0 border-0 shadow-sm borderloyal" style="background:#ffffff;">
+            <div class="row g-0 borderwdthloyal d-lg-flex flex-lg-nowrap gap-2 pe-lg-2">
+                <!-- Image Section -->
+                <div class="col-md-5 p-0">
+                    <div class="coupon-banner-img mb-2">
+                        <img src="${pdict.couponDetails.coupon.bannerImg}" alt="${pdict.couponDetails.coupon.id}" class="w-100">
+                    </div>
+                </div>
+                <!-- Text Section -->
+                <div class="col-md-7 p-0 mt-0">
+                    <!-- Row: Title + Brand Icons -->
+                    <div class="d-flex justify-content-between align-items-start">
+                        <!-- Title -->
+                        <h5 class="fw-bold mb-1 copontext">
+                            <isprint value="${pdict.couponDetails.coupon.name}" encoding="off" />
+                        </h5>
+                        <!-- Brand Icons -->
+                        <div class="newlogogbrgap">
+                            <isloop items="${pdict.couponDetails.coupon.brandIDs}" var="brand" status="loopstatus">
+                                <isset name="couponBrandID" value="${brand.toLowerCase() + '-coupon'}" scope="page" />
+                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID + '.svg')}" alt="${brand}"/>
+                            </isloop>
+                        </div>
+                    </div>
+                    <!-- Usage info -->
+                    <div class="mb-2 small text-muted">
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">${Resource.msg('label.point.channel', 'account', null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.type}</span>
+                        </div>
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">${Resource.msg("label.coupon.usage.limit", "account", null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.couponType}</span>
+                        </div>
+                        <div class="ullistcopon">
+                            <span class="ullistcopontop">${Resource.msg("label.coupons.validity.text", "account", null)}</span>
+                            <span class="ullistcoponbot">${pdict.couponDetails.coupon.expiryDate}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="line-header-divider" />
+            <p class="basitextloyal mb-2">
+                <isprint value="${pdict.couponDetails.coupon.content}" encoding="off" />
+            </p>
+            <div class="">
+                <div class="mt-0 copytextcoupon">
+                    <label class="form-label fw-bold labelboldloya">オンラインストアクーポンコード</label>
+                    <div class="input-group" style="height: 56px;">
+                        <input type="text" id="couponCode" class="form-control" style="background: #F7F7F8;" value="${pdict.couponDetails.coupon.couponCode}" readonly>
+                        <button class="btn btn-outline-secondary btnclickloyal">コピー</button>
+                    </div>
+                </div>
+                <div class="fw-bold mb-1 d-flex align-items-center mt-2 p-1" style="font-size:14px; background:#FFFBE3;">
+                    <img src="${URLUtils.staticURL('/images/low-stock.svg')}" alt="gap logo" />
+                    <p class="mb-0 ml-1 notifutext">使用前に必ずお読みください。</p>
+                </div>
+                <div class="pdp-attributes-section">
+                    <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
+                        <div class="card-header p-0" role="tab" id="heading-material">
+                            <h5 class="mb-0">
+                                <a data-bs-toggle="collapse" href="#collapse-materialthree" aria-expanded="true" aria-controls="collapse-materialthree" class="text-left tablinks mobile-collapsible">
+                                    ${Resource.msg('label.accordion.header.online', 'account', null)}
+                                </a>
+                            </h5>
+                        </div>
+                        <div id="collapse-materialthree" class="collapse-content collapse show" data-parent="#content" role="tabpanel" aria-labelledby="heading-material">
+                            <p class="mb-0 pt-1" style="font-size:13px; line-height:1.6;">
+                                . オンラインストアでのご使用についての説明文が入ります。<br>
+                                . クーポンコードをチェックアウトの際にご入力ください。<br>
+                                . その他のクーポンやプロモーションとは併用できない場合があります。<br>
+                                . ご利用条件を必ずご確認ください。<br>
+                                . スタッフにお声がけいただく場合があります。ご了承ください。<br>
+                                . 画面スクリーンショットのご使用はできません。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="backbtnloyal text-center">
+    <a class="mb-0 mt-2 btnback" href="${URLUtils.url('Account-Show')}">${Resource.msg('link.profile.backtomyaccount', 'account', null)}</a>
+</div>

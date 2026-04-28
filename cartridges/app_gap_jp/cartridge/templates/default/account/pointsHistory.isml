@@ -1,0 +1,34 @@
+<isif condition="${pdict.activities && pdict.activities.length > 0}">
+    <ul>
+        <isloop items="${pdict.activities}" var="activity">
+            <div class="points-history-row ">
+                <div class="points-history-header d-flex justify-content-between">
+                    <div class="points-history-header-text">${activity.label}</div>
+                    <isif condition="${activity.activity_type == 'sl_reward'}" >
+                        <div class="points-history-badge">${Resource.msg('label.coupon', 'account', null)}</div>
+                    <iselseif condition="${activity.activity_type == 'action_based_program'}" />
+                        <div class="points-history-badge">${Resource.msg('label.bonus.points', 'account', null)}</div>
+                    <iselseif condition="${activity.brand_key && activity.brand_key != 'null' && activity.brand_key !='undefined'}" />
+                            <div class="points-history-logo">
+                            <img src="${URLUtils.staticURL('/images/brand/' + activity.brand_key + '-coupon.svg')}" alt="${activity.brand_key} logo" />
+                        </div>
+                    </isif> 
+                </div>
+                <div class="points-history-details d-flex justify-content-between">
+                    <div class="points-history-label">${Resource.msg('label.earned.points', 'account', null)}</div>
+                    <div class="points-history-points-value">${activity.granted_points}</div>
+                </div>
+                <div class="points-history-details d-flex justify-content-between">
+                    <div class="points-history-label date">${Resource.msg('label.grant.date', 'account', null)}</div>
+                    <div class="points-history-points-value">${activity.granted_date}</div>
+                </div>
+                <isif condition="${activity.order_type.toLowerCase() == 'online'}">
+                    <div class="points-history-details d-flex justify-content-between">
+                        <div class="points-history-label date">${Resource.msg('label.order.number', 'account', null)}</div>
+                        <div class="points-history-points-value">${activity.online_order_number}</div>
+                    </div>
+                </isif>
+            </div>
+        </isloop>
+    </ul>
+</isif>

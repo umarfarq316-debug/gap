@@ -13914,7 +13914,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;email-subscription-text&quot;&gt;You can edit your subscription preference in the account dashboard.&lt;/span&gt;</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;span class=&quot;email-subscription-text&quot;&gt;ご希望のメールニュースを選択してください。&lt;/span&gt;</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="upgrade-benefits-gap">
@@ -14380,19 +14380,21 @@ will be back soon !!&lt;/h2&gt;&#13;
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h4&gt;退会手続き&lt;/h4&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-heading-br">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading-gap</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h2&gt;Membership Withdrawal&lt;/h2&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;h3&gt;退会手続き&lt;/h3&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-body">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
@@ -14407,31 +14409,25 @@ will be back soon !!&lt;/h2&gt;&#13;
 &lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
         </custom-attributes>
     </content>
-    <content content-id="crm-membership-withdrawal-body-gap">
+     <content content-id="crm-membership-withdrawal-body-gap">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;退会をすると、アカウントを再発行することはできません。アカウントに紐づく以下の情報は削除されます。&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;会員証&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;購入履歴&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;お気に入り商品&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;配送先住所&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;クレジットカード情報&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ポイント&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ランク&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;特典&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;メールニュース購読&lt;/p&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="crm-membership-withdrawal-body-br">
         <display-name xml:lang="x-default">CRM Membership Withdrawal Heading GAP</display-name>
         <online-flag>true</online-flag>
         <searchable-flag>false</searchable-flag>
-        <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class="withdrawal-content mb-1"&gt;By withdrawing from the membership, you won’t be able to reactivate your account. All of this information will be deleted permanently.&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;&#13;
-&lt;p class="delete-information d-block"&gt;lose access to xxxx&lt;/p&gt;</custom-attribute>
+        <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;withdrawal-content mb-1&quot;&gt;退会をすると、アカウントを再発行することはできません。アカウントに紐づく以下の情報は削除されます。&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;会員証&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;購入履歴&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;お気に入り商品&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;配送先住所&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;クレジットカード情報&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ポイント&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;ランク&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;特典&lt;/p&gt;&#13;&lt;p class=&quot;delete-information d-block&quot;&gt;メールニュース購読&lt;/p&gt;</custom-attribute>
         </custom-attributes>
+        <folder-links>
+        </folder-links>
     </content>
     <content content-id="orderHistoryWithdrawal-text">
         <display-name xml:lang="x-default">Order History Withdrawal GAP</display-name>
@@ -14645,7 +14641,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">快適なショッピングをお楽しみください。</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="account-create-success-msg-br">
@@ -14654,7 +14650,7 @@ will be back soon !!&lt;/h2&gt;&#13;
         <searchable-flag>false</searchable-flag>
         <page-attributes/>
         <custom-attributes>
-            <custom-attribute attribute-id="body" xml:lang="x-default">Thank you for signing up. Your account is now ready to use.</custom-attribute>
+            <custom-attribute attribute-id="body" xml:lang="x-default">快適なショッピングをお楽しみください。</custom-attribute>
         </custom-attributes>
     </content>
     <content content-id="account-upgrade-failure-msg-gap">
@@ -14868,6 +14864,28 @@ will be back soon !!&lt;/h2&gt;&#13;
       </custom-attributes>
       <folder-links>
       </folder-links>
+    </content>
+    
+     <content content-id="login-keyvisual-br">
+        <display-name xml:lang="x-default">key visual image</display-name>
+        <description xml:lang="x-default">key visual image for gap in login page for BR</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="key-visual-img"&gt;&lt;img alt="key visual img" src="images/GAP_BR_key_visual.svg?$staticlink$" title="" /&gt;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
+    </content>
+
+    <content content-id="login-keyvisual-gap">
+        <display-name xml:lang="x-default">key visual image</display-name>
+        <description xml:lang="x-default">key visual image for gap in login page for GAP</description>
+        <online-flag>true</online-flag>
+        <searchable-flag>true</searchable-flag>
+        <page-attributes/>
+        <custom-attributes>
+            <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class="key-visual-img"&gt;&lt;img alt="key visual img" src="images/GAP_BR_key_visual.svg?$staticlink$" title="" /&gt;&lt;/div&gt;</custom-attribute>
+        </custom-attributes>
     </content>
 
 </library>

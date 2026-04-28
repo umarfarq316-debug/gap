@@ -66,6 +66,8 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
     var profileHelper = require("*/cartridge/scripts/helpers/profile");
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     var MarigoldCouponsList = require("*/cartridge/scripts/helpers/marigoldCouponsList");
+    var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
+    var memberSummaryList = require("*/cartridge/scripts/helpers/marigoldMemberSummary");
 
     seoHelper.getSeoPageTitle(req.pageMetaData, "account.show");
     var list = productListHelper.getCurrentOrNewList(req.currentCustomer.raw, { type: 10 });
@@ -122,6 +124,11 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
         rewards.serviceErrorMessage = CouponListModel.serviceErrorMessage;
     }
 
+    var availablePointsModel = new MarigoldMemberAvailablePoint();
+    var availablePoints = availablePointsModel.getAvailablePoints();
+    
+    var memberSummaryData = new memberSummaryList();
+    var memberSummary = memberSummaryData.getMemberSummary();
     // set never remind (CRM) upgrade flag to customer profile
     if (dwCustomer.authenticated && req.querystring && req.querystring.doNotRemind) {
         if (dwCustomer.profile) {
@@ -157,7 +164,9 @@ server.replace("Show", server.middleware.https, userLoggedIn.validateLoggedIn, c
             wishlistCount: wishlistCount,
             isCRMCustomer:isCRMCustomer,
             CRMProfile:CRMProfile,
+            availablePoints:availablePoints,
             isCRMEnabled: isCRMEnabled,
+            memberSummary: memberSummary,
             isCRMProfileDeactivated: req.session.privacyCache.get("CRMProfileDeactivated"),
             rewards : rewards,
             membershipWithdrawalUrl : URLUtils.url("Account-Withdrawal").toString(),
@@ -302,21 +311,10 @@ server.replace(
                     }
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var authResponse = marigold.getOAuthMarigoldAPI();
-                        if (authResponse && authResponse.access_token) {
-                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, crmMemberID, authResponse.access_token);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, crmMemberID, crmAccountRes.message.membershipNumber);
 
-                            if (marigoldAccount && marigoldAccount.data) {
-                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
-
-                                if (profileUpdateResponse.error) {
-                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
-                                }
-                            } else {
-                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
-                            }
-                        } else {
-                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        if (profileUpdateResponse.error) {
+                            Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                         }
                     }
 
@@ -332,7 +330,7 @@ server.replace(
                 }
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while doing account registration:" + e.message);
         }
 
         try {
@@ -356,7 +354,7 @@ server.replace(
                 });
             }
         } catch (e) {
-            Logger.error(e.toString());
+            Logger.error("Error while redirecting post registration:" + e.message);
         }
 
         return next();
@@ -473,12 +471,6 @@ server.replace(
                 collection.toUpperCaseArray(customerProfile.receiveRewardBrands);
                 collection.toUpperCaseArray(customerProfile.news);
 
-                registrationForm.customer.brandpreference.options.forEach(function (pref) {
-                    if ((customerProfile.receiveRewardBrands || []).indexOf(pref.value.toUpperCase()) != -1) {
-                        pref.checked = true;
-                        pref.value == "GAP" ? isGapMembership = true : isBrMembership = true;
-                    }
-                });
 
                 registrationForm.customer.emailsubscription.options.forEach(function (subscription) {
                     if ((customerProfile.news || []).indexOf(subscription.label.toUpperCase()) != -1) {
@@ -638,21 +630,10 @@ server.replace(
 
                     if (!crmAccountStatus.error) {
                         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                        var authResponse = marigold.getOAuthMarigoldAPI();
-                        if (authResponse && authResponse.access_token) {
-                            var marigoldAccount = marigold.createMarigoldMemberSSO(registrationForm, memberID, authResponse.access_token);
+                        var profileUpdateResponse = marigold.updateProfile(registrationForm, memberID, null);
 
-                            if (marigoldAccount && marigoldAccount.data) {
-                                var profileUpdateResponse = marigold.updateProfile(registrationForm, marigoldAccount.data.access_token);
-
-                                if (profileUpdateResponse.error) {
-                                    Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
-                                }
-                            } else {
-                                Logger.error("Failed to create Marigold member: {0}", JSON.stringify(marigoldAccount));
-                            }
-                        } else {
-                            Logger.error("Marigold API authentication failed: {0}", JSON.stringify(authResponse));
+                        if (profileUpdateResponse.error) {
+                            Logger.error("Failed to update Marigold profile: {0}", JSON.stringify(profileUpdateResponse));
                         }
                     }
                 } else {
@@ -1086,6 +1067,27 @@ server.get(
         var HashMap = require("dw/util/HashMap");
 
         var contentHelper = require("*/cartridge/scripts/helpers/content");
+        var isPointToCoupon = req.querystring.isPointToCoupon == "true";
+        var isRedeemable = false;
+
+        if (isPointToCoupon) {
+            var marigoldPointToCouponModel = require("*/cartridge/scripts/helpers/marigoldPointDetails");
+            var MarigoldMemberAvailablePoint = require("*/cartridge/scripts/helpers/marigoldMemberPoint");
+
+            var pointToCouponModel = new marigoldPointToCouponModel();
+            var pointToCoupon = pointToCouponModel.getPoint(req.querystring.rewardID);
+
+            var availablePointsModel = new MarigoldMemberAvailablePoint();
+            var availablePoints = availablePointsModel.getAvailablePoints();
+
+            var availablePoint = parseInt(availablePoints.availablePoint, 10);
+            var requiredPoint = parseInt(pointToCoupon.requiredPoints, 10);
+            if (availablePoint >= requiredPoint) {
+                isRedeemable = true;
+            } else {
+                isRedeemable = false;
+            }
+        }
 
         var marigoldCouponModel = require("*/cartridge/scripts/helpers/marigoldCouponDetails");
         var coupon = new marigoldCouponModel();
@@ -1095,10 +1097,42 @@ server.get(
         model.isCartPage = req.querystring.isCart == "true";
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
 
-        var content = new Template("account/components/couponDetail").render(model).text;
-        res.json({
-            markup: content
-        });
+        if (model.isCartPage) {
+            var content = new Template("account/components/couponDetailCart").render(model).text;
+            res.json({
+                success: true,
+                markup: content
+            });
+
+            return next();
+        }
+
+        if (model.coupon && (model.coupon.inStore || model.coupon.hybrid)) {
+            var crmProfileCouponHelper = require("*/cartridge/scripts/helpers/crmCouponHelper");
+            model.QR_code = crmProfileCouponHelper.getInStoreCouponQRCode(req.querystring.couponID);
+            model.membershipID = crmProfileCouponHelper.getMembershipNumber() || '';
+        }
+        res.render("account/components/couponDetail", {
+            couponDetails: model,
+            pointToCoupon: pointToCoupon,
+            isRedeemable: isRedeemable,
+            availablePoints: availablePoints,
+            isPointToCoupon: isPointToCoupon,
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.coupon.available", "account", null),
+                    url: URLUtils.url("Account-Rewards").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.coupon.details", "account", null),
+                    url: URLUtils.url("Account-CouponDetail").toString()
+                }
+            ],
+        });   
 
         next();
     }
@@ -1318,18 +1352,10 @@ server.get(
         var marigoldMemberProfile = require("*/cartridge/scripts/helpers/marigoldProfile");
 
         model.CRMProfile = profileHelper.getCRMProfileData(null, true);
-        var ssoTokenResponse = marigold.refreshSSOToken(null);
-        if (ssoTokenResponse) {
-            var marigoldProfileRes = marigold.getMemberProfile(ssoTokenResponse);
-            if (marigoldProfileRes && marigoldProfileRes.error && (marigoldProfileRes.error.message.name)) {
-                var newSSOToken = marigold.refreshSSOToken(marigoldProfileRes.error.message.name);
-                if (newSSOToken && newSSOToken.access_token) {
-                    marigoldProfileRes = marigold.getMemberProfile(newSSOToken.access_token);
-                }
-            }
-        }
+        var marigoldProfileRes = marigold.getMemberProfile();
         model.marigoldProfile = ((marigoldProfileRes && marigoldProfileRes.success) ? marigoldMemberProfile.GetMembershipDetail(marigoldProfileRes) : null);
         model.serviceErrorMessage = contentHelper.getUnavailableServiceErrorMessage();
+        model.isMemberSummaryAvailable = ('isMemberSummaryAvailable' in req.querystring && req.querystring.isMemberSummaryAvailable) == "true";
 
         var content = new Template("account/components/membershipDetail").render(model).text;
         res.json({
@@ -1361,28 +1387,156 @@ server.post(
         var CRMProfileHelper = require("*/cartridge/scripts/helpers/CRMProfileHelper");
         var AuthHelper = require("*/cartridge/scripts/login/auth");
 
+        var couponRedemptionStatus;
         var externalCustomerID = AuthHelper.getExternalCustomerID();
         var result = CRMProfileHelper.redeemCoupon(externalCustomerID, req.querystring.rewardId);
 
         var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-        var ssoTokenResponse = marigold.refreshSSOToken(null);
-            
-        if (ssoTokenResponse) {
-            var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse, req.querystring.rewardId);
-            if (couponRedemptionStatus && couponRedemptionStatus.error && (couponRedemptionStatus.error.message.name)
-            ) {
-                var newSSOToken = marigold.refreshSSOToken(couponRedemptionStatus.name);
-                if (newSSOToken && newSSOToken.access_token) {
-                    couponRedemptionStatus = marigold.redeemCoupon(newSSOToken.access_token);
-                }
-            }
-        }
+        couponRedemptionStatus = marigold.redeemCoupon(req.querystring.rewardId);
     
         res.json({
             success: !result.error,
             sqrcImageUrl: result.message ? result.message.sqrcImageUrl : null,
             sqrcHint: Resource.msg("msg.sqrc.display.hint", "account", null),
             sqrcErrorText: Resource.msg("msg.sqrc.error.msg", "account", null)
+        });
+
+        next();
+    }
+);
+
+server.post(
+    "PointExchange",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
+        var rewardID = req.querystring.rewardID;
+        var pointExchangeData = marigold.getPointExchange(rewardID);
+        if (pointExchangeData && pointExchangeData.data) {
+            var pointToCouponRedeem = marigold.pointToCouponRedeem();
+            if (pointToCouponRedeem.data.responses.length > 0) {
+                for (var i = 0; i < pointToCouponRedeem.data.responses.length; i++) {
+                    if (pointToCouponRedeem.data.responses[i].granting_object.id === pointExchangeData.data.reward_response.id) {
+                        var pointToCouponRedeemID = pointToCouponRedeem.data.responses[i].id;
+                        break;
+                    }
+                }
+            }
+        }
+        res.json({
+            success:true,
+            redirectUrl: URLUtils.https("Account-CouponDetail", "couponID", pointToCouponRedeemID).toString(),
+        });
+        next();
+    }
+);
+
+/**
+ * Account-ShowPoints : The Account-ShowPoints endpoint renders the Points History page of the Customer
+ * @name Base/Account-CouponDetail
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedIn
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "ShowPoints",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+        var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
+        var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
+        var pageNumber = 1; // On page load, to fetch 1st page set of records
+        var morePointsCoupons = false;
+        var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+
+        var marigoldPointsList = new MarigoldPointsList();
+        var points = marigoldPointsList.getSortedPointList();
+
+        var totalPointsToCoupons = points ? Number(points.length) : 0;
+
+        if (totalPointsToCoupons > 10) {
+            points = points.slice(0, 10);
+            morePointsCoupons = true ;
+        }
+
+        var tab = req.querystring.tab;
+        res.render("account/points", { 
+            breadcrumbs: [
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.showpoints", "account", null),
+                    url: URLUtils.url("Account-ShowPoints").toString()
+                }
+            ],
+            tab: tab, 
+            points: points,
+            totalPointsToCouponslength: totalPointsToCoupons,
+            morePointsCoupons: morePointsCoupons,
+            activities: activityData.activities, 
+            activitiesCount:activityData.totalCount, 
+            activitiesPageCount:activityData.totalPages,
+            memberAvailablePoints: activityData.summary.balance,
+            memberPointsValidity: activityData.summary.expiry_date
+        });
+    next();
+});
+
+/**
+ * Account-FetchRewardPoints : The Account-FetchRewardPoints endpoint renders the Points History of the Customer through Ajax call.
+ * @name Base/Account-FetchRewardPoints
+ * @function
+ * @memberof Account
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - userLoggedIn.validateLoggedInAjax
+ * @param {category} - sensitive
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "FetchRewardPoints",
+    server.middleware.https,
+    userLoggedIn.validateLoggedInAjax,
+    function (req, res, next) {
+        var pointHistoryHelper = require("*/cartridge/scripts/helpers/marigoldPointsHistory");
+        var pageNumber = req.querystring.pageNumber;
+        var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+        res.render("account/pointsHistory", { 
+            activities: activityData.activities, 
+            activitiesCount: activityData.totalCount, 
+            activitiesPageCount: activityData.totalPages });
+        next();
+    });
+
+server.get(
+    "FetchCoupons",
+    server.middleware.https,
+    userLoggedIn.validateLoggedIn,
+    function (req, res, next) {
+
+        var MarigoldPointsList = require("*/cartridge/scripts/helpers/marigoldPointsList");
+        var pageSize = 10;
+
+        var start = parseInt(req.querystring.start, 10) || 0;
+        var pageEnd = start + pageSize;
+
+        var marigoldPointsList = new MarigoldPointsList();
+        var points = marigoldPointsList.getSortedPointList() || [];
+
+        var nextPoints = points.slice(start, pageEnd);
+
+        var hasMore = pageEnd < points.length;
+
+        res.render("account/usePoints", {
+            points: nextPoints,
+            morePointsCoupons: hasMore,
         });
 
         next();

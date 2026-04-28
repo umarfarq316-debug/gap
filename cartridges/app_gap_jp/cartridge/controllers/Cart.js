@@ -2,6 +2,7 @@
 
 var server = require("server");
 var csrfProtection = require("*/cartridge/scripts/middleware/csrf");
+var loyaltyHelper = require("*/cartridge/scripts/api/marigoldLoyaltyAPI"); 
 
 server.extend(module.superModule);
 
@@ -186,6 +187,9 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     });
     var basketModel = new CartModel(currentBasket);
     var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
+
+    var earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
+
     var storeId = req.querystring.storeId || '';
     var brand   = (req.querystring.brand || '').toLowerCase();
     if (!empty(storeId && !empty(brand))) {
@@ -202,7 +206,8 @@ server.append("RemoveProductLineItem", function (req, res, next) {
         success: true,
         basket: basketModel,
         freeShippingAmount : freeShippingAmount,
-        freeShippingAmountFormatted : StringUtils.formatInteger(freeShippingAmount),
+        freeShippingAmountFormatted: StringUtils.formatInteger(freeShippingAmount),
+        earnedRewardPoints: earnedRewardPoints,
         summary : summary
     });
 
@@ -256,6 +261,7 @@ server.prepend("Show", function (req, res, next) {
         cartHelper.setShippingMethod();
     }
     viewData.isBopisFeatureEnabled = bopisEnabled;
+    viewData.earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
     viewData.currentBasket = currentBasket;
     session.custom.firstViewTriggered = false;
     res.setViewData(viewData);
@@ -1055,6 +1061,7 @@ server.append("UpdateQuantity", function (req, res, next) {
             result = cartHelper.validateProductLimit(false, element.id, currentBasket, req);
         }
     }
+    viewData.earnedRewardPoints = loyaltyHelper.getExpectedPoints(currentBasket);
 
     if (result.error) {
         res.setStatusCode(500);

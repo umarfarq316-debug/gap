@@ -395,7 +395,7 @@
         justify-content: space-between;
 
         @include media-breakpoint-down(md) {
-            flex-direction: column;
+            flex-direction: row;
             align-items: flex-start;
         }
 
@@ -958,5 +958,40 @@
                 }
             }
         }
+    }
+}
+
+.new-register-head {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 32px;
+    color: $tundora;
+}
+.new-register-btn {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;  
+    letter-spacing: 0.28px;
+    color: $nero;
+    margin-bottom: 8px;
+}
+.new-register-link {
+    display: block;
+    text-align: center;
+    text-decoration: underline;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;  
+    color: $nero;
+}
+
+.account-register {
+    background-color: white !important;
+
+    .register-form {
+        border: 1px solid #EBEBEB;
     }
 }

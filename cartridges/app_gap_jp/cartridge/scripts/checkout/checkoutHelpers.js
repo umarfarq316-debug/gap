@@ -590,18 +590,8 @@ function redeemAppliedCoupons(order) {
 
             for (var couponID of appliedCoupons) {
                 var marigold = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-                var ssoTokenResponse = marigold.refreshSSOToken(null);
-                if (ssoTokenResponse) {
-                    var couponRedemptionStatus = marigold.redeemCoupon(ssoTokenResponse, couponID);
-                    if ((couponRedemptionStatus) && couponRedemptionStatus.error && (couponRedemptionStatus.error.message.name)) {
-                        var newSSOToken = marigold.refreshSSOToken(couponRedemptionStatus.error.message.name);
-                        if (newSSOToken && newSSOToken.access_token) {
-                            couponRedemptionStatus = marigold.redeemCoupon(newSSOToken.access_token);
-                        }
-                    }
-                }
-
-                if (!ssoTokenResponse || couponRedemptionStatus.error) {
+                var couponRedemptionStatus = marigold.redeemCoupon(couponID);
+                if (couponRedemptionStatus.error) {
                     failedCoupons.push(couponID);
                     redemptionFailed = true;
                     processedCoupons[couponID] = "failed";

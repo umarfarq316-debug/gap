@@ -55,33 +55,7 @@ MarigoldCouponsList.prototype = {
             var integration_id = AuthHelper.getExternalCustomerID();
             var couponList = [];
             var marigoldAPI = require("*/cartridge/scripts/api/marigoldLoyaltyAPI");
-
-            var marigoldAuthToken = session.privacy.marigoldAuthToken;
-            var ssoToken = session.privacy.ssoToken;
-            var apiCouponsObj = null;
-            
-            // If both tokens are missing, fetch a new token and create an account
-            if (!marigoldAuthToken && !ssoToken) {
-                var authResponse = marigoldAPI.getOAuthMarigoldAPI();
-                
-                if (authResponse && authResponse.access_token) {
-                    var marigoldAccount = marigoldAPI.createMarigoldMemberSSO(null, integration_id, authResponse.access_token);
-                    
-                    if (marigoldAccount && marigoldAccount.data && marigoldAccount.data.access_token) {
-                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(marigoldAccount.data.access_token);
-                    }
-                }
-            } else {
-                apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(ssoToken);
-            
-                if (apiCouponsObj && apiCouponsObj.error && (apiCouponsObj.error.message.name)) {
-                    var newSSOToken = marigoldAPI.refreshSSOToken(apiCouponsObj.error.message.name);
-                    
-                    if (newSSOToken && newSSOToken.access_token) {
-                        apiCouponsObj = marigoldAPI.getMarigoldMemberSummary(newSSOToken.access_token);
-                    }
-                }
-            }            
+            var apiCouponsObj =  marigoldAPI.getMarigoldMemberSummary();         
             
             if (apiCouponsObj && !apiCouponsObj.error) {
                 couponList = !empty(apiCouponsObj) ? apiCouponsObj.data.responses : [];
@@ -153,8 +127,10 @@ MarigoldCouponsList.prototype = {
     sortCoupons: function () {
         try {
             var sortedCoupons = this.sortCouponsByType()
-                .sortCouponsByExpiryDate()
                 .sortCouponsByStore()
+                .sortCouponsByExpiryDate()
+                .sortCouponsByRank()
+                .sortCouponsByName()
                 .sortCouponsByBrand();
 
             this.activeCoupons = sortedCoupons.allCoupons.filter(function (coupon) {
@@ -235,6 +211,96 @@ MarigoldCouponsList.prototype = {
             this.logError(error);
         }
 
+        return this;
+    },
+
+    // Sorts the coupons by rank
+    sortCouponsByRank: function () {
+        try {
+            var collection = require("*/cartridge/scripts/util/collections");
+            var rankedCoupons = this.allCoupons.filter(function (c) {
+                return !empty(c.raw.offer.rank);
+            });
+
+            var unrankedCoupons = this.allCoupons.filter(function (c) {
+                return empty(c.raw.offer.rank);
+            });
+
+            var sortedByRank = collection.arraySort(rankedCoupons, function (a, b) {
+                var aRank = Number(a.raw.offer.rank);
+                var bRank = Number(b.raw.offer.rank);
+
+                return aRank > bRank;
+            });
+
+            this.allCoupons = sortedByRank.concat(unrankedCoupons);
+        } catch (error) {
+            this.logError(error);
+        }
+
+        return this;
+    },
+
+    sortCouponsByName: function () {
+        try {
+            var collection = require("*/cartridge/scripts/util/collections");
+
+            this.allCoupons = collection.arraySort(this.allCoupons, function (a, b) {
+                var nameA = (a.name || "").trim();
+                var nameB = (b.name || "").trim();
+
+                if (!nameA && !nameB) {
+                    return 0;
+                }
+                if (!nameA) {
+                    return 1;
+                }
+                if (!nameB) {
+                    return -1;
+                }
+
+                var charCodeA = nameA.charCodeAt(0);
+                var charCodeB = nameB.charCodeAt(0);
+
+                // Alphabet (A–Z, a–z)
+                var isAlphaA = (charCodeA >= 65 && charCodeA <= 90) || (charCodeA >= 97 && charCodeA <= 122);
+                var isAlphaB = (charCodeB >= 65 && charCodeB <= 90) || (charCodeB >= 97 && charCodeB <= 122);
+
+                if (isAlphaA !== isAlphaB) {
+                    return isAlphaA ? -1 : 1;
+                }
+
+                // Hiragana / Katakana
+                var isKanaA = (charCodeA >= 0x3041 && charCodeA <= 0x3096) ||
+                            (charCodeA >= 0x30A1 && charCodeA <= 0x30FA);
+                var isKanaB = (charCodeB >= 0x3041 && charCodeB <= 0x3096) ||
+                            (charCodeB >= 0x30A1 && charCodeB <= 0x30FA);
+
+                if (isKanaA !== isKanaB) {
+                    return isKanaA ? -1 : 1;
+                }
+
+                // Numbers (0–9)
+                var isNumA = charCodeA >= 48 && charCodeA <= 57;
+                var isNumB = charCodeB >= 48 && charCodeB <= 57;
+
+                if (isNumA !== isNumB) {
+                    return isNumA ? -1 : 1;
+                }
+
+                // Same category → lexicographical compare
+                if (nameA < nameB) {
+                    return -1;
+                }
+                if (nameA > nameB) {
+                    return 1;
+                }
+
+                return 0;
+            });
+        } catch (error) {
+            this.logError(error);
+        }
         return this;
     },
 
