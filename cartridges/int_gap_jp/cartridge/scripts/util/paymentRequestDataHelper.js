@@ -449,7 +449,7 @@ function validateApplePayAddress(applePayAddress) {
 * Returns externalCustomerID using reliable fallback strategy
 * Priority: Session → Basket → Customer Profile → External Profiles
 */
-function resolveExternalCustomerID(basket, customer) {
+function resolveExternalCustomerID(customer) {
  
     var externalCustomerID = "";
  

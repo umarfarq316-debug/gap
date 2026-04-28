@@ -49,7 +49,7 @@ function initiateToken(basket, orderNo) {
                     order_total: amounts.totalGross
                 },
                 customer_details: {
-                    id: paymentRequestDataHelper.resolveExternalCustomerID(basket, basket.customer),
+                    id: paymentRequestDataHelper.resolveExternalCustomerID(basket.customer),
                     email_address: basket.customerEmail
                 },
                 audit_data: {
