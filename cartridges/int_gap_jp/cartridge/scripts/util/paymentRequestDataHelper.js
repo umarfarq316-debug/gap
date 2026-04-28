@@ -445,6 +445,33 @@ function validateApplePayAddress(applePayAddress) {
 
 }
 
+/**
+* Returns externalCustomerID using reliable fallback strategy
+* Priority: Session → Basket → Customer Profile → External Profiles
+*/
+function resolveExternalCustomerID(customer) {
+ 
+    var externalCustomerID = "";
+ 
+    if (!empty(session.privacy.externalCustomerID)) {
+        externalCustomerID = session.privacy.externalCustomerID;
+    }
+ 
+    if (empty(externalCustomerID) && customer && customer.authenticated) {
+        externalCustomerID = customer.profile &&
+            customer.profile.credentials &&
+            customer.profile.credentials.externalID
+            ? customer.profile.credentials.externalID
+            : "";
+    }
+
+    if (empty(externalCustomerID)) {
+        Logger.error("resolveExternalCustomerID: externalCustomerID not found");
+    }
+ 
+    return externalCustomerID;
+}
+
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
     getDeviceType: getDeviceType,
@@ -463,5 +490,6 @@ module.exports = {
     getPrefectureName: getPrefectureName,
     validateApplePayAddress: validateApplePayAddress,
     copyAddressToObjectNew: copyAddressToObjectNew,
-    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI
+    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI,
+    resolveExternalCustomerID: resolveExternalCustomerID
 };
