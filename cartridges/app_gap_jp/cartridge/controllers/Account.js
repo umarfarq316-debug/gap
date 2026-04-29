@@ -1575,46 +1575,17 @@ server.get(
     server.middleware.https,
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
+        var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
 
-        var OrderMgr = require("dw/order/OrderMgr");
-        var Calendar = require("dw/util/Calendar");
-
-        var customer = req.currentCustomer.profile;
-        var orders = [];
-
-        if (!customer) {
-            res.json({ success: false, orders: [] });
-            return next();
-        }
-
-        var calendar = new Calendar();
-        calendar.add(Calendar.DAY_OF_MONTH, -30);
-        var fromDate = calendar.getTime();
-
-        var orderIterator = OrderMgr.searchOrders(
-            "customerNo = {0} AND creationDate >= {1}",
-            "creationDate desc",
-            customer.customerNo,
-            fromDate
+        var ordersResult = OrderHelpers.getReturnOrders(
+            req.currentCustomer,
+            req.querystring,
+            req.locale.id
         );
-
-        var count = 0;
-
-        while (orderIterator.hasNext() && count < 30) {
-            var order = orderIterator.next();
-
-            orders.push({
-                orderNo: order.orderNo
-            });
-
-            count++;
-        }
-
-        orderIterator.close();
 
         res.json({
             success: true,
-            orders: orders
+            orders: ordersResult.orders
         });
 
         return next();
