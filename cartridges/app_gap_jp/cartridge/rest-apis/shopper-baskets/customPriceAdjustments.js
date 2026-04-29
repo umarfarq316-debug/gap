@@ -95,8 +95,20 @@ function processAdjustment(adj, allLineItems) {
         throw new Error('Only fixed_price is supported');
     }
 
-    if (typeof adj.discount.value !== 'number' || adj.discount.value <= 0) {
-        throw new Error('Invalid fixed_price value');
+    if (typeof adj.discount.value !== 'number') {
+        throw new Error('fixed_price value must be a number');
+    }
+
+    if (adj.level === 'shipping') {
+        if (adj.discount.value < 0) {
+            throw new Error('Shipping fixed_price cannot be less than 0');
+        }
+    }
+
+    if (adj.level === 'product') {
+        if (adj.discount.value <= 0) {
+            throw new Error('Product fixed_price must be greater than 0');
+        }
     }
 
     if (!adj.promotionId) {
