@@ -63,7 +63,6 @@
         {
             "name":"dw.ocapi.shop.basket.modifyGETResponse",
             "script": "./cartridge/scripts/hooks/scapi/basket/basketGetHook.js"
-
         },
         {
             "name":"dw.ocapi.shop.basket.items.modifyPOSTResponse",
@@ -124,6 +123,10 @@
         {
             "name": "dw.ocapi.shop.basket.payment_instrument.beforePOST",
             "script": "./cartridge/scripts/hooks/scapi/basket/basketPaymentsHook.js"
+        },
+        {
+            "name": "dw.ocapi.shop.order.afterPOST",
+            "script":"./cartridge/scripts/hooks/scapi/order/orderHook.js"
         }
     ]
 }

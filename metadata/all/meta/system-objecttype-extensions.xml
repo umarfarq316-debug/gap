@@ -185,6 +185,13 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="brandCode">
+                <display-name xml:lang="x-default">Shopping Brand Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="icmReserved">
                 <display-name xml:lang="x-default">icmReserved</display-name>
                 <type>boolean</type>

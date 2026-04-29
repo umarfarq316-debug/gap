@@ -10,6 +10,7 @@ exports.modifyPUTResponse = function(basket, basketResponse, shippingMethodReque
                 pli.forEach(function (item) {
                     basketResponseHelper.enrichLineItemData(item);
                 });
+                basketResponseHelper.enrichBasketData(basketResponse);
             } catch (error) {
                 Logger.error('Error in dw.ocapi.shop.basket.shipment.shipping_method.modifyPUTResponse: ' + error.message);
                 return new Status(Status.ERROR);

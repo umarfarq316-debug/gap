@@ -10,6 +10,7 @@ exports.modifyPOSTResponse = function(basket, basketResponse, couponRequest, add
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.coupon.modifyPOSTResponse: ' + error.message);
             return new Status(Status.ERROR);
@@ -25,6 +26,7 @@ exports.modifyDELETEResponse = function (basket, basketResponse, couponItemId) {
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.coupon.modifyDELETEResponse: ' + error.message);
             return new Status(Status.ERROR);

@@ -28,7 +28,12 @@ function enrichLineItemData(pli) {
     pli.c_unitStandardPrice = unitStandardPrice.value;
 }
 
+function enrichBasketData(basketResponse){
+    const responseBrand = (basketResponse.c_brandCode || "").trim();
+    basketResponse.c_brandCode = responseBrand || "GP";
+}
 
 module.exports = {
-    enrichLineItemData: enrichLineItemData
+    enrichLineItemData: enrichLineItemData,
+    enrichBasketData: enrichBasketData
 };
