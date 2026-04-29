@@ -40,14 +40,15 @@ function renderOrders(orders, $container) {
     var html = "";
     var preSelectedOrderNo = $(".js-preselected-order").val() || null;
 
-    orders.forEach(function (order, index) {
-        var id = "order-" + order.orderNo;
+    for (var i = 0; i < orders.length; i++) {
+        var orderNo = orders[i];
+        var id = "order-" + orderNo;
 
         var isChecked = false;
 
-        if (preSelectedOrderNo && preSelectedOrderNo === order.orderNo) {
+        if (preSelectedOrderNo && preSelectedOrderNo === orderNo) {
             isChecked = true;
-        } else if (!preSelectedOrderNo && index === 0) {
+        } else if (!preSelectedOrderNo && i === 0) {
             isChecked = true;
         }
 
@@ -56,16 +57,16 @@ function renderOrders(orders, $container) {
             '<input type="radio" name="orderNo" id="',
             id,
             '" value="',
-            order.orderNo,
+            orderNo,
             '" ',
             isChecked ? "checked" : "",
             ' class="radio_btn" />',
             '<span class="label">',
-            order.orderNo,
+            orderNo,
             "</span>",
             "</div>",
         ].join("");
-    });
+    }
 
     html += [
         '<div class="info">',
