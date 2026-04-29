@@ -46,3 +46,22 @@ exports.modifyPATCHResponse = function(basket, basketResponse, paymentInstrument
         }
     }
 }
+
+// dw.ocapi.shop.basket.payment_instrument.beforePOST
+exports.beforePOST = function (basket, paymentInstrument) {
+    var Transaction = require('dw/system/Transaction');
+    if (request.isSCAPI()) {
+        try {
+            Transaction.wrap(function () {
+                var paymentInstruments = basket.getPaymentInstruments().toArray();
+                paymentInstruments.forEach(function (item) {
+                    basket.removePaymentInstrument(item);
+                });
+            });
+        } catch (error) {
+            Logger.error('Error in dw.ocapi.shop.basket.payment_instrument.beforePOST: ' + error.message);
+            return new Status(Status.ERROR);
+        }
+    }
+    return new Status(Status.OK);
+};
