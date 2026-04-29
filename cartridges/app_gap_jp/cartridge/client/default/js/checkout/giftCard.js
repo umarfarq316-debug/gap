@@ -90,14 +90,19 @@ module.exports = function () {
                         $('.paypay-option-wrap').addClass('paypay-payment-disabled');
                     }
                     if (!$remainingBalanceAmount > 0) {
-                        $('.credit-card-new-wrap').addClass('payment-disabled');
+                        $('.credit-card-new-wrap').addClass('payment-disabled').removeClass('active');
+                        $('input[name="payment-method"]').prop('checked', false);
+                        $('.credit-card-selection-new .tab-content, .select-credit-card-text').addClass('d-none');
                         $('#gift-card-modal-launch-btn').addClass('d-none');
                         $('#dwfrm_billing').find('#saved-payment-security-code').removeAttr('required pattern minlength maxlength');
+
                     }
                     // else {
-                    //     $('#creditCardSection').prop('checked', true).trigger('change');
-                    //     $('#creditCardSection').closest('.credit-card-new-wrap').addClass('active');
+                    //     // $('#creditCardSection').prop('checked', true).trigger('change');
+                    //     // $('#creditCardSection').closest('.credit-card-new-wrap').addClass('active');
                     // }
+                    $('.credit-card-selection-new').removeClass('d-none');
+                    $('.credit-card-selection-new .tab-content, .select-credit-card-text').addClass('d-none');
                     $giftCardForm[0].reset();
                     $giftCardForm.removeClass('d-none');
                     $('#giftcard-balance-details').addClass('d-none');

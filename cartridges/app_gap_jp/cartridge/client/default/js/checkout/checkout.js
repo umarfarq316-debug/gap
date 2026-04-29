@@ -226,7 +226,7 @@ var address = require("../components/address");
             $(document).on('change', 'input[name="payment-method"]', function () {
                 if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
                     // Show credit card section
-                    $('.credit-card-selection-new').removeClass('d-none');
+                    $('.credit-card-selection-new, .credit-card-selection-new .select-credit-card-text, .credit-card-selection-new .tab-content').removeClass('d-none');
                     $('.paypay-supplement-text').addClass('d-none');
                     $(".paypay-option-wrap").removeClass("active");
                     $(".credit-card-new-wrap").addClass("active");
@@ -235,7 +235,7 @@ var address = require("../components/address");
                         .first()
                         .addClass('selected-payment');
                     resetBillingAddressBOPIS();
-                    
+
                 } else {
                     $('.credit-card-selection-new').addClass('d-none');
                     $('.paypay-supplement-text').removeClass('d-none');
@@ -247,13 +247,13 @@ var address = require("../components/address");
                 }
             });
 
-             
+
 
 
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
                 e.preventDefault();
                 var url = $(this).attr("href");
-            
+
                 $.spinner().start();
                 // Add custom text below the spinner
                 var msg = $("#paypay-msg").html();
@@ -1487,6 +1487,7 @@ var exports = {
                 data.options
             );
             billingHelpers.methods.updatePaymentInformation(data.order, data.options);
+            billingHelpers.methods.updateGiftCardInformation(data.order);
             var instruments = data.order.billing.payment.selectedPaymentInstruments || [];
             var selectedMethod = instruments.length ? instruments[0].paymentMethod : data.paymentMethod;
             if (instruments.length > 1) {
