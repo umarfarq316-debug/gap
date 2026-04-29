@@ -85,9 +85,9 @@
                             </div>
                         </div>
 
-                        <input type="hidden" class="js-get-orders-url" value="${URLUtils.url('Account-GetRecentOrders')}" />
+                        <input type="hidden" class="js-get-orders-url" value="${URLUtils.url('Account-GetRecentOrders', 'orderNo', pdict.preSelectOrderNo)}" />
                         <div class="smari-orders mt-4 d-none">
-                            <h1 class="section-title">
+                            <h1 class="section-title d-none">
                                 ${Resource.msg('return.order.select.label', 'returnRequest', null)}
                             </h1>
                             <div class="orders-container d-flex flex-column gap-3 py-2"></div>

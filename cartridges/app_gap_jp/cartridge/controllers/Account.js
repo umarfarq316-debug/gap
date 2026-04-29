@@ -1542,9 +1542,9 @@ server.get("ReturnRequest",
     userLoggedIn.validateLoggedIn,
     consentTracking.consent,
     function (req, res, next) {
-        var preSelectedOrderNo = req.querystring.orderNo || null;
+        var preSelectOrderNo = req.querystring.orderNo || null;
         res.render("account/returnRequest", {
-            preSelectedOrderNo: preSelectedOrderNo,
+            preSelectOrderNo: preSelectOrderNo,
             breadcrumbs: [
                 {
                     htmlValue: Resource.msg("dashboard.header.title", "account", null),
@@ -1576,6 +1576,7 @@ server.get(
     userLoggedIn.validateLoggedIn,
     function (req, res, next) {
         var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
+        var preSelectOrderNo = req.querystring.orderNo || null;
 
         var ordersResult = OrderHelpers.getReturnOrders(
             req.currentCustomer,
@@ -1585,7 +1586,8 @@ server.get(
 
         res.json({
             success: true,
-            orders: ordersResult.orders
+            orders: ordersResult.orders,
+            preSelectOrderNo: preSelectOrderNo
         });
 
         return next();
