@@ -62,6 +62,7 @@
                                                         <option class="disabled-option" value="エリア" selected="selected" disabled="disabled"></option>
                                                         <option value="GAP">${Resource.msg("bopis.select.label.gap.store", "cart", null)}</option>
                                                         <option value="BR">${Resource.msg("bopis.select.label.br.store", "cart", null)}</option>
+                                                        <option value="BRFS">${Resource.msg("bopis.select.label.brfs.store", "cart", null)}</option>
                                                     </select>
                                                     <label class="form-control-label form-con-store storebopislabel" for="regionSelectBopis">
                                                         ${Resource.msg("bopis.label.target.store", "cart", null)}
