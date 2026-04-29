@@ -155,6 +155,47 @@ function getOrders(currentCustomer, querystring) {
 }
 
 /**
+* Returns a list of orders for the current customer
+* @param {Object} currentCustomer - object with customer properties
+* @param {Object} querystring - querystring properties
+* @returns {Object} - orderModel of the current dw order object
+* */
+function getReturnOrders(currentCustomer, querystring) {
+    var orders = [];
+
+    try {
+        // get all orders for this user
+        var orderHistoryApi = require("*/cartridge/scripts/helpers/orderHistoryApi");
+        var result = orderHistoryApi.getReturnOrderHistory(currentCustomer, querystring);
+
+        if (result.error) {
+            var brandHelper = require("*/cartridge/scripts/helpers/brand");
+            var customerServiceLink = URLUtils.url("Page-Show", "cid", brandHelper.getContentId("customer-service-links")).toString();
+
+            return {
+                errorMsg: Resource.msgf("error.order.history.api", "account", "", customerServiceLink)
+            };
+        }
+
+        var edges = result.data.orders.edges;
+        var edge;
+
+        for (var i=0; i< edges.length; i++) {
+            edge =  edges[i];
+            if (edge.node) {
+                orders.push(edge.node.orderNumber);
+            }
+        }
+    } catch (error) {
+        Logger.error(error.toString());
+    }
+
+    return {
+        orders: orders
+    };
+}
+
+/**
  * Returns the address model object
  * @param {Object} addressDetails - object contains the address info
  * @returns {Object} Returns the address model object
@@ -665,5 +706,6 @@ function getStatusDescription(unitStatus) {
 module.exports = Object.assign(module.superModule, {
     getOrders: getOrders,
     getOrderDetails: getOrderDetails,
-    orderRemorseDate: orderRemorseDate
+    orderRemorseDate: orderRemorseDate,
+    getReturnOrders: getReturnOrders
 });
