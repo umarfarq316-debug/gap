@@ -98,8 +98,8 @@ module.exports = function () {
 
                     }
                     // else {
-                    //     // $('#creditCardSection').prop('checked', true).trigger('change');
-                    //     // $('#creditCardSection').closest('.credit-card-new-wrap').addClass('active');
+                    //    $('#creditCardSection').prop('checked', true).trigger('change');
+                    //    $('#creditCardSection').closest('.credit-card-new-wrap').addClass('active');
                     // }
                     $('.credit-card-selection-new').removeClass('d-none');
                     $('.credit-card-selection-new .tab-content, .select-credit-card-text').addClass('d-none');

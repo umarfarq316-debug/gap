@@ -247,9 +247,6 @@ var address = require("../components/address");
                 }
             });
 
-
-
-
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
                 e.preventDefault();
                 var url = $(this).attr("href");
@@ -265,7 +262,6 @@ var address = require("../components/address");
                     `);
                 }
 
-                
                 setTimeout(function () {
                     window.location.href = "/cart";
                 }, 300000); // 5 minutes = 300000 ms
