@@ -1,7 +1,7 @@
 <isset name="creditFields" value="${pdict.forms.billingForm.creditCardFields}" scope="page"/>
 <isset name="paymentHelper" value="${require("*/cartridge/scripts/helpers/paymentHelper")}" scope="page" />
 
-<label class="summary-section-label" for="billingAddressSelector">
+<label class="summary-section-label mt-1" for="billingAddressSelector">
     <isprint value="${Resource.msg('heading.billing.card.details', 'checkout', null)}" encoding="on" />
 </label>
 
