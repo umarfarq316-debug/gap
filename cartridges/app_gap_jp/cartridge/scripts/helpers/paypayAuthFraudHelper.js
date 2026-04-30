@@ -66,7 +66,7 @@ function setPayPayPaymentAndFraudInfo(order, paypayAuthFraudResponse, externalCu
  */
 function processPayPayAuthFraud(order, currentBasket, redirectResult) {
     var error, rescode;
-    var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer);
+    var externalCustomerID = paymentRequestDataHelper.resolveExternalCustomerID(currentBasket.customer); 
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
     try {

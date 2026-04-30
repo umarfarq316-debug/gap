@@ -144,6 +144,11 @@ server.get("Initiate", function (req, res, next) {
             });
         }
 
+        //Reset the Apple Pay flag as PayPay is being used
+        Transaction.wrap(function () {
+            currentBasket.custom.applePayOrder = "no";
+        });
+
         var tokenResponse = payPayService.initiateToken(currentBasket, orderNo);
 
         if (tokenResponse && tokenResponse.redirect_checkout_url) {
