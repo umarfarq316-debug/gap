@@ -66,13 +66,14 @@ function setPayPayPaymentAndFraudInfo(order, paypayAuthFraudResponse, externalCu
  */
 function processPayPayAuthFraud(order, currentBasket, redirectResult) {
     var error, rescode;
-    var externalCustomerID = paymentRequestDataHelper.resolveExternalCustomerID(currentBasket.customer); 
     var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
 
     try {
         // Build request + call service
         var BasketMgr = require('dw/order/BasketMgr');
         currentBasket = BasketMgr.getCurrentBasket() || order;
+        var externalCustomerID = paymentRequestDataHelper.resolveExternalCustomerID(currentBasket.customer); 
+        
         var paypayAuthFraudRequestBody = authFraudHelper.getAuthFraudValidationRequestBody(
             order,
             null,
