@@ -5,6 +5,7 @@ var consentTracking = require("*/cartridge/scripts/middleware/consentTracking");
 var brandHelper = require("*/cartridge/scripts/helpers/brand");
 var Resource = require("dw/web/Resource");
 var SystemObjectMgr = require("dw/object/SystemObjectMgr");
+var ProductMgr = require("dw/catalog/ProductMgr");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 
 server.get("Show", consentTracking.consent, function (req, res, next) {
@@ -163,14 +164,25 @@ server.get("GetStores", function (req, res, next) {
     var params = req.querystring;
     var productId = req.querystring.productId;
     var brand  =  brandHelper.isGAPBrand() ? "GAP" : "BR"; 
+    var storeTypePreference = preferences.getBrandValueFromJson("storeType");
+
+    var apiProduct = productId ? ProductMgr.getProduct(productId) : null;
+    var sellingDivision = apiProduct && apiProduct.custom && apiProduct.custom.sellingDivision ? String(apiProduct.custom.sellingDivision) : null;
+    var storeType = sellingDivision && storeTypePreference && storeTypePreference[sellingDivision]
+        ? storeTypePreference[sellingDivision]
+        : null;
     // Construct the query based on the presence of region and district
-    var query = params.region && params.district 
-        ? "custom.region='" + params.region + "' AND custom.prefecture='" + params.district + "'" 
+    var query = params.region && params.district
+        ? "custom.region='" + params.region + "' AND custom.prefecture='" + params.district + "'"
         : "custom.region='" + params.region + "'";
 
     // Add the brand condition
     query += " AND " + (brandHelper.isGAPBrand() ? "custom.brand='Gap'" : "custom.brand='br'");
-    
+
+    if (storeType) {
+        query += " AND custom.storeType='" + storeType + "'";
+    }
+
     var storeList = SystemObjectMgr.querySystemObjects("Store", query, null);
     var storesId = [];
     var bopisMetaByStore = {}; // storeId -> { isBopisEnabled, bopisInventoryListId }
@@ -198,7 +210,7 @@ server.get("GetStores", function (req, res, next) {
             var apiResponse = storeAPI.storeInventoryAPI(data);
             responseBody = apiResponse.response ? require("*/cartridge/scripts/helpers/json").parse(apiResponse.response) : null;
             if (apiResponse.responseCode === 200) {
-                var storeInventoryList = (responseBody && responseBody.skus.length > 0) ? storeInventory.getStoreLists(responseBody) : "";
+                var storeInventoryList = (responseBody && responseBody.skus.length > 0) ? storeInventory.getStoreLists(responseBody, storeType) : "";
 
                 // Enrich each store row with BOPIS flags from SFCC Store object
                 if (storeInventoryList && storeInventoryList.length) {
