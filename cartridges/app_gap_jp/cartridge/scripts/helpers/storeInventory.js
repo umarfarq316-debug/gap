@@ -4,7 +4,25 @@
 var StoreMgr = require("dw/catalog/StoreMgr");
 var StoreModel = require("*/cartridge/models/store");
 
-function getStoreLists(responseBody) {
+function matchesStoreType(storeType, targetStoreTypes) {
+    if (!targetStoreTypes) {
+        return false;
+    }
+
+    if (!(targetStoreTypes instanceof Array)) {
+        targetStoreTypes = [targetStoreTypes];
+    }
+
+    for (var i = 0; i < targetStoreTypes.length; i++) {
+        if (String(storeType) === String(targetStoreTypes[i])) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function getStoreLists(responseBody, targetStoreTypes) {
     var storeInventory = responseBody.skus[0].store_inventory;
     var storeDetails = [];
     var storesWithOrder = [];
@@ -20,7 +38,7 @@ function getStoreLists(responseBody) {
             var storeObj = StoreMgr.getStore(storeId);
             var storeType = storeObj && storeObj.custom.storeType ? storeObj.custom.storeType : "";
             var outletStoreType = preferences.getBrandValueFromJson("storeType");
-            if (storeObj && (storeType !== outletStoreType.store_Type)) {
+            if (storeObj && (targetStoreTypes ? matchesStoreType(storeType, targetStoreTypes) : storeType !== outletStoreType.store_Type)) {
                 var storeModel = new StoreModel(storeObj, null);
                 storeModel.status = store.status;
                 storeModel.storeDisplayOrder = storeObj.custom.storeDisplayOrder;

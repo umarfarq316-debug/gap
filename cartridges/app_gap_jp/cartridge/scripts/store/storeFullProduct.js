@@ -32,6 +32,7 @@ module.exports = function fullProduct(product, apiProduct, options) {
     decorators.attributes(product, apiProduct.attributeModel);
     decorators.availability(product, options.quantity, apiProduct.minOrderQuantity.value, apiProduct.availabilityModel);
     decorators.online(product, apiProduct);
+    decorators.sellingDivision(product, apiProduct);
 
     return product;
 };
