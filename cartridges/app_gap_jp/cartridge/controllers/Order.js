@@ -180,6 +180,8 @@ server.replace(
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         var StoreMgr = require("dw/catalog/StoreMgr");
         seoHelper.getSeoPageTitle(req.pageMetaData, "order.details");
+        var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+        var OrderMgr = require("dw/order/OrderMgr");
 
         var breadcrumbs = [
             {
@@ -202,13 +204,19 @@ server.replace(
             var showCancelButton = !isRemorsePeriodOver && !orderModel.hideOrderCancelCTA  && !orderModel.isPureBopis;
             showCancelButton = customer.profile ? showCancelButton : false;
             var storeDetails = "storeNumber" in orderModel ? StoreMgr.getStore(orderModel.storeNumber) : null;
+            var orderObj = OrderMgr.getOrder(orderModel.orderNo);
+            var giftDetails = null;
+            if (!empty(orderObj)) {
+                giftDetails = COHelpers.prepareGiftCardList(orderObj);
+            }
 
             res.render("account/orderDetails", {
                 order: orderModel,
                 breadcrumbs: breadcrumbs,
                 email: req.querystring.email ? req.querystring.email : customer.profile ? customer.profile.email : null,
                 showCancelButton: showCancelButton,
-                storeDetails: storeDetails
+                storeDetails: storeDetails,
+                giftDetails: giftDetails
             });
         } else {
             res.redirect(URLUtils.url("Account-Show"));

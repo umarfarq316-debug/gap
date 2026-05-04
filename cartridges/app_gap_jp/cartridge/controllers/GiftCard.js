@@ -11,6 +11,7 @@ var TotalsModel = require('*/cartridge/models/totals');
 var csrfProtection = require('*/cartridge/scripts/middleware/csrf');
 var renderTemplateHelper = require("*/cartridge/scripts/renderTemplateHelper");
 var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
+var Logger = require('dw/system/Logger');
 
 /**
  * GiftCard-BalanceCheck : Applies a gift card to the current basket using vault entries and payment processor hook
@@ -23,15 +24,21 @@ var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_
 server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, res, next) {
     var giftCardNumber = req.form.giftCardNumber;
     var giftCardPIN = req.form.giftCardPin;
-    var valutEntriesResult = giftCardHelper.valutEnrties(giftCardNumber, giftCardPIN);
-    if (!valutEntriesResult || !valutEntriesResult.length) {
-        return res.json({ success: false, message: "Vault failed" });
+    try {
+        var vaultEntriesResult = giftCardHelper.vaultEntries(giftCardNumber, giftCardPIN);
+        if (empty(vaultEntriesResult) || !vaultEntriesResult || !vaultEntriesResult.length) {
+            Logger.error("VaultEntries call failed: Empty or invalid response");
+            return res.json({ success: false, message: "Vault Call failed" });
+        }
+    } catch (error) {
+        Logger.error("VaultEntries exception Error: {0}, Stack: {1}", error.message, error.stack);
+        return res.json({ success: false, message: error.message });
     }
     
-    var giftCardRequest = giftCardHelper.buildGiftCardRequest(valutEntriesResult);
+    var giftCardRequest = giftCardHelper.buildGiftCardRequest(vaultEntriesResult);
 
     var result = {error: false, errorMessage: ''};
-    if (!empty(valutEntriesResult)) {
+    if (!empty(vaultEntriesResult)) {
         var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     }
     if (!empty(result.header) && result.header.status !== 'FAIL') {
@@ -64,11 +71,20 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
     var giftCardNumber = req.form.giftCardNumber;
     var giftCardPIN = req.form.giftCardPin;
-    var valutEntriesResult = giftCardHelper.valutEnrties(giftCardNumber, giftCardPIN);
+    try {
+        var vaultEntriesResult = giftCardHelper.vaultEntries(giftCardNumber, giftCardPIN);
+        if (empty(vaultEntriesResult) || !vaultEntriesResult || !vaultEntriesResult.length) {
+            Logger.error("VaultEntries call failed: Empty or invalid response");
+            return res.json({ success: false, message: "Vault Call failed" });
+        } 
+    } catch (error) {
+        Logger.error("VaultEntries exception Error: {0}, Stack: {1}", error.message, error.stack);
+        return res.json({ success: false, message: error.message });
+    }
     
     if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
         var paymentInfo = {
-            vaultEntries: valutEntriesResult,
+            vaultEntries: vaultEntriesResult,
             giftCardNumber: giftCardNumber,
             giftCardPIN: giftCardPIN
         };
