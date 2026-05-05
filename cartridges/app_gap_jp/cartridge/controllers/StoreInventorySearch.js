@@ -167,9 +167,9 @@ server.get("GetStores", function (req, res, next) {
     var storeTypePreference = preferences.getBrandValueFromJson("storeType");
 
     var apiProduct = productId ? ProductMgr.getProduct(productId) : null;
-    var sellingDivision = apiProduct && apiProduct.custom && apiProduct.custom.sellingDivision ? String(apiProduct.custom.sellingDivision) : null;
-    var storeType = sellingDivision && storeTypePreference && storeTypePreference[sellingDivision]
-        ? storeTypePreference[sellingDivision]
+    var gapIncSellingDivName = apiProduct && apiProduct.custom && apiProduct.custom.gapIncSellingDivName ? String(apiProduct.custom.gapIncSellingDivName) : null;
+    var storeType = gapIncSellingDivName && storeTypePreference && storeTypePreference[gapIncSellingDivName]
+        ? storeTypePreference[gapIncSellingDivName]
         : null;
     // Construct the query based on the presence of region and district
     var query = params.region && params.district

@@ -9,7 +9,7 @@
 <isset name="collabCategory" value="${require('*/cartridge/scripts/helpers/collabCategories')}" scope="page" />
 <isset name="isCollabCat" value="${collabCategory.isCollabCategory(lineItem)}" scope="page" />
 
-<div class="card product-info ${(lineItem.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : ''} ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'} ${bonusproductlineitem} uuid-${lineItem.UUID}">
+<div class="card product-info ${lineItem.brand == 'gap' ? 'has-gap' : ((lineItem.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : 'has-br')} ${bonusproductlineitem} uuid-${lineItem.UUID}">
     <!--- name and remove buttons --->
 
     <div class="row ${bonuslineitemrow}">
