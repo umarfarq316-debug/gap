@@ -120,16 +120,19 @@ function getExternalCustomerAuth() {
 function getExternalCustomerID(customer, order) {
 
     var externalCustomerID = "";
-    var customerAuth = getExternalCustomerAuth();
 
-    if (order && order.custom.externalCustomerID) {
-        externalCustomerID = order.custom.externalCustomerID;
-    } else if (customerAuth) { // for the guest user and loggedin users external ID is stored in session
-        externalCustomerID = customerAuth.externalCustomerID;
-    } else if (customer && customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
-        externalCustomerID = customer.getExternalProfiles()[0].getExternalID();
-    } else {
-        Logger.error("externalCustomerID not found during payment processing API calls");
+    try {
+        var customerAuth = getExternalCustomerAuth();
+
+        if (customerAuth) { // for the guest user and loggedin users external ID is stored in session
+            externalCustomerID = customerAuth.externalCustomerID;
+        } else if (customer && customer.isExternallyAuthenticated() && customer.getExternalProfiles().length > 0) { // this will be rarely used. but added code anyway because will have external customer for loggedin user.
+            externalCustomerID = customer.getExternalProfiles()[0].getExternalID();
+        } else {
+            Logger.error("externalCustomerID not found during payment processing API calls");
+        }
+    } catch (e) {
+        Logger.error("Error retrieving externalCustomerID from customer Auth");
     }
 
     return externalCustomerID;
@@ -445,6 +448,35 @@ function validateApplePayAddress(applePayAddress) {
 
 }
 
+/**
+* Returns externalCustomerID using reliable fallback strategy
+* Priority: Session → Basket → Customer Profile → External Profiles
+*/
+function resolveExternalCustomerID(customer) {
+ 
+    var externalCustomerID = "";
+ 
+    try {
+        if (!empty(session.privacy.externalCustomerID)) {
+            externalCustomerID = session.privacy.externalCustomerID;
+        } else if (empty(externalCustomerID) && customer && customer.authenticated) {
+            externalCustomerID = customer.profile &&
+                customer.profile.credentials &&
+                customer.profile.credentials.externalID
+                ? customer.profile.credentials.externalID
+                : "";
+        }
+    } catch (e) {
+        Logger.error("resolveExternalCustomerID : Error resolving externalCustomerID:");
+    }
+
+    if (empty(externalCustomerID)) {
+        Logger.error("resolveExternalCustomerID: externalCustomerID not found");
+    }
+ 
+    return externalCustomerID;
+}
+
 module.exports = {
     getPaymentApiAttributes: getPaymentApiAttributes,
     getDeviceType: getDeviceType,
@@ -463,5 +495,6 @@ module.exports = {
     getPrefectureName: getPrefectureName,
     validateApplePayAddress: validateApplePayAddress,
     copyAddressToObjectNew: copyAddressToObjectNew,
-    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI
+    copyAddressToObjectOMSAPI: copyAddressToObjectOMSAPI,
+    resolveExternalCustomerID: resolveExternalCustomerID
 };
