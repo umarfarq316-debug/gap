@@ -36,48 +36,54 @@ function buildGiftCardRequest(vaultEntries) {
 * @param {Object} giftCardRequest - request object containing gift card and context properties
 * @returns {Object}
 */
-function checkGiftCardBalance(giftCardRequest, customer) {
-    var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-    var accessToken = AuthHelper.getOAuthAccessToken();
-    var headers = {
-        "Content-Type": APIConstants.CONTENT_TYPE_JSON
-    };
+function checkGiftCardBalance(giftCardRequest) {
+    try {
+        var BasketMgr = require("dw/order/BasketMgr");
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var accessToken = AuthHelper.getOAuthAccessToken();
+        var headers = {
+            "Content-Type": APIConstants.CONTENT_TYPE_JSON
+        };
 
-    if (!accessToken) {
-        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
-    } else {
-        headers.Authorization = "Bearer " + accessToken;
-    }
-    var customer_id = paymentRequestDataHelper.getExternalCustomerID(customer);
-    var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
-    var response = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_POST)
-        .setHeaders(headers)
-        .send({
-            body: {
-                    "header": {
-                        "market_code": paymentApiAttributes.marketCode,
-                        "country_code": Enums.Brand.MARKET_CODE_DEFAULT,
-                        "brand": brandHelper.isGAPBrand() ? "GAP" : "BR",
-                        "channel": PaymentApiConst.CHANNEL,
-                        "currency": PaymentApiConst.CURRENCY,
-                    },
-                    "gift_cards": [
-                        {
-                        "gift_card_identifier":giftCardRequest.giftCardNumber,
-                        "gift_card_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT,
-                        "pin_identifier": giftCardRequest.pin,
-                        "pin_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT
+        if (!accessToken) {
+            Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+        } else {
+            headers.Authorization = "Bearer " + accessToken;
+        }
+
+        var currentBasket = BasketMgr.getCurrentBasket();
+        var customer_id = paymentRequestDataHelper.getExternalCustomerID(currentBasket.customer);
+        var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
+        var response = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_POST)
+            .setHeaders(headers)
+            .send({
+                body: {
+                        "header": {
+                            "market_code": paymentApiAttributes.marketCode,
+                            "country_code": Enums.Brand.MARKET_CODE_DEFAULT,
+                            "brand": brandHelper.isGAPBrand() ? "GAP" : "BR",
+                            "channel": PaymentApiConst.CHANNEL,
+                            "currency": PaymentApiConst.CURRENCY,
+                        },
+                        "gift_cards": [{
+                            "gift_card_identifier":giftCardRequest.giftCardNumber,
+                            "gift_card_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT,
+                            "pin_identifier": giftCardRequest.pin,
+                            "pin_identifier_format": PaymentApiConst.PAYMENT_ID_FORMAT
+                        }],
+                        "audit_data": {
+                            "customer_id": customer_id,
+                            "client_app": paymentApiAttributes.clientApp,
+                            "tracking_id": session.sessionID,
                         }
-                    ],
-                    "audit_data": {
-                        "customer_id": customer_id,
-                        "client_app": paymentApiAttributes.clientApp,
-                        "tracking_id": session.sessionID,
                     }
-                }
-        });
+            });
 
-    return response.parseJSON();
+        return response.parseJSON();
+    } catch (error) {
+        Logger.error("Error in checkGiftCardBalance: {0}, Stack: {1}", error.message, error.stack);
+        return {error: true, errorMessage: error.message};
+    }
 }
 
 /**

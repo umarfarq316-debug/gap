@@ -52,7 +52,7 @@ function Handle(basket, paymentInformation, paymentMethodID, customer) {
 
     var giftCardRequest = giftCardHelper.buildGiftCardRequest(paymentInformation.vaultEntries);
     // Validate balance (API / service call)
-    var result = giftCardHelper.checkGiftCardBalance(giftCardRequest, customer);
+    var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     if (!result || !result.balance_response_details || result.balance_response_details.length === 0) {
         return {
             error: true,
