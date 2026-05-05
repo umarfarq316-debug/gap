@@ -384,6 +384,9 @@ module.exports = {
             var tokenObj = this.parseTokenID(response);
             authObj.externalCustomerID = tokenObj.customerID;
 
+            // Store externalCustomerID separately so it survives auth JSON truncation
+            session.privacy.externalCustomerID = tokenObj.customerID;
+
             if (!empty(tokenObj.customerEmail)) {
                 authObj.customerEmail = tokenObj.customerEmail;
             }
