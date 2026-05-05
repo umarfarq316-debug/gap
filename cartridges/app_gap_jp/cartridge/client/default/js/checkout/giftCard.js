@@ -51,6 +51,7 @@ module.exports = function () {
                         }
                     } else {
                         //$giftCardForm[0].reset();
+                        $('#giftcard-zero-balance-alert, #expiry-date-error').addClass('d-none');
                         $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('入力されたCARD#またはPIN#が正しくありません。内容をご確認のうえ、もう一度入力してください。');
                     }
                 },
