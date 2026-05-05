@@ -4532,7 +4532,7 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
-            <attribute-definition attribute-id="sellingDivision">
+            <attribute-definition attribute-id="gapIncSellingDivName">
                 <display-name xml:lang="x-default">Selling Division</display-name>
                 <type>string</type>
                 <localizable-flag>false</localizable-flag>
@@ -4983,7 +4983,7 @@
                 <attribute attribute-id="gapincProductName"/>
                 <attribute attribute-id="lastUpdatedDate"/>
                 <attribute attribute-id="universalSkuNumber"/>
-                <attribute attribute-id="sellingDivision"/>
+                <attribute attribute-id="gapIncSellingDivName"/>
             </attribute-group>
             <attribute-group group-id="searchRefinements">
                 <display-name xml:lang="x-default">Search Refinements</display-name>

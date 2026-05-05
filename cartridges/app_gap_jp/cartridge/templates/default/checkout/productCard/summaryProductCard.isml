@@ -1,6 +1,6 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="isSummaryProductCard" value="true" scope="page" />
-<div class="product-line-item ${(lineItem.sellingDivision || '').trim().toLowerCase() === 'brfs' ? 'has-brfs' : ''} ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}" data-product-line-item="${lineItem.UUID}">
+<div class="product-line-item ${(lineItem.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : ''} ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}" data-product-line-item="${lineItem.UUID}">
 
     <isif condition="${lineItem.productType === 'bundle'}">
         <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
