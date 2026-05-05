@@ -90,7 +90,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
             giftCardPIN: giftCardPIN
         };
         // Calling the payment processor to create the payment instrument
-        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD", customer);
+        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
     }
     var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
     
