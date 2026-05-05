@@ -36,18 +36,27 @@ module.exports = function () {
                         $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
                         $('#applied-giftcard-balance').text(response.balance + ' 円');
                         $('#vaultEntries').val(JSON.stringify(response.vaultEntriesResult));
+                        $('#balance__lookup__error').addClass('d-none');
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
-                        $('#applied-giftcard-expiry').text($expiryDate);
+                        if (response.balance == 0) {
+                            $('#giftcard-zero-balance-alert').removeClass('d-none');
+                        }
+
                         if (new Date($expiryDate) < new Date()) {
                             $('#expiry-date-error').removeClass('d-none');
                         }
-                        if (response.balance == 0) {
-                            $('#giftcard-zero-balance-alert').removeClass('d-none').text('Zero balance card');
+
+                        if (response.balance > 0 && new Date($expiryDate) >= new Date()) {
+                            $('#gift-card-add-form').addClass('d-none');
+                            $('#giftcard-balance-details').removeClass('d-none');
+                            $('#applied-giftcard-number').text('*'.repeat(19 - response.giftCardNumber.length) + response.giftCardNumber);
+                            $('#applied-giftcard-balance').text(response.balance + ' 円');
+                            $('#applied-giftcard-expiry').text($expiryDate);
+                            $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
                         }
-                        $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
                     } else {
-                        $giftCardForm[0].reset();
-                        $('#balance__lookup__error').removeClass('d-none');
+                        //$giftCardForm[0].reset();
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('入力されたCARD#またはPIN#が正しくありません。内容をご確認のうえ、もう一度入力してください。');
                     }
                 },
                 complete: function () {
@@ -98,7 +107,7 @@ module.exports = function () {
                         $('.credit-card-selection-new .tab-content, .select-credit-card-text').addClass('d-none');
                         $('#gift-card-modal-launch-btn').addClass('d-none');
                         $('#dwfrm_billing').find('#saved-payment-security-code').removeAttr('required pattern minlength maxlength');
-
+                        $('.order-amount-fulfilled-by-giftcard-alert').removeClass('d-none');
                     }
                     // else {
                     //    $('#creditCardSection').prop('checked', true).trigger('change');
@@ -119,6 +128,8 @@ module.exports = function () {
                         $('#gift-card-modal-launch-btn').addClass('d-none');
                         $('#giftcard-max-qty-alert').removeClass('d-none');
                     }
+                    $('#balance__lookup__error').addClass('d-none');
+                    $('#giftcard-zero-balance-alert').addClass('d-none');
                     $modal.modal('hide');
                 } else if (response.result.error && response.result.isFullAmountGC) {
                     $modal.spinner().stop();
@@ -126,7 +137,13 @@ module.exports = function () {
                 } else if (response.result.error && response.result.isZeroBalanceGC) {
                     $modal.spinner().stop();
                     $('#giftcard-zero-balance-alert').removeClass('d-none');
+                } else if (response.result.error && response.result.isDuplicateGC) {
+                    $('#gift-card-add-form').removeClass('d-none');
+                    $('#giftcard-balance-details').addClass('d-none');
+                    $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('このギフトカードは既に適用されています。');
+                    $('#giftcard-zero-balance-alert').addClass('d-none');
                 }
+                $modal.spinner().stop();
             },
             complete: function () {
                 $modal.spinner().stop();
@@ -172,6 +189,7 @@ module.exports = function () {
                 if ($remainingBalanceAmount > 0) {
                     $('.credit-card-new-wrap').removeClass('payment-disabled');
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
+                    $('.order-amount-fulfilled-by-giftcard-alert').addClass('d-none');
                 }
                 if ((response.existingCount - 1) <= 5 ) {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');

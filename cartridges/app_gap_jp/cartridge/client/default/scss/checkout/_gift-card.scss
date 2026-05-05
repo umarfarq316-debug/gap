@@ -52,6 +52,23 @@
             line-height: rem-calc(18);
         }
     }
+
+    .order-amount-fulfilled-by-giftcard-alert {
+        border-radius: 4px;
+        background-color: $cloud-white;
+
+        .svg-icon.svg-icon-crossB-flag {
+            display: flex;
+            align-items: start;
+            min-width: rem-calc(16);
+            height: rem-calc(16);
+        }
+
+        .fulfilled-alert-text {
+            font-size: rem-calc(12);
+            line-height: rem-calc(16);
+        }
+    }
 }
 
 .checkout-gift-card-modal {
@@ -77,6 +94,16 @@
                 color: $davy !important;
                 cursor: text;
                 line-height: rem-calc(24);
+            }
+
+            .balance__lookup__error {
+                background-color: $color-snow-white;
+                display: flex;
+                .svg-icon {
+                    margin-right: rem-calc(8);
+                    height: rem-calc(20);
+                    min-width: rem-calc(16);
+                }
             }
 
             .giftcard-balance-check-btn,

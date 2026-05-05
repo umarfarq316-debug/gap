@@ -1,3 +1,4 @@
+<isinclude template="components/modules" sf-toolkit="on" />
 <div class="modal fade checkout-gift-card-modal" id="checkout-gift-card-modal" tabindex="-1" aria-labelledby="">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -9,7 +10,18 @@
             </div>
             <div class="modal-body">
                 <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-BalanceCheck')}">
-                    <div id="balance__lookup__error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red mb-2 d-none">${Resource.msg("giftcard.field.invalid.input","account",null)}</div>
+                    <div id="giftcard-zero-balance-alert" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" />
+                        <span class="error-text">${Resource.msg("giftcard.zero.balance.error","checkout",null)}</span>
+                    </div>
+                    <div id="expiry-date-error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" />
+                        <span class="error-text">${Resource.msg("giftcard.expired.error","account",null)}</span>
+                    </div>
+                    <div id="balance__lookup__error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" />
+                        <span class="error-text">${Resource.msg("giftcard.field.invalid.input","account",null)}</span>
+                    </div>
                     <div class="form-group mb-2 required">
                         <input type="text" class="form-control" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="19" data-maxlength="19"
                             data-range-error="${Resource.msg('error.message.maxchar', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
@@ -33,7 +45,6 @@
                     </button>
                 </form>
                 <div id="giftcard-balance-details" class="giftcard-balance-details d-none">
-                    <div id="expiry-date-error" class="text-subtitle-14 fw-bold text-color-red mb-2 d-none">${Resource.msg("giftcard.expired.error","account",null)}</div>
                     <div class="giftcard-number row mb-1">
                         <div class="giftcard-number-details-label col-5">${Resource.msg('giftcard.number.label', 'checkout', null)}</div>
                         <div id="applied-giftcard-number" class="giftcard-number-details-value col-7"></div>
@@ -46,7 +57,6 @@
                         <div class="giftcard-details-label col-5">${Resource.msg('giftcard.expiry.date.label', 'checkout', null)}</div>
                         <div id="applied-giftcard-expiry" class="giftcard-details-value col-7"></div>
                     </div>
-                    <div id="giftcard-zero-balance-alert" class="text-subtitle-14 fw-bold text-color-red mb-2 d-none">${Resource.msg("giftcard.zero.balance.error","checkout",null)}</div>
                     <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100 py-1 rounded-0"  data-url="${URLUtils.url('GiftCard-ApplyGiftCard')}" type="submit">
                         ${Resource.msg('giftcard.apply.cta.label', 'checkout', null)}
                     </button>
