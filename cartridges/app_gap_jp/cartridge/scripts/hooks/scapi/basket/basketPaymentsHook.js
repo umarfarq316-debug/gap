@@ -10,6 +10,7 @@ exports.modifyPOSTResponse = function(basket, basketResponse, paymentInstrumentR
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.payment_instrument.modifyPOSTResponse: ' + error.message);
             return new Status(Status.ERROR);
@@ -25,6 +26,7 @@ exports.modifyDELETEResponse = function(basket, basketResponse, paymentInstrumen
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.payment_instrument.modifyDELETEResponse: ' + error.message);
             return new Status(Status.ERROR);
@@ -40,6 +42,7 @@ exports.modifyPATCHResponse = function(basket, basketResponse, paymentInstrument
             pli.forEach(function (item) {
                 basketResponseHelper.enrichLineItemData(item);
             });
+            basketResponseHelper.enrichBasketData(basketResponse);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.basket.payment_instrument.modifyPATCHResponse: ' + error.message);
             return new Status(Status.ERROR);

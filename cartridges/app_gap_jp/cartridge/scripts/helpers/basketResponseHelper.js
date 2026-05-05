@@ -1,6 +1,7 @@
 var ProductMgr = require("dw/catalog/ProductMgr");
 var Status = require('dw/system/Status');
 var Logger = require('dw/system/Logger');
+var Enums = require("*/cartridge/scripts/helpers/enum");
 
 function enrichLineItemData(pli) {
     var productHelper = require("*/cartridge/scripts/helpers/productHelpers");
@@ -28,7 +29,12 @@ function enrichLineItemData(pli) {
     pli.c_unitStandardPrice = unitStandardPrice.value;
 }
 
+function enrichBasketData(basketResponse){
+    const responseBrand = (basketResponse.c_brandCode || "").trim();
+    basketResponse.c_brandCode = responseBrand || Enums.Brand.BRAND_CODE_DEFAULT;
+}
 
 module.exports = {
-    enrichLineItemData: enrichLineItemData
+    enrichLineItemData: enrichLineItemData,
+    enrichBasketData: enrichBasketData
 };
