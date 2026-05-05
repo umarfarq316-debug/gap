@@ -37,14 +37,15 @@ function buildGiftCardRequest(vaultEntries) {
 * @returns {Object}
 */
 function checkGiftCardBalance(giftCardRequest) {
-   var accessToken = AuthHelper.getOAuthAccessToken();
+    var accessToken = AuthHelper.getOAuthAccessToken();
     var headers = {
-        "Content-Type": APIConstants.CONTENT_TYPE_JSON,
-        "Authorization": "Bearer " + accessToken
+        "Content-Type": APIConstants.CONTENT_TYPE_JSON
     };
 
     if (!accessToken) {
         Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+    } else {
+        headers.Authorization = "Bearer " + accessToken;
     }
 
     var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
@@ -87,7 +88,7 @@ function checkGiftCardBalance(giftCardRequest) {
  * @param {string} pin - Plain gift card PIN
  * @returns {Object} Vault tokenized response
  */
-function valutEnrties(giftCardNumber, pin) {
+function vaultEntries(giftCardNumber, pin) {
     var accessToken = AuthHelper.getOAuthAccessToken();
     var profileServiceHeaders = JSONHelper.parse(preferences.getValue("profileServiceHeaders"));
     var headers = {
@@ -99,7 +100,6 @@ function valutEnrties(giftCardNumber, pin) {
         Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
     } else {
         headers.Authorization = "Bearer " + accessToken;
-        Logger.info("access Token: {0}", headers.Authorization);
     }
 
     var requestBody = [
@@ -123,6 +123,6 @@ function valutEnrties(giftCardNumber, pin) {
 
 module.exports = {
     checkGiftCardBalance: checkGiftCardBalance,
-    valutEnrties: valutEnrties,
+    vaultEntries: vaultEntries,
     buildGiftCardRequest: buildGiftCardRequest
 };
