@@ -303,6 +303,51 @@ function updatePaymentInformation(order) {
 }
 
 /**
+ * Updates the gift card information in checkout, based on the supplied order model
+ * @param {Object} order - checkout model to use as basis of new truth
+ */
+function updateGiftCardInformation(order) {
+    var htmlToAppend = "";
+    if (order.billing.payment && order.billing.payment.selectedPaymentInstruments
+        && order.billing.payment.selectedPaymentInstruments.length > 0) {
+        for (var i = 0; i < order.billing.payment.selectedPaymentInstruments.length; i++) {
+            var paymentInstrument = order.billing.payment.selectedPaymentInstruments[i];
+            if (paymentInstrument && paymentInstrument.paymentMethod === 'GIFT_CARD') {
+                htmlToAppend += "<div class='gift-card-number-billing-details d-flex'>"
+                    + "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='13' viewBox='0 0 20 13' fill='none'>"
+                    + "<path fill-rule='evenodd' clip-rule='evenodd' d='M18.3333 1.29998H1.66667C1.43655 1.29998 1.25 1.49144 1.25 1.72762V11.2895C1.25 11.5256 1.43655 11.7171 1.66667 11.7171H18.3333C18.5635 11.7171 18.75 11.5256 18.75 11.2895V1.72762C18.75 1.49144 18.5635 1.29998 18.3333 1.29998ZM1.66667 0.0170898H18.3333C19.2538 0.0170898 20 0.782919 20 1.72762V11.2895C20 12.2342 19.2538 13 18.3333 13H1.66667C0.746192 13 0 12.2342 0 11.2895V1.72762C0 0.782919 0.746192 0.0170898 1.66667 0.0170898Z' fill='#2B2B2B'/>"
+                    + "<path d='M6.86719 3.52399C7.03586 3.08483 7.25164 2.69971 7.52148 2.50739C8.38688 1.89073 9.57577 2.11058 10.1768 2.9986C10.6141 3.64501 10.6179 4.46662 10.2549 5.10406H20V6.38727H7.86426C7.93945 6.46935 8.01529 6.54715 8.09668 6.61774C8.57678 7.03407 9.22043 7.30505 10.2441 7.53766L10.0645 8.37262C8.99165 8.12888 8.19231 7.81961 7.55957 7.27106C7.29609 7.04257 7.07123 6.7772 6.86719 6.47321V12.9996H5.61719V6.49567C5.41698 6.79042 5.19656 7.04809 4.93945 7.27106C4.30676 7.81971 3.50731 8.12885 2.43457 8.37262L2.25391 7.53766C3.2777 7.30505 3.92124 7.03407 4.40137 6.61774C4.4829 6.54703 4.55945 6.46952 4.63477 6.38727H0V5.10406H2.34766C1.98463 4.46661 1.98847 3.64503 2.42578 2.9986C3.02678 2.11064 4.21568 1.89074 5.08105 2.50739C5.29209 2.65784 5.46907 2.9267 5.61719 3.24664V0.0171509H6.86719V3.52399ZM4.58691 3.23688C4.11418 2.90023 3.46499 3.02043 3.13672 3.50543C2.80844 3.9907 2.92562 4.65777 3.39844 4.99469C3.4249 5.01338 3.55592 5.07412 3.86133 5.09918C3.89404 5.10186 3.92788 5.10237 3.96191 5.10406H4.3877C4.5268 5.09792 4.6704 5.08702 4.81445 5.07184C4.9676 5.0557 5.11654 5.03644 5.25488 5.0152C5.22594 4.87482 5.19209 4.72467 5.15332 4.57184C5.06798 4.23543 4.96429 3.90899 4.84473 3.64606C4.71471 3.36015 4.61291 3.2554 4.58691 3.23688ZM9.46582 3.50543C9.13759 3.02041 8.48837 2.9003 8.01562 3.23688C7.98963 3.2554 7.88783 3.36015 7.75781 3.64606C7.63824 3.90899 7.53457 4.23541 7.44922 4.57184C7.41045 4.72468 7.3766 4.87481 7.34766 5.0152C7.48603 5.03644 7.63489 5.0557 7.78809 5.07184C7.93218 5.08702 8.0757 5.09792 8.21484 5.10406H8.64062C8.67444 5.10237 8.70773 5.10184 8.74023 5.09918C9.04625 5.07411 9.17785 5.01331 9.2041 4.99469C9.67692 4.65777 9.7941 3.9907 9.46582 3.50543Z' fill='#2B2B2B'/>"
+                    + "</svg>"
+                    + "下4桁："
+                    + "<span>" + paymentInstrument.maskedGiftCardCode + "</span>"
+                    + "</div>";
+            }
+        }
+    }
+
+    var giftCardBillingDetailsHtml = "<div class='gift-card-billing-details pt-2 mt-2 d-none'>"
+        + "<div class='gift-card-billing-details-title mb-1'>"
+        + "ギフトカード情報"
+        + "</div>"
+        + "<div class='gift-card-number-summary-details'>"
+        + "</div>"
+        + "</div>";
+
+    // Rebuild the gift-card-billing-details block inside .card-summary .js-billing-summary
+    var billingSummary = $(".card-summary .js-billing-summary");
+    billingSummary.find(".gift-card-billing-details").remove();
+    billingSummary.append(giftCardBillingDetailsHtml);
+
+    var giftCardPaymentSummary = billingSummary.find(".gift-card-number-summary-details");
+    var giftCardBillingDetails = billingSummary.find(".gift-card-billing-details");
+
+    giftCardPaymentSummary.append(htmlToAppend);
+
+    var toggleGiftcarsdDetails = htmlToAppend ? 'removeClass' : 'addClass';
+    giftCardBillingDetails[toggleGiftcarsdDetails]('d-none');
+}
+
+/**
  * clears the credit card form
  */
 function clearCreditCardForm() {
@@ -380,6 +425,7 @@ module.exports = {
         clearBillingAddressFormValues: clearBillingAddressFormValues,
         updateBillingInformation: updateBillingInformation,
         updatePaymentInformation: updatePaymentInformation,
+        updateGiftCardInformation: updateGiftCardInformation,
         clearCreditCardForm: clearCreditCardForm,
         updateBillingAddress: updateBillingAddress,
         validateAndUpdateBillingPaymentInstrument: validateAndUpdateBillingPaymentInstrument,
