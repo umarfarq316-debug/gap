@@ -39,14 +39,15 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
 
     var result = {error: false, errorMessage: ''};
     if (!empty(vaultEntriesResult)) {
-        var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
+        var result = giftCardHelper.checkGiftCardBalance(giftCardRequest, customer);
     }
     if (!empty(result.header) && result.header.status !== 'FAIL') {
         res.json ({
             success: !result.error,
             giftCardNumber: result.balance_response_details[0].last_four,
             balance: result.balance_response_details[0].balance,
-            expiry_date: result.balance_response_details[0].expiry_date
+            expiry_date: result.balance_response_details[0].expiry_date,
+            vaultEntriesResult: vaultEntriesResult
         });
     } else {
         res.json ({
@@ -72,7 +73,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     var giftCardNumber = req.form.giftCardNumber;
     var giftCardPIN = req.form.giftCardPin;
     try {
-        var vaultEntriesResult = giftCardHelper.vaultEntries(giftCardNumber, giftCardPIN);
+        var vaultEntriesResult = JSON.parse(req.form.vaultEntries);
         if (empty(vaultEntriesResult) || !vaultEntriesResult || !vaultEntriesResult.length) {
             Logger.error("VaultEntries call failed: Empty or invalid response");
             return res.json({ success: false, message: "Vault Call failed" });
@@ -89,7 +90,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
             giftCardPIN: giftCardPIN
         };
         // Calling the payment processor to create the payment instrument
-        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
+        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD", customer);
     }
     var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
     
@@ -123,19 +124,6 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
         });
     }
 
-    return next();
-});
-
-server.get('CheckAuth', function (req, res, next) {
-    var result = {error: false, errorMessage: ''};
-    
-    var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
-    if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
-        var giftCardPaymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
-        // Calling the payment processor to Authorize the payment instrument
-        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 
-        'Authorize',  currentBasket, giftCardPaymentInstruments, processor, null, null);
-    }
     return next();
 });
 

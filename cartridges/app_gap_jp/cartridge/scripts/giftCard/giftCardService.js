@@ -36,7 +36,8 @@ function buildGiftCardRequest(vaultEntries) {
 * @param {Object} giftCardRequest - request object containing gift card and context properties
 * @returns {Object}
 */
-function checkGiftCardBalance(giftCardRequest) {
+function checkGiftCardBalance(giftCardRequest, customer) {
+    var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
     var accessToken = AuthHelper.getOAuthAccessToken();
     var headers = {
         "Content-Type": APIConstants.CONTENT_TYPE_JSON
@@ -47,7 +48,7 @@ function checkGiftCardBalance(giftCardRequest) {
     } else {
         headers.Authorization = "Bearer " + accessToken;
     }
-
+    var customer_id = paymentRequestDataHelper.getExternalCustomerID(customer);
     var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
     var response = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_POST)
         .setHeaders(headers)
@@ -59,8 +60,6 @@ function checkGiftCardBalance(giftCardRequest) {
                         "brand": brandHelper.isGAPBrand() ? "GAP" : "BR",
                         "channel": PaymentApiConst.CHANNEL,
                         "currency": PaymentApiConst.CURRENCY,
-                        "correlation_id": giftCardRequest.correlationId
-                      
                     },
                     "gift_cards": [
                         {
@@ -71,10 +70,9 @@ function checkGiftCardBalance(giftCardRequest) {
                         }
                     ],
                     "audit_data": {
-                        "customer_id": "5abd8b73425b407aa4f5ae11349c6d37",
+                        "customer_id": customer_id,
                         "client_app": paymentApiAttributes.clientApp,
                         "tracking_id": session.sessionID,
-                        "user_agent": giftCardRequest.userAgent
                     }
                 }
         });

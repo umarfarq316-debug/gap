@@ -35,6 +35,7 @@ module.exports = function () {
                         $('#giftcard-balance-details').removeClass('d-none');
                         $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
                         $('#applied-giftcard-balance').text(response.balance + ' 円');
+                        $('#vaultEntries').val(JSON.stringify(response.vaultEntriesResult));
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
                         $('#applied-giftcard-expiry').text($expiryDate);
                         if (new Date($expiryDate) < new Date()) {
@@ -61,11 +62,13 @@ module.exports = function () {
         var url = $(this).data('url');
         var $giftCardForm = $('#gift-card-add-form');
         var giftCardNumber = $('#giftCardNumber').val();
+        var vaultEntries = $('#vaultEntries').val();
         var giftCardPin = $('#giftCardPin').val();
         var $formData = {
             csrf_token: $("input[name=csrf_token]").val(),
             giftCardNumber: giftCardNumber,
-            giftCardPin: giftCardPin
+            giftCardPin: giftCardPin,
+            vaultEntries: vaultEntries
         }
         $modal.spinner().start();
         $.ajax({

@@ -19,7 +19,7 @@ Handle gift card payment — creates one payment instrument per gift card.
 @param {string} paymentMethodID - Payment method identifier for the gift card
 @returns {Object} Result object containing error (boolean), isFullAmountGC (boolean),
  */
-function Handle(basket, paymentInformation, paymentMethodID) {
+function Handle(basket, paymentInformation, paymentMethodID, customer) {
     var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     Transaction.wrap(function() {
@@ -52,7 +52,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
 
     var giftCardRequest = giftCardHelper.buildGiftCardRequest(paymentInformation.vaultEntries);
     // Validate balance (API / service call)
-    var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
+    var result = giftCardHelper.checkGiftCardBalance(giftCardRequest, customer);
     if (!result || !result.balance_response_details || result.balance_response_details.length === 0) {
         return {
             error: true,
