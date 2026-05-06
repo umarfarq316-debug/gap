@@ -154,6 +154,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
     <custom-preferences>
         <all-instances/>
         <development>
+            <preference preference-id="MaxgiftCard">5</preference>
+            <preference preference-id="EnablegiftCard">false</preference>
             <preference preference-id="CRMExternalLinkUrls">{
 	"gap": {
 		"base": "https://stg.i.gap.co.jp",
@@ -1439,6 +1441,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="whitelistedHostnamesGAP">development-sfcc.gap.co.jp, staging-sfcc.gap.co.jp, production-sfcc.gap.co.jp, bananarepublic.gap.co.jp, www.gap.co.jp, gap.co.jp</preference>
         </development>
         <staging>
+            <preference preference-id="MaxgiftCard">5</preference>
+            <preference preference-id="EnablegiftCard">false</preference>
             <preference preference-id="CRMExternalLinkUrls">{
 	"gap": {
 		"base": "https://stg.i.gap.co.jp",
@@ -2910,6 +2914,8 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="xtmUserId">64608328</preference>
         </staging>
         <production>
+            <preference preference-id="MaxgiftCard">5</preference>
+            <preference preference-id="EnablegiftCard">false</preference>
             <preference preference-id="CRMExternalLinkUrls">{
 	"gap": {
 		"base": "https://i.gap.co.jp",
