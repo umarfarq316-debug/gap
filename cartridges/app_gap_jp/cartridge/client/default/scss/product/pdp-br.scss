@@ -333,10 +333,6 @@ li.swatches__color.has-selected {
     padding: 0.4rem;
 }
 
-.swatches__scroll.pdp-color-swatches {
-    padding-bottom: rem-calc(16);
-}
-
 .page[data-action="Product-Show"] {
     ~.add-to-wishlist-messages {
         .add-to-wishlist-alert {
@@ -450,7 +446,7 @@ li.swatches__color.has-selected {
 .attribute {
     .swatches-group {
         list-style: none;
-        padding-bottom: rem-calc(16);
+        padding-bottom: rem-calc(0);
 
         .swatches-pricing {
             .swatches-pricing-sale { 
@@ -889,7 +885,7 @@ li.swatches__color.has-selected {
         background: transparent;
     }
     .swatches__color {
-        height: 0px;
+        height: 40px;
     }
     .product-number-rating .ratings {
         background: transparent;
