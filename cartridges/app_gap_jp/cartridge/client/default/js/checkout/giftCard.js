@@ -31,10 +31,6 @@ module.exports = function () {
                 dataType: "json",
                 success: function (response) {
                     if(response.success && response.balance) {
-                        $('#gift-card-add-form').addClass('d-none');
-                        $('#giftcard-balance-details').removeClass('d-none');
-                        $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
-                        $('#applied-giftcard-balance').text(response.balance + ' 円');
                         $('#vaultEntries').val(JSON.stringify(response.vaultEntriesResult));
                         $('#balance__lookup__error').addClass('d-none');
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
@@ -71,6 +67,8 @@ module.exports = function () {
         var $modal = $('#checkout-gift-card-modal');
         var url = $(this).data('url');
         var $giftCardForm = $('#gift-card-add-form');
+        var $giftCardContainer = $('.checkout-gift-card-section');
+        var $maxGiftCardQty = $giftCardContainer.data('gift-card-max-count');
         var giftCardNumber = $('#giftCardNumber').val();
         var vaultEntries = $('#vaultEntries').val();
         var giftCardPin = $('#giftCardPin').val();
@@ -98,7 +96,7 @@ module.exports = function () {
                         }
                         if (response.differencePayment) {
                             $('.difference-payment-amount').text(response.differencePayment);
-                            $('.checkout-gift-card-section').attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
+                            $giftCardContainer.attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
                         }
                         $('.paypay-option-wrap').addClass('paypay-payment-disabled');
                     }
@@ -125,7 +123,7 @@ module.exports = function () {
                         $('input[name="payment-method"]').prop('checked', false).closest('.paypay-option-wrap').removeClass('active');
                     }
 
-                    if (!response.result.error && response.result.existingCount > 4) {
+                    if (!response.result.error && response.result.existingCount > ($maxGiftCardQty - 1)) {
                         $('#gift-card-modal-launch-btn').addClass('d-none');
                         $('#giftcard-max-qty-alert').removeClass('d-none');
                     }
@@ -159,6 +157,8 @@ module.exports = function () {
         var $url = $appliedGiftCard.data('action');
         var $giftCardNumber = $(this).closest('.gift-card-details').data('giftcardnumber');
         var $uuid = $(this).closest('.gift-card-details').data('uuid');
+        var $giftCardContainer = $('.checkout-gift-card-section');
+        var $maxGiftCardQty = $giftCardContainer.data('gift-card-max-count');
         var $queryString = {
             giftCardNumber: $giftCardNumber,
             uuid: $uuid
@@ -174,7 +174,7 @@ module.exports = function () {
                 $appliedGiftCard.empty().append(response.renderedTemplate);
                 var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
                 var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
-                $('.checkout-gift-card-section').attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
+                $giftCardContainer.attr('data-remainingamountaftergiftcard', $remainingBalanceAmount);
                 if ($giftCardAmountValue == 0) {
                     $('.giftcard-summary-total').addClass('d-none');
                     $('.paypay-option-wrap').removeClass('paypay-payment-disabled');
@@ -192,7 +192,7 @@ module.exports = function () {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
                     $('.order-amount-fulfilled-by-giftcard-alert').addClass('d-none');
                 }
-                if ((response.existingCount - 1) <= 5 ) {
+                if ((response.existingCount - 1) <= $maxGiftCardQty ) {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
                     $('#giftcard-max-qty-alert').addClass('d-none');
                 }
