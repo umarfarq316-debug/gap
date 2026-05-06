@@ -71,6 +71,7 @@
                         ${Resource.msg('giftcard.apply.info', 'checkout', null)}
                     </div>
                 </div>
+                <input type="hidden" name="vaultEntries" id="vaultEntries"/>
             </div>
         </div>
     </div>

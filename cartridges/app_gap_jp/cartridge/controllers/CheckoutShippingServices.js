@@ -51,6 +51,7 @@ server.replace(
         var URLUtils = require('dw/web/URLUtils');
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
         var validationHelpers = require('*/cartridge/scripts/helpers/basketValidationHelpers');
+        var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
 
         var currentBasket = BasketMgr.getCurrentBasket();
         if (!currentBasket) {
@@ -116,6 +117,11 @@ server.replace(
             result.shippingMethod = form.shippingAddress.shippingMethodID.value
                 ? form.shippingAddress.shippingMethodID.value.toString()
                 : null;
+
+            var flags = bopisHelper.getBopisFlags(currentBasket);
+            if (flags.purePickup && empty(result.shippingMethod)) {
+                result.shippingMethod = "express";
+            }
 
             result.isGift = form.shippingAddress.isGift.checked;
 
