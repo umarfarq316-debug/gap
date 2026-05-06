@@ -47,6 +47,8 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
             giftCardNumber: result.balance_response_details[0].last_four,
             balance: result.balance_response_details[0].balance,
             expiry_date: result.balance_response_details[0].expiry_date,
+            gift_card_identifier: result.balance_response_details[0].gift_card_identifier,
+            response_code: result.balance_response_details[0].response_code,
             vaultEntriesResult: vaultEntriesResult
         });
     } else {
@@ -71,7 +73,6 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
     var result = {error: false,errorMessage: ''};
     var processor = PaymentMgr.getPaymentMethod("GIFT_CARD").getPaymentProcessor();
     var giftCardNumber = req.form.giftCardNumber;
-    var giftCardPIN = req.form.giftCardPin;
     try {
         var vaultEntriesResult = JSON.parse(req.form.vaultEntries);
         if (empty(vaultEntriesResult) || !vaultEntriesResult || !vaultEntriesResult.length) {
@@ -87,7 +88,10 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
         var paymentInfo = {
             vaultEntries: vaultEntriesResult,
             giftCardNumber: giftCardNumber,
-            giftCardPIN: giftCardPIN
+            gcBalance: req.form.gcBalance,
+            expiry_date: req.form.gcExpiryDate,
+            gift_card_identifier: req.form.gcIdentifier,
+            response_code: req.form.gcResponseCode
         };
         // Calling the payment processor to create the payment instrument
         result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
