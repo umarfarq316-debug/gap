@@ -169,6 +169,7 @@ server.append("Show", function (req, res, next) {
         viewData.virtuSizeObj = JSON.stringify(virtuSizeObj);
         viewData.departmentTags = custom.gapIncDepartmentTags[0];     
     }
+    viewData.gapIncSellingDivName = custom.gapIncSellingDivName ? custom.gapIncSellingDivName :"";
 
     res.setViewData(viewData);
     return next();
