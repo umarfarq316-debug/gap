@@ -1,3 +1,8 @@
+<isscript>
+    var Site = require('dw/system/Site');
+    var enableGiftCard = Site.getCurrent().getCustomPreferenceValue('EnablegiftCard');
+    var maxGiftCardApplicable = parseInt(Number(Site.getCurrent().getCustomPreferenceValue('MaxgiftCard')), 10);
+</isscript>
 <isinclude template="components/modules" sf-toolkit="on" />
 <div class="card ghost-state payment">
     <div class="card-header">
@@ -47,28 +52,29 @@
             <fieldset>
                 <isinclude template="checkout/billing/paymentOptions" />
             </fieldset>
-
-            <div class="checkout-gift-card-section mt-3 py-2" data-remainingamountaftergiftcard="${remainingAmountAfterGiftcardParsed}">
-                <div class="order-amount-fulfilled-by-giftcard-alert d-flex p-2 mb-1 ${remainingAmountAfterGiftcardParsed > 0 ? 'd-none' : ''}">
-                    <isinlinesvg svg_src="icon-crossB-flag" svg_width="16"/>
-                    <span class="fulfilled-alert-text text-black">${Resource.msg('alert.order.amount.fulfilled.by.giftcard', 'checkout', null)}</span>
+            <isif condition="${enableGiftCard == true}">
+                <div class="checkout-gift-card-section mt-3 py-2" data-remainingamountaftergiftcard="${remainingAmountAfterGiftcardParsed}" data-gift-card-max-count="${maxGiftCardApplicable}">
+                    <div class="order-amount-fulfilled-by-giftcard-alert d-flex p-2 mb-1 ${remainingAmountAfterGiftcardParsed > 0 ? 'd-none' : ''}">
+                        <isinlinesvg svg_src="icon-crossB-flag" svg_width="16"/>
+                        <span class="fulfilled-alert-text text-black">${Resource.msg('alert.order.amount.fulfilled.by.giftcard', 'checkout', null)}</span>
+                    </div>
+                    <div id="applied-gift-cards" class="applied-gift-cards" data-action="${URLUtils.url('GiftCard-RemoveGiftCard')}">
+                        <isinclude template="checkout/billing/paymentOptions/giftCards" sf-toolkit="on" />
+                    </div>
+                    <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn ${pdict.existingCount <= maxGiftCardApplicable && remainingAmountAfterGiftcardParsed > 0 ? '' : 'd-none'}" href="#">
+                        <isinlinesvg svg_src="icon-plus" svg_width="12" />
+                        <span class="gift-card-modal-launch-btn-label">
+                            ${Resource.msg('label.giftcard.add.btn', 'checkout', null)}
+                        </span>
+                    </a>
+                    <div id="giftcard-max-qty-alert" class="notification-bar d-flex align-items-center my-0 ${pdict.existingCount <= maxGiftCardApplicable ? 'd-none' : ''}">
+                        <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
+                        <span class="notification-text">
+                            <isprint value="${Resource.msgf("giftcard.max.count.error","checkout",null, maxGiftCardApplicable)}" encoding="on" />
+                        </span>
+                    </div>
                 </div>
-                <div id="applied-gift-cards" class="applied-gift-cards" data-action="${URLUtils.url('GiftCard-RemoveGiftCard')}">
-                    <isinclude template="checkout/billing/paymentOptions/giftCards" sf-toolkit="on" />
-                </div>
-                <a id="gift-card-modal-launch-btn" class="gift-card-modal-launch-btn ${pdict.existingCount <= 5 && remainingAmountAfterGiftcardParsed > 0 ? '' : 'd-none'}" href="#">
-                    <isinlinesvg svg_src="icon-plus" svg_width="12" />
-                    <span class="gift-card-modal-launch-btn-label">
-                        ${Resource.msg('label.giftcard.add.btn', 'checkout', null)}
-                    </span>
-                </a>
-                <div id="giftcard-max-qty-alert" class="notification-bar d-flex align-items-center my-0 ${pdict.existingCount <= 5 ? 'd-none' : ''}">
-                    <span class="notification-icon mr-2"><img  alt="warning icon" src="${URLUtils.staticURL('/images/warning.svg')}"/></span>
-                    <span class="notification-text">
-                        <isprint value="${Resource.msg("giftcard.max.count.error","checkout",null)}" encoding="on" />
-                    </span>
-                </div>
-            </div>
+            </isif>
         </form>
         <isinclude template="checkout/billing/paymentOptions/giftCardModal" sf-toolkit="on" />
 
