@@ -7785,6 +7785,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="EnablegiftCard">
+                <display-name xml:lang="x-default">EnablegiftCard</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="MaxgiftCard">
+                <display-name xml:lang="x-default">MaxgiftCard</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="recommendationConfig">
                 <display-name xml:lang="x-default">Recommendation Widget Config</display-name>
                 <type>text</type>
@@ -8303,6 +8315,11 @@
                 <attribute attribute-id="gapCrmApiKey"/>
                 <attribute attribute-id="CRMExternalLinkUrls"/>
                 <attribute attribute-id="isCRMEnabled"/>
+            </attribute-group>
+            <attribute-group group-id="GiftCard">
+                <display-name xml:lang="x-default">GiftCard</display-name>
+                <attribute attribute-id="MaxgiftCard"/>
+                <attribute attribute-id="EnablegiftCard"/>
             </attribute-group>
             <attribute-group group-id="OMS">
                 <display-name xml:lang="x-default">OMS</display-name>
