@@ -1592,6 +1592,7 @@
         gap:8px;
         .disableapplepayinchrome , .showAppleDevice {
             flex: 1;
+            width: 50% !important;
         }
     }
 }
@@ -2045,6 +2046,7 @@
             border-radius: 50%;
             background-color: $success-green;
             margin-right: 4px;
+            vertical-align: middle;
 
             &.invalid-box-round {
                 background-color: $invalid-grey;
