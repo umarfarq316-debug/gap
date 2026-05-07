@@ -20,8 +20,9 @@ Handle gift card payment — creates one payment instrument per gift card.
 @returns {Object} Result object containing error (boolean), isFullAmountGC (boolean),
  */
 function Handle(basket, paymentInformation, paymentMethodID) {
-    var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
+    var preferences = require("*/cartridge/scripts/helpers/preference");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
+    var paymentInstruments = basket.getPaymentInstruments(paymentMethodID);
     Transaction.wrap(function() {
         basketCalculationHelpers.calculateTotals(basket);
     });
@@ -29,7 +30,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     var remainingAmount = COHelpers.calculateNonGiftCardAmount(basket);
     var isFullAmountGC = false, error = false;
 
-    var MAX_GIFT_CARDS = 5;
+    var MAX_GIFT_CARDS = preferences.getValue("MaxgiftCard");
     var existingGiftCards = basket.getPaymentInstruments('GIFT_CARD');
     var existingCount = existingGiftCards.length;
 
@@ -51,76 +52,64 @@ function Handle(basket, paymentInformation, paymentMethodID) {
     }
 
     var giftCardRequest = giftCardHelper.buildGiftCardRequest(paymentInformation.vaultEntries);
-    // Validate balance (API / service call)
-    var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
-    if (!result || !result.balance_response_details || result.balance_response_details.length === 0) {
-        return {
-            error: true,
-            isFullAmountGC: false,
-            errorMessage: Resource.msg('error.giftcard.no.balance', 'checkout', null)
-        };
-    }
 
-    for (var i = 0; i < result.balance_response_details.length; i++) {
-        var details = result.balance_response_details[i];
-        var availableBalance = parseFloat(details.balance);
-        var expiryDate = details.expiry_date;
+    var availableBalance = parseFloat(paymentInformation.gcBalance);
+    var expiryDate = paymentInformation.expiry_date;
 
-        var incomingGC = String(details.gift_card_identifier).trim().toUpperCase();
+    var incomingGC = String(paymentInformation.gift_card_identifier).trim().toUpperCase();
 
-        var iterator = paymentInstruments.iterator();
-        while (iterator.hasNext()) {
-            var existingPI = iterator.next();
-            var existingGC = String(existingPI.paymentTransaction.custom.giftcardNumber).trim().toUpperCase();
+    var iterator = paymentInstruments.iterator();
+    while (iterator.hasNext()) {
+        var existingPI = iterator.next();
+        var existingGC = String(existingPI.paymentTransaction.custom.giftcardNumber).trim().toUpperCase();
 
-            if (existingGC === incomingGC) {
-                return {
-                    error: true,
-                    isFullAmountGC: false,
-                    isDuplicateGC: true,
-                    errorMessage: Resource.msg('error.giftcard.duplicate', 'checkout', null)
-                };
-            }
-        }
-
-        if (availableBalance > 0) {
-            // Apply gift card
-            var applyAmount = remainingAmount.value < result.balance_response_details[0].balance ? remainingAmount.value : result.balance_response_details[0].balance;
-            Transaction.wrap(function () {
-                var paymentInstrument = basket.createPaymentInstrument(
-                    "GIFT_CARD",
-                    new Money(applyAmount, basket.currencyCode)
-                );
-                paymentInstrument.paymentTransaction.custom.giftcardNumber = details.gift_card_identifier;
-                paymentInstrument.paymentTransaction.custom.gcData =
-                    JSON.stringify({
-                        remainingAmount: availableBalance - applyAmount,
-                        availableBalance: availableBalance,
-                        expiryDate: expiryDate
-                    });
-                paymentInstrument.paymentTransaction.custom.transactionCode = details.response_code;
-                paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : details.last_four;
-                paymentInstrument.paymentTransaction.custom.giftCardPin = giftCardRequest.pin;
-            });
-
-            if (details.balance >= remainingAmount.value) {
-                isFullAmountGC = true;
-            }
-        } else {
-            // Fail immediately if gift card has no balance
+        if (existingGC === incomingGC) {
             return {
-                errorMessage: Resource.msg('error.giftcard.no.balance', 'checkout', null),
-                isZeroBalanceGC: true,
                 error: true,
-                isFullAmountGC: isFullAmountGC
+                isFullAmountGC: false,
+                isDuplicateGC: true,
+                errorMessage: Resource.msg('error.giftcard.duplicate', 'checkout', null)
             };
         }
+    }
+
+    if (availableBalance > 0) {
+        // Apply gift card
+        var applyAmount = remainingAmount.value < paymentInformation.gcBalance ? remainingAmount.value : paymentInformation.gcBalance;
+        Transaction.wrap(function () {
+            var paymentInstrument = basket.createPaymentInstrument(
+                "GIFT_CARD",
+                new Money(applyAmount, basket.currencyCode)
+            );
+            paymentInstrument.paymentTransaction.custom.giftcardNumber = paymentInformation.gift_card_identifier;
+            paymentInstrument.paymentTransaction.custom.gcData =
+                JSON.stringify({
+                    remainingAmount: availableBalance - applyAmount,
+                    availableBalance: availableBalance,
+                    expiryDate: expiryDate
+                });
+            paymentInstrument.paymentTransaction.custom.transactionCode = paymentInformation.response_code;
+            paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : paymentInformation.gcLastFour;
+            paymentInstrument.paymentTransaction.custom.giftCardPin = giftCardRequest.pin;
+        });
+
+        if (paymentInformation.gcBalance >= remainingAmount.value) {
+            isFullAmountGC = true;
+        }
+    } else {
+        // Fail immediately if gift card has no balance
+        return {
+            errorMessage: Resource.msg('error.giftcard.no.balance', 'checkout', null),
+            isZeroBalanceGC: true,
+            error: true,
+            isFullAmountGC: isFullAmountGC
+        };
     }
     return {
         error: error,
         isFullAmountGC: isFullAmountGC,
         remainingOrderAmount: remainingAmount.value,
-        balanceResponse: result.balance_response_details,
+        balanceResponse: paymentInformation,
         existingCount: existingCount + 1
     };
 } 

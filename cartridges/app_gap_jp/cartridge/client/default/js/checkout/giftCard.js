@@ -37,6 +37,14 @@ module.exports = function () {
                         if (response.balance == 0) {
                             $('#giftcard-zero-balance-alert').removeClass('d-none');
                         }
+                        
+                        $('#gcBalanceData').val(JSON.stringify({
+                            balance: response.balance,
+                            expiry_date: response.expiry_date,
+                            gift_card_identifier: response.gift_card_identifier,
+                            giftCardNumber: response.giftCardNumber,
+                            response_code: response.response_code
+                        }));
 
                         if (new Date($expiryDate) < new Date()) {
                             $('#expiry-date-error').removeClass('d-none');
@@ -71,12 +79,15 @@ module.exports = function () {
         var $maxGiftCardQty = $giftCardContainer.data('gift-card-max-count');
         var giftCardNumber = $('#giftCardNumber').val();
         var vaultEntries = $('#vaultEntries').val();
-        var giftCardPin = $('#giftCardPin').val();
+        var gcBalanceData = JSON.parse($('#gcBalanceData').val() || '{}');
         var $formData = {
             csrf_token: $("input[name=csrf_token]").val(),
             giftCardNumber: giftCardNumber,
-            giftCardPin: giftCardPin,
-            vaultEntries: vaultEntries
+            vaultEntries: vaultEntries,
+            gcBalance: gcBalanceData.balance,
+            gcExpiryDate: gcBalanceData.expiry_date,
+            gcIdentifier: gcBalanceData.gift_card_identifier,
+            gcResponseCode: gcBalanceData.response_code
         }
         $modal.spinner().start();
         $.ajax({
@@ -85,7 +96,7 @@ module.exports = function () {
             data: $formData,
             dataType: "json",
             success: function (response) {
-                if(!response.result.error && response.result.balanceResponse[0].balance) {
+                if(!response.result.error && response.result.balanceResponse.gcBalance) {
                     $('#applied-gift-cards').empty().append(response.renderedTemplate);
                     var $giftCardAmountValue = parseInt(response.giftCardAmount.replace(/[^\d]/g, ''), 10);
                     var $remainingBalanceAmount = parseInt(response.differencePayment.replace(/[^\d]/g, ''), 10);
