@@ -1,5 +1,6 @@
 "use strict";
 
+var EXTERNAL_CUSTOMER_ID_COOKIE_NAME = "cam_id";
 /*global request, response*/
 
 //
@@ -102,6 +103,31 @@ function setSriCookie(piSri)  {
     return setCookie({name: "sricookie", value: piSri, httpOnly: false, path :"/", domain: domain, maxAge:expiryDays});
 }
 
+function setExternalCustomerIdCookie(externalCustomerId) {
+    var Site = require("dw/system/Site");
+
+    if (empty(externalCustomerId)) {
+        return;
+    }
+
+    var domain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
+    var expiryDays = Site.getCurrent().getCustomPreferenceValue("camIdCookieExpiry");
+    return setCookie({
+        name: EXTERNAL_CUSTOMER_ID_COOKIE_NAME,
+        value: externalCustomerId,
+        httpOnly: false,
+        path: "/",
+        domain: domain,
+        maxAge: expiryDays
+    });
+}
+
+function getExternalCustomerIdCookie() {
+    var cookie = getCookie(EXTERNAL_CUSTOMER_ID_COOKIE_NAME);
+
+    return cookie ? cookie.value : "";
+}
+
 // guest wishlist
 function getCookieSaveLaterList() {
     var saveForLaterCookie = getCookie("saveLaterList");
@@ -116,5 +142,7 @@ module.exports = {
     setCookie: setCookie,
     storeHistoryCookie : storeHistoryCookie,
     deleteCookie: deleteCookie,
-    setSriCookie: setSriCookie
+    setSriCookie: setSriCookie,
+    setExternalCustomerIdCookie: setExternalCustomerIdCookie,
+    getExternalCustomerIdCookie: getExternalCustomerIdCookie
 };

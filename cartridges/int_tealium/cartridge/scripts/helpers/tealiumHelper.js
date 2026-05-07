@@ -482,6 +482,7 @@ function buildDataLayer(httpParameterMap) {
 
     try {
         var b = httpParameterMap;
+        var cookieUtils = require("*/cartridge/scripts/helpers/cookieUtils");
         var brandPreferences = preferences.getBrandValueFromJson("brandSpecificTealiumPreferences");
         var brandCode = (brandPreferences && brandPreferences.id) ? brandPreferences.id : "";
         dl.business_unit_id = (brandPreferences && brandPreferences.businessUnitID) ? brandPreferences.businessUnitID : "";
@@ -564,6 +565,7 @@ function buildDataLayer(httpParameterMap) {
         dl.customer_uuid = "";
         if (customer.authenticated && !customer.getExternalProfiles().isEmpty()) {
             dl.customer_uuid = customer.getExternalProfiles()[0].externalID;
+            cookieUtils.setExternalCustomerIdCookie(customer.getExternalProfiles()[0].externalID);
         }
 
         if (httpParameterMap.contentsearchresultscount.value != null && productId != null && pageCategoryId == null) {
