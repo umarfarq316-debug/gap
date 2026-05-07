@@ -4,8 +4,8 @@ info:
   title: Customer Information API
 components:
   securitySchemes:
-    # AmOAuth2:
-    ShopperToken:
+    AmOAuth2:
+    # ShopperToken:
       type: oauth2
       flows:
         authorizationCode:
@@ -63,5 +63,5 @@ paths:
                       "type": "https://api.commercecloud.salesforce.com/documentation/error/v1/custom-errors/customer-not-found",
                     }
 security:
-  # - AmOAuth2: ["c_profileInfo_r"]
-   - ShopperToken: ["c_profileInfo_r"]
+   - AmOAuth2: ["c_profileInfo_r"]
+  # - ShopperToken: ["c_profileInfo_r"]
