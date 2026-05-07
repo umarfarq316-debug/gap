@@ -179,7 +179,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
 
         .main-menu {
             .main-nav-link {
-                letter-spacing: 2px;
+                letter-spacing: 1.3px;
                  @include media-breakpoint-up(md) {
                     padding: 1.2rem 1.6rem;
                  }
