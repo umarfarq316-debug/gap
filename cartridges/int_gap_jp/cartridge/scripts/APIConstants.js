@@ -96,4 +96,13 @@ module.exports = {
         REFUSED: 'Refused'
     },
     MARIGOLD_CONTENT_TYPE: "application/vnd.stellar-v1+json",
+
+    AUTH_SERVER_SERVICE: "gaptech.auth.server.post",
+
+    AUTH_SERVER_NATIVE_LLSI_STATES_ENDPOINT: "/native_llsi_states",
+    AUTH_SERVER_NATIVE_AUTHENTICATE_ENDPOINT: "/native_authenticate",
+    AUTH_SERVER_NATIVE_GUEST_AUTHENTICATE_ENDPOINT: "/native_guest_authenticate",
+    AUTH_SERVER_NATIVE_REFRESH_ENDPOINT: "/native_refresh",
+    AUTH_SERVER_NATIVE_REVOKE_ENDPOINT: "/native_revoke",
+    AUTH_SERVER_NATIVE_CREATE_ENDPOINT: "/native_create",
 };
