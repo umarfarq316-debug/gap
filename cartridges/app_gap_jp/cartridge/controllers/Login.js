@@ -147,7 +147,11 @@ server.replace(
         }
 
         var externalCRMLinks = CRMProfileHelper.getExternalLinks();
-
+        
+        var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+        var cdpAuthEnabled = AuthServerHelper.isEnabled();
+        var LlsiAuthState = cdpAuthEnabled ? AuthServerHelper.getLlsiState() : null;
+        
         res.render("/account/login", {
             navTabValue: navTabValue || "login",
             userName: userName,
@@ -171,7 +175,9 @@ server.replace(
             membershipTermsBr: externalCRMLinks.membershipTermsBR,
             integrationUrl: URLUtils.url("Login-CRMLogin"),
             sourceApp: sourceApp,
-            linkRedirectUrl: session.custom.nativeURL || null
+            linkRedirectUrl: session.custom.nativeURL || null,
+            cdpAuthEnabled: cdpAuthEnabled,
+            cdpLlsiState: LlsiAuthState
         });
 
         next();
@@ -652,6 +658,20 @@ server.get("CRMLogin", function (req, res, next) {
     return next();
 });
 
+server.get("CDPLlsiState", server.middleware.https, function (req, res, next) {
+    var CDPAuthHelper = require("*/cartridge/scripts/helpers/CDPAuthHelper");
 
+    var stateResponse = CDPAuthHelper.getLlsiState();
+
+    res.json({
+        success: !stateResponse.error,
+        state: stateResponse.state || "SUBMIT_IDENTIFIER",
+        interactionId: stateResponse.interaction_id || "",
+        userEmail: stateResponse.user_email || "",
+        externalCustomerId: stateResponse.external_customer_id || ""
+    });
+
+    return next();
+});
 
 module.exports = server.exports();
