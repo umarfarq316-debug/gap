@@ -63,12 +63,6 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                 var paymentProcessor = PaymentMgr
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
-                    if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
-                        if (giftCardProcessed) {
-                            continue; // skip subsequent GC instruments
-                        }
-                        giftCardProcessed = true;
-                    }
                 
                 if (paymentProcessor === null) {
                     Transaction.begin();
@@ -783,8 +777,8 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             if (rescode !== 400) {
                 error = false;
             }
-            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-            cancelAuthStatusHelper.cancelAuthorization(order);
+            // var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            // cancelAuthStatusHelper.cancelAuthorization(order);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
@@ -908,8 +902,8 @@ function handle3dsPayment(order, cres) {
             if (rescode !== 400) {
                 error = false;
             }
-            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-            cancelAuthStatusHelper.cancelAuthorization(order);
+            // var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            // cancelAuthStatusHelper.cancelAuthorization(order);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)

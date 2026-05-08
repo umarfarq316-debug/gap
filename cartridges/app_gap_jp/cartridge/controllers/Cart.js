@@ -535,10 +535,8 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
 server.prepend("RemoveProductLineItem", function (req, res, next) {
     var BasketMgr = require("dw/order/BasketMgr");
     var saveLaterHelper = require("*/cartridge/scripts/helpers/saveLaterHelper");
-    var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
     var isSaveLater = req.querystring.isSaveLater|| null ;
     var currentBasket = BasketMgr.getCurrentBasket();
-    giftCardSort.applyGiftCardsByExpiry(currentBasket, true);
     if (isSaveLater) {
         if (req.querystring.pid && req.querystring.uuid) {
             var productLineItems = currentBasket.getAllProductLineItems(req.querystring.pid);
@@ -998,9 +996,6 @@ server.replace('UpdateQuantity', function (req, res, next) {
             }
         });
     }
-
-    var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
-    giftCardSort.applyGiftCardsByExpiry(currentBasket, true);
 
     if (matchingLineItem && canBeUpdated) {
         var basketModel = new CartModel(currentBasket);

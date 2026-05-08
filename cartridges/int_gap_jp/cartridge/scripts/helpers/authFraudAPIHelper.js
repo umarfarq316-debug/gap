@@ -244,6 +244,8 @@ module.exports = {
                     payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
                 }
                 payments.credit_cards = [payment];
+            } else if(pi.getPaymentMethod() === "GIFT_CARD") {
+                payments.gift_cards= this.getGiftCardObject(order);
             }
         }
 

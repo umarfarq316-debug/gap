@@ -161,14 +161,7 @@ OrderManager.prototype = {
         var paymentInstruments = this.dwOrder.getPaymentInstruments().toArray();
         for (var pi of paymentInstruments) {
             var paymentTransaction = pi.getPaymentTransaction();
-            var ccAuthResponse = paymentTransaction.custom && paymentTransaction.custom.ccAuthResponse ? paymentTransaction.custom.ccAuthResponse : "";
-            var gcAuthResponse = paymentTransaction.custom && paymentTransaction.custom.gcAuthResponse ? paymentTransaction.custom.gcAuthResponse : "";
-            var  authResponseStr= "" ;
-            if(pi.paymentMethod === PaymentInstrument.METHOD_CREDIT_CARD){
-                authResponseStr = ccAuthResponse;
-            } else if(pi.paymentMethod === "GIFT_CARD"){
-                authResponseStr = gcAuthResponse;
-            }
+            var authResponseStr = paymentTransaction.custom && paymentTransaction.custom.ccAuthResponse ? paymentTransaction.custom.ccAuthResponse : "";
             var  authResult = authResponseStr ? JSONHelper.parse(authResponseStr) : null;
             authResult = authResult && "auth_response" in authResult && "result" in authResult.auth_response ? authResult.auth_response.result : authResult && "status" in authResult ? authResult.status : "SOFT_DECLINE" ;
         }
@@ -521,13 +514,7 @@ OrderManager.prototype = {
     
             for (var currentPaymentInstrument of ccPaymentInstruments) {
                 var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                var authResponseStr;
-                
-                if (currentPaymentInstrument.paymentMethod === "GIFT_CARD") {
-                    authResponseStr = paymentTransaction.custom.gcAuthResponse;
-                } else {
-                   authResponseStr = paymentTransaction.custom.ccAuthResponse;
-                }
+                var authResponseStr = paymentTransaction.custom.ccAuthResponse;
     
                 // Parse the custom authorization response
                 var paymentGatewayResponse = !empty(authResponseStr) ? JSONHelper.parse(authResponseStr) : null;
@@ -1089,7 +1076,7 @@ OrderManager.prototype = {
                 var  gcPaymentInstruments =this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray();
                 for (var currentPaymentInstrument of gcPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
-                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.gcAuthResponse);
+                    var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
     
                     var paymentAuthorization = paymentGatewayResponse.error ? {} : paymentGatewayResponse.auth_response.authorizations.gift_cards[0];
                     paymentAuthorization.status = paymentAuthorization && "status" in paymentAuthorization && (paymentAuthorization.status === 'AUTHORIZED') ? this.paymentStatus.AUTHORIZED : "result" in paymentAuthorization ? paymentAuthorization.status : Enums.PlaceOrderStatus.SOFTDECLINE;
