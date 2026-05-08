@@ -1558,7 +1558,7 @@
 }
 
 @supports (-webkit-appearance: none) and (stroke-color: transparent) {
-    .dw-apple-pay-button{
+    .dw-apple-pay-button {
         min-width: 100% !important;
         border-radius: 0 !important;
         background-color: white !important;
@@ -1569,6 +1569,10 @@
         height: 44px;
         &::after {
             content: "" !important;
+        }
+        &.disabled {
+            pointer-events: none;
+            opacity: 0.6;
         }
     }
 
