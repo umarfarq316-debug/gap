@@ -845,7 +845,9 @@ function setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudR
             paymentTransactions.setTransactionID(transactionID);
             paymentTransactions.setPaymentProcessor(paymentProcessor);
             paymentTransactions.custom.ccAuthResponse = authResponseString;
-            order.custom.externalCustomerID = externalCustomerID;
+            if (!empty(externalCustomerID)) {
+                order.custom.externalCustomerID = externalCustomerID;
+            }
         });
 
     } catch (error) {

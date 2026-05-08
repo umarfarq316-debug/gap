@@ -144,6 +144,21 @@ server.get("Initiate", function (req, res, next) {
             });
         }
 
+        //Reset the Apple Pay flag as PayPay is being used
+        Transaction.wrap(function () {
+            currentBasket.custom.applePayOrder = "no";
+        });
+
+        // Store externalCustomerID on basket so it persists into the order
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var externalCustomerID = paymentRequestDataHelper.resolveExternalCustomerID(currentBasket.customer);
+        if (!empty(externalCustomerID)) {
+            Transaction.wrap(function () {
+                currentBasket.custom.externalCustomerID = externalCustomerID;
+            });
+        }
+
+        
         var tokenResponse = payPayService.initiateToken(currentBasket, orderNo);
 
         if (tokenResponse && tokenResponse.redirect_checkout_url) {
@@ -216,6 +231,8 @@ function validateCallback(req) {
             return { error: true, redirectUrl: URLUtils.https("PayPay-Error") };
         }
 
+        var extCustId = currentBasket.custom.externalCustomerID;
+
         var order = Transaction.wrap(function () {
             return OrderMgr.createOrder(currentBasket, orderNo);
         });
@@ -229,6 +246,12 @@ function validateCallback(req) {
                     : Resource.msg("error.technical.br", "checkout", null),
             };
         }
+
+        Transaction.wrap(function () {
+            if (!empty(extCustId)) {
+                order.custom.externalCustomerID = extCustId;
+            }
+        });
 
         return { error: false, order: order, redirectResult: redirectResult };
     } catch (e) {
