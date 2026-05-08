@@ -182,36 +182,36 @@ module.exports = {
      */
     createAnonymousCustomer: function (basket) {
         try {
-            var AuthHelper = require("*/cartridge/scripts/login/auth");  
+            var AuthHelper = require("*/cartridge/scripts/login/auth");
             var JSONHelper = require("*/cartridge/scripts/helpers/json");
 
             var httpResponse = AuthHelper.createGuestAccount(basket);
-            var response = JSON.parse(httpResponse.response);
+
             if (httpResponse.error && httpResponse.responseCode == 409) {
                 var Enums = require("*/cartridge/scripts/helpers/enum");
                 var errorJSON = JSONHelper.parse(httpResponse.error.message);
 
-                // checks if profile already exists based on error code and continue checkout, else return error
-                if (!empty(errorJSON) && errorJSON.errorCode != Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
-
+                if (!empty(errorJSON) && errorJSON.errorCode == Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
+                    session.custom.externalCustomerId = errorJSON.moreInfo;
+                } else {
                     var contentHelper = require("*/cartridge/scripts/helpers/content");
-                    return ({
+                    return {
                         error: true,
                         cartError: false,
                         fieldErrors: [],
                         serverErrors: [contentHelper.getUnavailableServiceErrorMessage()]
-                    });
-                } else if (!empty(errorJSON) && errorJSON.errorCode == Enums.Customer.ERROR_CODE_PROFILE_EXISTS) {
-                    session.custom.externalCustomerId = errorJSON.moreInfo;
+                    };
                 }
-            } else if (httpResponse.error) { 
-                return {error : true};
+            } else if (httpResponse.error) {
+                applePayLogger.error("createAnonymousCustomer failed with status: {0}", httpResponse.responseCode);
+                return { error: true };
             } else {
-                session.custom.externalCustomerId = response.externalCustomerId;
+                var response = JSONHelper.parse(httpResponse.response);
+                session.custom.externalCustomerId = response ? response.externalCustomerId : null;
             }
         } catch (error) {
-            applePayLogger.error("Create anonymous customer failed/ externalCustomerId doesn't exist", error);
-            return {error : true};
+            applePayLogger.error("Create anonymous customer failed: {0}", error.toString());
+            return { error: true };
         }
     },
 

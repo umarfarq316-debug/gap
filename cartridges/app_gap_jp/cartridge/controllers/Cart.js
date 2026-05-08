@@ -243,6 +243,8 @@ server.prepend("Show", function (req, res, next) {
         session.custom.couponLineItemValid = true;
     }
     var viewData = res.getViewData();
+    viewData.flags = flags;
+
     if (currentBasket && currentBasket.couponLineItems.length) {
         cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
     }

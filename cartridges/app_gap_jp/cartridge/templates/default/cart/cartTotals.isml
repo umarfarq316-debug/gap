@@ -90,7 +90,11 @@
     <isset name="applePayEnabled" value="${require("*/cartridge/scripts/helpers/preference").getValue("enableApplePay")}" scope="page"/>
     <span class="enable-applepay d-none">${applePayEnabled}</span>
     <div>
-        <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+        <isif condition="${pdict.flags.pureShip}">
+            <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black">apple pay</isapplepay>
+        <iselse/>
+            <isapplepay class="apple-pay-section mt-1 dw-apple-pay-cart dw-apple-pay-logo-black d-none">apple pay</isapplepay>
+        </isif>
     </div>
 
 
