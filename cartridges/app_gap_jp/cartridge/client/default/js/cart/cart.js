@@ -536,7 +536,7 @@ function showMultiBrandStoreSelectOption() {
             if (
                 (val === 'GAP' && gapProductCount === 0) ||
                 (val === 'BR' && brProductCount === 0) ||
-                (val === 'BRFS' && brfsProductCount === 0)
+                (val === 'BRF' && brfsProductCount === 0)
             ) {
                 $(this).remove();
             }
@@ -605,7 +605,7 @@ function getBopisStoresWithoutLocation () {
     } else if ($brProductCount === 0 && $brfsProductCount === 0) {
         $brand = "GAP";
     } else if ($gapProductCount === 0 && $brProductCount === 0) {
-        $brand = "BRFS";
+        $brand = "BRF";
     } else if ($gapProductCount > 0 && $brProductCount > 0 || $gapProductCount >0 && $brfsProductCount > 0 || $brProductCount > 0 && $brfsProductCount > 0) {
         $brand = $("#regionSelectBopis").find(":selected").val();
     }    
@@ -628,7 +628,7 @@ function getBopisStoreWithLocation () {
     } else if (brProductCount === 0 && brfsProductCount === 0) {
         brand = "GAP";
     } else if (brProductCount === 0 && gapProductCount === 0) {
-        brand = "BRFS";
+        brand = "BRF";
     } else if (gapProductCount > 0 && brProductCount > 0 || gapProductCount >0 && brfsProductCount > 0 || brProductCount > 0 && brfsProductCount > 0) {
         brand = $("#regionSelectBopis").find(":selected").val();
     }
@@ -1531,12 +1531,12 @@ module.exports = function () {
                 } else if ($brProductCount === 0 && $brfsProductCount === 0) {
                     $storeBrand = 'GAP';
                 } else if ($gapProductCount === 0 && $brProductCount === 0) {
-                    $storeBrand = 'BRFS';
+                    $storeBrand = 'BRF';
                 } else if ($gapProductCount > 0 && $brProductCount > 0 || $gapProductCount >0 && $brfsProductCount > 0 || $brProductCount > 0 && $brfsProductCount > 0) {
                     $storeBrand = $("#regionSelectBopis").find(":selected").val();
                 }
 
-                if($storeBrand && ($storeBrand === 'GAP' || $storeBrand === 'BR' || $storeBrand === 'BRFS')) {
+                if($storeBrand && ($storeBrand === 'GAP' || $storeBrand === 'BR' || $storeBrand === 'BRF')) {
                     var $url = $('#bopis-collapse').data('action');
                     var $urlParams;
                     if (!navigator.geolocation) {
@@ -1936,7 +1936,7 @@ module.exports = function () {
                 $.spinner().stop();
                 return;
             }
-            if (brand === 'GAP' || brand === 'BR' || brand === 'BRFS') {
+            if (brand === 'GAP' || brand === 'BR' || brand === 'BRF') {
                 $.spinner().start();
                 handleSpinnerWithNoGeolocationPermission();
                 navigator.permissions.query({ name: 'geolocation' })
@@ -1974,7 +1974,7 @@ module.exports = function () {
             } else if (brProductCount === 0 && brfsProductCount === 0) {
                 storeBrand = 'GAP';
             } else if (gapProductCount === 0 && brProductCount === 0) {
-                storeBrand = 'BRFS';
+                storeBrand = 'BRF';
             } else if (gapProductCount !== 0 && brProductCount !== 0 || gapProductCount !== 0 && brfsProductCount !== 0 || brProductCount !== 0 && brfsProductCount !== 0) {
                 storeBrand = $('#regionSelectBopis').find(':selected').val();
             }

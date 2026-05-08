@@ -1,9 +1,9 @@
 "use strict";
 
 module.exports = function (object, product) {
-    Object.defineProperty(object, "sellingDivision", {
+    Object.defineProperty(object, "gapIncSellingDivName", {
         enumerable: true,
         writable: true,
-        value: product.custom && product.custom.sellingDivision ? String(product.custom.sellingDivision) : null
+        value: product.custom && product.custom.gapIncSellingDivName ? String(product.custom.gapIncSellingDivName) : null
     });
 };

@@ -1,7 +1,7 @@
 <isinclude template="/components/modules" sf-toolkit="off" />
 <isset name="isSummaryProductCard" value="true" scope="page" />
-<hr class="total-divider my-2 ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}">
-<div class="product-line-item ${lineItem.brand == 'gap' ? 'has-gap' : 'has-br'}" data-product-line-item="${lineItem.UUID}">
+<hr class="total-divider my-2 ${lineItem.brand == 'gap' ? 'has-gap' : ((lineItem.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : 'has-br')}">
+<div class="product-line-item ${lineItem.brand == 'gap' ? 'has-gap' : ((lineItem.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : 'has-br')}" data-product-line-item="${lineItem.UUID}">
     <isif condition="${lineItem.productType === 'bundle'}">
         <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
         <!--- individual bundled line items --->

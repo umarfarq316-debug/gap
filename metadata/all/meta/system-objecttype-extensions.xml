@@ -4532,6 +4532,18 @@
                     </value-definition>
                 </value-definitions>
             </attribute-definition>
+            <attribute-definition attribute-id="gapIncSellingDivName">
+                <display-name xml:lang="x-default">Selling Division</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="size">
                 <display-name xml:lang="x-default">Size</display-name>
                 <description xml:lang="x-default">This attribute is used for all footwear, apparel and accessory sizing for men, women and kids products.</description>
@@ -4971,6 +4983,7 @@
                 <attribute attribute-id="gapincProductName"/>
                 <attribute attribute-id="lastUpdatedDate"/>
                 <attribute attribute-id="universalSkuNumber"/>
+                <attribute attribute-id="gapIncSellingDivName"/>
             </attribute-group>
             <attribute-group group-id="searchRefinements">
                 <display-name xml:lang="x-default">Search Refinements</display-name>
