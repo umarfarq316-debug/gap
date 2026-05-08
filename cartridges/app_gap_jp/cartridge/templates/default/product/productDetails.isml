@@ -3,6 +3,7 @@
 <isset name="pixleeConfiguration" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("pixleeConfiguration")}" scope="page"/>
 <isset name="virtusizeEnable" value="${pdict.virtusizeEnable}" scope="page" />
 <isset name="EinsteinRecommendationEnable" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("einstein_recommendation_enable")}" scope="page"/>
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
 
 <isdecorate template="common/layout/page">
 
@@ -411,8 +412,12 @@
                         <div class="sfcc-recom-prods">
                             <isslot id="product-recommendations-liked-gap" context="global" description="Liked products for GAP PDP" context-object="${pdict.product.raw}" />
                         </div>
-                    <iselse>
-                        <isslot id="product-recommendations-recently-viewed-br" context="global" description="Recently viewed products for BR PDP" context-object="${pdict.product.raw}" />
+                    <iselse> 
+                        <isif condition="${Site.getCurrent().getCustomPreferenceValue('enableSellingDivisionRec') && !empty(pdict.gapIncSellingDivName)}">
+                            <isslot id="product-recommendations-recently-viewed-brf" context="global" description="Recently viewed products for BRF PDP" context-object="${pdict.product.raw}" />
+                        <iselse>
+                            <isslot id="product-recommendations-recently-viewed-br" context="global" description="Recently viewed products for BR PDP" context-object="${pdict.product.raw}" />
+                        </isif>
                         <isinclude template="product/sfccProdRecommendations"/>
                         <div class="sfcc-recom-prods">
                             <isslot id="product-recommendations-liked-br" context="global" description="Liked products for BR PDP" context-object="${pdict.product.raw}" />

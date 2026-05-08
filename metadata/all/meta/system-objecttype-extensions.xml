@@ -7805,6 +7805,12 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="enableSellingDivisionRec">
+                <display-name xml:lang="x-default">Enable Selling Division Rec</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="productTileImageSize">
                 <display-name xml:lang="x-default">Product Tile Image Size</display-name>
                 <description xml:lang="x-default">Used to define product image default size</description>
@@ -8197,6 +8203,10 @@
             <attribute-group group-id="RegExp Group">
                 <display-name xml:lang="x-default">Regular Expression Group</display-name>
                 <attribute attribute-id="blockedRegex"/>
+            </attribute-group>
+            <attribute-group group-id="SellingDivisionRec">
+                <display-name xml:lang="x-default">Selling Division Rec</display-name>
+                <attribute attribute-id="enableSellingDivisionRec"/>
             </attribute-group>
             <attribute-group group-id="Store Inventory">
                 <display-name xml:lang="x-default">Store Inventory</display-name>
