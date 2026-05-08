@@ -247,7 +247,8 @@ module.exports = {
             customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
         } else {
             customerObj.phone_number = order.billingAddress.phone;
-            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
+            var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(customer);
+            customerObj.id = !empty(externalCustomerID) ? externalCustomerID : paymentRequestDataHelper.resolveExternalCustomerID(customer);
         }
         customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
         customerObj.billing_address = [billingAddress];
