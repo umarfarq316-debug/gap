@@ -1417,6 +1417,10 @@ var address = require("../components/address");
                         $(".js-address-validate").removeClass("d-none");
                         $(".next-step-button").addClass("d-none");
                     }
+
+                    if (checkoutStages[members.currentStage] === "payment") {
+                        $('.js-place-order').addClass('d-none');
+                    }
                 }
 
                 $(plugin).attr("data-checkout-stage", checkoutStages[members.currentStage]);
