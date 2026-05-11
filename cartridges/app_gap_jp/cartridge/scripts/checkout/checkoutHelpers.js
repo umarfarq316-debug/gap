@@ -780,8 +780,8 @@ function handleIdentifyResponse(order, req, res, decodedthreeDSMethodData) {
             if (rescode !== 400) {
                 error = false;
             }
-            // var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-            // cancelAuthStatusHelper.cancelAuthorization(order);
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
@@ -905,8 +905,8 @@ function handle3dsPayment(order, cres) {
             if (rescode !== 400) {
                 error = false;
             }
-            // var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-            // cancelAuthStatusHelper.cancelAuthorization(order);
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
             return {
                 error: true,
                 errorMessage: Resource.msg("error.technical.payment", "checkout", null)
