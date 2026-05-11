@@ -63,8 +63,10 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
 
-                if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
-                    continue; // skip subsequent GC instruments
+                if (paymentInstruments.length > 1) {
+                    if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
+                        continue; // skip GC if credit card exists or multiple payment instruments
+                    }
                 }
                 
                 if (paymentProcessor === null) {
