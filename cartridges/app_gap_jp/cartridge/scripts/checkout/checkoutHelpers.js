@@ -56,13 +56,16 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
         }
         var isReserved = order.custom.icmReserved;
         var authorizationResult;
-        var giftCardProcessed = false;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
                 var paymentInstrument = paymentInstruments[i];
                 var paymentProcessor = PaymentMgr
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
+
+                if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
+                    continue; // skip subsequent GC instruments
+                }
                 
                 if (paymentProcessor === null) {
                     Transaction.begin();

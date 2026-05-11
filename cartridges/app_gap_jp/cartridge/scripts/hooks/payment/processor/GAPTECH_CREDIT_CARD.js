@@ -262,11 +262,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             fraudValidationCode = fraudDetail.validation_code;
         }
 
-        if (paymentInstrument.paymentMethod === "GIFT_CARD") {
-            giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-            //set fraud status code
-            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        } else if (!(authResponse && authResponse.three_ds_response)) {
+        if (!(authResponse && authResponse.three_ds_response)) {
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
@@ -274,6 +270,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        }
+
+        var orderPaymentInstruments = order.paymentInstruments;
+        for (var i = 0; i < orderPaymentInstruments.length; i++) {
+            var giftCardPaymentInstrument = orderPaymentInstruments[i];
+
+            if (giftCardPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                giftCardsetTransactionDetails(giftCardPaymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+                //set fraud status code
+                setFraudStatusCode(giftCardPaymentInstrument, fraudValidationCode, order);
+            }
         }
 
     } catch (e) {
@@ -299,7 +306,6 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
  */
 function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse, order, externalCustomerID) {
     try {
-        var transactionID;
         var giftCardAuthResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
         var transactionID = giftCardAuthResponse && giftCardAuthResponse.authorizations && giftCardAuthResponse.authorizations.gift_cards.length > 0 ? giftCardAuthResponse.authorizations.gift_cards[0].payment_transaction_guid: "";
         var paymentTransactions = paymentInstrument.paymentTransaction;
@@ -309,7 +315,6 @@ function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, gift
             paymentTransactions.setTransactionID(transactionID);
             paymentTransactions.setPaymentProcessor(paymentProcessor);
             paymentTransactions.custom.ccAuthResponse = authResponseString;
-            order.custom.externalCustomerID = externalCustomerID ? externalCustomerID : "";
         });
 
     } catch (error) {
