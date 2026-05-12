@@ -310,58 +310,6 @@ module.exports = {
         return fvReqBody;
     },
 
-    getGiftCardFraudRequestBody: function (order, paymentInstrument,paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
-        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
-        var StringUtils = require("dw/util/StringUtils");
-
-        var paymentApiAttributes = paymentRequestDataHelper.getPaymentApiAttributes(order);
-        var customer = order.customer;
-        //request object for Auth/fraud validation check
-        var fvReqBody = {};
-
-        //header
-        fvReqBody.order_header = paymentRequestDataHelper.getHeaders({}, order, paymentApiAttributes);
-        //payments
-        var payments = fvReqBody.payments = {};
-        
-        payments.gift_cards= this.getGiftCardObject(order);
-        
-        //orderDetail
-        var customerObj = {};
-        fvReqBody.order_details = getOrderNewAPIInfo({}, order);
-
-        var billingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.billingAddress, order.getCustomerEmail(), false, session.custom.billingAddressPrefecture, basket);
-        var shippingAddress = paymentRequestDataHelper.copyAddressToObjectNewAPI(order.defaultShipment.shippingAddress, order.getCustomerEmail(), true, session.custom.shippingAddressPrefecture, basket);         
-        customerObj.first_name = order.billingAddress && order.billingAddress.firstName ? order.billingAddress.firstName : (customer && customer.profile && customer.profile.firstName); //for logged in user get details from session profile else get it from billing address
-        customerObj.last_name =  order.billingAddress && order.billingAddress.lastName ? order.billingAddress.lastName : (customer && customer.profile && customer.profile.lastName);
-        customerObj.email_address = order.getCustomerEmail() && order.getCustomerEmail() !== "undefined" ? order.getCustomerEmail() :  (customer && customer.profile && customer.profile.email);
-        // gaptech.customer.fraud.status.get service is disabled in Prod
-        customerObj.internal_fraud_status = "B";
-        customerObj.special_care_flag = paymentApiAttributes && paymentApiAttributes.specialCareFlag ? paymentApiAttributes.specialCareFlag : "N"; //default is N
-        if (basket.custom.applePayOrder === "yes") {
-            customerObj.id = session.custom.externalCustomerId;
-            customerObj.phone_number = order.defaultShipment.shippingAddress.phone;
-        } else {
-            customerObj.phone_number = order.billingAddress.phone;
-            customerObj.id = paymentRequestDataHelper.getExternalCustomerID(customer);
-        }
-        customerObj.created_date = paymentRequestDataHelper.getExternalCustomerCreationDate(customer);
-        customerObj.billing_address = [billingAddress];
-        customerObj.shipping_address = [shippingAddress];
-
-        //orderInfo
-        fvReqBody.customer_details = customerObj;
-
-        //auditData
-        fvReqBody.audit_data = paymentRequestDataHelper.getAuditData({}, order, paymentApiAttributes);
-        var encodedThreeDSReqData = StringUtils.encodeBase64(JSON.stringify(fvReqBody));
-        Transaction.wrap(function () { 
-            order.custom.threeDSReqData = encodedThreeDSReqData;
-        });
-
-        return fvReqBody;
-    },
-
    getGiftCardObject: function (order) {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var giftCards = [];
