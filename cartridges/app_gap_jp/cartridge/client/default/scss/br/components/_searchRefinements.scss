@@ -486,7 +486,7 @@
 
 .search-applied-container {
     position: sticky;
-    z-index: 5;
+    z-index: 1;
     padding: 0;
     @include media-breakpoint-down(md) {
         top: 57px;
@@ -504,6 +504,7 @@
     }
 
     &.sticky {
+        z-index: 2;
         .search-filter-section {
             background-color: $white;
         }
@@ -696,7 +697,7 @@
 
         @include media-breakpoint-down (sm) {
             .applied-filter-chips {
-                padding-left: rem-calc(8);
+                padding: 8px 8px 0 8px;
             }
 
             .search-filter-section {
