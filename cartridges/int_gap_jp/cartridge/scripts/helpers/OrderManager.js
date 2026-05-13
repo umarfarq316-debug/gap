@@ -1073,7 +1073,7 @@ OrderManager.prototype = {
                     }
                 }
             } else if (this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray().length > 0){
-                var  gcPaymentInstruments =this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray();
+                var  gcPaymentInstruments = this.dwOrder.getPaymentInstruments("GIFT_CARD").toArray();
                 for (var currentPaymentInstrument of gcPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
@@ -1105,11 +1105,12 @@ OrderManager.prototype = {
                         address: address
                     });
                 }
-            } else {
+            }
+            // Handle Credit Card Instruments
+            var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
+            if (ccPaymentInstruments.length > 0) {
                 var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
                 var amounts = COHelpers.getOrderSummary(this.dwOrder);
-                // Handle Credit Card Instruments
-                var ccPaymentInstruments = this.dwOrder.getPaymentInstruments(PaymentInstrument.METHOD_CREDIT_CARD).toArray();
                 for (var currentPaymentInstrument of ccPaymentInstruments) {
                     var paymentTransaction = currentPaymentInstrument.getPaymentTransaction();
                     var paymentGatewayResponse = JSONHelper.parse(paymentTransaction.custom.ccAuthResponse);
