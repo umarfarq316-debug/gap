@@ -171,6 +171,8 @@ server.get("GetStores", function (req, res, next) {
     var storeType = gapIncSellingDivName && storeTypePreference && storeTypePreference[gapIncSellingDivName]
         ? storeTypePreference[gapIncSellingDivName]
         : null;
+    var outletStoreType = storeTypePreference && storeTypePreference && storeTypePreference.BRF ? storeTypePreference.BRF : null;    
+
     // Construct the query based on the presence of region and district
     var query = params.region && params.district
         ? "custom.region='" + params.region + "' AND custom.prefecture='" + params.district + "'"
@@ -181,6 +183,9 @@ server.get("GetStores", function (req, res, next) {
 
     if (storeType) {
         query += " AND custom.storeType='" + storeType + "'";
+    }
+    else if (outletStoreType) {
+        query += " AND custom.storeType!='" + outletStoreType + "'";
     }
 
     var storeList = SystemObjectMgr.querySystemObjects("Store", query, null);
@@ -239,6 +244,10 @@ server.get("GetStores", function (req, res, next) {
                     });
                 }                
             }
+        } else {
+            res.json({
+                noStoreMsg: Resource.msg("no.stores", "storeInventory", null)
+            });
         }
     } catch (e) {
         Logger.error("Error Occured during storeInventoryAPICall: error is : {0}", e.toString());
