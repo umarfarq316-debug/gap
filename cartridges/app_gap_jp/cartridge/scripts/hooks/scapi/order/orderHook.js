@@ -135,7 +135,10 @@ exports.afterPOST = function (order) {
                     COHelpers.redeemAppliedCoupons(order);
                 }
             } else {
-                throw new Error("Payment Auth validations failed");
+                // If order status is failed, no need to rollback whole transaction
+                if (!(order && order.status.value == 8)) {
+                    throw new Error("Payment Auth validations failed");
+                }
             }   
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.order.afterPOST: ' + error.message);

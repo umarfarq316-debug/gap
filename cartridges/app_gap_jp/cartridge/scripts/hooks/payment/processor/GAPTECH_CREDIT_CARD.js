@@ -379,11 +379,13 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
         if (ccAuthFraudResBody && 'error' in ccAuthFraudResBody) {
             rescode = ccAuthFraudResBody.responseCode;
             // To handel the InvalidAccessToken error.
-            if (rescode == 401) {
+            if (rescode === 401) {
+                error = true;
                 throw new Error("Access Denied to requested resource");
             }
-            if (rescode !== 400) {
-                error = false;
+            // To handel the Invalid Request Data.
+            if (rescode === 400) {
+                error = true;
             }
             if (!isApplePayOrder) {
                 var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
@@ -412,7 +414,7 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
         }
     } catch (e) {
-        error = false;
+        error = true;
         var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
         Logger.error(messageID, orderNumber, e.message, e.stack);
     }
