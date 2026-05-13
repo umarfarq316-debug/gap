@@ -4,6 +4,7 @@
         var brandID = require("*/cartridge/scripts/helpers/brand").getActiveBrandId();
         assets.addCss("/css/account/dashboard-" + brandID + ".css");
     </isscript>
+    <isinclude template="components/modules" sf-toolkit="on" />
 
     <div class="container giftcard-page">
         <iscomment> Breadcrumbs </iscomment>
@@ -12,7 +13,10 @@
             <div class="col-12 col-sm-8 offset-sm-2 col-lg-6 offset-lg-3 giftcard-page__balance__lookup">
                 <div class="balance__lookup__title mb-2 text-black-100">${Resource.msg("giftcard.balance.lookup.title","account",null)}</div>
                 <div class="giftcard__form__wrapper p-sm-4">
-                    <div id="balance__lookup__error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red mb-2 d-none">${Resource.msg("giftcard.field.invalid.input","account",null)}</div>
+                    <div id="balance__lookup__error" class="balance__lookup__error text-black mb-2 p-1 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
+                        <span class="error-text">${Resource.msg("giftcard.field.invalid.input","account",null)}</span>
+                    </div>
                     <form id="giftcard-balance__lookup__form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-BalanceCheck')}">
                         <input type="hidden" name="csrf_token" value="${pdict.csrf.token}"/>
                         <div class="form-group mb-2 required">

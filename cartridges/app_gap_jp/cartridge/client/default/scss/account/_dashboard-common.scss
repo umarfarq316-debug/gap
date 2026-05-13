@@ -894,6 +894,19 @@
                 border-radius: 4px;
             }
 
+            .balance__lookup__error {
+                background-color: $color-snow-white;
+                display: flex;
+                font-weight: 500;
+                font-size: 12px;
+
+                .svg-icon-crossX-error {
+                    margin-right: 8px;
+                    min-width: 16px;
+                    height: 16px;
+                }
+            }
+
             .gift-card-add-form input[type=text] {
                 padding: 0.8rem 1.6rem;
                 font-size: rem-calc(16);

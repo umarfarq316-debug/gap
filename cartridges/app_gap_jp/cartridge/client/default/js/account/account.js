@@ -271,7 +271,7 @@ $(document).ready(function () {
                     if(response.success && response.balance) {
                         $('#giftcard-balance__lookup__form').addClass('d-none');
                         $('#giftcard-balance-details').removeClass('d-none');
-                        $('#applied-giftcard-number').text('*'.repeat(16 - response.giftCardNumber.length) + response.giftCardNumber);
+                        $('#applied-giftcard-number').text('*'.repeat(19 - response.giftCardNumber.length) + response.giftCardNumber);
                         $('#applied-giftcard-balance').text(response.balance + ' 円');
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
                         $('#applied-giftcard-expiry').text($expiryDate);
@@ -283,7 +283,7 @@ $(document).ready(function () {
                     }
                     else {
                         $('#balance__lookup__error').removeClass('d-none');
-                        $giftCardForm[0].reset();
+                        //$giftCardForm[0].reset();
                     }
                 },
                 complete: function () {
