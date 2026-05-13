@@ -987,6 +987,151 @@ function getOrderSummary(order) {
     };
 }
 
+/**
+ * Validates credit card payment for OOBO checkout
+ * Allows CREDIT_CARD payment method only
+ *
+ * @param {dw.order.Basket} currentBasket - Current basket
+ * @returns {Object} result
+ */
+function validateOOBOPayment(currentBasket) {
+
+    var PaymentMgr = require('dw/order/PaymentMgr');
+    var PaymentInstrument = require('dw/order/PaymentInstrument');
+
+    var result = {
+        error: false
+    };
+
+    if (!currentBasket) {
+        result.error = true;
+        return result;
+    }
+
+    var paymentInstruments = currentBasket.paymentInstruments;
+
+    // Must have exactly one payment instrument
+    if (!paymentInstruments || paymentInstruments.length === 0) {
+        result.error = true;
+        return result;
+    }
+
+    var paymentAmount = currentBasket.totalGrossPrice.value;
+
+    var billingAddress = currentBasket.billingAddress;
+    var shipmentAddress = currentBasket.defaultShipment.shippingAddress;
+
+    var countryCode = null;
+
+    // Prefer billing country
+    if (billingAddress && billingAddress.countryCode) {
+        countryCode = billingAddress.countryCode.value;
+    }
+
+    // Fallback to shipment country
+    if (!countryCode && shipmentAddress && shipmentAddress.countryCode) {
+        countryCode = shipmentAddress.countryCode.value;
+    }
+
+    if (!countryCode) {
+        result.error = true;
+        return result;
+    }
+
+    var currentCustomer = currentBasket.customer;
+
+    var applicablePaymentMethods = PaymentMgr.getApplicablePaymentMethods(currentCustomer, countryCode, paymentAmount);
+
+    var creditCardPaymentMethod = PaymentMgr.getPaymentMethod(PaymentInstrument.METHOD_CREDIT_CARD);
+
+    // Credit card method must be applicable
+    if (!creditCardPaymentMethod || !applicablePaymentMethods.contains(creditCardPaymentMethod)) {
+        result.error = true;
+        return result;
+    }
+
+    var applicablePaymentCards = creditCardPaymentMethod.getApplicablePaymentCards(currentCustomer, countryCode, paymentAmount);
+
+    for (var i = 0; i < paymentInstruments.length; i++) {
+
+        var paymentInstrument = paymentInstruments[i];
+
+        // ONLY CREDIT CARD allowed
+        if (!PaymentInstrument.METHOD_CREDIT_CARD.equals(paymentInstrument.paymentMethod)) {
+            result.error = true;
+            return result;
+        }
+        // Validate card type
+        var card = PaymentMgr.getPaymentCard(paymentInstrument.creditCardType);
+
+        if (!card || !applicablePaymentCards.contains(card)) {
+            result.error = true;
+            return result;
+        }
+    }
+
+    return result;
+}
+
+/**
+ * handles the payment authorization for each payment instrument in OOBO flow
+ * @param {dw.order.Order} order - the order object
+ * @param {string} orderNumber - The order number for the order
+ * @returns {Object} an error object
+ */
+function handleOOBOPayments(order, orderNumber) {
+    var result = {};
+     // To mark order as not synthetic
+        order.custom.isSyntheticOrder = false;
+
+    if (order.totalNetPrice !== 0.00) {
+        var paymentInstruments = order.paymentInstruments;
+
+        if (paymentInstruments.length === 0) {
+            Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+            result.error = true;
+        }
+      //  var isReserved = order.custom.icmReserved;
+        var authorizationResult;
+        if (!result.error) {
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var paymentInstrument = paymentInstruments[i];
+                var paymentProcessor = PaymentMgr.getPaymentMethod(paymentInstrument.paymentMethod).paymentProcessor;
+                
+                if (paymentProcessor === null) {
+                    paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
+                } else {
+                    if (HookMgr.hasHook("app.payment.processor." +
+                            paymentProcessor.ID.toLowerCase())) {
+                        authorizationResult = HookMgr.callHook(
+                            "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
+                            "AuthorizeOOBO",
+                            orderNumber,
+                            paymentInstrument,
+                            paymentProcessor,
+                            order
+                        );
+                    } else {
+                        authorizationResult = HookMgr.callHook(
+                            "app.payment.processor.default",
+                            "Authorize"
+                        );
+                    }
+                    if (authorizationResult.error) {
+                        Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
+                        authorizationResult.error = true;
+                        authorizationResult.rescode = result.rescode;
+                        authorizationResult.errorCode = result.errorCode;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    return authorizationResult;
+}
+
 module.exports = Object.assign(module.superModule, {
     copyShippingAddressToShipment: copyShippingAddressToShipment,
     copyBillingAddressToBasket: copyBillingAddressToBasket,
@@ -1003,5 +1148,7 @@ module.exports = Object.assign(module.superModule, {
     handle3dsPayment: handle3dsPayment,
     handleIdentifyResponse: handleIdentifyResponse,
     threedsHandlePayment: threedsHandlePayment,
-    getOrderSummary: getOrderSummary
+    getOrderSummary: getOrderSummary,
+    validateOOBOPayment: validateOOBOPayment,
+    handleOOBOPayments: handleOOBOPayments
 });

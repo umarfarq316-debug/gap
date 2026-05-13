@@ -125,6 +125,10 @@
             "script": "./cartridge/scripts/hooks/scapi/basket/basketPaymentsHook.js"
         },
         {
+            "name": "dw.ocapi.shop.order.beforePOST",
+            "script": "./cartridge/scripts/hooks/scapi/order/orderHook.js"
+        },
+        {
             "name": "dw.ocapi.shop.order.afterPOST",
             "script":"./cartridge/scripts/hooks/scapi/order/orderHook.js"
         }

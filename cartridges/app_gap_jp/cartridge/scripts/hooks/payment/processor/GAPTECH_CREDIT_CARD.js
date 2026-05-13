@@ -340,5 +340,87 @@ function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
     }
 }
 
+/**
+ * Authorizes a payment using a credit in OOBO Flow. Customizations may use other processors and custom
+ * logic to authorize credit card payment.
+ * @param {number} orderNumber - The current order's number
+ * @param {dw.order.PaymentInstrument} paymentInstrument -  The payment instrument to authorize
+ * @param {dw.order.PaymentProcessor} paymentProcessor -  The payment processor of the current
+ *      payment method
+ * @return {Object} returns an error object
+ */
+function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) {
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+    var serverErrors = [];
+    var fieldErrors = {};
+    var error = false;
+    var rescode = '';
+    var errorCode = '';
+    var authApplePayInfo = null;
+    var browserInfoObj = null;
+    var ccAuthFraudResBody;
+    var fraudValidationCode = Enums.CC_FRAUD_VALIDATION_CODE.NotValidated;
+
+    //Payment Authorization
+    try {
+        var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
+        var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
+        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer, order);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, order, browserInfoObj);
+        var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({ "body": ccAuthFraudRequestBody });
+        ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : ccAuthFraudResponse;
+        var rescode, resDetails;
+
+        var authResponse = ccAuthFraudResBody && ccAuthFraudResBody.auth_response ? ccAuthFraudResBody.auth_response : null;
+        var threeDSResponse = authResponse && authResponse.three_ds_response ? authResponse.three_ds_response : null;
+        var fraudDetail = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail : null;
+        var isApplePayOrder = order && order.custom.applePayOrder === "yes" ? true : false;
+
+        if (ccAuthFraudResBody && 'error' in ccAuthFraudResBody) {
+            rescode = ccAuthFraudResBody.responseCode;
+            // To handel the InvalidAccessToken error.
+            if (rescode == 401) {
+                throw new Error("Access Denied to requested resource");
+            }
+            if (rescode !== 400) {
+                error = false;
+            }
+            if (!isApplePayOrder) {
+                var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+                cancelAuthStatusHelper.cancelAuthorization(order);
+            }
+            //let the order get placed. Do not throw error
+        } else if (!empty(threeDSResponse) && threeDSResponse.status != Enums.PaymentStatus.ERROR) {
+            resDetails = threeDSResponse || null;
+            rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
+        } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
+            error = true;
+        }
+
+        // Set fraud validation code if present
+        if (fraudDetail && fraudDetail.validation_code) {
+            fraudValidationCode = fraudDetail.validation_code;
+        }
+
+        if (!(authResponse && authResponse.three_ds_response)) {
+            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+            //set fraud status code
+            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        } else if (authResponse && "three_ds_response" in authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
+            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+            //set fraud status code
+            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
+        }
+    } catch (e) {
+        error = false;
+        var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";
+        Logger.error(messageID, orderNumber, e.message, e.stack);
+    }
+
+
+    return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode: errorCode };
+}
+
 exports.Handle = Handle;
 exports.Authorize = Authorize;
+exports.AuthorizeOOBO = AuthorizeOOBO;

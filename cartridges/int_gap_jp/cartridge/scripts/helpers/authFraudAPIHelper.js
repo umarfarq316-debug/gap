@@ -266,6 +266,9 @@ module.exports = {
             } else {
                 var blackboxForm = server.forms.getForm("blackbox");//breaking
                 clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
+                if (!clientInfo.black_box_id) {
+                    clientInfo.black_box_id = "";
+                }
             }
         }
         clientInfo.ip_address = request.getHttpRemoteAddress();

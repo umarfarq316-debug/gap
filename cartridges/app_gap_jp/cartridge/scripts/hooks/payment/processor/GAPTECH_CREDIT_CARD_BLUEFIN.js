@@ -186,3 +186,4 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
 
 exports.Handle = Handle;
 exports.Authorize = GAPTECH_CREDITCARD.Authorize;
+exports.AuthorizeOOBO = GAPTECH_CREDITCARD.AuthorizeOOBO;
