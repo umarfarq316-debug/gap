@@ -362,7 +362,7 @@ body {
 }
 
 .text-black-100 {
-    color: $disabled-grey;
+    color: $disabled-grey !important;
 }
 
 .font-weight-400 {
