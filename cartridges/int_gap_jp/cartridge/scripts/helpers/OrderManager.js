@@ -624,7 +624,19 @@ OrderManager.prototype = {
                 var promotion = priceAdjustment.getPromotion();
                 var promotionID = priceAdjustment.getPromotionID() || "";
                 var promotionName = promotion && promotion.getName() || "";
-                var promotionDescription = promotion && promotion.getCalloutMsg() || "";
+                var promotionCallout = promotion && promotion.getCalloutMsg() || "";
+                var discount = priceAdjustment.getAppliedDiscount();
+                var appliedDiscountType = discount && discount.getType()  ? discount.getType().toLowerCase()  : "";
+                var isManual = priceAdjustment.isManual();
+                var isFixedPriceType = appliedDiscountType === "fixed_price" || appliedDiscountType === "fixed_price_shipping";
+                var promotionDescription;
+
+                if (isManual && isFixedPriceType) {
+                    promotionDescription = (priceAdjustment.reasonCode && priceAdjustment.reasonCode.value) || "Fixed Price Adjustment";
+                } else {
+                    promotionDescription = (promotionCallout && promotionCallout.markup) || "";
+                }
+
 
                 // Checks if promotion is a product class promotion, then charge category is LineDiscount, otherwise Discount
                 if (promotion && promotion.getPromotionClass() == Promotion.PROMOTION_CLASS_PRODUCT) {
@@ -645,10 +657,12 @@ OrderManager.prototype = {
                             break;
                         case Discount.TYPE_AMOUNT:
                         case Discount.TYPE_TOTAL_FIXED_PRICE:
-                        case Discount.TYPE_FIXED_PRICE:
                         case Discount.TYPE_PRICEBOOK_PRICE:
-                        case Discount.TYPE_FIXED_PRICE_SHIPPING:
                             discountType = this.promotionsAttr.DISCOUNT_TYPE_DOLLOFF;
+                            break;
+                        case Discount.TYPE_FIXED_PRICE:
+                        case Discount.TYPE_FIXED_PRICE_SHIPPING:
+                            discountType = this.promotionsAttr.DISCOUNT_TYPE_FIXED_PRICE;
                             break;
                         case Discount.TYPE_BONUS:
                         case Discount.TYPE_BONUS_CHOICE:
@@ -669,8 +683,7 @@ OrderManager.prototype = {
                 lineCharge.category = chargeCategory;
                 lineCharge.code = promotionCode;
                 lineCharge.id = awardId.length > 9 ? awardId.substring(0, 9) : awardId;
-                lineCharge.description = empty(promotionDescription) ? "" : (!empty(promotionDescription.markup) && promotionDescription.markup.length > 200
-                    ? promotionDescription.markup.substring(0, 200) : promotionDescription.markup);
+                lineCharge.description = empty(promotionDescription) ? "" : (promotionDescription.length > 200  ? promotionDescription.substring(0, 200) : promotionDescription);
                 lineCharge.award_id = awardId;
                 lineCharge.amount = Math.abs(lineChargePerUnit.value);
                 lineCharge.amount_per_unit = Math.abs(lineChargePerUnit.value);
@@ -748,7 +761,7 @@ OrderManager.prototype = {
                 }
                 var amount_perunit;
                 var chargeCategory = "";
-                if (promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
+                if (promotion && promotion.promotionClass == Promotion.PROMOTION_CLASS_PRODUCT) {
                     amount_perunit = (proratedLineCharges[0].lineCharges[0] && 'amount_per_unit' in proratedLineCharges[0].lineCharges[0]) ? proratedLineCharges[0].lineCharges[0].amount_per_unit : 0;
                     chargeCategory = this.pricingAttr.CHARGE_CATEGORY_LINE_DISCOUNT;
                 } else {
