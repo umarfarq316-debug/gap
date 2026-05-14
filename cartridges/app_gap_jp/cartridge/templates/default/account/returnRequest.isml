@@ -110,7 +110,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 return-process-btn mt-4">
+                    <button type="submit" class="btn btn-primary rounded-0 w-100 return-process-btn mt-4">
                         ${Resource.msg('return.cta.submit', 'returnRequest', null)}
                     </button>
                 </form>
