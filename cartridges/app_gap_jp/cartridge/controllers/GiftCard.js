@@ -84,7 +84,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
         return res.json({ success: false, message: error.message });
     }
     
-    if (HookMgr.hasHook('app.payment.processor.' + processor.ID.toLowerCase())) {
+    if (HookMgr.hasHook('app.payment.processor.handle.' + processor.ID.toLowerCase())) {
         var paymentInfo = {
             vaultEntries: vaultEntriesResult,
             giftCardNumber: giftCardNumber,
@@ -94,7 +94,7 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
             response_code: req.form.gcResponseCode
         };
         // Calling the payment processor to create the payment instrument
-        result = HookMgr.callHook('app.payment.processor.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
+        result = HookMgr.callHook('app.payment.processor.handle.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
     }
     var lastFour = giftCardNumber ? giftCardNumber.slice(-4) : '';
     

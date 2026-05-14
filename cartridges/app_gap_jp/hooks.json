@@ -61,8 +61,12 @@
             "script": "./cartridge/scripts/hooks/applepay/applepay.js"
         },
         {
-            "name": "app.payment.processor.gift_card",
+            "name": "app.payment.processor.handle.gift_card",
             "script": "./cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD"
+        },
+        {
+            "name": "app.payment.processor.gift_card",
+            "script": "./cartridge/scripts/hooks/payment/processor/GAPTECH_CREDIT_CARD"
         }
     ]
 }

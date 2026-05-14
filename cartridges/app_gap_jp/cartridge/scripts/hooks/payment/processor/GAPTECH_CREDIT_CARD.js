@@ -272,6 +272,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
         }
 
+        var orderPaymentInstruments = order.paymentInstruments;
+        for (var i = 0; i < orderPaymentInstruments.length; i++) {
+            var giftCardPaymentInstrument = orderPaymentInstruments[i];
+
+            if (giftCardPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                giftCardsetTransactionDetails(giftCardPaymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+                //set fraud status code
+                setFraudStatusCode(giftCardPaymentInstrument, fraudValidationCode, order);
+            }
+        }
+
     } catch (e) {
         if (basket.custom.applePayOrder === "yes") {
             error = true;
@@ -285,6 +296,30 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
 
 
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode : errorCode};
+}
+
+/**
+ * Saves transaction id and processor in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {dw.order.PaymentProcessor} paymentProcessor
+ * @param {Object} giftCardAuthFraudResponse
+ */
+function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse, order, externalCustomerID) {
+    try {
+        var giftCardAuthResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
+        var transactionID = giftCardAuthResponse && giftCardAuthResponse.authorizations && giftCardAuthResponse.authorizations.gift_cards.length > 0 ? giftCardAuthResponse.authorizations.gift_cards[0].payment_transaction_guid: "";
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = giftCardAuthFraudResponse ? JSON.stringify(giftCardAuthFraudResponse) : "";
+
+        Transaction.wrap(function () {
+            paymentTransactions.setTransactionID(transactionID);
+            paymentTransactions.setPaymentProcessor(paymentProcessor);
+            paymentTransactions.custom.ccAuthResponse = authResponseString;
+        });
+
+    } catch (error) {
+        Logger.error(error);
+    }
 }
 
 /**
