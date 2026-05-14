@@ -1,5 +1,5 @@
 <isinclude template="components/modules" sf-toolkit="on" />
-<isset name="showRewards" value="${(pdict.rewards && pdict.rewards.length > 0) || (pdict.action === 'Order-Confirm' && pdict.earnedRewardPoints)}" scope="page" />
+<isset name="showRewards" value="${(pdict.rewards && pdict.rewards.length > 0) || (pdict.action === 'Order-Confirm' && pdict.earnedRewardPoints) || (!pdict.MarigoldCouponListModel.error)}" scope="page" />
 <isif condition="${customer.authenticated}">
     <hr class="total-item-divider summary-reward-point-container-up-divider mb-2" />
     <div class="summary-reward-point-container text-subtitle-16 d-flex justify-content-between ${!showRewards ? 'pb-2' : ''}">
