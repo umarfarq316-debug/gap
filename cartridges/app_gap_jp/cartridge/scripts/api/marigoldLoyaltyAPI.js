@@ -625,7 +625,7 @@ function assignMember(currentBasket) {
             transaction_id: transactionId,
             terminal_id: siteID,
             accounts: [{
-                identifier: currentBasket.customer.profile.customerNo,
+                identifier: currentBasket.customer.profile.credentials.externalID,
                 identifier_type:Enums.IDENTIFIER_TYPE
             }],
             items: items
@@ -673,7 +673,7 @@ function unassignMember(currentBasket) {
             transaction_id: transactionId,
             terminal_id: siteID,
             accounts: [{
-                identifier: currentBasket.customer.profile.customerNo,
+                identifier: currentBasket.customer.profile.credentials.externalID,
                 identifier_type: Enums.IDENTIFIER_TYPE
             }]
         };
