@@ -1704,3 +1704,11 @@ li.swatches__color.has-selected {
         }
     }
 }
+
+.slick-slider,
+.slick-list,
+.slick-track,
+.slick-slide,
+.slick-slide img {
+    touch-action: pan-x pan-y pinch-zoom;
+}
