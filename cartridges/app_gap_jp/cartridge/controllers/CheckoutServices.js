@@ -739,14 +739,15 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
     var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
     browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
+    var isSavedPayment = (httpParameterMap && !empty(httpParameterMap.isSavedPayment.value)) ? httpParameterMap.isSavedPayment.value : null;
 
     // Handles payment authorization
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj, isSavedPayment);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null, false);
     }
 
     // Handle custom processing post authorization
