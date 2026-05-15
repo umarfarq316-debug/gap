@@ -235,6 +235,7 @@ var address = require("../components/address");
                         .first()
                         .addClass('selected-payment');
                     resetBillingAddressBOPIS();
+                    $('.payment-summary button.edit-button').trigger('click');
                     
                 } else {
                     $('.credit-card-selection-new').addClass('d-none');
@@ -368,6 +369,39 @@ var address = require("../components/address");
             $(document).on("click", ".shipping-section .submit-shipping", function () {
                 resetBillingAddressBOPIS();
             });
+
+            $(document).on("keydown", ".saved-payment-security-code", function (e) {
+                const value = this.value.replace(/\D/g, '');
+                const allowedKeys = [
+                    "Backspace", "Delete", "ArrowLeft", "ArrowRight",
+                    "Tab", "Home", "End"
+                ];
+                if (e.ctrlKey || e.metaKey) {
+                    return;
+                }
+                if (e.key === " ") {
+                    e.preventDefault();
+                    return;
+                }
+                if (allowedKeys.includes(e.key)) {
+                    return;
+                }
+                if (value.length >= 4) {
+                    e.preventDefault();
+                }
+            });
+
+            $(document).on("input blur", ".saved-payment-security-code", function () {
+                const $input = $(this);
+                let value = this.value.replace(/\D/g, '').slice(0, 4);
+                this.value = value;
+                const isValid = /^[0-9]{3,4}$/.test(value);
+                $input.toggleClass('is-invalid', !isValid)
+                    .toggleClass('is-valid', isValid);
+                $(".submitpaymentvalidate, .js-address-validate button")
+                    .prop("disabled", !isValid);
+            });
+
              
         });
 
