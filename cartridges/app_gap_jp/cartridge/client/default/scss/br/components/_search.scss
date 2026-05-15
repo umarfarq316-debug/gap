@@ -1256,6 +1256,12 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
 }
 
+@media only screen and (min-width: 400px) and (max-width: 419px) {
+    .page[data-action=Search-Show] header.fixed .navbar-header .plp-sticky-search {
+        width: 26rem !important;
+    }
+}
+
 // Sticky Search BR Icon Starts
 .search-applied-container.sticky {
     background-color: $white;
