@@ -23,7 +23,13 @@
                             </div>
                             <div class="storebtn">
                                 <button class="js-bopis-check-inventory">${Resource.msg("bopis.label.check.stock", "cart", null)}</button>
-                                <button class="btn-primary text-white js-bopis-select-store d-none">${Resource.msg("bopis.label.select.store", "cart", null)}</button>
+                                <button class="btn-primary text-white js-bopis-select-store d-none"> 
+                                    <span class="d-inline-flex align-self-center success-box-round ">
+                                        <svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799" stroke="white" stroke-width="0.933333" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span> ${Resource.msg("bopis.label.select.store", "cart", null)}
+                                </button>
                             </div>
                         </div>
                         <p class="js-inventory-available-message mb-0"></p>
