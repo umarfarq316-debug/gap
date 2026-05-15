@@ -95,7 +95,9 @@ module.exports = {
                             if ($continueBtn.length) {
                                 $continueBtn.trigger("click");
                                 $(".js-place-order").hide();
-                                displayOrHideCheckoutNextButton(true);
+                                if (!$(".credit-card-selection-new").is(":visible")) {
+                                    displayOrHideCheckoutNextButton(true);
+                                }
                             }
                         }
                     }
