@@ -338,3 +338,39 @@
 .static-links li {
     background: #F2F1EF !important;
 }
+.dropdown-item {
+    &.nav-head {
+        @include media-breakpoint-up(lg) {
+            padding-left: 20px !important;
+        }
+    }
+}
+
+.dropdown-link {
+    &.dropdown-collapse.d-flex.non-clickable-category {
+        @include media-breakpoint-up(lg) {
+            font-size: 13px !important;
+            font-weight: bold;
+        }
+    }
+}
+
+.showli {
+    &.subcategory {
+        + .nav-head {
+            a {
+                border-bottom: 0.5px solid #929292;
+                font-weight: bold;
+                margin-bottom: 10px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-right: 14px;
+                }
+
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+}
