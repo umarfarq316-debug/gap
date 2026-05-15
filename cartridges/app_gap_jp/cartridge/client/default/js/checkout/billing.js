@@ -511,6 +511,7 @@ module.exports = {
             $(".credit-card-form").removeClass("checkout-hidden");
             $(".user-payment-instruments").addClass("checkout-hidden");
             $(".expired-card-err").remove();
+            $(".select-credit-card-text").hide();
         });
     },
 
