@@ -771,7 +771,7 @@ li.swatches__color.has-selected {
 
         @include media-breakpoint-down(sm) {
             margin-top: 30px !important;
-            margin-bottom: 4px !important;
+            margin-bottom: 8px !important;
         }
     }
     .color-block {
@@ -949,6 +949,9 @@ li.swatches__color.has-selected {
     .pr-snippet {
         display: flex;
         flex-wrap: wrap;
+        @include media-breakpoint-down(md) {
+            justify-content: end;
+        }
     }
     .pr-snippet-read-and-write {
         margin-left: 8px;
@@ -986,6 +989,7 @@ li.swatches__color.has-selected {
     }
     .js-attribute-selector.attribute-selector-button.unselectable.not-available {
         background: transparent !important;
+        border-color: #E5E4E4;
     }
     .product-availability {
         font-size: rem-calc(12);
@@ -1096,6 +1100,18 @@ li.swatches__color.has-selected {
         pointer-events: none;
         color: #888;
     }
+    .size-block,
+    .size2-block,
+    .waist-block,
+    .length-block,
+    .fit-block {
+        label,
+        .attribute-selector-button {
+            @include media-breakpoint-down(md) {
+                margin-bottom: rem-calc(8);
+            }
+         }
+    }
 }
 
 .reviews .p-w-r {
@@ -1201,7 +1217,7 @@ li.swatches__color.has-selected {
         padding-bottom: 0 !important;
     }
     &:last-child {
-        margin-bottom: 16px !important;
+        margin-bottom: 30px !important;
     }
 }
 .pdp-attributes-section li {
