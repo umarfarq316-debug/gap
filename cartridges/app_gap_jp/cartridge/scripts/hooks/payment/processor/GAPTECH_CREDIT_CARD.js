@@ -277,7 +277,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             var giftCardPaymentInstrument = orderPaymentInstruments[i];
 
             if (giftCardPaymentInstrument.paymentMethod === "GIFT_CARD") {
-                giftCardsetTransactionDetails(giftCardPaymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+                giftCardsetTransactionDetails(giftCardPaymentInstrument, paymentProcessor, ccAuthFraudResBody);
                 //set fraud status code
                 setFraudStatusCode(giftCardPaymentInstrument, fraudValidationCode, order);
             }
@@ -304,12 +304,24 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
  * @param {dw.order.PaymentProcessor} paymentProcessor
  * @param {Object} giftCardAuthFraudResponse
  */
-function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse, order, externalCustomerID) {
+function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse) {
     try {
         var giftCardAuthResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
-        var transactionID = giftCardAuthResponse && giftCardAuthResponse.authorizations && giftCardAuthResponse.authorizations.gift_cards.length > 0 ? giftCardAuthResponse.authorizations.gift_cards[0].payment_transaction_guid: "";
+        var transactionID = "";
         var paymentTransactions = paymentInstrument.paymentTransaction;
         var authResponseString = giftCardAuthFraudResponse ? JSON.stringify(giftCardAuthFraudResponse) : "";
+
+        var giftCardAuthorizations = giftCardAuthResponse && giftCardAuthResponse.authorizations && giftCardAuthResponse.authorizations.gift_cards ? giftCardAuthResponse.authorizations.gift_cards : [];
+        var currentGiftCard = paymentInstrument.paymentTransaction.custom.giftcardNumber;
+
+        for (var i = 0; i < giftCardAuthorizations.length; i++) {
+            var authGiftCard = giftCardAuthorizations[i];
+
+            if (authGiftCard.payment_identifier && currentGiftCard && authGiftCard.payment_identifier === currentGiftCard) {
+                transactionID = authGiftCard.payment_transaction_guid || "";
+                break;
+            }
+        }
 
         Transaction.wrap(function () {
             paymentTransactions.setTransactionID(transactionID);
@@ -318,7 +330,7 @@ function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, gift
         });
 
     } catch (error) {
-        Logger.error(error);
+        Logger.error("Error while setting Gift Card transaction details: {0}", error.message);
     }
 }
 
