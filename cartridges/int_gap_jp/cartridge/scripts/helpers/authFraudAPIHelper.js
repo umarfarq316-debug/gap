@@ -224,13 +224,13 @@ module.exports = {
             var pi = paymentInstruments[i];
             if (isApplePayOrder && !empty(authApplePayInfo) && authApplePayInfo != 'undefined' ) {
                 payments.apple_pay = authApplePayInfo;
-        } else if (!empty(resultRedirect)) {
-            payment.type = order.paymentInstruments[0].paymentMethod;
-            payment.amount = totalAmount.toFixed(2);
-            payment.extended_elements = {};
-            payment.identifier = resultRedirect;
-            payments.wallet = payment;            
-        } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
+            } else if (!empty(resultRedirect)) {
+                payment.type = order.paymentInstruments[0].paymentMethod;
+                payment.amount = totalAmount.toFixed(2);
+                payment.extended_elements = {};
+                payment.identifier = resultRedirect;
+                payments.wallet = payment;            
+            } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
                 var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
                 var server = require("server");
                 var paymentForm = server.forms.getForm("billing");
@@ -244,9 +244,12 @@ module.exports = {
                     payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
                 }
                 payments.credit_cards = [payment];
-            } else if(pi.getPaymentMethod() === "GIFT_CARD") {
-                payments.gift_cards= this.getGiftCardObject(order);
             }
+        }
+        
+        var giftCardPIs = order.getPaymentInstruments("GIFT_CARD").toArray();
+        if (giftCardPIs.length > 0) {
+            payments.gift_cards = this.getGiftCardObject(giftCardPIs);
         }
 
         //orderDetail
@@ -310,12 +313,10 @@ module.exports = {
         return fvReqBody;
     },
 
-   getGiftCardObject: function (order) {
+   getGiftCardObject: function (paymentInstruments) {
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var giftCards = [];
-        var paymentInstruments = order.getPaymentInstruments('GIFT_CARD').toArray();
         paymentInstruments.forEach(function (pi) {
-
             var amount= pi.paymentTransaction.amount.value;
             if (amount > 0) {
                 giftCards.push({

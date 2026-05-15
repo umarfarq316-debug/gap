@@ -39,7 +39,7 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
 
     var result = {error: false, errorMessage: ''};
     if (!empty(vaultEntriesResult)) {
-        var result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
+        result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
     }
     if (!empty(result.header) && result.header.status !== 'FAIL') {
         res.json ({
