@@ -217,6 +217,7 @@ function getProfileInfoObj(profile) {
         lastNameKatakana: profile.lastNameKatakana,
         gender: profile.gender,
         dateOfBirth: profile.dateOfBirth ? profile.dateOfBirth : profile.birthDate,
+        phoneNumber: profile.customerProfile ? profile.customerProfile.phoneNumber : profile.phoneNumber
     } : {};
 }
 

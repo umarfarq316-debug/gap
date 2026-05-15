@@ -227,6 +227,7 @@ server.replace(
                     gender: registrationForm.customer.gender.htmlValue,
                     birthDate: registrationForm.customer.birthday.htmlValue,
                     email: registrationForm.customer.email.value,
+                    phoneNumber: registrationForm.customer.address.phone.htmlValue,
                     postalCode: postalCodeForm.postalCode.value,
                     password: passwordForm.password.value,
                     passwordConfirm: passwordForm.passwordconfirm.value,
@@ -578,6 +579,7 @@ server.replace(
             profileForm.customer.lastnameKana.value = registrationForm.customer.lastnameKana.value;
             profileForm.customer.gender.value = registrationForm.customer.gender.value;
             profileForm.customer.birthdate.value = registrationForm.customer.birthday.value;
+            profileForm.customer.phone.value = registrationForm.customer.address.phone.htmlValue;
         }
 
         var result = {
@@ -589,6 +591,7 @@ server.replace(
             lastNameKatakana: profileForm.customer.lastnameKana.htmlValue,
             gender: profileForm.customer.gender.htmlValue,
             birthDate: profileForm.customer.birthdate.htmlValue,
+            phoneNumber: profileForm.customer.phone.htmlValue,
             profileForm: profileForm
         };
 

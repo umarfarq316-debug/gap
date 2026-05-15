@@ -78,6 +78,13 @@
 				<option value="Others" label="label.input.gender.other" optionid="3">Other</option>
 			</options>
 		</field>
+
+		<field formid="phone" label="label.input.phonenumber" description="address.phone.example" type="string" mandatory="true"
+           binding="phone" min-length="10" max-length="16"
+           missing-error="address.phone.missing"
+           range-error="error.message.between10and14"
+           parse-error="error.message.parse.phone"
+           regexp="^(0([1-9]{1}[\-,\s]?[1-9]\d{3}|[1-9]{2}-?\d{3}|[1-9]{2}\d{1}-?\d{2}|[1-9]{2}\d{2}-?\d{1})[\-,\s]?\d{4,8}|0[789]0-?\d{4}-?\d{4,7}|050-?\d{4}-?\d{4,7})$"/>
 	</group>
 
 	<group formid="login">

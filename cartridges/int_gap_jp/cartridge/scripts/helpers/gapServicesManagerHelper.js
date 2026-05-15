@@ -197,6 +197,7 @@ function getLogMessageForUserProfileObj(profile) {
         lastName: profile.lastName,
         firstNameKatakana: profile.firstNameKatakana,
         lastNameKatakana: profile.lastNameKatakana,
+        phoneNumber: profile.customerProfile ? profile.customerProfile.phoneNumber : profile.phoneNumber,
         gender: profile.gender,
         birthdate: profile.birthDate ? profile.birthDate : profile.dateOfBirth,
         registrationBrand: profile.registrationBrand,

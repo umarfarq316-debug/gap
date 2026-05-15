@@ -558,7 +558,7 @@ module.exports = {
             "gender": registrationFormObj.gender,
             "nickName": "",
             "zipCode": registrationFormObj.postalCode,
-            "phoneNumber": "",
+            "phoneNumber": registrationFormObj.phoneNumber,
             "phoneType": "",
             "registrationBrand": brandCode,
             "marketCode": marketCode,
