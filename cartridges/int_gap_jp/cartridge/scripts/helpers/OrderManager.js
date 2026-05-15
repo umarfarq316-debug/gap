@@ -892,7 +892,7 @@ OrderManager.prototype = {
         var shipToHomeAddressData;
         var isBopis = invHelper.getBopisFlags(this.dwOrder);
         var pickupShipment = null;
-        if (isBopis.purePickup || isBopis.mixed) {
+        if (!(this.dwOrder.custom.applePayOrder == "yes") && (isBopis.purePickup || isBopis.mixed)) {
             var shipShipment = null;
 
             this.dwOrder.getShipments().toArray().forEach(function (shipment) {
@@ -905,11 +905,11 @@ OrderManager.prototype = {
 
             if (pickupShipment) {
                 pickupAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, pickupShipment.shippingAddress, this.customerEmail, "email");
+                var method = pickupShipment.shippingMethod;
+                if (method) {
+                    shippingCost = getShippingCost(method, pickupShipment);
+                }
             }
-            
-            var method = pickupShipment.shippingMethod;
-            shippingCost = getShippingCost(method, pickupShipment);
-
             if (shipShipment) {
                 shipToHomeAddressData = paymentRequestDataHelper.copyAddressToObjectNew(this.dwOrder, shipShipment.shippingAddress, this.customerEmail, "email");
             }
@@ -947,7 +947,7 @@ OrderManager.prototype = {
             shipmentPreferencesData.push(shipFulfillment);
         }
 
-        if (isBopis.purePickup || isBopis.mixed) {
+        if ((!(this.dwOrder.custom.applePayOrder == "yes")) && (isBopis.purePickup || isBopis.mixed)) {
             var isPickupShipment;
             var shipments = this.dwOrder.getShipments().toArray();
             shipments.forEach(function (shipment) {

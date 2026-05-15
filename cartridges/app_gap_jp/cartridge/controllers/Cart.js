@@ -238,6 +238,8 @@ server.prepend("Show", function (req, res, next) {
         session.custom.couponLineItemValid = true;
     }
     var viewData = res.getViewData();
+    viewData.flags = flags;
+
     if (currentBasket && currentBasket.couponLineItems.length) {
         cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
     }
@@ -728,13 +730,16 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
             viewData.merchandizeTotalPrice = merchandizeTotalPrice;
         }
     }
-    var storeId = req.form.storeId || selectedStoreId;
-    var brand   = (req.form.brand || '').toLowerCase();
-    if (!empty(storeId) && !empty(brand)) {
-        // Only get summary for frontend display, do not update fulfillmentType for other items
-        var summary = invHelper.checkBasketInventory(storeId, brand, true, {targetUUID: result.uuid});
-        viewData.summary = summary;
-    }
+    // If it's save for later flow, need to check inventory for the item added to cart for frontend display, but not update fulfillment type for other items in the cart
+    if (isSaveLater=="true") {
+        var storeId = req.form.storeId || selectedStoreId;
+        var brand   = (req.form.brand || '').toLowerCase();
+        if (!empty(storeId) && !empty(brand)) {
+            // Only get summary for frontend display, do not update fulfillmentType for other items
+            var summary = invHelper.checkBasketInventory(storeId, brand, true, {targetUUID: result.uuid});
+            viewData.summary = summary;
+        }
+    }    
     res.setViewData(viewData);
 
     var quantityTotal = ProductLineItemsModel.getTotalQuantity(currentBasket.productLineItems);

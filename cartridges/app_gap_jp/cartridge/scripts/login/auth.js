@@ -384,6 +384,9 @@ module.exports = {
             var tokenObj = this.parseTokenID(response);
             authObj.externalCustomerID = tokenObj.customerID;
 
+            // Store externalCustomerID separately so it survives auth JSON truncation
+            session.privacy.externalCustomerID = tokenObj.customerID;
+
             if (!empty(tokenObj.customerEmail)) {
                 authObj.customerEmail = tokenObj.customerEmail;
             }
@@ -499,8 +502,8 @@ module.exports = {
             var billingAddress = basket.getBillingAddress();
             guestInfo = {
                 emailAddress: basket.getCustomerEmail(),
-                firstName: billingAddress.firstName,
-                lastName: billingAddress.lastName,
+                firstName: billingAddress ? billingAddress.firstName : basket.defaultShipment.shippingAddress.firstName,
+                lastName: billingAddress ? billingAddress.lastName : basket.defaultShipment.shippingAddress.lastName,
                 nickname: "",
                 registrationBrand: brandCode,
                 marketCode: marketCode,
