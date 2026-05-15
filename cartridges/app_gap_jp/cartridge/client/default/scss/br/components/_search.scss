@@ -600,13 +600,7 @@
                 padding: rem-calc(8);
                 text-align: right;
             }
-
-            z-index: 3;
-            
-            @include media-breakpoint-up(lg) {
-                background: rgba(255, 255, 255, 0.4);
-                border-radius: 50%;
-            }
+            z-index: 3;  
         }
 
         .br-plus-icon {
