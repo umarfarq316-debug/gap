@@ -30,6 +30,30 @@ base.calculateTax = function (basket) {
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var taxes = basketCalculationHelpers.calculateTaxes(basket);
 
+    // Handle free shipping promotion -
+    var shipment = basket.getDefaultShipment();
+    var freeShippingThreshold = shipment && shipment.getShippingMethod().custom ? shipment.getShippingMethod().custom.freeShippingAmount : null;
+
+    var existingOrderAdjustment = collections.first(basket.getPriceAdjustments(), function (priceAdjustment) {
+        return priceAdjustment.UUID && priceAdjustment.UUID.indexOf('shippingFee_') === 0;
+    });
+
+    if (!freeShippingThreshold) {
+        if (existingOrderAdjustment) basket.removePriceAdjustment(existingOrderAdjustment);
+        return;
+    }
+
+    var merchTotal = basket.adjustedMerchandizeTotalGrossPrice && basket.adjustedMerchandizeTotalGrossPrice.available ? basket.adjustedMerchandizeTotalGrossPrice.value : 0;
+    var shippingCost = basket.adjustedShippingTotalPrice && basket.adjustedShippingTotalPrice.available ? basket.adjustedShippingTotalPrice.value : 0;
+
+    if (merchTotal >= freeShippingThreshold) {
+        var adjustment = existingOrderAdjustment
+            || basket.createPriceAdjustment('shippingFee_' + new Date().toISOString());
+        if (adjustment) adjustment.setPriceValue(-shippingCost);
+    } else if (existingOrderAdjustment) {
+        basket.removePriceAdjustment(existingOrderAdjustment);
+    }
+
     var taxesMap = {};
     taxes.taxes.forEach(function (item) {
         taxesMap[item.uuid] = { value: item.value, amount: item.amount };
