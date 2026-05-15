@@ -1593,9 +1593,13 @@
 
 
     .applePay-rendered {
-        gap:8px;
+        gap:10px;
         .disableapplepayinchrome , .showAppleDevice {
             flex: 1;
+        }
+        .showAppleDevice {
+            padding-left: 0;
+            padding-right: 0;
         }
     }
 }
