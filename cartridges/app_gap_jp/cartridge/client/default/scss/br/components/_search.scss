@@ -1912,3 +1912,13 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 #quickViewModal .modal-body .attributeslengthJS .attribute-selector-button.unselectable:disabled .oos-slash {
     display: block !important;
 }
+.search-results {
+    .br-search-carousel .carousel-heading {
+        padding-left: 0;
+    }
+    .slick-dots {
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 30px;
+        }
+    }
+}
