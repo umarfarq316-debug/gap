@@ -939,7 +939,10 @@ var address = require("../components/address");
                     $.ajax({
                         url: $(".place-order").data("action"),
                         method: "POST",
-                        data: {browserInfo: JSON.stringify(browserInfo)},
+                        data: {
+                            browserInfo: JSON.stringify(browserInfo),
+                            isSavedPayment: $(".payment-information").data("is-saved-payment")
+                        },
                         success: function (data) {
                             // enable the placeOrder button here
                             $("body").trigger("checkout:enableButton", ".next-step-button button");
