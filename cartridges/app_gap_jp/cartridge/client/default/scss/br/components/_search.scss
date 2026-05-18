@@ -1919,7 +1919,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
     }
     .slick-dots {
         @include media-breakpoint-up(lg) {
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
     }
 }
