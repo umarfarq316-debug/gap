@@ -16,6 +16,7 @@ var Promotion = require("dw/campaign/Promotion");
 var Discount = require("dw/campaign/Discount");
 var PaymentInstrument = require("dw/order/PaymentInstrument");
 var Site = require("dw/system/Site").getCurrent();
+var LineItemCtnr = require("dw/order/LineItemCtnr");
 
 //Script include
 var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
@@ -257,9 +258,16 @@ OrderManager.prototype = {
     },
 
     getPointOfSale: function (brandCode) {
-        return {
+        var channelType = this.apiAttributes.CHANNEL;
+        var createdBy = null;
+        if (this.dwOrder.getChannelType() && this.dwOrder.getChannelType().value === LineItemCtnr.CHANNEL_TYPE_CALLCENTER) {
+            channelType = this.apiAttributes.CHANNEL_OOBO
+            // OOBO  Center agent
+            createdBy = this.dwOrder.custom.ooboAgentId;
+        }
+        var pos = {
             seller_id: this.orderAttrs.ORDER_TYPE_SELLERID,
-            channel: this.apiAttributes.CHANNEL,
+            channel: channelType,
             order_source: {
                 checkout_provider: brandCode == "BR" ? Enums.Headless_Brand.BANANA_REPUBLIC : Enums.Headless_Brand.GAP,
                 location_id: this.orderAttrs.LOCATION_ID
@@ -273,6 +281,11 @@ OrderManager.prototype = {
                 "value": this.orderAttrs.LINE_OF_BUSINESS,
             }]
         };
+        // Add created_by only for OOBO
+        if (createdBy) {
+            pos.created_by = createdBy;
+        }
+        return pos;
     },
 
     /**
