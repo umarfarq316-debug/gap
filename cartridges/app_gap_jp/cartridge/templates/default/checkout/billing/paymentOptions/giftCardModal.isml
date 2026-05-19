@@ -10,20 +10,20 @@
             </div>
             <div class="modal-body">
                 <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-BalanceCheck')}">
-                    <div id="giftcard-zero-balance-alert" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
-                        <isinlinesvg svg_src="icon-crossX-error" />
+                    <div id="giftcard-zero-balance-alert" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
                         <span class="error-text">${Resource.msg("giftcard.zero.balance.error","checkout",null)}</span>
                     </div>
-                    <div id="expiry-date-error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
-                        <isinlinesvg svg_src="icon-crossX-error" />
+                    <div id="expiry-date-error" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
                         <span class="error-text">${Resource.msg("giftcard.expired.error","account",null)}</span>
                     </div>
-                    <div id="balance__lookup__error" class="balance__lookup__error text-subtitle-14 fw-bold text-color-red p-1 mb-2 d-none">
-                        <isinlinesvg svg_src="icon-crossX-error" />
+                    <div id="balance__lookup__error" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
                         <span class="error-text">${Resource.msg("giftcard.field.invalid.input","account",null)}</span>
                     </div>
                     <div class="form-group mb-2 required">
-                        <input type="text" class="form-control" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="19" data-maxlength="19"
+                        <input type="text" class="form-control text-black-100" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="19" data-maxlength="19"
                             data-range-error="${Resource.msg('error.message.maxchar', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
                             aria-describedby="giftCardNumber" required="required" />
                         <label class="form-control-label" for="giftCardNumber">
@@ -32,7 +32,7 @@
                         <div class="invalid-feedback" id="giftCardNumberError"></div>
                     </div>
                     <div class="form-group mb-2 required">
-                        <input type="text" class="form-control" id="giftCardPin" pattern="^[0-9]+$" data-minlength="4" data-maxlength="4"
+                        <input type="text" class="form-control text-black-100" id="giftCardPin" pattern="^[0-9]+$" data-minlength="4" data-maxlength="4"
                             data-range-error="${Resource.msg('error.message.maxcharpin', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
                             aria-describedby="giftCardPin" required="required" />
                         <label class="form-control-label" for="giftCardPin">
