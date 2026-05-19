@@ -372,9 +372,7 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
         var rescode, resDetails;
 
         var authResponse = ccAuthFraudResBody && ccAuthFraudResBody.auth_response ? ccAuthFraudResBody.auth_response : null;
-        var threeDSResponse = authResponse && authResponse.three_ds_response ? authResponse.three_ds_response : null;
         var fraudDetail = ccAuthFraudResBody && ccAuthFraudResBody.fraud_response && ccAuthFraudResBody.fraud_response.fraud_validation_response_detail ? ccAuthFraudResBody.fraud_response.fraud_validation_response_detail : null;
-        var isApplePayOrder = order && order.custom.applePayOrder === "yes" ? true : false;
 
         if (ccAuthFraudResBody && 'error' in ccAuthFraudResBody) {
             rescode = ccAuthFraudResBody.responseCode;
@@ -387,14 +385,10 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
             if (rescode === 400) {
                 error = true;
             }
-            if (!isApplePayOrder) {
-                var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-                cancelAuthStatusHelper.cancelAuthorization(order);
-            }
+
+        var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+        cancelAuthStatusHelper.cancelAuthorization(order);
             //let the order get placed. Do not throw error
-        } else if (!empty(threeDSResponse) && threeDSResponse.status != Enums.PaymentStatus.ERROR) {
-            resDetails = threeDSResponse || null;
-            rescode = resDetails && resDetails.reason_code ? resDetails.reason_code : null;
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
         }
@@ -403,16 +397,11 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
         if (fraudDetail && fraudDetail.validation_code) {
             fraudValidationCode = fraudDetail.validation_code;
         }
-
-        if (!(authResponse && authResponse.three_ds_response)) {
+        if (authResponse && "result" in authResponse){
             setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
             //set fraud status code
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        } else if (authResponse && "three_ds_response" in authResponse && "result" in authResponse && authResponse.result == "SOFTDECLINE") {
-            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-            //set fraud status code
-            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        }
+        } 
     } catch (e) {
         error = true;
         var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";

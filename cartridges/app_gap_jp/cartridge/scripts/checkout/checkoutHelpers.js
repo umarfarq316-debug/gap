@@ -1091,7 +1091,6 @@ function handleOOBOPayments(order, orderNumber) {
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
-      //  var isReserved = order.custom.icmReserved;
         var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
@@ -1101,8 +1100,7 @@ function handleOOBOPayments(order, orderNumber) {
                 if (paymentProcessor === null) {
                     paymentInstrument.paymentTransaction.setTransactionID(orderNumber);
                 } else {
-                    if (HookMgr.hasHook("app.payment.processor." +
-                            paymentProcessor.ID.toLowerCase())) {
+                    if (HookMgr.hasHook("app.payment.processor." + paymentProcessor.ID.toLowerCase())) {
                         authorizationResult = HookMgr.callHook(
                             "app.payment.processor." + paymentProcessor.ID.toLowerCase(),
                             "AuthorizeOOBO",
@@ -1110,11 +1108,6 @@ function handleOOBOPayments(order, orderNumber) {
                             paymentInstrument,
                             paymentProcessor,
                             order
-                        );
-                    } else {
-                        authorizationResult = HookMgr.callHook(
-                            "app.payment.processor.default",
-                            "Authorize"
                         );
                     }
                     if (authorizationResult.error) {

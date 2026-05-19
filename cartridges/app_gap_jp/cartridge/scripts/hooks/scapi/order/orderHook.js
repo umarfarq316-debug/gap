@@ -22,19 +22,19 @@ exports.modifyPOSTResponse = function(order, orderResponse){
 // dw.ocapi.shop.order.beforePOST
 exports.beforePOST = function (currentBasket) {
     var Resource = require("dw/web/Resource");
+    var LineItemCtnr = require("dw/order/LineItemCtnr");
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var hooksHelper = require("*/cartridge/scripts/helpers/hooks");
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var validationHelpers = require("*/cartridge/scripts/helpers/basketValidationHelpers");
     var msg;
-    var cartValidationMessage = 'Cart validation failed. Please review your cart before placing the order.';
 
     if (request.isSCAPI()) {
         try {
             var brandCode = currentBasket.custom.brandCode;
             // Marking the channel type as the Call Center.
-            currentBasket.setChannelType(2);
+            currentBasket.setChannelType(LineItemCtnr.CHANNEL_TYPE_CALLCENTER);
             // Update Basket level default brand attribute if its not available
             if (!brandCode || typeof brandCode !== 'string' || !brandCode.trim()) {
                 currentBasket.custom.brandCode = Enums.Brand.BRAND_CODE_DEFAULT;
@@ -54,12 +54,12 @@ exports.beforePOST = function (currentBasket) {
             currentBasket.custom.applePayOrder = "no";
             var validatedProducts = validationHelpers.validateProducts(currentBasket);
             if (validatedProducts.error) {
-                throw new Error(cartValidationMessage);
+                throw new Error(validatedProducts.message);
             }
 
             var validationOrderStatus = hooksHelper("app.validate.order", "validateOrder", currentBasket, require("*/cartridge/scripts/hooks/validateOrder").validateOrder);
             if (validationOrderStatus.error) {
-                throw new Error(cartValidationMessage);
+                throw new Error(validationOrderStatus.message);
             }
 
             // Check to make sure there is a shipping address
@@ -86,10 +86,7 @@ exports.beforePOST = function (currentBasket) {
             // Re-calculate the payments.
             var calculatedPaymentTransactionTotal = COHelpers.calculatePaymentTransaction(currentBasket);
             if (calculatedPaymentTransactionTotal.error) {
-                 msg = (brandCode === 'BR')
-                    ? Resource.msg("error.technical.br", "checkout", null)
-                    : Resource.msg("error.technical", "checkout", null);
-
+                 msg = Resource.msg("error.technical", "checkout", null);
                 throw new Error(msg);
             }
 
@@ -97,7 +94,7 @@ exports.beforePOST = function (currentBasket) {
                 msg = Resource.msg("address.service.invalid.address.error", "address", null)
                 throw new Error(msg);
             }
-
+            return new Status(Status.OK);
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.order.beforePOST: ' + error.message);
             return new Status(Status.ERROR, null, error.message);
@@ -125,18 +122,14 @@ exports.afterPOST = function (order) {
                 // Checks the below conditions and triggers order confirmation Email if all conditions are met
                 // 1. preference orderConfirmationNotificationsEnabled is set to true
                 // 2. Customer Email is present
-                // 3. Order is exported to OMS
-                if (preferences.getValue("orderConfirmationNotificationsEnabled")
-                    && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_EXPORTED) {
+                // 3. Order is in export Ready to OMS
+                if (preferences.getValue("orderConfirmationNotificationsEnabled") && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_READY) {
                     COHelpers.sendConfirmationEmail(order);
                 }
-                // CRM coupon redemption
-                if (preferences.getBrandValueFromJson("isCRMEnabled")) {
-                    COHelpers.redeemAppliedCoupons(order);
-                }
+                return new Status(Status.OK);
             } else {
                 // If order status is failed, no need to rollback whole transaction
-                if (!(order && order.status.value == 8)) {
+                if (!(order && order.status.value == Order.ORDER_STATUS_FAILED)) {
                     throw new Error("Payment Auth validations failed");
                 }
             }   
