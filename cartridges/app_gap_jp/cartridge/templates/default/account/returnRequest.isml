@@ -107,6 +107,9 @@
                                 placeholder="${Resource.msg('return.order.id.label', 'returnRequest', null)}" maxlength="8"
                                 pattern="[A-Za-z0-9]{7,8}" autocomplete="off"
                                 inputmode="text" />
+                            <span class="custom-order-no-error-msg d-none px-2">
+                                ${Resource.msg('error.orderid.required', 'returnRequest', null)}
+                            </span>
                         </div>
                     </div>
 

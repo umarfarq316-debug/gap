@@ -245,6 +245,16 @@
                     color: $davy;
                     font-family: $font-helvetica;
                     font-weight: 400;
+
+                    &.error {
+                        border: 1px solid $dark-red;
+                    }
+                }
+                .custom-order-no-error-msg {
+                    color: $dark-red;
+                    font-family: "Helvetica Neue";
+                    font-weight: 400;
+                    line-height: rem-calc(24);
                 }
             }
         }

@@ -134,7 +134,8 @@ $(document).ready(function () {
 
         $(".smari-orders").addClass("d-none");
         $('input[name="orderNo"]').prop("checked", false);
-        $(".custom-order-no").addClass("d-none").val("");
+        $(".custom-order-no").removeClass('error').addClass("d-none").val("");
+        $('.custom-order-no-error-msg').addClass('d-none');
     });
 
     $(document).on("change", 'input[name="orderNo"]', function () {
@@ -147,7 +148,8 @@ $(document).ready(function () {
             return;
         }
 
-        $(".custom-order-no").addClass("d-none").val("");
+        $(".custom-order-no").removeClass('error').addClass("d-none").val("");
+        $('.custom-order-no-error-msg').addClass('d-none');
     });
 
     $("form.return-form").on("submit", function (event) {
@@ -182,6 +184,8 @@ $(document).ready(function () {
 
             if (!customOrder || customOrder.length < 7 || customOrder.length > 8) {
                 toggleError(true);
+                $(".custom-order-no").addClass('error');
+                $('.custom-order-no-error-msg').removeClass('d-none');
                 return;
             }
 
