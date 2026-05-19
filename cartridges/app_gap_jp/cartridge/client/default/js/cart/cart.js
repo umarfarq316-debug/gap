@@ -2116,6 +2116,12 @@ module.exports = function () {
             type: 'GET',
             dataType: 'JSON',
             success: function (response) {
+                selectedProductCard.find(".no-quantity-message").hide();
+                var InerrorMessageOne = $(".q-error-message");
+                var InerrorMessageTwo = $(".no-quantity-message");
+                if (!(InerrorMessageOne).is(":visible") && !(InerrorMessageTwo).is(":visible")) {
+                    $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+                }
                 checkIfBopisSelectedandHideApplepay();
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
