@@ -428,6 +428,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 }
 
 #quickViewModal {
+    z-index: 89999;
     .attributeslengthJS {
         label.variation-attribute-label::after {
             content: ":";
