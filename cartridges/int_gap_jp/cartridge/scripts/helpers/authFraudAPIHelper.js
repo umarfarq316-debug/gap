@@ -286,7 +286,7 @@ module.exports = {
                 }
             } else {
                 var blackboxForm = server.forms.getForm("blackbox") ? server.forms.getForm("blackbox") : "";
-                clientInfo.black_box_id = !empty(blackboxForm) && !empty(blackboxForm.blackboxDeviceID) ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
+                clientInfo.black_box_id = !empty(blackboxForm) && "blackboxDeviceID" in blackboxForm ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
             }
             clientInfo.ip_address = request.getHttpRemoteAddress();
         }
