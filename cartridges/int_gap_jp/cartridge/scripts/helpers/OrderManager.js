@@ -435,7 +435,7 @@ OrderManager.prototype = {
         try {
             var currencyCode = this.dwOrder.getCurrencyCode();
 
-            var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(pli.product.brand);
+            var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(pli.product);
             var salePricebook = applicablePriceBooks.salePricebook || {};
             var listPricebook = applicablePriceBooks.listPricebook || {};
 
