@@ -486,7 +486,7 @@
 
 .search-applied-container {
     position: sticky;
-    z-index: 1;
+    z-index: 2;
     padding: 0;
     @include media-breakpoint-down(md) {
         top: 57px;
@@ -534,6 +534,9 @@
             color: white;
         }
 
+    }
+    &[aria-hidden="true"] {
+        z-index: 1;
     }
     .sort-by {
         width: fit-content;
