@@ -85,7 +85,7 @@ MarigoldCoupon.prototype.init = function () {
         this.hybrid = hasOnlineCoupon && hasStoreCoupon;
         this.inStore = !hasOnlineCoupon && hasStoreCoupon;
         this.online = hasOnlineCoupon && !this.hybrid;
-        this.couponCode = coupon.coupon.barcode;
+        this.couponCode = !empty(coupon.coupon.barcode) ? coupon.coupon.barcode : (coupon && coupon.certificate && coupon.certificate.code ? coupon.certificate.code : null);
         this.applied = appliedCoupons.indexOf(coupon.coupon.barcode) != -1;
         this.bannerImg = !empty(coupon.offer.image_url) ? urlHelper.toHttps(coupon.offer.image_url) : null;
 
