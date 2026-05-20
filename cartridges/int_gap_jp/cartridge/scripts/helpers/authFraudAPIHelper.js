@@ -226,7 +226,7 @@ module.exports = {
                 payment.expiry_year = paymentInstrument.getCreditCardExpirationYear();
                 payment.identifier = paymentInstrument.getCreditCardToken();
                 payment.identifier_format = PaymentApiConst.PAYMENT_ID_FORMAT;
-                payment.storage_scope= isSavedPayment ? PaymentApiConst.SAVEDPAYMENT_STORED : PaymentApiConst.SAVEDPAYMENT_NOT_STORED
+                payment.storage_scope= isSavedPayment === "true" ? PaymentApiConst.SAVEDPAYMENT_STORED : PaymentApiConst.SAVEDPAYMENT_NOT_STORED
             }
             payments.credit_cards = [payment];
         }
