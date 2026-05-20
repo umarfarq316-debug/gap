@@ -947,6 +947,9 @@ li.swatches__color.has-selected {
         flex-wrap: wrap;
         @include media-breakpoint-down(md) {
             justify-content: end;
+            .pr-snippet-read-and-write a {
+                margin-right: 0 !important;
+            }
         }
     }
     .pr-snippet-read-and-write {
