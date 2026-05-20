@@ -187,7 +187,7 @@ module.exports = {
      * @returns {Object}
      */
     getAuthFraudValidationRequestBody: function (order, paymentInstrument, authApplePayInfo, basket, browserInfoObj, resultRedirect) {
-        
+        var server = require("server");
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var PaymentApiConst = require("*/cartridge/scripts/PaymentAPIConstants");
         var StringUtils = require("dw/util/StringUtils");
@@ -232,7 +232,6 @@ module.exports = {
                 payments.wallet = payment;            
             } else if(pi.getPaymentMethod() === "CREDIT_CARD") {
                 var ccPaymentInstrument = paymentRequestDataHelper.getCCPaymentInstrument(order);
-                var server = require("server");
                 var paymentForm = server.forms.getForm("billing");
         
                 if (ccPaymentInstrument && paymentForm) {
@@ -277,7 +276,7 @@ module.exports = {
         customerObj.shipping_address = [shippingAddress];
 
         //clientInfo
-        if(paymentInstrument && paymentInstrument.paymentMethod === "CREDIT_CARD") {
+        if(paymentInstrument && (paymentInstrument.paymentMethod === "CREDIT_CARD" || paymentInstrument.paymentMethod === "GIFT_CARD")) {
             var clientInfo = customerObj.client_info = {};
             if (basket.custom.applePayOrder === "yes") {
                 if (basket && basket.custom.blackboxdeviceid) {
@@ -286,8 +285,8 @@ module.exports = {
                     clientInfo.black_box_id = "";
                 }
             } else {
-                var blackboxForm = server.forms.getForm("blackbox");//breaking
-                clientInfo.black_box_id = blackboxForm.blackboxDeviceID ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
+                var blackboxForm = server.forms.getForm("blackbox") ? server.forms.getForm("blackbox") : "";
+                clientInfo.black_box_id = !empty(blackboxForm) && !empty(blackboxForm.blackboxDeviceID) ? blackboxForm.blackboxDeviceID.value : basket.custom.blackboxdeviceid;
             }
             clientInfo.ip_address = request.getHttpRemoteAddress();
         }
