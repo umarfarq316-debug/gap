@@ -183,7 +183,7 @@ header:not(.sidebarHeader) { // stylelint-disable-line
                  @include media-breakpoint-up(md) {
                     padding: 1.2rem 1.6rem;
                  }
-                 @media screen and (min-width: 1024px) and (max-width: 1200px) {
+                 @media screen and (min-width: 992px) and (max-width: 1200px) {
                     padding: 1.2rem 0.5rem;
                  }
                  @media screen and (min-width: 1201px) and (max-width: 1600px) {
@@ -1048,7 +1048,7 @@ header.br:hover .minicart-link {
     @include media-breakpoint-down(md) {
         padding: 0 15px;
     }
-    @media screen and (min-width: 1024px) and (max-width: 1200px) {
+    @media screen and (min-width: 992px) and (max-width: 1200px) {
         max-width: 1920px;
         padding: 0 24px;
         .header-links {
