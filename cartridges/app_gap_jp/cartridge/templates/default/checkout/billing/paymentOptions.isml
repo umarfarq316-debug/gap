@@ -2,7 +2,6 @@
 <div class="form-nav billing-nav payment-information"
     data-payment-method-id="CREDIT_CARD"
     data-is-new-payment="${pdict.customer.registeredUser && pdict.customer.customerPaymentInstruments.length ? false : true}"
-    data-is-saved-payment="${!empty(pdict.customer.customerPaymentInstruments) && pdict.customer.customerPaymentInstruments.length > 0 ? true : false}"
 >
     <ul class="nav nav-tabs nav-fill payment-options d-none" role="tablist">
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsTabs" />
