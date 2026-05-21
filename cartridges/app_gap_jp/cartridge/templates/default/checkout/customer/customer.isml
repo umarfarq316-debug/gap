@@ -13,13 +13,18 @@
             <isprint value="${Resource.msg('heading.checkout.customer.email', 'checkout', null)}" encoding="off" />
         </h2>
     </div>
-    <div class="customer-error"></div>
-    <div id="checkout-login-card" class="customer-login-card customer-card">
-        <isinclude template="login/loginIframeInclude" />
-        <isinclude template="checkout/customer/customerCard" />
-    </div>
-    <div id="guest-checkout-card" class="guest-checkout-card customer-card d-none">
-        <isinclude template="login/guestLoginIframeInclude" />
-        <isinclude template="checkout/customer/guestCustomerCard" />
-    </div>
+    <isif condition="${pdict.authServerEnabled}">
+        <isinclude template="checkout/authServerCustomer" />
+    <iselse/>
+        <!-- existing iframe/login block stays here -->
+        <div class="customer-error"></div>
+        <div id="checkout-login-card" class="customer-login-card customer-card">
+            <isinclude template="login/loginIframeInclude" />
+            <isinclude template="checkout/customer/customerCard" />
+        </div>
+        <div id="guest-checkout-card" class="guest-checkout-card customer-card d-none">
+            <isinclude template="login/guestLoginIframeInclude" />
+            <isinclude template="checkout/customer/guestCustomerCard" />
+        </div>
+    </isif>
 </div>

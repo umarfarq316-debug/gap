@@ -7355,6 +7355,13 @@
                 <externally-managed-flag>false</externally-managed-flag>
                 <default-value>1</default-value>
             </attribute-definition>
+            <attribute-definition attribute-id="sessionTokenCookieExpiry">
+                <display-name xml:lang="x-default">Session Token Cookie Expiry (Days)</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>1</default-value>
+            </attribute-definition>
             <attribute-definition attribute-id="authServerConfiguration">
                 <display-name xml:lang="x-default">Auth Server Configuration</display-name>
                 <type>text</type>
@@ -8298,6 +8305,7 @@
                 <display-name xml:lang="x-default">Auth Server Configuration</display-name>
                 <attribute attribute-id="camIdCookieExpiry"/>
                 <attribute attribute-id="authServerConfiguration"/>
+                <attribute attribute-id="sessionTokenCookieExpiry"/>
             </attribute-group>
             <attribute-group group-id="Splunk LogTransfer  Configs">
                 <display-name xml:lang="x-default">Splunk LogTransfer  Configs</display-name>

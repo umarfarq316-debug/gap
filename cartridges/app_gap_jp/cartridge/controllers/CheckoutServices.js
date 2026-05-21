@@ -837,6 +837,143 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     return next();
 });
 
+server.post("AuthServerAuthenticate", server.middleware.https, function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+
+    var username = req.form.loginEmail || req.form.email || req.form.username;
+    var password = req.form.loginPassword || req.form.password;
+
+    var authResult = AuthServerHelper.authenticateCustomer(username, password);
+
+    if (authResult.error) {
+        res.json({
+            success: false,
+            errorMessage: "Login failed",
+            responseCode: authResult.responseCode,
+            rawResponse: authResult.rawResponse
+        });
+        return next();
+    }
+
+    var sfccSessionResult = AuthServerHelper.createAuthenticatedSFCCSession(
+        authResult.response,
+        username
+    );
+
+    if (sfccSessionResult.error) {
+        res.json({
+            success: false,
+            errorMessage: "Login failed",
+            responseCode: sfccSessionResult.responseCode,
+            rawResponse: sfccSessionResult.rawResponse
+        });
+        return next();
+    }
+    if (authResult.parsedResponse && authResult.parsedResponse.access_token) {
+        AuthServerHelper.setAuthServerAccessToken(authResult.response, username);
+    }
+
+    res.json({
+        success: true,
+        redirectUrl: URLUtils.url("Checkout-Begin", "stage", "shipping").toString()
+    });
+    return next();
+
+});
+
+server.post("AuthServerGuestAuthenticate", server.middleware.https, function (req, res, next) {
+    var URLUtils = require("dw/web/URLUtils");
+    var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+
+    var email = req.form.email;
+    var guestResult = AuthServerHelper.authenticateGuest(email);
+
+    if (guestResult.error) {
+        // return failure
+        res.json({
+            success: false,
+            errorMessage: "Guest authentication failed",
+            responseCode: guestResult.responseCode,
+            rawResponse: guestResult.rawResponse
+        });
+    }
+
+    var guestSessionResult = AuthServerHelper.createGuestSFCCSession(email);
+
+    if (guestSessionResult.error) {
+        // return failure
+        res.json({
+            success: false,
+            errorMessage: "Guest authentication failed",
+            responseCode: guestSessionResult.responseCode,
+            rawResponse: guestSessionResult.rawResponse
+        });
+    }
+
+    AuthServerHelper.setGuestAccessToken(guestResult.response);
+
+    res.json({
+        success: true,
+        redirectUrl: URLUtils.url("Checkout-Begin", "stage", "shipping").toString()
+    });
+
+    return next();
+});
+
+server.post("AuthServerEmailLookup", server.middleware.https, function (req, res, next) {
+    var email = req.form.email || "";
+
+    if (empty(email)) {
+        res.json({
+            success: false,
+            errorMessage: "Email address is required"
+        });
+
+        return next();
+    }
+
+    /**
+     * MOCK RESPONSE
+     * Later replace this with actual profile email lookup API response
+     */
+
+    var mockResponse;
+
+    // guest flow mock
+    if (email.indexOf("guest") !== -1) {
+        mockResponse = {
+            lookUpCustomerProfiles: []
+        };
+    } else {
+        // existing customer mock
+        mockResponse = {
+            lookUpCustomerProfiles: [
+                {
+                    profileType: "ECOM",
+                    phoneExists: true
+                },
+                {
+                    profileType: "LOYALTY",
+                    phoneExists: true
+                }
+            ]
+        };
+    }
+
+    var hasExistingProfile = !empty(mockResponse.lookUpCustomerProfiles);
+
+    res.json({
+        success: true,
+        email: email,
+        state: hasExistingProfile
+            ? "CHALLENGED_USERNAME_PASSWORD"
+            : "GUEST_ALLOWED",
+        response: mockResponse
+    });
+
+    return next();
+});
 
 /**
  * CheckoutServices-ReadToken : The CheckoutServices-ReadToken endpoint reads the bluefin token id and post it to ShieldConex endpoints to returns the tokenized card number

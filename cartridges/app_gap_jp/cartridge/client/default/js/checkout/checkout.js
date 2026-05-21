@@ -1601,5 +1601,77 @@ function checkCreditCardExpiry() {
         }
     });
 });
+$('body').on('click', '.js-auth-server-email-continue', function () {
+    var $container = $(this).closest('.auth-server-customer');
+    var email = $container.find('.js-auth-server-email').val();
+    var lookupUrl = $container.data('email-lookup-url');
 
+    if (!email) {
+        alert('Please enter email address');
+        return;
+    }
+
+    $.ajax({
+        url: lookupUrl,
+        method: 'POST',
+        data: {
+            email: email
+        },
+        success: function (data) {
+            if (!data.success) {
+                alert(data.errorMessage || 'Email lookup failed');
+                return;
+            }
+
+            $container.find('.js-auth-server-login-email').val(data.email);
+            $container.find('.js-auth-server-guest-email').val(data.email);
+            $container.find('.js-auth-server-welcome-email').text(data.email);
+
+            $container.find('.js-auth-server-email-step').hide();
+
+            // Existing customer
+            if (data.state === 'CHALLENGED_USERNAME_PASSWORD') {
+                $container.find('.js-auth-server-login-form').show();
+                $container.find('.js-auth-server-guest-form').show();
+            } else {
+                // Guest only
+                $container.find('.js-auth-server-login-form').hide();
+                $container.find('.js-auth-server-guest-form').show();
+            }
+
+            $container.find('.js-auth-server-password-step').show();
+        },
+        error: function () {
+            alert('Email lookup request failed');
+        }
+    });
+});
+
+$('body').on('click', '.js-auth-server-use-another-email', function () {
+    var $container = $(this).closest('.auth-server-customer');
+
+    $container.find('.js-auth-server-password-step').hide();
+    $container.find('.js-auth-server-email-step').show();
+});
+
+$('body').on('submit', '.js-auth-server-login-form, .js-auth-server-guest-form', function (e) {
+    e.preventDefault();
+
+    var $form = $(this);
+    $.ajax({
+        url: $form.attr('action'),
+        method: 'POST',
+        data: $form.serialize(),
+        success: function (data) {
+            if (data.success && data.redirectUrl) {
+                window.location.href = data.redirectUrl;
+            } else {
+                alert(data.errorMessage || 'Authentication failed');
+            }
+        },
+        error: function () {
+            alert('Authentication request failed');
+        }
+    });
+});
 module.exports = exports;

@@ -144,7 +144,7 @@
                                 </div>
                             </isif>
                         </isif>
-                        <a href="${URLUtils.url('Login-CDPLlsiState')}" role="button" aria-pressed="true">
+                        <a href="${URLUtils.url('Login-LlsiAuthState')}" role="button" aria-pressed="true">
                             Call CDP LLSI State
                         </a>
 

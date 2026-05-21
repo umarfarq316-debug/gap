@@ -59,6 +59,13 @@ server.replace(
         var seoHelper = require("*/cartridge/scripts/helpers/seoHelper");
         seoHelper.getSeoPageTitle(req.pageMetaData, "checkout");
 
+        var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+
+        var authServerEnabled = AuthServerHelper.isEnabled();
+        var authServerLlsiState = null;
+
+        
+
         var currentBasket = BasketMgr.getCurrentBasket();
         if (currentBasket) {
             cartHelper.syncShipmentsForBopis(currentBasket);  // keep BOPIS structure
@@ -96,6 +103,9 @@ server.replace(
             cartHelper.removeInvalidCouponLineItem(currentBasket, viewData);
         }
         var currentCustomer = req.currentCustomer.raw;
+        if (authServerEnabled && currentStage === "customer" && !currentCustomer.authenticated) {
+            authServerLlsiState = AuthServerHelper.getLlsiState();
+        }
         var currentLocale = Locale.getLocale(req.locale.id);
         var preferredAddress;
 
@@ -191,11 +201,34 @@ server.replace(
 
                 // Only need to update email address in basket if start checkout from other page like cart or mini-cart
                 // and not on checkout page reload.
+                // if (!requestStage) {
+                //     Transaction.wrap(function () {
+                //         currentBasket.customerEmail = accountModel.profile.email;
+                //         orderModel.orderEmail = accountModel.profile.email;
+                //     });
+                // }
                 if (!requestStage) {
-                    Transaction.wrap(function () {
-                        currentBasket.customerEmail = accountModel.profile.email;
-                        orderModel.orderEmail = accountModel.profile.email;
-                    });
+                    var profileEmail = "";
+
+                    if (accountModel.profile && accountModel.profile.email) {
+                        profileEmail = accountModel.profile.email;
+                    } else if (accountModel.profile && accountModel.profile.emailAddress) {
+                        profileEmail = accountModel.profile.emailAddress;
+                    } else if (currentCustomer.profile && currentCustomer.profile.email) {
+                        profileEmail = currentCustomer.profile.email;
+                    } else if (req.currentCustomer.profile && req.currentCustomer.profile.email) {
+                        profileEmail = req.currentCustomer.profile.email;
+                    } else if (session.privacy.auth) {
+                        var authObj = JSONHelper.parse(session.privacy.auth);
+                        profileEmail = authObj.customerEmail || "";
+                    }
+
+                    if (!empty(profileEmail)) {
+                        Transaction.wrap(function () {
+                            currentBasket.customerEmail = profileEmail;
+                            orderModel.orderEmail = profileEmail;
+                        });
+                    }
                 }
             } else if (currentBasket.customerEmail) {
                 // Email address has already collected so fast forward to shipping stage
@@ -230,7 +263,7 @@ server.replace(
         var rewards = [];
         var CouponListModel = {};
         var isCRMEnabled = preferences.getBrandValueFromJson("isCRMEnabled");
-        var isCRMCustomer = currentCustomer.authenticated
+        var isCRMCustomer = currentCustomer.authenticated && currentCustomer.profile
             ? require("*/cartridge/scripts/util/object").getAttributeValue(currentCustomer.profile, "isCRMCustomer")
             : false;
 
@@ -297,7 +330,12 @@ server.replace(
                 serviceErrorMessage: require("*/cartridge/scripts/helpers/content").getUnavailableServiceErrorMessage(),
                 stage : pageId,
                 errMsg : errMsg,
-                hideAddress: hideAddress
+                hideAddress: hideAddress,
+                authServerEnabled: authServerEnabled,
+                authServerLlsiState: authServerLlsiState,
+                authServerAuthenticateUrl: URLUtils.url("CheckoutServices-AuthServerAuthenticate").toString(),
+                authServerGuestAuthenticateUrl: URLUtils.url("CheckoutServices-AuthServerGuestAuthenticate").toString(),
+                authServerEmailLookupUrl: URLUtils.url("CheckoutServices-AuthServerEmailLookup").toString()
             });
         } else {
             var StoreMgr = require("dw/catalog/StoreMgr");
@@ -331,7 +369,12 @@ server.replace(
                 stage : pageId,
                 errMsg : errMsg,
                 storeDetails: storeDetails,
-                hideAddress: hideAddress
+                hideAddress: hideAddress,
+                authServerEnabled: authServerEnabled,
+                authServerLlsiState: authServerLlsiState,
+                authServerAuthenticateUrl: URLUtils.url("CheckoutServices-AuthServerAuthenticate").toString(),
+                authServerGuestAuthenticateUrl: URLUtils.url("CheckoutServices-AuthServerGuestAuthenticate").toString(),
+                authServerEmailLookupUrl: URLUtils.url("CheckoutServices-AuthServerEmailLookup").toString()
             });
         }
 
