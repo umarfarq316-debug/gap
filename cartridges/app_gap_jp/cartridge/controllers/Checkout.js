@@ -208,25 +208,12 @@ server.replace(
                 //     });
                 // }
                 if (!requestStage) {
-                    var profileEmail = "";
+                    var customerProfile = req.currentCustomer.raw.profile;
 
-                    if (accountModel.profile && accountModel.profile.email) {
-                        profileEmail = accountModel.profile.email;
-                    } else if (accountModel.profile && accountModel.profile.emailAddress) {
-                        profileEmail = accountModel.profile.emailAddress;
-                    } else if (currentCustomer.profile && currentCustomer.profile.email) {
-                        profileEmail = currentCustomer.profile.email;
-                    } else if (req.currentCustomer.profile && req.currentCustomer.profile.email) {
-                        profileEmail = req.currentCustomer.profile.email;
-                    } else if (session.privacy.auth) {
-                        var authObj = JSONHelper.parse(session.privacy.auth);
-                        profileEmail = authObj.customerEmail || "";
-                    }
-
-                    if (!empty(profileEmail)) {
+                    if (customerProfile && customerProfile.email) {
                         Transaction.wrap(function () {
-                            currentBasket.customerEmail = profileEmail;
-                            orderModel.orderEmail = profileEmail;
+                            currentBasket.customerEmail = customerProfile.email;
+                            orderModel.orderEmail = customerProfile.email;
                         });
                     }
                 }

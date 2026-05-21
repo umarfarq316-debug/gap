@@ -870,7 +870,7 @@ server.post("AuthServerAuthenticate", server.middleware.https, function (req, re
         });
         return next();
     }
-    if (authResult.parsedResponse && authResult.parsedResponse.access_token) {
+    if (authResult.response && authResult.response.access_token) {
         AuthServerHelper.setAuthServerAccessToken(authResult.response, username);
     }
 

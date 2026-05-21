@@ -394,31 +394,36 @@ function createAuthenticatedSFCCSession(tokenResponse, email) {
         userID
     );
 
-    if (!authenticatedCustomerProfile) {
-        Transaction.wrap(function () {
+    Transaction.wrap(function () {
+        if (!authenticatedCustomerProfile) {
             var newCustomer = CustomerMgr.createExternallyAuthenticatedCustomer(
                 oauthProviderID,
                 userID
             );
 
             authenticatedCustomerProfile = newCustomer.getProfile();
+
+            if (!empty(email)) {
+                authenticatedCustomerProfile.setEmail(email);
+            }
+        } else if (empty(authenticatedCustomerProfile.email) && !empty(email)) {
             authenticatedCustomerProfile.setEmail(email);
+        }
+    });
+    var credentials = authenticatedCustomerProfile.getCredentials();
+
+    // checks if customer profile enabled and authenticate the customer externally
+    if (credentials.isEnabled()) {
+        Transaction.wrap(function () {
+            CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
         });
     }
-
-    if (!authenticatedCustomerProfile.getCredentials().isEnabled()) {
-        return { error: true };
-    }
-
-    Transaction.wrap(function () {
-        CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
-    });
-
     return {
         error: false,
-        profile: authenticatedCustomerProfile
+        customerEmail: authenticatedCustomerProfile.email
     };
 }
+
 function createGuestSFCCSession(email) {
     var BasketMgr = require("dw/order/BasketMgr");
     var Transaction = require("dw/system/Transaction");
