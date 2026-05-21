@@ -27,16 +27,15 @@
             <div class="card-body email-card coupons-block-container mb-1">
                 <div class="coupon-card d-flex w-100 h-100">
                     <isset name="isGapBrand" value="${reward.brandID == Resource.msg('label.input.brand.gap', 'forms', null) ? true: false}" scope="page" />
-                    <div class="image-wrapper d-flex">
-                        <img src="${reward.bannerImg}" alt="${reward.image}" class="main-image" />
-                        <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
-                            <isset name="couponBrandID" value="${brandID.trim().toLowerCase() + '-coupon'}" scope="page" />
-                            <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${brandID}" class="brand-image ${(reward.brandIDs.length === 2 && loopstatus.count === 1) ? 'right-30' : ''}" />
-                        </isloop>
-                    </div>
                     <div class="coupon-items ${!!reward.couponCode && !reward.inStore && 'd-flex flex-column justify-content-center'}">
                         <div class="coupon-name">
                             <isprint value="${reward.name}" />
+                        </div>
+                        <div class="brand-image-block d-flex align-items-start">
+                            <isloop items="${reward.brandIDs}" var="brandID" status="loopstatus">
+                                <isset name="couponBrandID" value="${brandID.trim().toLowerCase() + '-coupon'}" scope="page" />
+                                <img src="${URLUtils.staticURL('/images/brand/' + couponBrandID +'.svg')}" alt="${brandID}" class="brand-image ${(reward.brandIDs.length === 2 && loopstatus.count === 1) ? 'right-30' : ''}" />
+                            </isloop>
                         </div>
                         <isif condition="${!!reward.couponCode && !reward.inStore}">
                             <div class="coupon-code d-flex flex-column">
@@ -47,6 +46,16 @@
                         <div class="coupon-expire-date d-flex gap-1">
                             <span class="c-label"> <isprint value="${Resource.msg("reward.expiry.date", "account", null)}" /> </span>
                             <span class="c-value"> <isprint value="${reward.expiryDate}" encoding="on" /> </span>
+                        </div>
+                        <div class="w-100 d-flex align-items-center">
+                            <a href="${URLUtils.url('Account-CouponDetail', 'couponID', reward.offerResponseId)}"
+                                class="coupon-detail-link overlay-click-disabled btn ${reward.expired ? 'link coupon-details': 'inverted'}"
+                                aria-label="${Resource.msg("label.coupons.view","account",null)}"
+                                data-title="${Resource.msg('label.coupon.detail','account',null)}"
+                                data-coupon-id="${reward.offerResponseId}"
+                            >
+                                <isprint value="${Resource.msg("label.coupons.view.text","account",null)}" /> 
+                            </a>
                         </div>
                     </div>
                 </div>
