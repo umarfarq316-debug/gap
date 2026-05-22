@@ -239,6 +239,21 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             if (rescode !== 400) {
                 error = false;
             }
+
+            var hasGiftCard = false;
+            var paymentInstruments = order.getPaymentInstruments();
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var paymentMethod = paymentInstruments[i].paymentMethod;
+                if (paymentMethod === "GIFT_CARD") {
+                    hasGiftCard = true;
+                }
+            }
+            
+            if (hasGiftCard) {
+                Logger.error("Giftcard authorization failed for Order No: {0}. Hard declining the order.", orderNumber);
+                error = true;
+            }
+
             if (!isApplePayOrder) {
                 var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
                 cancelAuthStatusHelper.cancelAuthorization(order);
