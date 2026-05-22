@@ -8,6 +8,7 @@ var preferenceHelper = require("*/cartridge/scripts/helpers/preference");
 var Enums = require("*/cartridge/scripts/helpers/enum");
 var preferences = require("*/cartridge/scripts/helpers/preference");
 var JSONHelper = require("*/cartridge/scripts/helpers/json");
+var Resource = require('dw/web/Resource');
 
 function buildGiftCardRequest(vaultEntries) {
     var giftCardNumber, pin;
@@ -31,14 +32,33 @@ function buildGiftCardRequest(vaultEntries) {
     };
 }
 
+function checkDuplicateGiftCard(vaultEntries, currentBasket) {
+    var giftCardNumber = vaultEntries[0].vaultId;
+    var paymentInstruments = currentBasket.getPaymentInstruments("GIFT_CARD");
+    var iterator = paymentInstruments.iterator();
+    while (iterator.hasNext()) {
+        var existingPI = iterator.next();
+        var existingGC = String(existingPI.paymentTransaction.custom.giftcardNumber).trim().toUpperCase();
+
+        if (existingGC === giftCardNumber) {
+            return {
+                error: true,
+                isFullAmountGC: false,
+                isDuplicateGC: true,
+                errorMessage: Resource.msg('error.giftcard.duplicate', 'checkout', null)
+            };
+        }
+    }
+    return { error: false };
+}
+
 /**
 * Calls GAPTech Gift Card API to check gift card balance and returns the response
 * @param {Object} giftCardRequest - request object containing gift card and context properties
 * @returns {Object}
 */
-function checkGiftCardBalance(giftCardRequest) {
+function checkGiftCardBalance(giftCardRequest, currentBasket) {
     try {
-        var BasketMgr = require("dw/order/BasketMgr");
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var accessToken = AuthHelper.getOAuthAccessToken();
         var headers = {
@@ -51,7 +71,6 @@ function checkGiftCardBalance(giftCardRequest) {
             headers.Authorization = "Bearer " + accessToken;
         }
 
-        var currentBasket = BasketMgr.getCurrentBasket();
         var customer_id = paymentRequestDataHelper.getExternalCustomerID(currentBasket.customer);
         var paymentApiAttributes = JSON.parse(preferenceHelper.getValue("paymentApiAttributes"));
         var response = GapServicesManager.post(APIConstants.GAPTech_GIFT_CARD_POST)
@@ -128,5 +147,6 @@ function vaultEntries(giftCardNumber, pin) {
 module.exports = {
     checkGiftCardBalance: checkGiftCardBalance,
     vaultEntries: vaultEntries,
-    buildGiftCardRequest: buildGiftCardRequest
+    buildGiftCardRequest: buildGiftCardRequest,
+    checkDuplicateGiftCard: checkDuplicateGiftCard
 };

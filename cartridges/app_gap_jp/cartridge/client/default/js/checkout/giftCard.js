@@ -43,6 +43,7 @@ module.exports = function () {
                             expiry_date: response.expiry_date,
                             gift_card_identifier: response.gift_card_identifier,
                             giftCardNumber: response.giftCardNumber,
+                            giftCardPin: response.giftCardPin,
                             response_code: response.response_code
                         }));
 
@@ -87,7 +88,8 @@ module.exports = function () {
             gcBalance: gcBalanceData.balance,
             gcExpiryDate: gcBalanceData.expiry_date,
             gcIdentifier: gcBalanceData.gift_card_identifier,
-            gcResponseCode: gcBalanceData.response_code
+            gcResponseCode: gcBalanceData.response_code,
+            giftCardPin: gcBalanceData.giftCardPin
         }
         $modal.spinner().start();
         $.ajax({
