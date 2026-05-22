@@ -51,8 +51,6 @@ function Handle(basket, paymentInformation, paymentMethodID) {
         };
     }
 
-    var giftCardRequest = giftCardHelper.buildGiftCardRequest(paymentInformation.vaultEntries);
-
     var availableBalance = parseFloat(paymentInformation.gcBalance);
     var expiryDate = paymentInformation.expiry_date;
 
@@ -90,7 +88,7 @@ function Handle(basket, paymentInformation, paymentMethodID) {
                 });
             paymentInstrument.paymentTransaction.custom.transactionCode = paymentInformation.response_code;
             paymentInstrument.paymentTransaction.custom.giftcardLastFour = paymentInformation.giftCardNumber ? String(paymentInformation.giftCardNumber).slice(-4) : paymentInformation.gcLastFour;
-            paymentInstrument.paymentTransaction.custom.giftCardPin = giftCardRequest.pin;
+            paymentInstrument.paymentTransaction.custom.giftCardPin = paymentInformation.giftCardPin;
         });
 
         if (paymentInformation.gcBalance >= remainingAmount.value) {

@@ -22,6 +22,7 @@ var Logger = require('dw/system/Logger');
  * @returns {json} - success status and processor response
  */
 server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, res, next) {
+    var BasketMgr = require("dw/order/BasketMgr");
     var giftCardNumber = req.form.giftCardNumber;
     var giftCardPIN = req.form.giftCardPin;
     try {
@@ -34,14 +35,25 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
         Logger.error("VaultEntries exception Error: {0}, Stack: {1}", error.message, error.stack);
         return res.json({ success: false, message: error.message });
     }
-    
+
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var giftCardRequest = giftCardHelper.checkDuplicateGiftCard(vaultEntriesResult, currentBasket);   
+    if (giftCardRequest.error) {
+        res.json({
+            success: false,
+            result: giftCardRequest
+        });
+        return next();
+    }
+
     var giftCardRequest = giftCardHelper.buildGiftCardRequest(vaultEntriesResult);
 
     var result = {error: false, errorMessage: ''};
     if (!empty(vaultEntriesResult)) {
-        result = giftCardHelper.checkGiftCardBalance(giftCardRequest);
+        result = giftCardHelper.checkGiftCardBalance(giftCardRequest, currentBasket);
     }
     if (!empty(result.header) && result.header.status !== 'FAIL') {
+        var giftCardPin = vaultEntriesResult[1] && vaultEntriesResult[1].index === 1 ? vaultEntriesResult[1].vaultId : null;
         res.json ({
             success: !result.error,
             giftCardNumber: result.balance_response_details[0].last_four,
@@ -49,6 +61,7 @@ server.post('BalanceCheck', csrfProtection.validateAjaxRequest, function (req, r
             expiry_date: result.balance_response_details[0].expiry_date,
             gift_card_identifier: result.balance_response_details[0].gift_card_identifier,
             response_code: result.balance_response_details[0].response_code,
+            giftCardPin: giftCardPin,
             vaultEntriesResult: vaultEntriesResult
         });
     } else {
@@ -91,7 +104,8 @@ server.post('ApplyGiftCard', csrfProtection.validateAjaxRequest, function (req, 
             gcBalance: req.form.gcBalance,
             expiry_date: req.form.gcExpiryDate,
             gift_card_identifier: req.form.gcIdentifier,
-            response_code: req.form.gcResponseCode
+            response_code: req.form.gcResponseCode,
+            giftCardPin: req.form.giftCardPin
         };
         // Calling the payment processor to create the payment instrument
         result = HookMgr.callHook('app.payment.processor.handle.' + processor.ID.toLowerCase(), 'Handle', currentBasket, paymentInfo, "GIFT_CARD");
