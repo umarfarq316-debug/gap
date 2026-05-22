@@ -345,6 +345,14 @@ server.replace(
                     accountModel
                 );
 
+                var lastFourDigits = billingData.paymentInformation ? billingData.paymentInformation.cardNumber.value.slice(-4) : ""
+                var isSavedCardMatched = false;
+                if (accountModel.customerPaymentInstruments) {
+                    isSavedCardMatched = accountModel.customerPaymentInstruments.some((instrument) => {
+                        return instrument.creditCardLastFourDigits === lastFourDigits;
+                    });
+                }
+
                 delete billingData.paymentInformation;
 
                 res.json({
@@ -352,6 +360,7 @@ server.replace(
                     customer: accountModel,
                     order: basketModel,
                     form: billingForm,
+                    isSavedCardMatched: isSavedCardMatched,
                     error: false
                 });
             });
