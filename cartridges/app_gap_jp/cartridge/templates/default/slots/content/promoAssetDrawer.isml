@@ -65,7 +65,12 @@
                                 <isif condition="${!empty(bannerOverlayPromotionId)}">
                                     <isset name="promoInfo" value="${promotionMgr.getPromotion(bannerOverlayPromotionId)}" scope="page" />
                                 </isif>
-                                <div class="promo-btn" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
+                                <div class="promo-btn ${(
+                                            (promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1) ||
+                                            promoTileAssetCustomAttributes.textOnlyCTA1 ||
+                                            (promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink2 && promoTileAssetCustomAttributes.ctaText2) ||
+                                            (promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.overlayButtonText)
+                                        ) ? '' : 'd-none'}" <isif condition="${(bannerOverlayContentAssetId != null)}"> ${'data-url=' + URLUtils.url('Content-GetAssetContent', 'cid', bannerOverlayContentAssetId)} </isif>>
                                     <isif condition="${promoTileAssetCustomAttributes && promoTileAssetCustomAttributes.ctaLink1 && promoTileAssetCustomAttributes.ctaText1}">
                                         <a class="code-btn" href="${promoTileAssetCustomAttributes.ctaLink1}">
                                             <isprint value="${promoTileAssetCustomAttributes.ctaText1}" encoding="on" />
