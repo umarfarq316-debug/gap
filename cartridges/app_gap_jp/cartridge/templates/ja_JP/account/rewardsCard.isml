@@ -39,6 +39,12 @@
                                 </isloop>
                             </div>
                         </div>
+                        <isif condition="${!!reward.couponCode && !reward.inStore}">
+                            <div class="coupon-code d-flex flex-column">
+                                <span class="c-label"> <isprint value="${Resource.msg("reward.coupon.code", "account", null)}" /> </span>
+                                <span class="c-value"> <isprint value="${reward.couponCode}" encoding="on" /> </span>
+                            </div>
+                        </isif>
                         <div class="coupon-expire-date d-flex gap-1">
                             <span class="c-label"> <isprint value="${Resource.msg("reward.expiry.date", "account", null)}" /> </span>
                             <span class="c-value"> <isprint value="${reward.expiryDate}" encoding="on" /> </span>
