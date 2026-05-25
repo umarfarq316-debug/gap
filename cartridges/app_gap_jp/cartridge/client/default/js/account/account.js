@@ -277,13 +277,21 @@ $(document).ready(function () {
                         $('#applied-giftcard-expiry').text($expiryDate);
                         if (new Date($expiryDate) < new Date()) {
                             $('#expiry-date-error').removeClass('d-none');
+                        } else {
+                            $('#expiry-date-error').addClass('d-none');
+                        }
+                        if (response.balance == 0) {
+                            $('#zero-balance-error').removeClass('d-none');
+                        } else {
+                            $('#zero-balance-error').addClass('d-none');
                         }
                         $('.return-to-balance__lookup__form').removeClass('d-none');
                         $('#balance__lookup__error').addClass('d-none');
                     }
                     else {
                         $('#balance__lookup__error').removeClass('d-none');
-                        //$giftCardForm[0].reset();
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('CARD#(19桁)、またはPIN#(4桁)が正しくありません。ご確認の上もう一度お試しください。');
+                        $giftCardForm[0].reset();
                     }
                 },
                 complete: function () {
