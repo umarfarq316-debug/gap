@@ -519,6 +519,7 @@ module.exports = {
             $(".selected-payment").trigger("click");
             $(".user-payment-instruments").removeClass("checkout-hidden");
             $(".credit-card-form").addClass("checkout-hidden");
+            $(".select-credit-card-text").show();
         });
     },
 
