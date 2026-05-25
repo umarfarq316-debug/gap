@@ -75,7 +75,7 @@ MarigoldCoupon.prototype.init = function () {
         this.name = coupon.offer.label;
         this.notes = coupon.offer.details;
         this.content = coupon.offer.body;
-        this.brandIDs = brandArray;
+        this.brandIDs = brandArray.reverse();
         this.applicableOnCurrentBasket = applicableBrands.some(brand => availableCouponCategories.map(couponCategory => couponCategory.toUpperCase()).includes(brand));
         this.active = new Date(coupon.usage_end_date) > new Date();
         this.expiryDate = coupon.usage_end_date.split("T")[0].replace(/-/g, "/");

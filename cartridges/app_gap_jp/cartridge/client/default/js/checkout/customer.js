@@ -178,7 +178,7 @@ module.exports = {
         });
 
         $(document).on("click", ".coupon-detail-link", function (e) {
-            if (['Account-Rewards', 'rewards'].includes(action)) {
+            if (['Account-Rewards', 'rewards', 'Account-Show', 'profileinfo'].includes(action)) {
                 return;
             }
 
