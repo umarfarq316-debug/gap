@@ -658,10 +658,10 @@ server.get("CRMLogin", function (req, res, next) {
     return next();
 });
 
-server.get("CDPLlsiState", server.middleware.https, function (req, res, next) {
-    var CDPAuthHelper = require("*/cartridge/scripts/helpers/CDPAuthHelper");
+server.get("LlsiAuthState", server.middleware.https, function (req, res, next) {
+    var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
 
-    var stateResponse = CDPAuthHelper.getLlsiState();
+    var stateResponse = AuthServerHelper.getLlsiState();
 
     res.json({
         success: !stateResponse.error,

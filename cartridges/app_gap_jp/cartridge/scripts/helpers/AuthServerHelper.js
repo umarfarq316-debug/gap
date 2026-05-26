@@ -79,26 +79,37 @@ function buildLlsiHeaders() {
         ? cookieUtils.getExternalCustomerIdCookie()
         : "";
 
-    var sriCookie = cookieUtils.getCookie("sricookie");
-    var sessionTokenCookie = cookieUtils.getCookie("session_token");
+    var sessionToken = cookieUtils.getSessionTokenCookie();
 
-    var psri = sriCookie ? sriCookie.value : "";
-    var sessionToken = sessionTokenCookie ? sessionTokenCookie.value : "";
-
+    var tmxCookie = cookieUtils.getCookie("tmxSessionID");
+    var tmxSessionID = tmxCookie ? tmxCookie.value : "";
     // required
     addHeader(headers, "unknownShopperId", session.sessionID);
-
+    if (!empty(tmxSessionID)) {
+        addHeader(headers, "tmxSessionId", tmxSessionID);
+    }
     // optional
     if (!empty(externalCustomerId)) {
         addHeader(headers, "externalCustomerId", externalCustomerId);
     }
-
-    if (!empty(psri)) {
-        addHeader(headers, "psri", psri);
-    }
-
     if (!empty(sessionToken)) {
         addHeader(headers, "sessionToken", sessionToken);
+    }
+
+    return headers;
+}
+
+function buildGuestHeaders() {
+    var headers = getBaseHeaders();
+
+    var externalCustomerId = cookieUtils.getExternalCustomerIdCookie
+        ? cookieUtils.getExternalCustomerIdCookie()
+        : "";
+
+    addHeader(headers, "unknownShopperId", session.sessionID);
+    // optional
+    if (!empty(externalCustomerId)) {
+        addHeader(headers, "externalCustomerId", externalCustomerId);
     }
 
     return headers;
@@ -170,7 +181,7 @@ function getLlsiState() {
         if (result.state === "COMPLETE"
             && result.token_response) {
 
-            saveNativeTokenResponse(result.token_response);
+            // saveNativeTokenResponse(result.token_response); need to 
         }
 
         result.error = false;
@@ -198,6 +209,53 @@ function getAccessToken() {
     return authObj && authObj.accessToken
         ? authObj.accessToken
         : null;
+}
+
+function setAuthServerAccessToken(response, customerEmail) {
+    var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
+
+    authObj.token_id = response.token_id;
+    authObj.expires_in = Math.floor((new Date().getTime()) / 1000) + response.expires_in;
+
+
+    // As per Confluence: access_token and jwt are separate session keys
+    session.privacy.accessToken = response.access_token || "";
+    session.privacy.jwt = response.jwt || "";
+
+    if (!empty(response.external_customer_id)) {
+        cookieUtils.setExternalCustomerIdCookie(response.external_customer_id); // cam_id
+    }
+
+    if (!empty(response.session_token) && cookieUtils.setSessionTokenCookie) {
+        cookieUtils.setSessionTokenCookie(response.session_token); // sessionToken cookie
+    }
+    
+    if (!empty(customerEmail)) {
+        authObj.customerEmail = customerEmail;
+    }
+
+    session.privacy.auth = JSONHelper.stringify(authObj);
+
+    return authObj;
+}
+function setGuestAccessToken(response) {
+    var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
+
+    authObj.token_id = response.token_id;
+    authObj.expires_in = Math.floor((new Date().getTime()) / 1000) + response.expires_in;
+
+
+    // As per Confluence: access_token and jwt are separate session keys
+    session.privacy.accessToken = response.access_token || "";
+    session.privacy.jwt = response.jwt || "";
+
+    if (!empty(response.external_customer_id)) {
+        cookieUtils.setExternalCustomerIdCookie(response.external_customer_id); // cam_id
+    }
+
+    session.privacy.auth = JSONHelper.stringify(authObj);
+
+    return authObj;
 }
 
 function refreshToken(authObj) {
@@ -245,7 +303,145 @@ function revokeToken() {
 
     return response;
 }
+function authenticateCustomer(username, password) {
+    var AuthHelper = require("*/cartridge/scripts/login/auth");
+    if (empty(username) || empty(password)) {
+        return {
+            error: true,
+            errorMessage: "Username or password missing"
+        };
+    }
 
+    var response = AuthServerService.callNativeAuthenticate(
+        getBaseHeaders(),
+        {
+            username: username,
+            password: password
+        },
+        getClient()
+    );
+
+    if (!response || response.error || empty(response.response)) {
+        return {
+            error: true,
+            responseCode: response ? response.responseCode : null,
+            rawResponse: response ? response.response : null
+        };
+    }
+
+    var parsedResponse;
+    try {
+        parsedResponse = JSONHelper.parse(response.response);
+        //we have to authenticate against salesforce session
+    } catch (e) {
+        Logger.error(
+            "Auth Server Authenticate raw response parse failed. Status={0}, Response={1}",
+            response.responseCode,
+            response.response
+        );
+
+        return {
+            error: true,
+            responseCode: response.responseCode,
+            rawResponse: response.response
+        };
+    }
+    
+    // if (parsedResponse && parsedResponse.access_token) {
+    //     var authObject = setAuthServerAccessToken(parsedResponse, username);
+    //     var authObjectt = authObject;
+    //     // saveNativeTokenResponse(parsedResponse);
+    // }
+
+    return {
+        error: false,
+        response: parsedResponse
+    };
+}
+
+function authenticateGuest(username) {
+    var response = AuthServerService.callNativeGuestAuthenticate(
+        buildGuestHeaders(),
+        {
+            username: username
+        },
+        getClient()
+    );
+
+    if (!response || response.error || empty(response.response)) {
+        return { error: true };
+    }
+
+    var parsed = JSONHelper.parse(response.response);
+
+    return { error: false, response: parsed };
+}
+
+function createAuthenticatedSFCCSession(tokenResponse, email) {
+    var CustomerMgr = require("dw/customer/CustomerMgr");
+    var Transaction = require("dw/system/Transaction");
+    var Enums = require("*/cartridge/scripts/helpers/enum");
+
+    var userID = tokenResponse.external_customer_id;
+    var oauthProviderID = Enums.OAuthProviders.GAP_REG_USER_AUTHENTICATION;
+
+    if (empty(userID)) {
+        return { error: true };
+    }
+
+    var authenticatedCustomerProfile = CustomerMgr.getExternallyAuthenticatedCustomerProfile(
+        oauthProviderID,
+        userID
+    );
+
+    Transaction.wrap(function () {
+        if (!authenticatedCustomerProfile) {
+            var newCustomer = CustomerMgr.createExternallyAuthenticatedCustomer(
+                oauthProviderID,
+                userID
+            );
+
+            authenticatedCustomerProfile = newCustomer.getProfile();
+
+            if (!empty(email)) {
+                authenticatedCustomerProfile.setEmail(email);
+            }
+        } else if (empty(authenticatedCustomerProfile.email) && !empty(email)) {
+            authenticatedCustomerProfile.setEmail(email);
+        }
+    });
+    var credentials = authenticatedCustomerProfile.getCredentials();
+
+    // checks if customer profile enabled and authenticate the customer externally
+    if (credentials.isEnabled()) {
+        Transaction.wrap(function () {
+            CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
+        });
+    }
+    return {
+        error: false,
+        customerEmail: authenticatedCustomerProfile.email
+    };
+}
+
+function createGuestSFCCSession(email) {
+    var BasketMgr = require("dw/order/BasketMgr");
+    var Transaction = require("dw/system/Transaction");
+
+    var basket = BasketMgr.getCurrentBasket();
+
+    if (!basket || empty(email)) {
+        return { error: true };
+    }
+
+    Transaction.wrap(function () {
+        basket.setCustomerEmail(email);
+    });
+
+    session.privacy.isGuestCheckout = true;
+
+    return { error: false };
+}
 module.exports = {
     isEnabled: isEnabled,
     getClient: getClient,
@@ -254,5 +450,11 @@ module.exports = {
     saveNativeTokenResponse: saveNativeTokenResponse,
     getAccessToken: getAccessToken,
     refreshToken: refreshToken,
-    revokeToken: revokeToken
+    revokeToken: revokeToken,
+    authenticateCustomer: authenticateCustomer,
+    authenticateGuest: authenticateGuest,
+    createAuthenticatedSFCCSession: createAuthenticatedSFCCSession,
+    createGuestSFCCSession: createGuestSFCCSession,
+    setAuthServerAccessToken: setAuthServerAccessToken,
+    setGuestAccessToken: setGuestAccessToken
 };
