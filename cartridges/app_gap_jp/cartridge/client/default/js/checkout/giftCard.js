@@ -34,10 +34,10 @@ module.exports = function () {
                         $('#vaultEntries').val(JSON.stringify(response.vaultEntriesResult));
                         $('#balance__lookup__error').addClass('d-none');
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
-                        if (response.balance == 0) {
+                        if (response.balance == 0 || new Date($expiryDate) < new Date()) {
                             $('#giftcard-zero-balance-alert').removeClass('d-none');
                         }
-                        
+
                         $('#gcBalanceData').val(JSON.stringify({
                             balance: response.balance,
                             expiry_date: response.expiry_date,
@@ -47,9 +47,9 @@ module.exports = function () {
                             response_code: response.response_code
                         }));
 
-                        if (new Date($expiryDate) < new Date()) {
-                            $('#expiry-date-error').removeClass('d-none');
-                        }
+                        // if (new Date($expiryDate) < new Date()) {
+                        //     $('#expiry-date-error').removeClass('d-none');
+                        // }
 
                         if (response.balance > 0 && new Date($expiryDate) >= new Date()) {
                             $('#gift-card-add-form').addClass('d-none');
@@ -59,10 +59,12 @@ module.exports = function () {
                             $('#applied-giftcard-expiry').text($expiryDate);
                             $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
                         }
+                    } else if (response.result && response.result.error && response.result.isDuplicateGC) {
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('このギフトカードはすでに登録されています。');
                     } else {
                         //$giftCardForm[0].reset();
                         $('#giftcard-zero-balance-alert, #expiry-date-error').addClass('d-none');
-                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('入力されたCARD#またはPIN#が正しくありません。内容をご確認のうえ、もう一度入力してください。');
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('CARD#(19桁)、またはPIN#(4桁)が正しくありません。ご確認の上もう一度お試しください。');
                     }
                 },
                 complete: function () {

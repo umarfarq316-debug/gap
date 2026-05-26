@@ -165,6 +165,9 @@ module.exports = {
                 }
                 if (this.validity.valueMissing && $(this).data("missing-error")) {
                     validationMessage = $(this).data("missing-error");
+                    if($(this).attr('id') ==='giftCardNumber' || $(this).attr('id') ==='giftCardPin') {
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('番号を入力して下さい。');
+                    }
                 }
                 if (this.validity.valueError && $(this).data("invalid-number")) {
                     validationMessage = $(this).data("invalid-number");
