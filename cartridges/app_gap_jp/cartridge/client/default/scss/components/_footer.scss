@@ -334,7 +334,13 @@ footer {
 
     .back-to-top {
         @include media-breakpoint-down(lg) {
-            bottom: rem-calc(120);
+            bottom: rem-calc(100);
+        }
+    }
+    .embeddedMessagingConversationButtonWrapper .embeddedMessagingConversationButton {
+        @include media-breakpoint-down(lg) {
+            bottom: 160px;
+            right: 18px;
         }
     }
 
