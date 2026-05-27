@@ -101,7 +101,9 @@
                             <h1 class="section-title d-none">
                                 ${Resource.msg('return.order.select.label', 'returnRequest', null)}
                             </h1>
-                            <div class="orders-container d-flex flex-column gap-3 py-2"></div>
+                            <div class="orders-container d-flex flex-column gap-3 py-2"
+                                data-no-orders-msg="${Resource.msg('return.order.noRecentOrders', 'returnRequest', null)}"
+                                data-error-msg="${Resource.msg('return.order.loadError', 'order', null)}"></div>
                             <input type="text" name="orderNo" value=""
                                 class="custom-order-no d-flex flex-column justify-content-center align-items-start px-2 py-1 d-none"
                                 placeholder="${Resource.msg('return.order.id.label', 'returnRequest', null)}" maxlength="8"

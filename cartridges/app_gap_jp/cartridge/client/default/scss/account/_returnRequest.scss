@@ -280,3 +280,20 @@
         }
     }
 }
+
+.order-details-page {
+    .order-list-container {
+        .order-return a {
+            font-family: "Helvetica Neue";
+            letter-spacing: rem-calc(0.28);
+        }
+
+        .back-to-login {
+            font-family: "Helvetica Neue";
+            a {
+                line-height: rem-calc(24);
+                letter-spacing: rem-calc(0.28);
+            }
+        }
+    }
+}

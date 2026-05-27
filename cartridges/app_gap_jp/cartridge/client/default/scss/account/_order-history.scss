@@ -203,10 +203,11 @@
     }
 }
 
+.order-history-page {
+    margin-bottom: rem-calc(56);
+}
 .order-history-page,
 .order-details-page {
-    margin-bottom: rem-calc(56);
-
     @include media-breakpoint-up(md) {
         margin-bottom: rem-calc(88);
     }
@@ -226,6 +227,10 @@
     .card-summary {
         margin: rem-calc(0 0 16 0);
     }
+}
+
+.order-details-page {
+    margin-bottom: rem-calc(80);
 }
 
 .order-history-page {

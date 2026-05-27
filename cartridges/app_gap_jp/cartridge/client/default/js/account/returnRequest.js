@@ -33,6 +33,8 @@ function loadSmariOrders() {
     var $container = $(".smari-orders");
     var $list = $container.find(".orders-container");
     var url = $(".js-get-orders-url").val();
+    var noOrdersMsg = $list.data("no-orders-msg");
+    var errorMsg = $list.data("error-msg");
 
     $container.removeClass("d-none");
     $list.html('<div class="spinner-border"></div>');
@@ -46,10 +48,10 @@ function loadSmariOrders() {
                 return;
             }
 
-            $list.html("<p>No recent orders found.</p>");
+            $list.html(noOrdersMsg);
         },
         error: function () {
-            $list.html("<p>Error loading orders.</p>");
+            $list.html(errorMsg);
         },
     });
 }
