@@ -1,12 +1,32 @@
 "use strict";
 
+function toggleError(show) {
+    var $error = $(".return-error-message");
+    if (show) {
+        $error.removeClass("d-none").addClass("d-flex");
+        return;
+    }
+    $error.removeClass("d-flex").addClass("d-none");
+}
+
+function toggleVendorError(show) {
+    var $error = $(".error-msg-vendor");
+    if (show) {
+        $error.removeClass("d-none");
+        return;
+    }
+    $error.addClass("d-none");
+}
+
 function resetToDefaultState() {
     var $form = $("form.return-form");
 
-    $form.find('input[name="vendor"][value="yamato"]').prop("checked", true);
+    $form.find('input[name="vendor"]').prop("checked", false);
     $(".smari-orders").addClass("d-none");
     $form.find('input[name="orderNo"]').prop("checked", false).prop("disabled", false);
     $form.find(".custom-order-no").addClass("d-none").val("");
+    window.scrollTo(0, 0);
+    $(".form-options").removeClass("form-options-loading");
 }
 
 function loadSmariOrders() {
@@ -79,19 +99,11 @@ function renderOrders(response, $container) {
 }
 
 $(document).ready(function () {
-
-    $(window).on("pageshow", function (event) {
-        if (event.originalEvent && event.originalEvent.persisted) {
-            resetToDefaultState();
-        }
-    });
-
-    const navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
-    if (navEntries.length && navEntries[0].type === "back_forward") {
-        resetToDefaultState();
-    }
+    resetToDefaultState();
 
     $(document).on("input", ".custom-order-no", function () {
+        toggleError(false);
+
         var value = $(this)
             .val()
             .replace(/[^a-zA-Z0-9]/g, "");
@@ -112,6 +124,9 @@ $(document).ready(function () {
     });
 
     $('input[name="vendor"]').on("change", function () {
+        toggleError(false);
+        toggleVendorError(false);
+
         var selectedVendor = $(this).val();
 
         if (selectedVendor === "smari") {
@@ -122,10 +137,13 @@ $(document).ready(function () {
         $(".smari-orders").addClass("d-none");
         $('.section-title').addClass('d-none');
         $('input[name="orderNo"]').prop("checked", false);
-        $(".custom-order-no").addClass("d-none").val("");
+        $(".custom-order-no").removeClass('error').addClass("d-none").val("");
+        $('.custom-order-no-error-msg').addClass('d-none');
     });
 
     $(document).on("change", 'input[name="orderNo"]', function () {
+        toggleError(false);
+
         var selected = $('input[name="orderNo"]:checked').val();
 
         if (selected === "other") {
@@ -133,11 +151,15 @@ $(document).ready(function () {
             return;
         }
 
-        $(".custom-order-no").addClass("d-none").val("");
+        $(".custom-order-no").removeClass('error').addClass("d-none").val("");
+        $('.custom-order-no-error-msg').addClass('d-none');
     });
 
     $("form.return-form").on("submit", function (event) {
         event.preventDefault();
+
+        toggleError(false);
+        toggleVendorError(false);
 
         var $form = $(this);
         var actionUrl = $form.attr("action");
@@ -146,10 +168,15 @@ $(document).ready(function () {
         var selectedOrder = $form.find('input[name="orderNo"]:checked').val();
 
         if (!selectedVendor) {
+            toggleVendorError(true);
+            toggleError(true);
             return;
         }
 
+        toggleVendorError(false);
+
         if (selectedVendor === "smari" && !selectedOrder) {
+            toggleError(true);
             return;
         }
 
@@ -159,6 +186,9 @@ $(document).ready(function () {
             var customOrder = $form.find(".custom-order-no").val();
 
             if (!customOrder || customOrder.length < 7 || customOrder.length > 8) {
+                toggleError(true);
+                $(".custom-order-no").addClass('error');
+                $('.custom-order-no-error-msg').removeClass('d-none');
                 return;
             }
 

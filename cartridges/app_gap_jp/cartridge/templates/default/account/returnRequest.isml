@@ -1,3 +1,4 @@
+<isinclude template="/components/modules" />
 <isset name="brandHelper" value="${require('*/cartridge/scripts/helpers/brand')}" scope="page" />
 <isset name="isGapBrand" value="${brandHelper.isGAPBrand()}" scope="page" />
 <isset name="brandID" value="${brandHelper.getActiveBrandId()}" scope="page" />
@@ -40,18 +41,28 @@
                     </a>
                 </div>
 
-                <form class="return-form" method="POST" action="${URLUtils.url('Account-SubmitReturnRequest')}">
+                <form class="return-form" autocomplete="off" method="POST" action="${URLUtils.url('Account-SubmitReturnRequest')}">
                     <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
                     <div class="form-group">
-                        <h1 class="title mb-2">
-                            ${Resource.msg('return.vendor.label', 'returnRequest', null)}
-                        </h1>
+                        <div class="return-error-message d-none px-0 mb-2 gap-1 align-items-center">
+                            <isinlinesvg svg_src="icon-close-red" svg_width="16" />
+                            <span class="error-msg">
+                                ${Resource.msg('error.required.selection', 'returnRequest', null)}
+                            </span>
+                        </div>
+                        <div class="title-block mb-2 d-flex flex-column">
+                            <h1 class="title">
+                                ${Resource.msg('return.vendor.label', 'returnRequest', null)}
+                            </h1>
+                            <span class="error-msg-vendor d-none">
+                                ${Resource.msg('error.return.vendor.required', 'returnRequest', null)}
+                            </span>
+                        </div>
 
-                        <div class="form-options">
+                        <div class="form-options form-options-loading">
                             <div class="option">
                                 <div class="info">
-                                    <input type="radio" name="vendor" id="yamato" value="yamato" class="radio_btn"
-                                        checked />
+                                    <input type="radio" name="vendor" id="yamato" value="yamato" class="radio_btn" autocomplete="off" />
                                     <span class="label">
                                         ${Resource.msg('return.vendor.yamato', 'returnRequest', null)}
                                     </span>
@@ -67,7 +78,7 @@
                             </div>
                             <div class="option">
                                 <div class="info">
-                                    <input type="radio" name="vendor" id="smari" value="smari" class="radio_btn" />
+                                    <input type="radio" name="vendor" id="smari" value="smari" class="radio_btn" autocomplete="off" />
                                     <span class="label">
                                         ${Resource.msg('return.vendor.smari', 'returnRequest', null)}
                                     </span>
@@ -96,10 +107,13 @@
                                 placeholder="${Resource.msg('return.order.id.label', 'returnRequest', null)}" maxlength="8"
                                 pattern="[A-Za-z0-9]{7,8}" autocomplete="off"
                                 inputmode="text" />
+                            <span class="custom-order-no-error-msg d-none px-2">
+                                ${Resource.msg('error.orderid.required', 'returnRequest', null)}
+                            </span>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 return-process-btn mt-4">
+                    <button type="submit" class="btn btn-primary rounded-0 w-100 return-process-btn mt-4">
                         ${Resource.msg('return.cta.submit', 'returnRequest', null)}
                     </button>
                 </form>

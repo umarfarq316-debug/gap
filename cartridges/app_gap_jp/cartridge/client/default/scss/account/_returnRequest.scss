@@ -118,12 +118,33 @@
         }
 
         .form-group {
-            .title {
+            .return-error-message {
+                border-radius: rem-calc(0);
+                background: $error-light-red;
+
+                .error-msg {
+                    color: $black;
+                    font-family: "Roboto Mono";
+                    font-size: rem-calc(12);
+                    font-weight: 500;
+                }
+            }
+
+            .title-block {
                 font-family: $font-helvetica;
                 font-size: rem-calc(16);
                 font-weight: 500;
                 line-height: rem-calc(24);
                 color: $nero;
+                gap: rem-calc(4);
+
+                .error-msg-vendor {
+                    color: $dark-red;
+                    font-family: $font-helvetica;
+                    font-size: rem-calc(14);
+                    font-weight: 400;
+                    line-height: rem-calc(24);
+                }
             }
 
             .form-options {
@@ -142,7 +163,7 @@
                         align-items: center;
 
                         span.label {
-                            font-family: "Helvetica Neue";
+                            font-family: $font-helvetica;
                             font-weight: 400;
                             color: $nero;
                         }
@@ -190,6 +211,9 @@
                     }
                 }
             }
+            &.form-options-loading {
+                visibility: hidden;
+            }
 
             .smari-orders {
                 font-family: $font-helvetica;
@@ -219,15 +243,25 @@
                     border: 1px solid $lavender-gray;
                     background-image: none;
                     color: $davy;
+                    font-family: $font-helvetica;
+                    font-weight: 400;
+
+                    &.error {
+                        border: 1px solid $dark-red;
+                    }
+                }
+                .custom-order-no-error-msg {
+                    color: $dark-red;
                     font-family: "Helvetica Neue";
                     font-weight: 400;
+                    line-height: rem-calc(24);
                 }
             }
         }
 
         .return-process-btn {
             background-color: $prussian-blue;
-            font-family: "Helvetica Neue";
+            font-family: $font-helvetica;
             letter-spacing: rem-calc(0.28);
         }
 
@@ -240,7 +274,7 @@
         .disclaimer {
             font-size: rem-calc(12);
             color: $nero;
-            font-family: "Helvetica Neue";
+            font-family: $font-helvetica;
             line-height: rem-calc(22);
             align-self: stretch;
         }
