@@ -918,6 +918,16 @@
                     line-height: rem-calc(24);
                     top: 1rem;
                     font-weight: 400;
+
+                    &::after {
+                        content: "*";
+                        color: $davy;
+                        display: inline-block;
+                        margin-left: 3px;
+                        position: relative;
+                        top: rem-calc(1);
+                        visibility: visible;
+                    }
                 }
                 &:focus,
                 &:not(:placeholder-shown) {

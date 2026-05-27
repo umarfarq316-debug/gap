@@ -54,8 +54,9 @@ module.exports = function () {
                         if (response.balance > 0 && new Date($expiryDate) >= new Date()) {
                             $('#gift-card-add-form').addClass('d-none');
                             $('#giftcard-balance-details').removeClass('d-none');
-                            $('#applied-giftcard-number').text('*'.repeat(19 - response.giftCardNumber.length) + response.giftCardNumber);
-                            $('#applied-giftcard-balance').text(response.balance + ' 円');
+                            var $maskedNum = '*'.repeat(15).match(/.{1,5}/g).join('\u00A0\u00A0');
+                            $('#applied-giftcard-number').text($maskedNum + '\u00A0\u00A0' + response.giftCardNumber);
+                            $('#applied-giftcard-balance').text(Number(response.balance).toLocaleString('ja-JP') + ' 円');
                             $('#applied-giftcard-expiry').text($expiryDate);
                             $('#return-to-checkout').text('適用しないで購入手続きへ戻る');
                         }

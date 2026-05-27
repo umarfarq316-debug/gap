@@ -271,8 +271,9 @@ $(document).ready(function () {
                     if(response.success && response.balance) {
                         $('#giftcard-balance__lookup__form').addClass('d-none');
                         $('#giftcard-balance-details').removeClass('d-none');
-                        $('#applied-giftcard-number').text('*'.repeat(19 - response.giftCardNumber.length) + response.giftCardNumber);
-                        $('#applied-giftcard-balance').text(response.balance + ' 円');
+                        var $maskedNum = '*'.repeat(15).match(/.{1,5}/g).join('\u00A0\u00A0');
+                        $('#applied-giftcard-number').text($maskedNum + '\u00A0\u00A0' + response.giftCardNumber);
+                        $('#applied-giftcard-balance').text(Number(response.balance).toLocaleString('ja-JP') + ' 円');
                         var $expiryDate = frontendUtils.formatISOLikeDateToJPDate(response.expiry_date);
                         $('#applied-giftcard-expiry').text($expiryDate);
                         if (new Date($expiryDate) < new Date()) {
