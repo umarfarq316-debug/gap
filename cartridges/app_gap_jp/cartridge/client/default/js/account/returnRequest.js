@@ -5,9 +5,7 @@ function resetToDefaultState() {
 
     $form.find('input[name="vendor"][value="yamato"]').prop("checked", true);
     $(".smari-orders").addClass("d-none");
-
     $form.find('input[name="orderNo"]').prop("checked", false).prop("disabled", false);
-
     $form.find(".custom-order-no").addClass("d-none").val("");
 }
 
@@ -24,7 +22,7 @@ function loadSmariOrders() {
         type: "GET",
         success: function (response) {
             if (response && response.success && response.orders && response.orders.length) {
-                renderOrders(response.orders, $list);
+                renderOrders(response, $list);
                 return;
             }
 
@@ -36,9 +34,10 @@ function loadSmariOrders() {
     });
 }
 
-function renderOrders(orders, $container) {
+function renderOrders(response, $container) {
     var html = "";
-    var preSelectedOrderNo = $(".js-preselected-order").val() || null;
+    var orders = response.orders;
+    var preSelectedOrderNo = response.preSelectOrderNo || null;
 
     for (var i = 0; i < orders.length; i++) {
         var orderNo = orders[i];
@@ -76,12 +75,21 @@ function renderOrders(orders, $container) {
     ].join("");
 
     $container.html(html);
+    $('.section-title').removeClass('d-none');
 }
 
 $(document).ready(function () {
-    $(window).on("pageshow", function () {
-        resetToDefaultState();
+
+    $(window).on("pageshow", function (event) {
+        if (event.originalEvent && event.originalEvent.persisted) {
+            resetToDefaultState();
+        }
     });
+
+    const navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+    if (navEntries.length && navEntries[0].type === "back_forward") {
+        resetToDefaultState();
+    }
 
     $(document).on("input", ".custom-order-no", function () {
         var value = $(this)
@@ -112,6 +120,7 @@ $(document).ready(function () {
         }
 
         $(".smari-orders").addClass("d-none");
+        $('.section-title').addClass('d-none');
         $('input[name="orderNo"]').prop("checked", false);
         $(".custom-order-no").addClass("d-none").val("");
     });
@@ -157,7 +166,6 @@ $(document).ready(function () {
         }
 
         $form.find('input[name="orderNo"]').prop("disabled", true);
-
         $form.append('<input type="hidden" name="orderNo" value="' + finalOrderNo + '" />');
 
         var $btn = $form.find(".return-process-btn");
