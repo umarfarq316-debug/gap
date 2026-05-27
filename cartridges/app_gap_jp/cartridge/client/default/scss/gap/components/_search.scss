@@ -1410,7 +1410,7 @@ input#newPasswordConfirm:not(:invalid) ~ label {
 .page[data-action="Search-Show"] {
     @include media-breakpoint-down(sm) { 
         header:not(.sidebarHeader).fixed .navbar-header {
-            z-index: 9999;
+            z-index: 999;
         }
     }
     .search-results {
