@@ -26,7 +26,7 @@ var Collection = require("app_storefront_base/cartridge/scripts/util/collections
  * @param {string} orderNumber - The order number for the order
  * @returns {Object} an error object
  */
-function handlePayments(req, order, orderNumber, authApplePayInfo, basket, browserInfoObj, isSavedPayment) {
+function handlePayments(req, order, orderNumber, authApplePayInfo, basket, browserInfoObj) {
     var result = {};
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var addSyntheticHeader = preferences.getValue("addSyntheticheader");
@@ -77,8 +77,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                             paymentProcessor,
                             authApplePayInfo,
                             basket,
-                            browserInfoObj,
-                            isSavedPayment
+                            browserInfoObj
                         );
                     } else {
                         authorizationResult = HookMgr.callHook(

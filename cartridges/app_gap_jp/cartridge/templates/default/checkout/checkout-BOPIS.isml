@@ -336,7 +336,6 @@
     <input type="hidden" name="threedsChallengeUrl" value="" id="threedsChallengeUrl">
     <input type="hidden" name="threedsIdentifyUrl" value="" id="threedsIdentifyUrl">
     <input type="hidden" name="setCookieUrl" value="${URLUtils.url("CheckoutServices-SetCookie")}" id="setCookieUrl">
-    <input type="hidden" name="isSavedCardMatched" value="" id="isSavedCardMatched">
     <div id="responsediv"></div>
     <isinclude template="checkout/shipping/shippingAddressTemplate" />
 </isdecorate>
