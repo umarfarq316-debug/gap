@@ -2043,6 +2043,9 @@
                     color: $nero !important;
                     border: 0;
                     pointer-events: none;
+                    .success-box-round {
+                        margin-right: 8px;
+                    }
                 }
             }
         }
