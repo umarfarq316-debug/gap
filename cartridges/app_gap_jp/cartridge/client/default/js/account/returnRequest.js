@@ -42,7 +42,7 @@ function loadSmariOrders() {
         type: "GET",
         success: function (response) {
             if (response && response.success && response.orders && response.orders.length) {
-                renderOrders(response.orders, $list);
+                renderOrders(response, $list);
                 return;
             }
 
@@ -54,9 +54,10 @@ function loadSmariOrders() {
     });
 }
 
-function renderOrders(orders, $container) {
+function renderOrders(response, $container) {
     var html = "";
-    var preSelectedOrderNo = $(".js-preselected-order").val() || null;
+    var orders = response.orders;
+    var preSelectedOrderNo = response.preSelectOrderNo || null;
 
     for (var i = 0; i < orders.length; i++) {
         var orderNo = orders[i];
@@ -94,6 +95,7 @@ function renderOrders(orders, $container) {
     ].join("");
 
     $container.html(html);
+    $('.section-title').removeClass('d-none');
 }
 
 $(document).ready(function () {
@@ -133,6 +135,7 @@ $(document).ready(function () {
         }
 
         $(".smari-orders").addClass("d-none");
+        $('.section-title').addClass('d-none');
         $('input[name="orderNo"]').prop("checked", false);
         $(".custom-order-no").removeClass('error').addClass("d-none").val("");
         $('.custom-order-no-error-msg').addClass('d-none');
@@ -193,7 +196,6 @@ $(document).ready(function () {
         }
 
         $form.find('input[name="orderNo"]').prop("disabled", true);
-
         $form.append('<input type="hidden" name="orderNo" value="' + finalOrderNo + '" />');
 
         var $btn = $form.find(".return-process-btn");
