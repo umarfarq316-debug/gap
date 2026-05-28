@@ -55,6 +55,17 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
             result.error = true;
         }
         var isReserved = order.custom.icmReserved;
+        var hasNonGiftCard = false;
+        var giftCardProcessed = false;
+        if (paymentInstruments.length > 1) {
+            for (var j = 0; j < paymentInstruments.length; j++) {
+                if (paymentInstruments[j].paymentMethod !== 'GIFT_CARD') {
+                    hasNonGiftCard = true;
+                    break;
+                }
+            }
+        }
+
         var authorizationResult;
         if (!result.error) {
             for (var i = 0; i < paymentInstruments.length; i++) {
@@ -63,10 +74,11 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
                     .getPaymentMethod(paymentInstrument.paymentMethod)
                     .paymentProcessor;
 
-                if (paymentInstruments.length > 1) {
-                    if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
-                        continue; // skip GC if credit card exists or multiple payment instruments
+                if (paymentInstrument.paymentMethod === 'GIFT_CARD') {
+                    if (hasNonGiftCard || giftCardProcessed) {
+                        continue;
                     }
+                    giftCardProcessed = true;
                 }
                 
                 if (paymentProcessor === null) {
