@@ -736,6 +736,9 @@ li.swatches__color.has-selected {
     .size-block .attribute {
         margin-top: 0;
         margin-bottom: 20px;
+        @include media-breakpoint-down(md) {
+            margin-bottom: 8px;
+        }
     }
     .prices-add-to-cart-actions {
         margin-top: 0;
@@ -766,8 +769,8 @@ li.swatches__color.has-selected {
         line-height: 28px;
 
         @include media-breakpoint-down(sm) {
-            margin-top: 30px !important;
-            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 8px !important;
         }
     }
     .color-block {
