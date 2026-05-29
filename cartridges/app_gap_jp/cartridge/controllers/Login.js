@@ -591,26 +591,54 @@ server.replace("Logout", function (req, res, next) {
     var Site = require("dw/system/Site");
 
     var cookieDomain = Site.getCurrent().getCustomPreferenceValue("cookieDomain");
-    var pi_Sri = JSONHelper.parse(session.privacy.auth); 
-    if (!empty(pi_Sri)) {
-        var piSriValue = pi_Sri.piSriValue;
-        var revokeResponse = auth.revokeLLSISession(piSriValue);
-        if (revokeResponse.error) {
-            // Log the error
-            Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+    var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+    
+    if (AuthServerHelper.isEnabled()) {
+        var revokeResponse = AuthServerHelper.revokeToken();
+
+        if (revokeResponse && revokeResponse.error) {
+            Logger.error("Failed to revoke Auth Server token");
         }
-        var sriCookie = cookieUtil.getCookie("sricookie");
-        if (sriCookie) {
-            var sriCookiePath = "/";
-            var sriCookieDomain = sriCookie.domain ? sriCookie.domain : cookieDomain;
-            cookieUtil.deleteCookie(sriCookie, sriCookiePath, sriCookieDomain);
+
+        var sessionTokenCookie = cookieUtil.getCookie("session_token");
+        if (sessionTokenCookie) {
+            cookieUtil.deleteCookie(
+                sessionTokenCookie,
+                "/",
+                sessionTokenCookie.domain ? sessionTokenCookie.domain : cookieDomain
+            );
+        }
+
+        var camIdCookie = cookieUtil.getCookie("cam_id");
+        if (camIdCookie) {
+            cookieUtil.deleteCookie(
+                camIdCookie,
+                "/",
+                camIdCookie.domain ? camIdCookie.domain : cookieDomain
+            );
         }
     } else {
-        Logger.error("pi_Sri missing");
+        // For non Auth Server flow, revoke LLSI session and delete sri cookie on logout    
+        var pi_Sri = JSONHelper.parse(session.privacy.auth); 
+        if (!empty(pi_Sri)) {
+            var piSriValue = pi_Sri.piSriValue;
+            var revokeResponse = auth.revokeLLSISession(piSriValue);
+            if (revokeResponse.error) {
+                // Log the error
+                Logger.error("Failed to revoke LLSI session: " + revokeResponse.error);
+            }
+            var sriCookie = cookieUtil.getCookie("sricookie");
+            if (sriCookie) {
+                var sriCookiePath = "/";
+                var sriCookieDomain = sriCookie.domain ? sriCookie.domain : cookieDomain;
+                cookieUtil.deleteCookie(sriCookie, sriCookiePath, sriCookieDomain);
+            }
+        } else {
+            Logger.error("pi_Sri missing");
+        }
+        //Post request is send to invalidate/expire the access token
+        auth.revokeAccessToken();
     }
-    //Post request is send to invalidate/expire the access token
-    auth.revokeAccessToken();
-    
     var cookie = cookieUtil.getCookie("tmxSessionID");
     if (cookie) {
         var path = cookie.path ? cookie.path : "/";
