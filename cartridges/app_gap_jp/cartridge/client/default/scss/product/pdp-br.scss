@@ -767,7 +767,7 @@ li.swatches__color.has-selected {
 
         @include media-breakpoint-down(sm) {
             margin-top: 30px !important;
-            margin-bottom: 8px !important;
+            margin-bottom: 0 !important;
         }
     }
     .color-block {
@@ -902,7 +902,7 @@ li.swatches__color.has-selected {
 
     .attributeslengthJS {
         display: flex;
-        align-items: center;
+        align-items: start;
         align-content: center;
         gap: 8px;
         flex-wrap: wrap;
