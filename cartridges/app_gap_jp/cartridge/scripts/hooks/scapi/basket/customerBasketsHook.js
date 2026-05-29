@@ -10,6 +10,10 @@ exports.modifyGETResponse_v2 = function (customer, customerBasketsResultResponse
                 return new Status(Status.OK);
             }
             var baskets = customerBasketsResultResponse.baskets.toArray();
+            var externalId = "";
+            if (customer && customer.profile && customer.profile.credentials && customer.profile.credentials.externalID) {
+                externalId = customer.profile.credentials.externalID;
+            }
 
             baskets.forEach(function (basket) {
                 if (basket.productItems && !basket.productItems.isEmpty()) {
@@ -18,6 +22,9 @@ exports.modifyGETResponse_v2 = function (customer, customerBasketsResultResponse
                     lineItems.forEach(function (item) {
                         basketResponseHelper.enrichLineItemData(item);
                     });
+                }
+                if (externalId && externalId !== "") {
+                    basket.customerInfo.c_externalId = externalId;
                 }
             });
 
