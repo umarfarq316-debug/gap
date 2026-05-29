@@ -285,24 +285,36 @@ function refreshToken(authObj) {
 }
 
 function revokeToken() {
-    var authObj = getAuthServerObject();
+    var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
 
-    if (empty(authObj) || empty(authObj.tokenId)) {
+    if (empty(authObj) || empty(authObj.token_id)) {
         return { error: true };
     }
 
-    var response = AuthServerService.callNativeRevoke(
-        getBaseHeaders(),
-        {
-            token_id: authObj.tokenId
-        },
-        getClient()
-    );
+    try {
+        var response = AuthServerService.callNativeRevoke(
+            getBaseHeaders(),
+            {
+                token_id: authObj.token_id
+            },
+            getClient()
+        );
 
-    session.privacy.auth_server = "";
+        session.privacy.auth = "";
+        session.privacy.accessToken = "";
+        session.privacy.jwt = "";
 
-    return response;
+        return response;
+    } catch (e) {
+        Logger.error("Auth Server revoke failed: {0}", e.message);
+
+        return {
+            error: true,
+            message: e.message
+        };
+    }
 }
+
 function authenticateCustomer(username, password) {
     var AuthHelper = require("*/cartridge/scripts/login/auth");
     if (empty(username) || empty(password)) {
