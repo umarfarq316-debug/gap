@@ -194,21 +194,19 @@ function getLlsiState() {
 }
 
 function getAccessToken() {
-    var authObj = getAuthServerObject();
+    var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
 
-    if (empty(authObj) || empty(authObj.accessToken)) {
+    if (empty(authObj) || empty(authObj.token_id) || empty(session.privacy.accessToken)) {
         return null;
     }
 
     var currentTime = Math.floor((new Date().getTime()) / 1000);
 
-    if (currentTime >= authObj.expiryTime) {
+    if (currentTime >= authObj.expires_in) {
         authObj = refreshToken(authObj);
     }
 
-    return authObj && authObj.accessToken
-        ? authObj.accessToken
-        : null;
+    return session.privacy.accessToken || null;
 }
 
 function setAuthServerAccessToken(response, customerEmail) {
@@ -259,26 +257,31 @@ function setGuestAccessToken(response) {
 }
 
 function refreshToken(authObj) {
-    if (empty(authObj) || empty(authObj.tokenId)) {
-        return {};
+    if (empty(authObj) || empty(authObj.token_id)) {
+        return authObj || {};
     }
 
-    var response = AuthServerService.callNativeRefresh(
-        getBaseHeaders(),
-        {
-            token_id: authObj.tokenId
-        },
-        getClient()
-    );
+    try {
+        var response = AuthServerService.callNativeRefresh(
+            buildLlsiHeaders(),
+            {
+                token_id: authObj.token_id
+            },
+            getClient()
+        );
 
-    if (!response || response.error || empty(response.response)) {
-        return authObj;
-    }
+        if (!response || response.error || empty(response.response)) {
+            return authObj;
+        }
 
-    var parsedResponse = JSONHelper.parse(response.response);
+        var parsedResponse = JSONHelper.parse(response.response);
 
-    if (parsedResponse && parsedResponse.access_token) {
-        return saveNativeTokenResponse(parsedResponse);
+        if (parsedResponse && parsedResponse.access_token) {
+            setAuthServerAccessToken(parsedResponse, authObj.customerEmail);
+            return session.privacy.auth? JSONHelper.parse(session.privacy.auth) : {};
+        }
+    } catch (e) {
+        Logger.error("Auth Server refresh failed: {0}", e.message);
     }
 
     return authObj;
@@ -344,6 +347,7 @@ function authenticateCustomer(username, password) {
     var parsedResponse;
     try {
         parsedResponse = JSONHelper.parse(response.response);
+        var accessTOkenn = getAccessToken();
         //we have to authenticate against salesforce session
     } catch (e) {
         Logger.error(
