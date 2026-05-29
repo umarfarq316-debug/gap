@@ -345,14 +345,6 @@ server.replace(
                     accountModel
                 );
 
-                var lastFourDigits = billingData.paymentInformation ? billingData.paymentInformation.cardNumber.value.slice(-4) : ""
-                var isSavedCardMatched = false;
-                if (accountModel.customerPaymentInstruments) {
-                    isSavedCardMatched = accountModel.customerPaymentInstruments.some((instrument) => {
-                        return instrument.creditCardLastFourDigits === lastFourDigits;
-                    });
-                }
-
                 delete billingData.paymentInformation;
 
                 res.json({
@@ -360,7 +352,6 @@ server.replace(
                     customer: accountModel,
                     order: basketModel,
                     form: billingForm,
-                    isSavedCardMatched: isSavedCardMatched,
                     error: false
                 });
             });
@@ -748,15 +739,14 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
     var httpParameterMap = req.httpParameterMap; // Retrieve the string
     var browserInfo = (httpParameterMap && !empty(httpParameterMap.browserInfo.value)) ? httpParameterMap.browserInfo.value : null;
     browserInfoObj.browserInfo = !empty(browserInfo) ? JSON.parse(browserInfo) : null;
-    var isSavedPayment = (httpParameterMap && !empty(httpParameterMap.isSavedPayment.value)) ? httpParameterMap.isSavedPayment.value : null;
 
     // Handles payment authorization
     var handlePaymentResult;
     if (!empty(browserInfoObj.browserInfo) && preferences.getValue("enable3DSFeature"))  {
         browserInfoObj.origin_url = URLUtils.https("Checkout-Begin").toString();
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj, isSavedPayment);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, browserInfoObj);
     } else {
-        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null, false);
+        handlePaymentResult = COHelpers.handlePayments(req, order, order.orderNo, null, currentBasket, null);
     }
 
     // Handle custom processing post authorization

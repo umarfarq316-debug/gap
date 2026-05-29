@@ -886,7 +886,6 @@ var address = require("../components/address");
                                     //
                                     // Populate the Address Summary
                                     //
-                                    $('#isSavedCardMatched').val(data.isSavedCardMatched);
                                     $("body").trigger("checkout:updateCheckoutView", { order: data.order, customer: data.customer, currentStage: "payment"});
                                     $(".3ds-error-message-text").hide();
                                     if (data.renderedPaymentInstruments) {
@@ -941,8 +940,7 @@ var address = require("../components/address");
                         url: $(".place-order").data("action"),
                         method: "POST",
                         data: {
-                            browserInfo: JSON.stringify(browserInfo),
-                            isSavedPayment: $("#isSavedCardMatched").val()
+                            browserInfo: JSON.stringify(browserInfo)
                         },
                         success: function (data) {
                             // enable the placeOrder button here
