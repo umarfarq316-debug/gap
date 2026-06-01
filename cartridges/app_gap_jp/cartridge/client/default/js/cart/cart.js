@@ -513,8 +513,7 @@ function selectedStoreButtonLabelAsSelected(storeId) {
                         stroke-width="0.933333"
                         stroke-linejoin="round">
                     </path>
-                </svg></span>
-                選択中
+                </svg></span><span class="selected-txt">選択中</span>
             `);
             $invMessageContainer.html($inventoryHtml);
             $invMessageContainer.find('.text-black-100').text($inventoryInfo);

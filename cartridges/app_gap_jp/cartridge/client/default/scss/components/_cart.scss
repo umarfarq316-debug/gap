@@ -1594,7 +1594,7 @@
 
     .applePay-rendered {
         gap:10px;
-        .disableapplepayinchrome , .showAppleDevice, a.btn-block {
+        .disableapplepayinchrome , .showAppleDevice {
             width: 50% !important;
         }
         .showAppleDevice {
@@ -2046,6 +2046,9 @@
                     min-width: 9.8rem;
                     .success-box-round {
                         margin-right: 8px;
+                    }
+                    .selected-txt {
+                        vertical-align: middle;
                     }
                 }
             }
