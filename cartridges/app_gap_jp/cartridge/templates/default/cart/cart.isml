@@ -43,7 +43,7 @@
                             </div>
                         </div>
                         <isif condition="${pdict.isBopisFeatureEnabled == true}">
-                            <div class="bopisTabCartTop ${totalRequestedQty > bopisMaxQty ? 'd-none' : ''}">
+                            <div id="cart-bopis-option" class="bopisTabCartTop ${totalRequestedQty > bopisMaxQty ? 'd-none' : ''}">
                                 <div id="content" class="tabs-br" role="tablist">
                                     <div id="pane-materialone" class="fade show" role="tabpanel" aria-labelledby="material-tab">
                                         <div class="card-header" role="tab" id="heading-material">

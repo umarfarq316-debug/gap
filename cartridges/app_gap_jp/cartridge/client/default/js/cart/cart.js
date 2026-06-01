@@ -1441,6 +1441,7 @@ module.exports = function () {
                     $(".minicart .popover").removeClass("show");
                     $("body").removeClass("modal-open");
                     $("html").removeClass("veiled");
+                    $('#cart-bopis-option, .bopis-selected-store-details').addClass('d-none');
                     if (isSaveLater) {
                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                         $(".js-cart-summary").empty().append(data.cartSummaryHtml);
