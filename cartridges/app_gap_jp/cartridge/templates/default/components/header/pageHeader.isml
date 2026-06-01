@@ -143,3 +143,15 @@
         </isif>
     </div>
 </div>
+
+<div class="new-content-slots">
+    <iscomment> GAP Home - Main  Banner position middle gap </iscomment>
+    <isif condition="${isGAPBrand && isHome}">
+        <isslot id="home-promo-banner-position-middle-gap" context="global" description="GAP Home - Main  Banner position middle gap" />
+    </isif>
+
+    <iscomment> GAP Home - Main  Banner position bottom gap </iscomment>
+    <isif condition="${isGAPBrand && isHome}">
+        <isslot id="home-promo-banner-position-bottom-gap" context="global" description="GAP Home - Main  Banner position bottom gap" />
+    </isif>
+</div>
