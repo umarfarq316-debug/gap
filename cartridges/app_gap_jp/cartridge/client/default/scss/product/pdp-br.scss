@@ -1123,7 +1123,7 @@ li.swatches__color.has-selected {
 
     .attribute .swatches-group {
         @include media-breakpoint-down(md) {
-            margin-bottom: rem-calc(8px);
+            margin-bottom: rem-calc(8);
         } 
     }
 }
