@@ -1114,6 +1114,18 @@ li.swatches__color.has-selected {
             }
          }
     }
+
+    .size-block .attribute-selector-button {
+        @include media-breakpoint-down(md) {
+            margin-bottom: rem-calc(0);
+        }
+    }
+
+    .attribute .swatches-group {
+        @include media-breakpoint-down(md) {
+            margin-bottom: rem-calc(8px);
+        } 
+    }
 }
 
 .reviews .p-w-r {
@@ -1219,7 +1231,7 @@ li.swatches__color.has-selected {
         padding-bottom: 0 !important;
     }
     &:last-child {
-        margin-bottom: 30px !important;
+        margin-bottom: 16px !important;
     }
 }
 .pdp-attributes-section li {

@@ -1761,6 +1761,7 @@ module.exports = function () {
                 }
             }
         });
+        checkIfBopisSelectedandHideApplepay();
     }
 
     $(document).on("click", ".minus-btn", function () {
