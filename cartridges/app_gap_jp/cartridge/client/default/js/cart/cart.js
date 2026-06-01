@@ -632,9 +632,11 @@ function checkIfBopisSelectedandHideApplepay() {
     if ($('input[name^="cart-delivery-type-"][value="pickup"]:checked').length > 0) {
         $applePayButton.addClass('d-none');
         $mobileApplePayRenderedBlock.removeClass('showAppleDevice');
+        $(".sticky-footer .proceed-checkout").removeClass('applePay-rendered');
     } else {
         $applePayButton.removeClass('d-none');
         $mobileApplePayRenderedBlock.addClass('showAppleDevice');
+        $(".sticky-footer .proceed-checkout").addClass('applePay-rendered');
     }
 }
 
