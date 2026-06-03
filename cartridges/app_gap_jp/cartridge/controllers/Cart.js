@@ -181,6 +181,11 @@ server.append("RemoveProductLineItem", function (req, res, next) {
     var currentBasket = BasketMgr.getCurrentBasket();
     anonymousListHelper.updateAnonymousListForCustomer(req, currentBasket);
     cartHelper.setShippingMethod();
+    
+    // Clear selected pickup store if no pickup items remain
+    invHelper.clearSelectionIfNoPickup(currentBasket);
+    cartHelper.syncShipmentsForBopis(currentBasket);
+
     Transaction.wrap(function () {
         basketCalculationHelpers.calculateTotals(currentBasket);
     });
