@@ -66,9 +66,15 @@ function checkGiftCardBalance(giftCardRequest, currentBasket) {
         };
 
         if (!accessToken) {
-            Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+            var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+            if (!anonymousAccessToken) {
+                Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+            } else {
+                headers.Authorization  =  "Bearer " + anonymousAccessToken;
+            }
         } else {
             headers.Authorization = "Bearer " + accessToken;
+            Logger.info("access Token: {0}", headers.Authorization);
         }
 
         var customer_id = paymentRequestDataHelper.getExternalCustomerID(currentBasket.customer);
@@ -120,9 +126,15 @@ function vaultEntries(giftCardNumber, pin) {
     };
 
     if (!accessToken) {
-        Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+        var anonymousAccessToken = AuthHelper.obtainAnonymousAccessToken("GapAnonymousAuthentication");
+        if (!anonymousAccessToken) {
+            Logger.error("Attempted to call {0} without access token", APIConstants.CC_AUTH_FRAUD_SERVICE);
+        } else {
+            headers.Authorization  =  "Bearer " + anonymousAccessToken;
+        }
     } else {
         headers.Authorization = "Bearer " + accessToken;
+        Logger.info("access Token: {0}", headers.Authorization);
     }
 
     var requestBody = [

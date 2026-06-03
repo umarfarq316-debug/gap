@@ -218,4 +218,12 @@ module.exports = function () {
             }
         });
     });
+
+    $('#checkout-gift-card-modal').on('hidden.bs.modal', function () {
+        const $giftCardEntryForm = $('#gift-card-add-form');
+        $giftCardEntryForm.removeClass('d-none');
+        $giftCardEntryForm[0].reset();
+        $giftCardEntryForm.find('.form-group , input.form-control').removeClass('is-invalid');
+        $('#giftcard-zero-balance-alert, #balance__lookup__error, #giftcard-balance-details').addClass('d-none');
+    });
 }

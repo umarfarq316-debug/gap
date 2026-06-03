@@ -200,4 +200,24 @@ server.get('RemoveGiftCard', function (req, res, next) {
     return next();
 });
 
+/**
+ * GiftCard-RedirectToGiftcardBalanceLookup : The GiftCard-RedirectToGiftcardBalanceLookup endpoint renders the gift card balance lookup page for all the shoppers, allowing them to check the available balance on their gift cards.
+ * @name GiftCard-RedirectToGiftcardBalanceLookup
+ * @function
+ * @memberof GiftCard
+ * @param {middleware} - server.middleware.https
+ * @param {middleware} - csrfProtection.generateToken
+ * @param {renders} - isml
+ * @param {serverfunction} - get
+ */
+server.get(
+    "RedirectToGiftcardBalanceLookup",
+    server.middleware.https,
+    csrfProtection.generateToken,
+    function (req, res, next) {
+        res.render("account/giftcardBalanceLookup");
+        next();
+    }
+);
+
 module.exports = server.exports();

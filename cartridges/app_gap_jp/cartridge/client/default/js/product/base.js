@@ -1530,6 +1530,7 @@ module.exports = {
                                     $(".js-cart-summary").empty().append(data.cartSummaryHtml);
                                     $(".empty-cart-wrapper").addClass("d-none");
                                     $(".totals").removeClass("d-none");
+                                    $('#cart-bopis-option').removeClass('d-none');
 
                                     if ($(".card-product-info-wrapper")) {
                                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
