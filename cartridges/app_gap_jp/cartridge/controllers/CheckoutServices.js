@@ -840,6 +840,7 @@ server.replace("PlaceOrder", server.middleware.https, function (req, res, next) 
 server.post("AuthServerAuthenticate", server.middleware.https, function (req, res, next) {
     var URLUtils = require("dw/web/URLUtils");
     var AuthServerHelper = require("*/cartridge/scripts/helpers/AuthServerHelper");
+    var AuthPostLoginHelper = require("*/cartridge/scripts/helpers/AuthPostLoginHelper");
 
     var username = req.form.loginEmail || req.form.email || req.form.username;
     var password = req.form.loginPassword || req.form.password;
@@ -874,12 +875,14 @@ server.post("AuthServerAuthenticate", server.middleware.https, function (req, re
         AuthServerHelper.setAuthServerAccessToken(authResult.response, username);
     }
 
+    var postLoginResult = AuthPostLoginHelper.handlePostAuthenticatedLogin(req, server, sfccSessionResult.profile, authResult.response.external_customer_id);
+
     res.json({
         success: true,
-        redirectUrl: URLUtils.url("Checkout-Begin", "stage", "shipping").toString()
+        redirectUrl: postLoginResult.crmUpgradeRedirect || URLUtils.url("Checkout-Begin", "stage", "shipping").toString(),
+        ConsentDataObj: postLoginResult.ConsentDataObj
     });
     return next();
-
 });
 
 server.post("AuthServerGuestAuthenticate", server.middleware.https, function (req, res, next) {

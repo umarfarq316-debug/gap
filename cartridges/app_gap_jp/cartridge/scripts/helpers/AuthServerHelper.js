@@ -347,8 +347,6 @@ function authenticateCustomer(username, password) {
     var parsedResponse;
     try {
         parsedResponse = JSONHelper.parse(response.response);
-        var accessTOkenn = getAccessToken();
-        //we have to authenticate against salesforce session
     } catch (e) {
         Logger.error(
             "Auth Server Authenticate raw response parse failed. Status={0}, Response={1}",
@@ -436,7 +434,8 @@ function createAuthenticatedSFCCSession(tokenResponse, email) {
     }
     return {
         error: false,
-        customerEmail: authenticatedCustomerProfile.email
+        customerEmail: authenticatedCustomerProfile.email,
+        profile: authenticatedCustomerProfile
     };
 }
 
