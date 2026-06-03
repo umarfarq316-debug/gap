@@ -365,7 +365,12 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
     try {
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
-        var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer, order);
+        var externalCustomerID = "";
+        if (order && order.custom && order.custom.externalCustomerID) {
+            externalCustomerID = order.custom.externalCustomerID;
+        } else if (order && order.customer && order.customer.profile && order.customer.profile.credentials &&  order.customer.profile.credentials.externalID ) {
+            externalCustomerID = order.customer.profile.credentials.externalID;
+        }
         var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, order, browserInfoObj);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({ "body": ccAuthFraudRequestBody });
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : ccAuthFraudResponse;
@@ -386,9 +391,8 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
                 error = true;
             }
 
-        var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
-        cancelAuthStatusHelper.cancelAuthorization(order);
-            //let the order get placed. Do not throw error
+            var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
+            cancelAuthStatusHelper.cancelAuthorization(order);
         } else if (authResponse && authResponse.result === Enums.AUTH_RESPONSE_CODE.Fail) {
             error = true;
         }
@@ -397,11 +401,10 @@ function AuthorizeOOBO(orderNumber, paymentInstrument, paymentProcessor, order) 
         if (fraudDetail && fraudDetail.validation_code) {
             fraudValidationCode = fraudDetail.validation_code;
         }
-        if (authResponse && "result" in authResponse){
-            setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
-            //set fraud status code
-            setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
-        } 
+
+        setTransactionDetails(paymentInstrument, paymentProcessor, ccAuthFraudResBody, order, externalCustomerID);
+        //set fraud status code
+        setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
     } catch (e) {
         error = true;
         var messageID = "Error while authorizing CC payment method. Order Number - {0}, Error- {1}, Stack - {2}";

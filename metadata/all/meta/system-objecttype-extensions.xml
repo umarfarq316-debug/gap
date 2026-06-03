@@ -2635,6 +2635,14 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="ooboAgentId">
+                <display-name xml:lang="x-default">OOBO Agent ID</display-name>
+                <description xml:lang="x-default">Stores the agent identifier passed from NGCC.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
             <attribute-definition attribute-id="threeDSReqData">
                 <display-name xml:lang="x-default">threeDSReqData</display-name>
                 <type>text</type>

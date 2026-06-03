@@ -105,26 +105,38 @@ exports.beforePOST = function (currentBasket) {
 // dw.ocapi.shop.order.afterPOST
 exports.afterPOST = function (order) {
     var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    var customerNotifications = require("*/cartridge/scripts/helpers/customerNotificationPlatform");
     var preferences = require("*/cartridge/scripts/helpers/preference");
     var OrderMgr = require("dw/order/OrderMgr");
     var Order = require("dw/order/Order");
     if (request.isSCAPI()) {
         try {
+            var agentId = request.getHttpParameterMap().get("c_agentId").getStringValue();
+            if (!agentId || !agentId.trim()) {
+                return new Status(
+                    Status.ERROR,
+                    "MISSING_AGENT_ID",
+                    "c_agentId is required for OOBO order creation"
+                );
+            }
+            order.custom.ooboAgentId = agentId.trim();
             var handlePaymentResult;
             handlePaymentResult = COHelpers.handleOOBOPayments(order, order.orderNo);
             if (!handlePaymentResult.error) {
                 var placeOrderStatus = OrderMgr.placeOrder(order);
-                if (placeOrderStatus) {
-                    order.setConfirmationStatus(Order.CONFIRMATION_STATUS_CONFIRMED);
-                    order.setExportStatus(Order.EXPORT_STATUS_READY);
+                if (placeOrderStatus === Status.ERROR) {
+                    OrderMgr.failOrder(order, true);
+                    throw new Error("Place Order failed");
                 }
+                order.setConfirmationStatus(Order.CONFIRMATION_STATUS_CONFIRMED);
+                order.setExportStatus(Order.EXPORT_STATUS_READY);
 
-                // Checks the below conditions and triggers order confirmation Email if all conditions are met
-                // 1. preference orderConfirmationNotificationsEnabled is set to true
-                // 2. Customer Email is present
-                // 3. Order is in export Ready to OMS
-                if (preferences.getValue("orderConfirmationNotificationsEnabled") && order.getCustomerEmail() && order.getExportStatus().value === Order.EXPORT_STATUS_READY) {
-                    COHelpers.sendConfirmationEmail(order);
+                try {
+                    // triggers order confirmation Email 
+                    customerNotifications.sendOrderConfirmationEmail(order);
+                } catch (emailErr) {
+                    // Do not throw error - email failure should not fail order submission
+                    Logger.error("Order {0}: Confirmation email failed: {1}", order.orderNo, emailErr.message);
                 }
                 return new Status(Status.OK);
             } else {
@@ -132,7 +144,7 @@ exports.afterPOST = function (order) {
                 if (!(order && order.status.value == Order.ORDER_STATUS_FAILED)) {
                     throw new Error("Payment Auth validations failed");
                 }
-            }   
+            }
         } catch (error) {
             Logger.error('Error in dw.ocapi.shop.order.afterPOST: ' + error.message);
             return new Status(Status.ERROR);
