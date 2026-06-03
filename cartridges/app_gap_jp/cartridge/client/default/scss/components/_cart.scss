@@ -902,6 +902,9 @@
             background: $prussian-blue;
             font-size: rem-calc(14);
             line-height: rem-calc(24);
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border: 0;
         }
     }
 }
@@ -1595,7 +1598,7 @@
     .applePay-rendered {
         gap:10px;
         .disableapplepayinchrome , .showAppleDevice, a.btn-block  {
-            width: 50% !important;
+            flex: 1 1 0;
         }
         .showAppleDevice {
             padding-left: 0;
