@@ -23,9 +23,8 @@ exports.modifyGETResponse_v2 = function (customer, customerBasketsResultResponse
                         basketResponseHelper.enrichLineItemData(item);
                     });
                 }
-                if (externalId && externalId !== "") {
-                    basket.customerInfo.c_externalId = externalId;
-                }
+               // Always include c_externalId in the response to make the mapping consistent 
+                basket.customerInfo.c_externalId = externalId;
             });
 
             return new Status(Status.OK);
