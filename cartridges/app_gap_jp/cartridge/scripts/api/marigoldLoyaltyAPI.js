@@ -612,7 +612,7 @@ function assignMember(currentBasket) {
                 categories: ["MERCHANDISE"],
                 quantity: pli.quantity.value,
                 upc: pli.productID,
-                unit_price: pli.basePrice.value,
+                unit_price: pli.adjustedNetPrice.value,
                 discount: pli.priceAdjustments.length > 0 ? pli.basePrice.value - pli.adjustedPrice.value : 0,
                 amount: pli.adjustedPrice.value
             });
@@ -707,7 +707,7 @@ function getExpectedPoints(currentBasket){
         var earnedRewardPoints = 0;
 
         if (response && response.messages && response.messages.bonus_summary) {
-            earnedRewardPoints = response.messages.bonus_summary.total_bonus;
+            earnedRewardPoints = response.details.metrics.point;
             Transaction.wrap(function () {
                 currentBasket.custom.earnedRewardPoints = earnedRewardPoints;
             });
