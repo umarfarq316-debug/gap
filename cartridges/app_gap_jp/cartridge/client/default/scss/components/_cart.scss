@@ -2038,7 +2038,7 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
-                min-width: rem-calc(78);
+                min-width: rem-calc(89);
                 color: white !important;
 
                 &.currently-selected {
@@ -2046,7 +2046,7 @@
                     color: $nero !important;
                     border: 0;
                     pointer-events: none;
-                    min-width: 9.8rem;
+                    min-width: auto;
                     .success-box-round {
                         margin-right: 8px;
                     }
@@ -2104,7 +2104,7 @@
         font-size: 13px;
         line-height: 14px;
         font-weight: 700;
-        min-width: 7.8rem;
+        min-width: 8.9rem;
 
         &:disabled {
             opacity: 0.4 !important;
