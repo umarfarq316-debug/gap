@@ -353,7 +353,12 @@ function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
 function checkInvalidCVVError(ccAuthFraudResBody) {
     var errorMessage = null;
     if (ccAuthFraudResBody && ccAuthFraudResBody.error && ccAuthFraudResBody.error.message && typeof ccAuthFraudResBody.error.message === "string") {
-        var parsedMessage = JSON.parse(ccAuthFraudResBody.error.message);
+        try {
+            var parsedMessage = JSON.parse(ccAuthFraudResBody.error.message);
+        } catch (e) {
+            // Message is not JSON, ignore parsing
+            parsedMessage = null;
+        }
         if (parsedMessage && parsedMessage.error_details && parsedMessage.error_details.length > 0 && parsedMessage.error_details[0].developer_message) {
             errorMessage = parsedMessage.error_details[0].developer_message;
         }
