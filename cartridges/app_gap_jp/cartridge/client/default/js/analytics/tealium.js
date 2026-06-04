@@ -333,7 +333,8 @@ module.exports = {
                     product_sku : [product.id],
                     sfcc: utagData.sfcc,
                     hashed_customer_email: utagData.hashed_customer_email,
-                    customer_uuid: utagData.customer_uuid
+                    customer_uuid: utagData.customer_uuid,
+                    product_cc_id: [data.product_cc_id]
                 };
 
                 window.utag.view(viewData);
@@ -364,7 +365,8 @@ module.exports = {
                     product_sku : [product.id],
                     sfcc: utagData.sfcc,
                     hashed_customer_email: utagData.hashed_customer_email,
-                    customer_uuid: utagData.customer_uuid
+                    customer_uuid: utagData.customer_uuid,
+                    product_cc_id: [data.product_cc_id]
                 };
 
                 window.utag.view(viewData);

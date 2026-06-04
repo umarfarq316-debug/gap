@@ -319,6 +319,7 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
     dl.product_category_id = [];
     dl.product_sku = [];
     dl.product_quantity = [];
+    dl.product_cc_id  = [];
     dl.product_markdown_amount_bag = dl.product_markdown_amount_bag || [];
     dl.product_gross_merchandise_bag = dl.product_gross_merchandise_bag || [];
 
@@ -364,6 +365,12 @@ function getProductLineItemsData(dl, productLineItems, httpParameterMap) {
             dl.product_id.push(masterId);
             dl.product_sku.push(product_sku);
             dl.product_name.push("" + currentProduct.getName());
+
+            //passing product_cc_id to ShoppingBag
+            if (dl.page_type == "ShoppingBag") {
+                var variationGroupID = getVariationGroupID(currentProduct);
+                dl.product_cc_id.push(variationGroupID);
+            }
 
             var productBrand = currentProduct.getBrand();
             dl.product_brand.push("" + (productBrand ? productBrand.toUpperCase() : ""));
@@ -829,5 +836,6 @@ module.exports = {
     buildDataLayer: buildDataLayer,
     getProductData: getProductData,
     getMinicartLineItemsData: getMinicartLineItemsData,
-    setPartnerCookie: setPartnerCookie
+    setPartnerCookie: setPartnerCookie,
+    getVariationGroupID: getVariationGroupID
 };

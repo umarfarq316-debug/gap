@@ -619,6 +619,9 @@ server.replace("AddProduct", csrfProtection.validateAjaxRequest, function (req, 
     viewData.imageUrl = tealiumProduct.images["hi-res"][0] ? tealiumProduct.images["hi-res"][0].absURL : "";
     viewData.totalQuantity = totalQuantity;
 
+    // get variation group id for current product
+    viewData.product_cc_id = tealiumHelper.getVariationGroupID(prod);
+
     var URLUtils = require("dw/web/URLUtils");
     var Transaction = require("dw/system/Transaction");
     var CartModel = require("*/cartridge/models/cart");
