@@ -191,7 +191,13 @@ exports.createOrder = function (currentBasket, event) {
                 }
             });
         }
-        
+        // Remove all whitespace from the customer email before saving
+        if (order.getCustomerEmail() != null &&  /\s/.test(order.getCustomerEmail())) {
+            applePayLogger.error("Customer email contains whitespace. Original email: {0}", order.getCustomerEmail());
+            Transaction.wrap(function () {
+                order.setCustomerEmail(order.getCustomerEmail().replace(/\s+/g, ""));
+            });
+        }
         COHelpers.handlePayments(req, order, order.orderNo, authApplePayInfo, currentBasket, browserInfoObj);
         return order;
     } catch (error) {
