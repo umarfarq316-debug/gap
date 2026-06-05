@@ -172,10 +172,16 @@ server.get('RemoveGiftCard', function (req, res, next) {
             if (!success && item.UUID === uuid) {
                 Transaction.wrap(function () {
                     currentBasket.removePaymentInstrument(item);
+                    COHelpers.recalculateBasket(currentBasket);
                 });
                 success = true;
             }
         });
+    }
+
+    // Recalculate gift card payment distribution after removal
+    if (currentBasket.getPaymentInstruments('GIFT_CARD') && currentBasket.getPaymentInstruments('GIFT_CARD').length > 0) {
+        giftCardSort.applyGiftCardsByExpiry(currentBasket, false);
     }
 
     var giftcardTotals = giftcard(currentBasket);
@@ -199,7 +205,6 @@ server.get('RemoveGiftCard', function (req, res, next) {
     });
     return next();
 });
-
 /**
  * GiftCard-RedirectToGiftcardBalanceLookup : The GiftCard-RedirectToGiftcardBalanceLookup endpoint renders the gift card balance lookup page for all the shoppers, allowing them to check the available balance on their gift cards.
  * @name GiftCard-RedirectToGiftcardBalanceLookup
