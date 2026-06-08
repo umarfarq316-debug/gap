@@ -460,6 +460,65 @@ function createGuestSFCCSession(email) {
 
     return { error: false };
 }
+
+/**
+ * Creates anonymous Auth Server session using native_create API.
+ *
+ * What it does:
+ * 1. Calls Auth Server native_create API.
+ * 2. Stores access_token and jwt.
+ * 3. Stores token_id/expiry in session.privacy.auth.
+ * 4. Stores cam_id/session_token cookies if returned.
+ *
+ * @returns {Object} Anonymous create result
+ */
+function createAnonymousSession() {
+    try {
+        var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
+        var externalCustomerId = cookieUtils.getExternalCustomerIdCookie
+            ? cookieUtils.getExternalCustomerIdCookie()
+            : "";
+
+        var requestBody = {
+            token_id: authObj.token_id || "",
+            external_customer_id: externalCustomerId || "",
+            unknown_shopper_id: session.sessionID
+        };
+
+        var response = AuthServerService.callNativeCreate(
+            buildLlsiHeaders(),
+            requestBody,
+            getClient()
+        );
+
+        if (!response || response.error || empty(response.response)) {
+            return {
+                error: true,
+                responseCode: response ? response.responseCode : null,
+                rawResponse: response ? response.response : null
+            };
+        }
+
+        var parsedResponse = JSONHelper.parse(response.response);
+
+        if (parsedResponse && parsedResponse.access_token) {
+            setAuthServerAccessToken(parsedResponse);
+        }
+
+        return {
+            error: false,
+            response: parsedResponse
+        };
+    } catch (e) {
+        Logger.error("Auth Server anonymous create failed: {0}", e.message);
+
+        return {
+            error: true,
+            errorMessage: e.message
+        };
+    }
+}
+
 module.exports = {
     isEnabled: isEnabled,
     getClient: getClient,
@@ -474,5 +533,6 @@ module.exports = {
     createAuthenticatedSFCCSession: createAuthenticatedSFCCSession,
     createGuestSFCCSession: createGuestSFCCSession,
     setAuthServerAccessToken: setAuthServerAccessToken,
-    setGuestAccessToken: setGuestAccessToken
+    setGuestAccessToken: setGuestAccessToken,
+    createAnonymousSession: createAnonymousSession
 };
