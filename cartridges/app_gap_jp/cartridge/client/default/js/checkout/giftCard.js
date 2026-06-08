@@ -208,9 +208,11 @@ module.exports = function () {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
                     $('.order-amount-fulfilled-by-giftcard-alert').addClass('d-none');
                 }
-                if ((response.existingCount - 1) <= $maxGiftCardQty ) {
+                if ((response.existingCount - 1) <= $maxGiftCardQty && $remainingBalanceAmount > 0) {
                     $('#gift-card-modal-launch-btn').removeClass('d-none');
                     $('#giftcard-max-qty-alert').addClass('d-none');
+                } else if ($remainingBalanceAmount <= 0) {
+                    $('#gift-card-modal-launch-btn').addClass('d-none');
                 }
             },
             complete: function () {
