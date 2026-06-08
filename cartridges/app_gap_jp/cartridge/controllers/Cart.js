@@ -374,7 +374,8 @@ server.replace(
         var URLUtils = require("dw/web/URLUtils");
         var CartModel = require("*/cartridge/models/cart");
         var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
-
+        var giftCardSort= require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
+        var checkoutHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
         var currentBasket = BasketMgr.getCurrentBasket();
 
         if (!currentBasket) {
@@ -428,10 +429,13 @@ server.replace(
 
         Transaction.wrap(function () {
             basketCalculationHelpers.calculateTotals(currentBasket);
+            giftCardSort.applyGiftCardsByExpiry(currentBasket);
+            basketCalculationHelpers.calculateTotals(currentBasket);
         });
 
         var basketModel = new CartModel(currentBasket);
 
+        basketModel.giftDetails = checkoutHelpers.prepareGiftCardList(currentBasket);
         res.json(basketModel);
         return next();
     }
@@ -505,12 +509,24 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
     var Transaction = require("dw/system/Transaction");
     var basketCalculationHelpers = require("*/cartridge/scripts/helpers/basketCalculationHelpers");
     var StringUtils = require("dw/util/StringUtils");
+    var CartModel = require("*/cartridge/models/cart");
+    var checkoutHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
     var viewData = res.getViewData();
     var currentBasket = BasketMgr.getCurrentBasket();
     cartHelper.setShippingMethod();
+    var giftCardSort = require("*/cartridge/scripts/hooks/payment/processor/GAPTECH_GIFT_CARD");
     Transaction.wrap(function () {
         basketCalculationHelpers.calculateTotals(currentBasket);
+        giftCardSort.applyGiftCardsByExpiry(currentBasket);
+        basketCalculationHelpers.calculateTotals(currentBasket);
     });
+
+    var basketModel = new CartModel(currentBasket);
+    basketModel.giftDetails = checkoutHelpers.prepareGiftCardList(currentBasket);
+   
+    // Override stale values from base controller
+    viewData.totals = basketModel.totals;
+    viewData.giftDetails = basketModel.giftDetails;
     var freeShippingAmount = currentBasket.getDefaultShipment().getShippingMethod().custom.freeShippingAmount;
     viewData.freeShippingAmountFormatted = StringUtils.formatInteger(freeShippingAmount);
     viewData.freeShippingAmount = freeShippingAmount;
@@ -521,8 +537,8 @@ server.append("RemoveCouponLineItem", function (req, res, next) {
         viewData.toastMessage = toastMessage;
     }
 
-    var cartHelper = require("*/cartridge/scripts/cart/cartHelpers.js");
     viewData.renderedCoupons = cartHelper.getRenderedCouponsList();
+    res.setViewData(viewData);
 
     return next();
 });
