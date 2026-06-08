@@ -193,7 +193,7 @@ function getLlsiState() {
     return result;
 }
 
-function getAccessToken() {
+function getAuthDualToken() {
     var authObj = session.privacy.auth ? JSONHelper.parse(session.privacy.auth) : {};
 
     if (empty(authObj) || empty(authObj.token_id) || empty(session.privacy.accessToken)) {
@@ -206,7 +206,10 @@ function getAccessToken() {
         authObj = refreshToken(authObj);
     }
 
-    return session.privacy.accessToken || null;
+    return {
+        accessToken: session.privacy.accessToken || "",
+        jwt: session.privacy.jwt || ""
+    };
 }
 
 function setAuthServerAccessToken(response, customerEmail) {
@@ -463,7 +466,7 @@ module.exports = {
     buildLlsiHeaders: buildLlsiHeaders,
     getLlsiState: getLlsiState,
     saveNativeTokenResponse: saveNativeTokenResponse,
-    getAccessToken: getAccessToken,
+    getAuthDualToken: getAuthDualToken,
     refreshToken: refreshToken,
     revokeToken: revokeToken,
     authenticateCustomer: authenticateCustomer,
