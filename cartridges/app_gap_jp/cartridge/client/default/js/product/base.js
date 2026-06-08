@@ -714,7 +714,7 @@ function attributeSelect(selectedValueUrl, $productContainer) {
     if (selectedValueUrl) {
         $("body").trigger("product:beforeAttributeSelect",
             { url: selectedValueUrl, container: $productContainer });
-
+        $('#shopLookModal').spinner().start();
         $('.js-quickview-popup').spinner().start();
         $('.quick-view-dialog').addClass('highlight');
         $.ajax({

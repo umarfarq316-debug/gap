@@ -88,8 +88,7 @@ function checkUnselectableButtons() {
  */
 var isThumbnailUpdated = false;
 function fillModalElement(selectedValueUrl, dataIDs) {
-    $('.modal-body').spinner().start();
-    
+    $('#shopLookModal').spinner().start();
     $.ajax({
         url: selectedValueUrl.split('?')[0],
         method: 'GET',
