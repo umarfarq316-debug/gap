@@ -35,5 +35,5 @@
             </span>
         </div>
     </isif>
-    <hr class="total-item-divider summary-reward-point-container-down-divider mt-2" />
+    <hr class="total-item-divider summary-reward-point-container-down-divider mt-2 ${customer.authenticated ? 'mb-1' : ''}" />
 </isif>
