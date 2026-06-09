@@ -8,6 +8,7 @@ module.exports = function (object, hit) {
     Object.defineProperty(object, "variationAttributes", {
         enumerable: true,
         value: (function () {
+            var searchText = request.httpParameterMap.searchText.stringValue;
             var tileColors = hit.getRepresentedVariationValues(ATTRIBUTE_NAME);
             var tileColor = tileColors[0];
             var prodVariation = hit.product.getVariationModel();
@@ -46,14 +47,16 @@ module.exports = function (object, hit) {
                             "pid",
                             hit.productID,
                             "dwvar_" + hit.productID + "_color",
-                            color.value
+                            color.value,
+                            "q", searchText
                         ).toString(),
                         quickViewUrl: URLUtils.url(
                             "Product-ShowQuickView",
                             "pid",
                             hit.productID,
                             "dwvar_" + hit.productID + "_color",
-                            color.value
+                            color.value,
+                            "q", searchText
                         ).toString(),
                         tileShowUrl: URLUtils.url(
                             "Tile-Show", "pid", color.value, "swatches", 
@@ -113,14 +116,16 @@ module.exports = function (object, hit) {
                     "pid",
                     hit.productID,
                     "dwvar_" + hit.productID + "_color",
-                    tileColor.value
+                    tileColor.value,
+                    "q", searchText
                 ).toString(),
                 quickViewUrl: URLUtils.url(
                     "Product-ShowQuickView",
                     "pid",
                     hit.productID,
                     "dwvar_" + hit.productID + "_color",
-                    tileColor.value
+                    tileColor.value,
+                    "q", searchText
                 ).toString(),
                 tileShowUrl: URLUtils.url(
                     "Tile-Show", "pid", tileColor.value, "swatches",

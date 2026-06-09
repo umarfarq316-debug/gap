@@ -3,6 +3,7 @@
 <isset name="enableSwatch" value="${require("*/cartridge/scripts/helpers/preference").getBrandValueFromJson("enableSwatch")}" scope="page"/>
 <isset name="showOnSearchPopup" value="${enableSwatch.showOnSearchPopup}" scope="page" />
 <isset name="enableSwatchSliderOnSearchPopup" value="${enableSwatch.enableSwatchSliderOnSearchPopup}" scope="page" />
+<isset name="searchText" value="${pdict.searchTerms ? pdict.searchTerms : ""}" scope="page" />
 
 <div class="container suggestions d-flex">
     <div class="suggest-product-grid">
@@ -16,7 +17,7 @@
                         <iscomment> Show only 6 products items for desktop and 4 for mobile </iscomment>
                         <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex" begin="0" end="${pdict.suggestions.maxProductsToShow}" >
                             <li class="col-lg-4 col-md-6 col-sm-6 col-4 item suggestion-prod enable-slider-${enableSwatchSliderOnSearchPopup}" id="product-${listindex.index}" role="option">
-                                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.id, 'swatches', false, 'ratings', true, 'showOnSearchPopup', showOnSearchPopup)}" />
+                                <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.id, 'swatches', false, 'ratings', true, 'showOnSearchPopup', showOnSearchPopup,'searchText', searchText)}" />
                             </li>
                         </isloop>
                     </ul>

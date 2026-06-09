@@ -68,6 +68,7 @@ server.append("ShowAjax", cache.applyShortPromotionSensitiveCache, consentTracki
     }
     var preferences = require("*/cartridge/scripts/helpers/preference");
     viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
+    viewData.searchText = req.querystring.q ? req.querystring.q : "";
     viewData.breadcrumbList = BreadcrumbHelper.getBreadcrumbList(req.querystring.cgid);
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     viewData.cgid = req.querystring.cgid;
@@ -119,6 +120,7 @@ server.append("Show", cache.applyInventorySensitiveCache, consentTracking.consen
     viewData.brandId = BrandHelper.getActiveBrandId().toUpperCase();
     viewData.cgid = req.querystring.cgid;
     viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
+    viewData.searchText = req.querystring.q ? req.querystring.q : "";
 
     var tzaAttributes = {};
     try {
@@ -237,6 +239,7 @@ server.replace("UpdateGrid", function (req, res, next) {
     var viewData = res.getViewData();
     var preferences = require("*/cartridge/scripts/helpers/preference");
     viewData.enableSwatch =  preferences.getBrandValueFromJson("enableSwatch");
+    viewData.searchText = req.querystring.q ? req.querystring.q : "";
     var catCustomAttr = (!empty(result.productSearch.category) && (result.productSearch.category.custom) && (result.productSearch.category.custom.showOOSProduct)) === true ? true : false;
     if (!empty(result.productSearch.category) && result.productSearch.category.parent) {
         showComingSoonFlag = result.productSearch.category.parent && result.productSearch.category.parent.custom && result.productSearch.category.parent.custom.showComingSoonProduct ? result.productSearch.category.parent.custom.showComingSoonProduct : false;
