@@ -333,10 +333,6 @@ li.swatches__color.has-selected {
     padding: 0.4rem;
 }
 
-.swatches__scroll.pdp-color-swatches {
-    padding-bottom: rem-calc(16);
-}
-
 .page[data-action="Product-Show"] {
     ~.add-to-wishlist-messages {
         .add-to-wishlist-alert {
@@ -450,7 +446,7 @@ li.swatches__color.has-selected {
 .attribute {
     .swatches-group {
         list-style: none;
-        padding-bottom: rem-calc(16);
+        padding-bottom: rem-calc(0);
 
         .swatches-pricing {
             .swatches-pricing-sale { 
@@ -740,6 +736,9 @@ li.swatches__color.has-selected {
     .size-block .attribute {
         margin-top: 0;
         margin-bottom: 20px;
+        @include media-breakpoint-down(md) {
+            margin-bottom: 8px;
+        }
     }
     .prices-add-to-cart-actions {
         margin-top: 0;
@@ -762,16 +761,16 @@ li.swatches__color.has-selected {
     }
     .variation-attribute-label.size {
         margin-bottom: 8px !important;
-        margin-top: 20px !important;
+        margin-top: 0 !important;
         color: #000;
         font-size: 14px;
         font-style: normal;
         font-weight: 400;
-        line-height: 20px;
+        line-height: 28px;
 
         @include media-breakpoint-down(sm) {
-            margin-top: 30px !important;
-            margin-bottom: 4px !important;
+            margin-top: 0 !important;
+            margin-bottom: 8px !important;
         }
     }
     .color-block {
@@ -889,7 +888,7 @@ li.swatches__color.has-selected {
         background: transparent;
     }
     .swatches__color {
-        height: 0px;
+        height: 40px;
     }
     .product-number-rating .ratings {
         background: transparent;
@@ -906,7 +905,7 @@ li.swatches__color.has-selected {
 
     .attributeslengthJS {
         display: flex;
-        align-items: center;
+        align-items: start;
         align-content: center;
         gap: 8px;
         flex-wrap: wrap;
@@ -949,6 +948,12 @@ li.swatches__color.has-selected {
     .pr-snippet {
         display: flex;
         flex-wrap: wrap;
+        @include media-breakpoint-down(md) {
+            justify-content: end;
+            .pr-snippet-read-and-write a {
+                margin-right: 0 !important;
+            }
+        }
     }
     .pr-snippet-read-and-write {
         margin-left: 8px;
@@ -986,6 +991,7 @@ li.swatches__color.has-selected {
     }
     .js-attribute-selector.attribute-selector-button.unselectable.not-available {
         background: transparent !important;
+        border-color: #E5E4E4;
     }
     .product-availability {
         font-size: rem-calc(12);
@@ -1094,7 +1100,31 @@ li.swatches__color.has-selected {
         width: 100%;
         height: 100%;
         pointer-events: none;
-        color: #888;
+        color: #E5E4E4;
+    }
+    .size-block,
+    .size2-block,
+    .waist-block,
+    .length-block,
+    .fit-block {
+        label,
+        .attribute-selector-button {
+            @include media-breakpoint-down(md) {
+                margin-bottom: rem-calc(8);
+            }
+         }
+    }
+
+    .size-block .attribute-selector-button {
+        @include media-breakpoint-down(md) {
+            margin-bottom: rem-calc(0);
+        }
+    }
+
+    .attribute .swatches-group {
+        @include media-breakpoint-down(md) {
+            margin-bottom: rem-calc(8);
+        } 
     }
 }
 
@@ -1677,6 +1707,9 @@ li.swatches__color.has-selected {
         font-size: 12px;
         font-family: "Lynstone-regular";
     }
+    button:disabled, button .disabled {
+        background: transparent !important;
+    }
 }
 
 .product-slide , .pdp-carousels {
@@ -1703,4 +1736,12 @@ li.swatches__color.has-selected {
             display: none !important;
         }
     }
+}
+
+.slick-slider,
+.slick-list,
+.slick-track,
+.slick-slide,
+.slick-slide img {
+    touch-action: pan-x pan-y pinch-zoom;
 }
