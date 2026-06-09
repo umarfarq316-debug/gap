@@ -90,7 +90,7 @@ function renderOrders(response, $container) {
     html += [
         '<div class="info">',
         '<input type="radio" name="orderNo" id="order-other" value="other" class="radio_btn" />',
-        '<span class="label">Other</span>',
+        '<span class="label">その他</span>',
         "</div>",
     ].join("");
 

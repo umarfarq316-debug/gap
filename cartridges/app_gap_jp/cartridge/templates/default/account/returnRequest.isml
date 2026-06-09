@@ -27,7 +27,7 @@
             </h1>
 
             <div class="return-form-body p-lg-4 d-flex flex-column gap-4">
-                <div class="info">
+                <div class="info"> 
                     <div class="mb-1">
                         <div class="line1">
                             ${Resource.msg('return.info.description.line1', 'returnRequest', null)}
@@ -36,9 +36,6 @@
                             ${Resource.msg('return.info.description.line2', 'returnRequest', null)}
                         </div>
                     </div>
-                    <a href="#" class="link">
-                        ${Resource.msg('return.info.smari.link', 'returnRequest', null)}
-                    </a>
                 </div>
 
                 <form class="return-form" autocomplete="off" method="POST" action="${URLUtils.url('Account-SubmitReturnRequest')}">
@@ -97,6 +94,9 @@
                         </div>
 
                         <input type="hidden" class="js-get-orders-url" value="${URLUtils.url('Account-GetRecentOrders', 'orderNo', pdict.preSelectOrderNo)}" />
+                        <a href="#" class="link mt-2 d-block" style="padding-left: 30px;">
+                            ${Resource.msg('return.info.smari.link', 'returnRequest', null)}
+                        </a>
                         <div class="smari-orders mt-4 d-none">
                             <h1 class="section-title d-none">
                                 ${Resource.msg('return.order.select.label', 'returnRequest', null)}
@@ -112,7 +112,6 @@
                             </span>
                         </div>
                     </div>
-
                     <button type="submit" class="btn btn-primary rounded-0 w-100 return-process-btn mt-4">
                         ${Resource.msg('return.cta.submit', 'returnRequest', null)}
                     </button>
