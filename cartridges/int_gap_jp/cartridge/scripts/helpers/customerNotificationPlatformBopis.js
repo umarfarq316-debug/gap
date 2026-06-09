@@ -341,7 +341,7 @@ function getProductLines(order) {
 
                 var priceModel = pli.product.priceModel;
 
-                var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(lineProduct.brand);
+                var applicablePriceBooks = priceBookUtil.getApplicablePriceBooks(lineProduct);
                 var salePricebook = applicablePriceBooks.salePricebook || {};
                 var listPricebook = applicablePriceBooks.listPricebook || {};
 
