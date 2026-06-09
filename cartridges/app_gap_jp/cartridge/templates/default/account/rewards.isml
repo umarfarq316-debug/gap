@@ -29,7 +29,7 @@
                     <isprint value="${Resource.msgf('label.coupons.count', 'account', null, pdict.CouponListModel.activeCoupons.length)}" encoding="on" /> 
                 </div>
 
-                <div class="header-text">クーポンを追加するには<a  href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}"> ポイントを使う</a>から行えます。</di>
+                <div class="header-text">クーポンを追加するには<a  href="${URLUtils.url('Account-ShowPoints','isAvailableCouponsPage', true)}" aria-label="${Resource.msg('label.points.history','account',null)}"> ポイントを使う</a>から行えます。</di>
                 <div class="coupons-block-container mt-2">
                      
                     <!-- Rows for coupons in the Coupons List Page -->

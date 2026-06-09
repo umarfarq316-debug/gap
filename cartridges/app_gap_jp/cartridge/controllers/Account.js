@@ -1453,10 +1453,12 @@ server.get(
         var pageNumber = 1; // On page load, to fetch 1st page set of records
         var morePointsCoupons = false;
         var activityData = pointHistoryHelper.getPointsHistory(pageNumber);
+        var breadcrumbs = [];
 
         var marigoldPointsList = new MarigoldPointsList();
         var points = marigoldPointsList.getSortedPointList();
 
+        var isAvailableCouponsPage = req.querystring.isAvailableCouponsPage == "true";
         var totalPointsToCoupons = points ? Number(points.length) : 0;
 
         if (totalPointsToCoupons > 10) {
@@ -1464,9 +1466,23 @@ server.get(
             morePointsCoupons = true ;
         }
 
-        var tab = req.querystring.tab;
-        res.render("account/points", { 
-            breadcrumbs: [
+        if (isAvailableCouponsPage) {
+            breadcrumbs.push(
+                {
+                    htmlValue: Resource.msg("dashboard.header.title", "account", null),
+                    url: URLUtils.url("Account-Show").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.coupons.all", "account", null),
+                    url: URLUtils.url("Account-Rewards").toString()
+                },
+                {
+                    htmlValue: Resource.msg("label.profile.showpoints", "account", null),
+                    url: URLUtils.url("Account-ShowPoints").toString()
+                }
+            );
+        } else {
+            breadcrumbs.push(
                 {
                     htmlValue: Resource.msg("dashboard.header.title", "account", null),
                     url: URLUtils.url("Account-Show").toString()
@@ -1475,7 +1491,12 @@ server.get(
                     htmlValue: Resource.msg("label.profile.showpoints", "account", null),
                     url: URLUtils.url("Account-ShowPoints").toString()
                 }
-            ],
+            );
+        }
+
+        var tab = req.querystring.tab;
+        res.render("account/points", { 
+            breadcrumbs: breadcrumbs,
             tab: tab, 
             points: points,
             totalPointsToCouponslength: totalPointsToCoupons,
