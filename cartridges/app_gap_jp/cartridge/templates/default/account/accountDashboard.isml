@@ -21,10 +21,9 @@
     <isset name="profileAttribute" value="${pdict.CRMProfile}" scope="page" />
 
     <div class="contain">
-        <isif condition="${profileAttribute && profileAttribute.firstNameKana && pdict.isCRMCustomer}">
+        <isif condition="${profileAttribute && profileAttribute.fullNameKanaFormatted && pdict.isCRMCustomer}">
             <h2 class="account-customer-name-kana">
-                <isprint value="${profileAttribute.lastNameKana}" />
-                <isprint value="${profileAttribute.firstNameKana}" />
+                <isprint value="${profileAttribute.fullNameKanaFormatted}" />
             </h2>
         </isif>
         <isif condition="${pdict.isCRMEnabled && !pdict.isCRMCustomer && !pdict.isCRMProfileDeactivated}">
