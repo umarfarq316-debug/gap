@@ -77,6 +77,7 @@ function processPayPayAuthFraud(order, currentBasket, redirectResult) {
         var paypayAuthFraudRequestBody = authFraudHelper.getAuthFraudValidationRequestBody(
             order,
             null,
+            null,
             currentBasket,
             null,
             redirectResult
