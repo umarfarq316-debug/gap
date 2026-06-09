@@ -85,6 +85,7 @@ function OrderManager(order) {
     this.paymentStatus = Enums.PaymentStatus;
     this.brandCodes = JSONHelper.parse(brandCodeMap);
     this.defaultBrandCode = Enums.Brand.BRAND_CODE_DEFAULT;
+    this.brfsBrandCode = Enums.Brand.BANANA_REPUBLIC_FACTORY_STORE;
     this.fraudValidation = Enums.CC_FRAUD_VALIDATION_CODE;
     this.logger = {
         error: function (err) {
@@ -359,10 +360,11 @@ OrderManager.prototype = {
             var variationModel = lineProduct.getVariationModel();
             var lineDesc = lineProduct.shortDescription ? lineProduct.shortDescription.toString().substr(0, 100) : "";
             var lineStyleNumber = lineProduct.variant ? variationModel.master.ID : pli.productID;
-            var brandCode = this.brandCodes[lineProduct.brand] || this.defaultBrandCode;
+            var brandCode = lineProduct.custom && lineProduct.custom.gapIncSellingDivName === "BRF" ? this.brfsBrandCode :(this.brandCodes[lineProduct.brand] || this.defaultBrandCode);
             var brandMap = {
                 "GP": "GAP",
-                "BR": "BANANA_REPUBLIC"
+                "BR": "BANANA_REPUBLIC",
+                "BRFS": "BANANA_REPUBLIC_FACTORY_STORE"
             };
 
             brandCode = brandMap[brandCode] || brandCode;

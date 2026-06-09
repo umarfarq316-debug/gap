@@ -54,6 +54,7 @@ module.exports = {
     Brand: {
         BRAND_CODE_DEFAULT: "GP",
         MARKET_CODE_DEFAULT: "JP",
+        BANANA_REPUBLIC_FACTORY_STORE: "BRFS",
         NAMESPACE: {
             "GAP": "GAP",
             "BANANA REPUBLIC": "BR"

@@ -13,7 +13,7 @@
                     <div class="order-details-content">
                         <div class="line-items card-section pt-2">
                             <isloop items="${package.items}" var="item" status="loopstatus">
-                                <div class="col-lg-12 d-flex flex-row product-container pb-1 ${item.brand == 'gap' ? 'has-gap' : 'has-br'}">
+                                <div class="col-lg-12 d-flex flex-row product-container pb-1 ${item.brand == 'gap' ? 'has-gap' : ((item.gapIncSellingDivName || '').trim().toLowerCase() === 'brf' ? 'has-brfs' : 'has-br')}">
                                     <div class="item-image d-flex">
                                         <img class="product-image"
                                             src="${item.images['hi-res'][0].url}"

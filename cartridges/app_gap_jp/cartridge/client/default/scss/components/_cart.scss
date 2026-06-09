@@ -2286,6 +2286,11 @@
         position: absolute;
         bottom: 0;
     }
+    .has-brfs .cart-page-band-br {
+        display: block !important;
+        position: absolute;
+        bottom: 0;
+    }
     .bopisgeolocation {
         &::before {
             content: "";

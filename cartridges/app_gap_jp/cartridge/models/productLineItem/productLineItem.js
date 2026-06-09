@@ -20,6 +20,7 @@ module.exports = function productLineItem(product, apiProduct, options) {
     base.call(this, product, apiProduct, options);
     productDecorators.images(product, apiProduct, { types: ["hi-res"], quantity: "single" });
     productDecorators.pdpUrl(product, apiProduct);
+    productDecorators.sellingDivision(product, apiProduct);
 
     return product;
 };
