@@ -506,7 +506,15 @@ function selectedStoreButtonLabelAsSelected(storeId) {
             var $inventoryButton = $store.find('.js-bopis-check-inventory');
             var $selectButton = $store.find('.js-bopis-select-store');
             $inventoryButton.addClass('d-none');
-            $selectButton.removeClass('d-none').addClass('currently-selected').text('選択中');
+            $selectButton.removeClass('d-none').addClass('currently-selected').html(`<span class="d-inline-flex align-self-center success-box-round">
+                <svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.88894 3.11133L4.00005 8.00022L1.77783 5.77799"
+                        stroke="white"
+                        stroke-width="0.933333"
+                        stroke-linejoin="round">
+                    </path>
+                </svg></span><span class="selected-txt">選択中</span>
+            `);
             $invMessageContainer.html($inventoryHtml);
             $invMessageContainer.find('.text-black-100').text($inventoryInfo);
         }
@@ -652,10 +660,10 @@ function checkIfBopisSelectedandHideApplepay() {
     var $mobileApplePayRenderedBlock = $('.applePay-rendered .btn-block');
     if ($('input[name^="cart-delivery-type-"][value="pickup"]:checked').length > 0) {
         $applePayButton.addClass('d-none');
-        $mobileApplePayRenderedBlock.removeClass('showAppleDevice');
+        $(".sticky-footer .proceed-checkout").removeClass('applePay-rendered');
     } else {
         $applePayButton.removeClass('d-none');
-        $mobileApplePayRenderedBlock.addClass('showAppleDevice');
+        $(".sticky-footer .proceed-checkout").addClass('applePay-rendered');
     }
 }
 
@@ -2154,6 +2162,12 @@ module.exports = function () {
             type: 'GET',
             dataType: 'JSON',
             success: function (response) {
+                selectedProductCard.find(".no-quantity-message").hide();
+                var InerrorMessageOne = $(".q-error-message");
+                var InerrorMessageTwo = $(".no-quantity-message");
+                if (!(InerrorMessageOne).is(":visible") && !(InerrorMessageTwo).is(":visible")) {
+                    $(".checkout-submit a, .sticky-footer .proceed-checkout a").removeClass("disabled");
+                }
                 checkIfBopisSelectedandHideApplepay();
                 var $decodedURI = decodeURIComponent(response.summary);
                 var $decodedURIJson = JSON.parse($decodedURI);
