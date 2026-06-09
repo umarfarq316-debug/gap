@@ -249,6 +249,12 @@ $(document).ready(function () {
         $(".sfcc-recom-prods .glide-slides").slick("refresh");
     }, 5000);
     $(".js-custom-reccom-prods").remove("hidden");
+
+    $('.slick-slider').on('touchstart', function(e) {
+        if (e.originalEvent.touches.length > 1) {
+            e.stopPropagation();
+        }
+    });
 });
 
 module.exports = {
