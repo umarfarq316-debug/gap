@@ -54,7 +54,7 @@ function handlePayments(req, order, orderNumber, authApplePayInfo, basket, brows
             Transaction.wrap(function () { OrderMgr.failOrder(order, true); });
             result.error = true;
         }
-        var isReserved = order.custom.icmReserved;
+
         var hasNonGiftCard = false;
         var giftCardProcessed = false;
         if (paymentInstruments.length > 1) {

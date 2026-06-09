@@ -207,7 +207,7 @@ function Handle(basket, paymentInformation, paymentMethodID, req) {
  *      payment method
  * @return {Object} returns an error object
  */
-function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj, isReserved) {
+function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePayInfo, basket, browserInfoObj) {
     var Enums = require("*/cartridge/scripts/helpers/enum");
     var serverErrors = [];
     var fieldErrors = {};
@@ -255,6 +255,11 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             }
 
             if (!isApplePayOrder) {
+                // Check if the error is due to invalid CVV. If yes, then set error to true to show specific error message for invalid CVV.
+                if (checkInvalidCVVError(ccAuthFraudResBody)) {
+                    error = true;
+                    Logger.info("Authorization failed due to invalid CVV. Order Number: {0}", orderNumber);
+                }
                 var cancelAuthStatusHelper = require("*/cartridge/scripts/helpers/cancelAuthStatusHelper");
                 cancelAuthStatusHelper.cancelAuthorization(order);
             }
@@ -400,6 +405,30 @@ function setFraudStatusCode(paymentInstrument, fraudValidationCode, order) {
     } catch (error) {
         Logger.error(error);
     }
+}
+
+/**
+ * Checks if the error in the response from CC Auth Fraud API is due to invalid CVV. If yes, then we want to show specific error message for invalid CVV.
+ * @param {Object} ccAuthFraudResBody - response body from CC Auth Fraud API
+ * @returns {boolean} true if error is due to invalid CVV, false otherwise
+ */
+function checkInvalidCVVError(ccAuthFraudResBody) {
+    var errorMessage = null;
+    if (ccAuthFraudResBody && ccAuthFraudResBody.error && ccAuthFraudResBody.error.message && typeof ccAuthFraudResBody.error.message === "string") {
+        try {
+            var parsedMessage = JSON.parse(ccAuthFraudResBody.error.message);
+        } catch (e) {
+            // Message is not JSON, ignore parsing
+            parsedMessage = null;
+        }
+        if (parsedMessage && parsedMessage.error_details && parsedMessage.error_details.length > 0 && parsedMessage.error_details[0].developer_message) {
+            errorMessage = parsedMessage.error_details[0].developer_message;
+        }
+        if (errorMessage && errorMessage.indexOf("Invalid CVV") > -1) {
+            return true;
+        }
+    } 
+    return false;
 }
 
 exports.Handle = Handle;
