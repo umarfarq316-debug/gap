@@ -917,6 +917,9 @@
             background: $prussian-blue;
             font-size: rem-calc(14);
             line-height: rem-calc(24);
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border: 0;
         }
     }
 }
@@ -1608,9 +1611,13 @@
 
 
     .applePay-rendered {
-        gap:8px;
-        .disableapplepayinchrome , .showAppleDevice {
-            flex: 1;
+        gap:10px;
+        .disableapplepayinchrome , .showAppleDevice, a.btn-block  {
+            flex: 1 1 0;
+        }
+        .showAppleDevice {
+            padding-left: 0;
+            padding-right: 0;
         }
     }
 }
@@ -2075,7 +2082,7 @@
 
             .js-bopis-select-store {
                 background-color: $prussian-blue;
-                min-width: rem-calc(78);
+                min-width: rem-calc(89);
                 color: white !important;
 
                 &.currently-selected {
@@ -2083,6 +2090,14 @@
                     color: $nero !important;
                     border: 0;
                     pointer-events: none;
+                    min-width: 8.9rem;
+                    line-height: 1;
+                    .success-box-round {
+                        margin-right: 8px;
+                    }
+                    .selected-txt {
+                        vertical-align: middle;
+                    }
                 }
             }
         }
@@ -2093,6 +2108,7 @@
             border-radius: 50%;
             background-color: $success-green;
             margin-right: 4px;
+            vertical-align: middle;
 
             &.invalid-box-round {
                 background-color: $invalid-grey;
@@ -2123,6 +2139,7 @@
         line-height: 110%;
         color: #555;
         margin-top: 4px;
+        margin-bottom: 4px;
     }
     .storebtn button {
         border-radius: 0;
@@ -2133,7 +2150,7 @@
         font-size: 13px;
         line-height: 14px;
         font-weight: 700;
-        min-width: 7.8rem;
+        min-width: 8.9rem;
 
         &:disabled {
             opacity: 0.4 !important;

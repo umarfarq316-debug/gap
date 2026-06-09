@@ -174,13 +174,6 @@ module.exports = function () {
 
     });
 
-    $("body").on("blur", ".saved-payment-security-code", function () {
-        if ($(".selected-payment").find("#saved-payment-security-code").val() != "") {
-            $(".saved-payment-security-code").removeClass("is-invalid");
-        } else {
-            $(".saved-payment-security-code").addClass("is-invalid");
-        }
-    });
 
     $("body").on("click", ".navbar-nav .nav-item.dropdown.main-nav-link a", function () {
         if ($("header.br").length) {
@@ -188,11 +181,6 @@ module.exports = function () {
         }
     });
 
-    $(document).on("click", ".saved-payment-security-code", function () {
-        $(".saved-payment-security-code").removeClass("is-invalid");
-        $(".saved-payment-security-code").removeAttr('autofocus');
-        $("saved-payment-security-code").prop('autocomplete', 'off');
-    });
 
     $(".search-field").on("keyup", function (event) {
         // Check if the "Enter" key is pressed (key code 13)

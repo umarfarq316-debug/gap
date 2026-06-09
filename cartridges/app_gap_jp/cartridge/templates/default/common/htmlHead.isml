@@ -2,7 +2,7 @@
 
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, maximum-scale=3">
 <isset name="System" value="${require('dw/system/System')}" scope="page" />
 <isset name="activeBrandID" value="${require("*/cartridge/scripts/helpers/brand").getActiveBrandId()}" scope="page" />
 

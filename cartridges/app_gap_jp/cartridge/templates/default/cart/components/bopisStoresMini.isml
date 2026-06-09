@@ -9,13 +9,14 @@
                         <div class="bopis-selectstore" data-store-id="${s.id}" data-store-brandname="${s.storeBrand}">
                             <div class="storetxt">
                                 <p class="mb-0 storetextone"><isprint value="${s.name}" encoding="off" /></p>
-                                <p class="mb-0 storetexttwo">
+                                <p class="storetexttwo">
                                     <isif condition="${s.distanceKm != null}">
                                         ${s.distanceKm} km
                                       <iselse>
                                         <span class="distance-unknown"></span>
                                     </isif>
                                 </p>
+                                <p class="js-inventory-available-message mb-0"></p>
                                 <input type="hidden" name="store-address1" value="${s.address1}"/>
                                 <input type="hidden" name="store-address2" value="${s.address2}"/>
                                 <input type="hidden" name="store-city" value="${s.city}"/>
@@ -26,7 +27,6 @@
                                 <button class="btn-primary text-white js-bopis-select-store d-none">${Resource.msg("bopis.label.select.store", "cart", null)}</button>
                             </div>
                         </div>
-                        <p class="js-inventory-available-message mb-0"></p>
                     </div>
                 </isloop>
             </div>
