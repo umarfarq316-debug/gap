@@ -10,7 +10,7 @@
                 <isprint value="${Resource.msg('label.points','account',null)}" encoding="on" />
             </span>
         </h2>
-        <a class="icon-link" href="${URLUtils.url('Account-ShowPoints')}" aria-label="${Resource.msg('label.points.history','account',null)}">${Resource.msg('link.history','account',null)}</a>
+        <a class="icon-link" href="${URLUtils.url('Account-ShowPoints','tab','profile')}" aria-label="${Resource.msg('label.points.history','account',null)}">${Resource.msg('link.history','account',null)}</a>
     </div>
     <div class="card-body point-card-body p-2 ${isMemberSummaryAvailable ? '' : 'd-flex flex-column gap-2'}">
         <isif condition="${isMemberSummaryAvailable}">
