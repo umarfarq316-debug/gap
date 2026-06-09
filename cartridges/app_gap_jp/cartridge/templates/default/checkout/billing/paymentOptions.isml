@@ -1,3 +1,9 @@
+<isscript>
+    var giftCardAmount = pdict.order.totals.giftCardAmount;
+    var remainingAmountAfterGiftcard = pdict.order.totals.differencePayment;
+    var giftCardAmountParsedValue = parseInt(giftCardAmount.replace(/[^\d]/g, ''), 10) || 0;
+    var remainingAmountAfterGiftcardParsed = parseInt(remainingAmountAfterGiftcard.replace(/[^\d]/g, ''), 10) || 0;
+</isscript>
 <isinclude template="checkout/billing/paymentOptions/payPayTab" />
 <div class="form-nav billing-nav payment-information"
     data-payment-method-id="CREDIT_CARD"
@@ -7,8 +13,7 @@
         <isinclude template="checkout/billing/paymentOptions/paymentOptionsTabs" />
     </ul>
 </div>
-
-<div class="credit-card-new-wrap">
+<div class="credit-card-new-wrap ${remainingAmountAfterGiftcardParsed > 0 ? '' : 'payment-disabled'}">
     <div class="form-group custom-control custom-radio">
         <input type="radio" class="custom-control-input credit-card-section-input d-none" name="payment-method"  id="creditCardSection" value="true" tabindex="0" role="radio" aria-checked="false" >
         <label class="custom-control-label credit-card-option" for="creditCardSection">

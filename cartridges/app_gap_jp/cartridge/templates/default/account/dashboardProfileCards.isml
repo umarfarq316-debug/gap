@@ -1,3 +1,8 @@
+<isscript>
+    var Site = require('dw/system/Site');
+    var enableGiftCard = Site.getCurrent().getCustomPreferenceValue('EnablegiftCard');
+</isscript>
+
 <isinclude template="/components/modules" sf-toolkit="off" />
 
 <div class="row account-dashboard-container">
@@ -59,6 +64,10 @@
         <iscomment> online order return portal </iscomment>
         <isinclude template="account/onlineOrderReturn" sf-toolkit="on" />
 
+        <iscomment> Giftcard balance lookup </iscomment>
+        <isif condition="${enableGiftCard == true}">
+            <isinclude template="account/giftCardBalanceCard" sf-toolkit="on" />
+        </isif>
         <iscomment> membership withdrawal link </iscomment>
         <div class="membership-withdrawal-link mb-2 text-center">
             <isif condition="${pdict.isCRMCustomer}">
@@ -71,6 +80,9 @@
                 </a>
             </isif>
         </div>
+        <a href="${URLUtils.url('Account-BalanceLookupGiftcard')}" class="text-center back-to-account-link" aria-label="${Resource.msg('giftcard.balance.lookup.title','account',null)}">
+            ${Resource.msg('giftcard.balance.lookup.title','account',null)}
+        </a>
         <!---Membership marketing banner--->
         <isslot id="dashboard-membership-marketing-banner" context="global" description="Membership Marketing Banner for Dashboard Page" />
     </div>

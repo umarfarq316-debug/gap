@@ -3050,6 +3050,41 @@
                 <externally-managed-flag>true</externally-managed-flag>
                 <min-length>0</min-length>
             </attribute-definition>
+            <attribute-definition attribute-id="giftcardNumber">
+                <display-name xml:lang="x-default">Gift Card Number</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="giftcardLastFour">
+                <display-name xml:lang="x-default">Gift Card Last Four</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+               <attribute-definition attribute-id="transactionCode">
+                <display-name xml:lang="x-default">Transaction Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gcData">
+                <display-name xml:lang="x-default">gcData</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+             <attribute-definition attribute-id="giftCardPin">
+                <display-name xml:lang="x-default">Gift Card Pin</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>true</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
         </custom-attribute-definitions>
         <group-definitions>
             <attribute-group group-id="Custom">
@@ -3058,8 +3093,11 @@
             </attribute-group>
             <attribute-group group-id="GapPaymentAttributes">
                 <display-name xml:lang="x-default">Gap Payment Attributes</display-name>
-                <attribute attribute-id="fraudValidationCode"/>
-                <attribute attribute-id="ccAuthResponse"/>
+                <attribute attribute-id="transactionCode"/>
+                <attribute attribute-id="giftcardNumber"/>
+                <attribute attribute-id="giftcardLastFour"/>
+                <attribute attribute-id="giftCardPin"/>
+                <attribute attribute-id="gcData"/>
             </attribute-group>
         </group-definitions>
     </type-extension>
@@ -7753,6 +7791,18 @@
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
+            <attribute-definition attribute-id="EnablegiftCard">
+                <display-name xml:lang="x-default">EnablegiftCard</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="MaxgiftCard">
+                <display-name xml:lang="x-default">MaxgiftCard</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
             <attribute-definition attribute-id="recommendationConfig">
                 <display-name xml:lang="x-default">Recommendation Widget Config</display-name>
                 <type>text</type>
@@ -8281,6 +8331,11 @@
                 <attribute attribute-id="gapCrmApiKey"/>
                 <attribute attribute-id="CRMExternalLinkUrls"/>
                 <attribute attribute-id="isCRMEnabled"/>
+            </attribute-group>
+            <attribute-group group-id="GiftCard">
+                <display-name xml:lang="x-default">GiftCard</display-name>
+                <attribute attribute-id="MaxgiftCard"/>
+                <attribute attribute-id="EnablegiftCard"/>
             </attribute-group>
             <attribute-group group-id="OMS">
                 <display-name xml:lang="x-default">OMS</display-name>

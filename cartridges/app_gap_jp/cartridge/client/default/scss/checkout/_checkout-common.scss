@@ -1,4 +1,5 @@
 @import "../components/creditCardField";
+@import "./gift-card";
 
 header {
     &.simplified-header {
@@ -540,6 +541,11 @@ header {
                 margin-top: rem-calc(16);
             }
         }
+        .tax-text-gift,
+        .tax-text-gift-value {
+            font-size: rem-calc(16);
+            line-height: rem-calc(22);
+        }
     }
 
     .container-main {
@@ -1043,6 +1049,21 @@ header {
 .payment-form {
     .credit-card-new-wrap {
         margin-top: 8px;
+    }
+    .payment-disabled {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .paypay-payment-disabled {
+        opacity: 0.7;
+        pointer-events: none;
+        background-color: $surface-light;
+        border-color: $bright-gray !important;
+
+        .pay-pay-option-label {
+            background-color: $surface-light;
+        }
     }
 }
 

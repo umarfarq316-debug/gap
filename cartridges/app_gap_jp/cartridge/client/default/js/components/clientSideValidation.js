@@ -165,6 +165,9 @@ module.exports = {
                 }
                 if (this.validity.valueMissing && $(this).data("missing-error")) {
                     validationMessage = $(this).data("missing-error");
+                    if($(this).attr('id') ==='giftCardNumber' || $(this).attr('id') ==='giftCardPin') {
+                        $('#balance__lookup__error').removeClass('d-none').find('.error-text').empty().text('番号を入力して下さい。');
+                    }
                 }
                 if (this.validity.valueError && $(this).data("invalid-number")) {
                     validationMessage = $(this).data("invalid-number");
@@ -388,6 +391,37 @@ module.exports = {
                     $(".next-step-button").addClass("d-none");
                 }
             }, 1000);
+        });
+
+        $(document).on('keydown', '#giftCardNumber, #giftCardPin', function (e) {
+            let isPin = this.id === 'giftCardPin';
+            let MAX_LENGTH = isPin ? 4 : 19;
+            let value = this.value.replace(/\D/g, '');
+
+            let allowedKeys = [
+                'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight',
+                'Tab', 'Home', 'End'
+            ];
+            if (e.ctrlKey || e.metaKey) {
+                return;
+            }
+            if (e.key === " ") {
+                e.preventDefault();
+                return;
+            }
+            if (allowedKeys.includes(e.key)) {
+                return;
+            }
+            if (value.length >= MAX_LENGTH) {
+                e.preventDefault();
+            }
+        });
+
+        $(document).on('input', '#giftCardNumber, #giftCardPin', function () {
+            let isPin = this.id === 'giftCardPin';
+            let MAX_LENGTH = isPin ? 4 : 19;
+            let value = this.value.replace(/\D/g, '');
+            this.value = value.substring(0, MAX_LENGTH);
         });
 
         require("./formHandler").clearField();

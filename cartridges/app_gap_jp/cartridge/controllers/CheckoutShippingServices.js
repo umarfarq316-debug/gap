@@ -51,6 +51,7 @@ server.replace(
         var URLUtils = require('dw/web/URLUtils');
         var COHelpers = require('*/cartridge/scripts/checkout/checkoutHelpers');
         var validationHelpers = require('*/cartridge/scripts/helpers/basketValidationHelpers');
+        var bopisHelper = require("*/cartridge/scripts/helpers/bopisInventoryHelper");
 
         var currentBasket = BasketMgr.getCurrentBasket();
         if (!currentBasket) {
@@ -117,6 +118,11 @@ server.replace(
                 ? form.shippingAddress.shippingMethodID.value.toString()
                 : null;
 
+            var flags = bopisHelper.getBopisFlags(currentBasket);
+            if (flags.purePickup && empty(result.shippingMethod)) {
+                result.shippingMethod = "express";
+            }
+
             result.isGift = form.shippingAddress.isGift.checked;
 
             result.giftMessage = result.isGift ? form.shippingAddress.giftMessage.value : null;
@@ -172,6 +178,13 @@ server.replace(
                                     COHelpers.copyBillingAddressToBasket(
                                         shipment.shippingAddress, currentBasket);
                                 }
+                            });
+                        } else if (bopisFlag.purePickup) {
+                            var shipments = currentBasket.shipments;
+                            var collections = require("*/cartridge/scripts/util/collections");
+                            collections.forEach(shipments, function (shipment) {
+                                COHelpers.copyBillingAddressToBasket(
+                                    shipment.shippingAddress, currentBasket);
                             });
                         }
                     }
@@ -351,7 +364,9 @@ server.append("SubmitShipping", function (req, res, next) {
                 Transaction.wrap(function () {
                     var paymentInstruments = currentBasket.getPaymentInstruments();
                     collections.forEach(paymentInstruments, function (item) {
-                        currentBasket.removePaymentInstrument(item);
+                        if (item.getPaymentMethod() != "GIFT_CARD") {
+                            currentBasket.removePaymentInstrument(item);
+                        }
                     });
                 });
             }        

@@ -15,6 +15,7 @@
 
             <isif condition="${!pdict.isComingFromOrderTrack && session.customer.authenticated}">
                 <isinclude template="checkout/billing/orderBillingSummary" />
+                <isinclude template="checkout/shipping/giftCardSummary" />
             </isif>
             <isinclude template="account/order/orderTotalDetails" />
         </div>

@@ -1,0 +1,81 @@
+<isinclude template="components/modules" sf-toolkit="on" />
+<div class="modal fade checkout-gift-card-modal" id="checkout-gift-card-modal" tabindex="-1" aria-labelledby="">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-white m-0 p-3 position-relative">
+                <div class="modal-title position-absolute m-0 fw-bold" id="">
+                    ${Resource.msg('label.giftcard.add.btn', 'checkout', null)}
+                </div>
+                <button type="button" class="btn-close btn-closed-modal" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="gift-card-add-form" class="gift-card-add-form" data-action="${URLUtils.url('GiftCard-BalanceCheck')}">
+                    <div id="giftcard-zero-balance-alert" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
+                        <span class="error-text">${Resource.msg("giftcard.zero.balance.error","checkout",null)}</span>
+                    </div>
+                    <iscomment> <div id="expiry-date-error" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
+                        <span class="error-text">${Resource.msg("giftcard.expired.error","account",null)}</span>
+                    </div> </iscomment>
+                    <div id="balance__lookup__error" class="balance__lookup__error text-black p-1 mb-2 d-none">
+                        <isinlinesvg svg_src="icon-crossX-error" svg_width="16"/>
+                        <span class="error-text">${Resource.msg("giftcard.field.invalid.input","account",null)}</span>
+                    </div>
+                    <div class="form-group mb-2 required">
+                        <input type="text" class="form-control text-black-100" id="giftCardNumber" pattern="^[0-9]+$" data-minlength="19" data-maxlength="19"
+                            data-range-error="${Resource.msg('error.message.maxchar', 'forms', null)}"
+                            data-missing-error="${Resource.msg('label.giftcard.number.input.missing.error', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
+                            aria-describedby="giftCardNumber" required="required" />
+                        <label class="form-control-label" for="giftCardNumber">
+                            ${Resource.msg('giftcard.number.input.placeholder', 'checkout', null)}
+                        </label>
+                        <div class="invalid-feedback" id="giftCardNumberError"></div>
+                    </div>
+                    <div class="form-group mb-2 required">
+                        <input type="text" class="form-control text-black-100" id="giftCardPin" pattern="^[0-9]+$" data-minlength="4" data-maxlength="4"
+                            data-range-error="${Resource.msg('error.message.maxcharpin', 'forms', null)}"
+                            data-missing-error="${Resource.msg('label.giftcard.pin.input.missing.error', 'forms', null)}" placeholder="" name="" aria-required="true" value=""
+                            aria-describedby="giftCardPin" required="required" />
+                        <label class="form-control-label" for="giftCardPin">
+                            ${Resource.msg('giftcard.pin.input.placeholder', 'checkout', null)}
+                        </label>
+                        <div class="invalid-feedback" id="giftCardPinError"></div>
+                    </div>
+                    <button id="giftcard-balance-check-btn" class="giftcard-balance-check-btn btn btn-primary btn-block w-100 py-1 rounded-0" type="submit">
+                        ${Resource.msg('giftcard.balance.check.cta.label', 'checkout', null)}
+                    </button>
+                </form>
+                <div id="giftcard-balance-details" class="giftcard-balance-details d-none">
+                    <div class="giftcard-number row mb-1">
+                        <div class="giftcard-number-details-label col-5">${Resource.msg('giftcard.number.label', 'checkout', null)}</div>
+                        <div id="applied-giftcard-number" class="giftcard-number-details-value col-7"></div>
+                    </div>
+                    <div class="giftcard-balance row mb-1">
+                        <div class="giftcard-details-label col-5">${Resource.msg('giftcard.balance.label', 'checkout', null)}</div>
+                        <div id="applied-giftcard-balance" class="giftcard-details-value col-7"></div>
+                    </div>
+                    <div class="giftcard-expiry row mb-2">
+                        <div class="giftcard-details-label col-5">${Resource.msg('giftcard.expiry.date.label', 'checkout', null)}</div>
+                        <div id="applied-giftcard-expiry" class="giftcard-details-value col-7"></div>
+                    </div>
+                    <button id="giftcard-apply-btn" class="giftcard-apply-btn btn btn-primary btn-block w-100 py-1 rounded-0"  data-url="${URLUtils.url('GiftCard-ApplyGiftCard')}" type="submit">
+                        ${Resource.msg('giftcard.apply.cta.label', 'checkout', null)}
+                    </button>
+                </div>
+                <div class="gift-card-modal-footer">
+                    <div class="my-2 text-center">
+                        <a id="return-to-checkout" class="return-to-checkout" href="${URLUtils.url('Checkout-Begin', 'stage', 'payment')}#payment" data-bs-dismiss="modal">
+                            ${Resource.msg('giftcard.return.to.checkout', 'checkout', null)}
+                        </a>
+                    </div>
+                    <div class="pb-1">
+                        ${Resource.msg('giftcard.apply.info', 'checkout', null)}
+                    </div>
+                </div>
+                <input type="hidden" name="vaultEntries" id="vaultEntries"/>
+                <input type="hidden" id="gcBalanceData" value="" />
+            </div>
+        </div>
+    </div>
+</div>

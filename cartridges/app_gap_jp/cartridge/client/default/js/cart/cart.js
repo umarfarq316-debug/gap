@@ -165,6 +165,28 @@ function updateCartTotals(data) {
         $(".order-discount").addClass("d-none");
     }
 
+    if (data.totals && data.totals.giftCardAmount !== undefined) {
+        var giftCardAmountValue = parseInt(data.totals.giftCardAmount.replace(/[^\d]/g, ''), 10) || 0;
+        if (giftCardAmountValue > 0) {
+            $(".giftcard-summary-total").removeClass("d-none");
+        } else {
+            $(".giftcard-summary-total").addClass("d-none");
+        }
+        
+        $(".giftcard-amount").empty().append(data.totals.giftCardAmount);
+        if (data.totals.differencePayment !== undefined) {
+            $(".difference-payment-amount").empty().append(data.totals.differencePayment);
+            var remainingBalanceValue = parseInt(data.totals.differencePayment.replace(/[^\d]/g, ''), 10) || 0;
+            $(".checkout-gift-card-section").attr("data-remainingamountaftergiftcard", remainingBalanceValue);
+        }
+    }
+
+    if (data.giftDetails && Array.isArray(data.giftDetails)) {
+        data.giftDetails.forEach(function (giftCard) {
+            $(".gift-card-details[data-uuid='" + giftCard.uuid + "'] .gift-card-value").empty().append(giftCard.amount);
+        });
+    }
+
     var shippingTotal = parseInt(data.totals.totalShippingCost.substring(1).split(",").join("").trim(), 10);
 
     var $shippingTotalCtnr = $(".shipping-discount");
@@ -1479,6 +1501,7 @@ module.exports = function () {
                     $(".minicart .popover").removeClass("show");
                     $("body").removeClass("modal-open");
                     $("html").removeClass("veiled");
+                    $('#cart-bopis-option, .bopis-selected-store-details').addClass('d-none');
                     if (isSaveLater) {
                         $(".card-product-info-wrapper").empty().append(data.productLineItemHtml);
                         $(".js-cart-summary").empty().append(data.cartSummaryHtml);

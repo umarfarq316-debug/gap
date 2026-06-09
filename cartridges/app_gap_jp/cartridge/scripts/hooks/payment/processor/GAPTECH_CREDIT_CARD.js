@@ -224,7 +224,7 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
         var paymentRequestDataHelper = require("*/cartridge/scripts/util/paymentRequestDataHelper");
         var ccAuthFraudHelper = require("*/cartridge/scripts/helpers/authFraudAPIHelper.js");
         var externalCustomerID = paymentRequestDataHelper.getExternalCustomerID(order.customer, order);
-        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, authApplePayInfo, basket, browserInfoObj, null);
+        var ccAuthFraudRequestBody = ccAuthFraudHelper.getAuthFraudValidationRequestBody(order, paymentInstrument, authApplePayInfo, basket, browserInfoObj, null);
         var ccAuthFraudResponse = ccAuthFraudHelper.getCCAuthFraudService().send({"body": ccAuthFraudRequestBody});
         ccAuthFraudResBody = ccAuthFraudResponse.response ? require("*/cartridge/scripts/helpers/json").parse(ccAuthFraudResponse.response) : ccAuthFraudResponse;
         var rescode, resDetails;
@@ -239,6 +239,21 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             if (rescode !== 400) {
                 error = false;
             }
+
+            var hasGiftCard = false;
+            var paymentInstruments = order.getPaymentInstruments();
+            for (var i = 0; i < paymentInstruments.length; i++) {
+                var paymentMethod = paymentInstruments[i].paymentMethod;
+                if (paymentMethod === "GIFT_CARD") {
+                    hasGiftCard = true;
+                }
+            }
+            
+            if (hasGiftCard) {
+                Logger.error("Giftcard authorization failed for Order No: {0}. Hard declining the order.", orderNumber);
+                error = true;
+            }
+
             if (!isApplePayOrder) {
                 // Check if the error is due to invalid CVV. If yes, then set error to true to show specific error message for invalid CVV.
                 if (checkInvalidCVVError(ccAuthFraudResBody)) {
@@ -277,6 +292,17 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
             setFraudStatusCode(paymentInstrument, fraudValidationCode, order);
         }
 
+        var orderPaymentInstruments = order.paymentInstruments;
+        for (var i = 0; i < orderPaymentInstruments.length; i++) {
+            var giftCardPaymentInstrument = orderPaymentInstruments[i];
+
+            if (giftCardPaymentInstrument.paymentMethod === "GIFT_CARD") {
+                giftCardsetTransactionDetails(giftCardPaymentInstrument, paymentProcessor, ccAuthFraudResBody);
+                //set fraud status code
+                setFraudStatusCode(giftCardPaymentInstrument, fraudValidationCode, order);
+            }
+        }
+
     } catch (e) {
         if (basket.custom.applePayOrder === "yes") {
             error = true;
@@ -290,6 +316,42 @@ function Authorize(orderNumber, paymentInstrument, paymentProcessor, authApplePa
 
 
     return { fieldErrors: fieldErrors, serverErrors: serverErrors, error: error, rescode: rescode, resDetails: resDetails, errorCode : errorCode};
+}
+
+/**
+ * Saves transaction id and processor in order payment instrument
+ * @param {dw.order.OrderPaymentInstrument} paymentInstrument
+ * @param {dw.order.PaymentProcessor} paymentProcessor
+ * @param {Object} giftCardAuthFraudResponse
+ */
+function giftCardsetTransactionDetails(paymentInstrument, paymentProcessor, giftCardAuthFraudResponse) {
+    try {
+        var giftCardAuthResponse = giftCardAuthFraudResponse && giftCardAuthFraudResponse.auth_response ? giftCardAuthFraudResponse.auth_response : null;
+        var transactionID = "";
+        var paymentTransactions = paymentInstrument.paymentTransaction;
+        var authResponseString = giftCardAuthFraudResponse ? JSON.stringify(giftCardAuthFraudResponse) : "";
+
+        var giftCardAuthorizations = giftCardAuthResponse && giftCardAuthResponse.authorizations && giftCardAuthResponse.authorizations.gift_cards ? giftCardAuthResponse.authorizations.gift_cards : [];
+        var currentGiftCard = paymentInstrument.paymentTransaction.custom.giftcardNumber;
+
+        for (var i = 0; i < giftCardAuthorizations.length; i++) {
+            var authGiftCard = giftCardAuthorizations[i];
+
+            if (authGiftCard.payment_identifier && currentGiftCard && authGiftCard.payment_identifier === currentGiftCard) {
+                transactionID = authGiftCard.payment_transaction_guid || "";
+                break;
+            }
+        }
+
+        Transaction.wrap(function () {
+            paymentTransactions.setTransactionID(transactionID);
+            paymentTransactions.setPaymentProcessor(paymentProcessor);
+            paymentTransactions.custom.ccAuthResponse = authResponseString;
+        });
+
+    } catch (error) {
+        Logger.error("Error while setting Gift Card transaction details: {0}", error.message);
+    }
 }
 
 /**
