@@ -41,6 +41,8 @@ exports.shippingContactSelected = function (basket, event, response) {
     response.shippingMethods = applePayHelper.setShippingMethods(basket, response.shippingMethods);
 };
 exports.paymentMethodSelected = function (basket, event, response) {
+    var COHelpers = require("*/cartridge/scripts/checkout/checkoutHelpers");
+    COHelpers.recalculateBasket(basket);
     basketCalculationHelpers.calculateTaxes(basket);
     response.lineItems = applePayHelper.recalculateApplePayLineItems(basket, response.lineItems);
     response.lineItems = response.lineItems.filter(item => item.label !== "Discounts");
