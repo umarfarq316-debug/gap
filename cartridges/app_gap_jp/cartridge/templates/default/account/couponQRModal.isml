@@ -25,8 +25,8 @@
                     </h5>
                     <!-- Brand Icons -->
                     <div class="brand-img-wrap">
-                        <isloop items="${brandIDsArray}" var="brandID">
-                            <img src="${URLUtils.staticURL('/images/brand/' + brandID + '-coupon.svg')}" alt="${brandID}" class="brand-img"/>
+                        <isloop items="${reward.brandIDs}" var="brandID">
+                            <img src="${URLUtils.staticURL('/images/brand/' + brandID.toLowerCase() + '-coupon.svg')}" alt="${brandID}" class="brand-img"/>
                         </isloop>
                     </div>
                 </div>
