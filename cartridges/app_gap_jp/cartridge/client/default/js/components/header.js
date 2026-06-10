@@ -361,7 +361,17 @@ module.exports = function () {
     });
 
     $("body").on("click", ".btnloyal", function () {
-        $("#memberCardModal").modal("show");
+        var url = $(this).data("action");
+        $.ajax({
+            url: url,
+            method: "POST",
+            success: function (response) {
+                $("#memberCardModal").modal("show");
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching data:', status, error);
+            }
+        });
     });
 
     $(document).on("click", ".overlay-dialog-trigger", function (event) {
