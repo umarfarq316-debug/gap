@@ -242,9 +242,13 @@ GapService.prototype.send = function (data) {
         //checks if http response is OK, then returns the response object
         if (result.isOk()) {
             this.response = result.object;
-        } else if (this.settings.maxRetry > 0) {//if service call failed and maxRetry count is not 0, then calls the service again
+        } else if (this.settings.maxRetry > 0 && result.unavailableReason =="TIMEOUT") {//if service call failed and maxRetry count is not 0, then calls the service again
             this.settings.maxRetry--;
-
+            // If the content type is JSON, then parse the request body before retrying the service call, 
+            var contentType = this.settings.headers ? this.settings.headers["Content-Type"] : null;
+            if (contentType === CONTENT_TYPE_JSON && typeof data.body === "string") {
+                data.body = JSON.parse(data.body);
+            }
             return this.send(data);
         }
 
