@@ -141,7 +141,7 @@ server.replace(
 
         COHelpers.recalculateBasket(currentBasket);
 
-        if (!empty(currentBasket.paymentInstrument)) {
+        if (!empty(currentBasket.paymentInstrument) && request.httpParameterMap.stage.value !== "placeOrder") {
             Transaction.wrap(function () {
                 var paymentInstruments = currentBasket.getPaymentInstruments();
                 collections.forEach(paymentInstruments, function (item) {
