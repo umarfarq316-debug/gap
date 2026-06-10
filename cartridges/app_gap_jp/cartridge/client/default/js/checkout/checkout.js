@@ -248,6 +248,12 @@ var address = require("../components/address");
                 }
             });
 
+            $(document).on('click', 'input[name="payment-method"]', function () {
+                if ($(this).hasClass('credit-card-section-input') && $(this).is(':checked')) {
+                    $('.credit-card-selection-new, .credit-card-selection-new .select-credit-card-text, .credit-card-selection-new .tab-content').removeClass('d-none');
+                }
+            });
+
             $(document).off("click", ".paypay-button").on("click", ".paypay-button", function (e) {
                 e.preventDefault();
                 var url = $(this).attr("href");
