@@ -76,7 +76,7 @@ function GetMembershipDetail(marigoldProfileRes) {
             var currentStage = memberShipBrand.current_tier;
             var description = null;
 
-            if (!empty(currentStage) && (brandCode !== "GAP")) {
+            if (!empty(currentStage)) {
                 var stageName = currentStage;
                 //var annualPurchase = currentStage.current_tier;
                 var nextStage = memberShipBrand.br_annual_purchase_amt_for_next_stage;
@@ -90,7 +90,7 @@ function GetMembershipDetail(marigoldProfileRes) {
 
                 brandMembership.stage = stageName;
                 brandMembership.memberLogo = createIconUrl(brandCode + "-membership-" + stageName);
-                brandMembership.subSectionLabel = Resource.msg("label.membership." + brandCode.toLowerCase() + "." + stageName.toLowerCase(), "account", null);
+                brandMembership.subSectionLabel = Resource.msg("label.membership." + stageName.toLowerCase(), "account", null);
                 brandMembership.moneyAmount = memberShipBrand.br_annual_purchase_amt;
                 brandMembership.remainingMoneyAmount = nextStage ? nextStage : 0;
                 brandMembership.transactionCount = memberShipBrand.br_annual_purchase_cnt > Enum.Customer.MARIGOLD.TRANSACTION_COUNT_MAX

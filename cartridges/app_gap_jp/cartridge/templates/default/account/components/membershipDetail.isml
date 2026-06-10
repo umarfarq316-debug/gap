@@ -18,7 +18,7 @@
                 <div class="titlelabel">
                     <iscomment> <isprint value="${profile.memberShip[0].subSectionLabel}" encoding="on" /> </iscomment>
                     <div class="membership-container">
-                        <isloop items="${profile.memberShip}" var="membership" status="membershipLoop">
+                        <isloop items="${mariGoldProfile}" var="membership" status="membershipLoop">
                             <div class="m-0">
                                 <div class="membership-content col-12">
                                     <div class="membership-header ${(membership.brandID + "-" + (membership.stage || "default")).toLowerCase()}">
