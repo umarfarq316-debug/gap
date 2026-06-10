@@ -1539,7 +1539,7 @@ server.get(
 server.get("ReturnRequest",
     server.middleware.https,
     csrfProtection.generateToken,
-    userLoggedIn.validateLoggedIn,
+    // userLoggedIn.validateLoggedIn,
     consentTracking.consent,
     function (req, res, next) {
         var preSelectOrderNo = req.querystring.orderNo || null;
@@ -1573,7 +1573,7 @@ server.get("ReturnRequest",
 server.get(
     "GetRecentOrders",
     server.middleware.https,
-    userLoggedIn.validateLoggedIn,
+    // userLoggedIn.validateLoggedIn,
     function (req, res, next) {
         var OrderHelpers = require("*/cartridge/scripts/order/orderHelpers");
         var preSelectOrderNo = req.querystring.orderNo || null;
@@ -1608,7 +1608,7 @@ server.post(
     "SubmitReturnRequest",
     server.middleware.https,
     csrfProtection.validateAjaxRequest,
-    userLoggedIn.validateLoggedIn,
+    // userLoggedIn.validateLoggedIn,
     function (req, res, next) {
 
         var params = req.form;
