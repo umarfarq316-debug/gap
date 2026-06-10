@@ -878,13 +878,6 @@ OrderManager.prototype = {
         var type = shipmentSetting ? shipmentSetting.type : "";
         var inBusinessDays = shipmentSetting ? shipmentSetting.inBusinessDays : "";
         var within_cutoff = shipmentSetting ? shipmentSetting.withinCutoff: "";
-        var currentDate = new Date();
-        var maxDeliverDate = new Date(currentDate);
-        var minDeliverDate = new Date(currentDate);
-        maxDeliverDate.setDate(currentDate.getDate() + maxDaysToDeliver);
-        minDeliverDate.setDate(currentDate.getDate() + minDaysToDeliver);
-        var formattedMaxDeliverDate = maxDeliverDate.toISOString();
-        var formattedMinDeliverDate = minDeliverDate.toISOString();
         var discountPromos = this.getPromotions();
         var taxes = this.getTaxesInfo();
         var addressData;
@@ -933,8 +926,6 @@ OrderManager.prototype = {
             id: defaultShipment.UUID,
             type: type,
             business_day: inBusinessDays,
-            max_deliver_date: formattedMaxDeliverDate,
-            min_deliver_date: formattedMinDeliverDate,
             max_days_to_deliver: maxDaysToDeliver,
             method: shipmentmethod,
             min_days_to_deliver: minDaysToDeliver,
@@ -958,8 +949,6 @@ OrderManager.prototype = {
                 id: isPickupShipment ? isPickupShipment.UUID : defaultShipment.UUID,
                 type: "PICK_UP",
                 method: "EXPRESS",
-                max_deliver_date: formattedMaxDeliverDate,
-                min_deliver_date: formattedMinDeliverDate,
                 max_days_to_deliver: maxDaysToDeliver,
                 min_days_to_deliver: minDaysToDeliver,
                 business_day: inBusinessDays,

@@ -1300,24 +1300,24 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
             <preference preference-id="shipmentPreferences">{
 	"standardShipping": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 5,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
 "standardShippingBR": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 5,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
   "express": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 2,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "EXPRESS",
@@ -2718,24 +2718,24 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
             <preference preference-id="shipmentPreferences">{
 	"standardShipping": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 2,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
 "standardShippingBR": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 2,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
   "express": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 2,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "EXPRESS",
@@ -4079,24 +4079,24 @@ Sitemap: https://bananarepublic.gap.co.jp/sitemap_index.xml</preference>
             <preference preference-id="sessionCustomCacheTimeout">30</preference>
             <preference preference-id="shipmentPreferences">{
 	"standardShipping": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 5,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
 "standardShippingBR": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 5,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "STANDARD",
     "type": "SHIP"
 	},
   "express": {
-		"maxDaysToDeliver": 3,
-		"minDaysToDeliver": 2,
+		"maxDaysToDeliver": 5,
+		"minDaysToDeliver": 3,
 		"inBusinessDays": true,
 		"withinCutoff": "-1",
     "method": "EXPRESS",
